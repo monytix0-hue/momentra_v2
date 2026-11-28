@@ -40,4 +40,40 @@ class ApiErrorsTest {
     fun maps5xxServer() {
         assertTrue(mapHttpFailure(503, "INFRASTRUCTURE_UNAVAILABLE", null) is ApiResultException.Server)
     }
+
+    @Test
+    fun maps403ClientOnlyReasonAndFieldErrors() {
+        val body = """{"error":{"code":"GOVERNANCE_DENIED","details":{"reason":"CLIENT_ONLY","fieldErrors":{"partyType":"No clients on Own"}}}}"""
+        val e = mapHttpFailure(403, "GOVERNANCE_DENIED", "denied", parseFieldErrors(body), parseErrorReason(body))
+        assertTrue(e is ApiResultException.Forbidden)
+        e as ApiResultException.Forbidden
+        org.junit.Assert.assertEquals("CLIENT_ONLY", e.reason)
+        org.junit.Assert.assertEquals("No clients on Own", e.fieldErrors["partyType"])
+        org.junit.Assert.assertNull(parseErrorReason("{}"))
+    }
+
+    @Test
+    fun humanizesRawZodUnrecognizedStatus() {
+        val raw = """[{"code":"unrecognized_keys","keys":["status"],"path":[],"message":"Unrecognized key: status"}]"""
+        org.junit.Assert.assertEquals(listOf("status"), unrecognizedKeysFromMessage(raw))
+        org.junit.Assert.assertEquals(
+            "This form sent a field the server doesn't accept: status.",
+            humanizeApiMessage(raw),
+        )
+        val wire = "{\"code\":\"VALIDATION_FAILED\",\"message\":\"" + raw.replace("\"", "\\\"") + "\"}"
+        org.junit.Assert.assertEquals(raw, parseErrorMessage(wire))
+        val e = mapHttpFailure(400, "VALIDATION_FAILED", parseErrorMessage(wire))
+        org.junit.Assert.assertEquals(
+            "This form sent a field the server doesn't accept: status.",
+            e.message,
+        )
+    }
+
+    @Test
+    fun leavesOrdinaryValidationMessageAlone() {
+        org.junit.Assert.assertEquals(
+            "expectedVersion is required.",
+            humanizeApiMessage("expectedVersion is required."),
+        )
+    }
 }

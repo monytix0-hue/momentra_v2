@@ -25,7 +25,8 @@ enum BusinessAppStateAccent: String, CaseIterable {
     var color: Color {
         switch self {
         case .emerald: return BusinessTokens.Colors.signalPositive
-        case .amber: return BusinessTokens.Colors.tradingAccent
+        // Generated Trading accent is now emerald; amber binds to MFG `#F59E0B` (lockstep with Android).
+        case .amber: return BusinessTokens.Colors.manufacturingAccent
         case .rose: return BusinessTokens.Colors.retailAccent
         case .flame: return BusinessTokens.Colors.restaurantAccent
         case .cyan: return BusinessTokens.Colors.signalInfo
@@ -129,11 +130,11 @@ enum BusinessAppStateTokens {
     static let glowAccent = emerald
     static let glowAccentSize: CGFloat = 360
     static let glowAccentAlpha: Double = 0.28
-    static let glowAccentMidAlpha: Double = 0.14
+    static let glowAccentMidAlpha: Double = 0.08
     static let glowAccentMidStop: CGFloat = 0.60
     static let glowWarm = emeraldDeep
     static let glowWarmSize: CGFloat = 280
-    static let glowWarmAlpha: Double = 0.22
+    static let glowWarmAlpha: Double = 0.15
     static let glowError = errorRing
     static let glowErrorAlpha: Double = 0.25
     static let glowBlur: CGFloat = 48

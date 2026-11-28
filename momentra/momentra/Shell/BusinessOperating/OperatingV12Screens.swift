@@ -35,7 +35,8 @@ struct OperatingV12PulseScreen: View {
             paymentCard
             if showFinance { financeCard }
             activityCard
-            if gstOn { gstCard }
+            // Contract §9.P06 — show only when GST enabled and projection carries gstPosition.
+            if gstOn, model.gstPosition != nil { gstCard }
         }
     }
 
@@ -396,30 +397,154 @@ struct OperatingV12MomentsScreen: View {
                 ]
             )
             OperatingV12QuickActions(theme: theme, onOpen: onCapture)
+            if theme.isRetailStore {
+                // Harbor Mart Moments — M01–M04 exact Figma titles (never Trading Dealers / Fulfilment).
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M1",
+                    title: "My Retail Business",
+                    subtitle: "Store identity · plan · GST · hours",
+                    keys: ["identity", "plan", "gst"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M2",
+                    title: "People",
+                    subtitle: "Owner · floor · cashier · invite",
+                    keys: ["owner", "staff", "roles"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "network",
+                    title: "Business Network",
+                    subtitle: "Walk-in · named credit · suppliers / channels",
+                    keys: ["buyers", "suppliers", "channels"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M4",
+                    title: "Open Commitments",
+                    subtitle: "What is still open · not alarms",
+                    keys: ["toCollect", "toPay", "openOrders"],
+                    labels: [
+                        "AR": "AR", "toCollect": "AR", "toPay": "AP",
+                        "openOrders": "Orders",
+                    ],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+            } else if theme.isConsumerService {
+                // BrightCare Moments — M01–M04 exact titles (never Trading Dealers / Fulfilment).
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M1",
+                    title: "My Services Business",
+                    subtitle: "Studio identity · plan · GST · hours",
+                    keys: ["identity", "plan", "gst"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M2",
+                    title: "People",
+                    subtitle: "Owner · staff · rooms · invite",
+                    keys: ["owner", "staff", "roles"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "network",
+                    title: "Business Network",
+                    subtitle: "Named clients · walk-in · suppliers / channels",
+                    keys: ["buyers", "suppliers", "channels"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M4",
+                    title: "Open Commitments",
+                    subtitle: "Open bookings · AR/AP · not alarms",
+                    keys: ["toCollect", "toPay", "openOrders"],
+                    labels: [
+                        "AR": "AR", "toCollect": "AR", "toPay": "AP",
+                        "openOrders": "Bookings",
+                    ],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+            } else if theme.isRestaurantFood {
+                // Spice Route Moments View-all: M1 / M2 / network / M4.
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M1",
+                    title: "My Restaurant",
+                    subtitle: "Outlet identity · plan · GST · hours · menu",
+                    keys: ["identity", "plan", "gst"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M2",
+                    title: "People",
+                    subtitle: "Owner · kitchen · floor · cashier",
+                    keys: ["owner", "staff", "roles"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "network",
+                    title: "Business Network",
+                    subtitle: "In-dining · takeaway · cloud · vendors",
+                    keys: ["buyers", "suppliers", "channels"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "M4",
+                    title: "Open Commitments",
+                    subtitle: "Open tickets · AR/AP · not alarms",
+                    keys: ["toCollect", "toPay", "openOrders"],
+                    labels: [
+                        "AR": "AR", "toCollect": "AR", "toPay": "AP",
+                        "openOrders": "Orders / KOT",
+                    ],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+            } else {
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "M4",
-                title: theme.isMadeToOrder ? "Open Jobs" : "Open Commitments",
+                title: theme.isRetailStore
+                        ? "Open Store Commitments"
+                        : (theme.isConsumerService ? "Open Bookings" : (theme.isMadeToOrder ? "Open Jobs" : "Open Commitments")),
                 subtitle: "What is still open · not alarms",
                 keys: ["toCollect", "toPay", "openOrders"],
                 labels: [
                     "AR": "AR", "toCollect": "AR", "toPay": "AP",
-                    "openOrders": theme.isMadeToOrder ? "Jobs" : "Open orders",
+                    "openOrders": theme.isRetailStore
+                            ? "Orders"
+                            : (theme.isConsumerService ? "Bookings" : (theme.isMadeToOrder ? "Jobs" : "Open orders")),
                 ],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "orders",
-                title: theme.isMadeToOrder ? "Current Jobs" : (theme.isManufacturing ? "Work Orders & Commitments" : "Orders & Commitments"),
-                subtitle: theme.isMadeToOrder
-                    ? "Confirmed jobs · commitment only · not revenue"
-                    : (theme.isManufacturing
-                        ? "Plant work orders · commitment only"
-                        : (theme.verticalKey == "distribution"
-                            ? "Open dealer & supplier orders · commitment only"
-                            : "Open buyer & supplier orders · commitment only")),
+                title: theme.isRetailStore
+                        ? "Orders & Commitments"
+                        : (theme.isConsumerService
+                            ? "Appointments / Jobs"
+                            : (theme.isMadeToOrder ? "Current Jobs" : (theme.isManufacturing ? "Work Orders & Commitments" : "Orders & Commitments"))),
+                subtitle: theme.isRetailStore
+                        ? "Customer / PO · commitment only · not revenue"
+                        : (theme.isConsumerService
+                            ? "Booked · in progress · completed · not revenue"
+                            : (theme.isMadeToOrder
+                                ? "Confirmed jobs · commitment only · not revenue"
+                                : (theme.isManufacturing
+                                    ? "Plant work orders · commitment only"
+                                    : (theme.verticalKey == "distribution"
+                                        ? "Open dealer & supplier orders · commitment only"
+                                        : "Open buyer & supplier orders · commitment only")))),
                 keys: ["openOrders", "inTransit", "netSales"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
+            if theme.isConsumerService {
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "services",
+                    title: "Services",
+                    subtitle: "Finalized charge · completed · charge pending",
+                    keys: ["charged", "completed", "pending"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+            }
             if theme.isManufacturing {
                 OperatingV12SectionCard(
                     model: model, theme: theme, code: "production",
@@ -431,27 +556,40 @@ struct OperatingV12MomentsScreen: View {
             }
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "stock",
-                title: theme.isMadeToOrder ? "Job Operations" : "Stock & Products",
-                subtitle: theme.isMadeToOrder
-                    ? "WIP against open jobs · materials & FG"
-                    : (theme.isManufacturing
-                        ? "Material · WIP · finished goods"
-                        : (theme.verticalKey == "distribution"
-                            ? "Inbound receipts · outward deliveries · routes"
-                            : "Physical movements · warehouse + routes")),
+                title: theme.isRetailStore
+                        ? "Stock & Products"
+                        : (theme.isConsumerService
+                            ? "Supplies & Stock"
+                            : (theme.isMadeToOrder ? "Job Operations" : "Stock & Products")),
+                subtitle: theme.isRetailStore
+                        ? "On hand · receive · damage · replenish"
+                        : (theme.isConsumerService
+                            ? "Consumables · supply count · usage"
+                            : (theme.isMadeToOrder
+                                ? "WIP against open jobs · materials & FG"
+                                : (theme.isManufacturing
+                                    ? "Material · WIP · finished goods"
+                                    : (theme.verticalKey == "distribution"
+                                        ? "Inbound receipts · outward deliveries · routes"
+                                        : "Physical movements · warehouse + routes")))),
                 keys: ["onHand", "stockMoves", "low"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
             if !theme.isManufacturing {
                 OperatingV12SectionCard(
                     model: model, theme: theme, code: "network",
-                    title: "People & Network",
-                    subtitle: theme.verticalKey == "distribution"
-                        ? "Bound suppliers, dealers & channels"
-                        : "Bound suppliers, buyers & routes",
+                    title: (theme.isRetailStore || theme.isConsumerService) ? "Customers & Network" : "People & Network",
+                    subtitle: theme.isRetailStore
+                            ? "Walk-in · named credit · suppliers / channels"
+                            : (theme.isConsumerService
+                                ? "Named clients · anonymous · suppliers / channels"
+                                : (theme.verticalKey == "distribution"
+                                    ? "Bound suppliers, dealers & channels"
+                                    : "Bound suppliers, buyers & routes")),
                     keys: ["buyers", "suppliers", "channels"],
                     onViewAll: onViewAll, onOpenRow: onOpenRow
                 )
+            }
             }
         }
     }
@@ -513,25 +651,72 @@ struct OperatingV12LifeScreen: View {
                     ),
                 ]
             )
+            if theme.isConsumerService {
+                // BrightCare Life — L01–L04 exact titles. No extra Service Flow card.
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "L1",
+                    title: "Current Studio",
+                    subtitle: "As-of today · \(OperatingV12Date.today())",
+                    keys: ["sales", "stockMoves", "issues"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "L2",
+                    title: "Bookings & Charges",
+                    subtitle: "Appointment · walk-in · home · finalized revenue",
+                    keys: ["channels", "buyers", "sales"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "L3",
+                    title: "Money Moving",
+                    subtitle: "Cash in / out · cash basis",
+                    keys: ["collected", "paid", "net"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+                OperatingV12SectionCard(
+                    model: model, theme: theme, code: "L4",
+                    title: "Operations",
+                    subtitle: "Assigned follow-ups · rooms & staff",
+                    keys: ["stockMoves", "issues", "updates"],
+                    onViewAll: onViewAll, onOpenRow: onOpenRow
+                )
+            } else {
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "L1",
-                title: theme.isMadeToOrder ? "Current Jobs Today" : (theme.isManufacturing ? "Current Production / Business" : "Current Business"),
+                title: theme.isRestaurantFood
+                    ? "Current Service"
+                    : (theme.isRetailStore
+                        ? "Current Business"
+                        : (theme.isMadeToOrder ? "Current Jobs Today" : (theme.isManufacturing ? "Current Production / Business" : "Current Business"))),
                 subtitle: "As-of today · \(OperatingV12Date.today())",
                 keys: ["sales", "stockMoves", "issues"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "L2",
-                title: theme.isMadeToOrder
-                    ? "Jobs & Customers"
-                    : (theme.isManufacturing ? "Orders / Buyers" : (theme.isTrading ? "Buyers & Channels" : "Dealers & Channels")),
-                subtitle: theme.isMadeToOrder
-                    ? "Attributed work by customer and channel"
-                    : (theme.isManufacturing
-                        ? "Attributed plant sales by buyer and channel"
-                        : (theme.verticalKey == "distribution"
-                            ? "Dealer / channel mix · principals & routes"
-                            : "Channel / territory mix · this month")),
+                title: theme.isRestaurantFood
+                    ? "Sales & Orders"
+                    : (theme.isRetailStore
+                        ? "Sales & Orders"
+                        : (theme.isConsumerService
+                            ? "Channels / Customer Activity"
+                            : (theme.isMadeToOrder
+                                ? "Jobs & Customers"
+                                : (theme.isManufacturing ? "Orders / Buyers" : (theme.isTrading ? "Buyers & Channels" : "Dealers & Channels"))))),
+                subtitle: theme.isRestaurantFood
+                    ? "In-dining · takeaway · cloud · billed revenue"
+                    : (theme.isRetailStore
+                        ? "Counter · online · named credit · posted sales"
+                        : (theme.isConsumerService
+                            ? "Appointment · walk-in · home · finalized revenue"
+                            : (theme.isMadeToOrder
+                                ? "Attributed work by customer and channel"
+                                : (theme.isManufacturing
+                                    ? "Attributed plant sales by buyer and channel"
+                                    : (theme.verticalKey == "distribution"
+                                        ? "Dealer / channel mix · principals & routes"
+                                        : "Channel / territory mix · this month"))))),
                 keys: ["channels", "buyers", "sales"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
@@ -544,11 +729,14 @@ struct OperatingV12LifeScreen: View {
             )
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "L4",
-                title: theme.isManufacturing ? "Production Operations" : "People & Activity",
-                subtitle: "Assigned follow-ups",
+                title: theme.isRestaurantFood || theme.isRetailStore
+                    ? "Operations / Stock"
+                    : (theme.isMadeToOrder ? "Job Operations" : (theme.isManufacturing ? "Production Operations" : "People & Activity")),
+                subtitle: theme.isRetailStore ? "On hand · receive · transfer · replenish" : "Assigned follow-ups",
                 keys: ["stockMoves", "issues", "updates"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
+            }
         }
     }
 }
@@ -606,9 +794,15 @@ struct OperatingV12MemoryScreen: View {
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "ME1",
                 title: "Monthly Memory",
-                subtitle: theme.isMadeToOrder
-                    ? "Closed periods · jobs & invoices (\(period))"
-                    : (theme.isManufacturing ? "Closed periods · plant target v2 (\(period))" : "Closed periods · target v2 (\(period))"),
+                subtitle: theme.isRestaurantFood
+                    ? "Closed periods · order · serve · collect (\(period))"
+                    : (theme.isRetailStore
+                        ? "Closed periods · stock · sell · settle (\(period))"
+                        : (theme.isConsumerService
+                            ? "Closed periods · bookings & charges (\(period))"
+                            : (theme.isMadeToOrder
+                                ? "Closed periods · jobs & invoices (\(period))"
+                                : (theme.isManufacturing ? "Closed periods · plant target v2 (\(period))" : "Closed periods · target v2 (\(period))")))),
                 keys: ["netSales", "months", "records"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
@@ -620,18 +814,26 @@ struct OperatingV12MemoryScreen: View {
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
             OperatingV12SectionCard(
-                model: model, theme: theme, code: "fulfilment",
-                title: theme.isMadeToOrder ? "Job Fulfilment Memory" : "Fulfilment Memory",
-                subtitle: theme.isMadeToOrder
-                    ? "Job → produce → invoice → dispatch"
-                    : (theme.isManufacturing ? "Order → produce → dispatch" : "Order → dispatch → route delivery"),
+                model: model, theme: theme, code: (theme.isRetailStore || theme.isRestaurantFood || theme.isConsumerService) ? "ME3" : "fulfilment",
+                title: (theme.isRestaurantFood || theme.isRetailStore || theme.isConsumerService)
+                    ? "People & Activity"
+                    : (theme.isMadeToOrder ? "Job Fulfilment Memory" : "Fulfilment Memory"),
+                subtitle: theme.isRestaurantFood
+                    ? "Order → prep → ready → fulfill → bill → collect"
+                    : (theme.isRetailStore
+                        ? "Stock → sell → collect → replenish → settle"
+                        : (theme.isConsumerService
+                            ? "Book → deliver → finalize charge → collect"
+                            : (theme.isMadeToOrder
+                                ? "Job → produce → invoice → dispatch"
+                                : (theme.isManufacturing ? "Order → produce → dispatch" : "Order → dispatch → route delivery")))),
                 keys: ["delivered", "received", "returns"],
                 onViewAll: onViewAll, onOpenRow: onOpenRow
             )
             OperatingV12SectionCard(
                 model: model, theme: theme, code: "ME4",
-                title: "People & Patterns",
-                subtitle: "Repeat behaviour · 6 months",
+                title: (theme.isRetailStore || theme.isRestaurantFood || theme.isConsumerService) ? "Patterns & Decisions" : "People & Patterns",
+                subtitle: (theme.isRetailStore || theme.isRestaurantFood || theme.isConsumerService) ? "Repeat behaviour · decisions · 6 months" : "Repeat behaviour · 6 months",
                 keys: ["issues", "approvals"],
                 columns: 2,
                 onViewAll: onViewAll, onOpenRow: onOpenRow

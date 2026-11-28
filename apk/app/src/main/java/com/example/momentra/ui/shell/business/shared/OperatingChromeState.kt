@@ -31,8 +31,8 @@ object OperatingChromeState {
     var mastersOpen by mutableStateOf<String?>(null)
 
     /**
-     * Parts / Materials browser (`MTO-SHEET` / `MFG-SHEET`).
-     * Values: `"parts"` or `"materials"`.
+     * Parts / Materials / Batch FEFO / Open-orders browser (`MTO-SHEET` / DST-SHEET).
+     * Values: `"parts"`, `"materials"`, `"batch"`, `"orders"`.
      */
     var partsBrowserOpen by mutableStateOf<String?>(null)
 
@@ -90,6 +90,7 @@ object OperatingChromeState {
         if (!keepHint) quickAddHint = null
         previewStoryId = null
         storyConfigOpen = false
+        marketingViewAll = null
         mastersOpen = null
         partsBrowserOpen = null
         servicesBrowserOpen = null
@@ -133,6 +134,37 @@ object OperatingChromeState {
     var storyInset by mutableStateOf(Color.Black.copy(alpha = 0.25f))
     /** When true, masters / Switch Moment / SKU browser use Dist Figma copy. */
     var distributionChrome by mutableStateOf(false)
+
+    /** When true, masters / story / parts browser use Retail rose Harbor Mart chrome. */
+    var retailChrome by mutableStateOf(false)
+
+    /** When true, masters / story / parts browser use Restaurant ember Spice Route chrome. */
+    var restaurantChrome by mutableStateOf(false)
+
+    /** BrightCare Consumer Services teal/lime chrome and StoryFlavor.CONSUMER. */
+    var consumerChrome by mutableStateOf(false)
+
+    /**
+     * When true, chrome sheets use MKT Client (CLIENT_CAMPAIGN) indigo chrome: Marketing masters
+     * tabs, story noun "campaign" + `MARKETING_STORY_PAGES`. Never set for OWN_BUSINESS_CAMPAIGN.
+     */
+    var marketingChrome by mutableStateOf(false)
+
+    /**
+     * When true, chrome sheets use MKT Own (OWN_BUSINESS_CAMPAIGN): magenta masters / view-all
+     * ("Vendors & creators", "Vendor rates"), indigo `#6366F1` story with the Own flavor.
+     * Mutually exclusive with [marketingChrome].
+     */
+    var ownMarketingChrome by mutableStateOf(false)
+
+    /** STANDARD_PRODUCTION story / view-all chrome (dark `#090D16` + amber `#F59E0B`). */
+    var manufacturingStandardChrome by mutableStateOf(false)
+
+    /** MADE_TO_ORDER story / view-all chrome (dark `#090D16` + soft-amber `#FBBF24`→`#F59E0B`). */
+    var manufacturingMtoChrome by mutableStateOf(false)
+
+    /** Client view-all sheet widget id (P01…ME04) — `ClientMarketingViewAllSheet`. */
+    var marketingViewAll by mutableStateOf<String?>(null)
 
     fun storyTheme(): OperatingSheetTheme = OperatingSheetTheme(
         accent = storyAccent,

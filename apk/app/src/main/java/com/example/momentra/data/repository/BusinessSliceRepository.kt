@@ -99,6 +99,8 @@ import com.example.momentra.data.api.WeeklyReportDto
 import com.example.momentra.data.api.ShareLinkResultDto
 import com.example.momentra.data.api.VendorListDto
 import com.example.momentra.data.api.mapHttpFailure
+import com.example.momentra.data.api.parseErrorMessage
+import com.example.momentra.data.api.unrecognizedKeysFromMessage
 import retrofit2.HttpException
 import java.io.IOException
 import java.util.UUID
@@ -135,8 +137,14 @@ class BusinessSliceRepository(
     suspend fun getWidgetSources(
         momentId: String,
         widgetId: String,
+        /** View-all chips: `this_month` · `last_month` · `custom` (with [from]/[to]). */
+        period: String? = null,
+        /** `all` · `open` · `done` · `overdue` · `settled`. */
+        status: String? = null,
+        from: String? = null,
+        to: String? = null,
     ): Result<com.example.momentra.data.api.WidgetSourcesDto> = runCatching {
-        api.getBusinessMomentWidgetSources(momentId, widgetId).data
+        api.getBusinessMomentWidgetSources(momentId, widgetId, period, status, from, to).data
     }.recoverCatching { e -> throw mapError(e) }
 
     suspend fun recordOperatingEvent(
@@ -174,21 +182,23 @@ class BusinessSliceRepository(
         periodStart: String? = null,
         periodEnd: String? = null,
         supersedesEventId: String? = null,
+        evidenceUrl: String? = null,
+        expectedVersion: Int? = null,
     ): Result<Unit> = runCatching {
         val body = RecordOperatingEventBody(
             eventType = eventType,
             title = title,
-            amount = amount,
+            amount = wireOperatingAmount(amount),
             note = note,
             counterpartyName = counterpartyName,
             channelName = channelName,
             paymentStatus = normalizeOperatingPaymentStatus(paymentStatus),
             occurredAt = occurredAt,
             parentEventId = parentEventId,
-            quantity = quantity,
+            quantity = wireOperatingAmount(quantity),
             unit = unit,
-            lines = lines,
-            master = master,
+            lines = normalizeOperatingLines(lines),
+            master = master?.let { normalizeOperatingMaster(it) },
             dueAt = dueAt,
             contract = normalizeOperatingContract(contract),
             reportingMode = reportingMode,
@@ -208,6 +218,8 @@ class BusinessSliceRepository(
             periodStart = periodStart,
             periodEnd = periodEnd,
             supersedesEventId = supersedesEventId,
+            evidenceUrl = evidenceUrl?.takeIf { it.isNotBlank() },
+            expectedVersion = expectedVersion?.takeIf { !revisesEventId.isNullOrBlank() },
         )
         // Callers: TypedOperatingQuickAddForm — reuse client idempotencyKey for retries.
         // User: "Use idempotency keys for submission and retries."
@@ -220,12 +232,19 @@ class BusinessSliceRepository(
         Unit
     }.recoverCatching { e -> throw mapError(e) }
 
-    suspend fun decideOperatingEvent(momentId: String, eventId: String, decision: String): Result<Unit> = runCatching {
+    suspend fun decideOperatingEvent(
+        momentId: String,
+        eventId: String,
+        decision: String,
+        /** QA-08: Reject / Changes need a reason (marketing). */
+        reason: String? = null,
+        idempotencyKey: String? = null,
+    ): Result<Unit> = runCatching {
         api.decideOperatingEvent(
             momentId = momentId,
             eventId = eventId,
-            idempotencyKey = UUID.randomUUID().toString(),
-            body = DecideOperatingEventBody(decision = decision),
+            idempotencyKey = idempotencyKey?.takeIf { it.isNotBlank() } ?: UUID.randomUUID().toString(),
+            body = DecideOperatingEventBody(decision = decision, reason = reason?.takeIf { it.isNotBlank() }),
         )
         Unit
     }.recoverCatching { e -> throw mapError(e) }
@@ -263,7 +282,20 @@ class BusinessSliceRepository(
         companyId: String,
         body: com.example.momentra.data.api.OperatingMasterBody,
     ): Result<com.example.momentra.data.api.OperatingMasterDto> = runCatching {
-        api.createOperatingMaster(companyId, UUID.randomUUID().toString(), body).data
+        try {
+            api.createOperatingMaster(companyId, UUID.randomUUID().toString(), body).data
+        } catch (e: HttpException) {
+            // Production (api.momentra.tech) still uses a create schema that rejects `status`.
+            // The column and PATCH already accept it; retry once without the key so Save SKU
+            // works until that schema is deployed. Defaults to ACTIVE server-side.
+            val raw = e.response()?.errorBody()?.string().orEmpty()
+            val message = parseErrorMessage(raw).orEmpty()
+            if (body.status != null && unrecognizedKeysFromMessage(message).contains("status")) {
+                api.createOperatingMaster(companyId, UUID.randomUUID().toString(), body.copy(status = null)).data
+            } else {
+                throw mappedHttpError(e.code(), raw)
+            }
+        }
     }.recoverCatching { e -> throw mapError(e) }
 
     suspend fun updateMaster(
@@ -815,13 +847,19 @@ class BusinessSliceRepository(
         api.listBusinessRevenues(momentId).data
     }.recoverCatching { e -> throw mapError(e) }
 
+    private fun mappedHttpError(status: Int, raw: String?): Throwable {
+        val body = raw.orEmpty()
+        val code = Regex("\"code\"\\s*:\\s*\"([^\"]+)\"").find(body)?.groupValues?.getOrNull(1)
+        val msg = parseErrorMessage(body)
+        return mapHttpFailure(
+            status, code, msg,
+            com.example.momentra.data.api.parseFieldErrors(body),
+            com.example.momentra.data.api.parseErrorReason(body),
+        )
+    }
+
     private fun mapError(e: Throwable): Throwable = when (e) {
-        is HttpException -> {
-            val body = e.response()?.errorBody()?.string()
-            val code = Regex("\"code\"\\s*:\\s*\"([^\"]+)\"").find(body.orEmpty())?.groupValues?.getOrNull(1)
-            val msg = Regex("\"message\"\\s*:\\s*\"([^\"]+)\"").find(body.orEmpty())?.groupValues?.getOrNull(1)
-            mapHttpFailure(e.code(), code, msg)
-        }
+        is HttpException -> mappedHttpError(e.code(), e.response()?.errorBody()?.string())
         is IOException -> com.example.momentra.data.api.ApiResultException.Network(cause = e)
         else -> e
     }
@@ -854,6 +892,8 @@ private fun normalizeOperatingContract(
     contract: OperatingContractBody?,
 ): OperatingContractBody? {
     if (contract == null) return null
+    val tax = contract.taxMode?.trim()?.uppercase()
+    val taxOn = tax == "INCLUSIVE" || tax == "EXCLUSIVE"
     return contract.copy(
         goodsStatus = normalizeGoodsStatus(contract.goodsStatus),
         orderStatus = normalizeOrderStatus(contract.orderStatus),
@@ -861,8 +901,60 @@ private fun normalizeOperatingContract(
         receiptState = normalizeReceiptState(contract.receiptState),
         deliveryStatus = normalizeDeliveryStatus(contract.deliveryStatus),
         holdStatus = normalizeHoldStatus(contract.holdStatus),
+        receivedAmount = wireOperatingAmount(contract.receivedAmount),
+        quantityReceived = wireOperatingAmount(contract.quantityReceived),
+        taxMode = when (tax) {
+            "INCLUSIVE", "EXCLUSIVE", "NOT_CONFIGURED" -> tax
+            else -> contract.taxMode
+        },
+        gstRate = if (taxOn) wireOperatingAmount(contract.gstRate) else null,
+        taxAmount = wireOperatingAmount(contract.taxAmount),
+        fxRate = wireOperatingAmount(contract.fxRate),
     )
 }
+
+/** Backend `amountSchema` = `^\d+(\.\d{1,4})?$` — strip ₹ / commas. */
+private fun wireOperatingAmount(raw: String?): String? {
+    if (raw.isNullOrBlank()) return null
+    val cleaned = raw.trim()
+        .removePrefix("₹")
+        .replace(",", "")
+        .filter { it.isDigit() || it == '.' }
+    if (cleaned.isBlank()) return null
+    val match = Regex("""^\d+(?:\.\d{1,4})?""").find(cleaned) ?: return null
+    return match.value
+}
+
+/** Line taxMode is INCLUSIVE|EXCLUSIVE only — never NOT_CONFIGURED. */
+private fun normalizeOperatingLines(lines: List<OperatingLineBody>?): List<OperatingLineBody>? {
+    if (lines.isNullOrEmpty()) return lines
+    return lines.map { line ->
+        val tax = when (line.taxMode?.trim()?.uppercase()) {
+            "INCLUSIVE", "EXCLUSIVE" -> line.taxMode!!.trim().uppercase()
+            else -> null
+        }
+        line.copy(
+            quantity = wireOperatingAmount(line.quantity) ?: line.quantity,
+            unitPrice = wireOperatingAmount(line.unitPrice),
+            taxMode = tax,
+            gstRate = if (tax == null) null else wireOperatingAmount(line.gstRate),
+            masterId = line.masterId?.takeIf { it.isNotBlank() && !it.startsWith("local-") && !it.startsWith("seed-") },
+        )
+    }
+}
+
+private fun normalizeOperatingMaster(master: OperatingMasterBody): OperatingMasterBody =
+    master.copy(
+        conversionToBase = wireOperatingAmount(master.conversionToBase),
+        sellPrice = wireOperatingAmount(master.sellPrice),
+        purchasePrice = wireOperatingAmount(master.purchasePrice),
+        mrp = wireOperatingAmount(master.mrp),
+        gstRate = wireOperatingAmount(master.gstRate),
+        hsn = master.hsn?.filter { it.isDigit() }?.take(16)?.ifBlank { null },
+        salePriceIncludesGst = master.salePriceIncludesGst?.trim()?.uppercase()?.takeIf { it in setOf("YES", "NO") },
+        purchasePriceIncludesGst = master.purchasePriceIncludesGst?.trim()?.uppercase()?.takeIf { it in setOf("YES", "NO") },
+        priceIncludesGst = master.priceIncludesGst?.trim()?.uppercase()?.takeIf { it in setOf("YES", "NO") },
+    )
 
 /** Wire: DELIVERED|PARTIAL|LATER. */
 private fun normalizeGoodsStatus(raw: String?): String? {
@@ -880,7 +972,8 @@ private fun normalizeGoodsStatus(raw: String?): String? {
 private fun normalizeOrderStatus(raw: String?): String? {
     if (raw.isNullOrBlank()) return raw
     return when (raw.trim().uppercase()) {
-        "OPEN", "SENT", "CONFIRMED", "DRAFT", "PLACED", "BOOKED" -> "PLACED"
+        "OPEN", "SENT", "DRAFT", "PLACED", "BOOKED" -> "PLACED"
+        "CONFIRMED" -> "CONFIRMED"
         "PARTIAL", "PICKING", "READY_TO_PICK", "IN_PROGRESS", "PREPARING" -> "PREPARING"
         "ON_HOLD", "HOLD", "HELD" -> "PLACED"
         "DISPATCHED", "FULFILLED", "DONE", "COMPLETE", "FULFIL" -> "COMPLETED"

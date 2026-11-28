@@ -351,20 +351,20 @@ struct BusinessAppStateSpecsTests {
     }
 
     @Test func directoryBucketsCarryTheVerticalAndTheUnifiedAccent() {
-        #expect(businessDirectoryBucketFor("RETAIL_STORE").vertical == .retail)
-        #expect(businessDirectoryBucketFor("CONSUMER_SERVICE").vertical == .services)
-        #expect(businessDirectoryBucketFor("OWN_BUSINESS_CAMPAIGN").vertical == .marketing)
-        #expect(businessDirectoryBucketFor("DISTRIBUTION_DEALERSHIP").vertical == .distribution)
-        #expect(businessDirectoryBucketFor("MADE_TO_ORDER").vertical == .mfg)
-        #expect(businessDirectoryBucketFor("RESTAURANT_FOOD").vertical == .rst)
-        #expect(businessDirectoryBucketFor("TRADING_WHOLESALE").vertical == .trading)
+        #expect(businessDirectoryBucketFor("RETAIL_STORE").verticalId == "retail")
+        #expect(businessDirectoryBucketFor("CONSUMER_SERVICE").verticalId == "service")
+        #expect(businessDirectoryBucketFor("OWN_BUSINESS_CAMPAIGN").verticalId == "marketing")
+        #expect(businessDirectoryBucketFor("DISTRIBUTION_DEALERSHIP").verticalId == "distribution")
+        #expect(businessDirectoryBucketFor("MADE_TO_ORDER").verticalId == "manufacturing")
+        #expect(businessDirectoryBucketFor("RESTAURANT_FOOD").verticalId == "food")
+        #expect(businessDirectoryBucketFor("TRADING_WHOLESALE").verticalId == "trading")
 
         // Every bucket renders with the same emerald accent, regardless of vertical.
         for code in [
             "RETAIL_STORE", "TRADING_WHOLESALE", "RESTAURANT_FOOD", "CONSUMER_SERVICE",
             "MADE_TO_ORDER", "OWN_BUSINESS_CAMPAIGN", "DISTRIBUTION_DEALERSHIP",
         ] {
-            #expect(businessDirectoryBucketFor(code).accent == .emerald)
+            #expect(businessDirectoryBucketFor(code).accent == MomentSwitcherTokens.accent)
         }
     }
 

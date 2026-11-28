@@ -52,6 +52,10 @@ enum class OperatingBrowserKind {
     Materials,
     /** Consumer Service catalogue picker (`SVC-SHEET · Services browser`). */
     Services,
+    /** DST-SHEET Batch FEFO (`5:8568`). */
+    Batch,
+    /** DST-SHEET Open orders (`36:15726`). */
+    OpenOrders,
 }
 
 data class OperatingBrowserItem(
@@ -65,6 +69,8 @@ data class OperatingBrowserItem(
     val unitPrice: String? = null,
     val masterKind: String? = null,
     val code: String? = null,
+    val party: String? = null,
+    val onHand: String? = null,
 )
 
 /** Selection handed from Parts/Materials browser into an open or soon-to-open capture. */
@@ -75,6 +81,8 @@ data class OperatingBrowserSelection(
     val unitPrice: String? = null,
     val masterKind: String? = null,
     val code: String? = null,
+    val party: String? = null,
+    val onHand: String? = null,
     val browserKind: OperatingBrowserKind,
     /** Quick Add mode to open when no capture is already mounted. */
     val captureHint: String,
@@ -90,6 +98,8 @@ fun OperatingBrowserItem.toSelection(
     unitPrice = unitPrice,
     masterKind = masterKind,
     code = code,
+    party = party,
+    onHand = onHand,
     browserKind = browserKind,
     captureHint = captureHintForBrowser(browserKind, subtype),
 )
@@ -97,8 +107,10 @@ fun OperatingBrowserItem.toSelection(
 fun captureHintForBrowser(kind: OperatingBrowserKind, subtype: String?): String = when (kind) {
     OperatingBrowserKind.Materials -> "PURCHASE"
     OperatingBrowserKind.Services -> "SERVICE"
+    OperatingBrowserKind.Batch -> "STOCK"
+    OperatingBrowserKind.OpenOrders -> "SALE"
     OperatingBrowserKind.Parts -> when (subtype) {
-        "TRADING_WHOLESALE", "DISTRIBUTION_DEALERSHIP" -> "SALE"
+        "TRADING_WHOLESALE", "DISTRIBUTION_DEALERSHIP", "RETAIL_STORE" -> "SALE"
         else -> "ORDER"
     }
 }
@@ -123,12 +135,26 @@ fun OperatingPartsBrowserSheet(
     val distSku = kind == OperatingBrowserKind.Parts &&
         (model.subtype.equals("DISTRIBUTION_DEALERSHIP", ignoreCase = true) ||
             OperatingChromeState.distributionChrome)
-    val categories = when {
-        distSku -> DistributionMasterCopy.skuCategories
-        kind == OperatingBrowserKind.Parts -> listOf("Raw", "WIP", "Jobs", "Consumables", "Spares")
-        kind == OperatingBrowserKind.Materials -> listOf("Raw", "Consumables", "Finished", "Packing", "Spares")
-        // Service catalogue uses [ServiceServicesBrowserSheet]; keep exhaustive.
-        else -> listOf("Hair", "Skin", "Spa", "Wellness", "Nails")
+    val retailSku = kind == OperatingBrowserKind.Parts &&
+        (model.subtype.equals("RETAIL_STORE", ignoreCase = true) ||
+            OperatingChromeState.retailChrome)
+    // MKT Client Services browser (`5:33019`) — CLIENT_CAMPAIGN only; other verticals unchanged.
+    val mktClientServices = kind == OperatingBrowserKind.Services &&
+        ClientMarketingHub.isClient(model.subtype)
+    val categories = when (kind) {
+        OperatingBrowserKind.Batch -> listOf("All", "Expiring", "Godown", "Route")
+        OperatingBrowserKind.OpenOrders -> listOf("All", "Customer", "Supplier")
+        OperatingBrowserKind.Parts -> when {
+            distSku -> listOf("All") + DistributionMasterCopy.skuCategories
+            retailSku -> listOf("All", "Grocery", "FMCG", "Apparel", "Electronics", "Other")
+            else -> listOf("All", "Raw", "WIP", "Jobs", "Consumables", "Spares")
+        }
+        OperatingBrowserKind.Materials -> listOf("All", "Raw", "Consumables", "Finished", "Packing", "Spares")
+        OperatingBrowserKind.Services -> if (mktClientServices) {
+            listOf("All", "Retainer", "Project", "Content", "Media", "Strategy")
+        } else {
+            listOf("All", "Hair", "Skin", "Spa", "Wellness", "Nails")
+        }
     }
     var query by remember { mutableStateOf("") }
     var selectedCat by remember(categories) { mutableStateOf(categories.first()) }
@@ -139,42 +165,66 @@ fun OperatingPartsBrowserSheet(
         val matchesQuery = q.isEmpty() ||
             item.name.contains(q, ignoreCase = true) ||
             item.meta.contains(q, ignoreCase = true)
-        val hasSelectedCat = items.any { it.category.equals(selectedCat, true) }
-        val matchesCat = !hasSelectedCat ||
+        val matchesCat = selectedCat.equals("All", true) ||
             selectedCat == categories.first() ||
             item.category.equals(selectedCat, ignoreCase = true)
         matchesQuery && matchesCat
     }
 
-    val title = when {
-        distSku -> DistributionMasterCopy.SKU_BROWSER_TITLE
-        kind == OperatingBrowserKind.Parts -> "Parts & products"
-        kind == OperatingBrowserKind.Materials -> "Materials"
-        else -> "Services"
+    val title = when (kind) {
+        OperatingBrowserKind.Batch -> "Batch · FEFO"
+        OperatingBrowserKind.OpenOrders -> "Open orders"
+        OperatingBrowserKind.Parts -> when {
+            distSku -> DistributionMasterCopy.SKU_BROWSER_TITLE
+            retailSku -> "Item browser"
+            else -> "Parts & products"
+        }
+        OperatingBrowserKind.Materials -> "Materials"
+        OperatingBrowserKind.Services -> "Services"
     }
-    val hint = when {
-        distSku -> DistributionMasterCopy.SKU_BROWSER_HINT
-        kind == OperatingBrowserKind.Parts -> "Tap Add · qty\nper quote / job line"
-        kind == OperatingBrowserKind.Materials -> contextLabel ?: "Job materials + on-hand"
-        else -> "Tap Add · service or package"
+    val hint = when (kind) {
+        OperatingBrowserKind.Batch -> "FEFO · earliest expiry first\nSelect writes back to the line"
+        OperatingBrowserKind.OpenOrders -> "Open ORDER events only\nSelect prefills party + amount"
+        OperatingBrowserKind.Parts -> when {
+            distSku -> DistributionMasterCopy.SKU_BROWSER_HINT
+            retailSku -> "Tap Add · qty on the sale / stock line"
+            else -> "Tap Add · qty\nper quote / job line"
+        }
+        OperatingBrowserKind.Materials -> contextLabel ?: "Job materials + on-hand"
+        OperatingBrowserKind.Services -> if (mktClientServices) "Tap Add · qty per line" else "Tap Add · service or package"
     }
-    val searchPlaceholder = when {
-        distSku -> DistributionMasterCopy.SKU_BROWSER_SEARCH
-        kind == OperatingBrowserKind.Parts -> "Search part, drawing or HSN"
-        kind == OperatingBrowserKind.Materials -> "Search material or HSN"
-        else -> "Search service, package or SAC"
+    val searchPlaceholder = when (kind) {
+        OperatingBrowserKind.Batch -> "Search batch, SKU or location"
+        OperatingBrowserKind.OpenOrders -> "Search order no. or party"
+        OperatingBrowserKind.Parts -> when {
+            distSku -> DistributionMasterCopy.SKU_BROWSER_SEARCH
+            retailSku -> "Search item, barcode or HSN"
+            else -> "Search part, drawing or HSN"
+        }
+        OperatingBrowserKind.Materials -> "Search material or HSN"
+        OperatingBrowserKind.Services -> if (mktClientServices) "Search service or SAC" else "Search service, package or SAC"
     }
-    val createLabel = when {
-        distSku -> DistributionMasterCopy.SKU_BROWSER_CREATE
-        kind == OperatingBrowserKind.Parts -> "+ New part / SKU"
-        kind == OperatingBrowserKind.Materials -> "+ New BOM"
-        else -> "+ New service"
+    val createLabel = when (kind) {
+        OperatingBrowserKind.Batch -> "Batches from receipts"
+        OperatingBrowserKind.OpenOrders -> "+ New order"
+        OperatingBrowserKind.Parts -> when {
+            distSku -> DistributionMasterCopy.SKU_BROWSER_CREATE
+            retailSku -> "+ New item / SKU"
+            else -> "+ New part / SKU"
+        }
+        OperatingBrowserKind.Materials -> "+ New BOM"
+        OperatingBrowserKind.Services -> "+ New service"
     }
-    val createHint = when {
-        distSku -> DistributionMasterCopy.SKU_BROWSER_CREATE_HINT
-        kind == OperatingBrowserKind.Parts -> "Name · HSN · GST · UOM"
-        kind == OperatingBrowserKind.Materials -> "Components · qty · scrap %"
-        else -> "Name · SAC · GST · duration"
+    val createHint = when (kind) {
+        OperatingBrowserKind.Batch -> "Honest FEFO · no invented expiry"
+        OperatingBrowserKind.OpenOrders -> "Opens Sale / Purchase capture"
+        OperatingBrowserKind.Parts -> when {
+            distSku -> DistributionMasterCopy.SKU_BROWSER_CREATE_HINT
+            retailSku -> "Name · barcode · GST · UOM"
+            else -> "Name · HSN · GST · UOM"
+        }
+        OperatingBrowserKind.Materials -> "Components · qty · scrap %"
+        OperatingBrowserKind.Services -> if (mktClientServices) "Name · SAC · GST · rate" else "Name · SAC · GST · duration"
     }
 
     val sheetShape = RoundedCornerShape(16.dp)
@@ -382,11 +432,65 @@ internal fun browserItemsFromProjection(
     model: OperatingProjectionDto,
     kind: OperatingBrowserKind,
 ): List<OperatingBrowserItem> {
+    when (kind) {
+        OperatingBrowserKind.OpenOrders -> {
+            return model.activity.mapNotNull { row ->
+                if (row.eventType != "ORDER") return@mapNotNull null
+                if (row.status.equals("COMPLETED", true) || row.status.equals("CANCELLED", true)) {
+                    return@mapNotNull null
+                }
+                val side = if (row.orderSide == "PURCHASE") "Supplier" else "Customer"
+                val meta = listOfNotNull(
+                    side,
+                    row.counterpartyName?.takeIf { it.isNotBlank() },
+                    row.status?.takeIf { it.isNotBlank() } ?: "Open",
+                    row.occurredAt.take(10).takeIf { it.isNotBlank() },
+                ).joinToString(" · ")
+                val amount = row.estimatedAmount ?: row.amount
+                OperatingBrowserItem(
+                    id = row.id,
+                    name = row.title,
+                    meta = meta.ifBlank { "Open order" },
+                    priceLabel = amount?.takeIf { it.isNotBlank() }?.let { if (it.startsWith("₹")) it else "₹$it" },
+                    category = side,
+                    unit = row.unit,
+                    unitPrice = amount,
+                    party = row.counterpartyName,
+                    onHand = row.quantity,
+                )
+            }
+        }
+        OperatingBrowserKind.Batch -> {
+            return model.masters.orEmpty()
+                .filter { it.kind.equals("BATCH", true) }
+                .map { master ->
+                    val code = master.code?.takeIf { it.isNotBlank() }
+                    val meta = listOfNotNull(
+                        code?.let { "Batch $it" } ?: "Batch",
+                        "expiry Unavailable",
+                        master.unit?.takeIf { it.isNotBlank() },
+                        master.category?.takeIf { it.isNotBlank() } ?: "Godown",
+                    ).joinToString(" · ")
+                    OperatingBrowserItem(
+                        id = master.id,
+                        name = master.name.ifBlank { "Unnamed batch" },
+                        meta = meta,
+                        priceLabel = null,
+                        category = master.category?.takeIf { it.isNotBlank() } ?: "Godown",
+                        unit = master.unit,
+                        masterKind = master.kind,
+                        code = master.code,
+                    )
+                }
+        }
+        else -> Unit
+    }
     val masters = model.masters.orEmpty()
     val kinds = when (kind) {
         OperatingBrowserKind.Parts -> setOf("SKU", "PRODUCT", "BATCH", "PART", "BOM")
         OperatingBrowserKind.Materials -> setOf("SKU", "PRODUCT", "BATCH", "MATERIAL", "RAW")
         OperatingBrowserKind.Services -> setOf("PRODUCT", "ITEM", "SERVICE", "PACKAGE", "CONSUMABLE")
+        else -> emptySet()
     }
     return masters
         .filter { it.kind?.uppercase() in kinds || it.kind.isNullOrBlank() }
@@ -402,7 +506,8 @@ private fun OperatingMasterDto.toBrowserItem(): OperatingBrowserItem {
         name.contains("consum", true) -> "Consumables"
         else -> "Raw"
     }
-    val rawPrice = listOfNotNull(sellPrice, purchasePrice, mrp)
+    // Prefer sell for catalogue display; purchase/MRP are fallbacks when sell is unset.
+    val rawPrice = listOfNotNull(sellPrice, mrp, purchasePrice)
         .firstOrNull { !it.isNullOrBlank() }
         ?.removePrefix("₹")
         ?.trim()

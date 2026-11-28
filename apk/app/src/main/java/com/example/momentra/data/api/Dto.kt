@@ -1302,6 +1302,7 @@ data class OperatingActivityLineDto(
     val unit: String? = null,
     val unitPrice: String? = null,
     val masterId: String? = null,
+    val tracked: Boolean? = null,
 )
 
 data class OperatingActivityDto(
@@ -1323,8 +1324,15 @@ data class OperatingActivityDto(
     val estimatedAmount: String? = null,
     /** Restaurant floor table on ORDER / SALE activity rows. */
     val tableNumber: String? = null,
+    /** Canonical floor table name (tableNumber is an input alias). */
+    val tableName: String? = null,
     /** Restaurant covers / party size. */
     val covers: String? = null,
+    val kotId: String? = null,
+    val kotAction: String? = null,
+    val platformOrderId: String? = null,
+    val packaging: String? = null,
+    val serviceCharge: String? = null,
     /** Kitchen station (ORDER) or stock location. */
     val locationName: String? = null,
     /** Client ticket key (e.g. KOT-442). */
@@ -1334,6 +1342,28 @@ data class OperatingActivityDto(
     val subtitle: String? = null,
     /** ORDER / SALE lines for Bill-from-KOT and Fire/Reprint. */
     val lines: List<OperatingActivityLineDto>? = null,
+    val holdStatus: String? = null,
+    val productionStatus: String? = null,
+    val quotationStatus: String? = null,
+    val bomLines: List<OperatingConsumptionLineBody>? = null,
+    /** Retail park-bill: PARKED | CHARGED | VOIDED. */
+    val parkedBillStatus: String? = null,
+    val entryMode: String? = null,
+    val paymentState: String? = null,
+    val staffName: String? = null,
+    val staffMasterId: String? = null,
+    val roomName: String? = null,
+    val roomMasterId: String? = null,
+    /** Row version — Manufacturing edits / voids send it back as `expectedVersion` (409 on mismatch). */
+    val version: Int? = null,
+    /** Manufacturing P1 lifecycle facts (read-only; EXPIRED is derived at read time). */
+    val quoteValidUntil: String? = null,
+    val supersededByEventId: String? = null,
+    val supersedesQuotationId: String? = null,
+    val orderStatus: String? = null,
+    val jobStatus: String? = null,
+    val batchNumber: String? = null,
+    val autoOpened: Boolean? = null,
 )
 
 data class OperatingLifeDto(
@@ -1446,6 +1476,10 @@ data class OperatingProjectionDto(
     val marketing: MarketingInsightDto? = null,
     /** Quantified tiles for the six Pulse surfaces, one group per surface. */
     val pulseMetrics: List<OperatingPulseMetricGroupDto>? = null,
+    /** Manufacturing P1 block (quotes, stock, low stock, warehouses, shortages, costing). */
+    val manufacturing: ManufacturingProjectionDto? = null,
+    /** Consumer Services P1 block (IST schedule, slot grid, staff, low stock, packages, clients). */
+    val consumerService: ConsumerP1ProjectionDto? = null,
 )
 
 data class OperatingPulseMetricGroupDto(
@@ -1496,6 +1530,10 @@ data class WidgetSourcesDto(
     val coverage: String = "UNAVAILABLE",
     val reconciledTotal: Any? = null,
     val sources: List<WidgetSourceRowDto> = emptyList(),
+    /** Manufacturing P1 drill-down extras (L01 / L04 / P02 / P04 / M03 / M04). */
+    val manufacturing: ManufacturingWidgetDetailDto? = null,
+    /** Consumer Services P1 drill-down extras (L01 / L04 / M02 / M03 / M04 / P02 / ME03). */
+    val consumer: ConsumerWidgetDetailDto? = null,
 )
 
 data class WidgetSourceRowDto(
@@ -1505,6 +1543,12 @@ data class WidgetSourceRowDto(
     val amount: String? = null,
     val occurredAt: String = "",
     val ledgerStatus: String? = null,
+    /** MKT-ATTRIBUTION (Own): attributed sales figure on a RESULT / PROGRESS row (observational). */
+    val attributedSales: String? = null,
+    /** Result metric code (`ORDERS`, `LEADS`, …) when the source row carries one. */
+    val metricCode: String? = null,
+    /** True for observed / attributed outcomes that are never booked revenue. */
+    val observational: Boolean? = null,
 )
 
 data class OperatingMasterDto(
@@ -1543,6 +1587,8 @@ data class OperatingMasterDto(
     /** Retail catalogue taxonomy from operating_master.payload (not UOM dimension). */
     val category: String? = null,
     val subcategory: String? = null,
+    /** Full operating_master.payload — DST party / location / SKU extras live here. */
+    val payload: Map<String, @JvmSuppressWildcards Any?>? = null,
 )
 
 data class GstPositionSourceDto(
@@ -1580,6 +1626,14 @@ data class OperatingLineBody(
     val discount: String? = null,
     val taxMode: String? = null,
     val gstRate: String? = null,
+    /** Itemized tracked SKU — server fulfils and posts one linked stock reduction. */
+    val tracked: Boolean? = null,
+    /** Manufacturing P1 batch on a sale / delivery line. */
+    val batchNumber: String? = null,
+    val batchMasterId: String? = null,
+    /** Consumer Services P1: SERVICE (default) or RETAIL add-on; retail lines name their stock master. */
+    val lineKind: String? = null,
+    val itemMasterId: String? = null,
 )
 
 data class HsnLookupResultDto(
@@ -1624,6 +1678,8 @@ data class OperatingMasterBody(
     val parentMasterId: String? = null,
     /** Arbitrary JSON — retail uses category / subcategory. */
     val payload: Map<String, @JvmSuppressWildcards Any?>? = null,
+    /** ACTIVE · INACTIVE — DST master forms carry a Status chip. */
+    val status: String? = null,
 )
 
 /** PATCH body for a master: every field optional plus the optimistic version. */
@@ -1689,6 +1745,8 @@ data class OperatingPriceListDto(
     val status: String? = null,
     val version: Int = 1,
     val lines: List<OperatingPriceListLineDto> = emptyList(),
+    /** Marketing Rate Card extras (`rateCard: true`, rate, rateUnit, …) — no migration. */
+    val payload: Map<String, @JvmSuppressWildcards Any?>? = null,
 )
 
 data class OperatingPriceListBody(
@@ -1704,6 +1762,8 @@ data class OperatingPriceListBody(
     val warehouseMasterId: String? = null,
     val minOrder: String? = null,
     val lines: List<OperatingPriceListLineBody>? = null,
+    /** Marketing Rate Card extras — see `MARKETING_MASTER_PAYLOAD_KEYS.PRICE_LIST`. */
+    val payload: Map<String, @JvmSuppressWildcards Any?>? = null,
 )
 
 data class OperatingPriceListUpdateBody(
@@ -1732,6 +1792,9 @@ data class OperatingDocumentLineDto(
     val gstRate: String? = null,
     val masterId: String? = null,
     val masterName: String? = null,
+    val batchNumber: String? = null,
+    val lineKind: String? = null,
+    val sacCode: String? = null,
 )
 
 data class OperatingDocumentPartyDto(
@@ -1765,6 +1828,61 @@ data class OperatingDocumentDto(
     val grandTotal: String? = null,
     val notes: String? = null,
     val reprint: Boolean = true,
+    /** Server totals block (`totals.grandTotal` …); top-level fields stay for older payloads. */
+    val totals: OperatingDocumentTotalsDto? = null,
+    /** JOB_CARD reprint payload (same job/work-order number). */
+    val jobCard: OperatingDocumentJobCardDto? = null,
+    /** KOT reprint payload — same kotId, reprint = true, never a new order. */
+    val kot: OperatingDocumentKotDto? = null,
+    /** CHALLAN reprint metadata (itemized Manufacturing DELIVERY only). */
+    val challan: OperatingDocumentChallanDto? = null,
+    /** Consumer Services P1 invoice extras (SVC-YYYY-0001, SAC, deposit / tip / discount / split). */
+    val serviceInvoice: ConsumerServiceInvoiceDto? = null,
+)
+
+data class OperatingDocumentJobCardDto(
+    val jobOrWorkOrderId: String? = null,
+    val productName: String? = null,
+    val produced: String? = null,
+    val accepted: String? = null,
+    val rejected: String? = null,
+    val productionStatus: String? = null,
+    val batchNumber: String? = null,
+)
+
+data class OperatingDocumentKotDto(
+    val kotId: String? = null,
+    val tableName: String? = null,
+    val covers: String? = null,
+    val platformOrderId: String? = null,
+    val packaging: String? = null,
+    val kotAction: String? = null,
+    val heldLines: List<OperatingKotHeldLineBody>? = null,
+)
+
+data class OperatingKotHeldLineBody(
+    val itemName: String,
+    val quantity: String? = null,
+    val unit: String? = null,
+    val note: String? = null,
+    val station: String? = null,
+    val held: Boolean? = null,
+)
+
+data class OperatingConsumptionLineBody(
+    val itemName: String,
+    val quantity: String? = null,
+    val unit: String? = null,
+    /** Manufacturing P1: material / consumable master the line draws from. */
+    val masterId: String? = null,
+    val unitCost: String? = null,
+)
+
+data class OperatingDocumentTotalsDto(
+    val subTotal: String? = null,
+    val discount: String? = null,
+    val tax: String? = null,
+    val grandTotal: String? = null,
 )
 
 data class OperatingMasterListDto(
@@ -1836,11 +1954,99 @@ data class OperatingContractBody(
     val transferToMasterId: String? = null,
     val transferFromName: String? = null,
     val transferToName: String? = null,
+    val stockDisposition: String? = null,
+    val consumptionLines: List<OperatingConsumptionLineBody>? = null,
+    val bomLines: List<OperatingConsumptionLineBody>? = null,
     val locationName: String? = null,
-    /** Restaurant floor table label on SALE / ORDER. */
+    /** Restaurant floor table label on SALE / ORDER. tableNumber aliases tableName. */
+    val tableName: String? = null,
     val tableNumber: String? = null,
     /** Restaurant covers / party size. */
     val covers: String? = null,
+    val kotId: String? = null,
+    val kotAction: String? = null,
+    val heldLines: List<OperatingKotHeldLineBody>? = null,
+    val platformOrderId: String? = null,
+    val packaging: String? = null,
+    val serviceCharge: String? = null,
+    /** DST-QA-03/04/05 — CASH · UPI · BANK · CHEQUE · CARD · OTHER. */
+    val paymentMethod: String? = null,
+    /** UTR / cheque number; the server requires it for UPI and CHEQUE. */
+    val paymentReference: String? = null,
+    /** DST-QA-05 Detailed expense. */
+    val expenseSubcategory: String? = null,
+    val purpose: String? = null,
+    /** DST-QA-08 — MONTH · QUARTER. */
+    val budgetPeriodKind: String? = null,
+    // Marketing Client quick adds (v5.1 QA-01…QA-10) — CLIENT_CAMPAIGN only; null elsewhere.
+    val updateType: String? = null,
+    val severity: String? = null,
+    val assigneeName: String? = null,
+    val activityType: String? = null,
+    val milestone: String? = null,
+    val ownerName: String? = null,
+    val percentComplete: Double? = null,
+    val proofRequired: Boolean? = null,
+    val asOf: String? = null,
+    val attributionWindow: String? = null,
+    val attributionModel: String? = null,
+    val metricRows: List<OperatingMetricRowBody>? = null,
+    val invoiceNumber: String? = null,
+    val invoiceDate: String? = null,
+    val tdsAmount: String? = null,
+    val decisionAction: String? = null,
+    val delegateTo: String? = null,
+    val decideBy: String? = null,
+    val channelMoves: List<OperatingChannelMoveBody>? = null,
+    /** Retail park-bill: PARKED | CHARGED | VOIDED. */
+    val parkedBillStatus: String? = null,
+    val billNumber: String? = null,
+    val receiptNumber: String? = null,
+    /** Consumer Services room / chair on a booking or staff/room transfer. */
+    val roomName: String? = null,
+    val roomMasterId: String? = null,
+    val staffMasterId: String? = null,
+    /** Deposit already sitting on a parent booking, applied at Finalize Charge. */
+    val advanceApplied: Boolean? = null,
+    /** Consumer Services booking / hold end (full ISO); start is the event `occurredAt`. */
+    val endsAt: String? = null,
+    /** Manufacturing P1: quote validity (YYYY-MM-DD) and the open quote a new quote / order replaces. */
+    val quoteValidUntil: String? = null,
+    val supersedesQuotationId: String? = null,
+    /** Manufacturing P1: product / location / batch identity on production, sale and delivery. */
+    val productMasterId: String? = null,
+    val locationMasterId: String? = null,
+    val batchNumber: String? = null,
+    val batchMasterId: String? = null,
+    /** Consumer Services P1 (JSON contract, no migration): service link, hold expiry, tip / discount / split. */
+    val serviceMasterId: String? = null,
+    val holdExpiresAt: String? = null,
+    val tipAmount: String? = null,
+    val billDiscountAmount: String? = null,
+    val splitPayments: List<ConsumerSplitPaymentBody>? = null,
+    val packageGrant: ConsumerPackageGrantBody? = null,
+    val packageRedemption: ConsumerPackageRedemptionBody? = null,
+    val customerCreditApplied: String? = null,
+    /** Cancel / no-show fee and what happens to the deposit (FORFEIT · REFUND · CREDIT). */
+    val cancellationFee: String? = null,
+    val noShowFee: String? = null,
+    val depositDisposition: String? = null,
+    /** RETURN refund: CASH_REFUND or CUSTOMER_CREDIT. */
+    val refundDisposition: String? = null,
+    val sacCode: String? = null,
+)
+
+/** QA-10 multi-metric row — unit is locked to the metric server-side. */
+data class OperatingMetricRowBody(
+    val metricCode: String,
+    val value: String,
+    val unit: String,
+)
+
+/** Budget transfer line — signed amount; a transfer's moves net to zero. */
+data class OperatingChannelMoveBody(
+    val channelName: String,
+    val amount: String,
 )
 
 data class RecordOperatingEventBody(
@@ -1876,6 +2082,10 @@ data class RecordOperatingEventBody(
     val periodStart: String? = null,
     val periodEnd: String? = null,
     val supersedesEventId: String? = null,
+    /** QA-02 proof / publishing link (C · proof required). */
+    val evidenceUrl: String? = null,
+    /** Manufacturing PATCH only: the row version the operator opened (409 VERSION_CONFLICT when stale). */
+    val expectedVersion: Int? = null,
 )
 
 data class MarketingInsightDto(
@@ -3381,6 +3591,8 @@ data class CompanyMemberDto(
     @SerializedName("membershipType") val membershipType: String,
     val status: String = "ACTIVE",
     @SerializedName("displayName") val displayName: String? = null,
+    /** Caller's own membership (backend CM-18); null on older servers. */
+    @SerializedName("isSelf") val isSelf: Boolean? = null,
 )
 
 data class AddCompanyMemberBody(

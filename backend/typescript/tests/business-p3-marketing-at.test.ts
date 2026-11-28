@@ -23,6 +23,15 @@ import {
 import { budgetUsePercent, assertNoDoubleRevenue } from '../src/modules/business/finance-bridge';
 import { MARKETING_WIDGET_IDS, coverageMatrix } from '../src/modules/business/operating-widget-catalog';
 import { projectWidgetsFromProjection } from '../src/modules/business/operating-widget-service';
+import {
+  MARKETING_MASTER_PAYLOAD_KEYS,
+  createOperatingMasterSchema,
+  createPriceListSchema,
+  pickMarketingMasterPayload,
+  priceListToRateCard,
+  rateCardToPriceList,
+  type MarketingRateCard,
+} from '../src/modules/business/operating-masters';
 
 const blank = {
   reportingMode: null as 'INCREMENTAL' | 'CUMULATIVE' | null,
@@ -86,7 +95,7 @@ describe('Marketing v5.1 AT-01–AT-25', () => {
     assert.equal(own.has('COLLECTION'), false);
   });
 
-  it('Own hub: 8 core write tiles + chrome support/utilities; tagline; AN-P01', () => {
+  it('Own hub: 7 core write tiles + Issue→UPDATE support/utilities; tagline; AN-P01', () => {
     const view = projectOperatingMoment({
       familyCode: 'MARKETING_CAMPAIGNS',
       prefs: prefs('OWN_BUSINESS_CAMPAIGN'),
@@ -105,19 +114,26 @@ describe('Marketing v5.1 AT-01–AT-25', () => {
       ],
     });
 
+    // Write catalog still includes UPDATE (Issue mapsTo); hub Core shows Figma 7 tiles.
     assert.equal(view.quickAdds.length, 8);
-    const coreCodes = view.quickAdds.map((q) => q.code);
+    const writeCodes = view.quickAdds.map((q) => q.code);
     for (const code of ['ACTIVITY', 'PROGRESS', 'SPEND', 'PAYMENT', 'REVISION', 'APPROVAL', 'UPDATE', 'RESULT']) {
-      assert.ok(coreCodes.includes(code), `missing core ${code}`);
+      assert.ok(writeCodes.includes(code), `missing write ${code}`);
     }
-    assert.equal(coreCodes.includes('INVOICE'), false);
-    assert.equal(coreCodes.includes('COLLECTION'), false);
+    assert.equal(writeCodes.includes('INVOICE'), false);
+    assert.equal(writeCodes.includes('COLLECTION'), false);
 
     assert.equal(view.tagline, 'Plan. Launch. Measure.');
     assert.ok(view.quickAddHub);
     const groups = Object.fromEntries(view.quickAddHub!.groups.map((g) => [g.id, g]));
-    assert.equal(groups.CORE?.tiles.length, 8);
+    assert.equal(groups.CORE?.tiles.length, 7);
+    const hubCore = new Set(groups.CORE?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['ACTIVITY', 'PROGRESS', 'SPEND', 'PAYMENT', 'REVISION', 'RESULT', 'APPROVAL']) {
+      assert.ok(hubCore.has(code), `missing hub core ${code}`);
+    }
+    assert.equal(hubCore.has('UPDATE'), false);
     assert.equal(groups.CORE?.tiles.find((t) => t.code === 'ACTIVITY')?.subtitle, 'Task · brief · due');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'REVISION')?.label, 'Budget');
     assert.equal(groups.CORE?.tiles.find((t) => t.code === 'REVISION')?.subtitle, 'Versioned revise');
 
     const supportCodes = new Set(groups.SUPPORT?.tiles.map((t) => t.code) ?? []);
@@ -130,7 +146,9 @@ describe('Marketing v5.1 AT-01–AT-25', () => {
     const utilCodes = new Set(groups.UTILITIES?.tiles.map((t) => t.code) ?? []);
     assert.ok(utilCodes.has('HOLD'));
     assert.ok(utilCodes.has('TRANSFER'));
-    assert.equal(groups.UTILITIES?.tiles.every((t) => t.chromeOnly === true && t.kind === 'NAV'), true);
+    assert.equal(utilCodes.has('REPRINT'), false);
+    // Approved Own defaults: Hold / Transfer are real writes (Hold blocks Spend only).
+    assert.equal(groups.UTILITIES?.tiles.every((t) => t.chromeOnly === false && t.kind === 'WRITE'), true);
 
     const moneyMoving = view.boards.life.find((s) => s.code === 'L3');
     const moneyHistory = view.boards.memory.find((s) => s.code === 'ME2');
@@ -158,7 +176,7 @@ describe('Marketing v5.1 AT-01–AT-25', () => {
     assert.equal(targetWidget?.widgetId, 'P01');
   });
 
-  it('Client projection has no Own hub chrome and no Own tagline', () => {
+  it('Client hub: 9 core writes incl Invoice/Collection + support/utilities; tagline', () => {
     const view = projectOperatingMoment({
       familyCode: 'MARKETING_CAMPAIGNS',
       prefs: prefs('CLIENT_CAMPAIGN'),
@@ -166,8 +184,48 @@ describe('Marketing v5.1 AT-01–AT-25', () => {
       events: [],
     });
     assert.equal(view.quickAdds.length, 10);
-    assert.equal(view.quickAddHub, null);
-    assert.equal(view.tagline, null);
+    assert.equal(view.tagline, 'Plan. Launch. Measure.');
+    assert.ok(view.quickAddHub);
+    const groups = Object.fromEntries(view.quickAddHub!.groups.map((g) => [g.id, g]));
+    assert.equal(groups.CORE?.tiles.length, 9);
+    const coreCodes = new Set(groups.CORE?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['ACTIVITY', 'PROGRESS', 'SPEND', 'PAYMENT', 'INVOICE', 'COLLECTION', 'REVISION', 'RESULT', 'APPROVAL']) {
+      assert.ok(coreCodes.has(code), `missing core ${code}`);
+    }
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'INVOICE')?.subtitle, 'Client bill · GST');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'COLLECTION')?.subtitle, 'Allocate open AR');
+
+    const supportCodes = new Set(groups.SUPPORT?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['CLIENTS_VENDORS', 'SERVICES_RATE_CARD', 'CHANNELS_TEAMS', 'INVITE_QR', 'ISSUE']) {
+      assert.ok(supportCodes.has(code), `missing support ${code}`);
+    }
+    assert.equal(groups.SUPPORT?.tiles.find((t) => t.code === 'ISSUE')?.mapsTo, 'UPDATE');
+
+    const utilCodes = new Set(groups.UTILITIES?.tiles.map((t) => t.code) ?? []);
+    assert.ok(utilCodes.has('HOLD'));
+    assert.ok(utilCodes.has('TRANSFER'));
+    assert.ok(utilCodes.has('REPRINT'));
+    // Approved: Client utilities are real actions (Own stays chrome-only).
+    assert.equal(groups.UTILITIES?.tiles.every((t) => t.chromeOnly === false), true);
+    const util = Object.fromEntries((groups.UTILITIES?.tiles ?? []).map((t) => [t.code, t]));
+    assert.deepEqual([util.HOLD?.kind, util.HOLD?.mapsTo], ['WRITE', 'UPDATE']);
+    assert.deepEqual([util.TRANSFER?.kind, util.TRANSFER?.mapsTo], ['WRITE', 'REVISION']);
+    assert.deepEqual([util.REPRINT?.kind, util.REPRINT?.mapsTo], ['NAV', 'INVOICE']);
+  });
+
+  it('Own hub utilities are real Hold / Transfer writes (no Reprint)', () => {
+    const view = projectOperatingMoment({
+      familyCode: 'MARKETING_CAMPAIGNS',
+      prefs: prefs('OWN_BUSINESS_CAMPAIGN'),
+      role: 'OWNER_ADMIN',
+      events: [],
+    });
+    const utilities = view.quickAddHub?.groups.find((g) => g.id === 'UTILITIES');
+    assert.ok(utilities);
+    assert.deepEqual(utilities!.tiles.map((t) => [t.code, t.kind, t.chromeOnly, t.mapsTo]), [
+      ['HOLD', 'WRITE', false, 'UPDATE'],
+      ['TRANSFER', 'WRITE', false, 'REVISION'],
+    ]);
   });
 
   it('AT-03 Own attributed sales are observational — not accounting revenue', () => {
@@ -476,5 +534,64 @@ describe('Marketing v5.1 AT-01–AT-25', () => {
     const sales = bundle.widgets.find((w) => w.widgetId === 'P02')!.metrics.find((m) => m.key === 'sales');
     assert.equal(sales?.value, null);
     assert.equal(sales?.coverage, 'UNAVAILABLE');
+  });
+});
+
+describe('Marketing client masters payload + Rate Card (no migration)', () => {
+  it('PARTY / SERVICE / CHANNEL keep only the approved payload keys', () => {
+    assert.deepEqual(Object.keys(MARKETING_MASTER_PAYLOAD_KEYS).sort(), ['CHANNEL', 'PARTY', 'PRICE_LIST', 'SERVICE']);
+    const party = pickMarketingMasterPayload('PARTY', {
+      contactName: 'Riya',
+      email: 'riya@northstar.in',
+      paymentTerms: 'NET_30',
+      gstRegistration: 'REGISTERED',
+      poNumber: 'PO-77',
+      secret: 'drop me',
+    });
+    assert.deepEqual(party, {
+      contactName: 'Riya',
+      email: 'riya@northstar.in',
+      paymentTerms: 'NET_30',
+      gstRegistration: 'REGISTERED',
+      poNumber: 'PO-77',
+    });
+    const parsed = createOperatingMasterSchema.parse({ kind: 'PARTY', name: 'Northstar', payload: party });
+    assert.deepEqual(parsed.payload, party);
+    assert.deepEqual(pickMarketingMasterPayload('SERVICE', { serviceCategory: 'SEO', sacCode: '998365', x: 1 }), {
+      serviceCategory: 'SEO',
+      sacCode: '998365',
+    });
+    const channel = pickMarketingMasterPayload('CHANNEL', { platform: 'Google', primaryMetric: 'LEADS', defaultUnit: 'count' });
+    assert.equal(createOperatingMasterSchema.parse({ kind: 'CHANNEL', name: 'Search Ads', payload: channel }).kind, 'CHANNEL');
+  });
+
+  it('Rate Card round-trips through operating_price_list + payload', () => {
+    const card: MarketingRateCard = {
+      name: 'Northstar SEO retainer',
+      clientMasterId: '11111111-1111-4111-8111-111111111111',
+      serviceMasterId: '22222222-2222-4222-8222-222222222222',
+      rateUnit: 'RETAINER',
+      rate: '85000',
+      minimumFee: '25000',
+      retainerMonthly: '85000',
+      currency: 'INR',
+      billingCycle: 'MONTHLY',
+      gstRate: '18',
+      validFrom: '2026-11-01',
+      validTo: null,
+    };
+    const body = createPriceListSchema.parse(rateCardToPriceList(card, null));
+    assert.equal(body.priceUnit, 'RETAINER');
+    assert.equal(body.payload?.rateCard, true);
+    const back = priceListToRateCard({
+      name: body.name,
+      priceUnit: body.priceUnit,
+      gstRate: body.gstRate,
+      validFrom: body.validFrom,
+      validTo: body.validTo,
+      payload: body.payload,
+    });
+    assert.deepEqual(back, card);
+    assert.equal(priceListToRateCard({ name: 'Dealer list', validFrom: '2026-11-01', payload: { schemeEnabled: true } }), null);
   });
 });

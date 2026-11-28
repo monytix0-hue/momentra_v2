@@ -64,10 +64,20 @@ import com.example.momentra.ui.shell.business.appstate.BusinessAppStateAccent
 import com.example.momentra.ui.shell.business.appstate.BusinessAppStateTokens
 import com.example.momentra.ui.shell.business.distribution.DistributionActive
 import com.example.momentra.ui.shell.business.distribution.DistributionEventDraft
-import com.example.momentra.ui.shell.business.marketing.MarketingEventDraft
-import com.example.momentra.ui.shell.business.marketing.MarketingQuickAddHub
+import com.example.momentra.ui.shell.business.manufacturing.ManufacturingActive
+import com.example.momentra.ui.shell.business.manufacturing.ManufacturingEventDraft
+import com.example.momentra.ui.shell.business.mto.MadeToOrderActive
+import com.example.momentra.ui.shell.business.mto.MadeToOrderEventDraft
+import com.example.momentra.ui.shell.business.restaurant.RestaurantFoodActive
+import com.example.momentra.ui.shell.business.restaurant.RestaurantFoodEventDraft
+import com.example.momentra.ui.shell.business.retail.RetailStoreActive
+import com.example.momentra.ui.shell.business.retail.RetailStoreEventDraft
+import com.example.momentra.ui.shell.business.service.ConsumerServiceActive
+import com.example.momentra.ui.shell.business.service.ConsumerServiceEventDraft
 import com.example.momentra.ui.shell.business.trading.TradingActive
 import com.example.momentra.ui.shell.business.trading.TradingEventDraft
+import com.example.momentra.ui.shell.business.marketing.ClientMarketingQuickAddHost
+import com.example.momentra.ui.shell.business.marketing.ClientMarketingViewAllSheet
 import com.example.momentra.ui.theme.PlusJakartaSans
 import kotlinx.coroutines.launch
 
@@ -179,15 +189,31 @@ fun OperatingMomentPage(
     val typeCode = (momentTypeCode ?: model?.subtype)?.uppercase()
     val isDistribution = DistributionDealershipHub.isDistribution(typeCode)
     val isOwnMarketing = OwnMarketingHub.isOwn(typeCode)
+    val isClientMarketing = ClientMarketingHub.isClient(typeCode)
     val isTradingWholesale = isTradingWholesaleHub(typeCode, model?.familyCode)
+    val isStandardProduction = typeCode == "STANDARD_PRODUCTION"
+    val isMadeToOrder = typeCode == "MADE_TO_ORDER"
+    val isConsumerService = typeCode == "CONSUMER_SERVICE"
+    val isRetailStore = typeCode == "RETAIL_STORE"
+    val isRestaurantFood = typeCode == "RESTAURANT_FOOD"
     OperatingChromeState.distributionChrome = isDistribution && !isTradingWholesale
+    // MKT Client chrome (masters tabs / story "campaign") — CLIENT_CAMPAIGN only.
+    OperatingChromeState.marketingChrome = isClientMarketing
+    // MKT Own chrome (magenta masters / view-all, indigo story) — OWN_BUSINESS_CAMPAIGN only.
+    OperatingChromeState.ownMarketingChrome = isOwnMarketing && !isClientMarketing
+    OperatingChromeState.manufacturingStandardChrome = isStandardProduction
+    OperatingChromeState.manufacturingMtoChrome = isMadeToOrder
+    if (isClientMarketing || isOwnMarketing) OperatingChromeState.momentId = momentId
 
-    // Figma Trading / Distribution V12 — never fall through to generic WidgetBlocks.
-    if (isTradingWholesale || isDistribution) {
+    // Figma Trading / Distribution / MFG / MTO / Service / Retail / Restaurant V12 — never fall through to generic WidgetBlocks.
+    if (isTradingWholesale || isDistribution || isStandardProduction || isMadeToOrder || isConsumerService || isRetailStore || isRestaurantFood) {
         when {
             model != null && isTradingWholesale -> {
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.distributionChrome = false
+                OperatingChromeState.retailChrome = false
+                OperatingChromeState.restaurantChrome = false
+                OperatingChromeState.consumerChrome = false
                 TradingActive(
                     model = model,
                     tab = tab,
@@ -198,7 +224,11 @@ fun OperatingMomentPage(
                                 OperatingProjectionCache.invalidate(momentId)
                                 tick += 1
                             },
-                            onFailure = { error = it.message },
+                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
                         )
                     },
                     onDecide = { eventId, decision ->
@@ -219,6 +249,7 @@ fun OperatingMomentPage(
             model != null && isDistribution -> {
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.distributionChrome = true
+                OperatingChromeState.retailChrome = false
                 DistributionActive(
                     model = model,
                     tab = tab,
@@ -229,7 +260,194 @@ fun OperatingMomentPage(
                                 OperatingProjectionCache.invalidate(momentId)
                                 tick += 1
                             },
+                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
+                        )
+                    },
+                    onDecide = { eventId, decision ->
+                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
                             onFailure = { error = it.message },
+                        )
+                    },
+                    companyId = companyId,
+                    momentId = momentId,
+                    modifier = modifier,
+                )
+                return
+            }
+            model != null && isStandardProduction -> {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.distributionChrome = false
+                ManufacturingActive(
+                    model = model,
+                    tab = tab,
+                    onOpenQuickAdd = onOpenQuickAdd,
+                    onRecord = { draft: ManufacturingEventDraft ->
+                        recordTradingDraft(repo, momentId, draft).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
+                        )
+                    },
+                    onDecide = { eventId, decision ->
+                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            onFailure = { error = it.message },
+                        )
+                    },
+                    companyId = companyId,
+                    momentId = momentId,
+                    modifier = modifier,
+                )
+                return
+            }
+            model != null && isMadeToOrder -> {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.distributionChrome = false
+                MadeToOrderActive(
+                    model = model,
+                    tab = tab,
+                    onOpenQuickAdd = onOpenQuickAdd,
+                    onRecord = { draft: MadeToOrderEventDraft ->
+                        recordTradingDraft(repo, momentId, draft).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
+                        )
+                    },
+                    onDecide = { eventId, decision ->
+                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            onFailure = { error = it.message },
+                        )
+                    },
+                    companyId = companyId,
+                    momentId = momentId,
+                    modifier = modifier,
+                )
+                return
+            }
+            model != null && isConsumerService -> {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.distributionChrome = false
+                OperatingChromeState.retailChrome = false
+                OperatingChromeState.restaurantChrome = false
+                OperatingChromeState.consumerChrome = true
+                ConsumerServiceActive(
+                    model = model,
+                    tab = tab,
+                    onOpenQuickAdd = onOpenQuickAdd,
+                    onRecord = { draft: ConsumerServiceEventDraft ->
+                        recordTradingDraft(repo, momentId, draft).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            // Rethrow so ConsumerServiceQuickAddHub.submitDraft never shows a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
+                        )
+                    },
+                    onDecide = { eventId, decision ->
+                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            onFailure = { error = it.message },
+                        )
+                    },
+                    companyId = companyId,
+                    momentId = momentId,
+                    modifier = modifier,
+                )
+                return
+            }
+            model != null && isRetailStore -> {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.distributionChrome = false
+                OperatingChromeState.retailChrome = true
+                OperatingChromeState.consumerChrome = false
+                RetailStoreActive(
+                    model = model,
+                    tab = tab,
+                    onOpenQuickAdd = onOpenQuickAdd,
+                    onRecord = { draft: RetailStoreEventDraft ->
+                        recordTradingDraft(repo, momentId, draft).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            // Rethrow so RetailStoreActive.submitDraft never shows a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
+                        )
+                    },
+                    onDecide = { eventId, decision ->
+                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            onFailure = { error = it.message },
+                        )
+                    },
+                    companyId = companyId,
+                    momentId = momentId,
+                    modifier = modifier,
+                )
+                return
+            }
+            model != null && isRestaurantFood -> {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.distributionChrome = false
+                OperatingChromeState.retailChrome = false
+                OperatingChromeState.restaurantChrome = true
+                OperatingChromeState.consumerChrome = false
+                RestaurantFoodActive(
+                    model = model,
+                    tab = tab,
+                    onOpenQuickAdd = onOpenQuickAdd,
+                    onRecord = { draft: RestaurantFoodEventDraft ->
+                        recordTradingDraft(repo, momentId, draft).fold(
+                            onSuccess = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
+                            },
+                            // Rethrow so submitDraft never shows a false Saved toast.
+                            onFailure = {
+                                error = it.message
+                                throw it
+                            },
                         )
                     },
                     onDecide = { eventId, decision ->
@@ -287,7 +505,13 @@ fun OperatingMomentPage(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(if (isOwnMarketing) OwnMarketingHub.ownCanvasBrush() else Brush.verticalGradient(listOf(palette.bg, palette.bg)))
+            .background(
+                when {
+                    isOwnMarketing -> OwnMarketingHub.ownCanvasBrush()
+                    isClientMarketing -> ClientMarketingHub.clientCanvasBrush()
+                    else -> Brush.verticalGradient(listOf(palette.bg, palette.bg))
+                },
+            )
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -297,9 +521,13 @@ fun OperatingMomentPage(
                 OwnMarketingHeroHeader(model, momentTitle, palette)
             isOwnMarketing && tab != OperatingTab.QUICK_ADD ->
                 OwnMarketingTabHeader(tab, model, momentTitle)
+            isClientMarketing && tab == OperatingTab.PULSE ->
+                ClientMarketingHeroHeader(model, momentTitle, palette)
+            isClientMarketing && tab != OperatingTab.QUICK_ADD ->
+                ClientMarketingTabHeader(tab, model, momentTitle)
             isDistribution && model != null ->
                 DistributionHeroHeader(model, momentTitle, palette, companyId ?: model.companyId)
-            !isOwnMarketing -> {
+            !isOwnMarketing && !isClientMarketing -> {
                 Text(
                     familyKicker(model?.familyCode),
                     color = palette.accent,
@@ -314,15 +542,6 @@ fun OperatingMomentPage(
                     fontSize = 22.sp,
                     fontFamily = PlusJakartaSans,
                 )
-                if (typeCode == "CLIENT_CAMPAIGN") {
-                    Text(
-                        "Plan. Launch. Measure.",
-                        color = palette.accent,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        fontFamily = PlusJakartaSans,
-                    )
-                }
                 model?.partyName?.takeIf { it.isNotBlank() }?.let {
                     Text(it, color = palette.muted, fontSize = 13.sp, fontFamily = PlusJakartaSans)
                 }
@@ -345,12 +564,21 @@ fun OperatingMomentPage(
         }
 
         when (tab) {
-            OperatingTab.MOMENTS -> if (isDistribution) DistributionMomentsHero(model, palette)
-            OperatingTab.LIFE -> if (isDistribution) {
-                DistributionLifeHeader(palette)
-                DistributionPaymentChips(model, palette)
+            OperatingTab.MOMENTS -> {
+                if (isDistribution) DistributionMomentsHero(model, palette)
+                if (isOwnMarketing) OwnMarketingMomentsStrip(model, palette)
             }
-            OperatingTab.MEMORY -> if (isDistribution) DistributionMemoryHero(model, palette)
+            OperatingTab.LIFE -> {
+                if (isDistribution) {
+                    DistributionLifeHeader(palette)
+                    DistributionPaymentChips(model, palette)
+                }
+                if (isOwnMarketing) OwnMarketingLifeStrip(model, palette)
+            }
+            OperatingTab.MEMORY -> {
+                if (isDistribution) DistributionMemoryHero(model, palette)
+                if (isOwnMarketing) OwnMarketingMemoryStrip(model, palette)
+            }
             else -> Unit
         }
 
@@ -369,9 +597,10 @@ fun OperatingMomentPage(
             }
         }
 
-        if (!isOwnMarketing) {
+        if (!isOwnMarketing && !isClientMarketing) {
             confirm?.let { InfoCard("Saved", it, palette) }
         }
+        // Client and Own saves use the top Saved toast (OperatingToastHost, 4.2s, View → Pulse).
 
         when (tab) {
             OperatingTab.PULSE,
@@ -382,14 +611,27 @@ fun OperatingMomentPage(
                 val screen = screenCode(tab)!!
                 val screenWidgets = widgets?.widgets.orEmpty().filter { it.screen.equals(screen, ignoreCase = true) }
                 val tabWidgets = when {
-                    typeCode == ClientCampaignHubWidgets.TYPE_CODE ->
-                        ClientCampaignHubWidgets.presentForClient(screen, screenWidgets)
+                    isClientMarketing ->
+                        ClientMarketingHub.presentWidgets(screen, screenWidgets)
                     isOwnMarketing ->
                         OwnMarketingHub.presentWidgets(screen, screenWidgets)
                     isDistribution ->
                         DistributionDealershipHub.presentWidgets(screen, screenWidgets)
                     else -> screenWidgets
                 }
+                // Prefer rich Pulse / board tiles when they already cover a widget code.
+                val visibleWidgets = OperatingHubWidgetDedup.withoutRichTileDuplicates(
+                    widgets = tabWidgets,
+                    typeCode = typeCode,
+                    pulseGroups = if (tab == OperatingTab.PULSE) model?.pulseMetrics.orEmpty() else emptyList(),
+                    boardSections = if (tab == OperatingTab.PULSE) {
+                        emptyList()
+                    } else when (tab) {
+                        OperatingTab.MOMENTS -> model?.boards?.moments.orEmpty()
+                        OperatingTab.LIFE -> model?.boards?.life.orEmpty()
+                        else -> model?.boards?.memory.orEmpty()
+                    },
+                )
                 val openSources: (String) -> Unit = { id ->
                     drillWidgetId = id
                     scope.launch {
@@ -399,21 +641,32 @@ fun OperatingMomentPage(
                         )
                     }
                 }
-                if (isOwnMarketing) {
-                    OwnMarketingWidgetCards(
-                        widgets = tabWidgets,
-                        financeVisible = model?.financeVisible == true,
-                        palette = palette,
-                        onOpenSources = openSources,
-                        onViewAll = onViewAllAttention,
-                    )
-                } else {
-                    WidgetBlocks(
-                        widgets = tabWidgets,
-                        financeVisible = model?.financeVisible == true,
-                        palette = palette,
-                        onOpenSources = openSources,
-                    )
+                when {
+                    isOwnMarketing ->
+                        OwnMarketingWidgetCards(
+                            widgets = visibleWidgets,
+                            financeVisible = model?.financeVisible == true,
+                            palette = palette,
+                            onOpenSources = openSources,
+                            onViewAll = onViewAllAttention,
+                            onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
+                        )
+                    isClientMarketing ->
+                        ClientMarketingWidgetCards(
+                            widgets = visibleWidgets,
+                            financeVisible = model?.financeVisible == true,
+                            palette = palette,
+                            onOpenSources = openSources,
+                            onViewAll = onViewAllAttention,
+                            onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
+                        )
+                    else ->
+                        WidgetBlocks(
+                            widgets = visibleWidgets,
+                            financeVisible = model?.financeVisible == true,
+                            palette = palette,
+                            onOpenSources = openSources,
+                        )
                 }
                 if (tab == OperatingTab.PULSE) {
                     when {
@@ -422,6 +675,14 @@ fun OperatingMomentPage(
                                 groups = model?.pulseMetrics.orEmpty(),
                                 palette = palette,
                                 onViewAllAttention = onViewAllAttention,
+                                onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
+                            )
+                        isClientMarketing ->
+                            ClientMarketingPulseGroups(
+                                groups = model?.pulseMetrics.orEmpty(),
+                                palette = palette,
+                                onViewAllAttention = onViewAllAttention,
+                                onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
                             )
                         isDistribution ->
                             DistributionPulseMetricCards(
@@ -429,7 +690,6 @@ fun OperatingMomentPage(
                                 palette = palette,
                                 onViewAllAttention = onViewAllAttention,
                             )
-                        typeCode == ClientCampaignHubWidgets.TYPE_CODE && tabWidgets.isNotEmpty() -> Unit
                         else -> PulseFallback(model, palette, onViewAllAttention)
                     }
                 } else if (isOwnMarketing) {
@@ -441,6 +701,18 @@ fun OperatingMomentPage(
                     OwnMarketingBoardSections(
                         sections = sections,
                         heading = OwnMarketingHub.tabHeading(tab),
+                        palette = palette,
+                        onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
+                    )
+                } else if (isClientMarketing) {
+                    val sections = when (tab) {
+                        OperatingTab.MOMENTS -> model?.boards?.moments.orEmpty()
+                        OperatingTab.LIFE -> model?.boards?.life.orEmpty()
+                        else -> model?.boards?.memory.orEmpty()
+                    }
+                    ClientMarketingBoardSections(
+                        sections = sections,
+                        heading = ClientMarketingHub.tabHeading(tab),
                         palette = palette,
                     )
                 } else {
@@ -455,33 +727,17 @@ fun OperatingMomentPage(
             OperatingTab.QUICK_ADD -> {
                 val pending = BusinessMomentFamilyConfig.consumePendingQuickAdd(momentId)
                 when {
-                    typeCode == ClientCampaignHubWidgets.TYPE_CODE && model != null -> {
-                        MarketingQuickAddHub(
+                    isClientMarketing && model != null -> {
+                        // MKT Client QA-01…10 + Hold / Transfer / Reprint, Saved toast on success.
+                        ClientMarketingQuickAddHost(
                             model = model,
                             momentId = momentId,
-                            onRecord = { draft ->
-                                scope.launch {
-                                    recordClientMarketingDraft(repo, momentId, draft).fold(
-                                        onSuccess = {
-                                            confirm = "Saved ${draft.title}"
-                                            OperatingProjectionCache.invalidate(momentId)
-                                            tick += 1
-                                        },
-                                        onFailure = { error = it.message },
-                                    )
-                                }
-                            },
-                            onDecide = { eventId, decision ->
-                                scope.launch {
-                                    repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                                        onSuccess = {
-                                            confirm = "Decision saved"
-                                            OperatingProjectionCache.invalidate(momentId)
-                                            tick += 1
-                                        },
-                                        onFailure = { error = it.message },
-                                    )
-                                }
+                            palette = palette,
+                            initialCode = pending,
+                            repo = repo,
+                            onSaved = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
                             },
                         )
                     }
@@ -508,25 +764,19 @@ fun OperatingMomentPage(
                             },
                         )
                     }
-                    isOwnMarketing -> {
-                        OwnMarketingQuickAddHub(
-                            projection = model,
+                    isOwnMarketing && model != null -> {
+                        // MKT Own QA-01…10 + Hold / Transfer (real writes), masters, Saved toast.
+                        // The pending code opens the native sheet in place — never re-navigates (no loop).
+                        com.example.momentra.ui.shell.business.marketing.MarketingQuickAddHost(
+                            variant = com.example.momentra.ui.shell.business.marketing.MarketingVariant.OWN,
+                            model = model,
+                            momentId = momentId,
                             palette = palette,
                             initialCode = pending,
-                            onSubmit = { eventType, title, amount ->
-                                repo.recordOperatingEvent(
-                                    momentId = momentId,
-                                    eventType = eventType,
-                                    title = title,
-                                    amount = amount,
-                                    note = null,
-                                ).fold(
-                                    onSuccess = {
-                                        OperatingProjectionCache.invalidate(momentId)
-                                        tick += 1
-                                    },
-                                    onFailure = { error = it.message },
-                                )
+                            repo = repo,
+                            onSaved = {
+                                OperatingProjectionCache.invalidate(momentId)
+                                tick += 1
                             },
                         )
                     }
@@ -561,7 +811,18 @@ fun OperatingMomentPage(
             DistributionGenerateStoryButton(palette, onGenerateStory)
         }
         if (tab == OperatingTab.MEMORY && isOwnMarketing) {
-            OwnGenerateBusinessStoryButton(palette, onGenerateStory)
+            // Own Memory → `OperatingStoryConfigSheet` (Own flavor, indigo, noun "campaign").
+            OwnGenerateBusinessStoryButton(palette) {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.storyConfigOpen = true
+            }
+        }
+        if (tab == OperatingTab.MEMORY && isClientMarketing) {
+            // Client Memory → `OperatingStoryConfigSheet` (TradingStoryV3Flow, noun "campaign").
+            OwnGenerateBusinessStoryButton(palette) {
+                OperatingChromeState.momentId = momentId
+                OperatingChromeState.storyConfigOpen = true
+            }
         }
 
         sources?.let { src ->
@@ -597,6 +858,35 @@ fun OperatingMomentPage(
 
         if (tab != OperatingTab.QUICK_ADD) {
             AppStateSecondaryButton(label = "Quick Adds", onClick = onOpenQuickAdd)
+        }
+
+        if ((isClientMarketing || isOwnMarketing) && model != null) {
+            OperatingChromeSheets(model, companyId ?: model.companyId)
+            OperatingChromeState.marketingViewAll?.let { widgetId ->
+                ClientMarketingViewAllSheet(
+                    variant = if (isClientMarketing) {
+                        com.example.momentra.ui.shell.business.marketing.MarketingVariant.CLIENT
+                    } else {
+                        com.example.momentra.ui.shell.business.marketing.MarketingVariant.OWN
+                    },
+                    widgetId = widgetId,
+                    momentId = momentId,
+                    model = model,
+                    onDismiss = { OperatingChromeState.marketingViewAll = null },
+                    onFooterAction = { action ->
+                        OperatingChromeState.marketingViewAll = null
+                        when (action) {
+                            "MEMORY" -> {
+                                OperatingChromeState.momentId = momentId
+                                OperatingChromeState.storyConfigOpen = true
+                            }
+                            "PAYMENT" -> onQuickAddCode("PAYMENT")
+                            else -> onOpenQuickAdd()
+                        }
+                    },
+                    repo = repo,
+                )
+            }
         }
     }
 }
@@ -1016,7 +1306,9 @@ fun TypedOperatingQuickAddFormFields(
             },
         )
     }
-    val canSubmit = selectedCode.isNotBlank() && titleText.isNotBlank()
+    // Guards double-submit: each tap posts a fresh event, so a fast double-tap must not fire twice.
+    var saving by remember { mutableStateOf(false) }
+    val canSubmit = selectedCode.isNotBlank() && titleText.isNotBlank() && !saving
     Text(
         "Add",
         color = palette.onAccent,
@@ -1027,54 +1319,21 @@ fun TypedOperatingQuickAddFormFields(
             .clickable(enabled = canSubmit) {
                 val title = titleText.trim()
                 val amount = amountText.trim().ifBlank { null }
+                saving = true
                 scope.launch {
-                    onSubmit(selectedCode, title, amount)
-                    onTitleChange("")
-                    onAmountChange("")
+                    try {
+                        onSubmit(selectedCode, title, amount)
+                        onTitleChange("")
+                        onAmountChange("")
+                    } finally {
+                        saving = false
+                    }
                 }
             }
             .padding(horizontal = 16.dp, vertical = 12.dp),
         fontFamily = PlusJakartaSans,
     )
 }
-
-private suspend fun recordClientMarketingDraft(
-    repo: BusinessSliceRepository,
-    momentId: String,
-    draft: MarketingEventDraft,
-): Result<Unit> = repo.recordOperatingEvent(
-    momentId = momentId,
-    eventType = draft.eventType,
-    title = draft.title,
-    amount = draft.amount,
-    note = draft.note,
-    channelName = draft.channelName,
-    counterpartyName = draft.counterpartyName,
-    paymentStatus = draft.paymentStatus,
-    occurredAt = draft.occurredAt,
-    quantity = draft.quantity,
-    unit = draft.unit,
-    parentEventId = draft.parentEventId,
-    revisesEventId = draft.revisesEventId,
-    dueAt = draft.dueAt,
-    contract = draft.contract,
-    reportingMode = draft.reportingMode,
-    metricCode = draft.metricCode,
-    budgetCategory = draft.budgetCategory,
-    activityStatus = draft.activityStatus,
-    attributedSales = draft.attributedSales,
-    revisionKind = draft.revisionKind,
-    costBasis = draft.costBasis,
-    overlapDeduped = draft.overlapDeduped,
-    creativeVersion = draft.creativeVersion,
-    resultSource = draft.resultSource,
-    idempotencyKey = draft.idempotencyKey,
-    effectiveFrom = draft.effectiveFrom,
-    periodStart = draft.periodStart,
-    periodEnd = draft.periodEnd,
-    supersedesEventId = draft.supersedesEventId,
-    lines = draft.lines,
-)
 
 private suspend fun recordTradingDraft(
     repo: BusinessSliceRepository,
@@ -1097,6 +1356,9 @@ private suspend fun recordTradingDraft(
     dueAt = draft.dueAt,
     contract = draft.contract,
     lines = draft.lines,
+    rejectedQuantity = draft.rejectedQuantity,
+    idempotencyKey = draft.idempotencyKey,
+    expectedVersion = draft.expectedVersion,
     master = draft.masterKind?.let { kind ->
         OperatingMasterBody(
             kind = kind,
@@ -1143,6 +1405,7 @@ private suspend fun recordDistributionDraft(
     dueAt = draft.dueAt,
     contract = draft.contract,
     lines = draft.lines,
+    idempotencyKey = draft.idempotencyKey,
     master = draft.masterKind?.let { kind ->
         OperatingMasterBody(
             kind = kind,

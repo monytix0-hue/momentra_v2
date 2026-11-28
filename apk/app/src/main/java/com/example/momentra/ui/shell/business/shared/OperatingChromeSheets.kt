@@ -28,23 +28,74 @@ fun OperatingChromeSheets(
     model: OperatingProjectionDto,
     companyId: String? = null,
 ) {
-    val theme = remember(OperatingChromeState.distributionChrome) {
-        if (OperatingChromeState.distributionChrome) {
-            // DST-QA / DST-STORY sheet — Dist orange on `#13203A` (parity with DistSheetTheme).
-            OperatingSheetTheme(
-                accent = Color(0xFFEA580C),
-                accentSoft = Color(0xFFFFB598),
-                canvas = Color(0xFF13203A),
-                surface = Color(0xFF13203A),
-                inset = Color(0xFF24365A),
-                border = Color(0xFF2A3D63),
-                ink = Color.White,
-                body = Color(0xFF94A4B8),
+    val theme = remember(
+        OperatingChromeState.distributionChrome,
+        OperatingChromeState.retailChrome,
+        OperatingChromeState.restaurantChrome,
+        OperatingChromeState.consumerChrome,
+        OperatingChromeState.storyAccent,
+        OperatingChromeState.marketingChrome,
+        OperatingChromeState.ownMarketingChrome,
+        OperatingChromeState.manufacturingStandardChrome,
+        OperatingChromeState.manufacturingMtoChrome,
+    ) {
+        when {
+            OperatingChromeState.ownMarketingChrome ->
+                com.example.momentra.ui.shell.business.marketing.OwnMarketingSheetTheme.sheet()
+            OperatingChromeState.marketingChrome ->
+                com.example.momentra.ui.shell.business.marketing.ClientMarketingSheetTheme.sheet()
+            OperatingChromeState.consumerChrome -> OperatingSheetTheme(
+                accent = Color(0xFF0D9488),
+                accentSoft = Color(0xFF84CC16),
+                canvas = Color(0xFF042F2E),
+                surface = Color(0xFF134E4A),
+                inset = Color(0xFF042F2E),
+                border = Color(0xFF1E293B),
+                ink = Color(0xFFF1F5F9),
+                body = Color(0xFF94A3B8),
                 warning = Color(0xFFF59E0B),
                 negative = Color(0xFFF87171),
             )
-        } else {
-            OperatingChromeState.storyTheme()
+            OperatingChromeState.restaurantChrome -> OperatingSheetTheme(
+                accent = Color(0xFFEA580C),
+                accentSoft = Color(0xFFFCD34D),
+                canvas = Color(0xFF1C1917),
+                surface = Color(0xFF1C1917),
+                inset = Color(0xFF44403C),
+                border = Color.White.copy(alpha = 0.08f),
+                ink = Color(0xFFFAFAF9),
+                body = Color(0xFFA8A29E),
+                warning = Color(0xFFF59E0B),
+                negative = Color(0xFFF87171),
+            )
+            OperatingChromeState.retailChrome -> OperatingSheetTheme(
+                accent = Color(0xFFF43F5E),
+                accentSoft = Color(0xFFFFE4E6),
+                canvas = Color(0xFF0B0A1F),
+                surface = Color(0xFF1E293B),
+                inset = Color(0xFF170D11),
+                border = Color(0xFFF43F5E).copy(alpha = 0.40f),
+                ink = Color(0xFFF8FAFC),
+                body = Color(0xFF94A3B8),
+                warning = Color(0xFFF59E0B),
+                negative = Color(0xFFEF4444),
+            )
+            OperatingChromeState.distributionChrome -> {
+                // DST-QA / DST-STORY sheet — Dist orange on `#13203A` (parity with DistSheetTheme).
+                OperatingSheetTheme(
+                    accent = Color(0xFFEA580C),
+                    accentSoft = Color(0xFFFFB598),
+                    canvas = Color(0xFF13203A),
+                    surface = Color(0xFF13203A),
+                    inset = Color(0xFF24365A),
+                    border = Color(0xFF2A3D63),
+                    ink = Color.White,
+                    body = Color(0xFF94A4B8),
+                    warning = Color(0xFFF59E0B),
+                    negative = Color(0xFFF87171),
+                )
+            }
+            else -> OperatingChromeState.storyTheme()
         }
     }
     val scope = rememberCoroutineScope()
@@ -70,7 +121,11 @@ fun OperatingChromeSheets(
                 context = OperatingMasterContext(
                     companyId = companyId,
                     momentId = OperatingChromeState.momentId,
-                    onChanged = { OperatingChromeState.refresh += 1 },
+                    onChanged = {
+                        // Drop stale projection peek so Sale/Purchase LOV sees updated SKU prices.
+                        OperatingChromeState.momentId?.let { OperatingProjectionCache.invalidate(it) }
+                        OperatingChromeState.refresh += 1
+                    },
                 ),
                 theme = theme,
                 onClose = {
@@ -85,6 +140,9 @@ fun OperatingChromeSheets(
                     null
                 },
                 initialEditingId = editId,
+                marketingTabLabel = mastersTab.takeIf {
+                    OperatingChromeState.marketingChrome || OperatingChromeState.ownMarketingChrome
+                },
             )
         }
     }
@@ -92,21 +150,64 @@ fun OperatingChromeSheets(
     if (OperatingChromeState.storyConfigOpen) {
         val momentId = OperatingChromeState.momentId
         if (!momentId.isNullOrBlank()) {
+            val own = OperatingChromeState.ownMarketingChrome
+            val plant = OperatingChromeState.manufacturingStandardChrome
+            val job = OperatingChromeState.manufacturingMtoChrome
+            val storyTheme = when {
+                own -> com.example.momentra.ui.shell.business.marketing.OwnMarketingStoryTheme.sheet()
+                plant || job -> OperatingSheetTheme(
+                    accent = if (job) Color(0xFFFBBF24) else Color(0xFFF59E0B),
+                    accentSoft = Color(0xFFF59E0B),
+                    canvas = Color(0xFF090D16),
+                    surface = Color(0xFF090D16),
+                    inset = Color.Black.copy(alpha = 0.25f),
+                    border = Color.White.copy(alpha = 0.08f),
+                    ink = Color.White,
+                    body = Color(0xFF94A3B8),
+                    warning = Color(0xFFF59E0B),
+                    negative = Color(0xFFF87171),
+                )
+                else -> theme
+            }
             OperatingSheetScrim(
                 onDismiss = { OperatingChromeState.storyConfigOpen = false },
-                accent = theme.accent,
-                surface = theme.surface,
-                border = theme.border,
+                accent = storyTheme.accent,
+                surface = storyTheme.surface,
+                border = storyTheme.border,
             ) {
                 OperatingStoryConfigSheet(
                     model = model,
                     momentId = momentId,
-                    theme = theme,
-                    noun = if (OperatingChromeState.distributionChrome) "distribution" else "trading",
-                    chapters = if (OperatingChromeState.distributionChrome) {
-                        DISTRIBUTION_STORY_PAGES
-                    } else {
-                        TRADING_STORY_PAGES
+                    theme = storyTheme,
+                    flavor = when {
+                        own -> StoryFlavor.MARKETING_OWN
+                        plant -> StoryFlavor.MANUFACTURING_STANDARD
+                        job -> StoryFlavor.MANUFACTURING_MTO
+                        OperatingChromeState.consumerChrome -> StoryFlavor.CONSUMER
+                        OperatingChromeState.restaurantChrome -> StoryFlavor.RESTAURANT
+                        OperatingChromeState.retailChrome -> StoryFlavor.RETAIL
+                        else -> StoryFlavor.DEFAULT
+                    },
+                    noun = when {
+                        own -> "campaign"
+                        OperatingChromeState.marketingChrome -> "campaign"
+                        plant -> "plant"
+                        job -> "job"
+                        OperatingChromeState.consumerChrome -> "service"
+                        OperatingChromeState.restaurantChrome -> "restaurant"
+                        OperatingChromeState.retailChrome -> "retail"
+                        OperatingChromeState.distributionChrome -> "distribution"
+                        else -> "trading"
+                    },
+                    chapters = when {
+                        own || OperatingChromeState.marketingChrome -> MARKETING_STORY_PAGES
+                        plant -> MANUFACTURING_STORY_PAGES
+                        job -> MTO_STORY_PAGES
+                        OperatingChromeState.consumerChrome -> CONSUMER_STORY_PAGES
+                        OperatingChromeState.restaurantChrome -> RESTAURANT_STORY_PAGES
+                        OperatingChromeState.retailChrome -> RETAIL_STORY_PAGES
+                        OperatingChromeState.distributionChrome -> DISTRIBUTION_STORY_PAGES
+                        else -> TRADING_STORY_PAGES
                     },
                     onDismiss = { OperatingChromeState.storyConfigOpen = false },
                 )
@@ -120,6 +221,8 @@ fun OperatingChromeSheets(
         val kind = when (kindName.lowercase()) {
             "materials" -> OperatingBrowserKind.Materials
             "services" -> OperatingBrowserKind.Services
+            "batch", "fefo" -> OperatingBrowserKind.Batch
+            "orders", "open_orders", "open-orders" -> OperatingBrowserKind.OpenOrders
             else -> OperatingBrowserKind.Parts
         }
         OperatingSheetScrim(
@@ -231,6 +334,10 @@ fun OperatingChromeSheets(
                             return@TextButton
                         }
                         OperatingChromeState.reverseConfirm = null
+                        val manufacturing = com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture
+                            .isManufacturing(model.subtype)
+                        val consumer = com.example.momentra.ui.shell.business.service.ConsumerCapture
+                            .isConsumer(model.subtype)
                         scope.launch {
                             repo.recordOperatingEvent(
                                 momentId = momentId,
@@ -245,12 +352,20 @@ fun OperatingChromeSheets(
                                 parentEventId = row.parentEventId,
                                 revisesEventId = row.id,
                                 activityStatus = "CANCELLED",
+                                // Manufacturing / Consumer: stale rows 409 instead of voiding a newer version.
+                                expectedVersion = if (manufacturing || consumer) row.version else null,
                             ).fold(
                                 onSuccess = {
                                     OperatingProjectionCache.invalidate(momentId)
                                     OperatingChromeState.refresh += 1
                                 },
-                                onFailure = { actionError = it.message ?: "Could not reverse" },
+                                onFailure = {
+                                    actionError = if (manufacturing) {
+                                        com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture.saveFailureMessage(it)
+                                    } else {
+                                        it.message ?: "Could not reverse"
+                                    }
+                                },
                             )
                         }
                     },
@@ -270,6 +385,9 @@ fun OperatingChromeSheets(
     if (reviseRow != null) {
         val mode = captureModeForActivity(reviseRow)
         val variant = when {
+            OperatingChromeState.consumerChrome -> "service"
+            OperatingChromeState.restaurantChrome -> "restaurant"
+            OperatingChromeState.retailChrome -> "" // subtype drives roseSheet / lovTrade
             OperatingChromeState.distributionChrome -> "distribution"
             else -> "trading"
         }
@@ -292,6 +410,11 @@ fun OperatingChromeSheets(
                 onSubmit = { draft ->
                     val momentId = OperatingChromeState.momentId
                         ?: throw IllegalStateException("Moment missing")
+                    val manufacturing = com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture
+                        .isManufacturing(model.subtype)
+                    val target = draft.revisesEventId ?: reviseRow.id
+                    val consumer = com.example.momentra.ui.shell.business.service.ConsumerCapture
+                        .isConsumer(model.subtype)
                     val result = repo.recordOperatingEvent(
                         momentId = momentId,
                         eventType = draft.eventType,
@@ -304,13 +427,26 @@ fun OperatingChromeSheets(
                         occurredAt = draft.occurredAt,
                         quantity = draft.quantity,
                         unit = draft.unit,
-                        parentEventId = draft.parentEventId,
-                        revisesEventId = draft.revisesEventId ?: reviseRow.id,
+                        // Manufacturing: a revision never re-parents onto itself.
+                        parentEventId = if (manufacturing) draft.parentEventId?.takeUnless { it == target } else draft.parentEventId,
+                        revisesEventId = target,
                         dueAt = draft.dueAt,
                         contract = draft.contract,
                         lines = draft.lines,
                         activityStatus = draft.activityStatus,
+                        rejectedQuantity = if (manufacturing) draft.rejectedQuantity else null,
+                        expectedVersion = draft.expectedVersion
+                            ?: if ((manufacturing || consumer) && target == reviseRow.id) reviseRow.version else null,
                     )
+                    result.exceptionOrNull()?.let { failure ->
+                        // 409 (version conflict / void child block): clean copy; other failures keep field errors.
+                        if (manufacturing && failure is com.example.momentra.data.api.ApiResultException.Conflict) {
+                            throw IllegalStateException(
+                                com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture.saveFailureMessage(failure),
+                                failure,
+                            )
+                        }
+                    }
                     result.getOrThrow()
                     OperatingProjectionCache.invalidate(momentId)
                     OperatingChromeState.refresh += 1

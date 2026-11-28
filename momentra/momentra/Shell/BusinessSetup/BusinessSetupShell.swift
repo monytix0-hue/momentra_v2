@@ -27,6 +27,9 @@ struct BusinessSetupShell: View {
     @State private var logoImage: UIImage?
     @State private var logoUploading = false
     @State private var logoError: String?
+    /// Company members for the Client Campaign People card (real API data only).
+    @State private var teamMembers: [BusinessSetupTeamMember] = []
+    @State private var gstCollapsed = false
 
     init(
         family: BusinessSetupFamily,
@@ -125,6 +128,8 @@ struct BusinessSetupShell: View {
                         theme: theme,
                         chips: family.chips,
                         selected: typeCode,
+                        title: modeTilesTitle,
+                        locked: modeLocked,
                         onSelect: { code in
                             let priorTitle = values[spec.defaultTitleKey]
                             typeCode = code
@@ -138,9 +143,11 @@ struct BusinessSetupShell: View {
                             title: section.title,
                             subtitle: section.subtitle
                         ) {
-                            ForEach(section.fields.filter(isFieldVisible)) { field in
-                                fieldView(field)
+                            sectionLead(for: section)
+                            ForEach(fieldRows(for: section)) { row in
+                                fieldRowView(row)
                             }
+                            sectionFooter(for: section)
                             if section.id == "people" {
                                 BusinessSetupInviteSection(
                                     theme: theme,
@@ -150,6 +157,7 @@ struct BusinessSetupShell: View {
                                     await createModel.mintCompanyInvite(companyId: id)
                                 }
                             }
+                            sectionNote(for: section)
                             if section.id == "channels",
                                ["RETAIL_STORE", "DISTRIBUTION_DEALERSHIP", "TRADING_WHOLESALE", "CLIENT_CAMPAIGN"].contains(typeCode) {
                                 let status = OperatingSetupPayloadBuilder.planStatusMessage(
@@ -223,6 +231,7 @@ struct BusinessSetupShell: View {
             .presentationDragIndicator(.visible)
             .preferredColorScheme(.dark)
         }
+        .task(id: teamTaskKey) { await loadTeamMembers() }
         .onAppear {
             if !didSeed {
                 reseeds(for: typeCode, priorTitle: initialTitle)
@@ -264,9 +273,13 @@ struct BusinessSetupShell: View {
     }
 
     private func isFieldVisible(_ field: BusinessSetupFieldSpec) -> Bool {
+        // Real owner card replaces the static "You (Owner)" row once members load.
+        if field.key == "teamMembers", isClientCampaign, BusinessSetupClientCampaign.me(teamMembers) != nil {
+            return false
+        }
         let gstDependent: Set<String> = [
             "gstType", "gstState", "gstin", "filingFrequency",
-            "gstRegistration", "salePriceIncludesGst", "gstEffectiveFrom",
+            "gstRegistration", "salePriceIncludesGst", "gstEffectiveFrom", "taxRate",
         ]
         guard gstDependent.contains(field.key) else { return true }
         let registered = values["gstRegistered"] ?? values["gstTracking"] ?? "Yes"
@@ -284,8 +297,144 @@ struct BusinessSetupShell: View {
         )
     }
 
+    // MARK: - Client Campaign extras (Figma 5:33148)
+
+    private var isClientCampaign: Bool { BusinessSetupClientCampaign.applies(typeCode) }
+
+    private var modeLocked: Bool { family == .marketing && draftMomentId != nil }
+
+    private var modeTilesTitle: String {
+        guard family == .marketing else { return "Kind of business" }
+        let label = family.chips.first { $0.typeCode == typeCode }?.label ?? spec.eyebrow
+        return BusinessSetupClientCampaign.modeTilesTitle(selectedLabel: label)
+    }
+
+    private var teamTaskKey: String { "\(typeCode)|\(linkedCompanyId ?? companyId ?? "")" }
+
+    private var setupCompanyName: String {
+        (values["companyName"] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private func loadTeamMembers() async {
+        guard isClientCampaign, let id = linkedCompanyId ?? companyId, !id.isEmpty else {
+            teamMembers = []
+            return
+        }
+        do {
+            let payload = try await APIClient.shared.listCompanyMembers(companyId: id)
+            teamMembers = BusinessSetupClientCampaign.members(from: payload)
+        } catch {
+            teamMembers = []
+        }
+    }
+
+    private func multiChoiceHelper(_ field: BusinessSetupFieldSpec) -> String {
+        guard isClientCampaign, field.key == "channels" else { return field.helper }
+        return BusinessSetupClientCampaign.selectedCountText(values[field.key] ?? "") ?? field.helper
+    }
+
     @ViewBuilder
-    private func fieldView(_ field: BusinessSetupFieldSpec) -> some View {
+    private func sectionLead(for section: BusinessSetupSectionSpec) -> some View {
+        if section.id == "gst" {
+            BusinessSetupClientCampaignViews.GstToggleLink(theme: theme, collapsed: $gstCollapsed)
+        } else if isClientCampaign {
+            clientCampaignLead(for: section)
+        }
+    }
+
+    @ViewBuilder
+    private func clientCampaignLead(for section: BusinessSetupSectionSpec) -> some View {
+        switch section.id {
+        case "basics":
+            BusinessSetupClientCampaignViews.ModeCard(
+                theme: theme,
+                initials: BusinessSetupClientCampaign.modeInitials(values: values, fallbackTitle: titleValue),
+                subtitle: BusinessSetupClientCampaign.modeSubtitle(values: values),
+                locked: modeLocked
+            )
+        case "people":
+            if let me = BusinessSetupClientCampaign.me(teamMembers) {
+                BusinessSetupClientCampaignViews.OwnerCard(theme: theme, me: me, companyName: setupCompanyName)
+            }
+        case "review":
+            BusinessSetupClientCampaignViews.MomentCard(
+                theme: theme,
+                title: titleValue,
+                line: BusinessSetupClientCampaign.momentLine(values: values)
+            )
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private func sectionFooter(for section: BusinessSetupSectionSpec) -> some View {
+        if isClientCampaign && section.id == "people" {
+            peopleFooter
+        } else if isClientCampaign && section.id == "review" {
+            BusinessSetupClientCampaignViews.BeforeYouStartCard(
+                theme: theme,
+                channelsLine: BusinessSetupClientCampaign.channelsLine(values: values),
+                readiness: BusinessSetupClientCampaign.readinessLines(values: values),
+                ready: BusinessSetupClientCampaign.isReadyToStart(values: values)
+            )
+        }
+    }
+
+    @ViewBuilder
+    private var peopleFooter: some View {
+        let others = BusinessSetupClientCampaign.others(teamMembers)
+        if !others.isEmpty {
+            BusinessSetupClientCampaignViews.TeamList(
+                theme: theme,
+                title: BusinessSetupClientCampaign.teamTitle(companyName: setupCompanyName),
+                members: others,
+                pending: BusinessSetupClientCampaign.pendingCount(teamMembers)
+            )
+        }
+        if let text = BusinessSetupClientCampaign.noApprovalText(
+            me: BusinessSetupClientCampaign.me(teamMembers),
+            companyName: setupCompanyName
+        ) {
+            BusinessSetupClientCampaignViews.Panel(theme: theme, title: "No approval to start") {
+                BusinessSetupClientCampaignViews.BodyLine(theme: theme, text: text)
+            }
+        }
+    }
+
+    /// Figma info card at the foot of a section (e.g. Client Campaign "Why" under Targets).
+    @ViewBuilder
+    private func sectionNote(for section: BusinessSetupSectionSpec) -> some View {
+        if let note = BusinessSetupDocuments.sectionNote(typeCode: typeCode, sectionId: section.id) {
+            BusinessSetupDocumentKit.InfoNote(theme: theme, title: note.title, message: note.message)
+        }
+    }
+
+    /// Visible fields grouped into rows; `spec.pairs` puts two fields side by side (Figma two-column rows).
+    private func fieldRows(for section: BusinessSetupSectionSpec) -> [BusinessSetupFieldRowPair] {
+        if section.id == "gst" && gstCollapsed { return [] }
+        return BusinessSetupFieldRowPair.rows(
+            fields: section.fields.filter(isFieldVisible),
+            pairs: spec.pairs
+        )
+    }
+
+    @ViewBuilder
+    private func fieldRowView(_ row: BusinessSetupFieldRowPair) -> some View {
+        if let second = row.second {
+            HStack(alignment: .top, spacing: 10) {
+                fieldView(row.first, compact: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                fieldView(second, compact: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } else {
+            fieldView(row.first)
+        }
+    }
+
+    @ViewBuilder
+    private func fieldView(_ field: BusinessSetupFieldSpec, compact: Bool = false) -> some View {
         switch field.kind {
         case .panelHeader(let title):
             BusinessSetupDocumentKit.PanelHeader(theme: theme, title: title)
@@ -317,11 +466,14 @@ struct BusinessSetupShell: View {
                     text: binding(for: field.key),
                     helper: field.helper,
                     error: fieldErrors[field.key],
-                    forceUppercase: field.key == "gstin"
+                    forceUppercase: field.key == "gstin",
+                    badge: isClientCampaign
+                        ? BusinessSetupClientCampaign.badge(forKey: field.key, value: values[field.key] ?? "")
+                        : nil
                 )
             }
         case .choice(let options):
-            if field.key == "currency" {
+            if BusinessSetupClientCampaign.dropdownKeys.contains(field.key) {
                 BusinessSetupDocumentKit.CurrencyDropdown(
                     theme: theme,
                     label: field.label,
@@ -335,7 +487,8 @@ struct BusinessSetupShell: View {
                         set: { values[field.key] = $0; fieldErrors[field.key] = nil }
                     ),
                     helper: field.helper,
-                    error: fieldErrors[field.key]
+                    error: fieldErrors[field.key],
+                    compact: compact && field.key == "currency"
                 )
             } else {
                 VStack(alignment: .leading, spacing: 6) {
@@ -364,7 +517,7 @@ struct BusinessSetupShell: View {
                     options: options,
                     selectedPipe: binding(for: field.key),
                     error: fieldErrors[field.key],
-                    helper: field.helper
+                    helper: multiChoiceHelper(field)
                 )
             }
         case .toggle:

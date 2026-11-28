@@ -86,6 +86,7 @@ fun TradingStoryV3Flow(
     theme: OperatingSheetTheme,
     noun: String,
     onDismiss: () -> Unit,
+    flavor: StoryFlavor = StoryFlavor.DEFAULT,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -108,6 +109,7 @@ fun TradingStoryV3Flow(
     var savedAt by remember { mutableStateOf<String?>(null) }
     var cancelGenerate by remember { mutableStateOf(false) }
     var showShare by remember { mutableStateOf(false) }
+    var allowedPeriods by remember { mutableStateOf<List<String>?>(null) }
 
     val periodLabel = storyPeriodDisplay(period, model.startDate)
 
@@ -117,6 +119,7 @@ fun TradingStoryV3Flow(
         }.onSuccess { options ->
             if (options == null) return@onSuccess
             gstAvailable = options.gstAvailable
+            allowedPeriods = options.allowedPeriods
             if (options.permissions?.canGenerate == false) {
                 phase = StoryPhase.Unauthorized
             }
@@ -125,8 +128,7 @@ fun TradingStoryV3Flow(
 
     fun shareText(): String {
         val hero = preview?.pages?.firstOrNull()?.hero
-        val amount = hero?.value?.let { compactInr(it) } ?: "Business Story"
-        return "$name · $periodLabel · 8 slides\n$amount — ${hero?.label ?: "Story"}\nRecorded activity only."
+        return flavor.shareText(name, periodLabel, hero?.value?.let { compactInr(it) }, hero?.label)
     }
 
     fun openSystemShare() {
@@ -238,12 +240,15 @@ fun TradingStoryV3Flow(
                 onIncludeGst = { includeGst = it },
                 hasActivity = hasActivity,
                 periodLabel = periodLabel,
-                hero = formatOperatingAmount(model.currency, model.finance?.sales, model.financeVisible),
+                hero = storyHero(model, preview, flavor),
                 error = error,
+                flavor = flavor,
+                allowedPeriods = allowedPeriods,
                 onGenerate = { scope.launch { generate() } },
                 onDismiss = onDismiss,
             )
             StoryPhase.Generating -> GeneratingPhase(
+                flavor = flavor,
                 name = name,
                 accent = accent,
                 progress = generateProgress,
@@ -263,12 +268,14 @@ fun TradingStoryV3Flow(
                 onSave = { scope.launch { save(thenShare = false) } },
                 onShare = { scope.launch { save(thenShare = true) } },
                 onDismiss = onDismiss,
+                flavor = flavor,
             )
             StoryPhase.Saved -> SavedPhase(
                 name = name,
                 periodLabel = periodLabel,
                 accent = accent,
-                hero = formatOperatingAmount(model.currency, model.finance?.sales, model.financeVisible),
+                hero = storyHero(model, preview, flavor),
+                heroCaption = flavor.heroCaption,
                 version = savedVersion,
                 savedAt = savedAt,
                 onShare = {
@@ -329,6 +336,8 @@ private fun ConfigPhase(
     error: String?,
     onGenerate: () -> Unit,
     onDismiss: () -> Unit,
+    flavor: StoryFlavor = StoryFlavor.DEFAULT,
+    allowedPeriods: List<String>? = null,
 ) {
     Column(
         Modifier
@@ -340,9 +349,9 @@ private fun ConfigPhase(
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             CloseChip(onDismiss)
         }
-        StoryThumb(hero = hero, month = periodLabel, accent = accent)
+        StoryThumb(hero = hero, month = periodLabel, accent = accent, caption = flavor.heroCaption)
         Text(
-            "Your $periodLabel story is ready to compose",
+            flavor.ready(periodLabel),
             color = StoryMuted,
             fontFamily = PlusJakartaSans,
             fontSize = 15.sp,
@@ -373,7 +382,7 @@ private fun ConfigPhase(
                     Text("$name · 8 slides", color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
                 }
             }
-            PeriodChips(period, onPeriod, accent)
+            PeriodChips(period, onPeriod, accent, flavor.periods(StoryFlavor.STORY_PERIOD_CHIPS, allowedPeriods))
             Row(
                 Modifier
                     .fillMaxWidth()
@@ -408,12 +417,12 @@ private fun ConfigPhase(
                 ) {
                     Text("⚠ No verified activity in this period", color = StoryInk, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Text(
-                        "We found no reconciled trades for $periodLabel. We won’t show zeros for data we don’t have.",
+                        flavor.empty(periodLabel),
                         color = StoryMuted,
                         fontFamily = PlusJakartaSans,
                         fontSize = 12.sp,
                     )
-                    listOf("Trades", "Revenue", "Payouts").forEach { row ->
+                    flavor.emptyRows.forEach { row ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(row, color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
                             Text("Not recorded", color = Color(0xFFF5A623), fontFamily = PlusJakartaSans, fontSize = 12.sp)
@@ -442,7 +451,7 @@ private fun ConfigPhase(
                 Text(error, color = Color(0xFFFF6B6B), fontFamily = PlusJakartaSans, fontSize = 11.sp)
             }
             Text(
-                "Every page is built from recorded activity (M01–M18). Nothing is estimated.",
+                flavor.footer,
                 color = StoryMuted,
                 fontFamily = PlusJakartaSans,
                 fontSize = 10.sp,
@@ -452,7 +461,7 @@ private fun ConfigPhase(
 }
 
 @Composable
-private fun GeneratingPhase(name: String, accent: Color, progress: Int, onCancel: () -> Unit) {
+private fun GeneratingPhase(name: String, accent: Color, progress: Int, onCancel: () -> Unit, flavor: StoryFlavor = StoryFlavor.DEFAULT) {
     val pulse = rememberInfiniteTransition(label = "pulse")
     val scale by pulse.animateFloat(
         initialValue = 0.96f,
@@ -486,7 +495,7 @@ private fun GeneratingPhase(name: String, accent: Color, progress: Int, onCancel
         }
         Spacer(Modifier.height(24.dp))
         Text("Composing your story", color = StoryInk, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 22.sp)
-        Text("Replaying stock & orders…", color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 14.sp)
+        Text(flavor.composingLine, color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 14.sp)
         Spacer(Modifier.height(16.dp))
         ProgressSegments(current = progress, total = 8, accent = accent, modifier = Modifier.width(260.dp))
         Text("$progress of 8 slides", color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
@@ -514,6 +523,7 @@ private fun ViewerPhase(
     onSave: () -> Unit,
     onShare: () -> Unit,
     onDismiss: () -> Unit,
+    flavor: StoryFlavor = StoryFlavor.DEFAULT,
 ) {
     val pages = preview?.pages.orEmpty()
     val page = pages.getOrNull(pageIndex)
@@ -544,7 +554,7 @@ private fun ViewerPhase(
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp, vertical = 20.dp),
             ) {
-                PageBody(page = page, accent = accent)
+                PageBody(page = page, accent = accent, ringChart = flavor.ringChart)
             }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
@@ -609,7 +619,7 @@ private fun ViewerPhase(
 }
 
 @Composable
-private fun PageBody(page: TradingStoryPageDto?, accent: Color) {
+private fun PageBody(page: TradingStoryPageDto?, accent: Color, ringChart: Boolean = false) {
     val pageId = page?.pageId.orEmpty().uppercase()
     Text(
         (page?.title ?: "Story").uppercase(),
@@ -670,6 +680,9 @@ private fun PageBody(page: TradingStoryPageDto?, accent: Color) {
             HeroBlock(page)
             page?.narrative.orEmpty().forEach {
                 Text(it, color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 15.sp, modifier = Modifier.padding(top = 6.dp))
+            }
+            if (ringChart) {
+                StoryRingChartModel.from(page?.chart)?.let { StoryRingChart(it, accent, StoryInk, StoryMuted) }
             }
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 page?.cards.orEmpty().take(4).forEach { card ->
@@ -745,6 +758,7 @@ private fun SavedPhase(
     periodLabel: String,
     accent: Color,
     hero: String,
+    heroCaption: String = StoryFlavor.DEFAULT.heroCaption,
     version: Int,
     savedAt: String?,
     onShare: () -> Unit,
@@ -755,7 +769,7 @@ private fun SavedPhase(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.weight(1f))
-        StoryThumb(hero = hero, month = periodLabel, accent = accent)
+        StoryThumb(hero = hero, month = periodLabel, accent = accent, caption = heroCaption)
         Text("✓", color = accent, fontSize = 40.sp, modifier = Modifier.padding(top = 8.dp))
         Text("Story saved to Memory", color = StoryInk, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 22.sp)
         Text(
@@ -906,7 +920,7 @@ private fun ProgressSegments(current: Int, total: Int, accent: Color, modifier: 
 }
 
 @Composable
-private fun StoryThumb(hero: String, month: String, accent: Color) {
+private fun StoryThumb(hero: String, month: String, accent: Color, caption: String = StoryFlavor.DEFAULT.heroCaption) {
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Column(
             Modifier
@@ -921,7 +935,7 @@ private fun StoryThumb(hero: String, month: String, accent: Color) {
             Column {
                 Text("THE BUSINESS MOMENT", color = accent, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 8.sp)
                 Text(hero, color = StoryInk, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 32.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text("net sales · $month", color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 10.sp)
+                Text("$caption · $month", color = StoryMuted, fontFamily = PlusJakartaSans, fontSize = 10.sp)
             }
             Box(Modifier.size(56.dp, 6.dp).clip(RoundedCornerShape(100.dp)).background(Color.White.copy(alpha = 0.5f)))
         }
@@ -929,15 +943,12 @@ private fun StoryThumb(hero: String, month: String, accent: Color) {
 }
 
 @Composable
-private fun PeriodChips(period: String, onPeriod: (String) -> Unit, accent: Color) {
-    val chips = listOf(
-        "This week" to "THIS_WEEK",
-        "This month" to "THIS_MONTH",
-        "Last month" to "LAST_MONTH",
-        "Quarter" to "QUARTER",
-        "Year" to "YEAR",
-        "Custom" to "CUSTOM",
-    )
+private fun PeriodChips(
+    period: String,
+    onPeriod: (String) -> Unit,
+    accent: Color,
+    chips: List<Pair<String, String>> = StoryFlavor.STORY_PERIOD_CHIPS,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         chips.chunked(3).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1037,4 +1048,17 @@ private fun storyPeriodRange(preset: String, start: String?, end: String?): Pair
         }
         else -> today.withDayOfMonth(1).toString() to today.toString()
     }
+}
+
+/** Thumb / saved hero: default = net sales; Own = invested (P1 hero, else budget spent). */
+private fun storyHero(model: OperatingProjectionDto, preview: TradingStoryPreviewDto?, flavor: StoryFlavor): String {
+    if (flavor.key == StoryFlavor.MARKETING_OWN.key) {
+        preview?.pages?.firstOrNull()?.hero?.value?.let { return compactInr(it) }
+        return formatOperatingAmount(model.currency, model.budget?.spent, model.financeVisible)
+    }
+    if (flavor.key == StoryFlavor.MANUFACTURING_STANDARD.key || flavor.key == StoryFlavor.MANUFACTURING_MTO.key) {
+        preview?.pages?.firstOrNull()?.hero?.value?.let { return compactInr(it) }
+        return formatOperatingAmount(model.currency, model.finance?.sales, model.financeVisible)
+    }
+    return formatOperatingAmount(model.currency, model.finance?.sales, model.financeVisible)
 }

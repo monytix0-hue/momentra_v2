@@ -28,7 +28,19 @@ data class OperatingMasterDraft(
     val parentMasterId: String = "",
     /** BS-04 — packaging units → base unit (e.g. 12 for a dozen carton). */
     val conversionToBase: String = "",
+    /** Unit dimension: count | mass | volume | length | area. */
+    val dimension: String = "",
+    /** First-class barcode (also mirrored into Trading payload). */
+    val barcode: String = "",
+    /** First-class inventory tracking flag. */
+    val tracked: Boolean? = null,
     val momentId: String? = null,
+    /** DST-FORM — REGISTERED · COMPOSITION · UNREGISTERED · NOT_SURE (stored in payload). */
+    val gstRegistration: String = "",
+    /** ACTIVE · INACTIVE; blank leaves the server default / current value. */
+    val status: String = "",
+    /** Distribution extras merged over the existing payload (never drops retail keys). */
+    val payload: Map<String, Any?>? = null,
 ) {
     /** Blank strings mean "not supplied", never an empty value on the wire. */
     internal fun String.nz(): String? = trim().ifBlank { null }
@@ -52,6 +64,9 @@ data class OperatingMasterDraft(
         momentId = momentId,
         unit = unit.nz(),
         conversionToBase = conversionToBase.nz(),
+        dimension = dimension.nz(),
+        barcode = barcode.nz(),
+        tracked = tracked,
         sellPrice = sellPrice.nz(),
         mrp = mrp.nz(),
         purchasePrice = purchasePrice.nz(),
@@ -63,6 +78,9 @@ data class OperatingMasterDraft(
         gstin = gstin.nz(),
         billingState = billingState.nz(),
         parentMasterId = parentMasterId.nz(),
+        gstRegistration = gstRegistration.nz(),
+        payload = payload,
+        status = status.nz(),
     )
 
     fun toUpdateBody(expectedVersion: Int): OperatingMasterUpdateBody = OperatingMasterUpdateBody(
@@ -70,6 +88,9 @@ data class OperatingMasterDraft(
         code = code.nz(),
         unit = unit.nz(),
         conversionToBase = conversionToBase.nz(),
+        dimension = dimension.nz(),
+        barcode = barcode.nz(),
+        tracked = tracked,
         sellPrice = sellPrice.nz(),
         mrp = mrp.nz(),
         purchasePrice = purchasePrice.nz(),
@@ -81,6 +102,8 @@ data class OperatingMasterDraft(
         gstin = gstin.nz(),
         billingState = billingState.nz(),
         parentMasterId = parentMasterId.nz(),
+        status = status.nz(),
+        payload = payload?.let { extras -> gstRegistration.nz()?.let { extras + ("gstRegistration" to it) } ?: extras },
         expectedVersion = expectedVersion,
     )
 
@@ -94,19 +117,22 @@ data class OperatingMasterDraft(
  */
 object OperatingStockReasons {
     /** The only reasons `operating-retail-contract.ts` accepts, in their wire case. */
-    val accepted = setOf("opening", "stocktake", "damage", "waste", "return", "correction", "TRANSFER")
+    val accepted = setOf("opening", "stocktake", "damage", "waste", "return", "correction", "TRANSFER", "loss", "expiry")
 
     fun reasonCode(label: String): String? {
         val key = label.trim().lowercase()
         if (key.isBlank()) return null
         return when (key) {
-            "opening", "opening count" -> "opening"
+            "opening", "opening count", "opening stock" -> "opening"
             "stocktake", "count", "stock count", "cycle count" -> "stocktake"
             "damage", "damaged" -> "damage"
             "waste" -> "waste"
             "return", "returned" -> "return"
             "correction", "replenishment", "replenish" -> "correction"
             "transfer", "move" -> "TRANSFER"
+            // DST-QA-06 — loss is approval-gated on the server; expiry writes off a batch.
+            "loss", "loss / theft", "theft", "lost" -> "loss"
+            "expiry", "expired" -> "expiry"
             else -> "correction"
         }
     }

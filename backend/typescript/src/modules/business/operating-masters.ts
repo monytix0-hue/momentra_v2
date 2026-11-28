@@ -11,6 +11,8 @@
  * `business.operating_price_list` + `..._line`.
  */
 
+import { manufacturingMasterPayloadCheck } from './operating-manufacturing-p1';
+import { consumerMasterPayloadCheck } from './operating-consumer-service-p1';
 import type { PoolClient } from 'pg';
 import { z } from 'zod';
 import { gstStateName } from './operating-gst-states';
@@ -50,6 +52,288 @@ export const OPERATING_MASTER_KINDS = [
 export type OperatingMasterKind = (typeof OPERATING_MASTER_KINDS)[number];
 
 export const OPERATING_MASTER_STATUSES = ['ACTIVE', 'INACTIVE', 'ARCHIVED'] as const;
+
+/** Party GST registration (DST-FORM `5:7799`). Stored in `payload` — no column, no migration. */
+export const PARTY_GST_REGISTRATIONS = ['REGISTERED', 'COMPOSITION', 'UNREGISTERED', 'NOT_SURE'] as const;
+
+/**
+ * Distribution master extras live in `payload` (approved: no DB migration):
+ * - PRINCIPAL / DEALER: phone, email, paymentTerms, address, partyCategory, preferred, gstRegistration
+ * - WAREHOUSE / ROUTE: printer, displayOrder, holdsCategories[], leadName
+ * - SKU: category, pack, defaultWarehouseMasterId, trackBatch
+ * - PRICE_LIST: defaultRouteMasterId, schemeEnabled
+ */
+export const DISTRIBUTION_MASTER_PAYLOAD_KEYS = {
+  PARTY: ['phone', 'email', 'paymentTerms', 'address', 'partyCategory', 'preferred', 'gstRegistration'],
+  LOCATION: ['printer', 'displayOrder', 'holdsCategories', 'leadName'],
+  SKU: ['category', 'pack', 'defaultWarehouseMasterId', 'trackBatch'],
+  PRICE_LIST: ['defaultRouteMasterId', 'schemeEnabled'],
+} as const;
+
+/**
+ * Marketing (client campaign) master extras live in `payload` too (approved: no DB migration):
+ * - PARTY (client / agency contact): contactName, phone, email, paymentTerms, billingAddress,
+ *   gstRegistration, clientCode, poNumber, retainerActive
+ * - SERVICE (agency service line): serviceCategory, defaultRateUnit, deliverableType, sacCode
+ * - CHANNEL: channelGroup, platform, primaryMetric, defaultUnit
+ * - PRICE_LIST as a Rate Card (kind marker `rateCard: true`): rateCard, clientMasterId,
+ *   serviceMasterId, rateUnit, rate, minimumFee, retainerMonthly, currency, billingCycle
+ */
+export const MARKETING_MASTER_PAYLOAD_KEYS = {
+  PARTY: [
+    'contactName',
+    'phone',
+    'email',
+    'paymentTerms',
+    'billingAddress',
+    'gstRegistration',
+    'clientCode',
+    'poNumber',
+    'retainerActive',
+    /** Own Business vendor type (MKT-OWN-FORM `5:42093`): Creator / Retainer / Media / Events / Content / Vendor. */
+    'partyType',
+  ],
+  SERVICE: ['serviceCategory', 'defaultRateUnit', 'deliverableType', 'sacCode'],
+  CHANNEL: ['channelGroup', 'platform', 'primaryMetric', 'defaultUnit'],
+  PRICE_LIST: [
+    'rateCard',
+    'clientMasterId',
+    /** Own Business rate cards tie to a vendor (never a client). */
+    'vendorMasterId',
+    'serviceMasterId',
+    'rateUnit',
+    'rate',
+    'minimumFee',
+    'retainerMonthly',
+    'currency',
+    'billingCycle',
+  ],
+} as const;
+
+export type MarketingMasterPayloadKind = keyof typeof MARKETING_MASTER_PAYLOAD_KEYS;
+
+export const MARKETING_RATE_UNITS = ['HOUR', 'DAY', 'DELIVERABLE', 'MONTH', 'RETAINER', 'FIXED'] as const;
+
+/** Own Business party types (MKT-OWN-FORM `5:42093` Type chips). */
+export const MARKETING_PARTY_TYPES = ['CREATOR', 'RETAINER', 'MEDIA', 'EVENTS', 'CONTENT', 'VENDOR'] as const;
+export type MarketingPartyType = (typeof MARKETING_PARTY_TYPES)[number];
+
+/** Normalises a party type label (`Creator`, `media`) to the stored code; null when unknown. */
+export function normalizeMarketingPartyType(value: unknown): MarketingPartyType | null {
+  const code = String(value ?? '').trim().toUpperCase();
+  return (MARKETING_PARTY_TYPES as readonly string[]).includes(code) ? (code as MarketingPartyType) : null;
+}
+
+/** Keeps only the approved Marketing payload keys for a master kind (unknown keys drop). */
+export function pickMarketingMasterPayload(
+  kind: MarketingMasterPayloadKind,
+  payload: Record<string, unknown> | null | undefined
+): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  if (!payload) return out;
+  for (const key of MARKETING_MASTER_PAYLOAD_KEYS[kind] as readonly string[]) {
+    if (payload[key] === undefined || payload[key] === null) continue;
+    if (key === 'partyType') {
+      const type = normalizeMarketingPartyType(payload[key]);
+      if (type) out[key] = type;
+      continue;
+    }
+    out[key] = payload[key];
+  }
+  return out;
+}
+
+/** Master kinds that represent an external campaign client (Client Campaign only). */
+const MARKETING_CLIENT_PARTY_KINDS = new Set(['CUSTOMER', 'BUYER']);
+/** Party payload keys that only make sense for an agency client. */
+const MARKETING_CLIENT_PARTY_KEYS = ['clientCode', 'poNumber', 'retainerActive'] as const;
+
+export type MarketingMasterCheck =
+  | { ok: true }
+  | { ok: false; status: 400 | 403; reason?: 'CLIENT_ONLY'; field: string; message: string };
+
+/**
+ * Own Business Campaign master guard (v5.1: no external client exists on Own).
+ * - A client party (CUSTOMER / BUYER, or client-only payload keys) → 403 `CLIENT_ONLY`.
+ * - Every other subtype passes untouched.
+ */
+export function marketingOwnMasterCheck(
+  subtype: string | null | undefined,
+  body: { kind?: string | null; payload?: Record<string, unknown> | null }
+): MarketingMasterCheck {
+  if (String(subtype ?? '').toUpperCase() !== 'OWN_BUSINESS_CAMPAIGN') return { ok: true };
+  const kind = String(body.kind ?? '').toUpperCase();
+  if (MARKETING_CLIENT_PARTY_KINDS.has(kind)) {
+    return {
+      ok: false,
+      status: 403,
+      reason: 'CLIENT_ONLY',
+      field: 'kind',
+      message: 'Own-business campaigns do not add clients. Add a vendor or creator instead.',
+    };
+  }
+  const payload = body.payload ?? {};
+  const clientKey = MARKETING_CLIENT_PARTY_KEYS.find((key) => payload[key] !== undefined && payload[key] !== null && payload[key] !== '');
+  if (clientKey) {
+    return {
+      ok: false,
+      status: 403,
+      reason: 'CLIENT_ONLY',
+      field: clientKey,
+      message: 'Own-business campaigns do not add clients. Add a vendor or creator instead.',
+    };
+  }
+  if (payload.partyType !== undefined && payload.partyType !== null && !normalizeMarketingPartyType(payload.partyType)) {
+    return { ok: false, status: 400, field: 'partyType', message: 'Choose a vendor type.' };
+  }
+  return { ok: true };
+}
+
+/**
+ * Own Business rate card guard: a rate card ties to `vendorMasterId`, never `clientMasterId`.
+ * Non-rate-card price lists and every other subtype pass untouched.
+ */
+export function marketingOwnRateCardCheck(
+  subtype: string | null | undefined,
+  payload: Record<string, unknown> | null | undefined
+): MarketingMasterCheck {
+  if (String(subtype ?? '').toUpperCase() !== 'OWN_BUSINESS_CAMPAIGN') return { ok: true };
+  const p = payload ?? {};
+  if (p.rateCard !== true) return { ok: true };
+  if (p.clientMasterId !== undefined && p.clientMasterId !== null && p.clientMasterId !== '') {
+    return {
+      ok: false,
+      status: 400,
+      field: 'clientMasterId',
+      message: 'Own-business rate cards belong to a vendor, not a client.',
+    };
+  }
+  return { ok: true };
+}
+
+/** Marketing subtype of a moment's active setup (null when unknown / not marketing). */
+async function momentSetupSubtype(client: PoolClient, momentId: string | null | undefined): Promise<string | null> {
+  if (!momentId) return null;
+  const row = await client
+    .query<{ subtype: string | null }>(
+      `SELECT preferences->>'subtype' AS subtype
+       FROM business.business_system_setup
+       WHERE moment_id = $1
+       ORDER BY updated_at DESC
+       LIMIT 1`,
+      [momentId]
+    )
+    .catch(() => ({ rows: [] as Array<{ subtype: string | null }> }));
+  return row.rows[0]?.subtype ?? null;
+}
+
+/** P1: validates + normalizes Manufacturing payload keys (bom, reorderPoint, minStock) in place. */
+function applyManufacturingPayloadCheck(kind: string | null | undefined, body: { payload?: Record<string, unknown> | undefined }): void {
+  if (!body.payload) return;
+  const check = manufacturingMasterPayloadCheck(kind, body.payload);
+  if (!check.ok) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, check.message, 400, { fieldErrors: { [check.field]: check.message } });
+  }
+  body.payload = check.payload;
+  // Consumer Services P1: SERVICE duration / SAC / package / recipe, STAFF commission, reorder level.
+  const consumer = consumerMasterPayloadCheck(kind, body.payload);
+  if (!consumer.ok) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, consumer.message, 400, { fieldErrors: { [consumer.field]: consumer.message } });
+  }
+  body.payload = consumer.payload;
+}
+
+function throwMasterCheck(check: MarketingMasterCheck): void {
+  if (check.ok) return;
+  throw new AppError(
+    check.status === 403 ? ErrorCode.GOVERNANCE_DENIED : ErrorCode.VALIDATION_FAILED,
+    check.message,
+    check.status,
+    check.reason ? { reason: check.reason, fieldErrors: { [check.field]: check.message } } : { fieldErrors: { [check.field]: check.message } }
+  );
+}
+
+export interface MarketingRateCard {
+  name: string;
+  clientMasterId: string | null;
+  /** Own Business: the vendor this rate card prices (Client cards leave it unset). */
+  vendorMasterId?: string | null;
+  serviceMasterId: string | null;
+  rateUnit: (typeof MARKETING_RATE_UNITS)[number];
+  rate: string;
+  minimumFee: string | null;
+  retainerMonthly: string | null;
+  currency: string;
+  billingCycle: string | null;
+  gstRate: string | null;
+  validFrom: string;
+  validTo: string | null;
+}
+
+/** Rate Card → `operating_price_list` create body (payload carries the card; no RATE_CARD table). */
+export function rateCardToPriceList(card: MarketingRateCard, momentId?: string | null): CreatePriceListInput {
+  return {
+    name: card.name,
+    momentId: momentId ?? null,
+    priceUnit: card.rateUnit,
+    gstRate: card.gstRate,
+    validFrom: card.validFrom,
+    validTo: card.validTo,
+    payload: pickMarketingMasterPayload('PRICE_LIST', {
+      rateCard: true,
+      clientMasterId: card.clientMasterId,
+      vendorMasterId: card.vendorMasterId,
+      serviceMasterId: card.serviceMasterId,
+      rateUnit: card.rateUnit,
+      rate: card.rate,
+      minimumFee: card.minimumFee,
+      retainerMonthly: card.retainerMonthly,
+      currency: card.currency,
+      billingCycle: card.billingCycle,
+    }),
+  };
+}
+
+/** Reads a Rate Card back from a price list row; null when the row is not a rate card. */
+export function priceListToRateCard(row: {
+  name: string;
+  priceUnit?: string | null;
+  gstRate?: string | null;
+  validFrom: string | null;
+  validTo?: string | null;
+  payload?: Record<string, unknown> | null;
+}): MarketingRateCard | null {
+  const p = row.payload ?? {};
+  if (p.rateCard !== true) return null;
+  const str = (v: unknown): string | null => (v == null || v === '' ? null : String(v));
+  const unit = String(p.rateUnit ?? row.priceUnit ?? 'FIXED').toUpperCase();
+  return {
+    name: row.name,
+    clientMasterId: str(p.clientMasterId),
+    ...(str(p.vendorMasterId) ? { vendorMasterId: str(p.vendorMasterId) } : {}),
+    serviceMasterId: str(p.serviceMasterId),
+    rateUnit: ((MARKETING_RATE_UNITS as readonly string[]).includes(unit) ? unit : 'FIXED') as MarketingRateCard['rateUnit'],
+    rate: String(p.rate ?? '0'),
+    minimumFee: str(p.minimumFee),
+    retainerMonthly: str(p.retainerMonthly),
+    currency: String(p.currency ?? 'INR'),
+    billingCycle: str(p.billingCycle),
+    gstRate: row.gstRate ?? null,
+    validFrom: row.validFrom ?? '',
+    validTo: row.validTo ?? null,
+  };
+}
+
+/** Folds typed extras into the JSON payload; returns null when there is nothing to write. */
+export function masterPayloadWithExtras(
+  payload: Record<string, unknown> | undefined,
+  gstRegistration: string | null | undefined
+): Record<string, unknown> | null {
+  if (payload === undefined && !gstRegistration) return null;
+  const merged: Record<string, unknown> = { ...(payload ?? {}) };
+  if (gstRegistration) merged.gstRegistration = gstRegistration;
+  return merged;
+}
 export type OperatingMasterStatus = (typeof OPERATING_MASTER_STATUSES)[number];
 
 const priceSchema = z.string().regex(/^\d+(\.\d{1,4})?$/, 'Use a number with up to 4 decimals.');
@@ -98,10 +382,13 @@ const masterFields = {
   billingState: stateSchema.nullish(),
   deliveryState: stateSchema.nullish(),
   parentMasterId: z.string().uuid().nullish(),
+  gstRegistration: z.enum(PARTY_GST_REGISTRATIONS).nullish(),
   payload: z.record(z.string(), z.unknown()).optional(),
 } as const;
 
-export const createOperatingMasterSchema = z.object(masterFields).strict();
+export const createOperatingMasterSchema = z
+  .object({ ...masterFields, status: z.enum(OPERATING_MASTER_STATUSES).optional() })
+  .strict();
 
 export const updateOperatingMasterSchema = z
   .object({
@@ -138,6 +425,7 @@ export const createPriceListSchema = z
     validTo: z.string().max(10).nullish(),
     warehouseMasterId: z.string().uuid().nullish(),
     minOrder: priceSchema.nullish(),
+    status: z.enum(OPERATING_MASTER_STATUSES).optional(),
     lines: z.array(priceListLineSchema).max(200).optional(),
     payload: z.record(z.string(), z.unknown()).optional(),
   })
@@ -460,6 +748,10 @@ export async function createOperatingMaster(
     resourceType: 'OPERATING_MASTER',
     companyId,
   });
+  if (body.momentId) {
+    throwMasterCheck(marketingOwnMasterCheck(await momentSetupSubtype(client, body.momentId), body));
+  }
+  applyManufacturingPayloadCheck(body.kind, body);
   try {
     const inserted = await client.query<MasterRow>(
       `INSERT INTO business.operating_master (
@@ -470,7 +762,7 @@ export async function createOperatingMaster(
          billing_state, delivery_state, parent_master_id, payload, status, version
        ) VALUES (
          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,
-         $21::date,$22,$23,$24,$25,$26,$27::jsonb,'ACTIVE',1
+         $21::date,$22,$23,$24,$25,$26,$27::jsonb,COALESCE($28,'ACTIVE'),1
        )
        RETURNING ${MASTER_COLUMNS}`,
       [
@@ -500,7 +792,8 @@ export async function createOperatingMaster(
         body.billingState ?? null,
         body.deliveryState ?? null,
         body.parentMasterId ?? null,
-        JSON.stringify(body.payload ?? {}),
+        JSON.stringify(masterPayloadWithExtras(body.payload, body.gstRegistration) ?? {}),
+        body.status ?? null,
       ]
     );
     return masterRecord(inserted.rows[0]!);
@@ -522,6 +815,18 @@ export async function updateOperatingMaster(
     resourceId: masterId,
     companyId,
   });
+  if (body.momentId) {
+    throwMasterCheck(marketingOwnMasterCheck(await momentSetupSubtype(client, body.momentId), body));
+  }
+  if (body.payload) {
+    const kindRow = body.kind
+      ? null
+      : await client.query<{ kind: string }>(
+          `SELECT kind FROM business.operating_master WHERE company_id = $1 AND master_id = $2`,
+          [companyId, masterId]
+        ).catch(() => ({ rows: [] as Array<{ kind: string }> }));
+    applyManufacturingPayloadCheck(body.kind ?? kindRow?.rows[0]?.kind ?? null, body);
+  }
   try {
     const updated = await client.query<MasterRow>(
       `UPDATE business.operating_master SET
@@ -551,7 +856,7 @@ export async function updateOperatingMaster(
          delivery_state = COALESCE($27, delivery_state),
          parent_master_id = COALESCE($28::uuid, parent_master_id),
          status = COALESCE($29, status),
-         payload = COALESCE($30::jsonb, payload),
+         payload = COALESCE($30::jsonb, payload) || COALESCE($31::jsonb, '{}'::jsonb),
          version = version + 1,
          updated_at = now()
        WHERE company_id = $1 AND master_id = $2 AND version = $3
@@ -586,7 +891,10 @@ export async function updateOperatingMaster(
         body.deliveryState ?? null,
         body.parentMasterId ?? null,
         body.status ?? null,
-        body.payload === undefined ? null : JSON.stringify(body.payload),
+        body.payload === undefined ? null : JSON.stringify(masterPayloadWithExtras(body.payload, body.gstRegistration)),
+        body.payload === undefined && body.gstRegistration
+          ? JSON.stringify({ gstRegistration: body.gstRegistration })
+          : null,
       ]
     );
     if (!updated.rows[0]) {
@@ -762,11 +1070,14 @@ export async function createPriceList(
     resourceType: 'OPERATING_PRICE_LIST',
     companyId,
   });
+  if (body.momentId) {
+    throwMasterCheck(marketingOwnRateCardCheck(await momentSetupSubtype(client, body.momentId), body.payload));
+  }
   const saved = await client.query<{ price_list_id: string }>(
     `INSERT INTO business.operating_price_list (
        company_id, moment_id, name, channel, price_unit, margin_pct, scheme_pct, gst_rate,
        valid_from, valid_to, warehouse_master_id, min_order, status, payload, version
-     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::date,$10::date,$11,$12,'ACTIVE',$13::jsonb,1)
+     ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9::date,$10::date,$11,$12,COALESCE($14,'ACTIVE'),$13::jsonb,1)
      RETURNING price_list_id`,
     [
       companyId,
@@ -782,6 +1093,7 @@ export async function createPriceList(
       body.warehouseMasterId ?? null,
       body.minOrder ?? null,
       JSON.stringify(body.payload ?? {}),
+      body.status ?? null,
     ]
   );
   const priceListId = saved.rows[0]!.price_list_id;

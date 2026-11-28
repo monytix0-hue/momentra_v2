@@ -5,10 +5,6 @@ import com.example.momentra.data.api.OperatingProjectionDto
 import com.example.momentra.ui.shell.business.distribution.DISTRIBUTION_SHEET_STATES
 import com.example.momentra.ui.shell.business.distribution.DistributionSheetState
 import com.example.momentra.ui.shell.business.distribution.distributionSheetForCode
-import com.example.momentra.ui.shell.business.manufacturing.MANUFACTURING_SHEET_STATES
-import com.example.momentra.ui.shell.business.manufacturing.ManufacturingSheetState
-import com.example.momentra.ui.shell.business.manufacturing.manufacturingSheetForCode
-import com.example.momentra.ui.shell.business.manufacturing.specFor
 import com.example.momentra.ui.shell.business.shared.OperatingV12Theme
 import com.example.momentra.ui.shell.business.shared.hasUsefulPulseChrome
 import com.example.momentra.ui.shell.business.shared.sectionByCode
@@ -47,30 +43,6 @@ class TradingSheetStateTest {
             TRADING_SHEET_STATES.map { it.spec.code }.toSet(),
             DISTRIBUTION_SHEET_STATES.map { it.spec.code }.toSet(),
         )
-    }
-
-    @Test
-    fun manufacturingListsExactlyEighteenSurfaces() {
-        assertEquals(18, MANUFACTURING_SHEET_STATES.size)
-        assertEquals(18, MANUFACTURING_SHEET_STATES.map { it.spec.code }.toSet().size)
-        // Manufacturing boards emit `production` instead of trading `network`.
-        val trading = TRADING_SHEET_STATES.map { it.spec.code }.toSet()
-        val manufacturing = MANUFACTURING_SHEET_STATES.map { it.spec.code }.toSet()
-        assertTrue(manufacturing.contains("production"))
-        assertFalse(manufacturing.contains("network"))
-        assertEquals(trading - setOf("network") + setOf("production"), manufacturing)
-    }
-
-    @Test
-    fun manufacturingMtoTitlesOverrideJobCopy() {
-        val orders = ManufacturingSheetState.OrdersCommitments.specFor("MADE_TO_ORDER")
-        assertEquals("Current Jobs", orders.title)
-        assertEquals(
-            "Work Orders & Commitments",
-            ManufacturingSheetState.OrdersCommitments.specFor("STANDARD_PRODUCTION").title,
-        )
-        assertEquals("Job Output", ManufacturingSheetState.Production.specFor("MADE_TO_ORDER").title)
-        assertEquals("Production", ManufacturingSheetState.Production.specFor("STANDARD_PRODUCTION").title)
     }
 
     @Test
@@ -135,7 +107,7 @@ class TradingSheetStateTest {
             com.example.momentra.ui.shell.business.shared.OperatingSheetChrome.figmaId("production"),
         )
         assertEquals(
-            "2513:30751",
+            "5:82846",
             com.example.momentra.ui.shell.business.shared.OperatingSheetChrome.figmaId("ME3"),
         )
         assertEquals(
@@ -165,11 +137,22 @@ class TradingSheetStateTest {
             com.example.momentra.ui.shell.business.trading.tradingSheetForPulseOrBoard("TARGET_BUDGET"),
         )
         assertEquals(
-            "2513:29426",
+            "5:81450",
             com.example.momentra.ui.shell.business.shared.OperatingSheetChrome.figmaId(
                 "ATTENTION",
                 "RETAIL_STORE",
             ),
+        )
+        assertEquals(
+            "5:81351",
+            com.example.momentra.ui.shell.business.shared.OperatingSheetChrome.figmaId(
+                "TARGET_BUDGET",
+                "RETAIL_STORE",
+            ),
+        )
+        assertEquals(
+            TradingSheetState.MyRetailBusiness,
+            com.example.momentra.ui.shell.business.trading.retailSheetForPulseOrBoard("M1"),
         )
     }
 
@@ -192,18 +175,12 @@ class TradingSheetStateTest {
         assertEquals(DistributionSheetState.FulfilmentMemory, distributionSheetForCode("fulfilment"))
         assertEquals(DistributionSheetState.PeoplePatterns, distributionSheetForCode("ME4"))
 
-        assertEquals(ManufacturingSheetState.OrdersCommitments, manufacturingSheetForCode("orders"))
-        assertEquals(ManufacturingSheetState.Production, manufacturingSheetForCode("production"))
-        assertNull(manufacturingSheetForCode("network"))
-        assertEquals(ManufacturingSheetState.FulfilmentMemory, manufacturingSheetForCode("fulfilment"))
-        assertEquals(ManufacturingSheetState.PeoplePatterns, manufacturingSheetForCode("ME4"))
     }
 
     @Test
     fun unknownSectionCodeHasNoSurface() {
         assertNull(tradingSheetForCode("not-a-section"))
         assertNull(distributionSheetForCode(""))
-        assertNull(manufacturingSheetForCode(""))
     }
 
     @Test

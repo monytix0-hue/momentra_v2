@@ -39,6 +39,20 @@ struct ShellModelTests {
         #expect(err.errorDescription == "expectedVersion is required.")
     }
 
+    @Test func apiErrorHumanizesRawZodUnrecognizedStatus() {
+        let raw = #"""
+        [{"code":"unrecognized_keys","keys":["status"],"path":[],"message":"Unrecognized key: \"status\""}]
+        """#
+        #expect(ApiValidationMessage.unrecognizedKeys(raw) == ["status"])
+        #expect(
+            ApiValidationMessage.humanize(raw)
+                == "This form sent a field the server doesn't accept: status."
+        )
+        let err = APIErrorKind.from(status: 400, code: "VALIDATION_FAILED", message: raw)
+        #expect(err == .validation(raw))
+        #expect(err.errorDescription == "This form sent a field the server doesn't accept: status.")
+    }
+
     @Test func apiErrorConflictUsesMessage() {
         let err = APIErrorKind.from(
             status: 409,

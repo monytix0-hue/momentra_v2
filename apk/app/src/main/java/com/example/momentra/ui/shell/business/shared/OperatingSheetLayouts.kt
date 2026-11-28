@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.OperatingActivityDto
 import com.example.momentra.data.api.OperatingDocumentDto
 import com.example.momentra.data.api.OperatingProjectionDto
+import com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture
 import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.theme.PlusJakartaSans
 import kotlinx.coroutines.launch
@@ -92,6 +93,66 @@ internal fun HoldCaptureLayout(
     form: CaptureForm,
     model: OperatingProjectionDto,
 ) {
+    if (ManufacturingCapture.isManufacturing(model.subtype)) {
+        val mto = ManufacturingCapture.isMto(model.subtype)
+        Text(
+            ManufacturingCapture.holdCopy(model.subtype),
+            color = SheetMuted,
+            fontFamily = PlusJakartaSans,
+            fontSize = 12.sp,
+        )
+        ChoiceBlock("Hold", listOf("Hold", "Release"), form.choice.ifBlank { "Hold" }) { form.choice = it }
+        val open = ManufacturingCapture.holdParents(model.activity, model.subtype)
+        Text(
+            if (open.isEmpty()) {
+                if (mto) "No open job to hold." else "No open work order to hold."
+            } else {
+                if (mto) "Jobs / orders" else "Work orders"
+            },
+            color = SheetMuted,
+            fontFamily = PlusJakartaSans,
+            fontSize = 12.sp,
+        )
+        open.take(8).forEach { row ->
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (form.parentId == row.id) SheetHigh else Color.Transparent)
+                    .border(
+                        1.dp,
+                        if (form.parentId == row.id) SheetAccent else SheetBorder,
+                        RoundedCornerShape(12.dp),
+                    )
+                    .clickable {
+                        form.parentId = row.id
+                        form.purpose = row.title
+                    }
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    row.title,
+                    color = SheetInk,
+                    fontFamily = PlusJakartaSans,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                )
+                Text(
+                    listOfNotNull(
+                        row.counterpartyName?.takeIf { it.isNotBlank() },
+                        row.status?.takeIf { it.isNotBlank() },
+                        row.badge?.takeIf { it.isNotBlank() },
+                    ).joinToString(" · "),
+                    color = SheetMuted,
+                    fontFamily = PlusJakartaSans,
+                    fontSize = 12.sp,
+                )
+            }
+        }
+        EditField("Hold reason", form.holdReason, "Optional") { form.holdReason = it }
+        return
+    }
     ChoiceBlock("Hold", listOf("Order", "Dispatch"), form.holdTarget) { form.holdTarget = it }
     val wanted = if (form.holdTarget == "Dispatch") "SHIPMENT" else "ORDER"
     val open = model.activity.filter { it.eventType == wanted }
@@ -141,7 +202,10 @@ internal fun HoldCaptureLayout(
             )
         }
     }
-    EditField("Hold reason", form.holdReason, "Required") { form.holdReason = it.take(200) }
+    LovField("Pending requests", form.purpose, "request") { form.lovKind = OperatingLovKind.PENDING_REQUESTS }
+    LovField("Hold reason", form.holdReason, "reason") { form.lovKind = OperatingLovKind.REASON }
+    LovField("Staff", form.party, "staff") { form.lovKind = OperatingLovKind.STAFF }
+    LovField("Note", form.note, "note") { form.lovKind = OperatingLovKind.NOTE }
     Text(
         "A hold freezes the record where it is. Release it before completing or delivering.",
         color = SheetMuted,
@@ -179,18 +243,19 @@ internal fun TransferCaptureLayout(
         )
         LocationPicker(form, locations)
     } else {
-        EditField("From location", form.transferFromName, "Required") { form.transferFromName = it }
-        EditField("To location", form.transferToName, "Required") { form.transferToName = it }
+        LovField("From location", form.transferFromName, "location") {
+            form.lovKind = OperatingLovKind.LOCATION
+        }
+        LovField("To location", form.transferToName, "location") {
+            // Second LOCATION pick fills transferTo via applyLov when From is already set.
+            form.lovKind = OperatingLovKind.LOCATION
+        }
     }
     FieldRow {
-        EditField("Quantity", form.quantity, "Required", Modifier.weight(1f)) { form.quantity = it }
+        LovField("Quantity", form.quantity, "qty", Modifier.weight(1f)) { form.lovKind = OperatingLovKind.STOCK_QTY }
         LovField("Unit", form.unit, "UOM", Modifier.weight(1f)) { form.lovKind = "UOM" }
     }
-    ChoiceBlock(
-        "Reason",
-        listOf("Stocktake", "Replenishment", "Damage", "Correction"),
-        form.stockReason,
-    ) { form.stockReason = it }
+    LovField("Stock reason", form.stockReason, "reason") { form.lovKind = OperatingLovKind.STOCK_REASON }
     ChoiceBlock("Ownership", listOf("Owned", "Consignment"), form.ownership) { form.ownership = it }
     Text(
         "A transfer moves stock between two places. Total on-hand does not change.",
@@ -283,9 +348,26 @@ internal fun ReprintCaptureLayout(
     var document by remember { mutableStateOf<OperatingDocumentDto?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     val momentId = OperatingChromeState.momentId
-    val sources = model.activity.filter { it.eventType in setOf("SALE", "PURCHASE", "SERVICE") }
-    ChoiceBlock("Document", listOf("Invoice", "Challan"), form.reprintKind.lowercase().replaceFirstChar { it.uppercase() }) {
-        form.reprintKind = if (it.equals("Challan", true)) "CHALLAN" else "INVOICE"
+    val manufacturing = ManufacturingCapture.isManufacturing(model.subtype)
+    val sources = if (manufacturing) {
+        com.example.momentra.ui.shell.business.manufacturing.ManufacturingP1.reprintSources(model.activity, form.reprintKind)
+    } else {
+        model.activity.filter { it.eventType in setOf("SALE", "PURCHASE", "SERVICE") }
+    }
+    if (manufacturing) {
+        // Manufacturing documents: invoice, job card, and challan (itemized deliveries only).
+        val p1 = com.example.momentra.ui.shell.business.manufacturing.ManufacturingP1
+        ChoiceBlock("Document", p1.REPRINT_LABELS, p1.reprintLabel(form.reprintKind)) {
+            form.reprintKind = p1.reprintKind(it)
+            form.reprintSourceId = ""
+        }
+        if (form.reprintKind == "CHALLAN" && sources.isEmpty()) {
+            MfgNote("A challan reprints an itemized delivery. Record a delivery with a quantity first.")
+        }
+    } else {
+        ChoiceBlock("Document", listOf("Invoice", "Challan"), form.reprintKind.lowercase().replaceFirstChar { it.uppercase() }) {
+            form.reprintKind = if (it.equals("Challan", true)) "CHALLAN" else "INVOICE"
+        }
     }
     Text("Source record", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
     sources.take(10).forEach { row ->
@@ -336,21 +418,36 @@ internal fun ReprintCaptureLayout(
         )
     }
     document?.let { doc ->
+        val jobLines = ManufacturingCapture.jobCardLines(doc)
+        val challanLines = com.example.momentra.ui.shell.business.manufacturing.ManufacturingP1.challanLines(doc)
         SummaryCard(
-            doc.documentNumber.ifBlank { "Document" },
-            listOfNotNull(
-                doc.buyer.name?.takeIf { it.isNotBlank() }?.let { "To $it" },
-                if (doc.lines.isNotEmpty()) "${doc.lines.size} line${if (doc.lines.size == 1) "" else "s"}" else null,
-                doc.grandTotal?.takeIf { it.isNotBlank() }?.let { "Total ${formatOperatingAmount(doc.currency, it)}" },
-                "Reprint reads the record. Nothing is posted.",
-            ),
+            doc.documentNumber.ifBlank { if (jobLines.isNotEmpty()) "Job card" else if (challanLines.isNotEmpty()) "Challan" else "Document" },
+            buildList {
+                if (challanLines.isNotEmpty()) addAll(challanLines)
+                else if (jobLines.isNotEmpty()) addAll(jobLines)
+                else {
+                    doc.buyer.name?.takeIf { it.isNotBlank() }?.let { add("To $it") }
+                    if (doc.lines.isNotEmpty()) add("${doc.lines.size} line${if (doc.lines.size == 1) "" else "s"}")
+                    doc.grandTotal?.takeIf { it.isNotBlank() }?.let { add("Total ${formatOperatingAmount(doc.currency, it)}") }
+                }
+                add("Reprint reads the record. Same number. Nothing is posted.")
+            },
         )
     }
     if (error != null) {
-        Text(error ?: "", color = Color(0xFFF87171), fontFamily = PlusJakartaSans, fontSize = 12.sp)
+        Text(
+            error ?: "",
+            color = if (ManufacturingCapture.isManufacturing(model.subtype)) com.example.momentra.ui.theme.ManufacturingAmber.negative else Color(0xFFF87171),
+            fontFamily = PlusJakartaSans,
+            fontSize = 12.sp,
+        )
     }
     Text(
-        "A reprint is a read — the invoice or challan is drawn on device from the recorded data.",
+        if (manufacturing) {
+            "A reprint is a read — the invoice, job card or challan is drawn on device from the recorded data, same number."
+        } else {
+            "A reprint is a read — the invoice or challan is drawn on device from the recorded data."
+        },
         color = SheetMuted,
         fontFamily = PlusJakartaSans,
         fontSize = 12.sp,
@@ -369,65 +466,56 @@ internal fun MtoQuoteLifecycleCapture(
     model: OperatingProjectionDto,
     currency: String,
 ) {
-    val quotes = model.activity.filter { it.eventType == "CUSTOMER_ORDER" }
+    val p1 = com.example.momentra.ui.shell.business.manufacturing.ManufacturingP1
+    // Open quotes only (superseded / cancelled / accepted never listed); expired ones carry a badge.
+    val quotes = p1.openQuotes(model.activity)
+    val pick: (com.example.momentra.data.api.OperatingActivityDto) -> Unit = { row ->
+        form.parentId = row.id
+        form.party = row.counterpartyName.orEmpty().ifBlank { row.title }
+        form.amount = row.amount.orEmpty()
+        form.quantity = row.quantity.orEmpty()
+        form.unit = row.unit.orEmpty()
+        form.mfg.quoteValidUntil = row.quoteValidUntil?.take(10).orEmpty()
+    }
+    val selected = quotes.firstOrNull { it.id == form.parentId }
+    val expired = selected?.let { p1.isQuoteExpired(it) } == true
     when (mode) {
         "CONFIRM" -> {
             if (form.goodsStatusLabel.isBlank()) form.goodsStatusLabel = "Accepted"
-            Text("Accepted quote", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
-            quotes.take(8).forEach { row ->
-                TextButton(onClick = {
-                    form.parentId = row.id
-                    form.party = row.counterpartyName.orEmpty().ifBlank { row.title }
-                    form.amount = row.amount.orEmpty()
-                    form.quantity = row.quantity.orEmpty()
-                }) {
-                    Text(
-                        if (form.parentId == row.id) "Selected ${row.title}" else row.title,
-                        color = Color.White,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 13.sp,
-                    )
-                }
-            }
+            MfgParentPicker(form, "Quote to accept", quotes, "No open quote to accept.", errorKey = ManufacturingCapture.FIELD_PARENT, badge = { p1.quoteBadge(it) }, onPick = pick)
+            if (expired) MfgNote(p1.EXPIRED_QUOTE_HINT, warning = true)
             AmountBlock("Confirmed value (ex tax)", currency, form.amount, "Commitment · not revenue") { form.amount = it }
             EditField("Customer", form.party, "Required") { form.party = it }
             EditField("Quantity", form.quantity, "Required") { form.quantity = it }
             EditField("Unit", form.unit, "pcs") { form.unit = it }
+            if (expired) MfgQuoteValidUntil(form)
+            MfgFieldError(form, ManufacturingCapture.FIELD_QUOTATION)
             Text(
-                "Acceptance creates the confirmed order and turns on job pickers. Still no revenue, AR or GST.",
+                "Acceptance writes the confirmed order and closes the quote it supersedes. Still no revenue, AR or GST.",
                 color = SheetMuted,
                 fontFamily = PlusJakartaSans,
                 fontSize = 12.sp,
             )
         }
         else -> {
-            if (form.goodsStatusLabel.isBlank()) form.goodsStatusLabel = "Expired"
-            Text("Quote to revise", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
-            quotes.take(8).forEach { row ->
-                TextButton(onClick = {
-                    form.parentId = row.id
-                    form.party = row.counterpartyName.orEmpty().ifBlank { row.title }
-                    form.amount = row.amount.orEmpty()
-                    form.quantity = row.quantity.orEmpty()
-                }) {
-                    Text(
-                        if (form.parentId == row.id) "Revising ${row.title}" else row.title,
-                        color = Color.White,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 13.sp,
-                    )
-                }
-            }
+            if (form.goodsStatusLabel.isBlank()) form.goodsStatusLabel = "Sent"
+            MfgParentPicker(form, "Quote to revise", quotes, "No open quote to revise.", errorKey = ManufacturingCapture.FIELD_PARENT, badge = { p1.quoteBadge(it) }, onPick = pick)
             ChoiceBlock(
                 "Status",
-                listOf("Draft", "Sent", "Accepted", "Rejected", "Expired"),
+                listOf("Draft", "Sent", "Rejected", "Expired"),
                 form.goodsStatusLabel,
             ) { form.goodsStatusLabel = it }
-            AmountBlock("Revised quote value", currency, form.amount, "Preview only · no AR") { form.amount = it }
-            EditField("Customer", form.party, "Required") { form.party = it }
-            EditField("Quantity", form.quantity, "Required") { form.quantity = it }
+            val reissue = form.goodsStatusLabel == "Draft" || form.goodsStatusLabel == "Sent"
+            if (reissue) {
+                AmountBlock("Revised quote value", currency, form.amount, "Preview only · no AR") { form.amount = it }
+                EditField("Customer", form.party, "Required") { form.party = it }
+                EditField("Quantity", form.quantity, "Required") { form.quantity = it }
+                MfgQuoteValidUntil(form)
+            }
+            MfgFieldError(form, ManufacturingCapture.FIELD_QUOTATION)
             Text(
-                "A revise replaces the prior quote status. It still creates no revenue until an invoice posts.",
+                if (reissue) "A revision issues a new quote that supersedes the selected one. Still no revenue until an invoice posts."
+                else "Marks the selected quote ${form.goodsStatusLabel.lowercase()}. Nothing is posted.",
                 color = SheetMuted,
                 fontFamily = PlusJakartaSans,
                 fontSize = 12.sp,
@@ -436,35 +524,26 @@ internal fun MtoQuoteLifecycleCapture(
     }
 }
 
-/** `MTO-QA · Open Production Job` / Job status change. */
+/** `MTO-QA · Open Production Job` / Job status change / Cancel order. */
 @Composable
 internal fun MtoJobLifecycleCapture(
     form: CaptureForm,
     mode: String,
     model: OperatingProjectionDto,
 ) {
-    val orders = model.activity.filter { it.eventType == "CUSTOMER_ORDER" }
-    Text(
-        if (mode == "OPEN_JOB") "Confirmed order" else "Open job / order",
-        color = SheetMuted,
-        fontFamily = PlusJakartaSans,
-        fontSize = 12.sp,
-    )
-    orders.take(8).forEach { row ->
-        TextButton(onClick = {
+    val p1 = com.example.momentra.ui.shell.business.manufacturing.ManufacturingP1
+    if (mode == "OPEN_JOB") {
+        MfgParentPicker(
+            form,
+            "Confirmed order",
+            p1.openOrders(model.activity),
+            "Confirm a customer order before opening a job.",
+        ) { row ->
             form.parentId = row.id
             form.party = row.counterpartyName.orEmpty()
             form.quantity = row.quantity.orEmpty()
-        }) {
-            Text(
-                if (form.parentId == row.id) "Selected ${row.title}" else row.title,
-                color = Color.White,
-                fontFamily = PlusJakartaSans,
-                fontSize = 13.sp,
-            )
+            form.unit = row.unit.orEmpty()
         }
-    }
-    if (mode == "OPEN_JOB") {
         EditField("Job ID", form.purpose, "e.g. J-07") { form.purpose = it }
         EditField("Job target qty", form.quantity, "From confirmed order") { form.quantity = it }
         EditField("Unit", form.unit, "pcs") { form.unit = it }
@@ -475,20 +554,48 @@ internal fun MtoJobLifecycleCapture(
             fontFamily = PlusJakartaSans,
             fontSize = 12.sp,
         )
-    } else {
-        ChoiceBlock(
-            "Job status",
-            listOf("Open", "In progress", "On hold", "Complete", "Cancelled"),
-            form.choice.ifBlank { "In progress" },
-        ) { form.choice = it }
-        NoteField("Status note", form.purpose, "Required") { form.purpose = it }
-        Text(
-            "Status is an operational signal. It never posts production output or revenue.",
-            color = SheetMuted,
-            fontFamily = PlusJakartaSans,
-            fontSize = 12.sp,
-        )
+        return
     }
+    ChoiceBlock(
+        "Record",
+        listOf("Job status", "Cancel order"),
+        if (form.mfg.action == p1.ACTION_CANCEL_ORDER) "Cancel order" else "Job status",
+    ) {
+        form.mfg.action = if (it == "Cancel order") p1.ACTION_CANCEL_ORDER else ""
+        form.parentId = ""
+    }
+    if (form.mfg.action == p1.ACTION_CANCEL_ORDER) {
+        MfgOrderCancelCapture(form, model)
+        return
+    }
+    MfgParentPicker(
+        form,
+        "Open job / order",
+        p1.jobStatusTargets(model.activity),
+        "No open job or order.",
+        badge = { p1.statusLabel(p1.jobStatus(it)) },
+    ) { row ->
+        form.parentId = row.id
+        form.party = row.counterpartyName.orEmpty()
+        form.quantity = row.quantity.orEmpty()
+        form.choice = ""
+    }
+    val target = model.activity.firstOrNull { it.id == form.parentId }
+    val allowed = p1.allowedStatusChoices(target)
+    if (target != null && allowed.isEmpty()) {
+        MfgNote("This job is ${p1.statusLabel(p1.jobStatus(target)).lowercase()} — no further status change.", warning = true)
+    } else if (allowed.isNotEmpty()) {
+        if (form.choice !in allowed) form.choice = allowed.first()
+        ChoiceBlock("Move to", allowed, form.choice) { form.choice = it }
+    }
+    MfgFieldError(form, p1.FIELD_PRODUCTION_STATUS)
+    NoteField("Status note", form.purpose, "Required") { form.purpose = it }
+    Text(
+        "Status is an operational signal. Only moves allowed from the current status are offered; it never posts output or revenue.",
+        color = SheetMuted,
+        fontFamily = PlusJakartaSans,
+        fontSize = 12.sp,
+    )
 }
 
 /**
@@ -502,7 +609,11 @@ internal fun ReworkScrapCapture(
     model: OperatingProjectionDto,
     actor: String,
 ) {
-    ChoiceBlock("Mode", listOf("Rework", "Scrap", "Job work out"), form.choice.ifBlank { "Rework" }) {
+    ChoiceBlock(
+        "Disposition",
+        ManufacturingCapture.DISPOSITION_CHOICES,
+        form.choice.ifBlank { "Rework" },
+    ) {
         form.choice = it
     }
     ChoiceBlock(
@@ -510,12 +621,16 @@ internal fun ReworkScrapCapture(
         when (form.choice) {
             "Scrap" -> listOf("Scrap to waste", "Scrap & quarantine")
             "Job work out" -> listOf("Send to vendor", "Receive from vendor")
+            "Reserve" -> listOf("Reserve stock", "Hold in reserve")
+            "Release" -> listOf("Release reserve", "Return to available")
             else -> listOf("Send to rework", "Return from rework")
         },
         form.purpose.ifBlank {
             when (form.choice) {
                 "Scrap" -> "Scrap to waste"
                 "Job work out" -> "Send to vendor"
+                "Reserve" -> "Reserve stock"
+                "Release" -> "Release reserve"
                 else -> "Send to rework"
             }
         },

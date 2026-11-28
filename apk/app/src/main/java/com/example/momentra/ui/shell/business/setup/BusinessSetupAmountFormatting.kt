@@ -10,6 +10,17 @@ object BusinessSetupAmountFormatting {
     fun isAmountHelper(helper: String): Boolean =
         helper == "Amount" || helper.startsWith("Amount ")
 
+    /** Helper text under the field: drops the internal `Amount` marker (Figma shows only the copy). */
+    fun visibleHelper(helper: String): String = when {
+        helper == "Amount" -> ""
+        helper.startsWith("Amount · ") -> helper.removePrefix("Amount · ")
+        else -> helper
+    }
+
+    /** Draft values hydrated as plain digits (`30000`) render grouped (`30,000`). */
+    fun displayAmount(stored: String): String =
+        if (stored.isEmpty()) stored else formatIndianAmount(stored)
+
     fun plainAmount(raw: String): String = buildString {
         var dot = false
         for (c in raw) {

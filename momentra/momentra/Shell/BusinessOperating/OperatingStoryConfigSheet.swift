@@ -7,6 +7,8 @@ struct OperatingStoryConfigSheet: View {
     let theme: OperatingSheetTheme
     let noun: String
     var onDismiss: () -> Void
+    /// Copy / period / chart flavor — `.marketingOwn` for OWN_BUSINESS_CAMPAIGN; `.default` elsewhere.
+    var flavor: StoryFlavor = .default
 
     var body: some View {
         TradingStoryExperience(
@@ -14,7 +16,8 @@ struct OperatingStoryConfigSheet: View {
             momentId: momentId,
             theme: theme,
             noun: noun,
-            onDismiss: onDismiss
+            onDismiss: onDismiss,
+            flavor: flavor
         )
     }
 }

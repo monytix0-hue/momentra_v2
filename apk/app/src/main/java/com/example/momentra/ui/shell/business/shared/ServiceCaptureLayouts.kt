@@ -13,15 +13,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.OperatingActivityDto
+import com.example.momentra.data.api.OperatingDocumentDto
 import com.example.momentra.data.api.OperatingProjectionDto
+import com.example.momentra.data.repository.BusinessSliceRepository
+import com.example.momentra.ui.shell.business.service.ConsumerCapture
+import com.example.momentra.ui.shell.business.service.ConsumerP1
 import com.example.momentra.ui.theme.PlusJakartaSans
 import com.example.momentra.ui.theme.ServicesTeal
 
@@ -173,13 +184,43 @@ internal fun ServiceFinalizeChargeCapture(
             else -> form.entryMode = "From booking"
         }
     }
-    AmountBlock(
-        ServiceCaptureCopy.amountLabel("SERVICE"),
-        currency,
-        form.amount,
-        form.itemName.ifBlank { form.purpose }.ifBlank { ServiceCaptureCopy.amountHint("SERVICE") },
-    ) { form.amount = it }
-    EditField("Client", form.party, "Named client") { form.party = it }
+    val amountChip = if (ConsumerCapture.isItemized(form.entryMode)) "Itemized" else "Quick amount"
+    ServiceModeChips(listOf("Quick amount", "Itemized"), amountChip) { picked ->
+        form.entryMode = buildString {
+            val walk = if (ConsumerCapture.isWalkIn(form.entryMode)) "Walk-in charge" else "From booking"
+            append(walk)
+            if (picked == "Itemized") append(" · Itemized")
+        }
+    }
+    if (chip == "From booking") {
+        // Cancelled, no-show, voided and held rows can never be charged.
+        val bookings = model.activity.filter { ConsumerCapture.isChargeableBooking(it) }
+        if (bookings.isNotEmpty()) {
+            val selected = bookings.firstOrNull { it.id == form.parentId }?.title ?: "Select booking"
+            ChoiceBlock("Booking", bookings.map { it.title.ifBlank { it.id } }, selected) { title ->
+                val row = bookings.firstOrNull { it.title == title || it.id == title }
+                form.parentId = row?.id.orEmpty()
+                // Only apply an advance when a deposit actually sits on the booking.
+                form.advanceApplied = ConsumerCapture.hasDeposit(model.activity, row?.id)
+                if (form.party.isBlank()) form.party = row?.counterpartyName.orEmpty()
+            }
+        }
+    }
+    if (ConsumerCapture.isItemized(form.entryMode)) {
+        EditField("Service line", form.itemName, "Add at least one item") { form.itemName = it }
+    } else {
+        AmountBlock(
+            ServiceCaptureCopy.amountLabel("SERVICE"),
+            currency,
+            form.amount,
+            form.itemName.ifBlank { form.purpose }.ifBlank { ServiceCaptureCopy.amountHint("SERVICE") },
+        ) { form.amount = it }
+    }
+    EditField(
+        "Client",
+        form.party,
+        if (ConsumerCapture.isWalkIn(form.entryMode)) "Optional when received in full" else "Named client when a balance remains",
+    ) { form.party = it }
     LovField(
         "Service",
         form.itemName.ifBlank { form.purpose },
@@ -190,10 +231,12 @@ internal fun ServiceFinalizeChargeCapture(
         listOf("Collect now", "Part collect", "Pay later"),
         form.choice.ifBlank { "Collect now" },
     ) { form.choice = it }
-    if (form.choice.contains("Part", ignoreCase = true) || form.choice.contains("Collect now", ignoreCase = true) && form.receivedAmount.isNotBlank()) {
-        EditField("Collect now", form.receivedAmount, "Optional partial") { form.receivedAmount = it }
+    if (form.choice.contains("Part", ignoreCase = true)) {
+        EditField("Received now", form.receivedAmount, "Amount received now") { form.receivedAmount = it }
     }
-    val sac = form.detail.takeIf { it.isNotBlank() }
+    ConsumerChargeP1(form, model, currency)
+    val sac = consumerServiceMaster(form, model)?.let { ConsumerP1.sacForService(model.masters, it.id, it.name) }
+        ?: form.detail.takeIf { it.isNotBlank() && it.all(Char::isDigit) }
     val gstLine = if (sac != null) {
         "18% · SAC $sac · CGST 9% + SGST 9%"
     } else {
@@ -260,11 +303,26 @@ internal fun ServiceCollectionCapture(
     ) { form.amount = it }
     EditField("Client", form.party, "Named client") { form.party = it }
     val open = model.paymentReadiness.firstOrNull { it.id == form.parentId }
+    val depositBookings = model.activity.filter { ConsumerCapture.canTakeDeposit(it) && it.eventType.equals("APPOINTMENT", true) }
+    val sourceLabel = open?.title?.ifBlank { null }
+        ?: depositBookings.firstOrNull { it.id == form.parentId }?.title
+        ?: form.purpose.ifBlank { "Open charge or booking deposit" }
     LovField(
         "Source",
-        open?.title?.ifBlank { null } ?: form.purpose.ifBlank { "Open charge / package" },
-        if (model.paymentReadiness.none { it.relevance == "RECEIVABLE" }) "Nothing is open" else "Open charge / package",
+        sourceLabel,
+        "Posted invoice or unearned deposit on a booking",
     ) { form.lovKind = "OBLIGATION" }
+    if (depositBookings.isNotEmpty()) {
+        ChoiceBlock(
+            "Or booking deposit",
+            depositBookings.map { it.title.ifBlank { it.counterpartyName ?: it.id } },
+            depositBookings.firstOrNull { it.id == form.parentId }?.title ?: "Select booking",
+        ) { title ->
+            val row = depositBookings.firstOrNull { it.title == title || it.counterpartyName == title || it.id == title }
+            form.parentId = row?.id.orEmpty()
+            if (form.party.isBlank()) form.party = row?.counterpartyName.orEmpty()
+        }
+    }
     ChoiceBlock(
         "Method",
         listOf("UPI", "Cash", "Card", "Bank transfer"),
@@ -376,6 +434,42 @@ internal fun ServiceStockCapture(
 // SVC-QA-07 · Booking
 // ---------------------------------------------------------------------------------
 
+/**
+ * Date, start time and length for a booking, hold or reschedule. The sheet posts
+ * `occurredAt` = date + start (full ISO, never null) and `contract.endsAt` = start + length.
+ */
+@Composable
+internal fun ServiceSlotFields(form: CaptureForm, dateLabel: String = "Date") {
+    val context = LocalContext.current
+    ReadField(dateLabel, form.dateText) { form.dateOpen = true }
+    ReadField("Start time", ConsumerCapture.timeLabel(form.slotTime)) {
+        android.app.TimePickerDialog(
+            context,
+            { _, hour, minute -> form.slotTime = java.time.LocalTime.of(hour, minute) },
+            form.slotTime.hour,
+            form.slotTime.minute,
+            true,
+        ).show()
+    }
+    ChoiceBlock(
+        "Length",
+        ConsumerCapture.DURATION_CHOICES.map { ConsumerCapture.durationLabel(it) },
+        ConsumerCapture.durationLabel(form.slotMinutes),
+        error = form.fieldErrors.containsKey(ConsumerCapture.FIELD_ENDS_AT),
+    ) { label -> ConsumerCapture.durationFromLabel(label)?.let { form.slotMinutes = it } }
+    val end = ConsumerCapture.parseInstant(form.slotEndIso)
+        ?.atZoneSameInstant(java.time.ZoneId.systemDefault())
+        ?.toLocalTime()
+    ReadField("Ends", end?.let { ConsumerCapture.timeLabel(it) } ?: "—")
+}
+
+/** Prefill the slot pickers from a booking / held slot so Confirm / Reschedule start from its time. */
+internal fun prefillSlot(form: CaptureForm, row: OperatingActivityDto?) {
+    val (day, time) = ConsumerCapture.rowSlot(row) ?: return
+    form.eventDate = day
+    form.slotTime = time
+}
+
 @Composable
 internal fun ServiceBookingCapture(
     form: CaptureForm,
@@ -385,25 +479,32 @@ internal fun ServiceBookingCapture(
     val chips = ServiceCaptureCopy.modeChips("APPOINTMENT")
     val chip = if (form.entryMode.contains("Walk", ignoreCase = true)) "Walk-in" else "Appointment"
     ServiceModeChips(chips, chip) { form.entryMode = it }
+    Text(
+        ConsumerCapture.BOOKING_ESTIMATE_LABEL,
+        color = SheetMuted,
+        fontFamily = PlusJakartaSans,
+        fontSize = 12.sp,
+    )
     AmountBlock(
         ServiceCaptureCopy.amountLabel("APPOINTMENT"),
         currency,
         form.amount,
-        ServiceCaptureCopy.amountHint("APPOINTMENT"),
+        ConsumerCapture.BOOKING_ESTIMATE_LABEL,
     ) { form.amount = it }
-    EditField("Client", form.party, "Named client") { form.party = it }
+    EditField("Client", form.party, "Named client required") { form.party = it }
     LovField(
         "Service",
         form.purpose.ifBlank { form.itemName },
         "Pick from Services",
     ) { OperatingChromeState.servicesBrowserOpen = "APPOINTMENT" }
-    ReadField("Slot", form.dateText) { form.dateOpen = true }
-    EditField("Pro", form.detail, "Staff") { form.detail = it }
-    ChoiceBlock(
-        "Status",
-        listOf("Booked", "Confirmed", "Arrived", "No-show"),
-        form.choice.ifBlank { "Booked" },
-    ) { form.choice = it }
+    ServiceSlotFields(form, "Slot date")
+    EditField("Staff", form.detail, "Optional") { form.detail = it }
+    EditField("Room", form.roomName, "Optional") { form.roomName = it }
+    ConsumerBookingP1(form, model)
+    EditField("Location", form.locationName.ifBlank { form.channel }, "Optional") {
+        form.locationName = it
+        form.channel = it
+    }
     ServiceMoreDetails(form.moreOpen) { form.moreOpen = !form.moreOpen }
     if (form.moreOpen) NoteField("Note", form.note, "Optional") { form.note = it }
     ServiceWhyPanel(ServiceCaptureCopy.why("APPOINTMENT"))
@@ -419,46 +520,39 @@ internal fun ServiceStatusCapture(
     model: OperatingProjectionDto,
     seed: OperatingActivityDto?,
 ) {
-    val chips = ServiceCaptureCopy.modeChips("STATUS")
-    val chip = when {
-        form.choice.contains("Complete", ignoreCase = true) -> "Complete"
-        form.choice.contains("Reschedule", ignoreCase = true) -> "Reschedule"
-        else -> "Start"
+    // One action, PATCHed onto the booking as `appointmentAction` (never a new UPDATE row).
+    val actions = listOf("Start", "Complete", "Reschedule", "No-show", "Cancel")
+    val action = actions.firstOrNull { ConsumerCapture.statusAction(it) == ConsumerCapture.statusAction(form.choice) } ?: "Start"
+    LaunchedEffect(Unit) {
+        if (ConsumerCapture.statusAction(form.choice) == null) form.choice = "Start"
     }
-    ServiceModeChips(chips, chip) { form.choice = it }
-    val bookings = model.activity.filter { it.eventType.equals("APPOINTMENT", ignoreCase = true) }
+    ServiceModeChips(actions, action) { form.choice = it }
+    // Only open (booked / in progress) bookings — never held, cancelled, no-show or voided.
+    val bookings = model.activity.filter { ConsumerCapture.isStatusTarget(it) }
     val bookingLabel = bookings.firstOrNull { it.id == form.parentId }?.title
         ?: seed?.title
-        ?: form.purpose.ifBlank { "Select booking" }
+        ?: "Select booking"
     if (bookings.isNotEmpty()) {
         ChoiceBlock(
             "Booking",
-            bookings.map { it.title },
+            bookings.map { it.title.ifBlank { it.id } },
             bookingLabel,
+            error = form.fieldErrors.containsKey(ConsumerCapture.FIELD_PARENT),
         ) { title ->
-            val row = bookings.firstOrNull { it.title == title }
+            val row = bookings.firstOrNull { it.title == title || it.id == title }
             form.parentId = row?.id.orEmpty()
-            form.purpose = title
+            form.purpose = row?.title.orEmpty()
+            prefillSlot(form, row)
         }
     } else {
-        EditField("Booking", form.purpose, "Booking ref") { form.purpose = it }
+        Text("No open booking to update.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
     }
-    ChoiceBlock(
-        "Status",
-        listOf("In progress", "Completed", "Rescheduled", "No-show", "Cancelled"),
-        form.activityStatus.ifBlank {
-            when (chip) {
-                "Complete" -> "Completed"
-                "Reschedule" -> "Rescheduled"
-                else -> "In progress"
-            }
-        },
-    ) { form.activityStatus = it }
-    EditField("Pro", form.detail, "Staff") { form.detail = it }
-    EditField("Room", form.channel, "Room / chair") { form.channel = it }
+    if (action == "Reschedule") {
+        ServiceSlotFields(form, "New date")
+    }
+    ConsumerCancelP1(form, model)
     ServiceMoreDetails(form.moreOpen) { form.moreOpen = !form.moreOpen }
     if (form.moreOpen) NoteField("Note", form.note, "Optional") { form.note = it }
-    ReadField("Due", form.dateText) { form.dateOpen = true }
     ServiceWhyPanel(ServiceCaptureCopy.why("STATUS"))
 }
 
@@ -522,4 +616,174 @@ internal fun ServiceIssueCapture(
     ServiceMoreDetails(form.moreOpen) { form.moreOpen = !form.moreOpen }
     if (form.moreOpen) NoteField("Note", form.note, "Optional") { form.note = it }
     ServiceWhyPanel(ServiceCaptureCopy.why("ISSUE"))
+}
+
+
+// ---------------------------------------------------------------------------------
+// SVC utility · Appointment hold (5:70742)
+// ---------------------------------------------------------------------------------
+
+@Composable
+internal fun ServiceHoldCapture(
+    form: CaptureForm,
+    model: OperatingProjectionDto,
+) {
+    val action = when (ConsumerCapture.holdAction(form.choice.ifBlank { "HOLD" })) {
+        "CONFIRM" -> "Confirm"
+        "RELEASE" -> "Release"
+        else -> "Hold"
+    }
+    ServiceModeChips(listOf("Hold", "Confirm", "Release"), action) { form.choice = it }
+    Text(ServiceCaptureCopy.why("HOLD"), color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    val held = model.activity.filter { ConsumerCapture.isHeldSlot(it) }
+    if (action != "Hold") {
+        if (held.isEmpty()) {
+            Text("No held slot to confirm or release.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+        } else {
+            ChoiceBlock(
+                "Held slot",
+                held.map { it.title.ifBlank { it.id } },
+                held.firstOrNull { it.id == form.parentId }?.title ?: "Select slot",
+            ) { title ->
+                val row = held.firstOrNull { it.title == title || it.id == title }
+                form.parentId = row?.id.orEmpty()
+                if (form.party.isBlank()) form.party = row?.counterpartyName.orEmpty()
+                prefillSlot(form, row)
+            }
+        }
+    }
+    if (action == "Hold" || (action == "Confirm" && form.parentId.isNotBlank())) {
+        ServiceSlotFields(form, if (action == "Hold") "Slot date" else "Confirmed date")
+    }
+    if (action == "Confirm" || action == "Hold") {
+        EditField("Client", form.party, if (action == "Confirm") "Named client required" else "Optional") { form.party = it }
+        EditField("Staff", form.detail, "Optional") { form.detail = it }
+        EditField("Room", form.roomName, "Optional") { form.roomName = it }
+        EditField("Location", form.locationName.ifBlank { form.channel }, "Optional") {
+            form.locationName = it
+            form.channel = it
+        }
+    }
+    ServiceWhyPanel(ServiceCaptureCopy.why("HOLD"))
+}
+
+// ---------------------------------------------------------------------------------
+// SVC utility · Staff / room transfer (5:70912)
+// ---------------------------------------------------------------------------------
+
+@Composable
+internal fun ServiceTransferCapture(
+    form: CaptureForm,
+    model: OperatingProjectionDto,
+) {
+    Text(ServiceCaptureCopy.why("TRANSFER"), color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    val open = model.activity.filter { ConsumerCapture.isOpenAppointment(it) }
+    if (open.isEmpty()) {
+        Text("No open booking to reassign.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    } else {
+        ChoiceBlock(
+            "Booking",
+            open.map { it.title.ifBlank { it.counterpartyName ?: it.id } },
+            open.firstOrNull { it.id == form.parentId }?.title ?: "Select booking",
+        ) { title ->
+            val row = open.firstOrNull { it.title == title || it.counterpartyName == title || it.id == title }
+            form.parentId = row?.id.orEmpty()
+        }
+    }
+    EditField("Staff", form.detail, "Staff name") { form.detail = it }
+    EditField("Room", form.roomName, "Room / chair") { form.roomName = it }
+    form.fieldErrors[ConsumerCapture.FIELD_STAFF_NAME]?.let {
+        Text(it, color = ServicesTeal.errorSoft, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    }
+    form.fieldErrors[ConsumerCapture.FIELD_STAFF_MASTER]?.let {
+        if (it != form.fieldErrors[ConsumerCapture.FIELD_STAFF_NAME]) {
+            Text(it, color = ServicesTeal.errorSoft, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+        }
+    }
+    ServiceWhyPanel(ServiceCaptureCopy.why("TRANSFER"))
+}
+
+// ---------------------------------------------------------------------------------
+// SVC utility · Reprint invoice (5:71002)
+// ---------------------------------------------------------------------------------
+
+@Composable
+internal fun ServiceReprintCapture(
+    form: CaptureForm,
+    model: OperatingProjectionDto,
+    currency: String,
+) {
+    val repo = remember { BusinessSliceRepository() }
+    var document by remember { mutableStateOf<OperatingDocumentDto?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val momentId = OperatingChromeState.momentId
+    val sources = model.activity.filter { ConsumerCapture.isPostedService(it) }
+    form.reprintKind = ConsumerCapture.REPRINT_KIND
+    Text(
+        "Reprint loads the posted invoice. The document number does not change.",
+        color = SheetMuted,
+        fontFamily = PlusJakartaSans,
+        fontSize = 12.sp,
+    )
+    if (sources.isEmpty()) {
+        Text("No posted charge is available to reprint.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    }
+    sources.take(12).forEach { row ->
+        val on = form.reprintSourceId == row.id
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (on) SheetHigh else Color.Transparent)
+                .border(1.dp, if (on) SheetAccent else SheetBorder, RoundedCornerShape(12.dp))
+                .clickable {
+                    form.reprintSourceId = row.id
+                    form.purpose = row.title
+                    form.amount = row.amount.orEmpty()
+                    document = null
+                    error = null
+                }
+                .padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(row.title.ifBlank { "Charge" }, color = SheetInk, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text(
+                    listOfNotNull(row.counterpartyName, row.amount, row.occurredAt.take(10).ifBlank { null }).joinToString(" · "),
+                    color = SheetMuted,
+                    fontFamily = PlusJakartaSans,
+                    fontSize = 12.sp,
+                )
+            }
+        }
+    }
+    val sourceId = form.reprintSourceId
+    LaunchedEffect(sourceId, momentId) {
+        if (sourceId.isBlank() || momentId.isNullOrBlank()) {
+            document = null
+            return@LaunchedEffect
+        }
+        repo.getOperatingDocument(momentId, sourceId, ConsumerCapture.reprintKind()).fold(
+            onSuccess = {
+                document = it
+                error = if (ConsumerCapture.isValidInvoiceReprint(it)) null else "This is not a reprint of the posted invoice."
+            },
+            onFailure = {
+                document = null
+                error = it.message
+            },
+        )
+    }
+    error?.let { Text(it, color = ServicesTeal.errorSoft, fontFamily = PlusJakartaSans, fontSize = 12.sp) }
+    document?.let { doc ->
+        SummaryCard(
+            "Invoice ${doc.documentNumber.ifBlank { "—" }}",
+            listOf(
+                "Document number ${doc.documentNumber.ifBlank { "—" }}",
+                if (doc.reprint) "Reprint = true · same invoice number" else "Original issue",
+                listOfNotNull(doc.grandTotal ?: doc.totals?.grandTotal, currency).joinToString(" · "),
+            ) + ConsumerP1.invoiceRows(doc.serviceInvoice, currency).map { (k, v) -> "$k · $v" },
+        )
+    }
+    ServiceWhyPanel(ServiceCaptureCopy.why("REPRINT"))
 }

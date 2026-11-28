@@ -84,8 +84,11 @@ struct TradingStoryExperience: View {
     let theme: OperatingSheetTheme
     let noun: String
     var onDismiss: () -> Void
+    /// Copy / period / chart flavor (`.marketingOwn` = MKTO-STORY); `.default` = unchanged Trading copy.
+    var flavor: StoryFlavor = .default
 
     @State private var phase: TradingStoryPhase = .config
+    @State private var allowedPeriods: [String]? = nil
     @State private var detailed = false
     @State private var includeGst = false
     @State private var gstAvailable = false
@@ -218,7 +221,7 @@ struct TradingStoryExperience: View {
 
                 storyThumb(height: 300)
 
-                Text("Your \(periodLabel) story is ready to compose")
+                Text(flavor.ready(periodLabel))
                     .font(.system(size: 15))
                     .foregroundStyle(TradingStoryColors.muted)
                     .multilineTextAlignment(.center)
@@ -242,12 +245,9 @@ struct TradingStoryExperience: View {
                     }
 
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 90), spacing: 8)], spacing: 8) {
-                        periodChip("This week", "THIS_WEEK")
-                        periodChip("This month", "THIS_MONTH")
-                        periodChip("Last month", "LAST_MONTH")
-                        periodChip("Quarter", "QUARTER")
-                        periodChip("Year", "YEAR")
-                        periodChip("Custom", "CUSTOM")
+                        ForEach(flavor.periods(StoryFlavor.periodChips, allowed: allowedPeriods), id: \.code) { chip in
+                            periodChip(chip.label, chip.code)
+                        }
                     }
 
                     HStack(spacing: 4) {
@@ -302,7 +302,7 @@ struct TradingStoryExperience: View {
                             .foregroundStyle(Color.red.opacity(0.9))
                     }
 
-                    Text("Every page is built from recorded activity (M01–M18). Nothing is estimated.")
+                    Text(flavor.footer)
                         .font(.system(size: 10))
                         .foregroundStyle(TradingStoryColors.muted)
                 }
@@ -320,10 +320,10 @@ struct TradingStoryExperience: View {
             Text("⚠ No verified activity in this period")
                 .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(TradingStoryColors.ink)
-            Text("We found no reconciled trades, invoices or payouts for \(periodLabel). We won’t show zeros for data we don’t have.")
+            Text(flavor.empty(periodLabel))
                 .font(.system(size: 12))
                 .foregroundStyle(TradingStoryColors.muted)
-            ForEach(["Trades", "Revenue", "Payouts"], id: \.self) { row in
+            ForEach(flavor.emptyRows, id: \.self) { row in
                 HStack {
                     Text(row).foregroundStyle(TradingStoryColors.muted)
                     Spacer()
@@ -360,7 +360,7 @@ struct TradingStoryExperience: View {
             Text("Composing your story")
                 .font(.system(size: 22, weight: .bold))
                 .foregroundStyle(TradingStoryColors.ink)
-            Text("Replaying stock & orders…")
+            Text(flavor.composingLine)
                 .font(.system(size: 14))
                 .foregroundStyle(TradingStoryColors.muted)
             TradingStoryProgressBar(current: max(generateProgress, 1), total: 8, accent: accent)
@@ -405,7 +405,9 @@ struct TradingStoryExperience: View {
                 .padding(.top, 8)
 
                 ScrollView {
-                    TradingStoryPageBody(page: page, accent: accent, currency: preview?.currency ?? model.currency)
+                    TradingStoryPageBody(
+                        page: page, accent: accent, currency: preview?.currency ?? model.currency, ringChart: flavor.ringChart
+                    )
                         .padding(.horizontal, 24)
                         .padding(.top, 24)
                         .padding(.bottom, 80)
@@ -533,7 +535,8 @@ struct TradingStoryExperience: View {
     private func storyThumb(height: CGFloat) -> some View {
         let hero = tradingStoryHeroAmount(
             currency: model.currency,
-            sales: model.finance?.sales,
+            // Own: invested (eligible spend) — never sales.
+            sales: flavor.isOwn ? model.finance?.eligibleCost : model.finance?.sales,
             visible: model.financeVisible == true
         )
         return VStack(alignment: .leading, spacing: 10) {
@@ -546,7 +549,7 @@ struct TradingStoryExperience: View {
                 .foregroundStyle(TradingStoryColors.ink)
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
-            Text("net sales · \(periodLabel)")
+            Text("\(flavor.heroCaption) · \(periodLabel)")
                 .font(.system(size: 10))
                 .foregroundStyle(TradingStoryColors.muted)
             Spacer()
@@ -659,6 +662,11 @@ struct TradingStoryExperience: View {
         do {
             let options = try await APIClient.shared.getTradingStoryOptions(momentId: momentId)
             gstAvailable = options.gstAvailable == true
+            allowedPeriods = options.allowedPeriods
+            if flavor.filterPeriods {
+                let visible = flavor.periods(StoryFlavor.periodChips, allowed: allowedPeriods)
+                if !visible.contains(where: { $0.code == period }), let first = visible.first { period = first.code }
+            }
             if options.permissions?.canGenerate == false {
                 phase = .unauthorized
             }
@@ -682,7 +690,8 @@ struct TradingStoryExperience: View {
                 startDate: range.0,
                 endDate: range.1,
                 detail: detailed ? "DETAILED" : "SUMMARY",
-                includeGst: includeGst && gstAvailable
+                includeGst: includeGst && gstAvailable,
+                mode: flavor.key == "default" ? nil : flavor.key
             )
             if let jobId = start.jobId, !jobId.isEmpty {
                 for step in 1...8 {
@@ -753,11 +762,8 @@ struct TradingStoryExperience: View {
 
     private func prepareShare() {
         let hero = preview?.pages?.first?.hero
-        let amount: String = {
-            if let v = hero?.value { return String(format: "₹%.0f", v) }
-            return "Business Story"
-        }()
-        shareText = "\(name) · \(periodLabel) · 8 slides\n\(amount) — \(hero?.label ?? "Story")\nRecorded activity only."
+        let amount: String? = hero?.value.map { String(format: "₹%.0f", $0) }
+        shareText = flavor.shareText(name: name, periodLabel: periodLabel, amount: amount, heroLabel: hero?.label)
     }
 }
 
@@ -767,6 +773,8 @@ struct TradingStoryPageBody: View {
     let page: TradingStoryPagePayload?
     let accent: Color
     let currency: String?
+    /// Render `page.chart` RING (Own P3 budget used). Off for every other vertical.
+    var ringChart: Bool = false
 
     var body: some View {
         let pageId = (page?.pageId ?? "").uppercased()
@@ -795,6 +803,9 @@ struct TradingStoryPageBody: View {
                     .foregroundStyle(TradingStoryColors.ink)
             }
             heroBlock
+            if ringChart, let ring = StoryRingChartModel.from(page?.chart) {
+                StoryRingChartView(model: ring, accent: accent)
+            }
             ForEach(page?.narrative ?? [], id: \.self) { line in
                 Text(line)
                     .font(.system(size: 15))

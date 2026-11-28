@@ -65,6 +65,9 @@ struct OperatingV12Theme {
 
     var isManufacturing: Bool { verticalKey == "manufacturing" || verticalKey == "madeToOrder" }
     var isMadeToOrder: Bool { verticalKey == "madeToOrder" }
+    var isConsumerService: Bool { verticalKey == "consumerService" }
+    var isRetailStore: Bool { verticalKey == "retailStore" }
+    var isRestaurantFood: Bool { verticalKey == "restaurantFood" }
 
     static func trading() -> OperatingV12Theme { tradingForScreen(.pulse) }
 
@@ -150,10 +153,152 @@ struct OperatingV12Theme {
         )
     }
 
+    /// MFG-PULSE-v12 / MFG-HUB-v3 — Standard Production (Forge & Form). Amber on zinc.
+    static func manufacturing() -> OperatingV12Theme {
+        let c = BusinessTokens.Colors.self
+        return OperatingV12Theme(
+            accent: c.manufacturingAccent,
+            canvas: c.manufacturingCanvas,
+            heroStart: c.manufacturingHeroStart,
+            heroEnd: c.manufacturingHeroEnd,
+            label: "Manufacturing",
+            partyNoun: "Buyers",
+            motionLine: "Plan. Make. Fulfil.",
+            isTrading: false,
+            verticalKey: "manufacturing",
+            surface: c.manufacturingSurface
+        )
+    }
+
+    /// MTO-PULSE / MTO-HUB — Made-to-Order (Zinc & Copper). Soft amber on zinc
+    /// (`#FBBF24` → `#F59E0B`), matching Android `OperatingV12Theme.madeToOrder()`.
+    static func madeToOrder() -> OperatingV12Theme {
+        return OperatingV12Theme(
+            accent: Color(hex: "#F59E0B"),
+            canvas: Color(hex: "#18181B"),
+            heroStart: Color(hex: "#FBBF24"),
+            heroEnd: Color(hex: "#F59E0B"),
+            label: "Make to order",
+            partyNoun: "Customers",
+            motionLine: "Quote. Confirm. Make. Invoice.",
+            isTrading: false,
+            verticalKey: "madeToOrder",
+            surface: Color(hex: "#27272A")
+        )
+    }
+
+    /// SVC-PULSE / SVC-HUB — Consumer Service (BrightCare). Teal → lime.
+    static func consumerService() -> OperatingV12Theme {
+        return OperatingV12Theme(
+            accent: Color(hex: "#0D9488"),
+            canvas: Color(hex: "#042F2E"),
+            heroStart: Color(hex: "#0D9488"),
+            heroEnd: Color(hex: "#84CC16"),
+            label: "Consumer Services",
+            partyNoun: "Clients",
+            motionLine: "Book. Deliver. Charge.",
+            isTrading: false,
+            verticalKey: "consumerService",
+            surface: Color(hex: "#134E4A")
+        )
+    }
+
+    /// RTL-PULSE / RTL-HUB — Retail Store (Harbor Mart). Rose on maroon/slate.
+    static func retailStore() -> OperatingV12Theme {
+        return OperatingV12Theme(
+            accent: Color(hex: "#F43F5E"),
+            canvas: Color(hex: "#0B0A1F"),
+            heroStart: Color(hex: "#F43F5E"),
+            heroEnd: Color(hex: "#E11D48"),
+            label: "Retail",
+            partyNoun: "Customers",
+            motionLine: "Stock. Sell. Settle.",
+            isTrading: false,
+            verticalKey: "retailStore",
+            surface: Color(hex: "#2A1A1F"),
+            canvasTop: Color(hex: "#4C0519"),
+            inset: Color(hex: "#170D11"),
+            softLink: Color(hex: "#FB7185")
+        )
+    }
+
+    /// RST-PULSE / RST-HUB — Restaurant Food (Spice Route). Wine → ember.
+    static func restaurantFood() -> OperatingV12Theme {
+        return OperatingV12Theme(
+            accent: Color(hex: "#EA580C"),
+            canvas: Color(hex: "#1C1917"),
+            heroStart: Color(hex: "#881337"),
+            heroEnd: Color(hex: "#EA580C"),
+            label: "Restaurant",
+            partyNoun: "Guests",
+            motionLine: "Order. Serve. Collect.",
+            isTrading: false,
+            verticalKey: "restaurantFood",
+            surface: Color(hex: "#292524"),
+            canvasTop: Color(hex: "#44403C"),
+            inset: Color(hex: "#1C1917"),
+            softLink: Color(hex: "#FCD34D")
+        )
+    }
+
+    static func marketingClient() -> OperatingV12Theme {
+        OperatingV12Theme(
+            accent: Color(hex: "#6366F1"),
+            canvas: Color(hex: "#0F172A"),
+            heroStart: Color(hex: "#6366F1"),
+            heroEnd: Color(hex: "#8B5CF6"),
+            label: "Client Campaign",
+            partyNoun: "Clients",
+            motionLine: "Plan. Launch. Measure.",
+            isTrading: false,
+            verticalKey: "marketingClient",
+            canvasTop: Color(hex: "#1E1B4B")
+        )
+    }
+
+    static func marketingOwn() -> OperatingV12Theme {
+        OperatingV12Theme(
+            accent: Color(hex: "#D946EF"),
+            canvas: Color(hex: "#0F172A"),
+            heroStart: Color(hex: "#D946EF"),
+            heroEnd: Color(hex: "#F59E0B"),
+            label: "Own Business Campaign",
+            partyNoun: "Vendors",
+            motionLine: "Plan. Launch. Measure.",
+            isTrading: false,
+            verticalKey: "marketingOwn",
+            surface: Color(hex: "#2A1030"),
+            canvasTop: Color(hex: "#1E1B4B"),
+            inset: Color(hex: "#18081C"),
+            softLink: Color(hex: "#E879F9")
+        )
+    }
+
     static func forSubtype(_ subtype: String?, tab: OperatingHubTab) -> OperatingV12Theme {
         let code = subtype?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() ?? ""
         if code == DistributionDealershipHub.typeCode {
             return distributionForScreen(tab)
+        }
+        if code == "STANDARD_PRODUCTION" {
+            return manufacturing()
+        }
+        if code == "MADE_TO_ORDER" {
+            return madeToOrder()
+        }
+        if code == "CONSUMER_SERVICE" {
+            return consumerService()
+        }
+        if code == "RETAIL_STORE" {
+            return retailStore()
+        }
+        if code == "RESTAURANT_FOOD" {
+            return restaurantFood()
+        }
+        if code == "CLIENT_CAMPAIGN" {
+            return marketingClient()
+        }
+        if code == "OWN_BUSINESS_CAMPAIGN" {
+            return marketingOwn()
         }
         return tradingForScreen(tab)
     }
@@ -649,10 +794,17 @@ struct OperatingV12PulseHero: View {
     }
 }
 
-/// Figma `TRD-HUB-v11` Hub Hero (`5:16497`) — Trading Quick Adds only.
+/// Figma Hub Hero — Trading `5:16497` / Distribution `5:6336` / MFG-HUB-v3 / MTO-HUB.
 struct OperatingV12HubHero: View {
     let model: OperatingProjectionPayload
     let theme: OperatingV12Theme
+
+    private var isDistribution: Bool { theme.verticalKey == "distribution" }
+    private var isPlant: Bool { theme.verticalKey == "manufacturing" }
+    private var isMto: Bool { theme.verticalKey == "madeToOrder" }
+    private var isSvc: Bool { theme.verticalKey == "consumerService" }
+    private var isRtl: Bool { theme.verticalKey == "retailStore" }
+    private var isRst: Bool { theme.verticalKey == "restaurantFood" }
 
     private var business: String {
         let t = model.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -666,29 +818,75 @@ struct OperatingV12HubHero: View {
         return "\(business) · \(fy) · \(currency) · \(gst)"
     }
 
+    private var eyebrow: String {
+        if isRst { return "RESTAURANT" }
+        if isRtl { return "RETAIL" }
+        if isSvc { return "SERVICES" }
+        if isMto { return "MAKE TO ORDER" }
+        if isPlant { return "MAKE TO STOCK" }
+        return isDistribution ? "QUICK ADDS" : "QUICK ADDS · v11.1"
+    }
+
+    private var tagline: String {
+        if let t = model.tagline?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty {
+            return t
+        }
+        return theme.motionLine
+    }
+
+    private var blurb: String {
+        if isRst {
+            return "Order → prep → ready → fulfill → bill → collect. KOT and status never post revenue; spoilage and fees must not duplicate facts."
+        }
+        if isRtl {
+            return "Posted sale owns revenue once. Quick amount ≠ SKU move. Order is commitment only; collection and payment allocate."
+        }
+        if isSvc {
+            return "Booking and completion are not revenue. Finalized charge posts once. Deposits stay distinct until allocated."
+        }
+        if isMto {
+            return "Quote, confirm, make and invoice in one Moment — quotes and orders never become revenue until a posted invoice."
+        }
+        if isPlant {
+            return "Accepted output becomes sellable; invoice owns revenue — not quote, order, or advance."
+        }
+        return isDistribution
+            ? "Dispatch moves goods on a route; Record Sale raises the dealer invoice."
+            : "Dispatch moves goods on a route; Record Sale raises the buyer invoice."
+    }
+
+    private var fill: Color {
+        if isRst { return Color(hex: "#292524") }
+        if isRtl { return Color(hex: "#2A1A1F") }
+        if isSvc { return Color(hex: "#134E4A") }
+        if isPlant || isMto { return Color(hex: "#27272A") }
+        // DST-HUB-v11 hero `#13203A`; Trading keeps `#151D2E`.
+        return Color(hex: isDistribution ? "#13203A" : "#151D2E")
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("QUICK ADDS · v11.1")
+            Text(eyebrow)
                 .font(v12Font(11, weight: .bold))
                 .foregroundStyle(OperatingV12.cyan)
                 .tracking(1.2)
             Text("Quick Adds")
                 .font(v12Font(28, weight: .bold))
                 .foregroundStyle(.white)
-            Text(theme.motionLine)
+            Text(tagline)
                 .font(v12Font(16, weight: .bold))
                 .foregroundStyle(theme.accent)
             Text(meta)
                 .font(v12Font(12, weight: .medium))
                 .foregroundStyle(Color(hex: "#94A3B8"))
-            Text("Dispatch moves goods on a route; Record Sale raises the buyer invoice.")
+            Text(blurb)
                 .font(v12Font(11, weight: .medium))
                 .foregroundStyle(Color(hex: "#94A3B8"))
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 24)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(hex: "#151D2E"))
+        .background(fill)
         .overlay(alignment: .top) {
             Rectangle()
                 .fill(Color.white.opacity(0.12))
@@ -857,6 +1055,49 @@ struct OperatingV12SectionHead: View {
                 Text(trailing)
                     .font(v12Font(11, weight: .semibold))
                     .foregroundStyle(trailingTone)
+            }
+        }
+    }
+}
+
+struct OperatingV12GridItem: Identifiable {
+    let id: String
+    let title: String
+    let subtitle: String
+    let iconAsset: String
+}
+
+struct OperatingV12ActionTileGrid: View {
+    let title: String
+    let trailing: String
+    let items: [OperatingV12GridItem]
+    let theme: OperatingV12Theme
+    let onOpen: (OperatingV12GridItem) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            OperatingV12SectionHead(title: title, trailing: trailing, trailingTone: OperatingV12.cyan)
+            let rows = stride(from: 0, to: items.count, by: 3).map { start in
+                Array(items[start..<min(start + 3, items.count)])
+            }
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                HStack(spacing: 8) {
+                    ForEach(row) { item in
+                        OperatingV12ActionTile(
+                            theme: theme,
+                            title: item.title,
+                            subtitle: item.subtitle,
+                            iconAsset: item.iconAsset
+                        ) {
+                            onOpen(item)
+                        }
+                    }
+                    if row.count < 3 {
+                        ForEach(0..<(3 - row.count), id: \.self) { _ in
+                            Color.clear.frame(maxWidth: .infinity)
+                        }
+                    }
+                }
             }
         }
     }

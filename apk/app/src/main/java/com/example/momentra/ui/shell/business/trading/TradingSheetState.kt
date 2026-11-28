@@ -115,6 +115,61 @@ sealed interface TradingSheetState {
         )
     }
 
+    /** Restaurant Food · Spice Route Moments · My Restaurant (M1). */
+    data object MyRestaurant : TradingSheetState {
+        override val spec = OperatingSheetSpec(
+            code = "M1",
+            title = "My Restaurant",
+            eyebrow = "Outlet identity · plan · GST · hours · menu",
+            emptyTitle = "No outlet identity yet",
+            emptyBody = "Outlet name, plan, GST, and menu appear once set up.",
+        )
+    }
+
+    /** Retail Store · Harbor Mart Moments · My Retail Business (M1). */
+    data object MyRetailBusiness : TradingSheetState {
+        override val spec = OperatingSheetSpec(
+            code = "M1",
+            title = "My Retail Business",
+            eyebrow = "Store identity · plan · GST · counters",
+            emptyTitle = "No store identity yet",
+            emptyBody = "Store name, plan, GST, and counters appear once set up.",
+        )
+    }
+
+    /** Restaurant Food · Spice Route Moments · People (M2). */
+    data object MomentPeople : TradingSheetState {
+        override val spec = OperatingSheetSpec(
+            code = "M2",
+            title = "People",
+            eyebrow = "Who runs the kitchen and floor",
+            emptyTitle = "No people yet",
+            emptyBody = "Owner, kitchen, and floor staff appear as you add them.",
+        )
+    }
+
+    /** Restaurant / Retail Moments · Business Network. */
+    data object BusinessNetwork : TradingSheetState {
+        override val spec = OperatingSheetSpec(
+            code = "network",
+            title = "Business Network",
+            eyebrow = "Guests, platforms, and vendors",
+            emptyTitle = "No network yet",
+            emptyBody = "Guests, channels, and suppliers appear as you record them.",
+        )
+    }
+
+    /** Retail Store · Harbor Mart Moments · People (M4). */
+    data object RetailPeople : TradingSheetState {
+        override val spec = OperatingSheetSpec(
+            code = "M4",
+            title = "People",
+            eyebrow = "Who runs the counters and floor",
+            emptyTitle = "No people yet",
+            emptyBody = "Owner, cashiers, and staff appear as you add them.",
+        )
+    }
+
     data object OpenCommitments : TradingSheetState {
         override val spec = OperatingSheetSpec(
             code = "M4",

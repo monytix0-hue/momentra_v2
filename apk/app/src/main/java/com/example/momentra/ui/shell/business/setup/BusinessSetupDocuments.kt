@@ -28,6 +28,36 @@ data class BusinessSetupFieldSpec(
     }
 }
 
+/** One rendered row of setup fields: a single field, or a Figma two-column pair. Lockstep with iOS. */
+data class BusinessSetupFieldRowPair(
+    val first: BusinessSetupFieldSpec,
+    val second: BusinessSetupFieldSpec? = null,
+) {
+    companion object {
+        /**
+         * Groups visible fields by `pairs` (left key → right key). A pair whose partner is
+         * hidden (e.g. GSTIN with GST tracking off) falls back to full width.
+         */
+        fun rows(fields: List<BusinessSetupFieldSpec>, pairs: Map<String, String>): List<BusinessSetupFieldRowPair> {
+            val visible = fields.map { it.key }.toSet()
+            val rightKeys = pairs.filter { (l, r) -> l in visible && r in visible }.values.toSet()
+            return fields.filterNot { it.key in rightKeys }.map { field ->
+                val partner = pairs[field.key]?.let { key -> fields.firstOrNull { it.key == key } }
+                BusinessSetupFieldRowPair(field, partner)
+            }
+        }
+
+        /** Compact currency label for a half-width row: `INR · Indian Rupee (₹)` → `INR ₹`. */
+        fun compactCurrency(option: String): String {
+            val code = option.substringBefore(" · ")
+            val open = option.lastIndexOf('(')
+            val close = option.lastIndexOf(')')
+            if (open < 0 || close <= open + 1) return code
+            return "$code ${option.substring(open + 1, close)}"
+        }
+    }
+}
+
 /** Pure chrome helpers for field error highlighting (unit-testable). */
 object BusinessSetupFieldChrome {
     fun hasError(error: String?): Boolean = !error.isNullOrBlank()
@@ -49,6 +79,8 @@ data class BusinessSetupDocumentSpec(
     val activateLabel: String,
     val defaultTitleKey: String,
     val sections: List<BusinessSetupSectionSpec>,
+    /** Figma two-column rows: left field key → right field key (rendered side by side). */
+    val pairs: Map<String, String> = emptyMap(),
 ) {
     val sectionTitles: List<String> get() = sections.map { it.title }
 
@@ -151,6 +183,14 @@ object BusinessSetupDocuments {
     private fun reviewSummary(key: String, label: String, keys: List<String>) =
         BusinessSetupFieldSpec(key, label, kind = BusinessSetupFieldSpec.Kind.ReviewSummary(keys))
 
+    /** Static Figma info card shown at the foot of a section, if any (title to message). */
+    fun sectionNote(typeCode: String, sectionId: String): Pair<String, String>? =
+        when (typeCode.uppercase() to sectionId) {
+            "CLIENT_CAMPAIGN" to "channels" -> "Why" to
+                "Client fee is billing, media spend counts to budget, results are measured — three separate facts."
+            else -> null
+        }
+
     /** Figma `5:33148` — five sections (Network/Catalogue omitted by product choice). */
     val clientMarketing = BusinessSetupDocumentSpec(
         typeCode = "CLIENT_CAMPAIGN",
@@ -162,30 +202,32 @@ object BusinessSetupDocuments {
         defaultTitleKey = "campaignName",
         sections = listOf(
             section(
-                "basics", "Business Basics", "A home for this client campaign.",
+                "basics", "Business Basics",
+                "Name the campaign and the client it is run for. Mode is fixed for this Moment.",
                 listOf(
                     panelHeader("panelCampaign", "Campaign"),
-                    text("campaignName", "Campaign name", "Brightline Creative for Northstar Residences"),
+                    text("campaignName", "Campaign name", "Skyline Phase II"),
                     text(
                         "companyName", "Company", "Brightline Creative",
-                        helper = "Agency / firm name",
+                        helper = "Your agency profile — not the client.",
                     ),
-                    text(
-                        "gstin", "GSTIN", "27AAKCM4321D1Z2",
-                        helper = "15-digit GSTIN, if you have one",
-                    ),
-                    choice("currency", "Currency", CURRENCY_OPTIONS),
-                    date("startDate", "Start date", "12 October 2026"),
+                    date("startDate", "Start date", "01 Nov 2026"),
                     date("endDate", "End date", "Still open"),
+                    choice("currency", "Currency", CURRENCY_OPTIONS),
+                    text("gstin", "GSTIN", "29AAKCB4321M1Z8"),
                     panelHeader("panelClient", "Client"),
-                    text("clientName", "Client", "Northstar Residences"),
-                    text("clientContact", "Client contact (optional)", "Optional"),
+                    text(
+                        "clientName", "Client", "Northstar Residences",
+                        helper = "One designated client · from Network.",
+                    ),
+                    text("clientContact", "Client contact (optional)", "Priya Menon · approvals"),
                     panelHeader("panelPurpose", "Purpose & structure"),
-                    choice(
+                    multiChoice(
                         "campaignPurpose", "Campaign purpose",
                         listOf("Leads", "Launch", "Awareness", "Sales", "Event", "Traffic"),
                     ),
-                    text("promotedBrand", "Promoted brand / product", "Optional"),
+                    choice("offerType", "Structure", listOf("One-time", "Ongoing")),
+                    text("promotedBrand", "Promoted brand / product", "Skyline Phase II"),
                 ),
             ),
             section(
@@ -196,7 +238,7 @@ object BusinessSetupDocuments {
                     multiChoice(
                         "roles", "Roles on invite",
                         listOf("Owner", "Admin", "Campaign Lead", "Finance", "Approver"),
-                        helper = "Default Campaign Lead · owns delivery & reporting. Role applies when they join.",
+                        helper = "Also Team Member · Observer. Default Contributor · assigned work only.",
                     ),
                 ),
             ),
@@ -211,25 +253,33 @@ object BusinessSetupDocuments {
                         helper = "These are the places you run the campaign. They are not a different kind of business.",
                     ),
                     panelHeader("panelCommercials", "Client commercials"),
-                    text("clientFee", "Client fee", "₹1,50,000", helper = "Amount"),
+                    text(
+                        "clientFee", "Client fee", "₹1,20,000",
+                        helper = "Amount · Billed via Record Invoice — invoice ≠ collection.",
+                    ),
                     choice(
                         "billingBasis", "Billing basis",
                         listOf("Retainer", "Deliverable", "Pass-through"),
                     ),
+                    choice("paymentTerms", "Payment terms", BusinessSetupClientCampaign.PAYMENT_TERMS_OPTIONS),
+                    choice("taxRate", "Tax", BusinessSetupClientCampaign.TAX_RATE_OPTIONS),
                     panelHeader("panelBudget", "Budget"),
-                    date("planMonth", "Month", "October 2026"),
-                    text("monthlyBudget", "Monthly budget", "₹2,00,000", helper = "Amount"),
-                    text("campaignBudget", "Campaign budget", "₹6,00,000", helper = "Optional · aliases into monthly if empty"),
+                    text(
+                        "campaignBudget", "Campaign budget", "₹5,50,000",
+                        helper = "Amount · Optional · used as monthly if empty",
+                    ),
                     text(
                         "clientApprovedMediaBudget", "Client-approved media", "₹4,00,000",
-                        helper = "Optional",
+                        helper = "Amount · Optional",
                     ),
                     text(
-                        "agencyOperatingBudget", "Agency operating", "₹50,000",
-                        helper = "Optional",
+                        "agencyOperatingBudget", "Agency operating", "₹30,000",
+                        helper = "Amount · Optional",
                     ),
+                    date("planMonth", "Month", "November 2026"),
+                    text("monthlyBudget", "Monthly budget", "₹5,50,000", helper = "Amount"),
                     panelHeader("panelTargets", "Targets"),
-                    text("monthlyTarget", "Primary target", "120", helper = "Amount / count"),
+                    text("monthlyTarget", "Primary target", "300", helper = "Amount / count"),
                     choice(
                         "targetMetric", "Target unit",
                         listOf("Leads", "Reach", "Clicks", "Sales", "Client billing", "Custom"),
@@ -269,17 +319,25 @@ object BusinessSetupDocuments {
                     reviewSummary(
                         "review", "Summary",
                         listOf(
-                            "clientName",
+                            "companyName",
                             "gstin",
-                            "channels",
                             "monthlyBudget",
-                            "clientFee",
                             "monthlyTarget",
                             "targetMetric",
+                            "clientName",
+                            "clientFee",
+                            "channels",
                         ),
                     ),
                 ),
             ),
+        ),
+        pairs = mapOf(
+            "startDate" to "endDate",
+            "currency" to "gstin",
+            "paymentTerms" to "taxRate",
+            "clientApprovedMediaBudget" to "agencyOperatingBudget",
+            "planMonth" to "monthlyBudget",
         ),
     )
 
@@ -344,7 +402,7 @@ object BusinessSetupDocuments {
                     ),
                     text(
                         "marketingBudget", "Own marketing budget", "₹2,00,000",
-                        helper = "Overall envelope for this campaign",
+                        helper = "Amount · Overall envelope for this campaign",
                     ),
                     date("planMonth", "Month", "October 2026"),
                     text("monthlyBudget", "Monthly budget", "₹50,000", helper = "Amount"),
@@ -455,7 +513,7 @@ object BusinessSetupDocuments {
                     panelHeader("panelChannels", "Channels"),
                     multiChoice(
                         "channels", "Channels",
-                        listOf("Retail buyers", "Wholesale", "Modern trade", "HoReCa", "Online"),
+                        listOf("Retail buyers", "Wholesale", "Modern trade", "Online"),
                         helper = "These are the places you sell or serve. They are not a different kind of business.",
                     ),
                     date("planMonth", "Month", "October 2026"),
@@ -563,7 +621,7 @@ object BusinessSetupDocuments {
                     panelHeader("panelChannels", "Channels"),
                     multiChoice(
                         "channels", "Channels",
-                        listOf("Retail dealers", "Wholesale", "Modern trade", "HoReCa", "Van sales"),
+                        listOf("Retail dealers", "Wholesale", "Modern trade", "Van sales"),
                         helper = "These are the places you sell or serve. They are not a different kind of business.",
                     ),
                     date("planMonth", "Month", "October 2026"),

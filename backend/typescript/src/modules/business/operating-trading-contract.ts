@@ -52,7 +52,7 @@ function num(value: string | number | null | undefined): number {
 }
 
 function money(value: number): string {
-  return value.toFixed(2);
+  return value.toFixed(4);
 }
 
 function day(value: string | null | undefined): string {
@@ -321,6 +321,85 @@ function sortAttention(cards: TradingAttention[]): TradingAttention[] {
   });
 }
 
+/** UPI and cheque settlements must carry a reference (UTR / cheque no.). */
+export function paymentReferenceRequired(method: string | null | undefined): boolean {
+  const m = String(method ?? '').toUpperCase();
+  return m === 'UPI' || m === 'CHEQUE';
+}
+
+function checkPaymentMethod(contract: OperatingContract): { ok: false; message: string } | null {
+  if (!contract.paymentMethod) return null;
+  const ref = String(contract.paymentReference ?? '').trim();
+  if (paymentReferenceRequired(contract.paymentMethod) && !ref) {
+    return fail(contract.paymentMethod === 'UPI' ? 'UPI reference is required.' : 'Cheque number is required.');
+  }
+  contract.paymentReference = ref || null;
+  return null;
+}
+
+/**
+ * Field keys the Trading / Distribution capture sheets paint red (`33:16306`, `34:16767`).
+ * Shared with APK `TradingCaptureValidation` / iOS `DistributionCaptureValidation` keys.
+ */
+export type TradingFieldKey =
+  | 'amount'
+  | 'party'
+  | 'received'
+  | 'dueDate'
+  | 'source'
+  | 'reference'
+  | 'item'
+  | 'quantity'
+  | 'reason'
+  | 'category'
+  | 'channel'
+  | 'lines';
+
+const FIELD_FOR_MESSAGE: Array<[RegExp, TradingFieldKey]> = [
+  [/^(UPI reference|Cheque number) is required\./, 'reference'],
+  [/^Customer is required for Pay later/, 'party'],
+  [/^A named buyer is required/, 'party'],
+  [/^Supplier is required\./, 'party'],
+  [/^Payee is required/, 'party'],
+  [/^Buyer or channel is required\./, 'party'],
+  [/^Due date is required/, 'dueDate'],
+  [/^Part paid must be more than zero/, 'received'],
+  [/^Paid amount cannot exceed the total\./, 'received'],
+  [/^Sales channel is required\./, 'channel'],
+  [/^(Add at least one item|Each item needs)/, 'lines'],
+  [/^(Credit amount|Amount) is required\./, 'amount'],
+  [/^Allocations must add up to the amount\./, 'amount'],
+  [/^Return cannot exceed the remaining open amount\./, 'amount'],
+  [/^Choose the open record this settles\./, 'source'],
+  [/^Choose an open posted record\./, 'source'],
+  [/^That is more than the amount still open\./, 'source'],
+  [/^Choose the source sale or purchase\./, 'source'],
+  [/^Choose a posted source on this moment\./, 'source'],
+  [/^(Customer|Supplier) returns link to a/, 'source'],
+  [/^Nothing remains open on that source\./, 'source'],
+  [/^Choose an item\./, 'item'],
+  [/^Quantity (received )?is required/, 'quantity'],
+  [/^(Choose a reason|Return reason is required)\./, 'reason'],
+  [/^Expense category is required\./, 'category'],
+];
+
+/**
+ * Structured `fieldErrors` for a trading validation failure. The plain message stays the
+ * contract (older clients read only `message`); this adds `details.fieldErrors` so newer
+ * clients highlight the exact field. Returns null when the message has no single field.
+ */
+export function tradingFieldErrors(message: string | null | undefined): Partial<Record<TradingFieldKey, string>> | null {
+  const text = String(message ?? '').trim();
+  if (!text) return null;
+  const hit = FIELD_FOR_MESSAGE.find(([pattern]) => pattern.test(text));
+  return hit ? { [hit[1]]: text } : null;
+}
+
+/** Loss / theft adjustments wait for an owner or admin decision before they post. */
+export function stockReasonNeedsApproval(eventType: string, contract: OperatingContract | null | undefined): boolean {
+  return eventType.toUpperCase() === 'STOCK' && contract?.stockReason === 'loss';
+}
+
 export function isTradingSubtype(subtype: string | null | undefined): boolean {
   return (TRADING_SUBTYPES as readonly string[]).includes(String(subtype ?? '').toUpperCase());
 }
@@ -412,7 +491,13 @@ function validateSale(
   if (state !== 'RECEIVED' && state !== 'PART_PAID' && state !== 'PAY_LATER') return fail('Choose received, part paid, or pay later.');
   const received = state === 'RECEIVED' ? amount : state === 'PAY_LATER' ? 0 : num(contract.receivedAmount);
   if (state === 'PART_PAID' && !(received > 0 && received < amount)) return fail('Part paid must be more than zero and less than the total.');
-  if (received < amount && !namedParty(input.counterpartyName)) return fail('A named buyer is required when a balance remains.');
+  if (received < amount && !namedParty(input.counterpartyName)) {
+    return fail(
+      state === 'PAY_LATER'
+        ? 'Customer is required for Pay later — anonymous only for fully received sales.'
+        : 'A named buyer is required when a balance remains.'
+    );
+  }
   // D1: due date required when a credit balance remains.
   if (received < amount && !day(input.dueAt)) return fail('Due date is required when a balance remains.');
   if (input.parentEventId) {
@@ -524,6 +609,12 @@ function validateExpense(input: TradingWrite, contract: OperatingContract): Reta
   if (state !== 'PAID' && !namedParty(input.counterpartyName)) return fail('Payee is required when the expense is not fully paid.');
   if (state === 'PART_PAID' && !(paid > 0 && paid < amount)) return fail('Part paid must be more than zero and less than the total.');
   if (paid < amount && !day(input.dueAt)) return fail('Due date is required when a balance remains.');
+  const method = checkPaymentMethod(contract);
+  if (method) return method;
+  const subcategory = String(contract.expenseSubcategory ?? '').trim();
+  contract.expenseSubcategory = subcategory || null;
+  const purpose = String(contract.purpose ?? '').trim();
+  contract.purpose = purpose || null;
   contract.expenseCategory = category;
   contract.paymentState = state;
   contract.receivedAmount = money(paid);
@@ -552,6 +643,8 @@ function validateSettlement(
       ? [{ sourceId: input.parentEventId, amount: money(amount) }]
       : [];
   if (parts.length === 0) return fail('Choose the open record this settles.');
+  const method = checkPaymentMethod(contract);
+  if (method) return method;
   const allocated = parts.reduce((total, part) => total + num(part.amount), 0);
   if (Math.abs(allocated - amount) > 0.00005) return fail('Allocations must add up to the amount.');
   const seen = new Set<string>();
@@ -641,7 +734,11 @@ function validateStock(
       if (!converted.ok) return converted;
     }
   }
-  if (contract.stockAction === 'SET') contract.declaredQuantity = money(num(input.quantity));
+  if (contract.stockAction === 'SET') {
+    contract.declaredQuantity = money(num(input.quantity));
+    const prior = tradingStockPositions(existing).find((row) => itemKey(row.item) === itemKey(input.title));
+    contract.priorQuantity = money(prior?.onHand ?? 0);
+  }
   return {
     ok: true,
     paymentStatus: 'NONE',

@@ -104,8 +104,8 @@ class OperatingSetupPayloadBuilderTest {
         @Suppress("UNCHECKED_CAST")
         assertEquals(listOf("Counter", "Online"), result.preferences["channels"] as List<*>)
         assertTrue(
-            result.masterSeeds.any { it.kind == "WAREHOUSE" && it.name == "Andheri West" },
             "Setup location must seed a WAREHOUSE master for Locations tab",
+            result.masterSeeds.any { it.kind == "WAREHOUSE" && it.name == "Andheri West" },
         )
         val status = OperatingSetupPayloadBuilder.planStatusMessage(result.preferences)
         assertTrue(status.first)

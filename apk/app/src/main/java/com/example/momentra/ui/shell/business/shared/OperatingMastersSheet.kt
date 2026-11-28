@@ -1,6 +1,8 @@
 package com.example.momentra.ui.shell.business.shared
 
+import com.example.momentra.ui.shell.business.manufacturing.ManufacturingP1
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -98,8 +100,9 @@ data class OperatingMasterContext(
 /** Master kinds each tab lists. */
 internal fun OperatingMasterTab.kinds(): Set<String> = when (this) {
     OperatingMasterTab.Principals -> setOf("PRINCIPAL", "DEALER", "SUPPLIER", "BUYER", "CUSTOMER", "CHANNEL")
-    OperatingMasterTab.Catalogue -> setOf("SKU", "PRODUCT", "BATCH")
-    OperatingMasterTab.Locations -> setOf("WAREHOUSE", "LOCATION", "ROUTE")
+    // MATERIAL / CONSUMABLE: Manufacturing raw materials and consumables (BOM inputs).
+    OperatingMasterTab.Catalogue -> setOf("SKU", "PRODUCT", "BATCH", "MENU_DISH", "SERVICE", "MATERIAL", "CONSUMABLE")
+    OperatingMasterTab.Locations -> setOf("WAREHOUSE", "LOCATION", "ROUTE", "STATION", "STAFF")
     OperatingMasterTab.PriceLists -> emptySet()
     OperatingMasterTab.Invite -> emptySet()
 }
@@ -119,7 +122,24 @@ internal fun OperatingMastersSheet(
     initialForm: OperatingMasterTab? = null,
     /** Deep-link from Activity → open this master in the edit form. */
     initialEditingId: String? = null,
+    /**
+     * MKT Client (CLIENT_CAMPAIGN) masters tab label — "Clients & vendors", "Services & rate card",
+     * "Channels & teams", "Invite & QR". Null keeps the DST/TRD/retail tabs untouched.
+     */
+    marketingTabLabel: String? = null,
 ) {
+    val marketingVariant = com.example.momentra.ui.shell.business.marketing.MarketingVariant.forSubtype(model.subtype)
+    if (marketingTabLabel != null && marketingVariant != null) {
+        com.example.momentra.ui.shell.business.marketing.MarketingClientMastersSheet(
+            tabLabel = marketingTabLabel,
+            model = model,
+            context = context,
+            theme = theme,
+            onClose = onClose,
+            variant = marketingVariant,
+        )
+        return
+    }
     val repo = remember { BusinessSliceRepository() }
     val scope = rememberCoroutineScope()
     var refresh by remember(tab) { mutableIntStateOf(0) }
@@ -192,17 +212,40 @@ internal fun OperatingMastersSheet(
 
     val dist = model.subtype.equals("DISTRIBUTION_DEALERSHIP", ignoreCase = true) ||
         OperatingChromeState.distributionChrome
-    val sheetTitle = if (dist) DistributionMasterCopy.tabTitle(tab) else tab.title
+    // TRD-MASTER (`5:17796` / `5:17856` / `5:17938`) — Trading · Northstar titles.
+    val trd = !dist && TradingMasterCopy.isTrading(model.subtype)
+    val sheetTitle = when {
+        dist -> DistributionMasterCopy.tabTitle(tab)
+        trd -> TradingMasterCopy.tabTitle(tab)
+        OperatingChromeState.consumerChrome -> when (tab) {
+            OperatingMasterTab.Principals -> "Clients"
+            OperatingMasterTab.Catalogue -> "Services catalogue"
+            OperatingMasterTab.Locations -> "Rooms & Staff"
+            OperatingMasterTab.Invite -> "Invite & QR"
+            else -> tab.title
+        }
+        else -> tab.title
+    }
     val sheetSubtitle = if (dist) {
         DistributionMasterCopy.tabSubtitle(tab)
+    } else if (trd) {
+        TradingMasterCopy.tabSubtitle(tab)
     } else if (tab != OperatingMasterTab.Invite) {
         "${rows.size} record${if (rows.size == 1) "" else "s"} · " +
             (model.title?.takeIf { it.isNotBlank() } ?: "this moment")
     } else {
         null
     }
-    val whyNote = if (dist) DistributionMasterCopy.tabNote(tab) else tab.note
-    val newLabel = if (dist) DistributionMasterCopy.newCta(tab) else "New ${tab.singular}"
+    val whyNote = when {
+        dist -> DistributionMasterCopy.tabNote(tab)
+        trd -> TradingMasterCopy.tabNote(tab)
+        else -> tab.note
+    }
+    val newLabel = when {
+        dist -> DistributionMasterCopy.newCta(tab)
+        trd -> TradingMasterCopy.newCta(tab)
+        else -> "New ${tab.singular}"
+    }
 
     Column(
         Modifier
@@ -341,6 +384,7 @@ internal fun OperatingMastersSheet(
                 model = model,
                 context = context,
                 theme = theme,
+                knownMasters = remote,
                 onDismiss = { form = null; editing = null },
                 onSaved = {
                     form = null
@@ -363,6 +407,7 @@ internal fun OperatingMastersSheet(
                 masters = rows.filter { it.kind.uppercase() == "SKU" || it.kind.uppercase() == "PRODUCT" },
                 context = context,
                 theme = theme,
+                trading = trd,
                 onDismiss = { priceFormOpen = false },
                 onSaved = {
                     priceFormOpen = false
@@ -505,6 +550,7 @@ private fun OperatingMasterForm(
     model: OperatingProjectionDto,
     context: OperatingMasterContext,
     theme: OperatingSheetTheme,
+    knownMasters: List<OperatingMasterDto> = emptyList(),
     onDismiss: () -> Unit,
     onSaved: () -> Unit,
     onError: (String) -> Unit,
@@ -521,7 +567,31 @@ private fun OperatingMasterForm(
             },
         )
     }
+    var consumerLocationKind by remember {
+        mutableStateOf(
+            (existing?.kind?.uppercase()?.takeIf { it in setOf("LOCATION", "STAFF") }
+                ?: if (OperatingChromeState.consumerChrome) "LOCATION" else defaultKindFor(tab)),
+        )
+    }
+    // Manufacturing Catalogue: SKU · Product · Material · Consumable (+ reorder / BOM in payload).
+    val mfgCatalogue = tab == OperatingMasterTab.Catalogue &&
+        com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture.isManufacturing(model.subtype) &&
+        (existing == null || existing.kind.uppercase() in ManufacturingP1.MASTER_KINDS)
+    var mfgKind by remember {
+        mutableStateOf(
+            existing?.kind?.uppercase()?.takeIf { it in ManufacturingP1.MASTER_KINDS } ?: "SKU",
+        )
+    }
+    // Consumer Services P1 Catalogue: Service · Retail product · Consumable (recipe / retail stock).
+    val svcCatalogue = !mfgCatalogue && OperatingChromeState.consumerChrome && tab == OperatingMasterTab.Catalogue &&
+        (existing == null || existing.kind.uppercase() in setOf("SERVICE", "SKU", "CONSUMABLE"))
+    var svcKind by remember {
+        mutableStateOf(existing?.kind?.uppercase()?.takeIf { it in setOf("SERVICE", "SKU", "CONSUMABLE") } ?: "SERVICE")
+    }
     val kind = when {
+        mfgCatalogue -> mfgKind
+        svcCatalogue -> svcKind
+        OperatingChromeState.consumerChrome && tab == OperatingMasterTab.Locations -> consumerLocationKind
         tab != OperatingMasterTab.Principals -> existing?.kind?.uppercase() ?: defaultKindFor(tab)
         contactRole == "Supplier" -> "SUPPLIER"
         contactRole == "Both" -> "PRINCIPAL"
@@ -541,14 +611,25 @@ private fun OperatingMasterForm(
                 ?: OperatingMomentCatalog.unitCategories.first(),
         )
     }
-    var conversionToBase by remember { mutableStateOf(existing?.conversionToBase.orEmpty()) }
+    var conversionToBase by remember {
+        mutableStateOf(
+            existing?.conversionToBase.orEmpty().ifBlank {
+                CreateSkuRules.defaultConversion(existing?.unit.orEmpty()).orEmpty()
+            },
+        )
+    }
     var sellPrice by remember { mutableStateOf(existing?.sellPrice.orEmpty()) }
     var purchasePrice by remember { mutableStateOf(existing?.purchasePrice.orEmpty()) }
     var mrp by remember { mutableStateOf(existing?.mrp.orEmpty()) }
     var hsn by remember { mutableStateOf(existing?.hsn.orEmpty()) }
     var gstRate by remember { mutableStateOf(existing?.gstRate.orEmpty()) }
-    var saleIncludes by remember { mutableStateOf(existing?.salePriceIncludesGst.orEmpty()) }
-    var purchaseIncludes by remember { mutableStateOf(existing?.purchasePriceIncludesGst.orEmpty()) }
+    var saleIncludes by remember {
+        mutableStateOf(
+            existing?.salePriceIncludesGst?.takeIf { it.isNotBlank() }
+                ?: existing?.purchasePriceIncludesGst.orEmpty(),
+        )
+    }
+    var purchaseIncludes by remember { mutableStateOf(saleIncludes) }
     var hsnHits by remember { mutableStateOf<List<com.example.momentra.data.api.HsnLookupResultDto>>(emptyList()) }
     var hsnNote by remember { mutableStateOf<String?>(null) }
     var gstin by remember { mutableStateOf(existing?.gstin.orEmpty()) }
@@ -557,6 +638,131 @@ private fun OperatingMasterForm(
     var parentId by remember { mutableStateOf(existing?.parentMasterId.orEmpty()) }
     var saving by remember { mutableStateOf(false) }
     var localError by remember { mutableStateOf<String?>(null) }
+    // DST-FORM extras — persisted in operating_master.payload (no migration).
+    val existingPayload = existing?.payload
+    var mfgReorderPoint by remember { mutableStateOf(ManufacturingP1.readPayloadDecimal(existingPayload, "reorderPoint")) }
+    var mfgMinStock by remember { mutableStateOf(ManufacturingP1.readPayloadDecimal(existingPayload, "minStock")) }
+    var mfgBom by remember { mutableStateOf(ManufacturingP1.bomFromPayload(existingPayload)) }
+    var mfgErrors by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    val mfgMaterials = remember(knownMasters, model.masters, existing?.id) {
+        ManufacturingP1.materialMasters(knownMasters.ifEmpty { model.masters.orEmpty() })
+            .filter { it.id != existing?.id }
+    }
+    // Consumer Services P1 extras — SERVICE duration / SAC / package / recipe, STAFF commission, reorder level.
+    val svcMasters = OperatingChromeState.consumerChrome &&
+        (kind == "SERVICE" || kind == "STAFF" || kind in com.example.momentra.ui.shell.business.service.ConsumerP1.REORDER_KINDS)
+    var svcExtras by remember { mutableStateOf(com.example.momentra.ui.shell.business.service.ConsumerP1.extrasFromPayload(existingPayload)) }
+    var svcErrors by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    val svcStock = remember(knownMasters, model.masters, existing?.id) {
+        com.example.momentra.ui.shell.business.service.ConsumerP1.stockMasters(knownMasters.ifEmpty { model.masters.orEmpty() })
+            .filter { it.id != existing?.id }
+    }
+    fun svcDraft(draft: OperatingMasterDraft): OperatingMasterDraft? {
+        if (!svcMasters) return draft
+        val errors = com.example.momentra.ui.shell.business.service.ConsumerP1.validateMasterExtras(kind, svcExtras)
+        svcErrors = errors
+        if (errors.isNotEmpty()) {
+            localError = errors.values.first()
+            return null
+        }
+        return draft.copy(
+            payload = DistributionMasterCopy.mergePayload(
+                draft.payload ?: existingPayload,
+                com.example.momentra.ui.shell.business.service.ConsumerP1.masterPayloadExtras(kind, svcExtras),
+            ),
+        )
+    }
+    /** Validates Manufacturing extras; null when the master can't be saved. */
+    fun mfgDraft(draft: OperatingMasterDraft): OperatingMasterDraft? {
+        if (!mfgCatalogue) return svcDraft(draft)
+        val errors = ManufacturingP1.validateMasterExtras(kind, mfgReorderPoint, mfgMinStock, mfgBom)
+        mfgErrors = errors
+        if (errors.isNotEmpty()) {
+            localError = errors.values.first()
+            return null
+        }
+        return draft.copy(
+            payload = DistributionMasterCopy.mergePayload(
+                draft.payload ?: existingPayload,
+                ManufacturingP1.masterPayloadExtras(kind, mfgReorderPoint, mfgMinStock, mfgBom),
+            ),
+        )
+    }
+    val mfgExtrasContent: @Composable () -> Unit = {
+        if (mfgCatalogue) {
+            ManufacturingMasterExtras(
+                theme = theme,
+                kind = kind,
+                kindEditable = existing == null || existing.source == "EVENT",
+                onKind = { mfgKind = it },
+                reorderPoint = mfgReorderPoint,
+                onReorderPoint = { mfgReorderPoint = it },
+                minStock = mfgMinStock,
+                onMinStock = { mfgMinStock = it },
+                bom = mfgBom,
+                onBom = { mfgBom = it },
+                materials = mfgMaterials,
+                errors = mfgErrors,
+            )
+        }
+        if (svcCatalogue && (existing == null || existing.source == "EVENT")) {
+            ChoiceBlock("Catalogue kind", listOf("Service", "Retail product", "Consumable"), when (svcKind) {
+                "SKU" -> "Retail product"
+                "CONSUMABLE" -> "Consumable"
+                else -> "Service"
+            }) {
+                svcKind = when (it) {
+                    "Retail product" -> "SKU"
+                    "Consumable" -> "CONSUMABLE"
+                    else -> "SERVICE"
+                }
+            }
+        }
+        if (svcMasters) {
+            ConsumerMasterExtras(
+                theme = theme,
+                kind = kind,
+                extras = svcExtras,
+                onExtras = { svcExtras = it },
+                stock = svcStock,
+                errors = svcErrors,
+            )
+        }
+    }
+    var phone by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "phone")) }
+    var email by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "email")) }
+    var paymentTerms by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "paymentTerms")) }
+    var address by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "address")) }
+    var preferred by remember { mutableStateOf(DistributionMasterCopy.payloadBool(existingPayload, "preferred")) }
+    var gstRegistration by remember {
+        mutableStateOf(
+            existing?.gstRegistration?.takeIf { it.isNotBlank() }
+                ?: DistributionMasterCopy.payloadString(existingPayload, "gstRegistration").ifBlank { "REGISTERED" },
+        )
+    }
+    var leadName by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "leadName")) }
+    var printer by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "printer")) }
+    var skuCategory by remember { mutableStateOf(existing?.category ?: DistributionMasterCopy.payloadString(existingPayload, "category")) }
+    var pack by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "pack")) }
+    var isPackage by remember { mutableStateOf(DistributionMasterCopy.payloadBool(existingPayload, "isPackage") || DistributionMasterCopy.payloadBool(existingPayload, "package")) }
+    var masterStatus by remember { mutableStateOf(existing?.status?.uppercase()?.takeIf { it == "INACTIVE" } ?: "ACTIVE") }
+    // TRD-FORM extras (`5:17995` party, `5:18086` godown, `5:18165` SKU) — same payload, no migration.
+    var partyCategory by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "partyCategory")) }
+    var displayOrder by remember { mutableStateOf(existingPayload?.get("displayOrder")?.toString()?.removeSuffix(".0").orEmpty()) }
+    var holdsCategories by remember { mutableStateOf(TradingMasterCopy.payloadList(existingPayload, "holdsCategories")) }
+    var defaultWarehouseId by remember { mutableStateOf(DistributionMasterCopy.payloadString(existingPayload, "defaultWarehouseMasterId")) }
+    var barcode by remember {
+        mutableStateOf(
+            existing?.barcode.orEmpty().ifBlank {
+                DistributionMasterCopy.payloadString(existingPayload, "barcode")
+            },
+        )
+    }
+    var trackBatch by remember {
+        mutableStateOf(
+            existing?.tracked == true || DistributionMasterCopy.payloadBool(existingPayload, "trackBatch"),
+        )
+    }
     val parents = remember(model.masters, tab, isRoute) {
         model.masters.orEmpty().filter {
             val k = it.kind.uppercase()
@@ -566,9 +772,12 @@ private fun OperatingMasterForm(
 
     val dist = model.subtype.equals("DISTRIBUTION_DEALERSHIP", ignoreCase = true) ||
         OperatingChromeState.distributionChrome
+    val trd = !dist && TradingMasterCopy.isTrading(model.subtype)
+    val extras = dist || trd || OperatingChromeState.consumerChrome
     val promoteFromEvent = existing?.source == "EVENT"
     val formHeading = when {
         dist -> DistributionMasterCopy.formTitle(tab, existing?.name)
+        trd -> TradingMasterCopy.formTitle(tab, existing?.name?.takeIf { !promoteFromEvent })
         tab == OperatingMasterTab.Principals && existing == null -> "Add Business Contact"
         promoteFromEvent -> "Save as ${tab.singular}"
         existing != null -> "Edit ${existing.name}"
@@ -577,10 +786,235 @@ private fun OperatingMasterForm(
     val saveLabel = when {
         saving -> "Saving…"
         dist -> DistributionMasterCopy.saveCta(tab, existing != null && !promoteFromEvent)
+        trd -> TradingMasterCopy.saveCta(tab)
         existing == null || promoteFromEvent -> "Create"
         else -> "Save changes"
     }
+    val tableBackedMaster = existing != null && existing.source != "EVENT"
+    val skuSaveLabel = when {
+        saving -> "Saving…"
+        existing != null && !promoteFromEvent -> "Update SKU"
+        else -> "Save SKU"
+    }
 
+    fun submitMaster() {
+        val companyId = context.companyId ?: return
+        if (isSku && !CreateSkuRules.canSave(name, unit, conversionToBase)) {
+            localError = "Enter a name and a positive conversion factor for pack, box, carton or dozen."
+            return
+        }
+        val baseDraft = OperatingMasterDraft(
+            kind = kind,
+            name = name,
+            code = code,
+            unit = unit,
+            conversionToBase = if (isSku) {
+                CreateSkuRules.resolvedConversion(unit, conversionToBase).orEmpty()
+            } else {
+                conversionToBase
+            },
+            dimension = if (isSku) CreateSkuRules.dimensionForCategory(unitCategory) else "",
+            barcode = barcode,
+            tracked = if (isSku) trackBatch else null,
+            sellPrice = sellPrice,
+            purchasePrice = purchasePrice,
+            mrp = mrp,
+            hsn = hsn,
+            gstRate = gstRate,
+            salePriceIncludesGst = saleIncludes,
+            purchasePriceIncludesGst = purchaseIncludes,
+            gstin = gstin,
+            billingState = state,
+            parentMasterId = parentId,
+            momentId = context.momentId,
+            gstRegistration = if (extras && tab == OperatingMasterTab.Principals) gstRegistration else "",
+            status = if (extras) masterStatus else "",
+            payload = if (!extras) null else DistributionMasterCopy.mergePayload(
+                existingPayload,
+                if (trd) when (tab) {
+                    OperatingMasterTab.Principals -> mapOf(
+                        "phone" to phone,
+                        "email" to email,
+                        "partyCategory" to partyCategory,
+                        "paymentTerms" to paymentTerms,
+                        "address" to address,
+                        "preferred" to preferred,
+                        "gstRegistration" to gstRegistration,
+                    )
+                    OperatingMasterTab.Locations -> mapOf(
+                        "printer" to printer,
+                        "displayOrder" to displayOrder.toIntOrNull(),
+                        "holdsCategories" to holdsCategories.takeIf { it.isNotEmpty() },
+                        "leadName" to leadName,
+                    )
+                    OperatingMasterTab.Catalogue -> mapOf(
+                        "category" to skuCategory,
+                        "pack" to pack,
+                        "defaultWarehouseMasterId" to defaultWarehouseId,
+                        "barcode" to barcode,
+                        "trackBatch" to trackBatch,
+                    )
+                    else -> emptyMap()
+                } else when (tab) {
+                    OperatingMasterTab.Principals -> mapOf(
+                        "phone" to phone,
+                        "email" to email,
+                        "paymentTerms" to paymentTerms,
+                        "address" to address,
+                        "preferred" to preferred,
+                        "gstRegistration" to gstRegistration,
+                    )
+                    OperatingMasterTab.Locations -> mapOf("leadName" to leadName, "printer" to printer)
+                    OperatingMasterTab.Catalogue -> mapOf(
+                        "category" to skuCategory,
+                        "pack" to pack,
+                        "isPackage" to isPackage,
+                        "package" to isPackage,
+                        "defaultWarehouseMasterId" to defaultWarehouseId,
+                        "barcode" to barcode,
+                        "trackBatch" to trackBatch,
+                    )
+                    else -> emptyMap()
+                },
+            ),
+        )
+        val draft = mfgDraft(baseDraft) ?: return
+        scope.launch {
+            saving = true
+            localError = null
+            val result = if (existing == null || existing.source == "EVENT") {
+                repo.createMaster(companyId, draft.toCreateBody())
+            } else {
+                repo.updateMaster(companyId, existing.id, draft.toUpdateBody(existing.version))
+            }
+            result.fold(
+                onSuccess = {
+                    if (model.subtype.equals("MADE_TO_ORDER", ignoreCase = true)) {
+                        com.example.momentra.ui.shell.business.mto.MtoToastHost.show(
+                            com.example.momentra.ui.shell.business.mto.MtoToastCatalog.forMasterCreated(
+                                kind = kind,
+                                entity = name.ifBlank { "this record" },
+                            ),
+                        )
+                    }
+                    onSaved()
+                },
+                onFailure = { localError = it.message; onError(it.message ?: "Could not save"); saving = false },
+            )
+        }
+    }
+
+    if (isSku) {
+        CreateSkuForm(
+            theme = theme,
+            badgeLabel = CreateSkuPalette.badgeLabel(model.subtype, model.subtypeLabel),
+            title = formHeading,
+            saveLabel = skuSaveLabel,
+            canSave = CreateSkuRules.canSave(name, unit, conversionToBase),
+            saving = saving,
+            localError = localError,
+            name = name,
+            onName = { name = it },
+            code = code,
+            onCode = { code = it },
+            showTradeExtras = dist || trd,
+            skuCategories = (if (trd) TradingMasterCopy.skuCategories else DistributionMasterCopy.skuCategories).map { it to it },
+            skuCategory = skuCategory,
+            onSkuCategory = { skuCategory = it },
+            pack = pack,
+            onPack = { pack = it },
+            unitCategory = unitCategory,
+            onUnitCategory = { cat ->
+                unitCategory = cat
+                val units = CreateSkuRules.unitsForCategory(cat)
+                if (units.none { unit == it.label || unit.equals(it.code, ignoreCase = true) }) {
+                    units.firstOrNull()?.let { picked ->
+                        unit = picked.label
+                        conversionToBase = CreateSkuRules.conversionAfterSelecting(picked.label, conversionToBase)
+                    }
+                }
+            },
+            unit = unit,
+            onUnit = { entry ->
+                unit = entry.label
+                conversionToBase = CreateSkuRules.conversionAfterSelecting(entry.label, conversionToBase)
+            },
+            conversionToBase = conversionToBase,
+            onConversionToBase = { conversionToBase = it },
+            sellPrice = sellPrice,
+            onSellPrice = { sellPrice = it },
+            purchasePrice = purchasePrice,
+            onPurchasePrice = { purchasePrice = it },
+            mrp = mrp,
+            onMrp = { mrp = it },
+            saleIncludes = saleIncludes,
+            onSaleIncludes = {
+                saleIncludes = it
+                purchaseIncludes = it
+            },
+            hsn = hsn,
+            onHsn = { typed ->
+                hsn = typed.filter { it.isDigit() }.take(8)
+                scope.launch {
+                    repo.searchHsn(hsn.ifBlank { typed }, 8).onSuccess { payload ->
+                        hsnHits = payload.results
+                        hsnNote = payload.note
+                    }
+                }
+            },
+            hsnHits = hsnHits,
+            hsnNote = hsnNote,
+            onPickHsn = { row ->
+                hsn = row.code
+                row.gstRate?.takeIf { it.isNotBlank() }?.let { gstRate = it }
+                hsnHits = emptyList()
+            },
+            gstRate = gstRate,
+            onGstRate = { gstRate = it },
+            barcode = barcode,
+            onBarcode = { barcode = it },
+            warehouses = model.masters.orEmpty().filter { it.kind.uppercase() in setOf("WAREHOUSE", "LOCATION") },
+            defaultWarehouseId = defaultWarehouseId,
+            onDefaultWarehouse = { defaultWarehouseId = it },
+            trackBatch = trackBatch,
+            onTrackBatch = { trackBatch = it },
+            showStatus = dist || trd,
+            masterStatus = masterStatus,
+            onMasterStatus = { masterStatus = it },
+            statusOptions = if (trd) TradingMasterCopy.statuses else TradingMasterCopy.statuses,
+            parents = parents,
+            parentId = parentId,
+            onParent = { parentId = it },
+            showArchive = tableBackedMaster,
+            onArchive = {
+                existing?.let { current ->
+                    scope.launch {
+                        saving = true
+                        repo.archiveMaster(context.companyId.orEmpty(), current.id, current.version).fold(
+                            onSuccess = {
+                                if (model.subtype.equals("MADE_TO_ORDER", ignoreCase = true)) {
+                                    com.example.momentra.ui.shell.business.mto.MtoToastHost.show(
+                                        com.example.momentra.ui.shell.business.mto.MtoToastKind.Deleted,
+                                        entity = current.name.ifBlank { "this record" },
+                                    )
+                                }
+                                onSaved()
+                            },
+                            onFailure = { localError = it.message; saving = false },
+                        )
+                    }
+                }
+            },
+            footnote = if (extras && (dist || trd)) {
+                if (trd) TradingMasterCopy.saveFootnote(tab) else DistributionMasterCopy.saveFootnote(tab)
+            } else {
+                null
+            },
+            onClose = onDismiss,
+            onSave = { submitMaster() },
+            extraContent = { mfgExtrasContent() },
+        )
+    } else {
     Column(
         Modifier
             .fillMaxSize()
@@ -669,7 +1103,7 @@ private fun OperatingMasterForm(
             MasterField("Sell price (optional)", sellPrice, theme, KeyboardType.Decimal) { sellPrice = it }
             MasterField("Purchase price (optional)", purchasePrice, theme, KeyboardType.Decimal) { purchasePrice = it }
             MasterField("MRP (optional)", mrp, theme, KeyboardType.Decimal) { mrp = it }
-            Text("Sale GST", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+            Text("GST", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("Default", "Included", "Added").forEach { label ->
                     val wire = when (label) {
@@ -677,7 +1111,8 @@ private fun OperatingMasterForm(
                         "Added" -> "NO"
                         else -> ""
                     }
-                    val on = saleIncludes == wire
+                    // Sale and purchase GST inclusion are the same on a SKU.
+                    val on = saleIncludes == wire || (saleIncludes.isBlank() && purchaseIncludes == wire)
                     Text(
                         label,
                         color = if (on) theme.canvas else theme.ink,
@@ -686,29 +1121,10 @@ private fun OperatingMasterForm(
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (on) theme.accent else theme.inset)
-                            .clickable { saleIncludes = wire }
-                            .padding(horizontal = 10.dp, vertical = 7.dp),
-                    )
-                }
-            }
-            Text("Purchase GST", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("Default", "Included", "Added").forEach { label ->
-                    val wire = when (label) {
-                        "Included" -> "YES"
-                        "Added" -> "NO"
-                        else -> ""
-                    }
-                    val on = purchaseIncludes == wire
-                    Text(
-                        label,
-                        color = if (on) theme.canvas else theme.ink,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 12.sp,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (on) theme.accent else theme.inset)
-                            .clickable { purchaseIncludes = wire }
+                            .clickable {
+                                saleIncludes = wire
+                                purchaseIncludes = wire
+                            }
                             .padding(horizontal = 10.dp, vertical = 7.dp),
                     )
                 }
@@ -776,6 +1192,110 @@ private fun OperatingMasterForm(
                 }
             }
         }
+        if (dist) {
+            when (tab) {
+                OperatingMasterTab.Principals -> {
+                    DistChipRow("GST registration", DistributionMasterCopy.gstRegistrations, gstRegistration, theme) { gstRegistration = it }
+                    Text(DistributionMasterCopy.gstRegistrationNote(gstRegistration), color = theme.body, fontFamily = PlusJakartaSans, fontSize = 11.sp)
+                    MasterField("Phone (optional)", phone, theme, KeyboardType.Phone) { phone = it }
+                    MasterField("Email (optional)", email, theme, KeyboardType.Email) { email = it }
+                    DistChipRow("Payment terms", DistributionMasterCopy.paymentTerms.map { it to it }, paymentTerms, theme) {
+                        paymentTerms = if (paymentTerms == it) "" else it
+                    }
+                    MasterField("Address (optional)", address, theme) { address = it }
+                    DistChipRow("Preferred", listOf("Yes" to "YES", "No" to "NO"), if (preferred) "YES" else "NO", theme) { preferred = it == "YES" }
+                }
+                OperatingMasterTab.Locations -> {
+                    MasterField(if (isRoute) "Route lead / salesman (optional)" else "Warehouse in-charge (optional)", leadName, theme) { leadName = it }
+                    if (!isRoute) MasterField("Invoice printer (optional)", printer, theme) { printer = it }
+                }
+                OperatingMasterTab.Catalogue -> {
+                    DistChipRow("Category", DistributionMasterCopy.skuCategories.map { it to it }, skuCategory, theme) {
+                        skuCategory = if (skuCategory == it) "" else it
+                    }
+                    MasterField("Pack / case size (optional)", pack, theme) { pack = it }
+                }
+                else -> Unit
+            }
+            DistChipRow("Status", DistributionMasterCopy.statuses, masterStatus, theme) { masterStatus = it }
+        } else if (trd) {
+            when (tab) {
+                OperatingMasterTab.Principals -> {
+                    DistChipRow("GST registration", TradingMasterCopy.gstRegistrations, gstRegistration, theme) { gstRegistration = it }
+                    Text(DistributionMasterCopy.gstRegistrationNote(gstRegistration), color = theme.body, fontFamily = PlusJakartaSans, fontSize = 11.sp)
+                    MasterField("Phone", phone, theme, KeyboardType.Phone) { phone = it }
+                    MasterField("Email (optional)", email, theme, KeyboardType.Email) { email = it }
+                    DistChipRow("Type", TradingMasterCopy.partyCategories.map { it to it }, partyCategory, theme) {
+                        partyCategory = if (partyCategory == it) "" else it
+                    }
+                    DistChipRow("Payment terms", TradingMasterCopy.paymentTerms.map { it to it }, paymentTerms, theme) {
+                        paymentTerms = if (paymentTerms == it) "" else it
+                    }
+                    MasterField("Address", address, theme) { address = it }
+                    DistChipRow("Status", TradingMasterCopy.partyStatuses, TradingMasterCopy.partyStatusChip(masterStatus, preferred), theme) { chip ->
+                        val (status, pref) = TradingMasterCopy.partyStatusWire(chip)
+                        masterStatus = status
+                        preferred = pref
+                    }
+                }
+                OperatingMasterTab.Locations -> {
+                    DistChipRow("Challan printer", TradingMasterCopy.challanPrinters.map { it to it }, printer, theme) {
+                        printer = if (printer == it) "" else it
+                    }
+                    MasterField("Display order", displayOrder, theme, KeyboardType.Number) { input -> displayOrder = input.filter { it.isDigit() } }
+                    TrdMultiChipRow("Holds stock", TradingMasterCopy.holdsStock, holdsCategories, theme) {
+                        holdsCategories = TradingMasterCopy.toggle(holdsCategories, it)
+                    }
+                    MasterField("Sales exec (optional)", leadName, theme) { leadName = it }
+                    DistChipRow("Status", TradingMasterCopy.locationStatuses, masterStatus, theme) { masterStatus = it }
+                }
+                OperatingMasterTab.Catalogue -> {
+                    DistChipRow("Category", TradingMasterCopy.skuCategories.map { it to it }, skuCategory, theme) {
+                        skuCategory = if (skuCategory == it) "" else it
+                    }
+                    MasterField("Pack / case size (optional)", pack, theme) { pack = it }
+                    val warehouses = model.masters.orEmpty().filter { it.kind.uppercase() in setOf("WAREHOUSE", "LOCATION") }
+                    if (warehouses.isNotEmpty()) {
+                        DistChipRow("Default warehouse", warehouses.map { it.name to it.id }, defaultWarehouseId, theme) {
+                            defaultWarehouseId = if (defaultWarehouseId == it) "" else it
+                        }
+                    }
+                    MasterField("Barcode / EAN (optional)", barcode, theme, KeyboardType.Number) { barcode = it }
+                    DistChipRow("Track batch / expiry", TradingMasterCopy.trackBatchOptions, if (trackBatch) "ON" else "OFF", theme) {
+                        trackBatch = it == "ON"
+                    }
+                    DistChipRow("Status", TradingMasterCopy.statuses, masterStatus, theme) { masterStatus = it }
+                }
+                else -> Unit
+            }
+        }
+        if (OperatingChromeState.consumerChrome) {
+            when (tab) {
+                OperatingMasterTab.Catalogue -> {
+                    DistChipRow(
+                        "Offering",
+                        listOf("Service" to "NO", "Package" to "YES"),
+                        if (isPackage) "YES" else "NO",
+                        theme,
+                    ) { isPackage = it == "YES" }
+                    Text(
+                        "A package is a SERVICE master with a payload flag. It is not a new kind.",
+                        color = theme.body,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = 11.sp,
+                    )
+                }
+                OperatingMasterTab.Locations -> {
+                    DistChipRow(
+                        "Kind",
+                        listOf("Room" to "LOCATION", "Staff" to "STAFF"),
+                        consumerLocationKind,
+                        theme,
+                    ) { consumerLocationKind = it }
+                }
+                else -> Unit
+            }
+        }
         // Archive only for table-backed masters — EVENT rows promote via Create, no version.
         val tableBacked = existing != null && existing.source != "EVENT"
         if (tableBacked) {
@@ -807,6 +1327,7 @@ private fun OperatingMasterForm(
                     .padding(horizontal = 12.dp, vertical = 9.dp),
             )
         }
+        mfgExtrasContent()
         if (localError != null) {
             Text(localError ?: "", color = theme.negative, fontFamily = PlusJakartaSans, fontSize = 12.sp)
         }
@@ -822,12 +1343,19 @@ private fun OperatingMasterForm(
                 .background(theme.accent)
                 .clickable(enabled = !saving && name.isNotBlank()) {
                     val companyId = context.companyId ?: return@clickable
-                    val draft = OperatingMasterDraft(
+                    val baseDraft = OperatingMasterDraft(
                         kind = kind,
                         name = name,
                         code = code,
                         unit = unit,
-                        conversionToBase = conversionToBase,
+                        conversionToBase = if (isSku) {
+                            CreateSkuRules.resolvedConversion(unit, conversionToBase).orEmpty()
+                        } else {
+                            conversionToBase
+                        },
+                        dimension = if (isSku) CreateSkuRules.dimensionForCategory(unitCategory) else "",
+                        barcode = barcode,
+                        tracked = if (isSku) trackBatch else null,
                         sellPrice = sellPrice,
                         purchasePrice = purchasePrice,
                         mrp = mrp,
@@ -839,7 +1367,58 @@ private fun OperatingMasterForm(
                         billingState = state,
                         parentMasterId = parentId,
                         momentId = context.momentId,
+                        gstRegistration = if (extras && tab == OperatingMasterTab.Principals) gstRegistration else "",
+                        status = if (extras) masterStatus else "",
+                        payload = if (!extras) null else DistributionMasterCopy.mergePayload(
+                            existingPayload,
+                            if (trd) when (tab) {
+                                OperatingMasterTab.Principals -> mapOf(
+                                    "phone" to phone,
+                                    "email" to email,
+                                    "partyCategory" to partyCategory,
+                                    "paymentTerms" to paymentTerms,
+                                    "address" to address,
+                                    "preferred" to preferred,
+                                    "gstRegistration" to gstRegistration,
+                                )
+                                OperatingMasterTab.Locations -> mapOf(
+                                    "printer" to printer,
+                                    "displayOrder" to displayOrder.toIntOrNull(),
+                                    "holdsCategories" to holdsCategories.takeIf { it.isNotEmpty() },
+                                    "leadName" to leadName,
+                                )
+                                OperatingMasterTab.Catalogue -> mapOf(
+                                    "category" to skuCategory,
+                                    "pack" to pack,
+                                    "defaultWarehouseMasterId" to defaultWarehouseId,
+                                    "barcode" to barcode,
+                                    "trackBatch" to trackBatch,
+                                )
+                                else -> emptyMap()
+                            } else when (tab) {
+                                OperatingMasterTab.Principals -> mapOf(
+                                    "phone" to phone,
+                                    "email" to email,
+                                    "paymentTerms" to paymentTerms,
+                                    "address" to address,
+                                    "preferred" to preferred,
+                                    "gstRegistration" to gstRegistration,
+                                )
+                                OperatingMasterTab.Locations -> mapOf("leadName" to leadName, "printer" to printer)
+                                OperatingMasterTab.Catalogue -> mapOf(
+                                    "category" to skuCategory,
+                                    "pack" to pack,
+                                    "isPackage" to isPackage,
+                                    "package" to isPackage,
+                                    "defaultWarehouseMasterId" to defaultWarehouseId,
+                                    "barcode" to barcode,
+                                    "trackBatch" to trackBatch,
+                                )
+                                else -> emptyMap()
+                            },
+                        ),
                     )
+                    val draft = mfgDraft(baseDraft) ?: return@clickable
                     scope.launch {
                         saving = true
                         localError = null
@@ -868,9 +1447,9 @@ private fun OperatingMasterForm(
                 .padding(vertical = 13.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
-        if (dist) {
+        if (extras) {
             Text(
-                DistributionMasterCopy.saveFootnote(tab),
+                if (trd) TradingMasterCopy.saveFootnote(tab) else DistributionMasterCopy.saveFootnote(tab),
                 color = theme.body,
                 fontFamily = PlusJakartaSans,
                 fontSize = 10.sp,
@@ -890,6 +1469,7 @@ private fun OperatingMasterForm(
                 .padding(vertical = 10.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
+    }
     }
 
     if (picker) {
@@ -913,11 +1493,16 @@ private fun OperatingPriceListForm(
     masters: List<OperatingMasterDto>,
     context: OperatingMasterContext,
     theme: OperatingSheetTheme,
+    trading: Boolean = false,
     onDismiss: () -> Unit,
     onSaved: () -> Unit,
     onError: (String) -> Unit,
 ) {
     val repo = remember { BusinessSliceRepository() }
+    // TRD-FORM price list `5:18290` — margin, scheme %, min order (Trading only).
+    var marginPct by remember { mutableStateOf("") }
+    var schemePct by remember { mutableStateOf("") }
+    var minOrder by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf("") }
     var channel by remember { mutableStateOf("") }
@@ -934,9 +1519,21 @@ private fun OperatingPriceListForm(
             .padding(horizontal = 17.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("New price list", color = theme.ink, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 22.sp)
+        Text(if (trading) "Create price list" else "New price list", color = theme.ink, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 22.sp)
+        if (trading) {
+            Text(TradingMasterCopy.tabSubtitle(OperatingMasterTab.PriceLists), color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+        }
         MasterField("Name", name, theme) { name = it }
-        MasterField("Channel (optional)", channel, theme) { channel = it }
+        if (trading) {
+            DistChipRow("Channel", TradingMasterCopy.priceListChannels.map { it to it }, channel, theme) {
+                channel = if (channel == it) "" else it
+            }
+            MasterField("Default margin % (optional)", marginPct, theme, KeyboardType.Decimal) { marginPct = it }
+            MasterField("Scheme % (optional · blank = Off)", schemePct, theme, KeyboardType.Decimal) { schemePct = it }
+            MasterField("Min order (optional)", minOrder, theme, KeyboardType.Decimal) { minOrder = it }
+        } else {
+            MasterField("Channel (optional)", channel, theme) { channel = it }
+        }
         MasterField("Valid to (YYYY-MM-DD)", validTo, theme) { validTo = it }
         MasterField("GST rate %", gstRate, theme, KeyboardType.Decimal) { gstRate = it }
         if (masters.isEmpty()) {
@@ -970,7 +1567,7 @@ private fun OperatingPriceListForm(
             Text(localError ?: "", color = theme.negative, fontFamily = PlusJakartaSans, fontSize = 12.sp)
         }
         Text(
-            if (saving) "Saving…" else "Create price list",
+            if (saving) "Saving…" else if (trading) TradingMasterCopy.saveCta(OperatingMasterTab.PriceLists) else "Create price list",
             color = theme.canvas,
             fontFamily = PlusJakartaSans,
             fontWeight = FontWeight.SemiBold,
@@ -995,6 +1592,9 @@ private fun OperatingPriceListForm(
                                 channel = channel.trim().ifBlank { null },
                                 gstRate = gstRate.trim().ifBlank { null },
                                 validTo = validTo.trim().ifBlank { null },
+                                marginPct = marginPct.trim().ifBlank { null }?.takeIf { trading },
+                                schemePct = schemePct.trim().ifBlank { null }?.takeIf { trading },
+                                minOrder = minOrder.trim().ifBlank { null }?.takeIf { trading },
                                 lines = lines.ifEmpty { null },
                             ),
                         ).fold(
@@ -1048,10 +1648,85 @@ private fun MasterField(
     }
 }
 
-internal fun defaultKindFor(tab: OperatingMasterTab): String = when (tab) {
-    OperatingMasterTab.Principals -> "CUSTOMER"
-    OperatingMasterTab.Catalogue -> "SKU"
-    OperatingMasterTab.Locations -> "WAREHOUSE"
-    OperatingMasterTab.PriceLists -> "PRICE_LIST"
-    OperatingMasterTab.Invite -> "CHANNEL"
+internal fun defaultKindFor(tab: OperatingMasterTab): String = when {
+    OperatingChromeState.restaurantChrome && tab == OperatingMasterTab.Catalogue -> "MENU_DISH"
+    OperatingChromeState.restaurantChrome && tab == OperatingMasterTab.Locations -> "STATION"
+    OperatingChromeState.consumerChrome && tab == OperatingMasterTab.Catalogue -> "SERVICE"
+    OperatingChromeState.consumerChrome && tab == OperatingMasterTab.Locations -> "LOCATION"
+    OperatingChromeState.consumerChrome && tab == OperatingMasterTab.Principals -> "CUSTOMER"
+    else -> when (tab) {
+        OperatingMasterTab.Principals -> "CUSTOMER"
+        OperatingMasterTab.Catalogue -> "SKU"
+        OperatingMasterTab.Locations -> "WAREHOUSE"
+        OperatingMasterTab.PriceLists -> "PRICE_LIST"
+        OperatingMasterTab.Invite -> "CHANNEL"
+    }
+}
+
+/** TRD-FORM multi-select chip row (Holds stock `5:18086`). */
+@Composable
+private fun TrdMultiChipRow(
+    label: String,
+    options: List<String>,
+    selected: List<String>,
+    theme: OperatingSheetTheme,
+    onToggle: (String) -> Unit,
+) {
+    Text(label, color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        options.forEach { option ->
+            val on = selected.any { it.equals(option, ignoreCase = true) }
+            Text(
+                option,
+                color = if (on) theme.canvas else theme.ink,
+                fontFamily = PlusJakartaSans,
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (on) theme.accent else theme.inset)
+                    .border(1.dp, if (on) theme.accent else theme.border, RoundedCornerShape(10.dp))
+                    .clickable { onToggle(option) }
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
+            )
+        }
+    }
+}
+
+/** DST-FORM chip row (label → wire code). */
+@Composable
+private fun DistChipRow(
+    label: String,
+    options: List<Pair<String, String>>,
+    selected: String,
+    theme: OperatingSheetTheme,
+    onPick: (String) -> Unit,
+) {
+    Text(label, color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        options.forEach { (text, code) ->
+            val on = selected.equals(code, ignoreCase = true)
+            Text(
+                text,
+                color = if (on) theme.canvas else theme.ink,
+                fontFamily = PlusJakartaSans,
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (on) theme.accent else theme.inset)
+                    .border(1.dp, if (on) theme.accent else theme.border, RoundedCornerShape(10.dp))
+                    .clickable { onPick(code) }
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
+            )
+        }
+    }
 }

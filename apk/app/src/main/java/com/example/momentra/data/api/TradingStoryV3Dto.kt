@@ -47,6 +47,21 @@ data class TradingStoryPageDto(
     val narrative: List<String> = emptyList(),
     val sourceRefs: List<String> = emptyList(),
     val state: String? = null,
+    /** Optional page chart — Marketing Own P3 sends a `RING` (budget used); every other page is null. */
+    val chart: TradingStoryChartDto? = null,
+)
+
+/**
+ * Story page chart. Today only `kind = "RING"`: `value` 0…`max` (null = unavailable),
+ * `unit = "PERCENT"`, `label` (e.g. "Budget used"), `caption` (e.g. "of ₹4.5L budget used").
+ */
+data class TradingStoryChartDto(
+    val kind: String? = null,
+    val value: Double? = null,
+    val max: Double? = null,
+    val unit: String? = null,
+    val label: String? = null,
+    val caption: String? = null,
 )
 
 data class TradingStoryHeroDto(

@@ -130,15 +130,67 @@ enum OwnMarketingHub {
         if let budget = model.budget, budget.configured == true, !budget.amount.isEmpty {
             if let amount = Double(budget.amount), amount > 0, let spent = Double(budget.spent) {
                 let pct = ((spent / amount) * 1000).rounded() / 10.0
-                parts.append("Budget use \(pct)%")
+                parts.append("Budget used \(pct)%")
             } else {
                 parts.append("Budget \(budget.amount)")
             }
+        }
+        if let roas = model.marketing?.roas, !roas.isEmpty {
+            parts.append("ROAS \(roas)x observed")
         }
         if let pacing = model.marketing?.pacing, !pacing.isEmpty {
             parts.append(pacing)
         }
         return parts.joined(separator: " · ")
+    }
+
+    static func surfaceKpis(_ model: OperatingProjectionPayload?) -> [(String, String)] {
+        guard let model else { return [] }
+        var out: [(String, String)] = []
+        if let people = model.participants?.count, people > 0 {
+            out.append(("People", "\(people)"))
+        }
+        if let channels = model.life?.channels.count, channels > 0 {
+            out.append(("Channels", "\(channels)"))
+        }
+        if let ap = model.finance?.payable, !ap.isEmpty, ap != "0", ap != "0.0000" {
+            out.append(("AP open", "₹\(ap)"))
+        }
+        if let alerts = model.attention?.count, alerts > 0 {
+            out.append(("Alerts", "\(alerts)"))
+        }
+        return out
+    }
+
+    static func todayKpis(_ model: OperatingProjectionPayload?) -> [(String, String)] {
+        guard let model else { return [] }
+        var out: [(String, String)] = []
+        if let activity = model.pulseMetrics?.first(where: { $0.code.uppercased() == "ACTIVITY" }) {
+            for m in activity.metrics ?? [] {
+                let label = m.label.isEmpty ? m.key : m.label
+                if !label.isEmpty && !m.value.isEmpty {
+                    out.append((label, m.value))
+                }
+            }
+        }
+        if out.isEmpty, let activity = model.activity, !activity.isEmpty {
+            let open = activity.filter {
+                let s = ($0.status ?? $0.badge ?? "").uppercased()
+                return s.isEmpty || s == "OPEN" || s == "IN_PROGRESS" || s == "PLANNED"
+            }.count
+            let done = activity.filter {
+                let s = ($0.status ?? $0.badge ?? "").uppercased()
+                return s == "DONE" || s == "SETTLED" || s == "COMPLETE"
+            }.count
+            out.append(("Open", "\(open)"))
+            out.append(("Done", "\(done)"))
+        }
+        if let cost = model.finance?.eligibleCost, !cost.isEmpty, cost != "0", cost != "0.0000" {
+            out.append(("Money in motion", "₹\(cost)"))
+        } else if let paid = model.finance?.cashPaid, !paid.isEmpty, paid != "0", paid != "0.0000" {
+            out.append(("Paid", "₹\(paid)"))
+        }
+        return Array(out.prefix(3))
     }
 }
 
@@ -199,7 +251,7 @@ struct OwnMarketingHeroHeader: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("\(title.uppercased()) · OWN BUSINESS")
                     .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(Color(hex: "#F5D0FE"))
+                    .foregroundStyle(BusinessTokens.Colors.marketingOwnLabel)
                 Text(tagline)
                     .font(.system(size: 22, weight: .bold))
                     .foregroundStyle(.white)
@@ -245,9 +297,7 @@ struct OwnMarketingTabHeader: View {
             Text(heading)
                 .font(.system(size: 24, weight: .bold))
                 .foregroundStyle(Color(hex: "#F8FAFC"))
-            Text(OwnMarketingHub.tabHeading(tab))
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(BusinessTokens.Colors.marketingOwnAccentSoft)
+            // Section title (e.g. "Campaigns & commitments") is drawn once, on the board below.
             FlowLayout(spacing: 6) {
                 OwnChip(label: "Own Business Campaign", selected: true)
                 if let name = (projection?.title ?? momentTitle)?.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -280,6 +330,156 @@ private struct OwnChip: View {
     }
 }
 
+struct OwnMarketingMomentsStrip: View {
+    let projection: OperatingProjectionPayload?
+    let palette: HubPalette
+
+    private var title: String {
+        projection?.title.flatMap { $0.isEmpty ? nil : $0 }
+            ?? projection?.partyName.flatMap { $0.isEmpty ? nil : $0 }
+            ?? "Own Business Campaign"
+    }
+
+    var body: some View {
+        OwnSurfaceStripCard(palette: palette) {
+            Text("ACTIVE MOMENT")
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(BusinessTokens.Colors.marketingOwnAccentSoft)
+            Text(title)
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(palette.text)
+            FlowLayout(spacing: 6) {
+                OwnChip(label: "Own Growth", selected: true)
+                if let status = projection?.marketing?.campaignStatus, !status.isEmpty {
+                    OwnChip(label: status)
+                } else {
+                    OwnChip(label: "Campaign live")
+                }
+            }
+            let kpis = OwnMarketingHub.surfaceKpis(projection)
+            if !kpis.isEmpty {
+                OwnKpiRow(kpis: kpis, palette: palette)
+            }
+        }
+    }
+}
+
+struct OwnMarketingLifeStrip: View {
+    let projection: OperatingProjectionPayload?
+    let palette: HubPalette
+
+    private var title: String {
+        projection?.title.flatMap { $0.isEmpty ? nil : $0 }
+            ?? projection?.partyName.flatMap { $0.isEmpty ? nil : $0 }
+            ?? "Own Business Campaign"
+    }
+
+    private var today: String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: Date())
+    }
+
+    var body: some View {
+        OwnSurfaceStripCard(palette: palette) {
+            Text("\(title) · today")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(palette.text)
+            FlowLayout(spacing: 6) {
+                OwnChip(label: "Today · \(today)", selected: true)
+                OwnChip(label: projection?.marketing?.campaignStatus.flatMap { $0.isEmpty ? nil : $0 } ?? "Campaign live")
+            }
+            let kpis = OwnMarketingHub.todayKpis(projection)
+            if !kpis.isEmpty {
+                OwnKpiRow(kpis: kpis, palette: palette)
+            }
+        }
+    }
+}
+
+struct OwnMarketingMemoryStrip: View {
+    let projection: OperatingProjectionPayload?
+    let palette: HubPalette
+
+    private var title: String {
+        projection?.title.flatMap { $0.isEmpty ? nil : $0 }
+            ?? projection?.partyName.flatMap { $0.isEmpty ? nil : $0 }
+            ?? "Own Business Campaign"
+    }
+
+    var body: some View {
+        let period = [projection?.startDate.map { String($0.prefix(7)) },
+                      projection?.endDate.map { String($0.prefix(7)) }]
+            .compactMap { $0 }
+            .filter { !$0.isEmpty }
+        let periodText = Array(Set(period)).sorted().joined(separator: "–")
+        let heroStats = OwnMarketingHub.buildHeroStats(projection)
+        OwnSurfaceStripCard(palette: palette) {
+            Text("MEMORY · THIS CAMPAIGN")
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(BusinessTokens.Colors.marketingOwnAccentSoft)
+            Text("\(title) · memory")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(palette.text)
+            FlowLayout(spacing: 6) {
+                if !periodText.isEmpty {
+                    OwnChip(label: periodText, selected: true)
+                }
+                if let name = projection?.title, !name.isEmpty {
+                    OwnChip(label: name)
+                }
+            }
+            if !heroStats.isEmpty {
+                Text(heroStats)
+                    .font(.system(size: 12))
+                    .foregroundStyle(palette.muted)
+            }
+        }
+    }
+}
+
+private struct OwnSurfaceStripCard<Content: View>: View {
+    let palette: HubPalette
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            content()
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.card)
+        .overlay(RoundedRectangle(cornerRadius: 20).stroke(palette.border, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+    }
+}
+
+private struct OwnKpiRow: View {
+    let kpis: [(String, String)]
+    let palette: HubPalette
+
+    var body: some View {
+        FlowLayout(spacing: 8) {
+            ForEach(Array(kpis.enumerated()), id: \.offset) { _, pair in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(pair.0)
+                        .font(.system(size: 11))
+                        .foregroundStyle(palette.muted)
+                    Text(pair.1)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(palette.text)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(BusinessTokens.Colors.marketingOwnInset)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+        }
+    }
+}
+
 // MARK: - Section cards
 
 struct OwnMarketingWidgetCards: View {
@@ -288,6 +488,15 @@ struct OwnMarketingWidgetCards: View {
     let palette: HubPalette
     var onOpenSources: (String) -> Void
     var onViewAll: (() -> Void)? = nil
+    /// Own view-all ×17 (MKT-OWN-SHEET): every spec-backed widget gets its own View all.
+    var onViewAllWidget: ((String) -> Void)? = nil
+
+    private func viewAll(_ widgetId: String) -> (() -> Void)? {
+        if let onViewAllWidget, ClientMarketingViewAll.spec(widgetId, variant: .own) != nil {
+            return { onViewAllWidget(widgetId.uppercased()) }
+        }
+        return widgetId == "P04" ? onViewAll : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -313,7 +522,7 @@ struct OwnMarketingWidgetCards: View {
                         : (metricLine.isEmpty ? cov.label : metricLine),
                     why: w.why,
                     palette: palette,
-                    onViewAll: w.widgetId == "P04" ? onViewAll : nil,
+                    onViewAll: viewAll(w.widgetId),
                     onClick: (cov.showSources || !(w.sourceEventIds ?? []).isEmpty)
                         ? { onOpenSources(w.widgetId) }
                         : nil
@@ -327,6 +536,15 @@ struct OwnMarketingPulseGroups: View {
     let groups: [OperatingPulseMetricGroupPayload]
     let palette: HubPalette
     var onViewAllAttention: () -> Void
+    /// Own: Pulse group → P01…P05 view-all.
+    var onViewAllWidget: ((String) -> Void)? = nil
+
+    private func viewAll(_ code: String) -> (() -> Void)? {
+        if let onViewAllWidget, let widget = ClientMarketingViewAll.widgetForPulseGroup(code) {
+            return { onViewAllWidget(widget) }
+        }
+        return code.uppercased() == "ATTENTION" ? onViewAllAttention : nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -337,7 +555,7 @@ struct OwnMarketingPulseGroups: View {
                     metrics: (group.metrics ?? []).map { ($0.label.isEmpty ? $0.key : $0.label, $0.value) },
                     why: group.why,
                     palette: palette,
-                    onViewAll: group.code.uppercased() == "ATTENTION" ? onViewAllAttention : nil
+                    onViewAll: viewAll(group.code)
                 )
             }
         }
@@ -348,6 +566,15 @@ struct OwnMarketingBoardSections: View {
     let sections: [OperatingBoardSectionPayload]
     let heading: String
     let palette: HubPalette
+    /// Own: board section (M1 / L1 / ME1 …) → M01 / L01 / ME01 view-all.
+    var onViewAllWidget: ((String) -> Void)? = nil
+
+    private func viewAll(_ section: OperatingBoardSectionPayload) -> (() -> Void)? {
+        guard let onViewAllWidget else { return nil }
+        guard let widget = ClientMarketingViewAll.widgetForSection(section.code)
+            ?? ClientMarketingViewAll.widgetForSection(section.displayCode) else { return nil }
+        return { onViewAllWidget(widget) }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -375,7 +602,8 @@ struct OwnMarketingBoardSections: View {
                             return (row.title + amount, badge)
                         },
                         why: section.why,
-                        palette: palette
+                        palette: palette,
+                        onViewAll: viewAll(section)
                     )
                 }
             }
@@ -486,46 +714,34 @@ private struct OwnSectionCard: View {
 struct OwnMarketingQuickAddHub: View {
     let projection: OperatingProjectionPayload?
     let palette: HubPalette
-    @Binding var selectedCode: String
-    var onSubmit: (String, String, String?) async -> Void
+    var onOpenCapture: (String) -> Void
+    var onOpenMasters: (String) -> Void
+    var onChromeOnly: (String) -> Void = { _ in }
 
-    @State private var titleText = ""
-    @State private var amountText = ""
-    @State private var showSavedToast = false
+    @State private var query = ""
+
+    private var groups: [OperatingQuickAddHubGroupPayload] {
+        projection?.quickAddHub?.groups ?? []
+    }
 
     private var writeAdds: [OperatingQuickAddPayload] {
         projection?.quickAdds ?? []
     }
 
-    private var hub: OperatingQuickAddHubPayload? {
-        projection?.quickAddHub
-    }
+    private let theme = OperatingV12Theme.marketingOwn()
 
-    private var selectedWrite: OperatingQuickAddPayload? {
-        if let match = writeAdds.first(where: { $0.code.caseInsensitiveCompare(selectedCode) == .orderedSame }) {
-            return match
-        }
-        let tiles = hub?.groups?.flatMap { $0.tiles ?? [] } ?? []
-        if let tile = tiles.first(where: {
-            $0.code.caseInsensitiveCompare(selectedCode) == .orderedSame && ($0.kind ?? "WRITE").uppercased() == "WRITE"
-        }) {
-            return writeAdds.first(where: { $0.code == tile.code })
-        }
-        return nil
-    }
-
-    private var needsAmount: Bool {
-        if selectedWrite?.needsAmount == true { return true }
-        let tiles = hub?.groups?.flatMap { $0.tiles ?? [] } ?? []
-        return tiles.first(where: { $0.code.caseInsensitiveCompare(selectedCode) == .orderedSame })?.needsAmount == true
+    private func matches(_ label: String, _ subtitle: String?, code: String = "") -> Bool {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else { return true }
+        let title = MarketingHubTiles.title(code: code, fallback: label)
+        return label.localizedCaseInsensitiveContains(q)
+            || title.localizedCaseInsensitiveContains(q)
+            || (!code.isEmpty && code.localizedCaseInsensitiveContains(q))
+            || (subtitle?.localizedCaseInsensitiveContains(q) ?? false)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if showSavedToast {
-                OwnQuickAddSavedToast { showSavedToast = false }
-            }
-
             VStack(alignment: .leading, spacing: 10) {
                 Text("QUICK ADDS · v5")
                     .font(.system(size: 11, weight: .bold))
@@ -547,18 +763,13 @@ struct OwnMarketingQuickAddHub: View {
                         .font(.system(size: 12))
                         .foregroundStyle(palette.muted)
                 }
-                Button {
-                    selectedCode = "ACTIVITY"
-                } label: {
-                    Text("Add Activity")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(palette.onAccent)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 14)
-                        .background(palette.accent)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                }
+                TextField("Search actions…", text: $query)
+                    .textFieldStyle(.plain)
+                    .padding(12)
+                    .background(BusinessTokens.Colors.marketingOwnInset)
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(palette.border, lineWidth: 1))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .foregroundStyle(palette.text)
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -566,49 +777,81 @@ struct OwnMarketingQuickAddHub: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(palette.border, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 20))
 
-            if let hub, let groups = hub.groups, !groups.isEmpty {
-                ForEach(groups) { group in
-                    Text(group.title)
-                        .font(.system(size: 12, weight: .semibold))
+            if !groups.isEmpty {
+                let visible: [(id: String, title: String, trailing: String, tiles: [OperatingQuickAddHubTilePayload])] = groups.compactMap { group in
+                    let tiles = (group.tiles ?? []).filter { matches($0.label, $0.subtitle, code: $0.code) }
+                    guard !tiles.isEmpty else { return nil }
+                    return (
+                        group.id,
+                        MarketingHubTiles.sectionTitle(groupId: group.id, groupTitle: group.title, count: tiles.count),
+                        MarketingHubTiles.sectionTrailing(groupId: group.id),
+                        tiles
+                    )
+                }
+                if visible.isEmpty && !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    Text("No actions match.")
+                        .font(.system(size: 12))
                         .foregroundStyle(palette.muted)
-                    FlowLayout(spacing: 10) {
-                        ForEach(group.tiles ?? []) { tile in
-                            OwnHubTile(
-                                tile: tile,
-                                selected: selectedCode.caseInsensitiveCompare(tile.code) == .orderedSame
-                                    || (tile.mapsTo.map { selectedCode.caseInsensitiveCompare($0) == .orderedSame } ?? false),
-                                palette: palette
-                            ) {
-                                if tile.chromeOnly == true, let mapsTo = tile.mapsTo, !mapsTo.isEmpty {
-                                    selectedCode = mapsTo
-                                } else if (tile.kind ?? "WRITE").uppercased() == "WRITE" {
-                                    selectedCode = tile.code
-                                } else if let mapsTo = tile.mapsTo {
-                                    selectedCode = mapsTo
-                                }
-                            }
+                }
+                ForEach(visible, id: \.id) { section in
+                    OperatingV12ActionTileGrid(
+                        title: section.title,
+                        trailing: section.trailing,
+                        items: section.tiles.enumerated().map { index, tile in
+                            let unavailable = tile.chromeOnly == true && (tile.mapsTo ?? "").isEmpty
+                            return OperatingV12GridItem(
+                                id: "\(tile.code)#\(index)",
+                                title: MarketingHubTiles.title(code: tile.code, fallback: tile.label),
+                                subtitle: unavailable
+                                    ? "Unavailable"
+                                    : MarketingHubTiles.subtitle(code: tile.code, explicit: tile.subtitle, own: true),
+                                iconAsset: TradingChromeIcons.hubAsset(tile.code)
+                            )
+                        },
+                        theme: theme
+                    ) { item in
+                        if let tile = section.tiles.first(where: { item.id == $0.code || item.id.hasPrefix($0.code + "#") }) {
+                            handleTile(tile)
                         }
                     }
                 }
+            } else if writeAdds.isEmpty {
+                // Empty state — no tiles and no write adds
+                VStack(spacing: 10) {
+                    Text("📋")
+                        .font(.system(size: 22))
+                    Text("No quick adds yet")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(palette.text)
+                    Text("This campaign has no Quick Add tiles ready. Check back after setup is complete.")
+                        .font(.system(size: 13))
+                        .foregroundStyle(palette.muted)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: 320)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
             } else {
-                FlowLayout(spacing: 10) {
-                    ForEach(writeAdds) { add in
-                        let on = add.code.caseInsensitiveCompare(selectedCode) == .orderedSame
-                        Button {
-                            selectedCode = add.code
-                        } label: {
-                            Text(add.label)
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(on ? palette.accent : palette.text)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 14)
-                                .background(on ? palette.accent.opacity(0.18) : palette.card)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 16)
-                                        .stroke(on ? palette.accent : palette.border, lineWidth: 1)
-                                )
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                        }
+                let filtered = writeAdds.filter { matches($0.label, nil, code: $0.code) }
+                if filtered.isEmpty {
+                    Text("No actions match.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(palette.muted)
+                } else {
+                    OperatingV12ActionTileGrid(
+                        title: "Core actions · \(filtered.count)",
+                        trailing: "Tap to record",
+                        items: filtered.map { add in
+                            OperatingV12GridItem(
+                                id: add.code,
+                                title: MarketingHubTiles.title(code: add.code, fallback: add.label),
+                                subtitle: MarketingHubTiles.subtitle(code: add.code, explicit: nil, own: true),
+                                iconAsset: TradingChromeIcons.hubAsset(add.code)
+                            )
+                        },
+                        theme: theme
+                    ) { item in
+                        onOpenCapture(item.id)
                     }
                 }
             }
@@ -617,9 +860,9 @@ struct OwnMarketingQuickAddHub: View {
                 Text("Why these tiles save differently")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundStyle(BusinessTokens.Colors.marketingOwnAccentSoft)
-                Text("• Attributed sales ≠ ledger revenue\n• Results are measured, never booked as income\n• Invoice & Collection stay Client-only")
+                Text("• Spend ≠ payment · Invoice ≠ collection\n• Attributed sales ≠ ledger revenue\n• Empty ≠ zero · Approval ≠ disbursement\n• Invoice & Collection unavailable in Own Business — server-rejected\n• Results are measured, never booked as income")
                     .font(.system(size: 12))
-                    .foregroundStyle(Color(hex: "#FCD34D"))
+                    .foregroundStyle(BusinessTokens.Colors.marketingOwnHint)
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -629,82 +872,33 @@ struct OwnMarketingQuickAddHub: View {
                     .stroke(BusinessTokens.Colors.marketingOwnAccentSoft.opacity(0.35), lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: 16))
-
-            if selectedWrite != nil || writeAdds.contains(where: { $0.code.caseInsensitiveCompare(selectedCode) == .orderedSame }) {
-                let writeCode = selectedWrite?.code ?? selectedCode
-                TextField("Title", text: $titleText)
-                    .textFieldStyle(.plain)
-                    .padding(12)
-                    .background(palette.card)
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(palette.border, lineWidth: 1))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .foregroundStyle(palette.text)
-                if needsAmount {
-                    TextField("Amount", text: $amountText)
-                        .textFieldStyle(.plain)
-                        .padding(12)
-                        .background(palette.card)
-                        .overlay(RoundedRectangle(cornerRadius: 12).stroke(palette.border, lineWidth: 1))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .foregroundStyle(palette.text)
-                }
-                let canSubmit = !writeCode.isEmpty && !titleText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                Button {
-                    let title = titleText.trimmingCharacters(in: .whitespacesAndNewlines)
-                    let amount = amountText.trimmingCharacters(in: .whitespacesAndNewlines)
-                    Task {
-                        await onSubmit(writeCode, title, amount.isEmpty ? nil : amount)
-                        titleText = ""
-                        amountText = ""
-                        showSavedToast = true
-                    }
-                } label: {
-                    Text("Save")
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(palette.onAccent)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
-                        .background(canSubmit ? palette.accent : palette.muted.opacity(0.35))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                }
-                .disabled(!canSubmit)
-            }
         }
     }
-}
 
-private struct OwnHubTile: View {
-    let tile: OperatingQuickAddHubTilePayload
-    let selected: Bool
-    let palette: HubPalette
-    let onClick: () -> Void
-
-    var body: some View {
-        Button(action: onClick) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(tile.label)
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(selected ? palette.accent : palette.text)
-                if let subtitle = tile.subtitle, !subtitle.isEmpty {
-                    Text(subtitle)
-                        .font(.system(size: 10))
-                        .foregroundStyle(palette.muted)
-                }
-                if tile.chromeOnly == true {
-                    Text("Open")
-                        .font(.system(size: 10))
-                        .foregroundStyle(palette.muted)
-                }
+    private func handleTile(_ tile: OperatingQuickAddHubTilePayload) {
+        if (tile.kind ?? "WRITE").uppercased() == "WRITE" {
+            onOpenCapture(tile.code)
+            return
+        }
+        if let mapsTo = tile.mapsTo, !mapsTo.isEmpty {
+            onOpenCapture(mapsTo)
+            return
+        }
+        switch tile.code.uppercased() {
+        case "VENDORS_CREATORS":
+            onOpenMasters("Principals")
+        case "VENDOR_RATES":
+            onOpenMasters("Catalogue")
+        case "CHANNELS_TEAMS":
+            onOpenMasters("Channels")
+        case "INVITE_QR":
+            onOpenMasters("People")
+        default:
+            if tile.chromeOnly == true {
+                onChromeOnly(tile.code)
+            } else {
+                onOpenCapture(tile.code)
             }
-            .frame(width: 108, alignment: .leading)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 14)
-            .background(selected ? palette.accent.opacity(0.18) : palette.card)
-            .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .stroke(selected ? palette.accent : palette.border, lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 16))
         }
     }
 }
@@ -727,7 +921,7 @@ struct OwnGenerateBusinessStoryButton: View {
             .padding(16)
             .background(
                 LinearGradient(
-                    colors: [Color(hex: "#4F46E5"), Color(hex: "#7C3AED")],
+                    colors: [BusinessTokens.Colors.marketingOwnAccent, BusinessTokens.Colors.marketingOwnAccentSoft],
                     startPoint: .leading,
                     endPoint: .trailing
                 )
@@ -790,3 +984,4 @@ struct OwnQuickAddSavedToast: View {
         }
     }
 }
+

@@ -94,4 +94,56 @@ class MarketingClientQuickAddCopyTest {
         assertTrue(MarketingClientQuickAddCopy.CLIENT_ONLY_GATE.contains("Client only"))
         assertEquals("Client only", MarketingClientQuickAddCopy.CLIENT_ONLY_CHIP)
     }
+
+    @Test
+    fun updateCtaFollowsType() {
+        assertEquals("Post update", MarketingClientQuickAddCopy.updateCta("Update"))
+        assertEquals("Post risk", MarketingClientQuickAddCopy.updateCta("Risk"))
+        assertEquals("Post issue", MarketingClientQuickAddCopy.updateCta("Issue"))
+    }
+
+    @Test
+    fun metricUnitsAndAttribution() {
+        assertEquals("count", MarketingClientQuickAddCopy.metricUnit("LEADS"))
+        assertEquals("%", MarketingClientQuickAddCopy.metricUnit("ctr"))
+        assertEquals("x", MarketingClientQuickAddCopy.metricUnit("ROAS"))
+        assertEquals("INR", MarketingClientQuickAddCopy.metricUnit("CPL"))
+        assertTrue(MarketingClientQuickAddCopy.needsAttribution("ROAS"))
+        assertTrue(!MarketingClientQuickAddCopy.needsAttribution("LEADS"))
+    }
+
+    @Test
+    fun emptyStatesAndUtilityCtas() {
+        assertEquals("Nothing to settle · no open AP", MarketingClientQuickAddCopy.PAYMENT_EMPTY)
+        assertEquals("Nothing to collect · no open AR", MarketingClientQuickAddCopy.COLLECTION_EMPTY)
+        assertEquals("Nothing to allocate", MarketingClientQuickAddCopy.NOTHING_TO_ALLOCATE)
+        assertEquals("Hold campaign · CH-2", MarketingClientQuickAddCopy.holdCta("CH-2"))
+        assertEquals("Resume campaign", MarketingClientQuickAddCopy.resumeCta(null))
+        assertEquals("Confirm transfer · ₹5,000", MarketingClientQuickAddCopy.transferCta("₹5,000"))
+        assertEquals("Auto · INV-0042", MarketingClientQuickAddCopy.autoInvoiceLabel("INV-0042"))
+    }
+
+    @Test
+    fun dateConflictCopy() {
+        assertEquals("Review collection date", MarketingClientQuickAddCopy.dateConflictTitle("COLLECTION"))
+        assertEquals(
+            "Paid on is 20 Nov, but another supplied paid-on date is 18 Nov. Confirm one before saving.",
+            MarketingClientQuickAddCopy.dateConflictBody("PAYMENT", "20 Nov", "18 Nov"),
+        )
+        assertEquals(
+            "Effective from is 1 Dec, but another supplied effective date is 5 Dec. Confirm one for version 3.",
+            MarketingClientQuickAddCopy.dateConflictBody("REVISION", "1 Dec", "5 Dec", version = 3),
+        )
+    }
+
+    @Test
+    fun draftHelpersFormatInrAndDiffs() {
+        assertEquals("₹2,50,000", MarketingClientDrafts.formatInr("250000"))
+        assertEquals("250000", MarketingClientDrafts.cleanAmount("₹2,50,000"))
+        val diff = MarketingClientDrafts.revisionDiff("100000", "120000")!!
+        assertEquals(0, diff.first.compareTo(java.math.BigDecimal("20000")))
+        assertEquals(0, diff.second!!.compareTo(java.math.BigDecimal("20.0")))
+        assertEquals(0, MarketingClientDrafts.progressAfter("INCREMENTAL", "40", "20")!!.compareTo(java.math.BigDecimal(60)))
+        assertEquals(0, MarketingClientDrafts.progressAfter("CUMULATIVE", "40", "70")!!.compareTo(java.math.BigDecimal(70)))
+    }
 }

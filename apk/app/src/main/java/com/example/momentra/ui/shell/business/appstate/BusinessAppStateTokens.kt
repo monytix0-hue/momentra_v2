@@ -16,8 +16,8 @@ import com.example.momentra.ui.theme.generated.BusinessTokens
 enum class BusinessAppStateAccent(val color: Color) {
     /** System emerald / success chrome `#10B981` (not trading amber). */
     Emerald(BusinessTokens.Colors.SignalPositive),
-    /** Trading / Distribution — TRD-v12 amber `#F59E0B`. */
-    Amber(BusinessTokens.Colors.TRADINGAccent),
+    /** Amber `#F59E0B` (Manufacturing chrome). Trading's generated accent is now emerald, so bind to MFG. */
+    Amber(BusinessTokens.Colors.MANUFACTURINGAccent),
     /** Retail Empty (Rose) `#F43F5E`. */
     Rose(BusinessTokens.Colors.RETAILAccent),
     /** RST Food Empty (Flame) `#EA580C`. */

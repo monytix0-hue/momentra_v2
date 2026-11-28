@@ -11,6 +11,36 @@ struct BusinessSetupModuleRow: Equatable, Hashable {
     }
 }
 
+/// One rendered row of setup fields: a single field, or a Figma two-column pair.
+struct BusinessSetupFieldRowPair: Identifiable, Equatable {
+    let first: BusinessSetupFieldSpec
+    let second: BusinessSetupFieldSpec?
+    var id: String { first.key }
+
+    /// Groups visible fields by `pairs` (left key → right key). A pair whose
+    /// partner is hidden (e.g. GSTIN with GST tracking off) falls back to full width.
+    static func rows(fields: [BusinessSetupFieldSpec], pairs: [String: String]) -> [BusinessSetupFieldRowPair] {
+        let visible = Set(fields.map(\.key))
+        let rightKeys = Set(pairs.filter { visible.contains($0.key) && visible.contains($0.value) }.map(\.value))
+        var rows: [BusinessSetupFieldRowPair] = []
+        for field in fields where !rightKeys.contains(field.key) {
+            let partner = pairs[field.key].flatMap { key in fields.first { $0.key == key } }
+            rows.append(BusinessSetupFieldRowPair(first: field, second: partner))
+        }
+        return rows
+    }
+
+    /// Compact currency label for a half-width row: `INR · Indian Rupee (₹)` → `INR ₹`.
+    static func compactCurrency(_ option: String) -> String {
+        let code = option.components(separatedBy: " · ").first ?? option
+        guard let open = option.lastIndex(of: "("), let close = option.lastIndex(of: ")"), open < close else {
+            return code
+        }
+        let symbol = option[option.index(after: open)..<close]
+        return symbol.isEmpty ? code : "\(code) \(symbol)"
+    }
+}
+
 /// Pure chrome helpers for field error highlighting (unit-testable).
 enum BusinessSetupFieldChrome {
     static func hasError(_ error: String?) -> Bool {
@@ -67,6 +97,8 @@ struct BusinessSetupDocumentSpec: Equatable {
     let activateLabel: String
     let defaultTitleKey: String
     let sections: [BusinessSetupSectionSpec]
+    /// Figma two-column rows: left field key → right field key (rendered side by side).
+    var pairs: [String: String] = [:]
 
     var defaultPreferences: [String: String] {
         var prefs: [String: String] = [:]
@@ -118,6 +150,19 @@ enum BusinessSetupDocuments {
         }
     }
 
+    /// Static Figma info card shown at the foot of a section, if any.
+    static func sectionNote(typeCode: String, sectionId: String) -> (title: String, message: String)? {
+        switch (typeCode.uppercased(), sectionId) {
+        case ("CLIENT_CAMPAIGN", "channels"):
+            return (
+                "Why",
+                "Client fee is billing, media spend counts to budget, results are measured — three separate facts."
+            )
+        default:
+            return nil
+        }
+    }
+
     // MARK: - Marketing (5:33148 / 5:38325)
 
     /// Figma `5:33148` — five sections (Network/Catalogue omitted by product choice).
@@ -130,25 +175,31 @@ enum BusinessSetupDocuments {
         activateLabel: "Start this business",
         defaultTitleKey: "campaignName",
         sections: [
-            section("basics", "Business Basics", "A home for this client campaign.", [
-                panelHeader("panelCampaign", "Campaign"),
-                text("campaignName", "Campaign name", "Brightline Creative for Northstar Residences"),
-                text("companyName", "Company", "Brightline Creative", helper: "Agency / firm name"),
-                text("gstin", "GSTIN", "27AAKCM4321D1Z2", helper: "15-digit GSTIN, if you have one"),
-                choice("currency", "Currency", CURRENCY_OPTIONS),
-                date("startDate", "Start date", "12 October 2026"),
-                date("endDate", "End date", "Still open"),
-                panelHeader("panelClient", "Client"),
-                text("clientName", "Client", "Northstar Residences"),
-                text("clientContact", "Client contact (optional)", "Optional"),
-                panelHeader("panelPurpose", "Purpose & structure"),
-                choice(
-                    "campaignPurpose",
-                    "Campaign purpose",
-                    ["Leads", "Launch", "Awareness", "Sales", "Event", "Traffic"]
-                ),
-                text("promotedBrand", "Promoted brand", "Optional"),
-            ]),
+            section(
+                "basics",
+                "Business Basics",
+                "Name the campaign and the client it is run for. Mode is fixed for this Moment.",
+                [
+                    panelHeader("panelCampaign", "Campaign"),
+                    text("campaignName", "Campaign name", "Skyline Phase II"),
+                    text("companyName", "Company", "Brightline Creative", helper: "Your agency profile — not the client."),
+                    date("startDate", "Start date", "01 Nov 2026"),
+                    date("endDate", "End date", "Still open"),
+                    choice("currency", "Currency", CURRENCY_OPTIONS),
+                    text("gstin", "GSTIN", "29AAKCB4321M1Z8"),
+                    panelHeader("panelClient", "Client"),
+                    text("clientName", "Client", "Northstar Residences", helper: "One designated client · from Network."),
+                    text("clientContact", "Client contact (optional)", "Priya Menon · approvals"),
+                    panelHeader("panelPurpose", "Purpose & structure"),
+                    multiChoice(
+                        "campaignPurpose",
+                        "Campaign purpose",
+                        ["Leads", "Launch", "Awareness", "Sales", "Event", "Traffic"]
+                    ),
+                    choice("offerType", "Structure", ["One-time", "Ongoing"]),
+                    text("promotedBrand", "Promoted brand", "Skyline Phase II"),
+                ]
+            ),
             section(
                 "people",
                 "People & Roles",
@@ -159,7 +210,7 @@ enum BusinessSetupDocuments {
                         "roles",
                         "Roles on invite",
                         ["Owner", "Admin", "Campaign Lead", "Finance", "Approver"],
-                        helper: "Default Campaign Lead · owns delivery & reporting. Role applies when they join."
+                        helper: "Also Team Member · Observer. Default Contributor · assigned work only."
                     ),
                 ]
             ),
@@ -172,16 +223,18 @@ enum BusinessSetupDocuments {
                     helper: "These are the places you run the campaign. They are not a different kind of business."
                 ),
                 panelHeader("panelCommercials", "Client commercials"),
-                text("clientFee", "Client fee", "₹1,50,000", helper: "Amount"),
+                text("clientFee", "Client fee", "₹1,20,000", helper: "Amount · Billed via Record Invoice — invoice ≠ collection."),
                 choice("billingBasis", "Billing basis", ["Retainer", "Deliverable", "Pass-through"]),
+                choice("paymentTerms", "Payment terms", BusinessSetupClientCampaign.paymentTermsOptions),
+                choice("taxRate", "Tax", BusinessSetupClientCampaign.taxRateOptions),
                 panelHeader("panelBudget", "Budget"),
-                date("planMonth", "Month", "October 2026"),
-                text("monthlyBudget", "Monthly budget", "₹2,00,000", helper: "Amount"),
-                text("campaignBudget", "Campaign budget", "₹6,00,000", helper: "Optional · aliases into monthly if empty"),
-                text("clientApprovedMediaBudget", "Client-approved media", "₹4,00,000", helper: "Optional"),
-                text("agencyOperatingBudget", "Agency operating", "₹50,000", helper: "Optional"),
+                text("campaignBudget", "Campaign budget", "₹5,50,000", helper: "Amount · Optional · used as monthly if empty"),
+                text("clientApprovedMediaBudget", "Client-approved media", "₹4,00,000", helper: "Amount · Optional"),
+                text("agencyOperatingBudget", "Agency operating", "₹30,000", helper: "Amount · Optional"),
+                date("planMonth", "Month", "November 2026"),
+                text("monthlyBudget", "Monthly budget", "₹5,50,000", helper: "Amount"),
                 panelHeader("panelTargets", "Targets"),
-                text("monthlyTarget", "Primary target", "120", helper: "Amount / count"),
+                text("monthlyTarget", "Primary target", "300", helper: "Amount / count"),
                 choice("targetMetric", "Target unit", ["Leads", "Reach", "Clicks", "Sales", "Client billing", "Custom"]),
             ]),
             section("gst", "GST & Tax Details", "Set up GST once to make buying and selling easier.", [
@@ -215,15 +268,23 @@ enum BusinessSetupDocuments {
             ]),
             section("review", "Review your setup", "Confirm before you start.", [
                 reviewSummary("review", "Summary", [
-                    "clientName",
+                    "companyName",
                     "gstin",
-                    "channels",
                     "monthlyBudget",
-                    "clientFee",
                     "monthlyTarget",
                     "targetMetric",
+                    "clientName",
+                    "clientFee",
+                    "channels",
                 ]),
             ]),
+        ],
+        pairs: [
+            "startDate": "endDate",
+            "currency": "gstin",
+            "paymentTerms": "taxRate",
+            "clientApprovedMediaBudget": "agencyOperatingBudget",
+            "planMonth": "monthlyBudget",
         ]
     )
 
@@ -283,7 +344,7 @@ enum BusinessSetupDocuments {
                     "marketingBudget",
                     "Own marketing budget",
                     "₹2,00,000",
-                    helper: "Overall envelope for this campaign"
+                    helper: "Amount · Overall envelope for this campaign"
                 ),
                 date("planMonth", "Month", "October 2026"),
                 text("monthlyBudget", "Monthly budget", "₹50,000", helper: "Amount"),
@@ -379,7 +440,7 @@ enum BusinessSetupDocuments {
                 multiChoice(
                     "channels",
                     "Channels",
-                    ["Retail buyers", "Wholesale", "Modern trade", "HoReCa", "Online"],
+                    ["Retail buyers", "Wholesale", "Modern trade", "Online"],
                     helper: "These are the places you sell or serve. They are not a different kind of business."
                 ),
                 date("planMonth", "Month", "October 2026"),
@@ -470,7 +531,7 @@ enum BusinessSetupDocuments {
                 multiChoice(
                     "channels",
                     "Channels",
-                    ["Retail dealers", "Wholesale", "Modern trade", "HoReCa", "Van sales"],
+                    ["Retail dealers", "Wholesale", "Modern trade", "Van sales"],
                     helper: "These are the places you sell or serve. They are not a different kind of business."
                 ),
                 date("planMonth", "Month", "October 2026"),

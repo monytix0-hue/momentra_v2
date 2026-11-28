@@ -285,7 +285,7 @@ struct BusinessSetupFieldModelTests {
         #expect(!keys.contains("modules"))
         let channelsField = spec.sections.flatMap(\.fields).first { $0.key == "channels" }
         if case .multiChoice(let options) = channelsField?.kind {
-            #expect(options == ["Retail dealers", "Wholesale", "Modern trade", "HoReCa", "Van sales"])
+            #expect(options == ["Retail dealers", "Wholesale", "Modern trade", "Van sales"])
         } else {
             Issue.record("channels missing")
         }
@@ -322,7 +322,7 @@ struct BusinessSetupFieldModelTests {
         #expect(!keys.contains("modules"))
         let channelsField = spec.sections.flatMap(\.fields).first { $0.key == "channels" }
         if case .multiChoice(let options) = channelsField?.kind {
-            #expect(options == ["Retail buyers", "Wholesale", "Modern trade", "HoReCa", "Online"])
+            #expect(options == ["Retail buyers", "Wholesale", "Modern trade", "Online"])
         } else {
             Issue.record("channels missing")
         }
@@ -457,5 +457,125 @@ struct BusinessSetupFieldModelTests {
         }
     }
 
+    @Test func clientCampaignFigma33148TwoColumnRowsAndOrder() {
+        let spec = BusinessSetupDocuments.spec(for: "CLIENT_CAMPAIGN")
+        let basics = spec.sections.first { $0.id == "basics" }!
+        let rows = BusinessSetupFieldRowPair.rows(fields: basics.fields, pairs: spec.pairs)
+        let pairKeys = rows.compactMap { row in row.second.map { "\(row.first.key)|\($0.key)" } }
+        #expect(pairKeys == ["startDate|endDate", "currency|gstin"])
+        let ordered = basics.fields.filter {
+            if case .panelHeader = $0.kind { return false }
+            return true
+        }.map(\.key)
+        #expect(Array(ordered.prefix(6)) == ["campaignName", "companyName", "startDate", "endDate", "currency", "gstin"])
+        if case .multiChoice = basics.fields.first(where: { $0.key == "campaignPurpose" })?.kind {
+        } else {
+            Issue.record("campaignPurpose should be multi-select")
+        }
+        #expect(basics.fields.contains { $0.key == "offerType" })
+        let channels = spec.sections.first { $0.id == "channels" }!
+        let budgetKeys: Set<String> = ["campaignBudget", "clientApprovedMediaBudget", "agencyOperatingBudget", "planMonth", "monthlyBudget"]
+        #expect(channels.fields.map(\.key).filter { budgetKeys.contains($0) } == [
+            "campaignBudget", "clientApprovedMediaBudget", "agencyOperatingBudget", "planMonth", "monthlyBudget",
+        ])
+        #expect(BusinessSetupDocuments.sectionNote(typeCode: "CLIENT_CAMPAIGN", sectionId: "channels")?.title == "Why")
+        #expect(BusinessSetupDocuments.sectionNote(typeCode: "RETAIL_STORE", sectionId: "channels") == nil)
+    }
 
+    @Test func pairFallsBackToFullWidthWhenPartnerHidden() {
+        let spec = BusinessSetupDocuments.spec(for: "CLIENT_CAMPAIGN")
+        let basics = spec.sections.first { $0.id == "basics" }!.fields.filter { $0.key != "gstin" }
+        let currencyRow = BusinessSetupFieldRowPair.rows(fields: basics, pairs: spec.pairs).first { $0.first.key == "currency" }
+        #expect(currencyRow?.second == nil)
+    }
+
+    @Test func compactCurrencyAndAmountHelperDisplay() {
+        #expect(BusinessSetupFieldRowPair.compactCurrency("INR · Indian Rupee (₹)") == "INR ₹")
+        #expect(BusinessSetupFieldRowPair.compactCurrency("USD · US Dollar ($)") == "USD $")
+        #expect(BusinessSetupFieldRowPair.compactCurrency("XYZ") == "XYZ")
+        #expect(BusinessSetupAmountFormatting.visibleHelper("Amount") == "")
+        #expect(BusinessSetupAmountFormatting.visibleHelper("Amount · Optional") == "Optional")
+        #expect(BusinessSetupAmountFormatting.visibleHelper("Amount / count") == "Amount / count")
+        #expect(BusinessSetupAmountFormatting.displayAmount("30000") == "30,000")
+        #expect(BusinessSetupAmountFormatting.displayAmount("5,50,000") == "5,50,000")
+        #expect(BusinessSetupAmountFormatting.displayAmount("") == "")
+    }
+
+    // MARK: CM-18 Client Campaign extras (Figma 5:33148)
+
+    @Test func clientCampaignHasPaymentTermsAndTaxPaired() {
+        let spec = BusinessSetupDocuments.spec(for: "CLIENT_CAMPAIGN")
+        let fields = spec.sections.flatMap(\.fields)
+        if case .choice(let terms) = fields.first(where: { $0.key == "paymentTerms" })?.kind {
+            #expect(terms == ["Due on receipt", "Net 7", "Net 15", "Net 30", "Net 45", "Net 60"])
+        } else {
+            Issue.record("paymentTerms missing")
+        }
+        if case .choice(let tax) = fields.first(where: { $0.key == "taxRate" })?.kind {
+            #expect(tax == ["GST 18%", "GST 12%", "GST 5%", "GST 0%", "Exempt"])
+        } else {
+            Issue.record("taxRate missing")
+        }
+        #expect(spec.pairs["paymentTerms"] == "taxRate")
+        #expect(BusinessSetupClientCampaign.dropdownKeys.isSuperset(of: ["currency", "paymentTerms", "taxRate"]))
+    }
+
+    @Test func clientCampaignBadgesOnlyForFilledFields() {
+        #expect(BusinessSetupClientCampaign.badge(forKey: "clientName", value: "Northstar") == "Client only")
+        #expect(BusinessSetupClientCampaign.badge(forKey: "clientFee", value: "1,20,000") == "Invoiced")
+        #expect(BusinessSetupClientCampaign.badge(forKey: "monthlyTarget", value: "300") == "Primary")
+        #expect(BusinessSetupClientCampaign.badge(forKey: "clientName", value: "  ") == nil)
+        #expect(BusinessSetupClientCampaign.badge(forKey: "campaignBudget", value: "550000") == nil)
+        #expect(BusinessSetupClientCampaign.selectedCountText("Paid social|Print|Events") == "3 selected.")
+        #expect(BusinessSetupClientCampaign.selectedCountText("") == nil)
+    }
+
+    @Test func clientCampaignModeCardAndReviewFromValues() {
+        let values = [
+            "campaignName": "Skyline Phase II",
+            "companyName": "Brightline Creative",
+            "clientName": "Northstar Residences",
+            "currency": "INR · Indian Rupee (₹)",
+            "startDate": "01 Nov 2026",
+            "channels": "Paid social|Print",
+            "monthlyBudget": "5,50,000",
+            "monthlyTarget": "300",
+        ]
+        #expect(BusinessSetupClientCampaign.modeSubtitle(values: values) == "Brightline Creative for Northstar Residences")
+        #expect(BusinessSetupClientCampaign.modeSubtitle(values: [:]) == nil)
+        #expect(BusinessSetupClientCampaign.modeInitials(values: values, fallbackTitle: "x") == "BC")
+        #expect(BusinessSetupClientCampaign.momentLine(values: values) == "Client Campaign · INR · 01 Nov 2026 · Still open")
+        #expect(BusinessSetupClientCampaign.momentLine(values: [:]) == "Client Campaign")
+        #expect(BusinessSetupClientCampaign.channelsLine(values: values) == "Channels · Paid social, Print")
+        #expect(BusinessSetupClientCampaign.channelsLine(values: [:]) == nil)
+        #expect(BusinessSetupClientCampaign.readinessLines(values: values).count == 2)
+        #expect(BusinessSetupClientCampaign.isReadyToStart(values: values))
+        var missing = values
+        missing["monthlyBudget"] = ""
+        #expect(BusinessSetupClientCampaign.readinessLines(values: missing) == ["Name, currency and channels are set."])
+        #expect(!BusinessSetupClientCampaign.isReadyToStart(values: missing))
+    }
+
+    @Test func clientCampaignTeamCardsUseRealMembersOnly() {
+        let members = [
+            BusinessSetupTeamMember(id: "1", name: "Kiran Rao", membershipType: "OWNER", status: "ACTIVE", isSelf: true),
+            BusinessSetupTeamMember(id: "2", name: "Arjun Shah", membershipType: "ADMIN", status: "ACTIVE", isSelf: false),
+            BusinessSetupTeamMember(id: "3", name: "Meera Patel", membershipType: "MEMBER", status: "INVITED", isSelf: false),
+        ]
+        #expect(BusinessSetupClientCampaign.me(members)?.name == "Kiran Rao")
+        #expect(BusinessSetupClientCampaign.others(members).count == 2)
+        #expect(BusinessSetupClientCampaign.pendingCount(members) == 1)
+        #expect(BusinessSetupClientCampaign.memberSubtitle(members[2]) == "Invite sent · Team Member")
+        #expect(BusinessSetupClientCampaign.memberSubtitle(members[1]) == "Added · Admin")
+        #expect(BusinessSetupClientCampaign.teamTitle(companyName: "Brightline") == "Team on Brightline")
+        #expect(BusinessSetupClientCampaign.teamTitle(companyName: "") == "Team")
+        #expect(
+            BusinessSetupClientCampaign.noApprovalText(me: members[0], companyName: "Brightline")
+                == "Kiran can open Brightline without a manager. Invite is not approval and not payment."
+        )
+        #expect(BusinessSetupClientCampaign.noApprovalText(me: members[1], companyName: "Brightline") == nil)
+        #expect(BusinessSetupClientCampaign.noApprovalText(me: members[0], companyName: " ") == nil)
+        #expect(BusinessSetupClientCampaign.noApprovalText(me: nil, companyName: "Brightline") == nil)
+        #expect(members[0].initials == "KR")
+    }
 }

@@ -1,7 +1,10 @@
-import { MANUFACTURING_STORY_CHAPTERS, getStoryComposer } from './profiles';
 import type { StorySnapshot } from './snapshot';
+import type { OperatingEventRow } from '../business/operating-catalog';
+import {
+  composeManufacturingSnapshot,
+  isMadeToOrderStorySubtype,
+} from './manufacturing-story-v3';
 
-/** Phase 1A: Business V4 tear-down — empty story builder. */
 export interface ManufacturingStoryInput {
   momentId: string;
   title: string;
@@ -9,46 +12,29 @@ export interface ManufacturingStoryInput {
   currency?: string;
   startAt?: string | null;
   endAt?: string | null;
+  events?: OperatingEventRow[];
+  monthlyTarget?: number | null;
+  targetMetric?: string | null;
   channels?: string[];
   participants?: string[];
-  events?: unknown[];
   [key: string]: unknown;
 }
 
+/** Routes by subtype to the v3 Standard or MTO composer — never the empty stub, never Trading. */
 export function composeManufacturingStory(input: ManufacturingStoryInput): StorySnapshot {
-  const composer = getStoryComposer('MANUFACTURING_MADE_TO_ORDER');
-  return {
-    identity: {
-      momentId: input.momentId,
-      title: input.title,
-      momentTypeCode: null,
-      groupFamily: null,
-      familyProfile: 'MANUFACTURING_MADE_TO_ORDER',
-      startAt: null,
-      endAt: null,
-      completedAt: null,
-      currencyCode: String(input.currency ?? 'INR'),
-    },
-    people: [],
-    metrics: {},
-    timeline: [],
-    money: {
-      contributed: 0,
-      spent: 0,
-      remaining: 0,
-      unsettled: 0,
-      target: null,
-      categories: [],
-      contributors: [],
-      payers: [],
-      expenses: [],
-    },
-    places: [],
-    decisions: [],
-    memories: [],
-    photos: [],
-    narrative: { opening: input.title, insights: [] },
-    chapters: [...MANUFACTURING_STORY_CHAPTERS],
-    display: composer,
-  };
+  const today = new Date().toISOString().slice(0, 10);
+  const start = String(input.startAt ?? '').slice(0, 10) || today;
+  const end = String(input.endAt ?? '').slice(0, 10) || today;
+  const subtype = isMadeToOrderStorySubtype(input.subtype) ? 'MADE_TO_ORDER' : 'STANDARD_PRODUCTION';
+  return composeManufacturingSnapshot({
+    momentId: input.momentId,
+    title: input.title,
+    currency: String(input.currency ?? 'INR'),
+    subtype,
+    events: input.events ?? [],
+    start,
+    end,
+    monthlyTarget: input.monthlyTarget ?? null,
+    targetMetric: input.targetMetric ?? null,
+  });
 }

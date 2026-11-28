@@ -2,6 +2,10 @@ package com.example.momentra.ui.shell.business.shared
 
 import androidx.compose.ui.graphics.Color
 import com.example.momentra.ui.shell.business.appstate.BusinessAppStateAccent
+import com.example.momentra.ui.theme.MadeToOrderAmber
+import com.example.momentra.ui.theme.RestaurantEmber
+import com.example.momentra.ui.theme.RetailRose
+import com.example.momentra.ui.theme.ServicesTeal
 import com.example.momentra.ui.theme.generated.BusinessTokens
 
 data class HubPalette(
@@ -46,6 +50,73 @@ fun hubPaletteFor(typeCode: String?, familyCode: String?): HubPalette {
             text = BusinessTokens.Colors.MARKETING_OWNLabel,
             accent = BusinessTokens.Colors.MARKETING_OWNAccent,
             onAccent = BusinessTokens.Colors.MARKETING_OWNOnAccent,
+        )
+    }
+    if (ClientMarketingHub.isClient(code)) {
+        return HubPalette(
+            bg = BusinessTokens.Colors.MARKETINGCanvas,
+            card = BusinessTokens.Colors.MARKETINGSurface,
+            border = BusinessTokens.Colors.MARKETINGAccent.copy(alpha = 0.28f),
+            muted = BusinessTokens.Colors.MARKETINGHint,
+            text = BusinessTokens.Colors.MARKETINGLabel,
+            accent = BusinessTokens.Colors.MARKETINGAccent,
+            onAccent = BusinessTokens.Colors.MARKETINGOnAccent,
+        )
+    }
+    if (code == "STANDARD_PRODUCTION") {
+        return HubPalette(
+            bg = BusinessTokens.Colors.MANUFACTURINGCanvas,
+            card = BusinessTokens.Colors.MANUFACTURINGSurface,
+            border = BusinessTokens.Colors.MANUFACTURINGAccent.copy(alpha = 0.28f),
+            muted = BusinessTokens.Colors.MANUFACTURINGHint,
+            text = BusinessTokens.Colors.MANUFACTURINGLabel,
+            accent = BusinessTokens.Colors.MANUFACTURINGAccent,
+            onAccent = BusinessTokens.Colors.MANUFACTURINGOnAccent,
+        )
+    }
+    if (code == "MADE_TO_ORDER") {
+        // Soft-amber / zinc kit (MTO-HUB), not flame BusinessTokens.MADE_TO_ORDER*.
+        return HubPalette(
+            bg = MadeToOrderAmber.canvas,
+            card = MadeToOrderAmber.surface,
+            border = MadeToOrderAmber.accent.copy(alpha = 0.28f),
+            muted = MadeToOrderAmber.textMuted,
+            text = MadeToOrderAmber.textPrimary,
+            accent = MadeToOrderAmber.accent,
+            onAccent = MadeToOrderAmber.onAccent,
+        )
+    }
+    if (code == "CONSUMER_SERVICE") {
+        return HubPalette(
+            bg = ServicesTeal.screenMid,
+            card = ServicesTeal.card,
+            border = ServicesTeal.teal.copy(alpha = 0.28f),
+            muted = ServicesTeal.textMuted,
+            text = ServicesTeal.textPrimary,
+            accent = ServicesTeal.teal,
+            onAccent = ServicesTeal.inkOnTeal,
+        )
+    }
+    if (code == "RETAIL_STORE") {
+        return HubPalette(
+            bg = RetailRose.screenMid,
+            card = RetailRose.card,
+            border = RetailRose.rose.copy(alpha = 0.28f),
+            muted = RetailRose.textMuted,
+            text = RetailRose.textPrimary,
+            accent = RetailRose.rose,
+            onAccent = RetailRose.inkOnRose,
+        )
+    }
+    if (code == "RESTAURANT_FOOD") {
+        return HubPalette(
+            bg = RestaurantEmber.screenMid,
+            card = RestaurantEmber.card,
+            border = RestaurantEmber.ember.copy(alpha = 0.28f),
+            muted = RestaurantEmber.textMuted,
+            text = RestaurantEmber.textPrimary,
+            accent = RestaurantEmber.ember,
+            onAccent = RestaurantEmber.inkOnEmber,
         )
     }
     val tradingWholesale = code == "TRADING_WHOLESALE" ||

@@ -62,6 +62,13 @@ object ServicesTeal {
     val grab = Color(0xFF8FBFBA)
     val sheetBorder = Color(0xFF84CC16).copy(alpha = 0.40f)
 
+    // BrightCare sheet / View-all neutrals (slate ink on teal canvas) and the soft error tint.
+    val slateInk = Color(0xFFF1F5F9)
+    val slateBody = Color(0xFF94A3B8)
+    val slateBorder = Color(0xFF1E293B)
+    val errorSoft = Color(0xFFF87171)
+    val onDark = Color.White
+
     val rPill = RoundedCornerShape(999.dp)
     val rHero = RoundedCornerShape(24.dp)
     val rCard = RoundedCornerShape(20.dp)

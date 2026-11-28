@@ -75,7 +75,7 @@ export interface MarketingFacts {
   paymentState: 'PAID' | 'PART_PAID' | 'PAY_LATER' | null;
   activityStatus: MarketingActivityStatus | null;
   attributedSales: string | null;
-  revisionKind: 'BUDGET' | 'TARGET' | 'CATEGORY' | null;
+  revisionKind: MarketingRevisionKind | null;
   costBasis?: 'AGENCY' | 'REIMBURSABLE' | null;
   normalizedDelta?: string | null;
   overlapDeduped?: boolean;
@@ -87,6 +87,98 @@ export interface MarketingFacts {
   effectiveFrom?: string | null;
   evidenceUrl?: string | null;
   idempotencyKey?: string | null;
+  /** Client-campaign quick-add contract (Marketing v5.1 QA-01…QA-10), persisted in payload. */
+  holdStatus?: 'NONE' | 'HELD' | 'RELEASED' | null;
+  holdReason?: string | null;
+  invoiceNumber?: string | null;
+  invoiceDate?: string | null;
+  tdsAmount?: string | null;
+  updateType?: string | null;
+  severity?: string | null;
+  assigneeName?: string | null;
+  activityType?: string | null;
+  milestone?: string | null;
+  ownerName?: string | null;
+  percentComplete?: number | null;
+  asOf?: string | null;
+  attributionWindow?: string | null;
+  attributionModel?: string | null;
+  metricRows?: MarketingMetricRow[] | null;
+  decisionAction?: MarketingDecisionAction | null;
+  delegateTo?: string | null;
+  decideBy?: string | null;
+  proofRequired?: boolean;
+  transferFromName?: string | null;
+  transferToName?: string | null;
+  channelMoves?: MarketingChannelMove[] | null;
+}
+
+export const MARKETING_REVISION_KINDS = ['BUDGET', 'TARGET', 'CATEGORY', 'MONTHLY_PLAN', 'CHANNEL_ALLOCATION'] as const;
+export type MarketingRevisionKind = (typeof MARKETING_REVISION_KINDS)[number];
+
+export const MARKETING_DECISION_ACTIONS = ['APPROVE', 'REJECT', 'CHANGES', 'REQUEST', 'DELEGATE'] as const;
+export type MarketingDecisionAction = (typeof MARKETING_DECISION_ACTIONS)[number];
+
+export const MARKETING_UPDATE_TYPES = ['NOTE', 'STATUS', 'ISSUE', 'RISK', 'DECISION', 'HOLD'] as const;
+export const MARKETING_SEVERITIES = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const;
+
+export interface MarketingMetricRow {
+  metricCode: string;
+  value: string;
+  unit: string;
+}
+
+export interface MarketingChannelMove {
+  channelName: string;
+  amount: string;
+}
+
+/**
+ * QA-10 locked units: a known metric always reports in one unit so a series never mixes
+ * leads with rupees. Metrics not listed here are custom and keep the unit the user typed.
+ */
+export const MARKETING_METRIC_UNITS: Record<string, string> = {
+  LEADS: 'count',
+  QUALIFIED_LEADS: 'count',
+  SQL: 'count',
+  MQL: 'count',
+  SIGNUPS: 'count',
+  INSTALLS: 'count',
+  CONVERSIONS: 'count',
+  ORDERS: 'count',
+  IMPRESSIONS: 'count',
+  REACH: 'count',
+  CLICKS: 'count',
+  VIEWS: 'count',
+  FOLLOWERS: 'count',
+  ENGAGEMENTS: 'count',
+  FOOTFALL: 'count',
+  CTR: '%',
+  CONVERSION_RATE: '%',
+  ENGAGEMENT_RATE: '%',
+  ROAS: 'x',
+  CPL: 'INR',
+  CPA: 'INR',
+  CPC: 'INR',
+  CPM: 'INR',
+  REVENUE: 'INR',
+  ATTRIBUTED_SALES: 'INR',
+  SALES: 'INR',
+  PIPELINE: 'INR',
+};
+
+/** The locked unit for a known metric, or null for a custom metric. */
+export function lockedMetricUnit(metricCode: string | null | undefined): string | null {
+  return MARKETING_METRIC_UNITS[String(metricCode ?? '').trim().toUpperCase()] ?? null;
+}
+
+/** The sheet's UNPAID chip is stored as PAY_LATER (one money state, two labels). */
+export function normalizeMarketingPaymentState(
+  value: string | null | undefined
+): 'PAID' | 'PART_PAID' | 'PAY_LATER' | null {
+  const state = String(value ?? '').trim().toUpperCase();
+  if (state === 'UNPAID') return 'PAY_LATER';
+  return state === 'PAID' || state === 'PART_PAID' || state === 'PAY_LATER' ? state : null;
 }
 
 export interface MarketingEvent {
@@ -168,7 +260,9 @@ export function parseMarketingFacts(raw: unknown, metric: string | null): Market
     paymentState: state === 'PAID' || state === 'PART_PAID' || state === 'PAY_LATER' ? state : null,
     activityStatus: activityStatusOf(activity),
     attributedSales: rec.attributedSales == null || rec.attributedSales === '' ? null : String(rec.attributedSales),
-    revisionKind: revision === 'BUDGET' || revision === 'TARGET' || revision === 'CATEGORY' ? revision : null,
+    revisionKind: (MARKETING_REVISION_KINDS as readonly string[]).includes(revision)
+      ? (revision as MarketingRevisionKind)
+      : null,
     costBasis: rec.costBasis === 'REIMBURSABLE' ? 'REIMBURSABLE' : rec.costBasis === 'AGENCY' ? 'AGENCY' : null,
     normalizedDelta: rec.normalizedDelta == null || rec.normalizedDelta === '' ? null : String(rec.normalizedDelta),
     overlapDeduped: rec.overlapDeduped === true,
@@ -180,7 +274,65 @@ export function parseMarketingFacts(raw: unknown, metric: string | null): Market
     effectiveFrom: rec.effectiveFrom == null ? null : String(rec.effectiveFrom).slice(0, 10),
     evidenceUrl: rec.evidenceUrl == null || rec.evidenceUrl === '' ? null : String(rec.evidenceUrl),
     idempotencyKey: rec.idempotencyKey == null || rec.idempotencyKey === '' ? null : String(rec.idempotencyKey),
+    ...parseClientContractFacts(rec),
   };
+}
+
+function text(value: unknown): string | null {
+  return value == null || value === '' ? null : String(value);
+}
+
+function parseClientContractFacts(rec: Record<string, unknown>): Partial<MarketingFacts> {
+  const out: Partial<MarketingFacts> = {};
+  const hold = String(rec.holdStatus ?? '').toUpperCase();
+  if (hold === 'NONE' || hold === 'HELD' || hold === 'RELEASED') out.holdStatus = hold;
+  const keys = [
+    'holdReason',
+    'invoiceNumber',
+    'tdsAmount',
+    'updateType',
+    'severity',
+    'assigneeName',
+    'activityType',
+    'milestone',
+    'ownerName',
+    'attributionWindow',
+    'attributionModel',
+    'delegateTo',
+    'transferFromName',
+    'transferToName',
+  ] as const;
+  for (const key of keys) {
+    const value = text(rec[key]);
+    if (value != null) (out as Record<string, unknown>)[key] = value;
+  }
+  for (const key of ['invoiceDate', 'asOf', 'decideBy'] as const) {
+    const value = text(rec[key]);
+    if (value != null) out[key] = value.slice(0, 10);
+  }
+  const action = String(rec.decisionAction ?? '').toUpperCase();
+  if ((MARKETING_DECISION_ACTIONS as readonly string[]).includes(action)) {
+    out.decisionAction = action as MarketingDecisionAction;
+  }
+  if (rec.percentComplete != null && Number.isFinite(Number(rec.percentComplete))) {
+    out.percentComplete = Number(rec.percentComplete);
+  }
+  if (rec.proofRequired === true) out.proofRequired = true;
+  if (Array.isArray(rec.metricRows)) {
+    out.metricRows = rec.metricRows
+      .filter((row): row is Record<string, unknown> => Boolean(row) && typeof row === 'object')
+      .map((row) => ({
+        metricCode: String(row.metricCode ?? '').toUpperCase(),
+        value: String(row.value ?? ''),
+        unit: String(row.unit ?? ''),
+      }));
+  }
+  if (Array.isArray(rec.channelMoves)) {
+    out.channelMoves = rec.channelMoves
+      .filter((row): row is Record<string, unknown> => Boolean(row) && typeof row === 'object')
+      .map((row) => ({ channelName: String(row.channelName ?? ''), amount: String(row.amount ?? '0') }));
+  }
+  return out;
 }
 
 function factsOf(row: MarketingEvent): MarketingFacts {
@@ -383,7 +535,8 @@ function obligationRemaining(row: MarketingEvent, events: MarketingEvent[], chil
   if (row.paymentStatus === 'PAID' || row.paymentStatus === 'COLLECTED' || row.paymentStatus === 'SETTLED') return 0;
   const settled = events
     .filter((child) => child.parentEventId === row.operatingEventId && child.eventType === childType && effective(child))
-    .reduce((total, child) => total + num(child.amount), 0);
+    // TDS withheld by the client settles the invoice as surely as cash does.
+    .reduce((total, child) => total + num(child.amount) + (childType === 'COLLECTION' ? num(factsOf(child).tdsAmount) : 0), 0);
   return Math.max(0, num(row.amount) - settled);
 }
 
@@ -655,7 +808,9 @@ export function marketingAttention(args: {
     });
   }
   const rank: Record<string, number> = { HIGH: 0, MEDIUM: 1, LOW: 2 };
-  return cards.sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9) || a.kind.localeCompare(b.kind));
+  // v5.1: Own Business never produces client collection alerts (no AR exists on Own).
+  const scoped = client ? cards : cards.filter((card) => card.kind !== 'ATT-05' && card.cta !== 'collect');
+  return scoped.sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9) || a.kind.localeCompare(b.kind));
 }
 
 export interface MarketingWrite {
@@ -667,11 +822,17 @@ export interface MarketingWrite {
   parentEventId: string | null;
   metricCode: string | null;
   reportingMode: 'INCREMENTAL' | 'CUMULATIVE' | null;
-  revisionKind: 'BUDGET' | 'TARGET' | 'CATEGORY' | null;
+  revisionKind: MarketingRevisionKind | null;
   activityStatus: MarketingActivityStatus | null;
   attributedSales: string | null;
   costBasis?: 'AGENCY' | 'REIMBURSABLE' | null;
   creativeVersion?: string | null;
+  /** Quick-add contract (QA-01…QA-10) and the sheet fields the rules read. */
+  contract?: MarketingClientContract | null;
+  evidenceUrl?: string | null;
+  note?: string | null;
+  dueAt?: string | null;
+  occurredAt?: string | null;
   idempotencyKey?: string | null;
   counterpartyName?: string | null;
   campaignClient?: string | null;
@@ -680,6 +841,233 @@ export interface MarketingWrite {
   periodStart?: string | null;
   periodEnd?: string | null;
   supersedesEventId?: string | null;
+}
+
+export interface MarketingClientContract {
+  updateType?: string | null;
+  severity?: string | null;
+  assigneeName?: string | null;
+  activityType?: string | null;
+  milestone?: string | null;
+  ownerName?: string | null;
+  percentComplete?: number | null;
+  asOf?: string | null;
+  attributionWindow?: string | null;
+  attributionModel?: string | null;
+  metricRows?: MarketingMetricRow[] | null;
+  invoiceNumber?: string | null;
+  invoiceDate?: string | null;
+  tdsAmount?: string | null;
+  decisionAction?: MarketingDecisionAction | null;
+  delegateTo?: string | null;
+  decideBy?: string | null;
+  holdStatus?: 'NONE' | 'HELD' | 'RELEASED' | null;
+  holdReason?: string | null;
+  transferFromName?: string | null;
+  transferToName?: string | null;
+  channelMoves?: MarketingChannelMove[] | null;
+  proofRequired?: boolean | null;
+}
+
+/** Latest effective hold state on the campaign: HELD blocks Spend & Invoice until released. */
+export function marketingHoldActive(events: MarketingEvent[]): boolean {
+  const holds = events
+    .filter((row) => effective(row) && (factsOf(row).holdStatus === 'HELD' || factsOf(row).holdStatus === 'RELEASED'))
+    .sort((a, b) => a.occurredAt.localeCompare(b.occurredAt));
+  const last = holds[holds.length - 1];
+  return last ? factsOf(last).holdStatus === 'HELD' : false;
+}
+
+function invoiceNumbersOf(events: MarketingEvent[]): string[] {
+  return events
+    .filter((row) => row.eventType === 'INVOICE' && row.approvalStatus !== 'REJECTED' && row.paymentStatus !== 'CANCELLED')
+    .map((row) => (factsOf(row).invoiceNumber ?? '').trim())
+    .filter(Boolean);
+}
+
+/** Next unique `INV-xxxx` for the moment: one past the highest numbered invoice, zero padded. */
+export function nextMarketingInvoiceNumber(events: MarketingEvent[]): string {
+  let max = 0;
+  for (const value of invoiceNumbersOf(events)) {
+    const hit = /^INV-(\d+)$/i.exec(value);
+    if (hit) max = Math.max(max, Number(hit[1]));
+  }
+  return `INV-${String(max + 1).padStart(4, '0')}`;
+}
+
+export function marketingInvoiceNumberTaken(events: MarketingEvent[], invoiceNumber: string): boolean {
+  const wanted = invoiceNumber.trim().toLowerCase();
+  return Boolean(wanted) && invoiceNumbersOf(events).some((value) => value.toLowerCase() === wanted);
+}
+
+/** Client-only utility tiles resolve to a real event type (Own keeps them chrome-only). */
+/**
+ * Marketing hub utilities that post as real events on both Moment types (Client + Own):
+ * HOLD → `UPDATE{holdStatus}`, TRANSFER → `REVISION{CHANNEL_ALLOCATION}` (zero spend).
+ * REPRINT is a read (client invoice) and never a write; it is Client-only.
+ */
+export const MARKETING_UTILITIES: Record<string, { eventType: string; revisionKind?: MarketingRevisionKind }> = {
+  HOLD: { eventType: 'UPDATE' },
+  TRANSFER: { eventType: 'REVISION', revisionKind: 'CHANNEL_ALLOCATION' },
+};
+
+/** @deprecated Kept for existing Client callers — same table as {@link MARKETING_UTILITIES}. */
+export const MARKETING_CLIENT_UTILITIES = MARKETING_UTILITIES;
+
+/** Client-only Marketing actions (v5.1 AT-11): Own Business must get 403 `CLIENT_ONLY`. */
+export const MARKETING_CLIENT_ONLY_ACTIONS = ['INVOICE', 'COLLECTION', 'SALE', 'REPRINT'] as const;
+
+/** Error copy for a held Own campaign that tries to post spend. */
+export const MARKETING_OWN_HOLD_SPEND_MESSAGE = 'Activity is on hold — no spend while held';
+
+/**
+ * AT-11 gate. Own Business Campaign never books client invoices / collections / sales or
+ * reprints a client invoice — the API answers 403 with `details.reason = 'CLIENT_ONLY'`.
+ * Every other subtype (and Client) passes untouched.
+ */
+export function marketingClientOnlyCheck(
+  subtype: string | null | undefined,
+  action: string | null | undefined
+): { ok: true } | { ok: false; status: 403; reason: 'CLIENT_ONLY'; message: string } {
+  if (String(subtype ?? '').toUpperCase() !== 'OWN_BUSINESS_CAMPAIGN') return { ok: true };
+  const code = String(action ?? '').trim().toUpperCase();
+  if (!(MARKETING_CLIENT_ONLY_ACTIONS as readonly string[]).includes(code)) return { ok: true };
+  const message =
+    code === 'REPRINT'
+      ? 'Own-business campaigns do not print invoices.'
+      : 'Own-business campaigns do not book invoices or collections.';
+  return { ok: false, status: 403, reason: 'CLIENT_ONLY', message };
+}
+
+function validateClientContract(
+  input: MarketingWrite,
+  existing: MarketingEvent[],
+  client: boolean
+): { ok: true } | { ok: false; message: string } {
+  const c = input.contract ?? {};
+  const held = marketingHoldActive(existing);
+  if (c.holdStatus === 'HELD' || c.holdStatus === 'RELEASED') {
+    if (c.holdStatus === 'HELD' && held) return { ok: false, message: 'This campaign is already on hold.' };
+    if (c.holdStatus === 'RELEASED' && !held) return { ok: false, message: 'This campaign is not on hold.' };
+    if (c.holdStatus === 'HELD' && !(c.holdReason ?? input.note ?? '').trim()) {
+      return { ok: false, message: 'Add a reason for the hold.' };
+    }
+  }
+  if (held && client && (input.eventType === 'SPEND' || input.eventType === 'VENDOR_COST' || input.eventType === 'INVOICE')) {
+    return { ok: false, message: 'This campaign is on hold. Resume it before recording spend or invoices.' };
+  }
+  // Own Business: Hold blocks spend only (no invoices exist on Own; no SAC / GST lines).
+  if (held && !client && (input.eventType === 'SPEND' || input.eventType === 'VENDOR_COST')) {
+    return { ok: false, message: MARKETING_OWN_HOLD_SPEND_MESSAGE };
+  }
+  const updateType = String(c.updateType ?? '').toUpperCase();
+  if ((input.eventType === 'UPDATE' || input.eventType === 'ISSUE') && (updateType === 'ISSUE' || updateType === 'RISK')) {
+    if (!c.severity) return { ok: false, message: 'Choose a severity for this issue or risk.' };
+  }
+  if (input.eventType === 'ISSUE' && !updateType && !c.severity) {
+    return { ok: false, message: 'Choose a severity for this issue or risk.' };
+  }
+  if (c.percentComplete != null && !(c.percentComplete >= 0 && c.percentComplete <= 100)) {
+    return { ok: false, message: 'Percent complete must be between 0 and 100.' };
+  }
+  if (input.eventType === 'APPROVAL' || c.decisionAction) {
+    const action = c.decisionAction ?? null;
+    if ((action === 'REJECT' || action === 'CHANGES') && !(input.note ?? '').trim()) {
+      return { ok: false, message: 'Add a reason for this decision.' };
+    }
+    if (action === 'DELEGATE' && !(c.delegateTo ?? '').trim()) {
+      return { ok: false, message: 'Choose who decides instead.' };
+    }
+  }
+  if (input.eventType === 'REVISION' && input.revisionKind === 'CHANNEL_ALLOCATION') {
+    const moves = c.channelMoves ?? [];
+    if (moves.length > 0) {
+      if (moves.length < 2 || moves.some((move) => !move.channelName.trim())) {
+        return { ok: false, message: 'Choose the channels for this allocation.' };
+      }
+      const net = moves.reduce((total, move) => total + num(move.amount), 0);
+      if (Math.abs(net) > 0.00005) return { ok: false, message: 'A channel transfer must net to zero.' };
+    } else {
+      const from = (c.transferFromName ?? '').trim();
+      const to = (c.transferToName ?? input.channelName ?? '').trim();
+      if (!from || !to) return { ok: false, message: 'Choose the channels for this allocation.' };
+      if (from.toLowerCase() === to.toLowerCase()) {
+        return { ok: false, message: 'A channel transfer must net to zero.' };
+      }
+    }
+  }
+  if (input.eventType === 'PROGRESS' && input.activityStatus && activityClosed(input.activityStatus) && input.activityStatus !== 'CANCELLED') {
+    const parent = existing.find((row) => row.operatingEventId === input.parentEventId);
+    const needsProof = c.proofRequired === true || (parent ? factsOf(parent).proofRequired === true : false);
+    if (needsProof && !(input.evidenceUrl ?? '').trim()) {
+      return { ok: false, message: 'Add proof before marking this done.' };
+    }
+  }
+  if (input.eventType === 'INVOICE') {
+    const invoiceDate = (c.invoiceDate ?? input.occurredAt ?? '').slice(0, 10);
+    const due = (input.dueAt ?? '').slice(0, 10);
+    if (invoiceDate && due && invoiceDate > due) {
+      return { ok: false, message: 'Invoice date must be on or before the due date.' };
+    }
+    if (c.invoiceNumber && marketingInvoiceNumberTaken(existing, c.invoiceNumber)) {
+      return { ok: false, message: 'That invoice number is already used on this campaign.' };
+    }
+  }
+  if (c.tdsAmount != null && c.tdsAmount !== '') {
+    if (input.eventType !== 'COLLECTION') return { ok: false, message: 'TDS applies to a collection.' };
+    if (!(num(c.tdsAmount) >= 0)) return { ok: false, message: 'TDS cannot be negative.' };
+  }
+  if (c.metricRows && c.metricRows.length > 0) {
+    const seen = new Set<string>();
+    for (const row of c.metricRows) {
+      const code = row.metricCode.trim().toUpperCase();
+      if (!code || !(row.value ?? '').toString().trim()) return { ok: false, message: 'Each metric row needs a metric and a value.' };
+      if (seen.has(code)) return { ok: false, message: 'Each metric appears once per result.' };
+      seen.add(code);
+      const locked = lockedMetricUnit(code);
+      if (locked && row.unit.trim().toLowerCase() !== locked.toLowerCase()) {
+        return { ok: false, message: `Metric unit must be ${locked} for ${code}.` };
+      }
+    }
+  }
+  return { ok: true };
+}
+
+const MARKETING_FIELD_FOR_MESSAGE: Array<[RegExp, string]> = [
+  [/^Add proof before marking this done\./, 'evidenceUrl'],
+  [/^Choose a severity/, 'severity'],
+  [/^Add a reason for (this decision|the hold)\./, 'reason'],
+  [/^Choose who decides instead\./, 'delegateTo'],
+  [/^Choose the channels for this allocation\./, 'channel'],
+  [/^A channel transfer must net to zero\./, 'channelMoves'],
+  [/^Invoice date must be on or before the due date\./, 'invoiceDate'],
+  [/^That invoice number is already used/, 'invoiceNumber'],
+  [/^Invoice amount is required\./, 'amount'],
+  [/^Invoice the campaign client\./, 'counterparty'],
+  [/^Revision amount is required\./, 'amount'],
+  [/^Choose what this revision changes\./, 'revisionKind'],
+  [/^That is more than the amount still open\./, 'amount'],
+  [/^TDS /, 'tdsAmount'],
+  [/^(Metric unit must be|Each metric)/, 'metricRows'],
+  [/^Percent complete/, 'percentComplete'],
+  [/^Progress needs a status/, 'activityStatus'],
+  [/^Progress belongs to an open activity\./, 'parentEventId'],
+  [/^Choose the open record this settles\./, 'parentEventId'],
+  [/^Choose an open spend or invoice on this campaign\./, 'parentEventId'],
+  [/^Use the party already on that record\./, 'counterparty'],
+  [/^This campaign is (on hold|already on hold|not on hold)/, 'holdStatus'],
+  [/^Activity is on hold — no spend while held/, 'holdStatus'],
+];
+
+/**
+ * Structured `fieldErrors` for a marketing validation failure — same shape as
+ * `tradingFieldErrors`: `{ [field]: message }`, or null when the message names no field.
+ */
+export function marketingFieldErrors(message: string | null | undefined): Record<string, string> | null {
+  const value = String(message ?? '').trim();
+  if (!value) return null;
+  const hit = MARKETING_FIELD_FOR_MESSAGE.find(([pattern]) => pattern.test(value));
+  return hit ? { [hit[1]]: value } : null;
 }
 
 function sameCumulativeSeries(input: MarketingWrite, row: MarketingEvent): boolean {
@@ -732,6 +1120,8 @@ export function validateMarketingWrite(
   if (input.eventType === 'PROGRESS' && input.attributedSales) {
     return { ok: false, message: 'Progress does not post a result.' };
   }
+  const contractCheck = validateClientContract(input, existing, client);
+  if (!contractCheck.ok) return contractCheck;
   if (input.eventType === 'INVOICE' && !(num(input.amount) > 0)) {
     return { ok: false, message: 'Invoice amount is required.' };
   }
@@ -792,7 +1182,8 @@ export function validateMarketingWrite(
     }
     const child = input.eventType === 'PAYMENT' ? 'PAYMENT' : 'COLLECTION';
     const open = obligationRemaining(parent, existing, child);
-    if (num(input.amount) - open > 0.00005) {
+    const tds = child === 'COLLECTION' ? num(input.contract?.tdsAmount) : 0;
+    if (num(input.amount) + tds - open > 0.00005) {
       return { ok: false, message: 'That is more than the amount still open.' };
     }
     const party = (input.counterpartyName ?? '').trim();

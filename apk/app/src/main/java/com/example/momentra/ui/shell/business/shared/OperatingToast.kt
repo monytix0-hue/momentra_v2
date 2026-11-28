@@ -35,6 +35,7 @@ import com.example.momentra.ui.shell.business.mto.MtoToastAction
 import com.example.momentra.ui.shell.business.mto.MtoToastCatalog
 import com.example.momentra.ui.shell.business.mto.MtoToastKind
 import com.example.momentra.ui.shell.business.mto.MtoToastSpec
+import com.example.momentra.ui.shell.business.mto.OperatingToastStyle
 import com.example.momentra.ui.theme.PlusJakartaSans
 import kotlinx.coroutines.delay
 
@@ -101,6 +102,10 @@ fun OperatingToastPanel(
     onAction: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    if (spec.style == OperatingToastStyle.HubSaved) {
+        OperatingHubSavedToast(spec = spec, onAction = onAction, modifier = modifier)
+        return
+    }
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -153,6 +158,51 @@ fun OperatingToastPanel(
                 .height(2.dp)
                 .clip(RoundedCornerShape(1.dp))
                 .background(spec.accent.copy(alpha = 0.6f)),
+        )
+    }
+}
+/**
+ * DST-TOAST · Saved → hub (`34:16855`): 370-wide card, 18 radius, accent ring, 40 tick disc,
+ * title 15 bold, body 12 medium, text-only action. Shared by Distribution and Trading.
+ */
+@Composable
+fun OperatingHubSavedToast(
+    spec: MtoToastSpec,
+    onAction: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(18.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .shadow(28.dp, shape, ambientColor = Color.Black.copy(alpha = 0.5f), spotColor = Color.Black.copy(alpha = 0.5f))
+            .clip(shape)
+            .background(Color(0xF70A0D14))
+            .border(1.dp, spec.accent.copy(alpha = 0.45f), shape)
+            .padding(start = 14.dp, top = 14.dp, end = 16.dp, bottom = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(spec.accent.copy(alpha = 0.2f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("✓", color = spec.accent, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(spec.title, color = Color.White, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+            Text(spec.body, color = Color(0xFFC7D1E0), fontFamily = PlusJakartaSans, fontWeight = FontWeight.Medium, fontSize = 12.sp)
+        }
+        Text(
+            spec.actionLabel,
+            color = spec.accent,
+            fontFamily = PlusJakartaSans,
+            fontWeight = FontWeight.Bold,
+            fontSize = 13.sp,
+            modifier = Modifier.clickable(onClick = onAction).padding(vertical = 6.dp, horizontal = 2.dp),
         )
     }
 }

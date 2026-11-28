@@ -64,6 +64,7 @@ struct OwnMarketingHubTests {
         #expect(BusinessAppStateAccent.forTypeCode("CLIENT_CAMPAIGN") == .indigo)
         let palette = HubPalette.forType(subtype: "CLIENT_CAMPAIGN", family: "MARKETING_CAMPAIGNS")
         #expect(palette.accent == BusinessAppStateAccent.indigo.color)
-        #expect(palette.bg == Color(hex: "#0C0F15"))
+        // Client Campaign now has its own indigo hub surface (ClientMarketingHub).
+        #expect(palette.bg == BusinessTokens.Colors.marketingCanvas)
     }
 }

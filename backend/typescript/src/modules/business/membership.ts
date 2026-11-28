@@ -119,6 +119,8 @@ export async function listCompanyMembers(
     membershipType: string;
     status: string;
     displayName: string | null;
+    /** True for the caller's own membership (setup owner card / "You"). */
+    isSelf: boolean;
   }>;
 }> {
   await assertActiveCompanyMember(client, ctx, companyId);
@@ -144,6 +146,7 @@ export async function listCompanyMembers(
       membershipType: r.membership_type,
       status: r.status,
       displayName: r.display_name,
+      isSelf: r.user_id === ctx.userId,
     })),
   };
 }

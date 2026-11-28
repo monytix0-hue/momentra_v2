@@ -2,9 +2,15 @@ import Testing
 @testable import momentra
 
 struct TradingSheetStateTests {
+    /// Restaurant hub surfaces (`myRestaurant`, `momentPeople`, `businessNetwork`) share the enum;
+    /// the Trading V12 board itself is still exactly eighteen surfaces with unique codes.
+    private static let sharedRestaurantSurfaces: [TradingSheetState] = [.myRestaurant, .momentPeople, .businessNetwork]
+
     @Test func listsExactlyEighteenSurfaces() {
-        #expect(TradingSheetState.allCases.count == 18)
-        #expect(Set(TradingSheetState.allCases.map(\.spec.code)).count == 18)
+        let trading = TradingSheetState.allCases.filter { !Self.sharedRestaurantSurfaces.contains($0) }
+        #expect(trading.count == 18)
+        #expect(Set(trading.map(\.spec.code)).count == 18)
+        #expect(TradingSheetState.allCases.count == 18 + Self.sharedRestaurantSurfaces.count)
     }
 
     @Test func pulseAndBoardRoutersCoverAllEighteen() {

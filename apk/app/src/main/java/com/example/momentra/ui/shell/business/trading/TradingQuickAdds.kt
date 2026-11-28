@@ -1,5 +1,12 @@
 package com.example.momentra.ui.shell.business.trading
 
+import com.example.momentra.ui.shell.business.shared.OperatingQaController
+import com.example.momentra.ui.shell.business.shared.OperatingQaOverlay
+import com.example.momentra.ui.shell.business.shared.OperatingQaState
+import com.example.momentra.ui.shell.business.shared.OperatingQaStates
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,6 +78,11 @@ data class TradingEventDraft(
     val masterDeliveryState: String? = null,
     val masterGstin: String? = null,
     val lines: List<com.example.momentra.data.api.OperatingLineBody>? = null,
+    val rejectedQuantity: String? = null,
+    /** Draft-scoped Idempotency-Key: reused across retries so a timeout cannot double-post. */
+    val idempotencyKey: String? = null,
+    /** Row version a PATCH must still match (Consumer edits / status changes); 409 when stale. */
+    val expectedVersion: Int? = null,
 )
 
 /** Titles match Figma TRD-QA sheet headers. */
@@ -114,6 +126,8 @@ fun TradingQuickAddHub(
     var sheet by remember { mutableStateOf<TradingSheet?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var approvalOpen by remember { mutableStateOf(false) }
+    val qa = remember { OperatingQaController() }
+    val hubScope = rememberCoroutineScope()
     val theme = remember { OperatingV12Theme.tradingForScreen(OperatingTab.QUICK_ADD) }
 
     fun resolveSheet(code: String): TradingSheet? {
@@ -129,7 +143,7 @@ fun TradingQuickAddHub(
                 "PAYMENT" -> TradingSheet.PAYMENT
                 "SPEND", "EXPENSE" -> TradingSheet.SPEND
                 "ORDER" -> TradingSheet.ORDER
-                "UPDATE", "ISSUE" -> TradingSheet.UPDATE
+                "UPDATE" -> TradingSheet.UPDATE
                 "RETURN" -> TradingSheet.RETURN
                 "REPRINT" -> TradingSheet.REPRINT
                 "HOLD" -> TradingSheet.HOLD
@@ -143,6 +157,7 @@ fun TradingQuickAddHub(
         if (code.equals("APPROVAL", ignoreCase = true) || code.equals("REIMBURSE", ignoreCase = true)) {
             approvalOpen = true
         } else {
+            qa.reset()
             sheet = resolveSheet(code) ?: TradingSheet.UPDATE
         }
     }
@@ -154,6 +169,8 @@ fun TradingQuickAddHub(
     LaunchedEffect(OperatingChromeState.quickAddHint) {
         val hint = OperatingChromeState.quickAddHint ?: return@LaunchedEffect
         OperatingChromeState.quickAddHint = null
+        // Replace the open capture (e.g. Sale → Return) instead of dismissing then opening,
+        // which raced and left the hub with no sheet.
         openFromCode(hint)
     }
 
@@ -201,27 +218,39 @@ fun TradingQuickAddHub(
             )
         }
 
+
         suspend fun submitDraft(draft: TradingEventDraft, dismiss: () -> Unit) {
-            runCatching { onRecord(draft) }
-                .onSuccess {
-                    MtoToastHost.show(
-                        MtoToastSpec(
-                            kind = MtoToastKind.Saved,
-                            title = MtoCaptureCopy.SAVED_TOAST,
-                            body = "Changes recorded · ${model.title ?: "trading"} updated",
-                            actionLabel = "Done",
-                            accent = TradeBrand,
-                        ),
-                    )
-                    dismiss()
-                }
-                .onFailure { error = it.message ?: "Could not save" }
+            // DST/TRD QA (`71:17930`): Saving card; "Back to hub" lets the save finish in the
+            // background and the Saved toast (`34:16855`) lands on the hub.
+            qa.overlay = OperatingQaState.Saving
+            qa.backgrounded = false
+            val job = hubScope.async { runCatching { onRecord(draft) } }
+            hubScope.launch {
+                val result = job.await()
+                result
+                    .onSuccess {
+                        val stillOpen = !qa.backgrounded
+                        qa.reset()
+                        error = null
+                        if (stillOpen) dismiss()
+                        OperatingQaStates.showSaved(TradeBrand)
+                    }
+                    .onFailure {
+                        if (qa.backgrounded) {
+                            qa.reset()
+                            error = it.message ?: "Could not save"
+                        } else {
+                            qa.overlay = OperatingQaStates.stateForFailure(it.message)
+                        }
+                    }
+            }
+            job.await().getOrThrow()
         }
 
         val open = sheet
         if (open != null) {
             OperatingSheetScrim(
-                onDismiss = { sheet = null },
+                onDismiss = { qa.requestDismiss { sheet = null } },
                 accent = TradeBrand,
                 surface = TradeSheetSurface,
                 border = Color.White.copy(alpha = 0.08f),
@@ -239,12 +268,14 @@ fun TradingQuickAddHub(
                         else -> "Channel"
                     },
                     variant = "trading",
-                    onDismiss = { sheet = null },
+                    onDismiss = { qa.requestDismiss { sheet = null } },
                     onSubmit = { draft ->
                         submitDraft(draft.toTrading()) { sheet = null }
                     },
                     onDecide = onDecide,
                     onCreateMaster = if ("UPDATE" in allowed) createMaster else null,
+                    onDirtyChange = { qa.dirty = it },
+                    onValidationFailed = { qa.overlay = OperatingQaState.Validation },
                 )
             }
         }
@@ -270,6 +301,19 @@ fun TradingQuickAddHub(
                     onDecide = onDecide,
                 )
             }
+        }
+
+        qa.overlay?.let { state ->
+            OperatingQaOverlay(
+                state = state,
+                onSecondary = { qa.onSecondary() },
+                onPrimary = {
+                    qa.onPrimary {
+                        sheet = null
+                        approvalOpen = false
+                    }
+                },
+            )
         }
     }
 }
@@ -318,7 +362,7 @@ private val TradingSheet.captureMode: String
         TradingSheet.REPRINT -> "REPRINT"
     }
 
-private fun OperatingCaptureDraft.toTrading() = TradingEventDraft(
+internal fun OperatingCaptureDraft.toTrading() = TradingEventDraft(
     eventType = eventType,
     title = title,
     amount = amount,
@@ -353,4 +397,6 @@ private fun OperatingCaptureDraft.toTrading() = TradingEventDraft(
     masterDeliveryState = masterDeliveryState,
     masterGstin = masterGstin,
     lines = lines,
+    rejectedQuantity = rejectedQuantity,
+    idempotencyKey = idempotencyKey,
 )

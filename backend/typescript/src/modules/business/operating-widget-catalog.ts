@@ -85,6 +85,16 @@ const PULSE: WidgetDefinition[] = [
     formula: 'Count of effective operating events in period by type',
     currencyPolicy: 'NA',
   }),
+  def({
+    widgetId: 'P06',
+    screen: 'PULSE',
+    title: 'GST Position',
+    familyCodes: ['MANUFACTURING_PRODUCTION', 'RETAIL_CONSUMER'],
+    subtypes: [...ALL_MFG, 'RETAIL_STORE', 'RESTAURANT_FOOD', 'CONSUMER_SERVICE'],
+    eligibleEventTypes: ['SALE', 'PURCHASE', 'INVOICE', 'RETURN', 'SERVICE'],
+    financeOnly: true,
+    formula: 'GST snapshots from posted sales/purchases; hidden when gstTracking is not YES; UNAVAILABLE when no snapshots',
+  }),
 ];
 
 const MOMENTS: WidgetDefinition[] = [
@@ -153,7 +163,7 @@ const LIFE: WidgetDefinition[] = [
     title: 'Channels / Orders',
     familyCodes: ['TRADING_DISTRIBUTION', 'RETAIL_CONSUMER', 'MANUFACTURING_PRODUCTION', 'MARKETING_CAMPAIGNS'],
     subtypes: '*',
-    eligibleEventTypes: ['SALE', 'ORDER', 'CUSTOMER_ORDER', 'ACTIVITY', 'RESULT'],
+    eligibleEventTypes: ['SALE', 'ORDER', 'CUSTOMER_ORDER', 'ACTIVITY', 'RESULT', 'SERVICE', 'APPOINTMENT'],
     financeOnly: false,
     formula: 'Channel activity or open orders (industry-specific)',
     currencyPolicy: 'NA',
@@ -188,7 +198,7 @@ const MEMORY: WidgetDefinition[] = [
     title: 'Monthly History',
     familyCodes: ['TRADING_DISTRIBUTION', 'RETAIL_CONSUMER', 'MANUFACTURING_PRODUCTION', 'MARKETING_CAMPAIGNS'],
     subtypes: '*',
-    eligibleEventTypes: ['SALE', 'INVOICE', 'SPEND', 'PURCHASE', 'BUDGET', 'TARGET', 'REVISION', 'RESULT'],
+    eligibleEventTypes: ['SALE', 'INVOICE', 'SPEND', 'PURCHASE', 'BUDGET', 'TARGET', 'REVISION', 'RESULT', 'SERVICE'],
     financeOnly: true,
     formula: 'Month buckets of net sales/costs from effective events',
     periodPolicy: 'ALL_TIME',
@@ -495,20 +505,215 @@ export function marketingPulseGroupDisplayCode(groupCode: string): string | null
   return MARKETING_PULSE_GROUP_DISPLAY_CODES[groupCode] ?? null;
 }
 
+/** Memory H01–H04 are the manufacturing aliases of ME01–ME04 (same sources). */
+export const MANUFACTURING_MEMORY_ALIASES: Record<string, string> = {
+  H01: 'ME01',
+  H02: 'ME02',
+  H03: 'ME03',
+  H04: 'ME04',
+};
+
+export const MANUFACTURING_CORE_WIDGET_IDS = [
+  'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
+  'M01', 'M02', 'M03', 'M04',
+  'L01', 'L02', 'L03', 'L04',
+  'H01', 'H02', 'H03', 'H04',
+] as const;
+
+const STANDARD_WIDGET_TITLES: Record<string, string> = {
+  P01: 'Target & Budget',
+  P02: 'Finance',
+  P03: 'Payment Readiness',
+  P04: 'Needs Attention',
+  P05: 'Activity',
+  P06: 'GST Position',
+  M01: 'My Manufacturing Business',
+  M02: 'People',
+  M03: 'Business Network',
+  M04: 'Open Commitments',
+  L01: 'Current Production',
+  L02: 'Orders / Buyers',
+  L03: 'Money Moving',
+  L04: 'Production Operations',
+  H01: 'Monthly History',
+  H02: 'Money History',
+  H03: 'People & Activity',
+  H04: 'Patterns & Decisions',
+  ME01: 'Monthly History',
+  ME02: 'Money History',
+  ME03: 'People & Activity',
+  ME04: 'Patterns & Decisions',
+};
+
+const MTO_WIDGET_TITLES: Record<string, string> = {
+  ...STANDARD_WIDGET_TITLES,
+  L01: 'Current Jobs',
+  L02: 'Orders / Buyers',
+  L04: 'Job Operations',
+  M01: 'My Manufacturing Business',
+};
+
+export function manufacturingWidgetTitle(widgetId: string, subtype: string): string | null {
+  const titles = String(subtype).toUpperCase() === 'MADE_TO_ORDER' ? MTO_WIDGET_TITLES : STANDARD_WIDGET_TITLES;
+  return titles[widgetId] ?? null;
+}
+
+/** 18 Retail View-alls (P01–P06, M01–M04, L01–L04, ME01–ME04). RT-* extras may still appear. */
+export const RETAIL_CORE_WIDGET_IDS = [
+  'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
+  'M01', 'M02', 'M03', 'M04',
+  'L01', 'L02', 'L03', 'L04',
+  'ME01', 'ME02', 'ME03', 'ME04',
+] as const;
+
+/** Harbor Mart View-all titles — never Trading "Dealers & Channels". */
+export const RETAIL_WIDGET_TITLES: Record<string, string> = {
+  P01: 'Target & Budget',
+  P02: 'Finance',
+  P03: 'Payment Readiness',
+  P04: 'Needs Attention',
+  P05: 'Activity',
+  P06: 'GST Position',
+  M01: 'My Retail Business',
+  M02: 'People',
+  M03: 'Business Network',
+  M04: 'Open Commitments',
+  L01: 'Current Business',
+  L02: 'Sales & Orders',
+  L03: 'Money Moving',
+  L04: 'Operations / Stock',
+  ME01: 'Monthly Memory',
+  ME02: 'Money Memory',
+  ME03: 'People & Activity',
+  ME04: 'Patterns & Decisions',
+};
+
+export function retailWidgetTitle(widgetId: string, subtype?: string): string | null {
+  if (subtype && String(subtype).toUpperCase() !== 'RETAIL_STORE') return null;
+  return RETAIL_WIDGET_TITLES[widgetId] ?? null;
+}
+
+/** 18 Restaurant View-alls (P01–P06, M01–M04, L01–L04, ME01–ME04). Figma `5:91345`–`5:93015`. */
+export const RESTAURANT_CORE_WIDGET_IDS = [
+  'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
+  'M01', 'M02', 'M03', 'M04',
+  'L01', 'L02', 'L03', 'L04',
+  'ME01', 'ME02', 'ME03', 'ME04',
+] as const;
+
+/** Spice Route View-all titles — never Retail "My Retail Business" or Trading dealers. */
+export const RESTAURANT_WIDGET_TITLES: Record<string, string> = {
+  P01: 'Target & Budget',
+  P02: 'Finance',
+  P03: 'Payment Readiness',
+  P04: 'Needs Attention',
+  P05: 'Activity',
+  P06: 'GST Position',
+  M01: 'My Restaurant',
+  M02: 'People',
+  M03: 'Business Network',
+  M04: 'Open Commitments',
+  L01: 'Current Service',
+  L02: 'Sales & Orders',
+  L03: 'Money Moving',
+  L04: 'Operations / Stock',
+  ME01: 'Monthly Memory',
+  ME02: 'Money Memory',
+  ME03: 'People & Activity',
+  ME04: 'Patterns & Decisions',
+};
+
+export function restaurantWidgetTitle(widgetId: string, subtype?: string): string | null {
+  if (subtype && String(subtype).toUpperCase() !== 'RESTAURANT_FOOD') return null;
+  return RESTAURANT_WIDGET_TITLES[widgetId] ?? null;
+}
+
+/** 18 Consumer Services View-alls (P01–P06, M01–M04, L01–L04, ME01–ME04). Figma `5:72028`–`5:73586`. */
+export const CONSUMER_CORE_WIDGET_IDS = [
+  'P01', 'P02', 'P03', 'P04', 'P05', 'P06',
+  'M01', 'M02', 'M03', 'M04',
+  'L01', 'L02', 'L03', 'L04',
+  'ME01', 'ME02', 'ME03', 'ME04',
+] as const;
+
+/** BrightCare View-all titles — never Retail or Restaurant wording. */
+export const CONSUMER_WIDGET_TITLES: Record<string, string> = {
+  P01: 'Target & Budget',
+  P02: 'Finance',
+  P03: 'Payment Readiness',
+  P04: 'Needs Attention',
+  P05: 'Activity',
+  P06: 'GST Position',
+  M01: 'My Services Business',
+  M02: 'People',
+  M03: 'Business Network',
+  M04: 'Open Commitments',
+  L01: 'Current Studio',
+  L02: 'Bookings & Charges',
+  L03: 'Money Moving',
+  L04: 'Operations',
+  ME01: 'Monthly Memory',
+  ME02: 'Money Memory',
+  ME03: 'People & Activity',
+  ME04: 'Patterns & Decisions',
+};
+
+export function consumerWidgetTitle(widgetId: string, subtype?: string): string | null {
+  if (subtype && String(subtype).toUpperCase() !== 'CONSUMER_SERVICE') return null;
+  return CONSUMER_WIDGET_TITLES[widgetId] ?? null;
+}
+
+export function canonicalManufacturingWidgetId(widgetId: string): string {
+  return MANUFACTURING_MEMORY_ALIASES[widgetId] ?? widgetId;
+}
+
 export function widgetsForSubtype(familyCode: string, subtype: string): WidgetDefinition[] {
-  return WIDGET_CATALOG.filter((w) => {
+  const widgets = WIDGET_CATALOG.filter((w) => {
     if (!w.familyCodes.includes(familyCode)) return false;
     if (w.subtypes === '*') return true;
     return w.subtypes.includes(subtype);
   }).map((w) => {
-    if (familyCode !== 'MARKETING_CAMPAIGNS') return w;
-    const displayCode = marketingWidgetDisplayCode(w.widgetId);
-    return displayCode ? { ...w, displayCode } : w;
+    if (familyCode === 'MARKETING_CAMPAIGNS') {
+      const displayCode = marketingWidgetDisplayCode(w.widgetId);
+      return displayCode ? { ...w, displayCode } : w;
+    }
+    if (familyCode === 'MANUFACTURING_PRODUCTION') {
+      const title = manufacturingWidgetTitle(w.widgetId, subtype);
+      return title ? { ...w, title } : w;
+    }
+    if (familyCode === 'RETAIL_CONSUMER' && String(subtype).toUpperCase() === 'RETAIL_STORE') {
+      const title = retailWidgetTitle(w.widgetId, subtype);
+      return title ? { ...w, title } : w;
+    }
+    if (familyCode === 'RETAIL_CONSUMER' && String(subtype).toUpperCase() === 'RESTAURANT_FOOD') {
+      const title = restaurantWidgetTitle(w.widgetId, subtype);
+      return title ? { ...w, title } : w;
+    }
+    if (familyCode === 'RETAIL_CONSUMER' && String(subtype).toUpperCase() === 'CONSUMER_SERVICE') {
+      const title = consumerWidgetTitle(w.widgetId, subtype);
+      return title ? { ...w, title } : w;
+    }
+    return w;
   });
+  if (familyCode !== 'MANUFACTURING_PRODUCTION') return widgets;
+  // Expose H01–H04 as aliases of ME01–ME04 so plant/job View-alls can request either id.
+  const memory = widgets.filter((w) => w.widgetId in { ME01: 1, ME02: 1, ME03: 1, ME04: 1 });
+  const aliases = memory.map((w) => {
+    const alias = Object.entries(MANUFACTURING_MEMORY_ALIASES).find(([, canonical]) => canonical === w.widgetId)?.[0];
+    if (!alias) return w;
+    const title = manufacturingWidgetTitle(alias, subtype) ?? w.title;
+    return { ...w, widgetId: alias, title };
+  });
+  return [...widgets, ...aliases];
 }
 
 export function widgetById(widgetId: string): WidgetDefinition | undefined {
-  return WIDGET_CATALOG.find((w) => w.widgetId === widgetId);
+  const direct = WIDGET_CATALOG.find((w) => w.widgetId === widgetId);
+  if (direct) return direct;
+  const canonical = canonicalManufacturingWidgetId(widgetId);
+  const mapped = WIDGET_CATALOG.find((w) => w.widgetId === canonical);
+  if (!mapped) return undefined;
+  return { ...mapped, widgetId, title: manufacturingWidgetTitle(widgetId, 'STANDARD_PRODUCTION') ?? mapped.title };
 }
 
 export function coverageMatrix(familyCode: string, subtype: string) {

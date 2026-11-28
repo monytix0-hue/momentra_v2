@@ -8,6 +8,16 @@ struct OperatingLovOption: Identifiable, Equatable {
     let kind: String
     var subtitle: String?
     var unit: String?
+    var detailAmount: String? = nil
+    var category: String? = nil
+    /// Commercial fields for product LOV prefill (sale ← sell/mrp, purchase ← buy).
+    var sellPrice: String? = nil
+    var purchasePrice: String? = nil
+    var mrp: String? = nil
+    var hsn: String? = nil
+    var gstRate: String? = nil
+    var salePriceIncludesGst: String? = nil
+    var purchasePriceIncludesGst: String? = nil
 }
 
 enum OperatingLovKindMatch {
@@ -16,15 +26,25 @@ enum OperatingLovKindMatch {
         let master = masterKind.uppercased()
         switch picker {
         case "BUYER", "CUSTOMER":
-            return ["BUYER", "CUSTOMER", "PARTY", "CONTACT"].contains(master)
+            return ["BUYER", "CUSTOMER", "PRINCIPAL", "DEALER", "PARTY", "CONTACT"].contains(master)
         case "SUPPLIER":
-            return ["SUPPLIER", "VENDOR", "PARTY", "CONTACT"].contains(master)
+            return ["SUPPLIER", "VENDOR", "PRINCIPAL", "DEALER", "PARTY", "CONTACT"].contains(master)
+        case "PAYEE":
+            return ["VENDOR", "SUPPLIER", "PRINCIPAL", "PAYEE", "PARTY", "STAFF", "CONTACT"].contains(master)
+        case "STAFF":
+            return ["STAFF", "PERSON", "PEOPLE", "TEAM", "EMPLOYEE", "CONTACT"].contains(master)
         case "PRODUCT":
-            return ["PRODUCT", "SKU", "ITEM"].contains(master)
+            return ["PRODUCT", "SKU", "ITEM", "BATCH", "PART", "MATERIAL", "RAW", "BOM"].contains(master)
         case "UOM":
             return ["UOM", "UNIT"].contains(master)
         case "CHANNEL":
-            return master == "CHANNEL"
+            return ["CHANNEL", "ROUTE", "BEAT"].contains(master)
+        case "LOCATION":
+            return ["WAREHOUSE", "LOCATION", "DEPOT", "GODOWN", "ROUTE", "SITE"].contains(master)
+        case "CARRIER":
+            return ["CARRIER", "TRANSPORTER", "ROUTE", "VEHICLE"].contains(master)
+        case "EXPENSE_TYPE", "EXPENSE_CATEGORY":
+            return ["EXPENSE_CATEGORY", "EXPENSE_TYPE", "CATEGORY"].contains(master)
         default:
             return picker == master
         }
@@ -70,41 +90,160 @@ enum OperatingSeedUoms {
     }
 }
 
+private func masterHasCommercialPrice(_ master: OperatingMasterPayload) -> Bool {
+    [master.sellPrice, master.mrp, master.purchasePrice]
+        .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+        .contains { !$0.isEmpty }
+}
+
+/// Same-name product rows: prefer table MASTER, then any row with sell/buy/MRP.
+func preferPricedMastersByName(_ rows: [OperatingMasterPayload]) -> [OperatingMasterPayload] {
+    func rank(_ master: OperatingMasterPayload) -> Int {
+        var score = 0
+        if (master.source ?? "").caseInsensitiveCompare("MASTER") == .orderedSame { score += 2 }
+        if masterHasCommercialPrice(master) { score += 1 }
+        return score
+    }
+    var best: [String: OperatingMasterPayload] = [:]
+    for row in rows {
+        let key = row.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !key.isEmpty else { continue }
+        if let existing = best[key] {
+            if rank(row) > rank(existing) { best[key] = row }
+        } else {
+            best[key] = row
+        }
+    }
+    // Preserve first-seen order among winners.
+    var seen = Set<String>()
+    var ordered: [OperatingMasterPayload] = []
+    for row in rows {
+        let key = row.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard let winner = best[key], seen.insert(key).inserted else { continue }
+        ordered.append(winner)
+    }
+    return ordered
+}
+
+/// Resolve the product master used for Sale/Purchase prefill.
+/// If the id-matched row has no prices, fall through to a same-name priced MASTER.
+func resolveProductMasterForPrefill(
+    option: OperatingLovOption,
+    masters: [OperatingMasterPayload]
+) -> OperatingMasterPayload? {
+    let byId = masters.first(where: { $0.id == option.id })
+    if let byId, masterHasCommercialPrice(byId) { return byId }
+    let byName = masters.filter { $0.name.caseInsensitiveCompare(option.name) == .orderedSame }
+    if let pricedMaster = byName.first(where: {
+        ($0.source ?? "").caseInsensitiveCompare("MASTER") == .orderedSame && masterHasCommercialPrice($0)
+    }) {
+        return pricedMaster
+    }
+    if let priced = byName.first(where: { masterHasCommercialPrice($0) }) { return priced }
+    return byId ?? byName.first
+}
+
+/// Overlay catalogue listMasters commercial fields onto PRODUCT LOV options by id, then name.
+func mergeProductLovCommercial(
+    options: [OperatingLovOption],
+    tableMasters: [OperatingMasterPayload]
+) -> [OperatingLovOption] {
+    let products = tableMasters.filter {
+        OperatingLovKindMatch.masterMatches(pickerKind: "PRODUCT", masterKind: $0.kind)
+    }
+    guard !products.isEmpty else { return options }
+    var byId: [String: OperatingMasterPayload] = [:]
+    for product in products where !product.id.isEmpty {
+        byId[product.id] = product
+    }
+    var byName: [String: OperatingMasterPayload] = [:]
+    for product in preferPricedMastersByName(products) {
+        let key = product.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !key.isEmpty else { continue }
+        byName[key] = product
+    }
+    return options.map { option in
+        let key = option.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard let table = byId[option.id] ?? byName[key] else { return option }
+        let unitRaw = (table.unit ?? option.unit)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let unit = unitRaw.isEmpty ? option.unit : unitRaw
+        let codePart = table.code.flatMap { raw -> String? in
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
+        }
+        let subtitleParts = [
+            unit.map { "Base unit: \($0)" },
+            codePart,
+        ].compactMap { $0 }
+        func pick(_ tableValue: String?, _ fallback: String?) -> String? {
+            if let t = tableValue?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty {
+                return t
+            }
+            return fallback
+        }
+        return OperatingLovOption(
+            id: table.id.isEmpty ? option.id : table.id,
+            name: option.name,
+            kind: option.kind,
+            subtitle: subtitleParts.isEmpty ? option.subtitle : subtitleParts.joined(separator: " · "),
+            unit: unit,
+            sellPrice: pick(table.sellPrice, option.sellPrice),
+            purchasePrice: pick(table.purchasePrice, option.purchasePrice),
+            mrp: pick(table.mrp, option.mrp),
+            hsn: pick(table.hsn, option.hsn),
+            gstRate: pick(table.gstRate, option.gstRate),
+            salePriceIncludesGst: pick(table.salePriceIncludesGst, option.salePriceIncludesGst),
+            purchasePriceIncludesGst: pick(table.purchasePriceIncludesGst, option.purchasePriceIncludesGst)
+        )
+    }
+}
+
 func tradingLovOptions(
     kind: String,
     masters: [OperatingMasterPayload],
     local: [OperatingLovOption] = []
 ) -> [OperatingLovOption] {
     let pickerKind = kind.uppercased()
-    let fromMasters = masters
-        .filter { OperatingLovKindMatch.masterMatches(pickerKind: pickerKind, masterKind: $0.kind) }
-        .map { master -> OperatingLovOption in
-            let unitLabel: String? = {
-                guard pickerKind == "PRODUCT" || pickerKind == "UOM" else { return master.unit }
-                let raw = (master.unit ?? (pickerKind == "UOM" ? master.name : nil))?
-                    .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                return raw.isEmpty ? nil : raw
-            }()
-            let subtitle: String? = {
-                guard pickerKind == "PRODUCT" else { return nil }
-                let codePart = master.code.flatMap { raw -> String? in
-                    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-                    return trimmed.isEmpty ? nil : trimmed
-                }
-                let parts = [
-                    unitLabel.map { "Base unit: \($0)" },
-                    codePart,
-                ].compactMap { $0 }
-                return parts.isEmpty ? nil : parts.joined(separator: " · ")
-            }()
-            return OperatingLovOption(
-                id: master.id,
-                name: master.name,
-                kind: pickerKind,
-                subtitle: subtitle,
-                unit: unitLabel
-            )
-        }
+    let filtered = masters.filter {
+        OperatingLovKindMatch.masterMatches(pickerKind: pickerKind, masterKind: $0.kind)
+    }
+    let preferred = pickerKind == "PRODUCT" ? preferPricedMastersByName(filtered) : filtered
+    let fromMasters = preferred.map { master -> OperatingLovOption in
+        let unitLabel: String? = {
+            guard pickerKind == "PRODUCT" || pickerKind == "UOM" else { return master.unit }
+            let raw = (master.unit ?? (pickerKind == "UOM" ? master.name : nil))?
+                .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return raw.isEmpty ? nil : raw
+        }()
+        let subtitle: String? = {
+            guard pickerKind == "PRODUCT" else { return nil }
+            let codePart = master.code.flatMap { raw -> String? in
+                let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                return trimmed.isEmpty ? nil : trimmed
+            }
+            let parts = [
+                unitLabel.map { "Base unit: \($0)" },
+                codePart,
+            ].compactMap { $0 }
+            return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        }()
+        return OperatingLovOption(
+            id: master.id,
+            name: master.name,
+            kind: pickerKind,
+            subtitle: subtitle,
+            unit: unitLabel,
+            sellPrice: master.sellPrice,
+            purchasePrice: master.purchasePrice,
+            mrp: master.mrp,
+            hsn: master.hsn,
+            gstRate: master.gstRate,
+            salePriceIncludesGst: master.salePriceIncludesGst,
+            purchasePriceIncludesGst: master.purchasePriceIncludesGst
+        )
+    }
+    // Masters first so local duplicates lose; PRODUCT already preferred priced MASTER above.
     let seeded = fromMasters + local.filter { $0.kind.uppercased() == pickerKind }
     var seen = Set<String>()
     return seeded.filter { row in
@@ -130,18 +269,7 @@ func filterOperatingLovOptions(
 }
 
 func operatingLovTitle(for kind: String) -> String {
-    switch kind.uppercased() {
-    case "PRODUCT": return "Product"
-    case "BUYER", "CUSTOMER": return "Customer"
-    case "SUPPLIER": return "Supplier"
-    case "CHANNEL": return "Channel"
-    case "UOM": return "UOM"
-    case "OBLIGATION", "LINKED_SOURCE": return "Open record"
-    case "SALES_ORDER": return "Sales order"
-    case "PURCHASE_ORDER": return "Purchase order"
-    default:
-        return kind.prefix(1).uppercased() + kind.dropFirst().lowercased()
-    }
+    OperatingLovKind.title(for: kind)
 }
 
 /// Searchable product/party/UOM sheet with category-filtered base units (APK parity).
@@ -151,6 +279,10 @@ struct SearchableOperatingLovSheet: View {
     let options: [OperatingLovOption]
     let canAdd: Bool
     var accent: Color = Color(red: 0.06, green: 0.73, blue: 0.51)
+    var selectedId: String? = nil
+    /// When set for PRODUCT, merge catalogue listMasters commercial fields onto LOV options.
+    var companyId: String? = nil
+    var momentId: String? = nil
     let onSelect: (OperatingLovOption) -> Void
     /// Name, optional unit, optional conversion-to-base.
     let onAdd: ((String, String?, String?) -> Void)?
@@ -162,13 +294,27 @@ struct SearchableOperatingLovSheet: View {
     @State private var newUnit = "pc"
     @State private var newConversion = ""
     @State private var unitCategory = "Count"
+    @State private var chip = "All"
+    @State private var mergedOptions: [OperatingLovOption]? = nil
 
     private let fieldBg = Color(red: 0.09, green: 0.11, blue: 0.15)
     private let sheetBg = Color(red: 0.06, green: 0.07, blue: 0.12)
     private let muted = Color.white.opacity(0.55)
 
+    private var effectiveOptions: [OperatingLovOption] {
+        mergedOptions ?? options
+    }
+
+    private var categories: [String] {
+        let extras = effectiveOptions.compactMap { $0.category?.nilIfBlank }
+        return ["All"] + Array(Set(extras)).sorted()
+    }
+
     private var filtered: [OperatingLovOption] {
-        filterOperatingLovOptions(query: query, kind: kind, options: options)
+        let base = filterOperatingLovOptions(query: query, kind: kind, options: effectiveOptions)
+        let scoped = base.isEmpty ? effectiveOptions : base
+        guard chip != "All" else { return scoped }
+        return scoped.filter { ($0.category ?? "All").caseInsensitiveCompare(chip) == .orderedSame }
     }
 
     private var exactMatch: OperatingLovOption? {
@@ -193,17 +339,41 @@ struct SearchableOperatingLovSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    TextField(
-                        "",
-                        text: $query,
-                        prompt: Text("Search \(title.lowercased())").foregroundStyle(muted)
-                    )
-                    .textFieldStyle(.plain)
-                    .foregroundStyle(.white)
+                    HStack {
+                        TextField(
+                            "",
+                            text: $query,
+                            prompt: Text(OperatingLovKind.searchHint(for: kind)).foregroundStyle(muted)
+                        )
+                        .textFieldStyle(.plain)
+                        .foregroundStyle(.white)
+                        Text("Filter")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(accent)
+                    }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)
                     .background(fieldBg)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(categories, id: \.self) { cat in
+                                Button {
+                                    chip = cat
+                                } label: {
+                                    Text(cat)
+                                        .font(.system(size: 13, weight: .semibold))
+                                        .foregroundStyle(chip == cat ? Color.black : Color.white.opacity(0.9))
+                                        .padding(.horizontal, 14)
+                                        .padding(.vertical, 8)
+                                        .background(chip == cat ? accent : fieldBg)
+                                        .clipShape(Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
 
                     if filtered.isEmpty {
                         Text("No matching \(title.lowercased())")
@@ -219,21 +389,41 @@ struct SearchableOperatingLovSheet: View {
                     } else {
                         LazyVStack(spacing: 8) {
                             ForEach(filtered) { option in
+                                let selected = selectedId == option.id
+                                    || (selectedId?.caseInsensitiveCompare(option.name) == .orderedSame)
                                 Button {
                                     onSelect(option)
                                     onDismiss()
                                 } label: {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(option.name)
-                                            .font(.system(size: 15, weight: .semibold))
-                                            .foregroundStyle(.white)
-                                        if let subtitle = option.subtitle, !subtitle.isEmpty {
-                                            Text(subtitle)
-                                                .font(.system(size: 12))
-                                                .foregroundStyle(muted)
+                                    HStack(alignment: .center, spacing: 8) {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(option.name)
+                                                .font(.system(size: 15, weight: .semibold))
+                                                .foregroundStyle(.white)
+                                            if let subtitle = option.subtitle, !subtitle.isEmpty {
+                                                Text(subtitle)
+                                                    .font(.system(size: 12))
+                                                    .foregroundStyle(muted)
+                                            }
                                         }
+                                        Spacer(minLength: 8)
+                                        if let trail = option.detailAmount, !trail.isEmpty {
+                                            Text(trail)
+                                                .font(.system(size: 13, weight: .medium))
+                                                .foregroundStyle(.white.opacity(0.85))
+                                        }
+                                        Text(selected ? "Selected" : "Select")
+                                            .font(.system(size: 13, weight: .semibold))
+                                            .foregroundStyle(selected ? Color.black : Color.white.opacity(0.9))
+                                            .padding(.horizontal, 12)
+                                            .padding(.vertical, 8)
+                                            .background(selected ? accent : sheetBg)
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 10)
+                                                    .stroke(selected ? accent : Color.white.opacity(0.12), lineWidth: 1)
+                                            )
+                                            .clipShape(RoundedRectangle(cornerRadius: 10))
                                     }
-                                    .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding(12)
                                     .background(fieldBg)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -243,7 +433,9 @@ struct SearchableOperatingLovSheet: View {
                         }
                     }
 
-                    if canAdd, !adding, !filtered.isEmpty {
+                    footerBar
+
+                    if canAdd, !adding, !filtered.isEmpty, OperatingLovKind.footerLeft(for: kind).isEmpty {
                         addButton
                     }
 
@@ -265,6 +457,51 @@ struct SearchableOperatingLovSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .task(id: "\(kind)-\(companyId ?? "")-\(momentId ?? "")-\(options.count)") {
+            guard productPicker,
+                  let companyId,
+                  !companyId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            else {
+                mergedOptions = nil
+                return
+            }
+            do {
+                let list = try await APIClient.shared.listOperatingMasters(
+                    companyId: companyId,
+                    momentId: momentId
+                )
+                mergedOptions = mergeProductLovCommercial(options: options, tableMasters: list.items)
+            } catch {
+                mergedOptions = nil
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var footerBar: some View {
+        let left = OperatingLovKind.footerLeft(for: kind)
+        let right = OperatingLovKind.footerRight(for: kind)
+        if !adding, !left.isEmpty || !right.isEmpty {
+            HStack {
+                Text(left.isEmpty ? right : left)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(canAdd && (left.hasPrefix("+") || right.hasPrefix("+")) ? accent : muted)
+                Spacer()
+                if !right.isEmpty, right != left {
+                    Text(right)
+                        .font(.system(size: 12))
+                        .foregroundStyle(muted)
+                }
+            }
+            .padding(12)
+            .background(fieldBg)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .onTapGesture {
+                guard canAdd, left.hasPrefix("+") || right.hasPrefix("+") else { return }
+                newName = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                adding = true
+            }
+        }
     }
 
     private var addButton: some View {

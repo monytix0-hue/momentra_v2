@@ -41,7 +41,14 @@ data class MtoToastSpec(
     val accent: Color,
     /** Optional navigation hint for the CTA — hubs can react without coupling to toast UI. */
     val action: MtoToastAction = MtoToastAction.Dismiss,
+    /** [OperatingToastStyle.HubSaved] renders the DST `34:16855` hub card; default keeps the MTO panel. */
+    val style: OperatingToastStyle = OperatingToastStyle.Panel,
 )
+
+enum class OperatingToastStyle {
+    Panel,
+    HubSaved,
+}
 
 enum class MtoToastAction {
     Dismiss,

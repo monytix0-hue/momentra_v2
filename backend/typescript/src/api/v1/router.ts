@@ -8,6 +8,7 @@ import { getPool, withTransaction, withUserConnection } from '../../platform/dat
 import { currentRequestUserId } from '../../platform/request-context/store';
 import { runCommand } from '../../platform/transaction/run-command';
 import { AppError, ErrorCode, commandEnvelope, projectionEnvelope } from '../../platform/errors/errors';
+import { formatZodError } from '../../platform/errors/zod-message';
 import { authMiddleware, requireIdempotencyKey } from '../middleware/auth';
 import { rateLimitMiddleware } from '../../platform/rate-limit/interface';
 import { toProjectionHints } from '../../platform/projections/hints';
@@ -107,7 +108,7 @@ function stripNulls(value: unknown): unknown {
 function parseBody<T>(schema: z.ZodSchema<T>, body: unknown): T {
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
-    throw new AppError(ErrorCode.VALIDATION_FAILED, parsed.error.message, 400);
+    throw new AppError(ErrorCode.VALIDATION_FAILED, formatZodError(parsed.error), 400);
   }
   return parsed.data;
 }
@@ -1637,7 +1638,8 @@ v1Router.get('/business/moments/:momentId/widgets/:widgetId/sources', async (req
         client,
         ctx,
         param(req.params.momentId),
-        param(req.params.widgetId)
+        param(req.params.widgetId),
+        operatingService.parseOperatingProjectionQuery(req.query as Record<string, unknown>)
       )
     );
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
@@ -1989,8 +1991,7 @@ v1Router.get(
   async (req, res, next) => {
     try {
       const ctx = req.requestContext!;
-      const kindRaw = String(req.query.kind ?? 'INVOICE').toUpperCase();
-      const kind = kindRaw === 'CHALLAN' ? 'CHALLAN' : 'INVOICE';
+      const kind = operatingService.parseOperatingDocumentKind(String(req.query.kind ?? 'INVOICE'));
       const data = await withDb((client) =>
         operatingService.getOperatingDocument(
           client,

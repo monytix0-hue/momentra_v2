@@ -17,9 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import com.example.momentra.R
 import com.example.momentra.data.api.OperatingProjectionDto
 import com.example.momentra.ui.shell.business.shared.BusinessMomentFamilyConfig
@@ -27,6 +27,13 @@ import com.example.momentra.ui.shell.business.shared.OperatingCaptureDraft
 import com.example.momentra.ui.shell.business.shared.OperatingCaptureSheet
 import com.example.momentra.ui.shell.business.shared.OperatingChromeState
 import com.example.momentra.ui.shell.business.shared.OperatingSheetScrim
+import com.example.momentra.ui.shell.business.shared.OperatingQaController
+import com.example.momentra.ui.shell.business.shared.OperatingQaOverlay
+import com.example.momentra.ui.shell.business.shared.OperatingQaState
+import com.example.momentra.ui.shell.business.shared.OperatingQaStates
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import com.example.momentra.ui.theme.PlusJakartaSans
 
 data class DistributionEventDraft(
@@ -64,36 +71,34 @@ data class DistributionEventDraft(
     val masterDeliveryState: String? = null,
     val masterGstin: String? = null,
     val lines: List<com.example.momentra.data.api.OperatingLineBody>? = null,
+    /** Draft-scoped Idempotency-Key: reused across retries so a timeout cannot double-post. */
+    val idempotencyKey: String? = null,
 )
 
 private enum class DistributionSheet(
     val title: String,
     val eventType: String,
-    val needsAmount: Boolean,
-    val needsChannel: Boolean,
-    val needsParty: Boolean,
-    val paymentStatus: String?,
 ) {
-    SALE("Record Sale", "SALE", true, true, false, null),
-    PURCHASE("Record Purchase", "PURCHASE", true, false, true, null),
-    SPEND("Record Expense", "SPEND", true, false, false, null),
-    PAYMENT("Record Payment", "PAYMENT", true, false, true, "PENDING"),
-    COLLECTION("Money collection", "COLLECTION", true, true, false, "PENDING"),
-    BUDGET("Revise Budget", "BUDGET", true, false, false, null),
-    UPDATE("Post Update", "UPDATE", false, false, false, null),
-    ISSUE("Report Issue", "ISSUE", false, false, false, null),
-    STOCK("Stock / Availability Update", "STOCK", false, false, false, null),
-    ORDER("Order / Dispatch Update", "ORDER", false, false, false, null),
-    SHIPMENT("Delivery Update", "SHIPMENT", false, false, false, null),
-    RETURN("Return / Credit Note", "RETURN", true, false, false, null),
-    REIMBURSE("Record Reimbursement", "PAYMENT", true, false, true, "PENDING"),
-    PERSON("Add or invite person", "UPDATE", false, false, true, null),
-    ROLE("Add or invite person", "UPDATE", false, false, true, null),
-    INVITE("Add or invite person", "UPDATE", false, false, true, null),
-    SUPPLIER("Add Principal / Supplier", "UPDATE", false, false, true, null),
-    HOLD("Hold / release order", "ORDER", false, false, false, null),
-    TRANSFER("Transfer stock", "STOCK", false, false, false, null),
-    REPRINT("Reprint invoice / challan", "SALE", false, false, false, null),
+    SALE("Record Sale", "SALE"),
+    PURCHASE("Record Purchase", "PURCHASE"),
+    SPEND("Record Expense", "SPEND"),
+    PAYMENT("Record Payment", "PAYMENT"),
+    COLLECTION("Money collection", "COLLECTION"),
+    BUDGET("Revise Budget", "BUDGET"),
+    UPDATE("Post Update", "UPDATE"),
+    ISSUE("Report Issue", "ISSUE"),
+    STOCK("Stock / Availability Update", "STOCK"),
+    ORDER("Order / Dispatch Update", "ORDER"),
+    SHIPMENT("Delivery Update", "SHIPMENT"),
+    RETURN("Return / Credit Note", "RETURN"),
+    REIMBURSE("Record Reimbursement", "PAYMENT"),
+    PERSON("Add or invite person", "UPDATE"),
+    ROLE("Add or invite person", "UPDATE"),
+    INVITE("Add or invite person", "UPDATE"),
+    SUPPLIER("Add Principal / Supplier", "UPDATE"),
+    HOLD("Hold / release order", "ORDER"),
+    TRANSFER("Transfer stock", "STOCK"),
+    REPRINT("Reprint invoice / challan", "SALE"),
 }
 
 @Composable
@@ -107,14 +112,13 @@ fun DistributionQuickAddHub(
     var sheet by remember { mutableStateOf<DistributionSheet?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var approvalOpen by remember { mutableStateOf(false) }
+    val qa = remember { OperatingQaController() }
+    val hubScope = rememberCoroutineScope()
     val theme = remember {
         com.example.momentra.ui.shell.business.shared.OperatingV12Theme.distributionForScreen(
             com.example.momentra.ui.shell.business.shared.OperatingTab.QUICK_ADD,
         )
     }
-    val role = model.role.orEmpty()
-    val approver = role == "APPROVER" || role == "OWNER_ADMIN"
-
     fun resolveSheet(code: String): DistributionSheet? {
         val hint = code.uppercase()
         return DistributionSheet.entries.firstOrNull { it.captureMode == hint || it.name == hint }
@@ -133,20 +137,29 @@ fun DistributionQuickAddHub(
                 "HOLD" -> DistributionSheet.HOLD
                 "TRANSFER" -> DistributionSheet.TRANSFER
                 "REPRINT" -> DistributionSheet.REPRINT
+                "APPROVAL", "REIMBURSE" -> null // handled via approvalOpen
                 else -> null
             }
     }
 
-    LaunchedEffect(momentId) {
-        val pending = momentId?.let { BusinessMomentFamilyConfig.consumePendingQuickAdd(it) }
-        if (!pending.isNullOrBlank()) {
-            sheet = resolveSheet(pending) ?: DistributionSheet.UPDATE
+    fun openFromCode(code: String) {
+        if (code.equals("APPROVAL", ignoreCase = true) || code.equals("REIMBURSE", ignoreCase = true)) {
+            approvalOpen = true
+        } else {
+            qa.reset()
+            sheet = resolveSheet(code) ?: DistributionSheet.UPDATE
         }
     }
+
+    LaunchedEffect(momentId) {
+        val pending = momentId?.let { BusinessMomentFamilyConfig.consumePendingQuickAdd(it) }
+        if (!pending.isNullOrBlank()) openFromCode(pending)
+    }
     LaunchedEffect(OperatingChromeState.quickAddHint) {
-        val hint = OperatingChromeState.quickAddHint?.uppercase() ?: return@LaunchedEffect
+        val hint = OperatingChromeState.quickAddHint ?: return@LaunchedEffect
         OperatingChromeState.quickAddHint = null
-        sheet = resolveSheet(hint)
+        // Replace open capture (Sale → Return); never assign null on a miss.
+        openFromCode(hint)
     }
     Box(Modifier.fillMaxSize()) {
         Column(
@@ -159,10 +172,7 @@ fun DistributionQuickAddHub(
             com.example.momentra.ui.shell.business.shared.OperatingV12HubScreen(
                 model = model,
                 theme = theme,
-                onCapture = { code ->
-                    sheet = DistributionSheet.entries.firstOrNull { it.captureMode == code || it.eventType == code }
-                        ?: DistributionSheet.UPDATE
-                },
+                onCapture = { code -> openFromCode(code) },
                 onOpenMasters = { tabName -> OperatingChromeState.mastersOpen = tabName },
             )
             if (error != null) {
@@ -170,12 +180,10 @@ fun DistributionQuickAddHub(
             }
             Text(
                 "Review approvals",
-                color = if (approver) DistAccent else DistSecondary,
+                color = DistAccent,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .clickable(enabled = approver) { approvalOpen = true }
-                    .padding(vertical = 4.dp),
+                modifier = Modifier.clickable { approvalOpen = true }.padding(vertical = 4.dp),
             )
         }
         val createMaster: suspend (String, String, String?, String?) -> Unit = { kind, name, unit, conversion ->
@@ -195,9 +203,38 @@ fun DistributionQuickAddHub(
                 ),
             )
         }
+
+        suspend fun submitDraft(draft: DistributionEventDraft, dismiss: () -> Unit) {
+            // DST/TRD QA (`71:17930`): Saving card; "Back to hub" lets the save finish in the
+            // background and the Saved toast (`34:16855`) lands on the hub.
+            qa.overlay = OperatingQaState.Saving
+            qa.backgrounded = false
+            val job = hubScope.async { runCatching { onRecord(draft) } }
+            hubScope.launch {
+                val result = job.await()
+                result
+                    .onSuccess {
+                        val stillOpen = !qa.backgrounded
+                        qa.reset()
+                        error = null
+                        if (stillOpen) dismiss()
+                        OperatingQaStates.showSaved(DistBrand)
+                    }
+                    .onFailure {
+                        if (qa.backgrounded) {
+                            qa.reset()
+                            error = it.message ?: "Could not save"
+                        } else {
+                            qa.overlay = OperatingQaStates.stateForFailure(it.message)
+                        }
+                    }
+            }
+            job.await().getOrThrow()
+        }
+
         val open = sheet
         if (open != null) {
-            OperatingSheetScrim(onDismiss = { sheet = null }, accent = DistBrand, expandFully = true) {
+            OperatingSheetScrim(onDismiss = { qa.requestDismiss { sheet = null } }, accent = DistBrand, surface = DistQaSheet, border = Color.White.copy(alpha = 0.08f), expandFully = true) {
                 OperatingCaptureSheet(
                     title = open.title,
                     icon = open.hubIcon,
@@ -210,18 +247,19 @@ fun DistributionQuickAddHub(
                         else -> "Channel"
                     },
                     variant = "distribution",
-                    onDismiss = { sheet = null },
+                    onDismiss = { qa.requestDismiss { sheet = null } },
                     onSubmit = { draft ->
-                        onRecord(draft.toDistribution())
-                        sheet = null
+                        submitDraft(draft.toDistribution()) { sheet = null }
                     },
                     onDecide = onDecide,
                     onCreateMaster = if ("UPDATE" in allowed) createMaster else null,
+                    onDirtyChange = { qa.dirty = it },
+                    onValidationFailed = { qa.overlay = OperatingQaState.Validation },
                 )
             }
         }
         if (approvalOpen) {
-            OperatingSheetScrim(onDismiss = { approvalOpen = false }, accent = DistBrand, expandFully = true) {
+            OperatingSheetScrim(onDismiss = { approvalOpen = false }, accent = DistBrand, surface = DistQaSheet, border = Color.White.copy(alpha = 0.08f), expandFully = true) {
                 OperatingCaptureSheet(
                     title = "Review Approval",
                     icon = R.drawable.qa_shield,
@@ -230,33 +268,47 @@ fun DistributionQuickAddHub(
                     model = model,
                     variant = "distribution",
                     onDismiss = { approvalOpen = false },
-                    onSubmit = {},
+                    onSubmit = { draft ->
+                        submitDraft(draft.toDistribution()) { approvalOpen = false }
+                    },
                     onDecide = onDecide,
                 )
             }
+        }
+
+        qa.overlay?.let { state ->
+            OperatingQaOverlay(
+                state = state,
+                onSecondary = { qa.onSecondary() },
+                onPrimary = {
+                    qa.onPrimary {
+                        sheet = null
+                        approvalOpen = false
+                    }
+                },
+            )
         }
     }
 }
 
 private val DistributionSheet.hubIcon: Int
     get() = when (this) {
-        DistributionSheet.SALE, DistributionSheet.SPEND -> R.drawable.qa_receipt
+        DistributionSheet.SALE -> R.drawable.qa_receipt
         DistributionSheet.PURCHASE -> R.drawable.qa_wallet
         DistributionSheet.PAYMENT, DistributionSheet.REIMBURSE -> R.drawable.qa_credit_card
-        DistributionSheet.COLLECTION -> R.drawable.qa_arrow_left_right
-        DistributionSheet.BUDGET -> R.drawable.qa_budget
+        DistributionSheet.COLLECTION, DistributionSheet.RETURN -> R.drawable.qa_arrow_left_right
+        DistributionSheet.SPEND, DistributionSheet.BUDGET -> R.drawable.qa_budget
         DistributionSheet.UPDATE -> R.drawable.qa_message
         DistributionSheet.ISSUE -> R.drawable.qa_alert
         DistributionSheet.STOCK -> R.drawable.qa_package
-        DistributionSheet.ORDER -> R.drawable.qa_truck
-        DistributionSheet.SHIPMENT -> R.drawable.qa_package
-        DistributionSheet.RETURN -> R.drawable.qa_arrow_left_right
+        DistributionSheet.ORDER -> R.drawable.qa_clipboard
+        DistributionSheet.SHIPMENT -> R.drawable.qa_shipment
         DistributionSheet.PERSON -> R.drawable.qa_user_plus
         DistributionSheet.ROLE -> R.drawable.qa_users
         DistributionSheet.INVITE -> R.drawable.qa_qr
         DistributionSheet.SUPPLIER -> R.drawable.qa_network
         DistributionSheet.HOLD -> R.drawable.qa_shield
-        DistributionSheet.TRANSFER -> R.drawable.qa_truck
+        DistributionSheet.TRANSFER -> R.drawable.qa_shipment
         DistributionSheet.REPRINT -> R.drawable.qa_receipt
     }
 
@@ -284,7 +336,7 @@ private val DistributionSheet.captureMode: String
         DistributionSheet.REPRINT -> "REPRINT"
     }
 
-private fun OperatingCaptureDraft.toDistribution() = DistributionEventDraft(
+internal fun OperatingCaptureDraft.toDistribution() = DistributionEventDraft(
     eventType = eventType,
     title = title,
     amount = amount,
@@ -319,4 +371,5 @@ private fun OperatingCaptureDraft.toDistribution() = DistributionEventDraft(
     masterDeliveryState = masterDeliveryState,
     masterGstin = masterGstin,
     lines = lines,
+    idempotencyKey = idempotencyKey,
 )

@@ -48,6 +48,16 @@ data class OperatingLovOption(
     val subtitle: String? = null,
     val conversionToBase: String? = null,
     val detailAmount: String? = null,
+    /** Chip category for DST-PICKER filter row (defaults to All). */
+    val category: String? = null,
+    /** Commercial fields for product LOV prefill (sale ← sell/mrp, purchase ← buy). */
+    val sellPrice: String? = null,
+    val purchasePrice: String? = null,
+    val mrp: String? = null,
+    val hsn: String? = null,
+    val gstRate: String? = null,
+    val salePriceIncludesGst: String? = null,
+    val purchasePriceIncludesGst: String? = null,
 )
 
 object OperatingSeedUoms {
@@ -129,6 +139,10 @@ fun SearchableOperatingLovSheet(
     accent: Color = Color(0xFF6DDCFF),
     unitChoices: List<OperatingLovOption> = emptyList(),
     pageSize: Int? = null,
+    selectedId: String? = null,
+    searchHint: String? = null,
+    footerLeft: String? = null,
+    footerRight: String? = null,
     onSelect: (OperatingLovOption) -> Unit,
     /** name, base unit, optional conversionToBase */
     onAdd: ((String, String?, String?) -> Unit)? = null,
@@ -140,13 +154,24 @@ fun SearchableOperatingLovSheet(
     var newUnit by remember { mutableStateOf("pc") }
     var newConversion by remember { mutableStateOf("") }
     var unitCategory by remember { mutableStateOf("Count") }
+    var chip by remember { mutableStateOf("All") }
     var page by remember { mutableIntStateOf(1) }
-    LaunchedEffect(query) { page = 1 }
-    val filtered = remember(query, options, kind) {
+    LaunchedEffect(query, chip) { page = 1 }
+    val categories = remember(options) {
+        (listOf("All") + options.mapNotNull { it.category?.takeIf(String::isNotBlank) }).distinct()
+    }
+    val filtered = remember(query, options, kind, chip) {
         val q = query.trim().lowercase()
-        val base = options.filter { it.kind.equals(kind, ignoreCase = true) }
-        if (q.isEmpty()) base else base.filter {
-            it.name.lowercase().contains(q) || (it.subtitle?.lowercase()?.contains(q) == true)
+        val exact = options.filter { it.kind.equals(kind, ignoreCase = true) }
+        // Builders usually stamp the picker kind; fall back to the full list when already scoped.
+        val base = if (exact.isNotEmpty()) exact else options
+        val byChip = if (chip == "All") base else base.filter {
+            it.category.equals(chip, ignoreCase = true)
+        }
+        if (q.isEmpty()) byChip else byChip.filter {
+            it.name.lowercase().contains(q) ||
+                (it.subtitle?.lowercase()?.contains(q) == true) ||
+                (it.detailAmount?.lowercase()?.contains(q) == true)
         }
     }
     val exactMatch = remember(query, filtered) {
@@ -154,6 +179,9 @@ fun SearchableOperatingLovSheet(
         if (q.isEmpty()) null else filtered.firstOrNull { it.name.equals(q, ignoreCase = true) }
     }
     val visible = if (pageSize == null || pageSize <= 0) filtered else filtered.take(page * pageSize)
+    val hint = searchHint ?: OperatingLovKind.searchHint(kind)
+    val leftFooter = footerLeft ?: OperatingLovKind.footerLeft(kind)
+    val rightFooter = footerRight ?: OperatingLovKind.footerRight(kind)
 
     // In-sheet Dialog overlay (matches Group's TripSheetFormComponents / MemoryMedia picker).
     // Previously this was a second ModalBottomSheet stacked on the capture sheet, which added a
@@ -189,30 +217,75 @@ fun SearchableOperatingLovSheet(
                 )
                 Box(
                     modifier = Modifier
-                        .size(28.dp)
+                        .size(32.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(BusinessSheetTokens.field)
                         .clickable(onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("×", color = BusinessSheetTokens.muted, fontFamily = PlusJakartaSans, fontSize = 16.sp)
+                    Text("✕", color = BusinessSheetTokens.muted, fontFamily = PlusJakartaSans, fontSize = 14.sp)
                 }
             }
-            OutlinedTextField(
-                value = query,
-                onValueChange = { query = it },
-                modifier = Modifier.fillMaxWidth(),
-                textStyle = TextStyle(color = BusinessSheetTokens.text, fontFamily = PlusJakartaSans, fontSize = 14.sp),
-                placeholder = {
-                    Text(
-                        "Search ${title.lowercase()}",
-                        color = BusinessSheetTokens.muted,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 14.sp,
-                    )
-                },
-                singleLine = true,
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(BusinessSheetTokens.field, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.weight(1f),
+                    textStyle = TextStyle(color = BusinessSheetTokens.text, fontFamily = PlusJakartaSans, fontSize = 14.sp),
+                    placeholder = {
+                        Text(hint, color = BusinessSheetTokens.muted, fontFamily = PlusJakartaSans, fontSize = 14.sp)
+                    },
+                    singleLine = true,
+                )
+                Text(
+                    "Filter",
+                    color = accent,
+                    fontFamily = PlusJakartaSans,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(start = 8.dp),
+                )
+            }
+            if (categories.size > 1) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                ) {
+                    categories.forEach { cat ->
+                        val on = chip == cat
+                        Text(
+                            cat,
+                            color = if (on) BusinessSheetTokens.bg else BusinessSheetTokens.text,
+                            fontFamily = PlusJakartaSans,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.sp,
+                            modifier = Modifier
+                                .background(if (on) accent else BusinessSheetTokens.field, RoundedCornerShape(999.dp))
+                                .clickable { chip = cat }
+                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                        )
+                    }
+                }
+            } else {
+                Text(
+                    "All",
+                    color = BusinessSheetTokens.bg,
+                    fontFamily = PlusJakartaSans,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    modifier = Modifier
+                        .background(accent, RoundedCornerShape(999.dp))
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+            }
             if (filtered.isEmpty()) {
                 Text(
                     "No matching ${title.lowercase()}",
@@ -230,11 +303,12 @@ fun SearchableOperatingLovSheet(
                 }
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    itemsIndexed(visible, key = { index, _ -> index }) { _, option ->
-                        Column(
+                    itemsIndexed(visible, key = { index, opt -> "${opt.id}-$index" }) { _, option ->
+                        val selected = selectedId != null && (option.id == selectedId || option.name.equals(selectedId, true))
+                        Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(BusinessSheetTokens.field, RoundedCornerShape(12.dp))
@@ -242,18 +316,58 @@ fun SearchableOperatingLovSheet(
                                     onSelect(option)
                                     onDismiss()
                                 }
-                                .padding(12.dp),
+                                .padding(horizontal = 12.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    option.name,
+                                    color = BusinessSheetTokens.text,
+                                    fontFamily = PlusJakartaSans,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 15.sp,
+                                )
+                                option.subtitle?.takeIf { it.isNotBlank() }?.let {
+                                    Text(it, color = BusinessSheetTokens.muted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+                                }
+                            }
+                            option.detailAmount?.takeIf { it.isNotBlank() && !it.equals("Default", true) }?.let { trail ->
+                                Text(
+                                    trail,
+                                    color = BusinessSheetTokens.text,
+                                    fontFamily = PlusJakartaSans,
+                                    fontWeight = FontWeight.Medium,
+                                    fontSize = 14.sp,
+                                    modifier = Modifier.padding(horizontal = 8.dp),
+                                )
+                            }
+                            if (option.detailAmount.equals("Default", true)) {
+                                Text(
+                                    "Default",
+                                    color = BusinessSheetTokens.muted,
+                                    fontFamily = PlusJakartaSans,
+                                    fontSize = 13.sp,
+                                    modifier = Modifier.padding(horizontal = 8.dp),
+                                )
+                            }
                             Text(
-                                option.name,
-                                color = BusinessSheetTokens.text,
+                                if (selected) "Selected" else "Select",
+                                color = if (selected) BusinessSheetTokens.bg else BusinessSheetTokens.text,
                                 fontFamily = PlusJakartaSans,
                                 fontWeight = FontWeight.SemiBold,
-                                fontSize = 15.sp,
+                                fontSize = 13.sp,
+                                modifier = Modifier
+                                    .background(
+                                        if (selected) accent else BusinessSheetTokens.bg,
+                                        RoundedCornerShape(10.dp),
+                                    )
+                                    .border(
+                                        1.dp,
+                                        if (selected) accent else BusinessSheetTokens.border,
+                                        RoundedCornerShape(10.dp),
+                                    )
+                                    .padding(horizontal = 12.dp, vertical = 8.dp),
                             )
-                            option.subtitle?.takeIf { it.isNotBlank() }?.let {
-                                Text(it, color = BusinessSheetTokens.muted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
-                            }
                         }
                     }
                     if (visible.size < filtered.size) {
@@ -265,7 +379,37 @@ fun SearchableOperatingLovSheet(
                     }
                 }
             }
-            if (canAdd && !adding) {
+            if ((leftFooter.isNotBlank() || rightFooter.isNotBlank()) && !adding) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(BusinessSheetTokens.field, RoundedCornerShape(12.dp))
+                        .clickable(enabled = canAdd && rightFooter.startsWith("+")) {
+                            newName = query
+                            adding = true
+                        }
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        if (canAdd && leftFooter.startsWith("+")) leftFooter else leftFooter.ifBlank { rightFooter },
+                        color = if (canAdd && (leftFooter.startsWith("+") || rightFooter.startsWith("+"))) accent else BusinessSheetTokens.muted,
+                        fontFamily = PlusJakartaSans,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 13.sp,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (rightFooter.isNotBlank() && rightFooter != leftFooter) {
+                        Text(
+                            rightFooter,
+                            color = BusinessSheetTokens.muted,
+                            fontFamily = PlusJakartaSans,
+                            fontSize = 12.sp,
+                        )
+                    }
+                }
+            }
+            if (canAdd && !adding && leftFooter.isBlank() && !rightFooter.startsWith("+")) {
                 TextButton(onClick = {
                     newName = query
                     adding = true

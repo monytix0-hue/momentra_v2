@@ -135,7 +135,7 @@ enum TradingQuickAddCopy {
         case "STOCK":
             let qty = (quantity?.isEmpty == false ? quantity : amountRaw) ?? "—"
             let u = (unit?.isEmpty == false ? unit : nil) ?? "pc"
-            return "Prior — → \(qty ?? "—") → result \(u)"
+            return "Prior — → \(qty) → result \(u)"
         case "RETURN":
             let qty = (quantity?.isEmpty == false ? quantity : nil) ?? "0"
             return "Credit \(shown) · +\(qty) pc to stock"

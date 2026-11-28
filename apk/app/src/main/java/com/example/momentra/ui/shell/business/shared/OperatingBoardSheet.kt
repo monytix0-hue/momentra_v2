@@ -121,16 +121,16 @@ object OperatingSheetChrome {
             // MFG Life · Production Operations — dedicated Production view-all.
             "production" -> "2549:30941"
             // Retail-family / marketing board codes with no DST frame — nearest native View-all.
-            "sales" -> "2513:30297" // RTL Life · Sales & Orders
+            "sales" -> "5:82359" // RTL Life · Sales & Orders (Harbor Mart)
             "services" -> "2538:30740" // SVC Life · Bookings & Charges
             "appointments" -> "2538:30740"
             "channels" -> "2574:29995" // MKT Moments · Channels & Network
-            "customers" -> "2513:30041" // RTL Moments · Business Network
+            "customers" -> "5:82091" // RTL Moments · Business Network (Harbor Mart)
             "M1" -> "2574:29810" // MKT Moments · Campaign / Moment
             "M2" -> "2574:29906" // MKT Moments · People
             "M3" -> "2574:29995"
             "L5" -> "2574:30453" // MKT Life · People Today
-            "ME3" -> "2513:30751" // RTL Memory · People & Activity
+            "ME3" -> "5:82846" // RTL Memory · People & Activity (Harbor Mart)
             else -> ""
         }
     }
@@ -161,38 +161,41 @@ object OperatingSheetChrome {
                 "ME4" -> "5:22063"
                 else -> ""
             }
+            // Figma file rknfN9EikSCdqmqXogR29o — RTL-SHEET · View all · Harbor Mart
             key.contains("RETAIL") || key == "RTL" -> when (code) {
-                "TARGET_BUDGET" -> "2513:29334"
-                "ATTENTION" -> "2513:29426"
-                "PAYMENT_READINESS" -> "2513:29520"
-                "FINANCE" -> "2513:29601"
-                "ACTIVITY" -> "2513:29688"
-                "GST" -> "2513:29770"
-                "M1" -> "2513:29859"
-                "M2" -> "2513:29948"
-                "network", "customers", "M3" -> "2513:30041"
-                "M4" -> "2513:30126"
-                "L1" -> "2513:30217"
-                "sales", "L2" -> "2513:30297"
-                "L3" -> "2513:30394"
-                "L4", "stock" -> "2513:30481"
-                "ME1" -> "2513:30570"
-                "ME2" -> "2513:30665"
-                "ME3" -> "2513:30751"
-                "ME4" -> "2513:30830"
+                "TARGET_BUDGET" -> "5:81351"
+                "ATTENTION" -> "5:81450"
+                "PAYMENT_READINESS" -> "5:81537"
+                "FINANCE" -> "5:81617"
+                "ACTIVITY" -> "5:81710"
+                "GST" -> "5:81802"
+                "M1" -> "5:81897"
+                "M2" -> "5:82177"
+                "network", "customers", "M3" -> "5:82091"
+                "M4" -> "5:81997"
+                "L1" -> "5:82277"
+                "sales", "L2" -> "5:82359"
+                "L3" -> "5:82467"
+                "L4", "stock" -> "5:82560"
+                "ME1" -> "5:82661"
+                "ME2" -> "5:82754"
+                "ME3", "fulfilment" -> "5:82846"
+                "ME4" -> "5:82927"
                 else -> ""
             }
+            // Spice Route file rknfN9EikSCdqmqXogR29o — RST-SHEET · View all · …
             key.contains("RESTAURANT") || key.contains("FOOD") || key == "RST" -> when (code) {
-                "TARGET_BUDGET" -> "2482:29487"
-                "ATTENTION" -> "2482:29639"
-                "PAYMENT_READINESS" -> "2482:29795"
-                "FINANCE" -> "2482:29938"
-                "ACTIVITY" -> "2482:30085"
-                "GST" -> "2482:30227"
-                "M1" -> "2482:30376"
-                "M2" -> "2482:30525"
-                "network", "M3" -> "2482:30680"
-                "M4" -> "2482:30827"
+                "TARGET_BUDGET" -> "5:91345"
+                "ATTENTION" -> "5:91446"
+                "PAYMENT_READINESS" -> "5:91555"
+                "FINANCE" -> "5:91644"
+                "ACTIVITY" -> "5:91737"
+                "GST" -> "5:91831"
+                "M1" -> "5:91927"
+                "M2" -> "5:92028"
+                "network", "M3" -> "5:92135"
+                "M4" -> "5:92230"
+                // Life/Memory not in this Figma batch — keep prior native ids when present.
                 "L1" -> "2482:30978"
                 "sales", "L2" -> "2482:31120"
                 "L3" -> "2482:31277"
@@ -286,24 +289,25 @@ object OperatingSheetChrome {
                 "ME4" -> "2584:31048"
                 else -> ""
             }
+            // MKT Client (CLIENT_CAMPAIGN) view-all ×17 — file `rknfN9EikSCdqmqXogR29o`.
             key.contains("CAMPAIGN") || key.contains("MARKETING") || key == "MKT" || key == "CLIENT_CAMPAIGN" -> when (code) {
-                "TARGET_BUDGET" -> "2574:29365"
-                "ATTENTION" -> "2574:29464"
-                "PAYMENT_READINESS" -> "2574:29547"
-                "FINANCE" -> "2574:29627"
-                "ACTIVITY" -> "2574:29721"
-                "M1" -> "2574:29810"
-                "M2" -> "2574:29906"
-                "M3", "channels" -> "2574:29995"
-                "M4" -> "2574:30080"
-                "L1" -> "2574:30176"
-                "L2" -> "2574:30255"
-                "L3" -> "2574:30359"
-                "L5" -> "2574:30453"
-                "ME1" -> "2574:30547"
-                "ME2" -> "2574:30638"
-                "ME3" -> "2574:30731"
-                "ME4" -> "2574:30809"
+                "TARGET_BUDGET" -> "5:34152"
+                "ATTENTION" -> "5:34250"
+                "PAYMENT_READINESS" -> "5:34337"
+                "FINANCE" -> "5:34417"
+                "ACTIVITY" -> "5:34510"
+                "M1" -> "5:34603"
+                "M2" -> "5:34702"
+                "M3", "channels" -> "5:34796"
+                "M4" -> "5:34884"
+                "L1" -> "5:34971"
+                "L2" -> "5:35053"
+                "L3" -> "5:35160"
+                "L4", "L5" -> "5:35253"
+                "ME1" -> "5:35340"
+                "ME2" -> "5:35433"
+                "ME3" -> "5:35525"
+                "ME4" -> "5:35605"
                 else -> ""
             }
             else -> ""

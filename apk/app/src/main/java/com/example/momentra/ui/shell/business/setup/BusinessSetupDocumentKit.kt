@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -46,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -188,6 +190,10 @@ object BusinessSetupDocumentKit {
         selected: String,
         onSelect: (String) -> Unit,
         modifier: Modifier = Modifier,
+        /** Panel heading; marketing uses "Business Moment · … (fixed at creation)". */
+        title: String = "Kind of business",
+        /** Once the Moment exists its mode is fixed: other tiles are dimmed and inert. */
+        locked: Boolean = false,
     ) {
         Column(
             modifier = modifier
@@ -199,7 +205,7 @@ object BusinessSetupDocumentKit {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Kind of business",
+                text = title,
                 color = theme.hint,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -222,7 +228,8 @@ object BusinessSetupDocumentKit {
                                 color = if (isOn) theme.accent else theme.accent.copy(alpha = 0.22f),
                                 shape = RoundedCornerShape(10.dp),
                             )
-                            .clickable { onSelect(chip.typeCode) }
+                            .alpha(if (locked && !isOn) 0.45f else 1f)
+                            .clickable(enabled = !locked) { onSelect(chip.typeCode) }
                             .padding(horizontal = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
@@ -310,9 +317,14 @@ object BusinessSetupDocumentKit {
         helper: String = "",
         error: String? = null,
         forceUppercase: Boolean = false,
+        /** Figma trailing badge inside the input (Client only, Invoiced, Primary). */
+        badge: String? = null,
     ) {
         val showError = BusinessSetupFieldChrome.hasError(error)
         val focusManager = LocalFocusManager.current
+        val isAmount = BusinessSetupAmountFormatting.isAmountHelper(helper)
+        val shownValue = if (isAmount) BusinessSetupAmountFormatting.displayAmount(value) else value
+        val shownHelper = BusinessSetupAmountFormatting.visibleHelper(helper)
         Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(
                 text = label,
@@ -335,11 +347,11 @@ object BusinessSetupDocumentKit {
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
-                if (value.isEmpty()) {
+                if (shownValue.isEmpty()) {
                     Text(placeholder, color = theme.hint, fontSize = 15.sp, fontFamily = PlusJakartaSans)
                 }
                 BasicTextField(
-                    value = value,
+                    value = shownValue,
                     onValueChange = { raw ->
                         val next = when {
                             forceUppercase -> BusinessSetupDateFormatting.forceUppercaseInput(raw)
@@ -377,8 +389,13 @@ object BusinessSetupDocumentKit {
                         fontFamily = PlusJakartaSans,
                     ),
                     cursorBrush = SolidColor(theme.accent),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(end = if (badge.isNullOrBlank()) 0.dp else 96.dp),
                 )
+                if (!badge.isNullOrBlank()) {
+                    Box(modifier = Modifier.align(Alignment.CenterEnd)) {
+                        BusinessSetupClientCampaignViews.Badge(theme, badge)
+                    }
+                }
             }
             if (showError) {
                 Text(
@@ -388,15 +405,43 @@ object BusinessSetupDocumentKit {
                     fontWeight = FontWeight.Medium,
                     fontFamily = PlusJakartaSans,
                 )
-            } else if (helper.isNotBlank()) {
+            } else if (shownHelper.isNotBlank()) {
                 Text(
-                    text = helper,
+                    text = shownHelper,
                     color = theme.hint,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Normal,
                     fontFamily = PlusJakartaSans,
                 )
             }
+        }
+    }
+
+    /** Accent-tinted info card (Figma "Why" panel). */
+    @Composable
+    fun InfoNote(theme: BusinessSetupTheme, title: String, message: String) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(theme.accent.copy(alpha = 0.08f))
+                .border(1.dp, theme.accent.copy(alpha = 0.24f), RoundedCornerShape(12.dp))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = title,
+                color = theme.accent,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = PlusJakartaSans,
+            )
+            Text(
+                text = message,
+                color = theme.hint,
+                fontSize = 11.sp,
+                fontFamily = PlusJakartaSans,
+            )
         }
     }
 
@@ -771,6 +816,8 @@ object BusinessSetupDocumentKit {
         modifier: Modifier = Modifier,
         helper: String = "",
         error: String? = null,
+        /** Half-width Figma row: show `INR ₹` instead of the full option label. */
+        compact: Boolean = false,
     ) {
         val showError = BusinessSetupFieldChrome.hasError(error)
         var expanded by remember { mutableStateOf(false) }
@@ -801,7 +848,14 @@ object BusinessSetupDocumentKit {
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = shown.ifBlank { "Select currency" },
+                        text = if (shown.isBlank()) {
+                            "Select currency"
+                        } else if (compact) {
+                            BusinessSetupFieldRowPair.compactCurrency(shown)
+                        } else {
+                            shown
+                        },
+                        maxLines = 1,
                         color = if (shown.isBlank()) theme.hint else BusinessTokens.Colors.TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
@@ -1072,6 +1126,7 @@ object BusinessSetupDocumentKit {
                 modifier = Modifier
                     .padding(horizontal = 20.dp)
                     .padding(bottom = 12.dp)
+                    .navigationBarsPadding()
                     .fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {

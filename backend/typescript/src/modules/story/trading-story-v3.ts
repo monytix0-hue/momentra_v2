@@ -3,12 +3,14 @@
  * immutable save watermark. Metrics come only from computeTradingFacts (M01–M18).
  */
 
+import { storySalesLabel } from './profiles';
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import type { OperatingEventRow } from '../business/operating-catalog';
 import { computeTradingFacts, type TradingFactsBundle, type TradingMetricId } from '../business/trading-facts';
+import { parseMarketingFacts } from '../business/operating-marketing';
 
 export type StoryPeriodPreset =
   | 'THIS_WEEK'
@@ -19,9 +21,35 @@ export type StoryPeriodPreset =
   | 'SINCE_BEGINNING'
   | 'CUSTOM';
 
+/**
+ * Story mode. `marketing_own` = Marketing · Own Business Campaign (spend-led P1–P8 from
+ * `composeMarketingOwnStoryPages`); Trading / Distribution / Client keep their composers.
+ */
+export type StoryMode = 'trading' | 'distribution' | 'marketing_own' | 'manufacturing_standard' | 'manufacturing_mto' | 'retail' | 'restaurant' | 'consumer';
+
+/** Immutable save prefix — manufacturing modes never reuse trd-v3 or mko-v3. */
+export function storyWatermarkPrefix(mode: StoryMode): string {
+  if (mode === 'marketing_own') return 'mko-v3';
+  if (mode === 'manufacturing_standard') return 'mfgs-v3';
+  if (mode === 'manufacturing_mto') return 'mto-v3';
+  if (mode === 'retail') return 'rtl-v3';
+  if (mode === 'restaurant') return 'rst-v3';
+  if (mode === 'consumer') return 'svc-v3';
+  return 'trd-v3';
+}
+
+/** Restaurant Story periods follow Figma `5:93528` (no "Since beginning"). */
+export const RESTAURANT_FOOD_STORY_PERIODS: StoryPeriodPreset[] = ['THIS_WEEK', 'THIS_MONTH', 'LAST_MONTH', 'QUARTER', 'YEAR', 'CUSTOM'];
+
+/** Consumer Services Story periods (no "Since beginning"). */
+export const CONSUMER_SERVICE_STORY_PERIODS: StoryPeriodPreset[] = ['THIS_WEEK', 'THIS_MONTH', 'LAST_MONTH', 'QUARTER', 'YEAR', 'CUSTOM'];
+
+/** Story v3 Own periods follow Figma MKTO-STORY-CONFIG `5:42383` (no "Since beginning"). */
+export const MARKETING_OWN_STORY_PERIODS: StoryPeriodPreset[] = ['THIS_WEEK', 'THIS_MONTH', 'LAST_MONTH', 'QUARTER', 'YEAR', 'CUSTOM'];
+
 export interface StoryOptions {
   momentId: string;
-  mode: 'trading' | 'distribution';
+  mode: StoryMode;
   timezone: string;
   currency: string;
   allowedPeriods: StoryPeriodPreset[];
@@ -46,7 +74,18 @@ export interface StoryPageViewModel {
   narrative: string[];
   sourceRefs: string[];
   state: 'ready' | 'empty' | 'partial';
-  chart: null;
+  /** Optional page chart. Marketing Own P3 (budget), Standard P3 (target), MTO P3 (invoiced/confirmed). */
+  chart: StoryRingChart | null;
+}
+
+/** Ring chart (Marketing Own P3 budget used, Figma `5:42630`). `value` is 0–max or null when unavailable. */
+export interface StoryRingChart {
+  kind: 'RING';
+  value: number | null;
+  max: number;
+  unit: 'PERCENT';
+  label: string;
+  caption: string;
 }
 
 export interface StoryPreviewPayload {
@@ -54,7 +93,7 @@ export interface StoryPreviewPayload {
   jobId: string;
   status: 'ready' | 'failed' | 'conflict';
   momentId: string;
-  mode: 'trading' | 'distribution';
+  mode: StoryMode;
   period: { start: string; end: string; timezone: string; cutoff: string };
   currency: string;
   detail: 'SUMMARY' | 'DETAILED';
@@ -118,8 +157,12 @@ export function composeTradingStoryPages(args: {
   mode: 'trading' | 'distribution';
   includeGst: boolean;
   events: OperatingEventRow[];
+  /** Headline label for M03 — "Invoiced fees" for a Marketing client campaign (P1/P3). */
+  salesLabel?: string;
 }): StoryPageViewModel[] {
   const m = args.bundle.metrics;
+  const salesLabel = args.salesLabel ?? 'Net sales';
+  const salesLower = salesLabel.toLowerCase();
   const net = m.M03.value;
   const collections = m.M04.value;
   const ar = m.M05.value;
@@ -143,8 +186,8 @@ export function composeTradingStoryPages(args: {
           m.M12.value != null ? ` That is ${m.M12.value}% of the configured target.` : ''
         }`
     : net == null
-      ? 'No net sales to bridge in this period.'
-      : `Net sales reached ${fmt(net, args.bundle.currency)}.${
+      ? `No ${salesLower} to bridge in this period.`
+      : `${salesLabel} reached ${fmt(net, args.bundle.currency)}.${
           m.M12.value != null ? ` That is ${m.M12.value}% of the configured target.` : ''
         }`;
   const moneyNarrative = dist
@@ -176,7 +219,7 @@ export function composeTradingStoryPages(args: {
     page(
       'P1',
       'The Business Moment',
-      { metricId: 'M03', value: net, label: 'Net sales', unit: 'INR' },
+      { metricId: 'M03', value: net, label: salesLabel, unit: 'INR' },
       [
         { label: 'Sales', value: String(saleCount), metricId: 'M18' },
         { label: 'Activity', value: activity == null ? 'Not recorded' : String(activity), metricId: 'M18' },
@@ -185,7 +228,7 @@ export function composeTradingStoryPages(args: {
       [
         net == null
           ? `No recorded sales in this period${activity ? `; ${activity} verified operational events still count.` : '.'}`
-          : `During ${args.periodLabel}, ${args.businessName} recorded ${fmt(net, args.bundle.currency)} in net sales across ${saleCount} sales.`,
+          : `During ${args.periodLabel}, ${args.businessName} recorded ${fmt(net, args.bundle.currency)} in ${salesLower} across ${saleCount} sales.`,
       ],
       m.M03.sourceIds,
       p1State
@@ -223,7 +266,7 @@ export function composeTradingStoryPages(args: {
     page(
       'P3',
       'The Sales & Order Story',
-      { metricId: 'M03', value: net, label: 'Net sales', unit: 'INR' },
+      { metricId: 'M03', value: net, label: salesLabel, unit: 'INR' },
       [
         { label: 'Gross', value: fmt(m.M01.value, args.bundle.currency), metricId: 'M01' },
         { label: 'Credits', value: fmt(m.M02.value, args.bundle.currency), metricId: 'M02' },
@@ -342,11 +385,15 @@ async function loadMomentContext(
 ): Promise<{
   title: string;
   subtype: string;
-  mode: 'trading' | 'distribution';
+  mode: StoryMode;
   currency: string;
   timezone: string;
   events: OperatingEventRow[];
   gstAvailable: boolean;
+  /** Marketing Own only: setup budget seed (`prefs.monthlyBudget`). */
+  budgetSeed: number | null;
+  monthlyTarget: number | null;
+  targetMetric: string | null;
 }> {
   // Currency lives on business_system_setup.preferences — not business_moment_context.
   const moment = await client.query<{
@@ -372,15 +419,34 @@ async function loadMomentContext(
     throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Not a moment participant', 403);
   }
 
-  const subtype = (row.moment_type_code ?? '').toUpperCase();
-  const mode: 'trading' | 'distribution' =
-    subtype === 'DISTRIBUTION_DEALERSHIP' ? 'distribution' : 'trading';
-
   const setup = await client.query<{ preferences: unknown }>(
     `SELECT preferences FROM business.business_system_setup WHERE moment_id = $1 LIMIT 1`,
     [momentId]
   );
   const prefs = (setup.rows[0]?.preferences ?? {}) as Record<string, unknown>;
+  // Marketing Own is resolved from this Moment's own setup — never borrowed from another vertical.
+  const marketingOwn =
+    String(prefs.subtype ?? '').toUpperCase() === 'OWN_BUSINESS_CAMPAIGN' ||
+    (row.moment_type_code ?? '').toUpperCase() === 'OWN_BUSINESS_CAMPAIGN';
+  const prefsSubtype = String(prefs.subtype ?? '').toUpperCase();
+  const subtype = marketingOwn
+    ? 'OWN_BUSINESS_CAMPAIGN'
+    : prefsSubtype || (row.moment_type_code ?? '').toUpperCase();
+  const mode: StoryMode = marketingOwn
+    ? 'marketing_own'
+    : subtype === 'DISTRIBUTION_DEALERSHIP'
+      ? 'distribution'
+      : subtype === 'STANDARD_PRODUCTION'
+        ? 'manufacturing_standard'
+        : subtype === 'MADE_TO_ORDER'
+          ? 'manufacturing_mto'
+          : subtype === 'RETAIL_STORE'
+            ? 'retail'
+            : subtype === 'RESTAURANT_FOOD'
+              ? 'restaurant'
+              : subtype === 'CONSUMER_SERVICE'
+                ? 'consumer'
+                : 'trading';
   const currency = storyCurrencyCode(prefs.currency);
   const gstAvailable =
     String(prefs.gstTracking ?? '').toUpperCase() === 'YES' ||
@@ -439,6 +505,10 @@ async function loadMomentContext(
       dueAt: dueRaw == null ? null : String(dueRaw),
       contract,
       ledgerStatus: payload.ledgerStatus === 'SUPERSEDED' ? 'SUPERSEDED' : null,
+      // Marketing Own reads result / attribution / activity facts; other modes stay as before.
+      ...(marketingOwn
+        ? { marketing: parseMarketingFacts(payload, typeof payload.metric === 'string' ? payload.metric : null) }
+        : {}),
     };
   });
 
@@ -450,6 +520,9 @@ async function loadMomentContext(
     timezone: 'Asia/Kolkata',
     events,
     gstAvailable,
+    budgetSeed: marketingOwn && Number(prefs.monthlyBudget) > 0 ? Number(prefs.monthlyBudget) : null,
+    monthlyTarget: Number(prefs.monthlyTarget) > 0 ? Number(prefs.monthlyTarget) : null,
+    targetMetric: typeof prefs.targetMetric === 'string' ? String(prefs.targetMetric) : null,
   };
 }
 
@@ -471,15 +544,21 @@ export async function getTradingStoryOptions(
     mode: meta.mode,
     timezone: meta.timezone,
     currency: meta.currency,
-    allowedPeriods: [
-      'THIS_WEEK',
-      'THIS_MONTH',
-      'LAST_MONTH',
-      'QUARTER',
-      'YEAR',
-      'SINCE_BEGINNING',
-      'CUSTOM',
-    ],
+    allowedPeriods: meta.mode === 'marketing_own'
+      ? [...MARKETING_OWN_STORY_PERIODS]
+      : meta.mode === 'restaurant'
+        ? [...RESTAURANT_FOOD_STORY_PERIODS]
+        : meta.mode === 'consumer'
+          ? [...CONSUMER_SERVICE_STORY_PERIODS]
+        : [
+            'THIS_WEEK',
+            'THIS_MONTH',
+            'LAST_MONTH',
+            'QUARTER',
+            'YEAR',
+            'SINCE_BEGINNING',
+            'CUSTOM',
+          ],
     gstAvailable: meta.gstAvailable,
     permissions: { canGenerate: true, canExport: true, canShare: true },
   };
@@ -504,19 +583,84 @@ export async function startTradingStoryPreview(
     events: periodEvents,
     currency: meta.currency,
     asOf: cutoff,
-    mode: meta.mode,
+    mode: meta.mode === 'distribution' ? 'distribution' : 'trading',
     financeVisible: true,
   });
 
   const periodLabel = `${start} → ${end}`;
-  const pages = composeTradingStoryPages({
-    bundle,
+  const manufacturingArgs = {
+    events: meta.events.filter((e) => e.occurredAt.slice(0, 10) <= end),
     businessName: meta.title,
     periodLabel,
-    mode: meta.mode,
+    start,
+    end,
+    currency: meta.currency,
     includeGst: Boolean(body.includeGst) && meta.gstAvailable,
-    events: periodEvents,
-  });
+    monthlyTarget: meta.monthlyTarget,
+    targetMetric: meta.targetMetric,
+  };
+  const pages =
+    meta.mode === 'marketing_own'
+      ? // Own Business Campaign: its own spend-led composer, this Moment + period only.
+        (await import('./marketing-story-v3')).composeMarketingOwnStoryPages({
+          events: meta.events.filter((e) => e.occurredAt.slice(0, 10) <= end),
+          businessName: meta.title,
+          periodLabel,
+          start,
+          end,
+          currency: meta.currency,
+          includeGst: Boolean(body.includeGst) && meta.gstAvailable,
+          budgetSeed: meta.budgetSeed,
+        })
+      : meta.mode === 'manufacturing_standard'
+        ? (await import('./manufacturing-story-v3')).composeStandardProductionStoryPages(manufacturingArgs)
+        : meta.mode === 'manufacturing_mto'
+          ? (await import('./manufacturing-story-v3')).composeMadeToOrderStoryPages(manufacturingArgs)
+          : meta.mode === 'retail'
+            ? (await import('./retail-story-v3')).composeRetailStoreStoryPages({
+                events: meta.events.filter((e) => e.occurredAt.slice(0, 10) <= end),
+                businessName: meta.title,
+                periodLabel,
+                start,
+                end,
+                currency: meta.currency,
+                includeGst: Boolean(body.includeGst) && meta.gstAvailable,
+                monthlyTarget: meta.monthlyTarget,
+                targetMetric: meta.targetMetric,
+              })
+          : meta.mode === 'restaurant'
+            ? (await import('./restaurant-story-v3')).composeRestaurantFoodStoryPages({
+                events: meta.events.filter((e) => e.occurredAt.slice(0, 10) <= end),
+                businessName: meta.title,
+                periodLabel,
+                start,
+                end,
+                currency: meta.currency,
+                includeGst: Boolean(body.includeGst) && meta.gstAvailable,
+                monthlyTarget: meta.monthlyTarget,
+                targetMetric: meta.targetMetric,
+              })
+          : meta.mode === 'consumer'
+            ? (await import('./consumer-story-v3')).composeConsumerServiceStoryPages({
+                events: meta.events.filter((e) => e.occurredAt.slice(0, 10) <= end),
+                businessName: meta.title,
+                periodLabel,
+                start,
+                end,
+                currency: meta.currency,
+                includeGst: Boolean(body.includeGst) && meta.gstAvailable,
+                monthlyTarget: meta.monthlyTarget,
+                targetMetric: meta.targetMetric,
+              })
+          : composeTradingStoryPages({
+              bundle,
+              businessName: meta.title,
+              periodLabel,
+              mode: meta.mode === 'distribution' ? 'distribution' : 'trading',
+              includeGst: Boolean(body.includeGst) && meta.gstAvailable,
+              events: periodEvents,
+              salesLabel: storySalesLabel(meta.subtype),
+            });
 
   const previewId = randomUUID();
   const jobId = randomUUID();
@@ -575,7 +719,7 @@ export function saveTradingStoryPreview(previewId: string): {
   const version = prior.length + 1;
   const storyId = randomUUID();
   const savedAt = new Date().toISOString();
-  const watermark = `trd-v3:${preview.momentId}:${preview.period.cutoff}:v${version}`;
+  const watermark = `${storyWatermarkPrefix(preview.mode)}:${preview.momentId}:${preview.period.cutoff}:v${version}`;
   const saved: SavedStory = { storyId, version, preview, savedAt, watermark };
   prior.push(saved);
   savedByMoment.set(preview.momentId, prior);

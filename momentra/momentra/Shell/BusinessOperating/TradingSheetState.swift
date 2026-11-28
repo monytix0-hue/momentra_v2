@@ -25,7 +25,12 @@ enum TradingSheetState: Equatable, Identifiable {
     case ordersCommitments
     case stockProducts
     case peopleNetwork
+    case myRestaurant
+    case myRetailBusiness
+    case momentPeople
+    case businessNetwork
     case openCommitments
+    case retailPeople
     case lifeCurrentBusiness
     case lifeDealersChannels
     case lifeMoneyMoving
@@ -117,6 +122,38 @@ enum TradingSheetState: Equatable, Identifiable {
                 emptyTitle: "No people yet",
                 emptyBody: "Named buyers, suppliers, and channels appear as you record them."
             )
+        case .myRestaurant:
+            return OperatingSheetSpec(
+                code: "M1",
+                title: "My Restaurant",
+                eyebrow: "Outlet identity · plan · GST · hours · menu",
+                emptyTitle: "No outlet identity yet",
+                emptyBody: "Outlet name, plan, GST, and menu appear once set up."
+            )
+        case .myRetailBusiness:
+            return OperatingSheetSpec(
+                code: "M1",
+                title: "My Retail Business",
+                eyebrow: "Store identity · plan · GST · counters",
+                emptyTitle: "No store identity yet",
+                emptyBody: "Store name, plan, GST, and counters appear once set up."
+            )
+        case .momentPeople:
+            return OperatingSheetSpec(
+                code: "M2",
+                title: "People",
+                eyebrow: "Who runs the kitchen and floor",
+                emptyTitle: "No people yet",
+                emptyBody: "Owner, kitchen, and floor staff appear as you add them."
+            )
+        case .businessNetwork:
+            return OperatingSheetSpec(
+                code: "network",
+                title: "Business Network",
+                eyebrow: "Guests, platforms, and vendors",
+                emptyTitle: "No network yet",
+                emptyBody: "Guests, channels, and suppliers appear as you record them."
+            )
         case .openCommitments:
             return OperatingSheetSpec(
                 code: "M4",
@@ -124,6 +161,14 @@ enum TradingSheetState: Equatable, Identifiable {
                 eyebrow: "What is still owed in either direction",
                 emptyTitle: "No open commitments",
                 emptyBody: "Open orders, unsettled money, and dispatches in transit appear here."
+            )
+        case .retailPeople:
+            return OperatingSheetSpec(
+                code: "M4",
+                title: "People",
+                eyebrow: "Who runs the counters and floor",
+                emptyTitle: "No people yet",
+                emptyBody: "Owner, cashiers, and staff appear as you add them."
             )
         case .lifeCurrentBusiness:
             return OperatingSheetSpec(
@@ -194,7 +239,8 @@ enum TradingSheetState: Equatable, Identifiable {
 
     static let allCases: [TradingSheetState] = [
         .targetBudget, .finance, .paymentReadiness, .needsAttention, .activity, .gst,
-        .ordersCommitments, .stockProducts, .peopleNetwork, .openCommitments,
+        .ordersCommitments, .stockProducts, .peopleNetwork,
+        .myRestaurant, .momentPeople, .businessNetwork, .openCommitments,
         .lifeCurrentBusiness, .lifeDealersChannels, .lifeMoneyMoving, .lifePeopleActivity,
         .monthlyMemory, .moneyMemory, .fulfilmentMemory, .peoplePatterns,
     ]
@@ -254,6 +300,9 @@ func tradingSheetForCode(_ code: String) -> TradingSheetState? {
     case "orders": return .ordersCommitments
     case "stock": return .stockProducts
     case "network": return .peopleNetwork
+    case "M1": return .myRestaurant
+    case "M2": return .momentPeople
+    case "M3": return .businessNetwork
     case "M4": return .openCommitments
     case "L1": return .lifeCurrentBusiness
     case "L2": return .lifeDealersChannels
@@ -276,5 +325,45 @@ func tradingSheetForPulseOrBoard(_ code: String) -> TradingSheetState? {
     case "ACTIVITY": return .activity
     case "GST": return .gst
     default: return tradingSheetForCode(code)
+    }
+}
+
+/// Retail Store · Harbor Mart View-all — Moments titles from Figma Harbor Mart.
+func retailSheetForPulseOrBoard(_ code: String) -> TradingSheetState? {
+    // Titles must never resolve to Trading "Dealers & Channels" or "Fulfilment".
+    // Harbor Mart View-all is presented by RetailViewAllSheet; this mapping is a fallback only.
+    switch RetailCapture.canonicalId(code) {
+    case "M01": return .myRetailBusiness
+    case "M02": return .retailPeople
+    case "M03": return .businessNetwork
+    case "M04": return .openCommitments
+    case "L02": return .lifeDealersChannels
+    case "L04": return .lifePeopleActivity
+    case "ME03": return .fulfilmentMemory
+    default: return tradingSheetForPulseOrBoard(code)
+    }
+}
+
+/// Restaurant Food · Spice Route View-all — M1/M2/network use RST sheet titles.
+func restaurantSheetForPulseOrBoard(_ code: String) -> TradingSheetState? {
+    switch code {
+    case "M1": return .myRestaurant
+    case "M2": return .momentPeople
+    case "network", "M3": return .businessNetwork
+    case "M4": return .openCommitments
+    default: return tradingSheetForPulseOrBoard(code)
+    }
+}
+
+/// Consumer Service · BrightCare View-all — Pulse/Moments/Life/Memory sheets.
+func svcSheetForPulseOrBoard(_ code: String) -> TradingSheetState? {
+    switch code.uppercased() {
+    case "ATTENTION": return .needsAttention
+    case "TARGET_BUDGET": return .targetBudget
+    case "PAYMENT_READINESS": return .paymentReadiness
+    case "FINANCE": return .finance
+    case "ACTIVITY": return .activity
+    case "GST": return .gst
+    default: return tradingSheetForPulseOrBoard(code)
     }
 }

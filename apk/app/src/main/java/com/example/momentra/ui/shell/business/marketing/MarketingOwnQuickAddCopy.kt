@@ -16,6 +16,37 @@ object MarketingOwnQuickAddCopy {
     /** Masters Invite WHY — soft-magenta body `#FAE8FF` (Figma `2584:29990`). */
     const val INVITE_WHY = "Invite grants a role and its access. Joining ≠ approval ≠ payment."
 
+    /** Context prefix on Own sheets (Figma `Own Business · …`). */
+    const val OWN_PREFIX = "Own Business"
+
+    // QA-03 Record Spend (`5:39127`) — Activity optional, Vendor conditional.
+    const val SPEND_ACTIVITY_LABEL = "Activity / booking (O)"
+    const val SPEND_VENDOR_LABEL = "Vendor / partner (C · vendor expense)"
+    const val SPEND_VENDOR_OPTIONAL_LABEL = "Vendor / partner (O)"
+    const val SPEND_CHANNEL_LABEL = "Channel / allocation (O)"
+    const val SPEND_AMOUNT_HELPER = "Incurred cost · payment state: Unpaid"
+    const val VENDOR_CREATE = "Vendor not listed? Add vendor or creator"
+
+    // QA-04 Record Payment (`5:39202`) + empty state (`57:15992`).
+    const val PAYMENT_EMPTY = "Nothing to settle · no open AP"
+    const val PAYMENT_EMPTY_TITLE = "No open payable"
+    const val PAYMENT_EMPTY_BODY =
+        "Nothing in this campaign is waiting to be paid. Record a Spend first — a payment only settles an open payable."
+    const val NOTHING_TO_ALLOCATE = "Nothing to allocate"
+
+    // QA-10 Campaign Result (`5:39474`).
+    const val RESULT_ORDERS_SNAPSHOT = "Orders · count (read only) · cumulative snapshot"
+    const val RESULT_ATTRIBUTED_NOTE = "Attributed sales are observed only — they never post a sale or stock."
+
+    // Hold (`5:41750`) / Transfer (`5:41933`) — real writes on Own; no SAC / GST lines.
+    const val HOLD_SUBTITLE = "Paused campaign · no spend while held"
+    const val HOLD_STICKY = "No spend while held"
+    const val HOLD_REASON_HINT = "Creative re-shoot"
+    val HOLD_NOTIFY = listOf("Owner", "Team")
+    const val PAYMENT_EMPTY_FIGMA = "57:15992"
+    const val TRANSFER_SUBTITLE = "Move budget between channels · no spend"
+    const val TRANSFER_STICKY = "Transfer never posts spend"
+
     /** Resolve Figma catalog key from capture eventType + mode. */
     fun catalogMode(eventType: String, mode: String): String {
         val et = eventType.uppercase()
@@ -93,7 +124,7 @@ object MarketingOwnQuickAddCopy {
         "APPROVAL" -> "Decision only · no disbursement"
         "UPDATE", "ISSUE" -> "Visible to team"
         "RESULT" -> "Record a measured outcome"
-        "HOLD" -> "Pause campaign · no spend / billing / GST"
+        "HOLD" -> "Pause campaign · no spend while held"
         "TRANSFER" -> "Move planned budget between channels"
         else -> null
     }
@@ -116,7 +147,7 @@ object MarketingOwnQuickAddCopy {
         "RESULT" ->
             "Empty ≠ zero: leave blank when not measured. ROAS is not profit; attributed sales ≠ booked revenue."
         "HOLD" ->
-            "Hold pauses a campaign. No spend, no billing and no GST; resume continues the same campaign."
+            "Hold pauses the campaign — no spend while held. Activities, approvals and results still save; resume continues the same campaign."
         "TRANSFER" ->
             "Transfer moves planned budget between channels: − from, + to on confirm. No revenue, no AP and no GST — spend posts only on vendor bill."
         else -> "One capture posts one event. Nothing here rewrites an approved record."

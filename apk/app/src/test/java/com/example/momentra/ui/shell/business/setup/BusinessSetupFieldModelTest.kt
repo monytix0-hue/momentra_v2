@@ -326,7 +326,7 @@ class BusinessSetupFieldModelTest {
             .first { it.key == "channels" }
             .kind as BusinessSetupFieldSpec.Kind.MultiChoice
         assertEquals(
-            listOf("Retail dealers", "Wholesale", "Modern trade", "HoReCa", "Van sales"),
+            listOf("Retail dealers", "Wholesale", "Modern trade", "Van sales"),
             channels.options,
         )
         val roles = spec.sections
@@ -368,7 +368,7 @@ class BusinessSetupFieldModelTest {
             .flatMap { it.fields }
             .first { it.key == "channels" }
             .kind as BusinessSetupFieldSpec.Kind.MultiChoice
-        assertEquals(listOf("Retail buyers", "Wholesale", "Modern trade", "HoReCa", "Online"), channels.options)
+        assertEquals(listOf("Retail buyers", "Wholesale", "Modern trade", "Online"), channels.options)
         val roles = spec.sections
             .flatMap { it.fields }
             .first { it.key == "roles" }
@@ -597,5 +597,131 @@ class BusinessSetupFieldModelTest {
                 .kind as BusinessSetupFieldSpec.Kind.Choice
             assertEquals(code, options, kind.options)
         }
+    }
+
+    @Test
+    fun clientCampaignFigma33148TwoColumnRowsAndOrder() {
+        val spec = BusinessSetupDocuments.spec("CLIENT_CAMPAIGN")
+        val basics = spec.sections.first { it.id == "basics" }
+        val rows = BusinessSetupFieldRowPair.rows(basics.fields, spec.pairs)
+        val pairKeys = rows.filter { it.second != null }.map { it.first.key to it.second!!.key }
+        assertEquals(listOf("startDate" to "endDate", "currency" to "gstin"), pairKeys)
+        assertEquals(
+            listOf("campaignName", "companyName", "startDate", "endDate", "currency", "gstin"),
+            basics.fields.filter { it.kind !is BusinessSetupFieldSpec.Kind.PanelHeader }.map { it.key }.take(6),
+        )
+        val purpose = basics.fields.first { it.key == "campaignPurpose" }.kind
+        assertTrue(purpose is BusinessSetupFieldSpec.Kind.MultiChoice)
+        assertTrue(basics.fields.any { it.key == "offerType" })
+        val channels = spec.sections.first { it.id == "channels" }
+        val budgetOrder = channels.fields.map { it.key }.filter {
+            it in setOf("campaignBudget", "clientApprovedMediaBudget", "agencyOperatingBudget", "planMonth", "monthlyBudget")
+        }
+        assertEquals(
+            listOf("campaignBudget", "clientApprovedMediaBudget", "agencyOperatingBudget", "planMonth", "monthlyBudget"),
+            budgetOrder,
+        )
+        assertEquals("Why", BusinessSetupDocuments.sectionNote("CLIENT_CAMPAIGN", "channels")?.first)
+        assertEquals(null, BusinessSetupDocuments.sectionNote("RETAIL_STORE", "channels"))
+    }
+
+    @Test
+    fun pairFallsBackToFullWidthWhenPartnerHidden() {
+        val spec = BusinessSetupDocuments.spec("CLIENT_CAMPAIGN")
+        val basics = spec.sections.first { it.id == "basics" }.fields.filterNot { it.key == "gstin" }
+        val currencyRow = BusinessSetupFieldRowPair.rows(basics, spec.pairs).first { it.first.key == "currency" }
+        assertEquals(null, currencyRow.second)
+    }
+
+    @Test
+    fun compactCurrencyAndAmountHelperDisplay() {
+        assertEquals("INR ₹", BusinessSetupFieldRowPair.compactCurrency("INR · Indian Rupee (₹)"))
+        assertEquals("USD $", BusinessSetupFieldRowPair.compactCurrency("USD · US Dollar ($)"))
+        assertEquals("XYZ", BusinessSetupFieldRowPair.compactCurrency("XYZ"))
+        assertEquals("", BusinessSetupAmountFormatting.visibleHelper("Amount"))
+        assertEquals("Optional", BusinessSetupAmountFormatting.visibleHelper("Amount · Optional"))
+        assertEquals("Amount / count", BusinessSetupAmountFormatting.visibleHelper("Amount / count"))
+        assertEquals("30,000", BusinessSetupAmountFormatting.displayAmount("30000"))
+        assertEquals("5,50,000", BusinessSetupAmountFormatting.displayAmount("5,50,000"))
+        assertEquals("", BusinessSetupAmountFormatting.displayAmount(""))
+    }
+
+    // CM-18 Client Campaign extras (Figma 5:33148)
+
+    @Test
+    fun clientCampaignHasPaymentTermsAndTaxPaired() {
+        val spec = BusinessSetupDocuments.spec("CLIENT_CAMPAIGN")
+        val fields = spec.sections.flatMap { it.fields }
+        val terms = fields.first { it.key == "paymentTerms" }.kind as BusinessSetupFieldSpec.Kind.Choice
+        assertEquals(listOf("Due on receipt", "Net 7", "Net 15", "Net 30", "Net 45", "Net 60"), terms.options)
+        val tax = fields.first { it.key == "taxRate" }.kind as BusinessSetupFieldSpec.Kind.Choice
+        assertEquals(listOf("GST 18%", "GST 12%", "GST 5%", "GST 0%", "Exempt"), tax.options)
+        assertEquals("taxRate", spec.pairs["paymentTerms"])
+        assertTrue(BusinessSetupClientCampaign.DROPDOWN_KEYS.containsAll(listOf("currency", "paymentTerms", "taxRate")))
+    }
+
+    @Test
+    fun clientCampaignBadgesOnlyForFilledFields() {
+        assertEquals("Client only", BusinessSetupClientCampaign.badge("clientName", "Northstar"))
+        assertEquals("Invoiced", BusinessSetupClientCampaign.badge("clientFee", "1,20,000"))
+        assertEquals("Primary", BusinessSetupClientCampaign.badge("monthlyTarget", "300"))
+        assertEquals(null, BusinessSetupClientCampaign.badge("clientName", "  "))
+        assertEquals(null, BusinessSetupClientCampaign.badge("campaignBudget", "550000"))
+        assertEquals("3 selected.", BusinessSetupClientCampaign.selectedCountText("Paid social|Print|Events"))
+        assertEquals(null, BusinessSetupClientCampaign.selectedCountText(""))
+    }
+
+    @Test
+    fun clientCampaignModeCardAndReviewFromValues() {
+        val values = mapOf(
+            "campaignName" to "Skyline Phase II",
+            "companyName" to "Brightline Creative",
+            "clientName" to "Northstar Residences",
+            "currency" to "INR · Indian Rupee (₹)",
+            "startDate" to "01 Nov 2026",
+            "channels" to "Paid social|Print",
+            "monthlyBudget" to "5,50,000",
+            "monthlyTarget" to "300",
+        )
+        assertEquals("Brightline Creative for Northstar Residences", BusinessSetupClientCampaign.modeSubtitle(values))
+        assertEquals(null, BusinessSetupClientCampaign.modeSubtitle(emptyMap()))
+        assertEquals("BC", BusinessSetupClientCampaign.modeInitials(values, "x"))
+        assertEquals("Client Campaign · INR · 01 Nov 2026 · Still open", BusinessSetupClientCampaign.momentLine(values))
+        assertEquals("Client Campaign", BusinessSetupClientCampaign.momentLine(emptyMap()))
+        assertEquals("Channels · Paid social, Print", BusinessSetupClientCampaign.channelsLine(values))
+        assertEquals(null, BusinessSetupClientCampaign.channelsLine(emptyMap()))
+        assertEquals(2, BusinessSetupClientCampaign.readinessLines(values).size)
+        assertTrue(BusinessSetupClientCampaign.isReadyToStart(values))
+        val missing = values + ("monthlyBudget" to "")
+        assertEquals(listOf("Name, currency and channels are set."), BusinessSetupClientCampaign.readinessLines(missing))
+        assertFalse(BusinessSetupClientCampaign.isReadyToStart(missing))
+    }
+
+    @Test
+    fun clientCampaignTeamCardsUseRealMembersOnly() {
+        val members = BusinessSetupClientCampaign.members(
+            listOf(
+                com.example.momentra.data.api.CompanyMemberDto("1", "u1", "OWNER", "ACTIVE", "Kiran Rao", isSelf = true),
+                com.example.momentra.data.api.CompanyMemberDto("2", "u2", "ADMIN", "ACTIVE", "Arjun Shah"),
+                com.example.momentra.data.api.CompanyMemberDto("3", "u3", "MEMBER", "INVITED", "Meera Patel"),
+                com.example.momentra.data.api.CompanyMemberDto("4", "u4", "MEMBER", "LEFT", "Gone"),
+            ),
+        )
+        assertEquals(3, members.size)
+        assertEquals("Kiran Rao", BusinessSetupClientCampaign.me(members)?.name)
+        assertEquals(2, BusinessSetupClientCampaign.others(members).size)
+        assertEquals(1, BusinessSetupClientCampaign.pendingCount(members))
+        assertEquals("Invite sent · Team Member", BusinessSetupClientCampaign.memberSubtitle(members[2]))
+        assertEquals("Added · Admin", BusinessSetupClientCampaign.memberSubtitle(members[1]))
+        assertEquals("Team on Brightline", BusinessSetupClientCampaign.teamTitle("Brightline"))
+        assertEquals("Team", BusinessSetupClientCampaign.teamTitle(""))
+        assertEquals(
+            "Kiran can open Brightline without a manager. Invite is not approval and not payment.",
+            BusinessSetupClientCampaign.noApprovalText(members[0], "Brightline"),
+        )
+        assertEquals(null, BusinessSetupClientCampaign.noApprovalText(members[1], "Brightline"))
+        assertEquals(null, BusinessSetupClientCampaign.noApprovalText(members[0], " "))
+        assertEquals(null, BusinessSetupClientCampaign.noApprovalText(null, "Brightline"))
+        assertEquals("KR", members[0].initials)
     }
 }

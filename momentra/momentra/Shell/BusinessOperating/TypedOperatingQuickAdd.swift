@@ -18,7 +18,7 @@ enum QuickAddField: String, CaseIterable {
     case quantity, unit, itemName, unitPrice, expenseCategory, stockAction, stockReason
     case returnReason, revisionKind, metricCode, periodStart, periodEnd, activityStatus
     case costBasis, rejectedQty, location, tableNumber, covers, attributedSales
-    case taxMode, gstRate
+    case taxMode, gstRate, hsn
 }
 
 struct QuickAddFieldSpec {
@@ -39,7 +39,7 @@ func quickAddFieldSpec(eventType: String, subtype: String?) -> QuickAddFieldSpec
     case "SALE", "SERVICE":
         var fields: Set<QuickAddField> = [
             .title, .amount, .counterparty, .channel, .paymentStatus, .dueAt,
-            .itemName, .quantity, .unit, .unitPrice, .taxMode, .gstRate, .note,
+            .itemName, .quantity, .unit, .unitPrice, .hsn, .taxMode, .gstRate, .note,
         ]
         if subtype == "RESTAURANT_FOOD" { fields.formUnion([.tableNumber, .covers]) }
         if subtype == "MADE_TO_ORDER" { fields.insert(.parent) }
@@ -48,14 +48,14 @@ func quickAddFieldSpec(eventType: String, subtype: String?) -> QuickAddFieldSpec
         return QuickAddFieldSpec(fields: fields, required: required)
     case "INVOICE":
         return QuickAddFieldSpec(
-            fields: [.title, .amount, .counterparty, .dueAt, .taxMode, .gstRate, .note],
+            fields: [.title, .amount, .counterparty, .dueAt, .hsn, .taxMode, .gstRate, .note],
             required: [.title, .amount, .counterparty]
         )
     case "PURCHASE":
         return QuickAddFieldSpec(
             fields: [
                 .title, .amount, .counterparty, .paymentStatus, .dueAt,
-                .itemName, .quantity, .unit, .unitPrice, .taxMode, .gstRate, .note,
+                .itemName, .quantity, .unit, .unitPrice, .hsn, .taxMode, .gstRate, .note,
             ],
             required: [.title, .amount, .counterparty]
         )
@@ -164,6 +164,7 @@ struct TypedQuickAddDraft {
     var attributedSales = ""
     var taxMode = "NONE"
     var gstRate = ""
+    var hsn = ""
     var supplyChoice = ""
     var highlightSupply = false
     var highlightGstRate = false
@@ -390,13 +391,20 @@ struct TypedOperatingQuickAddForm: View {
     @ViewBuilder
     private func lovSheet(_ item: CaptureSheetCode) -> some View {
         let kind = item.code
-        let masters = projection?.masters ?? []
         SearchableOperatingLovSheet(
             kind: kind,
             title: operatingLovTitle(for: kind),
-            options: tradingLovOptions(kind: kind, masters: masters, local: []),
-            canAdd: true,
+            options: buildOperatingLovOptions(
+                kind: kind,
+                projection: projection,
+                channels: projection?.life?.channels ?? [],
+                local: [],
+                mode: selected
+            ),
+            canAdd: OperatingLovKind.canCreateMaster(kind),
             accent: accent,
+            companyId: projection?.companyId,
+            momentId: momentId,
             onSelect: { option in applyLovSelection(kind: kind, option: option) },
             onAdd: { name, unit, conversion in
                 Task { await createLovMaster(kind: kind, name: name, unit: unit, conversion: conversion) }
@@ -548,6 +556,9 @@ struct TypedOperatingQuickAddForm: View {
                 }
             }
             if spec.fields.contains(.unitPrice) { field("Unit price", text: $draft.unitPrice) }
+            // HSN + rate stay visible after product pick (APK GstPriceFields parity).
+            if spec.fields.contains(.hsn) { field("HSN code", text: $draft.hsn) }
+            if spec.fields.contains(.gstRate) { field("GST rate %", text: $draft.gstRate) }
             if spec.fields.contains(.taxMode) {
                 choice("Tax mode", ["NONE", "EXCLUSIVE", "INCLUSIVE"], draft.taxMode) {
                     draft.taxMode = $0
@@ -557,7 +568,6 @@ struct TypedOperatingQuickAddForm: View {
                 }
             }
             if spec.fields.contains(.gstRate), draft.taxMode != "NONE" {
-                field("GST rate % (server applies)", text: $draft.gstRate)
                 choice(
                     "Supply",
                     ["Inside your state", "Outside your state"],
@@ -575,19 +585,35 @@ struct TypedOperatingQuickAddForm: View {
                 }
             }
             if spec.fields.contains(.expenseCategory) {
-                choice(
-                    "Expense category",
-                    ["Rent", "Utilities", "Payroll", "Marketing", "Logistics", "Consumables", "Other"],
-                    draft.expenseCategory.isEmpty ? "Other" : draft.expenseCategory
-                ) { draft.expenseCategory = $0 }
+                if isTradingFamily {
+                    lovField("Expense type", value: draft.expenseCategory, kind: OperatingLovKind.expenseType)
+                } else {
+                    choice(
+                        "Expense category",
+                        ["Rent", "Utilities", "Payroll", "Marketing", "Logistics", "Consumables", "Other"],
+                        draft.expenseCategory.isEmpty ? "Other" : draft.expenseCategory
+                    ) { draft.expenseCategory = $0 }
+                }
             }
             if spec.fields.contains(.stockAction) {
                 choice("Stock action", ["SET", "ADD", "REMOVE", "TRANSFER"], draft.stockAction) {
                     draft.stockAction = $0
                 }
             }
-            if spec.fields.contains(.stockReason) { field("Stock reason", text: $draft.stockReason) }
-            if spec.fields.contains(.returnReason) { field("Return reason *", text: $draft.returnReason) }
+            if spec.fields.contains(.stockReason) {
+                if isTradingFamily {
+                    lovField("Stock reason", value: draft.stockReason, kind: OperatingLovKind.stockReason)
+                } else {
+                    field("Stock reason", text: $draft.stockReason)
+                }
+            }
+            if spec.fields.contains(.returnReason) {
+                if isTradingFamily {
+                    lovField("Return reason *", value: draft.returnReason, kind: OperatingLovKind.returnReason)
+                } else {
+                    field("Return reason *", text: $draft.returnReason)
+                }
+            }
             if spec.fields.contains(.revisionKind) {
                 choice("Revision", ["BUDGET", "TARGET", "CATEGORY"], draft.revisionKind) {
                     draft.revisionKind = $0
@@ -607,11 +633,23 @@ struct TypedOperatingQuickAddForm: View {
                 choice("Cost basis", ["AGENCY", "REIMBURSABLE"], draft.costBasis) { draft.costBasis = $0 }
             }
             if spec.fields.contains(.rejectedQty) { field("Rejected quantity", text: $draft.rejectedQty) }
-            if spec.fields.contains(.location) { field("Location", text: $draft.location) }
+            if spec.fields.contains(.location) {
+                if isTradingFamily {
+                    lovField("Location", value: draft.location, kind: OperatingLovKind.location)
+                } else {
+                    field("Location", text: $draft.location)
+                }
+            }
             if spec.fields.contains(.tableNumber) { field("Table", text: $draft.tableNumber) }
             if spec.fields.contains(.covers) { field("Covers", text: $draft.covers) }
             if spec.fields.contains(.attributedSales) { field("Attributed sales", text: $draft.attributedSales) }
-            if spec.fields.contains(.note) { field("Note", text: $draft.note) }
+            if spec.fields.contains(.note) {
+                if isTradingFamily {
+                    lovField("Note", value: draft.note, kind: OperatingLovKind.note)
+                } else {
+                    field("Note", text: $draft.note)
+                }
+            }
 
             if let whyBody {
                 VStack(alignment: .leading, spacing: 4) {
@@ -687,6 +725,10 @@ struct TypedOperatingQuickAddForm: View {
     }
 
     private func applyLovSelection(kind: String, option: OperatingLovOption) {
+        if OperatingLovSeeds.isCustomSentinel(option) {
+            lovKind = nil
+            return
+        }
         switch kind.uppercased() {
         case "PRODUCT":
             draft.itemName = option.name
@@ -694,38 +736,69 @@ struct TypedOperatingQuickAddForm: View {
             if draft.quantity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 draft.quantity = "1"
             }
-            if let master = projection?.masters?.first(where: { $0.id == option.id }) {
-                if let rate = master.gstRate?.nilIfBlank { draft.gstRate = rate }
-                let purchase = selected.uppercased() == "PURCHASE"
-                let includes = (purchase ? master.purchasePriceIncludesGst : master.salePriceIncludesGst)?
+            // Prefer priced MASTER/SKU when id match is a priceless EVENT duplicate.
+            let master = resolveProductMasterForPrefill(
+                option: option,
+                masters: projection?.masters ?? []
+            )
+            if let rate = (option.gstRate ?? master?.gstRate)?.nilIfBlank { draft.gstRate = rate }
+            if let hsn = (option.hsn ?? master?.hsn)?.nilIfBlank { draft.hsn = hsn }
+            let purchase = selected.uppercased() == "PURCHASE"
+            let includes = (purchase
+                ? (option.purchasePriceIncludesGst ?? master?.purchasePriceIncludesGst)
+                : (option.salePriceIncludesGst ?? master?.salePriceIncludesGst))?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .uppercased()
+            switch includes {
+            case "YES": draft.taxMode = "INCLUSIVE"
+            case "NO": draft.taxMode = "EXCLUSIVE"
+            default: break
+            }
+            let candidates: [String?] = purchase
+                ? [option.purchasePrice, master?.purchasePrice]
+                : [option.sellPrice, master?.sellPrice, option.mrp, master?.mrp]
+            for source in candidates {
+                let price = source?
+                    .replacingOccurrences(of: "₹", with: "")
                     .trimmingCharacters(in: .whitespacesAndNewlines)
-                    .uppercased()
-                switch includes {
-                case "YES": draft.taxMode = "INCLUSIVE"
-                case "NO": draft.taxMode = "EXCLUSIVE"
-                default:
-                    if draft.taxMode != "INCLUSIVE" && draft.taxMode != "EXCLUSIVE" {
-                        draft.taxMode = "NONE"
-                    }
-                }
-                if draft.unitPrice.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    let source = purchase ? master.purchasePrice : (master.sellPrice ?? master.mrp)
-                    let price = source?
-                        .replacingOccurrences(of: "₹", with: "")
-                        .trimmingCharacters(in: .whitespacesAndNewlines)
-                    if let price, !price.isEmpty {
-                        draft.unitPrice = BusinessSetupAmountFormatting.plainAmount(price)
-                    }
-                }
+                guard let price, !price.isEmpty else { continue }
+                let plain = BusinessSetupAmountFormatting.plainAmount(price)
+                guard !plain.isEmpty, (Decimal(string: plain) ?? 0) != 0 else { continue }
+                draft.unitPrice = plain
+                break
             }
             if draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 draft.title = option.name
             }
             syncAmountFromLine()
-        case "BUYER", "SUPPLIER", "CUSTOMER":
+        case "BUYER", "SUPPLIER", "CUSTOMER", "PAYEE", "STAFF":
             draft.counterparty = option.name
+        case "CHANNEL", "LOCATION":
+            if kind.uppercased() == "LOCATION" { draft.location = option.name }
+            else { draft.channel = option.name }
         case "UOM":
             draft.unit = option.unit ?? option.name
+        case "PAYMENT_METHOD":
+            draft.note = draft.note.isEmpty ? "Method: \(option.name)" : draft.note
+        case "EXPENSE_TYPE", "EXPENSE_CATEGORY":
+            draft.expenseCategory = option.name
+        case "STOCK_REASON":
+            draft.stockReason = option.name
+        case "RETURN_REASON":
+            draft.returnReason = option.name
+        case "NOTE", "REASON":
+            draft.note = option.name
+        case "AMOUNT_NOW", "DOCUMENT_AMOUNT":
+            if let amt = option.detailAmount?.nilIfBlank { draft.amount = amt }
+        case "LINE_QTY", "STOCK_QTY":
+            if let qty = option.detailAmount?.nilIfBlank { draft.quantity = qty }
+        case "PRICE":
+            if let price = option.detailAmount?.nilIfBlank { draft.unitPrice = price }
+        case "OBLIGATION", "OPEN_INVOICES", "OPEN_PAYABLES", "OPEN_ORDERS",
+             "PENDING_DELIVERIES", "RETURNABLE", "PENDING_REQUESTS", "LINKED_SOURCE":
+            draft.parentEventId = option.id
+            if draft.title.isEmpty { draft.title = option.name }
+            if let amt = option.detailAmount?.nilIfBlank { draft.amount = amt }
         default:
             break
         }
@@ -917,7 +990,7 @@ struct TypedOperatingQuickAddForm: View {
                 c.expenseCategory = draft.expenseCategory.nilIfBlank
                 c.taxMode = taxWire
                 c.returnReason = draft.returnReason.nilIfBlank
-                c.gstRate = taxOn ? draft.gstRate.nilIfBlank : nil
+                c.gstRate = taxOn ? BusinessSetupAmountFormatting.plainAmount(draft.gstRate).nilIfBlank : nil
                 c.taxJurisdiction = taxOn
                     ? (draft.supplyChoice == "INTRA" || draft.supplyChoice == "INTER" ? draft.supplyChoice : nil)
                     : nil
@@ -926,17 +999,18 @@ struct TypedOperatingQuickAddForm: View {
                 c.covers = draft.covers.nilIfBlank
                 return c
             }()
+            // Line taxMode is INCLUSIVE|EXCLUSIVE only — omit when not configured.
             let lines: [(itemName: String, quantity: String?, unit: String?, unitPrice: String?, masterId: String?, taxMode: String?, gstRate: String?)]? = {
                 let name = draft.itemName.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !name.isEmpty else { return nil }
                 return [(
                     itemName: name,
-                    quantity: draft.quantity.nilIfBlank,
+                    quantity: BusinessSetupAmountFormatting.plainAmount(draft.quantity).nilIfBlank ?? draft.quantity.nilIfBlank,
                     unit: draft.unit.nilIfBlank,
                     unitPrice: BusinessSetupAmountFormatting.plainAmount(draft.unitPrice).nilIfBlank,
                     masterId: nil,
-                    taxMode: taxOn ? taxWire : "NOT_CONFIGURED",
-                    gstRate: taxOn ? draft.gstRate.nilIfBlank : nil
+                    taxMode: taxOn ? taxWire : nil,
+                    gstRate: taxOn ? BusinessSetupAmountFormatting.plainAmount(draft.gstRate).nilIfBlank : nil
                 )]
             }()
             _ = try await APIClient.shared.recordOperatingEvent(

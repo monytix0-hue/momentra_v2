@@ -11,9 +11,11 @@ import assert from 'node:assert/strict';
 import {
   OPERATING_MASTER_KINDS,
   OPERATING_MASTER_STATUSES,
+  PARTY_GST_REGISTRATIONS,
   archiveOperatingMasterSchema,
   createOperatingMasterSchema,
   createPriceListSchema,
+  masterPayloadWithExtras,
   updateOperatingMasterSchema,
   updatePriceListSchema,
 } from '../src/modules/business/operating-masters';
@@ -137,6 +139,69 @@ describe('operating master contract', () => {
   });
 });
 
+describe('distribution master forms (DST-FORM)', () => {
+  it('accepts Composition GST registration on a principal / dealer (5:7799)', () => {
+    assert.deepEqual([...PARTY_GST_REGISTRATIONS], ['REGISTERED', 'COMPOSITION', 'UNREGISTERED', 'NOT_SURE']);
+    const parsed = createOperatingMasterSchema.parse({
+      kind: 'PARTY',
+      name: 'Dealer B',
+      gstin: '27AAACB1234C1Z5',
+      gstRegistration: 'COMPOSITION',
+      payload: { phone: '+91 98200 11223', paymentTerms: 'NET_30', partyCategory: 'Dealer', preferred: true },
+    });
+    assert.equal(parsed.gstRegistration, 'COMPOSITION');
+    assert.equal(
+      createOperatingMasterSchema.safeParse({ kind: 'PARTY', name: 'X', gstRegistration: 'EXEMPT' }).success,
+      false
+    );
+  });
+
+  it('folds gstRegistration into payload without dropping extras', () => {
+    assert.deepEqual(masterPayloadWithExtras({ phone: '1' }, 'COMPOSITION'), { phone: '1', gstRegistration: 'COMPOSITION' });
+    assert.deepEqual(masterPayloadWithExtras(undefined, 'REGISTERED'), { gstRegistration: 'REGISTERED' });
+    assert.equal(masterPayloadWithExtras(undefined, null), null);
+  });
+
+  it('create can start Inactive (Status chip on every master form)', () => {
+    assert.equal(createOperatingMasterSchema.parse({ kind: 'LOCATION', name: 'Godown 2', status: 'INACTIVE' }).status, 'INACTIVE');
+    assert.equal(createOperatingMasterSchema.parse({ kind: 'LOCATION', name: 'Godown 2' }).status, undefined);
+    assert.equal(createOperatingMasterSchema.safeParse({ kind: 'LOCATION', name: 'G', status: 'DELETED' }).success, false);
+  });
+
+  it('SKU create and update accept Active / Inactive status (Trading and Distribution Create SKU)', () => {
+    const created = createOperatingMasterSchema.parse({
+      kind: 'SKU',
+      name: 'Rice 25kg',
+      unit: 'bag',
+      sellPrice: '1800',
+      status: 'ACTIVE',
+      payload: { category: 'Staples', pack: '25kg', trackBatch: true },
+    });
+    assert.equal(created.status, 'ACTIVE');
+    assert.equal(created.kind, 'SKU');
+    const updated = updateOperatingMasterSchema.parse({
+      kind: 'SKU',
+      name: 'Rice 25kg',
+      status: 'INACTIVE',
+      expectedVersion: 1,
+    });
+    assert.equal(updated.status, 'INACTIVE');
+  });
+
+  it('price list create accepts status and extras payload (5:8094)', () => {
+    const parsed = createPriceListSchema.parse({
+      name: 'Dealer Tier A',
+      validFrom: '2026-10-01',
+      marginPct: '8',
+      schemePct: '2',
+      status: 'ACTIVE',
+      payload: { schemeEnabled: true },
+    });
+    assert.equal(parsed.status, 'ACTIVE');
+    assert.equal(createPriceListSchema.safeParse({ name: 'P', validFrom: '2026-10-01', status: 'LIVE' }).success, false);
+  });
+});
+
 describe('line.masterId resolution against the master table', () => {
   it('converts a pack quantity using the table SKU conversion', () => {
     const checked = validateTradingWrite(
@@ -157,7 +222,8 @@ describe('line.masterId resolution against the master table', () => {
     );
     assert.equal(checked.ok, true);
     if (!checked.ok) return;
-    assert.equal(checked.quantity, '24.0000');
+    // Trading quantities are formatted by money() (2 dp); compare the value, not the scale.
+    assert.equal(Number(checked.quantity), 24);
   });
 
   it('rejects an incompatible unit against the table SKU', () => {

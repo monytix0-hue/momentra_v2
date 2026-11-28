@@ -73,6 +73,47 @@ object DistributionMasterCopy {
         OperatingMasterTab.Invite -> "3 invites pending · roles apply on join"
     }
 
+    // ---- DST-FORM extras (`5:7799` party, `5:7890` location, `5:7969` SKU, `5:8094` price list) ----
+
+    /** Label → wire code; Composition dealers cannot charge GST on the invoice. */
+    val gstRegistrations = listOf(
+        "Registered" to "REGISTERED",
+        "Composition" to "COMPOSITION",
+        "Unregistered" to "UNREGISTERED",
+        "Not sure" to "NOT_SURE",
+    )
+
+    val paymentTerms = listOf("Cash", "NET 15", "NET 30", "NET 45")
+
+    val statuses = listOf("Active" to "ACTIVE", "Inactive" to "INACTIVE")
+
+    fun gstRegistrationNote(code: String?): String = when (code?.uppercase()) {
+        "COMPOSITION" -> "Composition dealer · bill of supply, no GST charged · no ITC for them"
+        "UNREGISTERED" -> "Unregistered · B2C invoice · place of supply from address"
+        "NOT_SURE" -> "Confirm before the first invoice · GSTIN decides ITC"
+        else -> "Registered · GSTIN drives ITC on GRN and place of supply on invoice"
+    }
+
+    /**
+     * Merges the form extras over the existing payload so retail keys (category / subcategory)
+     * survive a PATCH. Blank values clear their key.
+     */
+    fun mergePayload(existing: Map<String, Any?>?, extras: Map<String, Any?>): Map<String, Any?> {
+        val merged = LinkedHashMap<String, Any?>(existing.orEmpty())
+        extras.forEach { (key, value) ->
+            when {
+                value == null || (value is String && value.isBlank()) -> merged.remove(key)
+                else -> merged[key] = if (value is String) value.trim() else value
+            }
+        }
+        return merged
+    }
+
+    fun payloadString(payload: Map<String, Any?>?, key: String): String =
+        (payload?.get(key) as? String).orEmpty()
+
+    fun payloadBool(payload: Map<String, Any?>?, key: String): Boolean = payload?.get(key) == true
+
     const val SWITCH_TITLE = "Switch Moment"
     const val SWITCH_SUBTITLE = "Your Business moments · tap to open"
     const val SWITCH_NEW = "+ New Business moment"

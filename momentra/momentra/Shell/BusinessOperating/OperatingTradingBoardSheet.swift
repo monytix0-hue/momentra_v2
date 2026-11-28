@@ -27,6 +27,48 @@ struct OperatingSheetTheme {
         warning: Color(hex: "#F59E0B"),
         negative: Color(hex: "#F87171")
     )
+
+    /// RST-SHEET ember — Spice Route View-all / Story (`#EA580C` on stone).
+    static let restaurant = OperatingSheetTheme(
+        accent: Color(hex: "#EA580C"),
+        accentSoft: Color(hex: "#FCD34D"),
+        canvas: Color(hex: "#1C1917"),
+        surface: Color(hex: "#1C1917"),
+        inset: Color(hex: "#44403C"),
+        border: Color.white.opacity(0.08),
+        ink: Color(hex: "#FAFAF9"),
+        body: Color(hex: "#A8A29E"),
+        warning: Color(hex: "#F59E0B"),
+        negative: Color(hex: "#F87171")
+    )
+
+    /// Harbor Mart RTL-SHEET — rose on maroon/slate.
+    static let retail = OperatingSheetTheme(
+        accent: Color(hex: "#F43F5E"),
+        accentSoft: Color(hex: "#FFE4E6"),
+        canvas: Color(hex: "#0B0A1F"),
+        surface: Color(hex: "#1E293B"),
+        inset: Color(hex: "#170D11"),
+        border: Color(hex: "#F43F5E").opacity(0.40),
+        ink: Color(hex: "#F8FAFC"),
+        body: Color(hex: "#94A3B8"),
+        warning: Color(hex: "#F59E0B"),
+        negative: Color(hex: "#EF4444")
+    )
+
+    /// Consumer Service — teal on dark slate (SVC-SHEET).
+    static let consumerService = OperatingSheetTheme(
+        accent: Color(hex: "#0D9488"),
+        accentSoft: Color(hex: "#84CC16"),
+        canvas: Color(hex: "#042F2E"),
+        surface: Color(hex: "#134E4A"),
+        inset: Color(hex: "#042F2E"),
+        border: Color(hex: "#1E293B"),
+        ink: Color(hex: "#F1F5F9"),
+        body: Color(hex: "#94A3B8"),
+        warning: Color(hex: "#F59E0B"),
+        negative: Color(hex: "#F87171")
+    )
 }
 
 /// Shared View-all bottom sheet chrome for Trading (Figma TRD-SHEET).

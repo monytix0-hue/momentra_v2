@@ -13,14 +13,14 @@ struct BusinessSetupFieldInputPolicyTests {
 
     @Test func setupFieldsSubmitWithDone() {
         #expect(
-            caseName(BusinessSetupFieldInputPolicy.submitLabel) == "done",
+            caseName(BusinessSetupFieldInputPolicy.submitLabel) == caseName(SubmitLabel.done),
             "Setup fields must submit with .done"
         )
     }
 
     @Test func setupScrollDismissesTheKeyboardInteractively() {
         #expect(
-            caseName(BusinessSetupFieldInputPolicy.scrollDismissesKeyboard) == "interactively",
+            caseName(BusinessSetupFieldInputPolicy.scrollDismissesKeyboard) == caseName(ScrollDismissesKeyboardMode.interactively),
             "Setup scroll must dismiss the keyboard interactively"
         )
     }

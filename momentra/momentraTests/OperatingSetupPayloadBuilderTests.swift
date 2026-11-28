@@ -449,11 +449,11 @@ struct OperatingSetupPayloadBuilderTests {
         )
         #expect(missingGstin.fieldErrors["gstin"] == "GSTIN is required when GST tracking is on.")
 
+        // MFG dual-writes budget <-> target (lockstep with Android), so only flag both when both are missing.
         let missingTarget = OperatingSetupPayloadBuilder.build(
             preferences: [
                 "businessName": "Forge & Form",
                 "companyName": "Forge & Form",
-                "monthlyBudget": "900000",
                 "monthlyTarget": "0",
                 "channels": "Direct B2B",
             ],
@@ -461,6 +461,7 @@ struct OperatingSetupPayloadBuilderTests {
             title: "Forge"
         )
         #expect(missingTarget.fieldErrors["monthlyTarget"] == "Monthly target must be a positive amount.")
+        #expect(missingTarget.fieldErrors["monthlyBudget"] == "Monthly budget must be a positive amount.")
     }
 
     @Test func mfgHappyPathMapsBudgetTargetAndCurrency() {

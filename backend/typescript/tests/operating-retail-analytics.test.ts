@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   normalizeOperatingPreferences,
   projectOperatingMoment,
+  quickAddsForSubtype,
   type OperatingEventRow,
 } from '../src/modules/business/operating-catalog';
 import {
@@ -130,7 +131,7 @@ describe('retail functional analytics RF / ALL', () => {
     })))).length, 0);
   });
 
-  it('RF-02: itemized sale does not move stock until a stock event', () => {
+  it('RF-02: itemized sale of a tracked SKU posts one stock reduction; untracked does not move stock', () => {
     const opening = event('open', 'STOCK', {
       title: 'SKU-A',
       quantity: '10',
@@ -142,7 +143,7 @@ describe('retail functional analytics RF / ALL', () => {
         eventType: 'SALE',
         title: 'Itemized',
         channelName: 'Store',
-        lines: [{ itemName: 'SKU-A', quantity: '2', unit: 'pcs', unitPrice: '18000' }],
+        lines: [{ itemName: 'SKU-A', quantity: '2', unit: 'pcs', unitPrice: '18000', tracked: true }],
         contract: { entryMode: 'ITEMIZED', paymentState: 'RECEIVED' },
       }),
       asRetail([opening])
@@ -154,11 +155,27 @@ describe('retail functional analytics RF / ALL', () => {
       amount: saleWrite.amount,
       paymentStatus: saleWrite.paymentStatus,
       paymentRelevance: 'RECEIVABLE',
-      lines: [{ itemName: 'SKU-A', quantity: '2', unit: 'pcs', unitPrice: '18000' }],
+      lines: [{ itemName: 'SKU-A', quantity: '2', unit: 'pcs', unitPrice: '18000', tracked: true }],
       contract: saleWrite.contract,
     });
     const positions = stockPositions(asRetail([opening, sale]));
-    assert.equal(positions.find((row) => row.item === 'SKU-A')?.onHand, 10);
+    assert.equal(positions.find((row) => row.item === 'SKU-A')?.onHand, 8);
+    const untracked = event('sale-u', 'SALE', {
+      amount: '36000.0000',
+      paymentStatus: 'COLLECTED',
+      paymentRelevance: 'RECEIVABLE',
+      lines: [{ itemName: 'SKU-A', quantity: '2', unit: 'pcs', unitPrice: '18000' }],
+      contract: { entryMode: 'ITEMIZED', paymentState: 'RECEIVED' },
+    });
+    assert.equal(stockPositions(asRetail([opening, untracked])).find((row) => row.item === 'SKU-A')?.onHand, 10);
+    const withChild = event('stock', 'STOCK', {
+      title: 'SKU-A',
+      quantity: '2',
+      unit: 'pcs',
+      parentEventId: 'sale',
+      contract: { stockAction: 'REDUCE', stockReason: 'sale' },
+    });
+    assert.equal(stockPositions(asRetail([opening, sale, withChild])).find((row) => row.item === 'SKU-A')?.onHand, 8);
   });
 
   it('RF-03/RF-04: partial collection reduces receivable without changing sales', () => {
@@ -392,6 +409,7 @@ describe('consumer service analytics CS / CS-L', () => {
         title: 'Haircut',
         occurredAt: '2026-10-20T10:30:00.000Z',
         amount: '500',
+        counterpartyName: 'Maya',
       }),
       []
     );
@@ -925,5 +943,212 @@ describe('retail food consumer v4 GST and boundaries', () => {
     ]);
     assert.equal(returned[0]?.onHand, 1);
     assert.equal(matchingIdempotency([{ operatingEventId: 'sale', idempotencyKey: 'retry' }], 'retry')?.operatingEventId, 'sale');
+  });
+});
+
+describe('consumer-service hub projection', () => {
+  it('hub groups + tagline + Charge/Booking; no Journey/Fulfilment', () => {
+    const writeCodes = new Set(quickAddsForSubtype('CONSUMER_SERVICE').map((q) => q.code));
+    assert.ok(writeCodes.has('SERVICE'));
+    assert.ok(writeCodes.has('APPOINTMENT'));
+
+    const view = projectOperatingMoment({
+      familyCode: 'RETAIL_CONSUMER',
+      prefs: prefs('CONSUMER_SERVICE', '100000', '100000'),
+      role: 'OWNER_ADMIN',
+      events: [],
+    });
+
+    assert.equal(view.tagline, 'Book. Deliver. Charge.');
+    assert.ok(view.quickAddHub);
+    const groups = Object.fromEntries(view.quickAddHub!.groups.map((g) => [g.id, g]));
+
+    assert.equal(groups.CORE?.tiles.length, 10);
+    const core = new Set(groups.CORE?.tiles.map((t) => t.code) ?? []);
+    for (const code of [
+      'SERVICE',
+      'PURCHASE',
+      'COLLECTION',
+      'PAYMENT',
+      'SPEND',
+      'STOCK',
+      'APPOINTMENT',
+      'STATUS',
+      'BUDGET',
+      'ISSUE',
+    ]) {
+      assert.ok(core.has(code), `missing core ${code}`);
+    }
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'STATUS')?.mapsTo, 'UPDATE');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'SERVICE')?.label, 'Charge');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'APPOINTMENT')?.label, 'Booking');
+
+    assert.equal(groups.SUPPORT?.tiles.length, 4);
+    const support = new Set(groups.SUPPORT?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['CLIENTS', 'SERVICES_RATE_CARD', 'ROOMS_STAFF', 'INVITE_QR']) {
+      assert.ok(support.has(code), `missing support ${code}`);
+    }
+    assert.equal(groups.SUPPORT?.tiles.every((t) => t.chromeOnly === true && t.kind === 'NAV'), true);
+
+    assert.equal(groups.UTILITIES?.tiles.length, 3);
+    const hold = groups.UTILITIES?.tiles.find((t) => t.code === 'HOLD');
+    const transfer = groups.UTILITIES?.tiles.find((t) => t.code === 'TRANSFER');
+    const reprint = groups.UTILITIES?.tiles.find((t) => t.code === 'REPRINT');
+    assert.equal(hold?.chromeOnly, false);
+    assert.equal(hold?.kind, 'WRITE');
+    assert.equal(hold?.mapsTo, 'APPOINTMENT');
+    assert.equal(hold?.subtitle, 'Pause a slot');
+    assert.equal(transfer?.chromeOnly, false);
+    assert.equal(transfer?.kind, 'WRITE');
+    assert.equal(transfer?.mapsTo, 'UPDATE');
+    assert.equal(transfer?.subtitle, 'Staff · room');
+    assert.equal(reprint?.chromeOnly, false);
+    assert.equal(reprint?.kind, 'NAV');
+    assert.equal(reprint?.mapsTo, 'INVOICE');
+    assert.equal(reprint?.subtitle, 'Invoice copy');
+    assert.equal(view.quickAddHub?.groups.some((g) => g.id === 'JOURNEY'), false);
+    assert.equal(view.quickAddHub?.groups.some((g) => g.id === 'FULFILMENT'), false);
+  });
+
+});
+
+describe('retail-store hub projection', () => {
+  it('hub groups + tagline + Sale/Order; Utilities include Purchase Order', () => {
+    const writeCodes = new Set(quickAddsForSubtype('RETAIL_STORE').map((q) => q.code));
+    assert.ok(writeCodes.has('SALE'));
+    assert.ok(writeCodes.has('ORDER'));
+
+    const view = projectOperatingMoment({
+      familyCode: 'RETAIL_CONSUMER',
+      prefs: prefs('RETAIL_STORE', '100000', '100000'),
+      role: 'OWNER_ADMIN',
+      events: [],
+    });
+
+    assert.equal(view.tagline, 'Stock. Sell. Settle.');
+    assert.ok(view.quickAddHub);
+    const groups = Object.fromEntries(view.quickAddHub!.groups.map((g) => [g.id, g]));
+
+    assert.equal(groups.CORE?.tiles.length, 10);
+    const core = new Set(groups.CORE?.tiles.map((t) => t.code) ?? []);
+    for (const code of [
+      'SALE',
+      'PURCHASE',
+      'COLLECTION',
+      'PAYMENT',
+      'SPEND',
+      'STOCK',
+      'ORDER',
+      'STATUS',
+      'BUDGET',
+      'ISSUE',
+    ]) {
+      assert.ok(core.has(code), `missing core ${code}`);
+    }
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'STATUS')?.mapsTo, 'UPDATE');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'SALE')?.label, 'Sale');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'ORDER')?.label, 'Order');
+
+    assert.equal(groups.SUPPORT?.tiles.length, 4);
+    const support = new Set(groups.SUPPORT?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['SUPPLIERS', 'CATALOGUE', 'LOCATIONS', 'INVITE_QR']) {
+      assert.ok(support.has(code), `missing support ${code}`);
+    }
+    assert.equal(groups.SUPPORT?.tiles.every((t) => t.chromeOnly === true && t.kind === 'NAV'), true);
+
+    assert.equal(groups.UTILITIES?.tiles.length, 4);
+    const utils = new Set(groups.UTILITIES?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['HOLD', 'TRANSFER', 'REPRINT', 'PURCHASE_ORDER']) {
+      assert.ok(utils.has(code), `missing utility ${code}`);
+    }
+    assert.equal(groups.UTILITIES?.tiles.find((t) => t.code === 'PURCHASE_ORDER')?.mapsTo, 'ORDER');
+    const hold = groups.UTILITIES?.tiles.find((t) => t.code === 'HOLD');
+    const transfer = groups.UTILITIES?.tiles.find((t) => t.code === 'TRANSFER');
+    const reprint = groups.UTILITIES?.tiles.find((t) => t.code === 'REPRINT');
+    assert.equal(hold?.chromeOnly, false);
+    assert.equal(hold?.kind, 'WRITE');
+    assert.equal(hold?.mapsTo, 'SALE');
+    assert.equal(transfer?.chromeOnly, false);
+    assert.equal(transfer?.kind, 'WRITE');
+    assert.equal(transfer?.mapsTo, 'STOCK');
+    assert.equal(reprint?.chromeOnly, false);
+    assert.equal(reprint?.kind, 'NAV');
+    assert.equal(reprint?.mapsTo, 'INVOICE');
+    assert.equal(view.quickAddHub?.groups.some((g) => g.id === 'JOURNEY'), false);
+    assert.equal(view.quickAddHub?.groups.some((g) => g.id === 'FULFILMENT'), false);
+  });
+});
+
+describe('restaurant-food hub projection', () => {
+  it('hub groups + tagline + Sale/Order/KOT; Retail hub unchanged', () => {
+    const writeCodes = new Set(quickAddsForSubtype('RESTAURANT_FOOD').map((q) => q.code));
+    assert.ok(writeCodes.has('SALE'));
+    assert.ok(writeCodes.has('ORDER'));
+
+    const view = projectOperatingMoment({
+      familyCode: 'RETAIL_CONSUMER',
+      prefs: prefs('RESTAURANT_FOOD', '100000', '100000'),
+      role: 'OWNER_ADMIN',
+      events: [],
+    });
+
+    assert.equal(view.tagline, 'Order. Serve. Collect.');
+    assert.ok(view.quickAddHub);
+    const groups = Object.fromEntries(view.quickAddHub!.groups.map((g) => [g.id, g]));
+
+    assert.equal(groups.CORE?.tiles.length, 10);
+    const core = new Set(groups.CORE?.tiles.map((t) => t.code) ?? []);
+    for (const code of [
+      'SALE',
+      'PURCHASE',
+      'COLLECTION',
+      'PAYMENT',
+      'SPEND',
+      'STOCK',
+      'ORDER',
+      'STATUS',
+      'BUDGET',
+      'ISSUE',
+    ]) {
+      assert.ok(core.has(code), `missing core ${code}`);
+    }
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'STATUS')?.mapsTo, 'UPDATE');
+    assert.equal(groups.CORE?.tiles.find((t) => t.code === 'SALE')?.subtitle, 'Bill / direct sale');
+
+    assert.equal(groups.SUPPORT?.tiles.length, 4);
+    const support = new Set(groups.SUPPORT?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['VENDORS', 'MENU', 'STATIONS', 'INVITE_QR']) {
+      assert.ok(support.has(code), `missing support ${code}`);
+    }
+    assert.equal(groups.SUPPORT?.tiles.every((t) => t.chromeOnly === true && t.kind === 'NAV'), true);
+
+    assert.equal(groups.UTILITIES?.tiles.length, 4);
+    const utils = new Set(groups.UTILITIES?.tiles.map((t) => t.code) ?? []);
+    for (const code of ['KOT_SEND', 'KOT_FIRE', 'KOT_REPRINT', 'PURCHASE_ORDER']) {
+      assert.ok(utils.has(code), `missing utility ${code}`);
+    }
+    assert.equal(groups.UTILITIES?.tiles.find((t) => t.code === 'KOT_SEND')?.mapsTo, 'ORDER');
+    assert.equal(groups.UTILITIES?.tiles.find((t) => t.code === 'KOT_FIRE')?.mapsTo, 'UPDATE');
+    assert.equal(groups.UTILITIES?.tiles.find((t) => t.code === 'KOT_REPRINT')?.chromeOnly, false);
+    assert.equal(groups.UTILITIES?.tiles.find((t) => t.code === 'PURCHASE_ORDER')?.mapsTo, 'ORDER');
+    assert.equal(view.quickAddHub?.groups.some((g) => g.id === 'JOURNEY'), false);
+    assert.equal(view.quickAddHub?.groups.some((g) => g.id === 'FULFILMENT'), false);
+
+    const retail = projectOperatingMoment({
+      familyCode: 'RETAIL_CONSUMER',
+      prefs: prefs('RETAIL_STORE', '100000', '100000'),
+      role: 'OWNER_ADMIN',
+      events: [],
+    });
+    assert.equal(retail.tagline, 'Stock. Sell. Settle.');
+    assert.equal(retail.quickAddHub?.groups.find((g) => g.id === 'UTILITIES')?.tiles.some((t) => t.code === 'KOT_SEND'), false);
+
+    const service = projectOperatingMoment({
+      familyCode: 'RETAIL_CONSUMER',
+      prefs: prefs('CONSUMER_SERVICE', '100000', '100000'),
+      role: 'OWNER_ADMIN',
+      events: [],
+    });
+    assert.equal(service.tagline, 'Book. Deliver. Charge.');
   });
 });

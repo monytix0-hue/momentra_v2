@@ -64,7 +64,8 @@ fun OperatingV12PulseScreen(
             paymentCard(model, theme, currency, onViewAll)
             if (model.financeVisible) financeCard(model, theme, currency, onViewAll)
             activityCard(model, theme, currency, onViewAll, onOpenRow)
-            if (gstOn) gstCard(model, theme, currency, onViewAll)
+            // Contract §9.P06 — show only when GST enabled and projection carries gstPosition (never invent zeros).
+            if (gstOn && model.gstPosition != null) gstCard(model, theme, currency, onViewAll)
         }
     }
 }
@@ -465,22 +466,111 @@ fun OperatingV12MomentsScreen(
             ),
         )
         OperatingV12QuickActions(theme = theme, onOpen = onCapture)
+        // Restaurant Food · Spice Route Moments View-all map: M1 / M2 / network / M4.
+        if (theme.isRestaurantFood) {
+            sectionCard(
+                model, theme, "M1", "My Restaurant",
+                "Outlet identity · plan · GST · hours · menu",
+                listOf("identity", "plan", "gst"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "M2", "People",
+                "Owner · kitchen · floor · cashier",
+                listOf("owner", "staff", "roles"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "network", "Business Network",
+                "In-dining · takeaway · cloud · vendors",
+                listOf("buyers", "suppliers", "channels"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "M4", "Open Commitments",
+                "Open tickets · AR/AP · not alarms",
+                listOf("toCollect", "toPay", "openOrders"),
+                mapOf("AR" to "AR", "toCollect" to "AR", "toPay" to "AP", "openOrders" to "Orders / KOT"),
+                onViewAll, onOpenRow,
+            )
+            return@Column
+        }
+        // BrightCare Moments — M01–M04 exact Figma titles (never Trading People & Network).
+        if (theme.isConsumerService) {
+            sectionCard(
+                model, theme, "M1", "My Services Business",
+                "Studio identity · plan · GST · hours · services",
+                listOf("identity", "plan", "gst"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "M2", "People",
+                "Owner · staff · roles · invite",
+                listOf("owner", "staff", "roles"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "network", "Business Network",
+                "Named clients · walk-in · suppliers / channels",
+                listOf("buyers", "suppliers", "channels"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "M4", "Open Commitments",
+                "Open bookings · AR/AP · not alarms",
+                listOf("toCollect", "toPay", "openOrders"),
+                mapOf("AR" to "AR", "toCollect" to "AR", "toPay" to "AP", "openOrders" to "Bookings"),
+                onViewAll, onOpenRow,
+            )
+            return@Column
+        }
+        // Harbor Mart Moments — M01–M04 exact Figma titles (never Trading Dealers / Fulfilment).
+        if (theme.isRetailStore) {
+            sectionCard(
+                model, theme, "M1", "My Retail Business",
+                "Store identity · plan · GST · hours",
+                listOf("identity", "plan", "gst"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "M2", "People",
+                "Owner · floor · cashier · invite",
+                listOf("owner", "staff", "roles"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "network", "Business Network",
+                "Walk-in · named credit · suppliers / channels",
+                listOf("buyers", "suppliers", "channels"), emptyMap(), onViewAll, onOpenRow,
+            )
+            sectionCard(
+                model, theme, "M4", "Open Commitments",
+                "What is still open · not alarms",
+                listOf("toCollect", "toPay", "openOrders"),
+                mapOf("AR" to "AR", "toCollect" to "AR", "toPay" to "AP", "openOrders" to "Orders"),
+                onViewAll, onOpenRow,
+            )
+            return@Column
+        }
         val openTitle = when {
+            theme.isRetailStore -> "Open Store Commitments"
+            theme.isConsumerService -> "Open Bookings"
             theme.isMadeToOrder -> "Open Jobs"
             theme.isManufacturing -> "Open Commitments"
             else -> "Open Commitments"
         }
-        val openOrdersLabel = if (theme.isMadeToOrder) "Jobs" else "Open orders"
+        val openOrdersLabel = when {
+            theme.isRetailStore -> "Orders"
+            theme.isConsumerService -> "Bookings"
+            theme.isMadeToOrder -> "Jobs"
+            else -> "Open orders"
+        }
         sectionCard(model, theme, "M4", openTitle, "What is still open · not alarms",
             listOf("toCollect", "toPay", "openOrders"),
             mapOf("AR" to "AR", "toCollect" to "AR", "toPay" to "AP", "openOrders" to openOrdersLabel),
             onViewAll, onOpenRow)
         val ordersTitle = when {
+            theme.isRetailStore -> "Orders & Commitments"
+            theme.isConsumerService -> "Appointments / Jobs"
             theme.isMadeToOrder -> "Current Jobs"
             theme.isManufacturing -> "Work Orders & Commitments"
             else -> "Orders & Commitments"
         }
         val ordersSub = when {
+            theme.isRetailStore -> "Customer / PO · commitment only · not revenue"
+            theme.isConsumerService -> "Booked · in progress · completed · not revenue"
             theme.isMadeToOrder -> "Confirmed jobs · commitment only · not revenue"
             theme.isManufacturing -> "Plant work orders · commitment only"
             theme.verticalKey == "distribution" -> "Open dealer & supplier orders · commitment only"
@@ -488,6 +578,13 @@ fun OperatingV12MomentsScreen(
         }
         sectionCard(model, theme, "orders", ordersTitle, ordersSub,
             listOf("openOrders", "inTransit", "netSales"), emptyMap(), onViewAll, onOpenRow)
+        if (theme.isConsumerService) {
+            sectionCard(
+                model, theme, "services", "Services",
+                "Finalized charge · completed · charge pending",
+                listOf("charged", "completed", "pending"), emptyMap(), onViewAll, onOpenRow,
+            )
+        }
         if (theme.isManufacturing) {
             // Backend familyMomentSections(MANUFACTURING_PRODUCTION): orders / production / stock.
             val productionTitle = if (theme.isMadeToOrder) "Job Output" else "Production"
@@ -502,11 +599,15 @@ fun OperatingV12MomentsScreen(
             )
         }
         val stockTitle = when {
+            theme.isRetailStore -> "Stock & Products"
+            theme.isConsumerService -> "Supplies & Stock"
             theme.isMadeToOrder -> "Job Operations"
             theme.isManufacturing -> "Stock & Products"
             else -> "Stock & Products"
         }
         val stockSub = when {
+            theme.isRetailStore -> "On hand · receive · damage · replenish"
+            theme.isConsumerService -> "Consumables · supply count · usage"
             theme.isMadeToOrder -> "WIP against open jobs · materials & FG"
             theme.isManufacturing -> "Material · WIP · finished goods"
             theme.verticalKey == "distribution" -> "Inbound receipts · outward deliveries · routes"
@@ -515,13 +616,19 @@ fun OperatingV12MomentsScreen(
         sectionCard(model, theme, "stock", stockTitle, stockSub,
             listOf("onHand", "stockMoves", "low"), emptyMap(), onViewAll, onOpenRow)
         if (!theme.isManufacturing) {
-            val networkSub = if (theme.verticalKey == "distribution") {
-                "Bound suppliers, dealers & channels"
-            } else {
-                "Bound suppliers, buyers & routes"
+            val networkTitle = when {
+                theme.isRetailStore -> "Customers & Network"
+                theme.isConsumerService -> "Customers & Network"
+                else -> "People & Network"
+            }
+            val networkSub = when {
+                theme.isRetailStore -> "Walk-in · named credit · suppliers / channels"
+                theme.isConsumerService -> "Named clients · anonymous · suppliers / channels"
+                theme.verticalKey == "distribution" -> "Bound suppliers, dealers & channels"
+                else -> "Bound suppliers, buyers & routes"
             }
             sectionCard(
-                model, theme, "network", "People & Network", networkSub,
+                model, theme, "network", networkTitle, networkSub,
                 listOf("buyers", "suppliers", "channels"), emptyMap(), onViewAll, onOpenRow,
             )
         }
@@ -578,20 +685,29 @@ fun OperatingV12LifeScreen(
             ),
         )
         val lifeBusiness = when {
-            theme.isMadeToOrder -> "Current Jobs Today"
+            theme.isRestaurantFood -> "Current Service"
+            theme.isRetailStore -> "Current Business"
+            theme.isConsumerService -> "Current Studio"
+            theme.isMadeToOrder -> "Current Jobs"
             // Projection widget label for MANUFACTURING_PRODUCTION L1.
-            theme.isManufacturing -> "Current Production / Business"
+            theme.isManufacturing -> "Current Production"
             else -> "Current Business"
         }
         sectionCard(model, theme, "L1", lifeBusiness, "As-of today · ${OperatingV12Date.today()}",
             listOf("sales", "stockMoves", "issues"), emptyMap(), onViewAll, onOpenRow)
         val lifeL2Title = when {
+            theme.isRestaurantFood -> "Sales & Orders"
+            theme.isRetailStore -> "Sales & Orders"
+            theme.isConsumerService -> "Bookings & Charges"
             theme.isMadeToOrder -> "Jobs & Customers"
             theme.isManufacturing -> "Orders / Buyers"
             theme.isTrading -> "Buyers & Channels"
             else -> "Dealers & Channels"
         }
         val lifeL2Sub = when {
+            theme.isRestaurantFood -> "In-dining · takeaway · cloud · billed revenue"
+            theme.isRetailStore -> "Counter · online · named credit · posted sales"
+            theme.isConsumerService -> "Appointment · walk-in · home · finalized revenue"
             theme.isMadeToOrder -> "Attributed work by customer and channel"
             theme.isManufacturing -> "Attributed plant sales by buyer and channel"
             theme.verticalKey == "distribution" -> "Dealer / channel mix · principals & routes"
@@ -607,10 +723,18 @@ fun OperatingV12LifeScreen(
             listOf("collected", "paid", "net"), emptyMap(), onViewAll, onOpenRow)
         // Projection widget label for MANUFACTURING_PRODUCTION L4 is Production Operations.
         val lifePeople = when {
+            theme.isRestaurantFood -> "Operations / Stock"
+            theme.isRetailStore -> "Operations / Stock"
+            theme.isConsumerService -> "Operations"
+            theme.isMadeToOrder -> "Job Operations"
             theme.isManufacturing -> "Production Operations"
             else -> "People & Activity"
         }
-        sectionCard(model, theme, "L4", lifePeople, "Assigned follow-ups",
+        sectionCard(model, theme, "L4", lifePeople, when {
+            theme.isRetailStore || theme.isRestaurantFood -> "On hand · receive · transfer · replenish"
+            theme.isConsumerService -> "Staff · rooms · issues · follow-ups"
+            else -> "Assigned follow-ups"
+        },
             listOf("stockMoves", "issues", "updates"), emptyMap(), onViewAll, onOpenRow)
     }
 }
@@ -650,6 +774,9 @@ fun OperatingV12MemoryScreen(
         )
         storyCta(theme, period, onStory)
         val me1Sub = when {
+            theme.isRestaurantFood -> "Closed periods · order · serve · collect ($period)"
+            theme.isRetailStore -> "Closed periods · stock · sell · settle ($period)"
+            theme.isConsumerService -> "Closed periods · bookings & charges ($period)"
             theme.isMadeToOrder -> "Closed periods · jobs & invoices ($period)"
             theme.isManufacturing -> "Closed periods · plant target v2 ($period)"
             else -> "Closed periods · target v2 ($period)"
@@ -659,19 +786,34 @@ fun OperatingV12MemoryScreen(
         sectionCard(model, theme, "ME2", "Money Memory", "Settled chains · FY 2026–27",
             listOf("collected", "paid", "credits"), emptyMap(), onViewAll, onOpenRow)
         val fulfilTitle = when {
+            theme.isRestaurantFood -> "People & Activity"
+            theme.isRetailStore -> "People & Activity"
+            theme.isConsumerService -> "People & Activity"
             theme.isMadeToOrder -> "Job Fulfilment Memory"
             theme.isManufacturing -> "Fulfilment Memory"
             else -> "Fulfilment Memory"
         }
         val fulfilSub = when {
+            theme.isRestaurantFood -> "Order → prep → ready → fulfill → bill → collect"
+            theme.isRetailStore -> "Stock → sell → collect → replenish → settle"
+            theme.isConsumerService -> "Book → deliver → finalize charge → collect"
             theme.isMadeToOrder -> "Job → produce → invoice → dispatch"
             theme.isManufacturing -> "Order → produce → dispatch"
             else -> "Order → dispatch → route delivery"
         }
-        sectionCard(model, theme, "fulfilment", fulfilTitle, fulfilSub,
-            listOf("delivered", "received", "returns"), emptyMap(), onViewAll, onOpenRow)
-        sectionCard(model, theme, "ME4", "People & Patterns", "Repeat behaviour · 6 months",
-            listOf("issues", "approvals"), emptyMap(), onViewAll, onOpenRow, columns = 2)
+        sectionCard(
+            model, theme,
+            if (theme.isRetailStore || theme.isRestaurantFood || theme.isConsumerService) "ME3" else "fulfilment",
+            fulfilTitle,
+            fulfilSub,
+            listOf("delivered", "received", "returns"), emptyMap(), onViewAll, onOpenRow,
+        )
+        sectionCard(
+            model, theme, "ME4",
+            if (theme.isRetailStore || theme.isRestaurantFood || theme.isConsumerService) "Patterns & Decisions" else "People & Patterns",
+            if (theme.isRetailStore || theme.isRestaurantFood || theme.isConsumerService) "Repeat behaviour · decisions · 6 months" else "Repeat behaviour · 6 months",
+            listOf("issues", "approvals"), emptyMap(), onViewAll, onOpenRow, columns = 2,
+        )
     }
 }
 

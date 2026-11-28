@@ -13,16 +13,7 @@ import { insertAudit, insertDomainEventAndOutbox } from '../../platform/events/o
 import {
   syncFinancialEffectsFromOperatingEvent,
 } from './finance-bridge';
-import { recordInventoryMovement, syncInventoryFromOperatingEvent } from './inventory-bridge';
-
-const OPPOSITE: Record<string, string> = {
-  RECEIPT: 'ISSUE',
-  ISSUE: 'RECEIPT',
-  TRANSFER_IN: 'TRANSFER_OUT',
-  TRANSFER_OUT: 'TRANSFER_IN',
-  RETURN: 'ISSUE',
-  ADJUSTMENT: 'ADJUSTMENT',
-};
+import { recordInventoryMovement, reversedMovement, syncInventoryFromOperatingEvent } from './inventory-bridge';
 
 export async function eventHasLedgerEffects(client: PoolClient, eventId: string): Promise<boolean> {
   const [o, m] = await Promise.all([
@@ -77,13 +68,14 @@ async function reverseInventory(
   );
   let n = 0;
   for (const row of rows.rows) {
-    const opposite = OPPOSITE[row.movement_kind] ?? 'ADJUSTMENT';
+    // Reversing an ADJUSTMENT negates its signed quantity (never re-adds +|X|).
+    const opposite = reversedMovement(row);
     await recordInventoryMovement(client, {
       companyId: args.companyId,
       momentId: args.momentId,
       sourceEventId: args.reversalEventId,
-      kind: opposite as 'RECEIPT' | 'ISSUE' | 'TRANSFER_IN' | 'TRANSFER_OUT' | 'ADJUSTMENT' | 'RETURN',
-      quantity: row.quantity,
+      kind: opposite.kind,
+      quantity: opposite.quantity,
       unit: row.unit,
       productId: row.product_id,
       locationId: row.location_id,
@@ -166,6 +158,13 @@ export async function appendCorrectionForOperatingEvent(
       payload: Record<string, unknown>;
       occurredAt?: string | null;
     };
+    /**
+     * Optional inventory sync for the correction row, run after the original is marked
+     * SUPERSEDED (Manufacturing posts from its full history). Default: generic bridge.
+     */
+    syncCorrectionInventory?: (correctionEventId: string) => Promise<void>;
+    /** Keep a top-level original's correction top-level (instead of parenting it to the original). */
+    keepTopLevel?: boolean;
   }
 ): Promise<{ reversalEventId: string; correctionEventId: string }> {
   const fin = await reverseFinance(client, { originalEventId: args.original.eventId });
@@ -248,7 +247,7 @@ export async function appendCorrectionForOperatingEvent(
           : 'NONE',
       args.correction.paymentStatus,
       args.correction.occurredAt ?? null,
-      args.correction.parentEventId ?? args.original.eventId,
+      args.correction.parentEventId ?? (args.keepTopLevel ? null : args.original.eventId),
       args.correction.quantity,
       JSON.stringify(correctionPayload),
     ]
@@ -267,15 +266,17 @@ export async function appendCorrectionForOperatingEvent(
     parentEventId: args.correction.parentEventId,
     dueAt: args.correction.dueAt,
   });
-  await syncInventoryFromOperatingEvent(client, {
-    companyId: args.companyId,
-    momentId: args.momentId,
-    eventId: correctionEventId,
-    eventType: args.original.eventType,
-    quantity: args.correction.quantity,
-    occurredAt: args.correction.occurredAt ?? null,
-    payload: correctionPayload,
-  });
+  if (!args.syncCorrectionInventory) {
+    await syncInventoryFromOperatingEvent(client, {
+      companyId: args.companyId,
+      momentId: args.momentId,
+      eventId: correctionEventId,
+      eventType: args.original.eventType,
+      quantity: args.correction.quantity,
+      occurredAt: args.correction.occurredAt ?? null,
+      payload: correctionPayload,
+    });
+  }
 
   // Mark original as superseded without mutating financial columns.
   await client.query(
@@ -292,6 +293,7 @@ export async function appendCorrectionForOperatingEvent(
       }),
     ]
   );
+  if (args.syncCorrectionInventory) await args.syncCorrectionInventory(correctionEventId);
 
   const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {
     eventName: 'OperatingEventCorrected',

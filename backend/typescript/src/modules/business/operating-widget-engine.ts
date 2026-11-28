@@ -11,6 +11,8 @@
  *   affected metrics must be null/unavailable rather than zero."
  */
 
+import { isHeldAppointmentSlot, isParkedRetailSale } from './operating-retail-contract';
+
 export type CoverageStatus = 'COMPLETE' | 'PARTIAL' | 'UNAVAILABLE' | 'ZERO';
 
 export type WidgetScreen = 'PULSE' | 'MOMENTS' | 'LIFE' | 'MEMORY';
@@ -59,12 +61,15 @@ export type EligibleEventLike = {
   paymentStatus: string;
   ledgerStatus?: 'SUPERSEDED' | null;
   parentEventId?: string | null;
+  contract?: import('./operating-retail-contract').OperatingContract | null;
 };
 
-/** Effective for finance/analytics: exclude pending/rejected/cancelled + SUPERSEDED + REVERSAL. */
+/** Effective for finance/analytics: exclude pending/rejected/cancelled + SUPERSEDED + REVERSAL + parked Retail drafts. */
 export function isEffectiveForAnalytics(row: EligibleEventLike): boolean {
   if (row.ledgerStatus === 'SUPERSEDED') return false;
   if (row.eventType === 'REVERSAL') return false;
+  if (isParkedRetailSale(row)) return false;
+  if (isHeldAppointmentSlot(row)) return false;
   return (
     row.approvalStatus !== 'PENDING' &&
     row.approvalStatus !== 'REJECTED' &&
@@ -78,7 +83,7 @@ export function num(value: string | number | null | undefined): number {
 }
 
 export function money(value: number): string {
-  return value.toFixed(2);
+  return value.toFixed(4);
 }
 
 /**

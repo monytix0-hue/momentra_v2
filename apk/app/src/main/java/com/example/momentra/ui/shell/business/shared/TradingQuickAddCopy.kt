@@ -58,8 +58,25 @@ object TradingQuickAddCopy {
             "Save creates commitment. Record Sale / Record Purchase select eligible orders and prefill unexecuted lines. Direct sale without order remains allowed."
         "SHIPMENT", "DELIVERY" ->
             "Outgoing reduces undelivered sale qty + stock once. Incoming reduces unreceived purchase qty + increases stock. Money settlement stays on Collection/Payment."
+        "HOLD" ->
+            "Freezes an open order or dispatch at its current amount. Release explicitly — no auto-unfreeze."
+        "TRANSFER" ->
+            "Moves quantity between two locations. No sale or purchase — stock only changes place."
+        "REPRINT" ->
+            "Re-prints a previously posted document. Never posts a new event or changes the original."
         else -> "One capture posts one event. Nothing here rewrites an approved record."
     }
+
+    /** Entry-mode-aware WHY for PURCHASE (Quick cost vs Itemized), matching Distribution's split. */
+    fun why(mode: String, entryMode: String?): String {
+        if (mode.uppercase() != "PURCHASE") return why(mode)
+        return if (entryMode.orEmpty().contains("Item", ignoreCase = true)) PURCHASE_WHY_ITEMIZED else PURCHASE_WHY_QUICK
+    }
+
+    const val PURCHASE_WHY_QUICK =
+        "Quick cost records the supplier invoice and payable only — no goods state and no stock. Switch to Itemized to receive goods (now / part / later). Payable remains until Payment allocates."
+    const val PURCHASE_WHY_ITEMIZED =
+        "Part received adds stock only for the received qty per line; pending qty waits for Delivery → Incoming. Payable = supplier invoice total − paid, until Payment allocates."
 
     fun cta(mode: String): String = when (mode.uppercase()) {
         "SALE" -> "Save sale"
@@ -74,6 +91,9 @@ object TradingQuickAddCopy {
         "APPROVAL" -> "Confirm action"
         "ORDER" -> "Save order"
         "SHIPMENT", "DELIVERY" -> "Save delivery"
+        "HOLD" -> "Hold record"
+        "TRANSFER" -> "Confirm transfer"
+        "REPRINT" -> "Reprint · duplicate copy"
         else -> "Save"
     }
 
@@ -167,5 +187,26 @@ object TradingQuickAddCopy {
         val value = raw?.trim().orEmpty()
         if (value.isEmpty() || value == "—") return "—"
         return formatOperatingAmount(currency, value, visible = true)
+    }
+
+    // ---- Empty source states — trading terminology (dealer/principal, not customer/supplier) ----
+
+    fun emptyTitle(mode: String): String? = when (mode.uppercase()) {
+        "COLLECTION" -> "NOTHING TO COLLECT"
+        "PAYMENT", "REIMBURSE" -> "NOTHING TO PAY"
+        "RETURN" -> "NOTHING TO RETURN"
+        "SHIPMENT", "DELIVERY" -> "NOTHING TO DELIVER"
+        else -> null
+    }
+
+    fun emptyBody(mode: String, party: String? = null): String {
+        val who = party?.trim().orEmpty()
+        return when (mode.uppercase()) {
+            "COLLECTION" -> "${who.ifBlank { "This dealer" }} has no unpaid or part-paid sales. Record a sale first, or pick another dealer. Collection never creates a sale."
+            "PAYMENT", "REIMBURSE" -> "${who.ifBlank { "This supplier" }} has no unpaid or part-paid purchases or expenses. Record a purchase first, or pick another supplier. Payment never creates a purchase."
+            "RETURN" -> "${who.ifBlank { "This party" }} has no posted sale with returnable qty or amount. A return needs an eligible source — no free-standing credit note."
+            "SHIPMENT", "DELIVERY" -> "${who.ifBlank { "This party" }} has no undelivered sale or unreceived purchase qty. Delivery never creates a sale or purchase."
+            else -> "Nothing is open for this Quick Add."
+        }
     }
 }

@@ -149,4 +149,148 @@ object MarketingClientQuickAddCopy {
         "RESULT" -> "Result"
         else -> title(code)
     }
+
+    // region QA-01…QA-10 field specs (Figma `5:30680`…`5:31387`)
+
+    /** QA-01 Activity type chips. */
+    val ACTIVITY_TYPES: List<String> = listOf("Creative", "Publish", "Booking", "Event", "Hold")
+    const val ACTIVITY_DETAILS_HEADER = "Activity details"
+    const val ACTIVITY_OWNERSHIP_HEADER = "Ownership & timing"
+
+    /** QA-02 reporting mode chips. */
+    val PROGRESS_MODES: List<String> = listOf("Incremental", "Cumulative")
+    val PROGRESS_STATUSES: List<String> = listOf("Not started", "In progress", "Blocked", "Done")
+    const val PROGRESS_PROOF_HINT = "Attach evidence or paste publishing URL"
+
+    val SPEND_CATEGORIES: List<String> = listOf(
+        "Paid advertising", "Production", "Influencer", "Print", "Events", "Tools", "Other",
+    )
+    const val VENDOR_SAVED_ONLY = "Select from saved vendors only."
+    const val VENDOR_CREATE = "Vendor not listed? Create vendor"
+    const val CLIENT_SAVED_ONLY = "Select from saved clients only."
+    const val CLIENT_CREATE = "Client not listed? Create client"
+
+    val PAYMENT_METHODS: List<String> = listOf("Bank transfer", "UPI", "Cheque", "Card", "Cash")
+    const val PAYMENT_EMPTY = "Nothing to settle · no open AP"
+    const val COLLECTION_EMPTY = "Nothing to collect · no open AR"
+    const val NOTHING_TO_ALLOCATE = "Nothing to allocate"
+
+    /** QA-05 invoice kind chips. */
+    val INVOICE_KINDS: List<String> = listOf("Retainer", "Deliverable", "Pass-through", "Reprint")
+    const val SERVICE_SEARCH_HINT = "Search name, category or SAC"
+    const val SERVICE_FIND = "Find a service or rate card"
+    const val ADD_ANOTHER_SERVICE = "+ Add another service"
+
+    /** QA-07 revision kinds → backend `revisionKind`. */
+    val REVISION_KINDS: List<Pair<String, String>> = listOf(
+        "Budget" to "BUDGET",
+        "Target" to "TARGET",
+        "Monthly plan" to "MONTHLY_PLAN",
+        "Channel allocation" to "CHANNEL_ALLOCATION",
+    )
+    val REVISION_REASONS: List<String> = listOf(
+        "Scope change", "Client request", "Performance", "Seasonality", "Correction",
+    )
+
+    /** QA-08 decision chips → backend `decisionAction`. */
+    val DECISION_ACTIONS: List<Pair<String, String>> = listOf(
+        "Approve" to "APPROVE",
+        "Reject" to "REJECT",
+        "Changes" to "CHANGES",
+        "Request" to "REQUEST",
+        "Delegate" to "DELEGATE",
+    )
+
+    /** QA-09 update kinds → backend `updateType` (Escalation/Resolution ride as ISSUE/NOTE). */
+    val UPDATE_TYPES: List<Pair<String, String>> = listOf(
+        "Update" to "NOTE",
+        "Issue" to "ISSUE",
+        "Risk" to "RISK",
+        "Escalation" to "ISSUE",
+        "Resolution" to "NOTE",
+    )
+    val SEVERITIES: List<Pair<String, String>> = listOf(
+        "Low" to "LOW",
+        "Medium" to "MEDIUM",
+        "High" to "HIGH",
+        "Critical" to "CRITICAL",
+    )
+
+    /** QA-10 metric chips with locked units (server `MARKETING_METRIC_UNITS`). */
+    val RESULT_METRICS: List<Pair<String, String>> = listOf(
+        "Leads" to "LEADS",
+        "Reach" to "REACH",
+        "Impressions" to "IMPRESSIONS",
+        "Clicks" to "CLICKS",
+        "CTR" to "CTR",
+        "Orders" to "ORDERS",
+        "Conversion rate" to "CONVERSION_RATE",
+        "CPL" to "CPL",
+        "CPA" to "CPA",
+        "CPC" to "CPC",
+        "CPM" to "CPM",
+        "ROAS" to "ROAS",
+        "Attributed sales" to "ATTRIBUTED_SALES",
+    )
+    const val ADD_METRIC = "+ Add metric"
+    const val COVERAGE_BLANK = "Blank = not measured (≠ 0)"
+    val RESULT_SOURCES: List<String> = listOf("CRM", "Ads manager", "Analytics", "Manual")
+    val ATTRIBUTION_MODELS: List<String> = listOf("Last click", "First click", "Linear", "Data-driven")
+
+    fun metricUnit(metricCode: String): String = when (metricCode.uppercase()) {
+        "CTR", "CONVERSION_RATE" -> "%"
+        "ROAS" -> "x"
+        "CPL", "CPA", "CPC", "CPM", "REVENUE", "SALES", "ATTRIBUTED_SALES" -> "INR"
+        else -> "count"
+    }
+
+    /** Sales / ROAS metrics need an attribution window + model (C · sales / ROAS). */
+    fun needsAttribution(metricCode: String): Boolean =
+        metricCode.uppercase() in setOf("ROAS", "ATTRIBUTED_SALES", "REVENUE", "SALES")
+
+    /** QA-09 dynamic CTA — "Post risk", "Post issue", … */
+    fun updateCta(label: String): String = when (label.trim().lowercase()) {
+        "", "update" -> "Post update"
+        else -> "Post ${label.trim().lowercase()}"
+    }
+
+    /** QA-08 CTA follows the chosen decision. */
+    fun decisionCta(label: String): String = when (label.trim().lowercase()) {
+        "approve" -> "Save decision"
+        "delegate" -> "Delegate decision"
+        "request" -> "Request decision"
+        else -> "Save decision"
+    }
+
+    fun holdCta(slip: String?): String = slip?.takeIf { it.isNotBlank() }?.let { "Hold campaign · $it" } ?: "Hold campaign"
+    fun resumeCta(slip: String?): String = slip?.takeIf { it.isNotBlank() }?.let { "Resume campaign · $it" } ?: "Resume campaign"
+    const val HOLD_STICKY = "No spend or billing while held"
+    const val HOLD_SUBTITLE = "Paused campaign · no spend, no billing"
+    fun transferCta(amountLabel: String?): String =
+        amountLabel?.takeIf { it.isNotBlank() }?.let { "Confirm transfer · $it" } ?: "Confirm transfer"
+    const val TRANSFER_STICKY = "Transfer never posts spend"
+    const val TRANSFER_SUBTITLE = "Move budget between channels · no revenue, no spend"
+    const val TRANSFER_SPEND_IMPACT = "None"
+    const val REPRINT_STICKY = "Same invoice no. — never duplicates revenue"
+    const val REPRINT_SUBTITLE = "Re-print posted client invoice · same number"
+    val REPRINT_REASONS: List<String> = listOf("Buyer asked for duplicate", "Lost in transit", "Correction note", "Audit copy")
+
+    /** Figma date-conflict cards (`Review payment date` / `Review collection date` / `Review effective date`). */
+    fun dateConflictTitle(mode: String): String = when (mode.uppercase()) {
+        "PAYMENT" -> "Review payment date"
+        "COLLECTION" -> "Review collection date"
+        else -> "Review effective date"
+    }
+
+    fun dateConflictBody(mode: String, chosen: String, other: String, version: Int? = null): String = when (mode.uppercase()) {
+        "PAYMENT" -> "Paid on is $chosen, but another supplied paid-on date is $other. Confirm one before saving."
+        "COLLECTION" -> "Received on is $chosen, but another supplied received-on date is $other. Confirm one before saving."
+        else -> "Effective from is $chosen, but another supplied effective date is $other. " +
+            "Confirm one${version?.let { " for version $it" } ?: " before saving"}."
+    }
+
+    /** `Auto · INV-xxxx` invoice-number preview. */
+    fun autoInvoiceLabel(next: String?): String = next?.takeIf { it.isNotBlank() }?.let { "Auto · $it" } ?: "Auto · INV-xxxx"
+
+    // endregion
 }

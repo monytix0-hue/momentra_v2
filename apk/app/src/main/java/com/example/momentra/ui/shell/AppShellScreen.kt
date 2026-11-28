@@ -112,6 +112,7 @@ import com.example.momentra.ui.shell.business.shared.OperatingMomentCatalog
 import com.example.momentra.ui.shell.business.shared.OperatingMomentPage
 import com.example.momentra.ui.shell.business.shared.OperatingProjectionCache
 import com.example.momentra.ui.shell.business.shared.OperatingTab
+import com.example.momentra.ui.shell.business.shared.OperatingToastOverlay
 import com.example.momentra.ui.shell.business.shared.resolveOperatingCompanyId
 import com.example.momentra.ui.shell.group.shared.GroupBudgetSheet
 import com.example.momentra.ui.shell.group.shared.GroupCollabKind
@@ -1438,6 +1439,27 @@ fun AppShellScreen(
                     .background(Color(0xFF2D1F5E))
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             )
+        }
+    }
+    // Operating capture toasts (Trading / Retail / MTO) — survives sheet dismiss.
+    if (state.selectedContext == AppContext.BUSINESS) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+                .padding(top = 8.dp),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            // DST/TRD Saved toast (`34:16855`) — "View" switches to Pulse.
+            androidx.compose.runtime.DisposableEffect(Unit) {
+                com.example.momentra.ui.shell.business.shared.OperatingToastHost.onAction = { action ->
+                    if (action == com.example.momentra.ui.shell.business.mto.MtoToastAction.OpenPulse) {
+                        shellViewModel.selectBottomDestination(BottomDestination.PULSE)
+                    }
+                }
+                onDispose { com.example.momentra.ui.shell.business.shared.OperatingToastHost.onAction = null }
+            }
+            OperatingToastOverlay()
         }
     }
     } // TourHost

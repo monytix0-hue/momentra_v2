@@ -9,6 +9,20 @@ enum BusinessSetupAmountFormatting {
         helper == "Amount" || helper.hasPrefix("Amount ")
     }
 
+    /// Helper text shown under the field: the internal `Amount` marker is
+    /// dropped (Figma shows only the human copy, e.g. "Optional").
+    static func visibleHelper(_ helper: String) -> String {
+        if helper == "Amount" { return "" }
+        if helper.hasPrefix("Amount · ") { return String(helper.dropFirst("Amount · ".count)) }
+        return helper
+    }
+
+    /// Display value for an amount field: draft values hydrated from the
+    /// server as plain digits (`30000`) render grouped (`30,000`).
+    static func displayAmount(_ stored: String) -> String {
+        stored.isEmpty ? stored : formatIndianAmount(stored)
+    }
+
     static func plainAmount(_ raw: String) -> String {
         var out = ""
         var sawDot = false

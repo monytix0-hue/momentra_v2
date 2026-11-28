@@ -15,35 +15,38 @@ object TradingChromeIcons {
         "PURCHASE" -> R.drawable.ic_rest_tile_purchase
         "COLLECTION" -> R.drawable.ic_rest_tile_collection
         "PAYMENT" -> R.drawable.ic_rest_tile_payment
-        else -> error("Unknown Trading pulse action icon code: $code")
+        // Server can add action codes without a client release; a generic tile beats
+        // crashing the whole Business hub on render (matches iOS TradingChromeIcons).
+        else -> R.drawable.qa_receipt
     }
 
     /** Hub tile id → `qa_*` drawable. Masters / captures share this map. */
     fun hubDrawable(tileId: String): Int = when (tileId.uppercase()) {
-        "SALE", "REPRINT" -> R.drawable.qa_receipt
+        "SALE", "REPRINT", "INVOICE" -> R.drawable.qa_receipt
         "PURCHASE" -> R.drawable.qa_wallet
         "COLLECTION", "RETURN" -> R.drawable.qa_arrow_left_right
         "PAYMENT" -> R.drawable.qa_credit_card
-        "SPEND", "BUDGET" -> R.drawable.qa_budget
-        "STOCK", "CATALOGUE" -> R.drawable.qa_package
-        "ORDER" -> R.drawable.qa_clipboard
+        "SPEND", "BUDGET", "REVISION", "TARGET", "BUDGET_REVISION" -> R.drawable.qa_budget
+        "STOCK", "CATALOGUE", "SERVICES_RATE_CARD", "VENDOR_RATES" -> R.drawable.qa_package
+        "ORDER", "ACTIVITY", "RESULT" -> R.drawable.qa_clipboard
         "SHIPMENT", "DELIVERY", "TRANSFER" -> R.drawable.qa_shipment
-        "PRINCIPALS" -> R.drawable.qa_users
+        "PRINCIPALS", "CLIENTS_VENDORS", "VENDORS_CREATORS", "CHANNELS_TEAMS" -> R.drawable.qa_users
         "LOCATIONS" -> R.drawable.qa_truck
-        "INVITE" -> R.drawable.qa_qr
-        "UPDATE" -> R.drawable.qa_alert
+        "INVITE", "INVITE_QR" -> R.drawable.qa_qr
+        "UPDATE", "ISSUE", "PROGRESS" -> R.drawable.qa_alert
         "APPROVAL", "HOLD" -> R.drawable.qa_shield
         "PRODUCTION" -> R.drawable.qa_factory
         "SEARCH" -> R.drawable.qa_search
-        else -> error("Unknown Trading hub icon tile id: $tileId")
+        // Generic fallback so unknown/new server codes cannot crash the hub (iOS parity).
+        else -> R.drawable.qa_clipboard
     }
 
     val tradingHubCoreIds: List<String> = listOf(
         "SALE", "PURCHASE", "COLLECTION", "PAYMENT", "SPEND",
-        "STOCK", "RETURN", "BUDGET", "ORDER", "SHIPMENT",
+        "STOCK", "RETURN", "BUDGET", "ORDER", "SHIPMENT", "APPROVAL",
     )
 
     val tradingHubSupportIds: List<String> = listOf(
-        "PRINCIPALS", "CATALOGUE", "LOCATIONS", "INVITE", "UPDATE", "APPROVAL",
+        "PRINCIPALS", "CATALOGUE", "LOCATIONS", "INVITE", "UPDATE",
     )
 }

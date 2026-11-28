@@ -32,7 +32,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,9 +48,9 @@ import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.OperatingBoardSectionDto
 import com.example.momentra.data.api.OperatingProjectionDto
 import com.example.momentra.data.api.OperatingPulseMetricGroupDto
-import com.example.momentra.data.api.OperatingQuickAddDto
 import com.example.momentra.data.api.OperatingQuickAddHubTileDto
 import com.example.momentra.data.api.OperatingWidgetDto
+import com.example.momentra.ui.shell.business.marketing.MarketingClientModes
 import com.example.momentra.ui.theme.PlusJakartaSans
 import com.example.momentra.ui.theme.generated.BusinessTokens
 import kotlinx.coroutines.delay
@@ -179,13 +178,55 @@ object OwnMarketingHub {
             val spent = budget.spent.toDoubleOrNull()
             if (amount != null && amount > 0 && spent != null) {
                 val pct = ((spent / amount) * 1000).toInt() / 10.0
-                parts += "Budget use $pct%"
+                parts += "Budget used $pct%"
             } else {
                 parts += "Budget ${budget.amount}"
             }
         }
+        model.marketing?.roas?.takeIf { it.isNotBlank() }?.let { parts += "ROAS ${it}x observed" }
         model.marketing?.pacing?.takeIf { it.isNotBlank() }?.let { parts += it }
         return parts.joinToString(" · ")
+    }
+
+    /** KPI tiles for surface strips — omit blanks; never invent zeros. */
+    fun surfaceKpis(model: OperatingProjectionDto?): List<Pair<String, String>> {
+        if (model == null) return emptyList()
+        val out = mutableListOf<Pair<String, String>>()
+        val people = model.participants.size.takeIf { it > 0 }
+        if (people != null) out += "People" to people.toString()
+        val channels = model.life?.channels?.size?.takeIf { it > 0 }
+        if (channels != null) out += "Channels" to channels.toString()
+        model.finance?.payable?.takeIf { it.isNotBlank() && it != "0" && it != "0.0000" }
+            ?.let { out += "AP open" to "₹$it" }
+        model.attention.size.takeIf { it > 0 }?.let { out += "Alerts" to it.toString() }
+        return out
+    }
+
+    fun todayKpis(model: OperatingProjectionDto?): List<Pair<String, String>> {
+        if (model == null) return emptyList()
+        val out = mutableListOf<Pair<String, String>>()
+        val activity = model.pulseMetrics.orEmpty().firstOrNull { it.code.equals("ACTIVITY", true) }
+        activity?.metrics?.forEach { m ->
+            val label = m.label.ifBlank { m.key }
+            if (label.isNotBlank() && m.value.isNotBlank()) out += label to m.value
+        }
+        if (out.isEmpty()) {
+            val open = model.activity.count {
+                val s = (it.status ?: it.badge ?: "").uppercase()
+                s.isBlank() || s == "OPEN" || s == "IN_PROGRESS" || s == "PLANNED"
+            }.takeIf { model.activity.isNotEmpty() }
+            val done = model.activity.count {
+                val s = (it.status ?: it.badge ?: "").uppercase()
+                s == "DONE" || s == "SETTLED" || s == "COMPLETE"
+            }.takeIf { model.activity.isNotEmpty() }
+            if (open != null) out += "Open" to open.toString()
+            if (done != null) out += "Done" to done.toString()
+        }
+        model.finance?.eligibleCost?.takeIf { it.isNotBlank() && it != "0" && it != "0.0000" }
+            ?.let { out += "Money in motion" to "₹$it" }
+            ?: model.finance?.cashPaid?.takeIf { it.isNotBlank() && it != "0" && it != "0.0000" }
+                ?.let { out += "Paid" to "₹$it" }
+        return out.take(3)
     }
 
     fun ownCanvasBrush(): Brush = Brush.verticalGradient(
@@ -271,7 +312,7 @@ fun OwnMarketingHeroHeader(
         ) {
             Text(
                 "${title.uppercase()} · OWN BUSINESS",
-                color = Color(0xFFF5D0FE),
+                color = BusinessTokens.Colors.MARKETING_OWNLabel,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = PlusJakartaSans,
@@ -311,18 +352,12 @@ fun OwnMarketingTabHeader(
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             heading,
-            color = Color(0xFFF8FAFC),
+            color = BusinessTokens.Colors.MARKETING_OWNLabel,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             fontFamily = PlusJakartaSans,
         )
-        Text(
-            OwnMarketingHub.tabHeading(tab),
-            color = BusinessTokens.Colors.MARKETING_OWNAccentSoft,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            fontFamily = PlusJakartaSans,
-        )
+        // Section title (e.g. "Campaigns & commitments") is drawn once, on the board below.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -338,20 +373,183 @@ fun OwnMarketingTabHeader(
 private fun OwnChip(label: String, selected: Boolean = false) {
     Text(
         label,
-        color = if (selected) Color.White else Color(0xFF94A3B8),
+        color = if (selected) Color.White else BusinessTokens.Colors.MARKETING_OWNHint,
         fontSize = 12.sp,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
         fontFamily = PlusJakartaSans,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(if (selected) BusinessTokens.Colors.MARKETING_OWNAccent else Color(0xFF334155))
+            .background(if (selected) BusinessTokens.Colors.MARKETING_OWNAccent else BusinessTokens.Colors.MARKETING_OWNInset)
             .border(
                 1.dp,
-                if (selected) BusinessTokens.Colors.MARKETING_OWNAccentSoft else Color(0xFF475569),
+                if (selected) BusinessTokens.Colors.MARKETING_OWNAccentSoft else BusinessTokens.Colors.MARKETING_OWNAccent.copy(alpha = 0.25f),
                 RoundedCornerShape(50),
             )
             .padding(horizontal = 12.dp, vertical = 8.dp),
     )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun OwnMarketingMomentsStrip(
+    projection: OperatingProjectionDto?,
+    palette: HubPalette,
+) {
+    val title = projection?.title?.takeIf { it.isNotBlank() }
+        ?: projection?.partyName?.takeIf { it.isNotBlank() }
+        ?: "Own Business Campaign"
+    val kpis = OwnMarketingHub.surfaceKpis(projection)
+    val status = projection?.marketing?.campaignStatus?.takeIf { it.isNotBlank() }
+    OwnSurfaceStripCard(palette = palette) {
+        Text(
+            "ACTIVE MOMENT",
+            color = BusinessTokens.Colors.MARKETING_OWNAccentSoft,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PlusJakartaSans,
+        )
+        Text(
+            title,
+            color = palette.text,
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PlusJakartaSans,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            OwnChip(label = "Own Growth", selected = true)
+            if (status != null) OwnChip(label = status)
+            else OwnChip(label = "Campaign live")
+        }
+        if (kpis.isNotEmpty()) {
+            OwnKpiRow(kpis, palette)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun OwnMarketingLifeStrip(
+    projection: OperatingProjectionDto?,
+    palette: HubPalette,
+) {
+    val title = projection?.title?.takeIf { it.isNotBlank() }
+        ?: projection?.partyName?.takeIf { it.isNotBlank() }
+        ?: "Own Business Campaign"
+    val today = java.time.LocalDate.now().toString()
+    val kpis = OwnMarketingHub.todayKpis(projection)
+    OwnSurfaceStripCard(palette = palette) {
+        Text(
+            "$title · today",
+            color = palette.text,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PlusJakartaSans,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            OwnChip(label = "Today · $today", selected = true)
+            OwnChip(label = projection?.marketing?.campaignStatus?.takeIf { it.isNotBlank() } ?: "Campaign live")
+        }
+        if (kpis.isNotEmpty()) {
+            OwnKpiRow(kpis, palette)
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun OwnMarketingMemoryStrip(
+    projection: OperatingProjectionDto?,
+    palette: HubPalette,
+) {
+    val title = projection?.title?.takeIf { it.isNotBlank() }
+        ?: projection?.partyName?.takeIf { it.isNotBlank() }
+        ?: "Own Business Campaign"
+    val period = listOfNotNull(
+        projection?.startDate?.take(7)?.takeIf { it.isNotBlank() },
+        projection?.endDate?.take(7)?.takeIf { it.isNotBlank() },
+    ).distinct().joinToString("–")
+    val heroStats = OwnMarketingHub.buildHeroStats(projection)
+    OwnSurfaceStripCard(palette = palette) {
+        Text(
+            "MEMORY · THIS CAMPAIGN",
+            color = BusinessTokens.Colors.MARKETING_OWNAccentSoft,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PlusJakartaSans,
+        )
+        Text(
+            "$title · memory",
+            color = palette.text,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = PlusJakartaSans,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            if (period.isNotEmpty()) OwnChip(label = period, selected = true)
+            projection?.title?.takeIf { it.isNotBlank() }?.let { OwnChip(label = it) }
+        }
+        if (heroStats.isNotBlank()) {
+            Text(
+                heroStats,
+                color = palette.muted,
+                fontSize = 12.sp,
+                fontFamily = PlusJakartaSans,
+            )
+        }
+    }
+}
+
+@Composable
+private fun OwnSurfaceStripCard(
+    palette: HubPalette,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(palette.card)
+            .border(1.dp, palette.border, RoundedCornerShape(20.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        content = content,
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun OwnKpiRow(kpis: List<Pair<String, String>>, palette: HubPalette) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        kpis.forEach { (label, value) ->
+            Column(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(BusinessTokens.Colors.MARKETING_OWNInset)
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+            ) {
+                Text(label, color = palette.muted, fontSize = 11.sp, fontFamily = PlusJakartaSans)
+                Text(
+                    value,
+                    color = palette.text,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    fontFamily = PlusJakartaSans,
+                )
+            }
+        }
+    }
 }
 
 // endregion
@@ -365,6 +563,8 @@ fun OwnMarketingWidgetCards(
     palette: HubPalette,
     onOpenSources: (String) -> Unit,
     onViewAll: (() -> Unit)? = null,
+    /** Own view-all ×17 (`ClientMarketingViewAllSheet` variant OWN); null keeps legacy P04-only. */
+    onViewAllWidget: ((String) -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         widgets.forEach { w ->
@@ -387,7 +587,13 @@ fun OwnMarketingWidgetCards(
                 },
                 why = w.why,
                 palette = palette,
-                onViewAll = if (w.widgetId == "P04") onViewAll else null,
+                onViewAll = when {
+                    onViewAllWidget != null && OWN_VIEW_ALL.spec(w.widgetId, OWN_VARIANT) != null -> {
+                        { onViewAllWidget(w.widgetId.uppercase()) }
+                    }
+                    w.widgetId == "P04" -> onViewAll
+                    else -> null
+                },
                 onClick = if (cov.showSources || w.sourceEventIds.isNotEmpty()) {
                     { onOpenSources(w.widgetId) }
                 } else {
@@ -403,9 +609,11 @@ fun OwnMarketingPulseGroups(
     groups: List<OperatingPulseMetricGroupDto>,
     palette: HubPalette,
     onViewAllAttention: () -> Unit,
+    onViewAllWidget: ((String) -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         groups.forEach { group ->
+            val widgetId = OWN_VIEW_ALL.widgetForPulseGroup(group.code)
             OwnSectionCard(
                 displayCode = OwnMarketingHub.pulseGroupDisplayCode(group.code, group.displayCode),
                 title = ownPulseGroupTitle(group.code),
@@ -414,10 +622,12 @@ fun OwnMarketingPulseGroups(
                 },
                 why = group.why,
                 palette = palette,
-                onViewAll = if (group.code.equals("ATTENTION", ignoreCase = true)) {
-                    onViewAllAttention
-                } else {
-                    null
+                onViewAll = when {
+                    onViewAllWidget != null && widgetId != null -> {
+                        { onViewAllWidget(widgetId) }
+                    }
+                    group.code.equals("ATTENTION", ignoreCase = true) -> onViewAllAttention
+                    else -> null
                 },
             )
         }
@@ -429,6 +639,8 @@ fun OwnMarketingBoardSections(
     sections: List<OperatingBoardSectionDto>,
     heading: String,
     palette: HubPalette,
+    /** Board section (M1…ME4) → Own view-all widget (M01…ME04). */
+    onViewAllWidget: ((String) -> Unit)? = null,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
@@ -461,11 +673,22 @@ fun OwnMarketingBoardSections(
                     },
                     why = section.why,
                     palette = palette,
+                    onViewAll = run {
+                        val widgetId = OWN_VIEW_ALL.widgetForSection(section.code.ifBlank { section.displayCode.orEmpty() })
+                        if (onViewAllWidget != null && widgetId != null) {
+                            { onViewAllWidget(widgetId) }
+                        } else {
+                            null
+                        }
+                    },
                 )
             }
         }
     }
 }
+
+private val OWN_VIEW_ALL = com.example.momentra.ui.shell.business.marketing.ClientMarketingViewAll
+private val OWN_VARIANT = com.example.momentra.ui.shell.business.marketing.MarketingVariant.OWN
 
 private fun ownPulseGroupTitle(code: String): String = when (code.uppercase()) {
     "TARGET_BUDGET" -> "Target & budget"
@@ -603,43 +826,28 @@ private fun OwnSectionCard(
 fun OwnMarketingQuickAddHub(
     projection: OperatingProjectionDto?,
     palette: HubPalette,
-    initialCode: String? = null,
-    onSubmit: suspend (eventType: String, title: String, amount: String?) -> Unit,
+    onOpenCapture: (String) -> Unit,
+    onOpenMasters: (String) -> Unit,
+    onChromeOnly: (String) -> Unit = {},
 ) {
     val writeAdds = projection?.quickAdds.orEmpty()
     val hub = projection?.quickAddHub
-    val hubTiles = hub?.groups.orEmpty().flatMap { it.tiles }
-    var selectedCode by remember(writeAdds, hubTiles, initialCode) {
-        mutableStateOf(
-            initialCode?.takeIf { code ->
-                writeAdds.any { it.code.equals(code, true) } ||
-                    hubTiles.any { it.code.equals(code, true) || it.mapsTo.equals(code, true) }
-            } ?: writeAdds.firstOrNull()?.code
-                ?: hubTiles.firstOrNull { it.kind.equals("WRITE", true) }?.code.orEmpty(),
-        )
-    }
-    var titleText by remember { mutableStateOf("") }
-    var amountText by remember { mutableStateOf("") }
-    var showSavedToast by remember { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
+    val groups = hub?.groups.orEmpty()
+    var query by remember { mutableStateOf("") }
+    val theme = remember { OperatingV12Theme.marketingOwn() }
 
-    val selectedWrite: OperatingQuickAddDto? = writeAdds.firstOrNull {
-        it.code.equals(selectedCode, ignoreCase = true)
-    } ?: run {
-        val tile = hubTiles.firstOrNull {
-            it.code.equals(selectedCode, true) && it.kind.equals("WRITE", true)
-        }
-        tile?.let { t -> writeAdds.firstOrNull { it.code == t.code } }
+    fun matchesQuery(label: String, subtitle: String?, code: String = ""): Boolean {
+        val q = query.trim()
+        if (q.isEmpty()) return true
+        val title = MarketingHubTiles.title(code, label)
+        return label.contains(q, ignoreCase = true) ||
+            title.contains(q, ignoreCase = true) ||
+            code.contains(q, ignoreCase = true) ||
+            (subtitle?.contains(q, ignoreCase = true) == true)
     }
-
-    val needsAmount = selectedWrite?.needsAmount == true ||
-        hubTiles.firstOrNull { it.code.equals(selectedCode, true) }?.needsAmount == true
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (showSavedToast) {
-            OwnQuickAddSavedToast(onDismiss = { showSavedToast = false })
-        }
-
+        // Header card — eyebrow, title, tagline, meta, search (matches iOS OwnMarketingHub.swift)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -679,78 +887,104 @@ fun OwnMarketingQuickAddHub(
             if (meta.isNotEmpty()) {
                 Text(meta, color = palette.muted, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             }
-            Text(
-                "Add Activity",
-                color = palette.onAccent,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = PlusJakartaSans,
+            BasicTextField(
+                value = query,
+                onValueChange = { query = it },
+                singleLine = true,
+                textStyle = TextStyle(color = palette.text, fontSize = 13.sp, fontFamily = PlusJakartaSans),
+                cursorBrush = SolidColor(palette.accent),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(palette.accent)
-                    .clickable { selectedCode = "ACTIVITY" }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(BusinessTokens.Colors.MARKETING_OWNInset)
+                    .border(1.dp, palette.border, RoundedCornerShape(12.dp))
+                    .padding(12.dp),
+                decorationBox = { inner ->
+                    if (query.isEmpty()) {
+                        Text("Search actions…", color = palette.muted, fontSize = 13.sp, fontFamily = PlusJakartaSans)
+                    }
+                    inner()
+                },
             )
         }
 
-        val groups = hub?.groups.orEmpty()
+        // Empty state when no quick adds available
+        val hasAnyTiles = groups.isNotEmpty() || writeAdds.isNotEmpty()
+        if (!hasAnyTiles) {
+            BusinessEmptyState(
+                title = "No quick adds yet",
+                body = "This campaign has no Quick Add tiles ready. Check back after setup is complete.",
+                accent = palette.accent,
+                glyph = "📋",
+                compact = true,
+            )
+        }
+
         if (groups.isNotEmpty()) {
+            var shown = 0
             groups.forEach { group ->
-                Text(
-                    group.title,
-                    color = palette.muted,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    fontFamily = PlusJakartaSans,
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    group.tiles.forEach { tile ->
-                        val selected = selectedCode.equals(tile.code, true) ||
-                            tile.mapsTo?.equals(selectedCode, true) == true
-                        OwnHubTile(
-                            tile = tile,
-                            selected = selected,
-                            palette = palette,
-                            onClick = {
-                                // Chrome tiles are NAV only — never invent HOLD/TRANSFER write APIs.
-                                when {
-                                    tile.chromeOnly && !tile.mapsTo.isNullOrBlank() ->
-                                        selectedCode = tile.mapsTo!!
-                                    tile.kind.equals("WRITE", true) ->
-                                        selectedCode = tile.code
-                                    !tile.mapsTo.isNullOrBlank() ->
-                                        selectedCode = tile.mapsTo!!
-                                }
-                            },
+                val tiles = group.tiles.filter { matchesQuery(it.label, it.subtitle, it.code) }
+                if (tiles.isEmpty()) return@forEach
+                shown += tiles.size
+                OperatingV12ActionTileGrid(
+                    title = MarketingHubTiles.sectionTitle(group.id, group.title, tiles.size),
+                    trailing = MarketingHubTiles.sectionTrailing(group.id),
+                    items = tiles.map { tile ->
+                        val unavailable = tile.chromeOnly && tile.mapsTo.isNullOrBlank()
+                        OperatingV12GridItem(
+                            id = tile.code,
+                            title = MarketingHubTiles.title(tile.code, tile.label),
+                            subtitle = if (unavailable) "Unavailable" else MarketingHubTiles.subtitle(tile.code, tile.subtitle, own = true),
+                            icon = TradingChromeIcons.hubDrawable(tile.code),
                         )
-                    }
-                }
+                    },
+                    theme = theme,
+                    onOpen = { item ->
+                        val tile = tiles.first { it.code == item.id }
+                        when {
+                            tile.kind.equals("WRITE", true) -> onOpenCapture(tile.code)
+                            !tile.mapsTo.isNullOrBlank() -> onOpenCapture(tile.mapsTo!!)
+                            tile.code in setOf(
+                                "VENDORS_CREATORS", "VENDOR_RATES",
+                                "CHANNELS_TEAMS", "INVITE_QR",
+                            ) -> onOpenMasters(
+                                when (tile.code) {
+                                    "VENDOR_RATES" -> "Catalogue"
+                                    "CHANNELS_TEAMS" -> "Channels"
+                                    "INVITE_QR" -> "People"
+                                    else -> "Principals"
+                                },
+                            )
+                            tile.chromeOnly -> onChromeOnly(tile.code)
+                            else -> onOpenCapture(tile.code)
+                        }
+                    },
+                )
+            }
+            if (shown == 0 && query.isNotBlank()) {
+                Text("No actions match.", color = palette.muted, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             }
         } else {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                writeAdds.forEach { add ->
-                    val on = add.code.equals(selectedCode, true)
-                    Text(
-                        add.label,
-                        color = if (on) palette.accent else palette.text,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        fontFamily = PlusJakartaSans,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(if (on) palette.accent.copy(alpha = 0.18f) else palette.card)
-                            .border(1.dp, if (on) palette.accent else palette.border, RoundedCornerShape(16.dp))
-                            .clickable { selectedCode = add.code }
-                            .padding(horizontal = 14.dp, vertical = 14.dp),
-                    )
-                }
+            val filteredWriteAdds = writeAdds.filter { add ->
+                matchesQuery(add.label, null, add.code)
+            }
+            if (filteredWriteAdds.isNotEmpty()) {
+                OperatingV12ActionTileGrid(
+                    title = "Core actions · ${filteredWriteAdds.size}",
+                    trailing = "Tap to record",
+                    items = filteredWriteAdds.map { add ->
+                        OperatingV12GridItem(
+                            id = add.code,
+                            title = MarketingHubTiles.title(add.code, add.label),
+                            subtitle = MarketingHubTiles.subtitle(add.code, null, own = true),
+                            icon = TradingChromeIcons.hubDrawable(add.code),
+                        )
+                    },
+                    theme = theme,
+                    onOpen = { item -> onOpenCapture(item.id) },
+                )
+            } else if (query.isNotBlank() && writeAdds.isNotEmpty()) {
+                Text("No actions match.", color = palette.muted, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             }
         }
 
@@ -775,109 +1009,11 @@ fun OwnMarketingQuickAddHub(
                 fontFamily = PlusJakartaSans,
             )
             Text(
-                "• Attributed sales ≠ ledger revenue\n• Results are measured, never booked as income\n• Invoice & Collection stay Client-only",
-                color = Color(0xFFFCD34D),
+                "• Spend ≠ payment · Invoice ≠ collection\n• Attributed sales ≠ ledger revenue\n• Empty ≠ zero · Approval ≠ disbursement\n• Invoice & Collection unavailable in Own Business — server-rejected\n• Results are measured, never booked as income",
+                color = BusinessTokens.Colors.MARKETING_OWNHint,
                 fontSize = 12.sp,
                 fontFamily = PlusJakartaSans,
             )
-        }
-
-        val showWriteForm = selectedWrite != null ||
-            writeAdds.any { it.code.equals(selectedCode, true) }
-        if (showWriteForm) {
-            val writeCode = selectedWrite?.code ?: selectedCode
-            BasicTextField(
-                value = titleText,
-                onValueChange = { titleText = it },
-                textStyle = TextStyle(color = palette.text, fontSize = 14.sp, fontFamily = PlusJakartaSans),
-                cursorBrush = SolidColor(palette.accent),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(palette.card)
-                    .border(1.dp, palette.border, RoundedCornerShape(12.dp))
-                    .padding(12.dp),
-                decorationBox = { inner ->
-                    if (titleText.isEmpty()) {
-                        Text("Title", color = palette.muted, fontSize = 14.sp, fontFamily = PlusJakartaSans)
-                    }
-                    inner()
-                },
-            )
-            if (needsAmount) {
-                BasicTextField(
-                    value = amountText,
-                    onValueChange = { amountText = it },
-                    textStyle = TextStyle(color = palette.text, fontSize = 14.sp, fontFamily = PlusJakartaSans),
-                    cursorBrush = SolidColor(palette.accent),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(palette.card)
-                        .border(1.dp, palette.border, RoundedCornerShape(12.dp))
-                        .padding(12.dp),
-                    decorationBox = { inner ->
-                        if (amountText.isEmpty()) {
-                            Text("Amount", color = palette.muted, fontSize = 14.sp, fontFamily = PlusJakartaSans)
-                        }
-                        inner()
-                    },
-                )
-            }
-            val canSubmit = writeCode.isNotBlank() && titleText.trim().isNotEmpty()
-            Text(
-                "Save",
-                color = palette.onAccent,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = PlusJakartaSans,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(if (canSubmit) palette.accent else palette.muted.copy(alpha = 0.35f))
-                    .clickable(enabled = canSubmit) {
-                        val title = titleText.trim()
-                        val amount = amountText.trim().ifBlank { null }
-                        scope.launch {
-                            onSubmit(writeCode, title, amount)
-                            titleText = ""
-                            amountText = ""
-                            showSavedToast = true
-                        }
-                    }
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-            )
-        }
-    }
-}
-
-@Composable
-private fun OwnHubTile(
-    tile: OperatingQuickAddHubTileDto,
-    selected: Boolean,
-    palette: HubPalette,
-    onClick: () -> Unit,
-) {
-    Column(
-        modifier = Modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (selected) palette.accent.copy(alpha = 0.18f) else palette.card)
-            .border(1.dp, if (selected) palette.accent else palette.border, RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(
-            tile.label,
-            color = if (selected) palette.accent else palette.text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PlusJakartaSans,
-        )
-        tile.subtitle?.takeIf { it.isNotBlank() }?.let {
-            Text(it, color = palette.muted, fontSize = 10.sp, fontFamily = PlusJakartaSans)
-        }
-        if (tile.chromeOnly) {
-            Text("Open", color = palette.muted, fontSize = 10.sp, fontFamily = PlusJakartaSans)
         }
     }
 }
@@ -916,6 +1052,7 @@ fun OwnGenerateBusinessStoryButton(
     }
 }
 
+@Deprecated("Own saves use the shared top Saved toast (OperatingQaStates.showSaved) via MarketingQuickAddHost.")
 @Composable
 fun OwnQuickAddSavedToast(onDismiss: () -> Unit) {
     val pulse = rememberInfiniteTransition(label = "own-saved-pulse")

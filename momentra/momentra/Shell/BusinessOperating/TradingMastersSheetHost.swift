@@ -32,6 +32,54 @@ struct TradingMastersSheetHost: View {
     @State private var saving = false
     @State private var archiveConfirm = false
     @State private var loaded = false
+    /// Consumer Services catalogue: packages are a SERVICE payload flag, not a new kind.
+    @State private var isServicePackage = false
+    // DST-FORM extras (Distribution only) — persisted in operating_master.payload.
+    @State private var gstRegistration = "REGISTERED"
+    @State private var phone = ""
+    @State private var email = ""
+    @State private var paymentTerms = ""
+    @State private var address = ""
+    @State private var preferred = false
+    @State private var leadName = ""
+    @State private var printer = ""
+    @State private var skuCategory = ""
+    @State private var pack = ""
+    @State private var masterStatus = "ACTIVE"
+    // TRD-FORM extras (`5:17995` party, `5:18086` godown, `5:18165` SKU).
+    @State private var partyCategory = ""
+    @State private var displayOrder = ""
+    @State private var holdsCategories: [String] = []
+    @State private var defaultWarehouseId = ""
+    @State private var barcode = ""
+    @State private var trackBatch = false
+    @State private var code = ""
+    @State private var mrp = ""
+    @State private var optionalDetailsOpen = false
+    // TRD-FORM price list (`5:18290`).
+    @State private var plMargin = ""
+    @State private var plScheme = ""
+    @State private var plMinOrder = ""
+    // DST-FORM price list (`5:8094`) — reached from the Distribution Catalogue tab.
+    @State private var priceLists: [OperatingPriceListPayload] = []
+    @State private var priceListFormOpen = false
+    @State private var plName = ""
+    @State private var plChannel = ""
+    @State private var plValidFrom = ""
+    @State private var plValidTo = ""
+    @State private var plGstRate = ""
+    @State private var plStatus = "ACTIVE"
+    @State private var plPrices: [String: String] = [:]
+    // Manufacturing Catalogue extras (payload.reorderPoint / minStock / bom) — no migration.
+    @State private var mfgKind = "SKU"
+    @State private var mfgReorderPoint = ""
+    @State private var mfgMinStock = ""
+    @State private var mfgBom: [ManufacturingBomLine] = []
+    @State private var mfgErrors: [String: String] = [:]
+    /// Consumer Services P1 master extras (SERVICE / STAFF / stock payload keys; no migration).
+    @State private var svcKind = "SERVICE"
+    @State private var svcExtras = ConsumerP1.MasterExtras()
+    @State private var svcErrors: [String: String] = [:]
 
     enum MasterTab: String, CaseIterable, Identifiable {
         case principals = "Principals"
@@ -83,15 +131,90 @@ struct TradingMastersSheetHost: View {
         var kinds: Set<String> {
             switch self {
             case .principals: return ["PRINCIPAL", "DEALER", "SUPPLIER", "BUYER", "CUSTOMER", "CHANNEL"]
-            case .catalogue: return ["SKU", "PRODUCT", "BATCH"]
+            // MATERIAL / CONSUMABLE: Manufacturing raw materials and consumables (BOM inputs).
+            case .catalogue: return ["SKU", "PRODUCT", "BATCH", "MATERIAL", "CONSUMABLE"]
             case .locations: return ["WAREHOUSE", "LOCATION", "ROUTE"]
             case .invite: return []
             }
         }
     }
 
+    private var isRestaurantFood: Bool {
+        (projection?.subtype ?? "").uppercased() == "RESTAURANT_FOOD"
+    }
+
+    private var isConsumerService: Bool {
+        (projection?.subtype ?? "").uppercased() == "CONSUMER_SERVICE"
+    }
+
+    private var isManufacturing: Bool { ManufacturingCapture.isManufacturing(projection?.subtype) }
+
+    /// Manufacturing catalogue (SKU · Product · Material · Consumable + reorder / BOM).
+    private var manufacturingCatalogue: Bool {
+        isManufacturing && tab == .catalogue
+            && (editing.map { ManufacturingP1.masterKinds.contains($0.kind.uppercased()) } ?? true)
+    }
+
+    private var manufacturingMaterials: [OperatingMasterPayload] {
+        var seen = Set<String>()
+        return ManufacturingP1.materialMasters(remote + (projection?.masters ?? [])).filter {
+            $0.id != editing?.id && seen.insert($0.id).inserted
+        }
+    }
+
+    /// Default kind stays PRODUCT / WAREHOUSE outside restaurant / consumer chrome.
+    private var effectiveMasterKind: String {
+        if manufacturingCatalogue { return mfgKind }
+        if isConsumerService {
+            switch tab {
+            case .catalogue: return svcKind
+            case .locations: return "LOCATION"
+            case .principals: return "CUSTOMER"
+            case .invite: return tab.masterKind
+            }
+        }
+        guard isRestaurantFood else { return tab.masterKind }
+        switch tab {
+        case .catalogue: return "MENU_DISH"
+        case .locations: return "STATION"
+        default: return tab.masterKind
+        }
+    }
+
+    /// Kind the Consumer P1 extras apply to (the stored kind when editing a table master).
+    private var consumerMasterKind: String {
+        if let editing, !promoteFromEvent { return editing.kind.uppercased() }
+        return effectiveMasterKind.uppercased()
+    }
+
+    private var consumerStock: [OperatingMasterPayload] {
+        var seen = Set<String>()
+        return ConsumerP1.stockMasters(remote + (projection?.masters ?? [])).filter {
+            $0.id != editing?.id && seen.insert($0.id).inserted
+        }
+    }
+
+    private var effectiveKinds: Set<String> {
+        var kinds = tab.kinds
+        if isConsumerService {
+            switch tab {
+            case .catalogue: kinds.insert("SERVICE")
+            case .locations: kinds.insert("STAFF")
+            default: break
+            }
+        }
+        if isRestaurantFood {
+            switch tab {
+            case .catalogue: kinds.insert("MENU_DISH")
+            case .locations: kinds.insert("STATION")
+            default: break
+            }
+        }
+        return kinds
+    }
+
     private var rows: [OperatingMasterPayload] {
-        let kinds = tab.kinds
+        let kinds = effectiveKinds
         guard !kinds.isEmpty else { return [] }
         let fromTable = remote.filter { kinds.contains($0.kind.uppercased()) }
         let seen = Set(fromTable.map { "\($0.kind.uppercased())|\($0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())" })
@@ -112,25 +235,99 @@ struct TradingMastersSheetHost: View {
         (projection?.subtype ?? "").caseInsensitiveCompare("DISTRIBUTION_DEALERSHIP") == .orderedSame
     }
 
+    /// Trading · Northstar (TRD-MASTER / TRD-FORM) — party / godown / SKU extras + price lists.
+    private var isTrading: Bool { TradingMasterExtras.isTrading(projection?.subtype) }
+
+    /// Masters that carry payload extras, status and price lists.
+    private var usesExtras: Bool { isDistribution || isTrading }
+
+    /// Per-moment Create SKU / masters surface tokens (replaces hardcoded navy).
+    private var palette: OperatingMasterPalette { OperatingMasterPalette.forSubtype(projection?.subtype) }
+
+    private var trdTab: TradingMasterExtras.Tab {
+        switch tab {
+        case .principals: return .principals
+        case .catalogue: return .catalogue
+        case .locations: return .locations
+        case .invite: return .invite
+        }
+    }
+
+    private var sheetTitle: String {
+        if isConsumerService {
+            switch tab {
+            case .principals: return "Clients"
+            case .catalogue: return "Services catalogue"
+            case .locations: return "Rooms & Staff"
+            case .invite: return "Invite & QR"
+            }
+        }
+        return isTrading ? TradingMasterExtras.tabTitle(trdTab) : tab.sheetTitle
+    }
+
+    private var consumerSingular: String {
+        switch tab {
+        case .principals: return "client"
+        case .catalogue: return "service"
+        case .locations: return "room or staff"
+        case .invite: return "invite"
+        }
+    }
+    private var whyNote: String { isTrading ? TradingMasterExtras.tabNote(trdTab) : tab.whyNote }
+    private var priceListTitle: String { isTrading ? "Create price list" : "New price list" }
+
     private var promoteFromEvent: Bool { (editing?.source ?? "") == "EVENT" }
     private var tableBacked: Bool { editing != nil && !promoteFromEvent }
 
+    /// MKT Client (CLIENT_CAMPAIGN) masters: Clients & vendors · Services & rate card · Channels & teams · Invite & QR.
+    private var isClientMarketing: Bool {
+        (projection?.subtype ?? "").uppercased() == "CLIENT_CAMPAIGN"
+    }
+
+    /// MKT Own (OWN_BUSINESS_CAMPAIGN) masters: Vendors & creators · Vendor rates · Channels & teams · Invite & QR.
+    private var isOwnMarketing: Bool {
+        (projection?.subtype ?? "").uppercased() == MarketingVariant.ownSubtype
+    }
+
+    @ViewBuilder
     var body: some View {
+        if isClientMarketing || isOwnMarketing {
+            MarketingClientMastersView(
+                momentId: momentId,
+                projection: projection,
+                initialTab: initialTab,
+                companyId: companyId,
+                onDismiss: onDismiss,
+                onSaved: onSaved,
+                variant: isOwnMarketing ? .own : .client
+            )
+        } else {
+            tradingBody
+        }
+    }
+
+    private var tradingBody: some View {
         NavigationStack {
             Group {
-                if formOpen {
+                if priceListFormOpen {
+                    priceListFormBody
+                } else if formOpen {
                     formBody
                 } else {
                     listBody
                 }
             }
-            .background(Color(red: 0.04, green: 0.05, blue: 0.09).ignoresSafeArea())
-            .navigationTitle(formOpen ? formNavTitle : tab.sheetTitle)
+            .background(palette.canvasColor.ignoresSafeArea())
+            .navigationTitle(priceListFormOpen ? priceListTitle : (formOpen ? formNavTitle : sheetTitle))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(formOpen && tab == .catalogue ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(formOpen ? "Back" : "Close") {
-                        if formOpen {
+                    Button(formOpen || priceListFormOpen ? "Back" : "Close") {
+                        if priceListFormOpen {
+                            priceListFormOpen = false
+                            clearPriceListForm()
+                        } else if formOpen {
                             formOpen = false
                             editing = nil
                             clearForm()
@@ -170,15 +367,21 @@ struct TradingMastersSheetHost: View {
     }
 
     private var formNavTitle: String {
+        if isConsumerService {
+            if promoteFromEvent { return "Save as \(consumerSingular)" }
+            if editing != nil { return "Edit \(editing?.name ?? consumerSingular)" }
+            return "New \(consumerSingular)"
+        }
         if promoteFromEvent { return "Save as \(tab.singular)" }
         if editing != nil { return "Edit \(editing?.name ?? tab.singular)" }
+        if isTrading { return TradingMasterExtras.formTitle(trdTab, editingName: nil) }
         return "New \(tab.singular)"
     }
 
     private var listBody: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text(tab.sheetTitle)
+                Text(sheetTitle)
                     .font(.system(size: 24, weight: .semibold))
                     .foregroundStyle(.white)
                 if tab != .invite {
@@ -208,7 +411,7 @@ struct TradingMastersSheetHost: View {
                         clearForm()
                         formOpen = true
                     } label: {
-                        Text("New \(tab.singular)")
+                        Text(isTrading ? TradingMasterExtras.newCta(trdTab) : "New \(tab.singular)")
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(.black)
                             .frame(maxWidth: .infinity)
@@ -229,7 +432,7 @@ struct TradingMastersSheetHost: View {
                         }
                         .padding(14)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                        .background(palette.insetColor)
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
 
@@ -242,7 +445,11 @@ struct TradingMastersSheetHost: View {
                         .buttonStyle(.plain)
                     }
 
-                    Text("Why: \(tab.whyNote)")
+                    if tab == .catalogue && usesExtras {
+                        priceListSection
+                    }
+
+                    Text("Why: \(whyNote)")
                         .font(.system(size: 11))
                         .foregroundStyle(Color.white.opacity(0.45))
                         .padding(.top, 8)
@@ -300,7 +507,7 @@ struct TradingMastersSheetHost: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+        .background(palette.insetColor)
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(
             RoundedRectangle(cornerRadius: 14)
@@ -308,34 +515,516 @@ struct TradingMastersSheetHost: View {
         )
     }
 
+
+    private var skuSaveLabel: String {
+        if saving { return "Saving…" }
+        if editing != nil && !promoteFromEvent { return "Update SKU" }
+        return "Save SKU"
+    }
+
+    private var skuFormCanSave: Bool {
+        CreateSkuRules.canSave(name: name, unit: unit, conversion: conversion)
+    }
+
+    private var optionalFilledCount: Int {
+        [
+            !barcode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            !defaultWarehouseId.isEmpty,
+            trackBatch,
+            usesExtras && masterStatus.uppercased() == "INACTIVE",
+        ].filter { $0 }.count
+    }
+
+    private var catalogueWarehouses: [OperatingMasterPayload] {
+        var seen = Set<String>()
+        return (remote + (projection?.masters ?? [])).filter {
+            ["WAREHOUSE", "LOCATION"].contains($0.kind.uppercased()) && seen.insert($0.id).inserted
+        }
+    }
+
+    private var skuFormBody: some View {
+        VStack(spacing: 0) {
+            skuFormHeader
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    skuIdentityCard
+                    skuUnitsCard
+                    skuPricingCard
+                    skuOptionalCard
+                    if manufacturingCatalogue {
+                        ManufacturingMasterExtrasCard(
+                            palette: palette,
+                            kind: $mfgKind,
+                            kindEditable: editing == nil || promoteFromEvent,
+                            reorderPoint: $mfgReorderPoint,
+                            minStock: $mfgMinStock,
+                            bom: $mfgBom,
+                            materials: manufacturingMaterials,
+                            errors: mfgErrors
+                        )
+                    }
+                    if isConsumerService {
+                        if editing == nil || promoteFromEvent {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 6) {
+                                    ForEach(ConsumerP1.catalogueKinds, id: \.self) { option in
+                                        let on = svcKind == option
+                                        Button { svcKind = option } label: {
+                                            Text(ConsumerP1.catalogueKindLabel(option))
+                                                .font(.system(size: 12, weight: .semibold))
+                                                .foregroundStyle(on ? palette.onAccent : palette.inkColor)
+                                                .padding(.horizontal, 10)
+                                                .padding(.vertical, 7)
+                                                .background(on ? palette.accentColor : palette.insetColor)
+                                                .clipShape(RoundedRectangle(cornerRadius: 10))
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                        }
+                        ConsumerMasterExtrasCard(
+                            palette: palette,
+                            kind: consumerMasterKind,
+                            extras: $svcExtras,
+                            stock: consumerStock,
+                            errors: svcErrors
+                        )
+                    }
+                    if isConsumerService && consumerMasterKind == "SERVICE" {
+                        Toggle(isOn: $isServicePackage) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Package")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundStyle(palette.inkColor)
+                                Text("Packages are a SERVICE payload flag, not a new master kind.")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(palette.bodyColor)
+                            }
+                        }
+                        .tint(palette.accentColor)
+                        .padding(14)
+                        .background(palette.surfaceColor)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .overlay(RoundedRectangle(cornerRadius: 16).stroke(palette.borderColor, lineWidth: 1))
+                    }
+                    if let error {
+                        Text(error).font(.system(size: 12)).foregroundStyle(Color(red: 0.97, green: 0.44, blue: 0.44))
+                    }
+                    if tableBacked, companyId != nil, editing?.version != nil {
+                        Button("Archive") { archiveConfirm = true }
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(Color(red: 0.97, green: 0.44, blue: 0.44))
+                    }
+                    Spacer(minLength: 12)
+                }
+                .padding(16)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            skuFormCta
+        }
+        .background(palette.canvasColor.ignoresSafeArea())
+    }
+
+    private var skuFormHeader: some View {
+        HStack(alignment: .center, spacing: 10) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(palette.badge)
+                    .font(.system(size: 10, weight: .semibold))
+                    .tracking(0.4)
+                    .foregroundStyle(palette.accentColor)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(palette.accentColor.opacity(0.16))
+                    .overlay(Capsule().stroke(palette.accentSoftColor.opacity(0.6), lineWidth: 1))
+                    .clipShape(Capsule())
+                Text(formNavTitle)
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundStyle(palette.inkColor)
+            }
+            Spacer()
+            Button {
+                formOpen = false
+                editing = nil
+                clearForm()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(palette.inkColor)
+                    .frame(width: 36, height: 36)
+                    .background(palette.insetColor)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(palette.borderColor, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(palette.canvasColor)
+    }
+
+    private var skuFormCta: some View {
+        VStack(spacing: 8) {
+            Button {
+                Task { await saveMaster() }
+            } label: {
+                Text(skuSaveLabel)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(skuFormCanSave && !saving ? palette.onAccent : palette.onAccent.opacity(0.5))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                    .background(skuFormCanSave && !saving ? palette.accentColor : palette.accentColor.opacity(0.4))
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .buttonStyle(.plain)
+            .disabled(saving || !skuFormCanSave)
+            if usesExtras {
+                Text("Master saved · available in browser on next open")
+                    .font(.system(size: 10))
+                    .foregroundStyle(palette.bodyColor)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(palette.surfaceColor)
+        .overlay(alignment: .top) { Rectangle().fill(palette.borderColor).frame(height: 1) }
+    }
+
+    private var skuIdentityCard: some View {
+        skuSection("Identity") {
+            skuField("Name *", text: $name, placeholder: "e.g. Aashirvaad Atta 10 kg")
+            skuField("Code", text: $code, placeholder: "Optional SKU code")
+            if usesExtras {
+                skuChipRow("Category", options: (isTrading ? TradingMasterExtras.skuCategories : DistributionMasterExtras.skuCategories).map { ($0, $0) }, selection: $skuCategory, clearsIfSame: true)
+                skuField("Pack / case size", text: $pack, placeholder: "Optional, e.g. 10×1 kg")
+            }
+        }
+    }
+
+    private var skuUnitsCard: some View {
+        skuSection("Units & packaging") {
+            Text("Unit category")
+                .font(.system(size: 11))
+                .foregroundStyle(palette.bodyColor)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(OperatingSeedUoms.categories, id: \.self) { cat in
+                        let on = unitCategory == cat
+                        Button {
+                            unitCategory = cat
+                            let entries = OperatingSeedUoms.entries(category: cat)
+                            let stillValid = entries.contains {
+                                $0.code == unit || $0.label.compare(unit, options: .caseInsensitive) == .orderedSame
+                            }
+                            if !stillValid, let first = entries.first {
+                                unit = first.code
+                                conversion = CreateSkuRules.conversionAfterSelecting(unit: first.code, current: conversion)
+                            }
+                        } label: {
+                            Text(cat)
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(on ? palette.onAccent : palette.inkColor)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 7)
+                                .background(on ? palette.accentColor : palette.insetColor)
+                                .overlay(Capsule().stroke(on ? palette.accentColor : palette.borderColor, lineWidth: 1))
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+            Text("Unit")
+                .font(.system(size: 11))
+                .foregroundStyle(palette.bodyColor)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 88), spacing: 8)], spacing: 8) {
+                ForEach(OperatingSeedUoms.entries(category: unitCategory)) { entry in
+                    let on = unit == entry.code || unit.compare(entry.label, options: .caseInsensitive) == .orderedSame
+                    Button {
+                        unit = entry.code
+                        conversion = CreateSkuRules.conversionAfterSelecting(unit: entry.code, current: conversion)
+                    } label: {
+                        HStack(spacing: 4) {
+                            if on {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 10, weight: .bold))
+                            }
+                            Text(entry.label)
+                                .font(.system(size: 12, weight: on ? .semibold : .medium))
+                        }
+                        .foregroundStyle(on ? palette.onAccent : palette.inkColor)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .padding(.horizontal, 8)
+                        .background(on ? palette.accentColor : palette.insetColor)
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(on ? palette.accentColor : palette.borderColor, lineWidth: 1))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            if CreateSkuRules.needsPackConversion(unit) {
+                skuField("Conversion to base", text: $conversion, placeholder: "How many base units this pack holds", keyboard: .decimalPad)
+                Text("Required for pack, box, carton and dozen. Dozen defaults to 12.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(palette.bodyColor)
+            } else {
+                Text("Base unit — no conversion needed")
+                    .font(.system(size: 11))
+                    .foregroundStyle(palette.bodyColor)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(palette.accentColor.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+        }
+    }
+
+    private var skuPricingCard: some View {
+        skuSection("Pricing & tax") {
+            HStack(alignment: .top, spacing: 8) {
+                skuField("Sell price", text: $sellPrice, placeholder: "0.00", keyboard: .decimalPad, prefix: "₹")
+                skuField("Purchase price", text: $purchasePrice, placeholder: "0.00", keyboard: .decimalPad, prefix: "₹")
+                skuField("MRP", text: $mrp, placeholder: "0.00", keyboard: .decimalPad, prefix: "₹")
+            }
+            skuIncludesChips
+            HStack(alignment: .top, spacing: 8) {
+                skuField("HSN", text: $hsn, placeholder: "Optional", keyboard: .numberPad)
+                    .onChange(of: hsn) { _, value in
+                        Task { await searchHsn(value) }
+                    }
+                skuField("GST %", text: $gstRate, placeholder: "e.g. 18", keyboard: .decimalPad)
+            }
+            ForEach(hsnHits.prefix(6), id: \.code) { row in
+                Button {
+                    hsn = row.code
+                    if let rate = row.gstRate, !rate.isEmpty { gstRate = rate }
+                    hsnHits = []
+                } label: {
+                    Text([row.code, row.description, row.gstRate.map { "\($0)%" }].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                        .font(.system(size: 12))
+                        .foregroundStyle(palette.inkColor)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                        .background(palette.insetColor)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+            }
+            if let hsnNote, !hsnNote.isEmpty {
+                Text(hsnNote)
+                    .font(.system(size: 11))
+                    .foregroundStyle(palette.bodyColor)
+            }
+        }
+    }
+
+    private var skuIncludesChips: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("GST pricing")
+                .font(.system(size: 11))
+                .foregroundStyle(palette.bodyColor)
+            HStack(spacing: 6) {
+                ForEach(["Default", "Included", "Added"], id: \.self) { label in
+                    let selected = (label == "Default" && saleIncludes.isEmpty) || saleIncludes == label
+                    Button {
+                        let value = label == "Default" ? "" : label
+                        saleIncludes = value
+                        purchaseIncludes = value
+                    } label: {
+                        Text(label)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(selected ? palette.onAccent : palette.inkColor)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(selected ? palette.accentColor : palette.insetColor)
+                            .overlay(Capsule().stroke(selected ? palette.accentColor : palette.borderColor, lineWidth: 1))
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var skuOptionalCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                optionalDetailsOpen.toggle()
+            } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("OPTIONAL DETAILS")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(1.1)
+                            .foregroundStyle(palette.bodyColor)
+                        if optionalFilledCount > 0 {
+                            Text("\(optionalFilledCount) filled")
+                                .font(.system(size: 11))
+                                .foregroundStyle(palette.accentColor)
+                        }
+                    }
+                    Spacer()
+                    Image(systemName: optionalDetailsOpen ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(palette.bodyColor)
+                }
+            }
+            .buttonStyle(.plain)
+            if optionalDetailsOpen {
+                skuField("Barcode", text: $barcode, placeholder: "EAN / UPC (optional)", keyboard: .numberPad)
+                if !catalogueWarehouses.isEmpty {
+                    skuChipRow(
+                        "Default warehouse",
+                        options: catalogueWarehouses.map { ($0.name, $0.id) },
+                        selection: $defaultWarehouseId,
+                        clearsIfSame: true
+                    )
+                }
+                skuChipRow(
+                    "Track batch / expiry",
+                    options: [("On", "ON"), ("Off", "OFF")],
+                    selection: Binding(
+                        get: { trackBatch ? "ON" : "OFF" },
+                        set: { trackBatch = $0 == "ON" }
+                    ),
+                    clearsIfSame: false
+                )
+                if usesExtras {
+                    skuChipRow(
+                        "Status",
+                        options: [("Active", "ACTIVE"), ("Inactive", "INACTIVE")],
+                        selection: $masterStatus,
+                        clearsIfSame: false
+                    )
+                }
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.surfaceColor)
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(palette.borderColor, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func skuSection<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title.uppercased())
+                .font(.system(size: 10, weight: .semibold))
+                .tracking(1.1)
+                .foregroundStyle(palette.bodyColor)
+            content()
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(palette.surfaceColor)
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(palette.borderColor, lineWidth: 1))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func skuField(_ label: String, text: Binding<String>, placeholder: String, keyboard: UIKeyboardType = .default, prefix: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(.system(size: 11))
+                .foregroundStyle(palette.bodyColor)
+            HStack(spacing: 6) {
+                if let prefix {
+                    Text(prefix).font(.system(size: 14)).foregroundStyle(palette.bodyColor)
+                }
+                TextField(placeholder, text: text)
+                    .textFieldStyle(.plain)
+                    .keyboardType(keyboard)
+                    .foregroundStyle(palette.inkColor)
+            }
+            .padding(12)
+            .background(palette.insetColor)
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(palette.borderColor, lineWidth: 1))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func skuChipRow(_ label: String, options: [(String, String)], selection: Binding<String>, clearsIfSame: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label)
+                .font(.system(size: 11))
+                .foregroundStyle(palette.bodyColor)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 88), spacing: 6)], alignment: .leading, spacing: 6) {
+                ForEach(options, id: \.1) { caption, value in
+                    let on = selection.wrappedValue.compare(value, options: .caseInsensitive) == .orderedSame
+                    Button {
+                        if clearsIfSame, on {
+                            selection.wrappedValue = ""
+                        } else {
+                            selection.wrappedValue = value
+                        }
+                    } label: {
+                        Text(caption)
+                            .font(.system(size: 12))
+                            .foregroundStyle(on ? palette.onAccent : palette.inkColor)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 7)
+                            .background(on ? palette.accentColor : palette.insetColor)
+                            .overlay(RoundedRectangle(cornerRadius: 10).stroke(on ? palette.accentColor : palette.borderColor, lineWidth: 1))
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
     private var formBody: some View {
+        Group {
+            if tab == .catalogue {
+                skuFormBody
+            } else {
+                legacyFormBody
+            }
+        }
+    }
+
+    private var legacyFormBody: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text(formNavTitle)
                     .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.inkColor)
 
                 TextField("Name", text: $name)
                     .textFieldStyle(.plain)
                     .padding(12)
-                    .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                    .background(palette.insetColor)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(palette.inkColor)
 
-                if tab == .catalogue {
-                    catalogueFields
+                if isDistribution {
+                    distributionExtras
+                } else if isTrading {
+                    tradingExtras
+                }
+                if isConsumerService && consumerMasterKind == "STAFF" {
+                    ConsumerMasterExtrasCard(
+                        palette: palette,
+                        kind: consumerMasterKind,
+                        extras: $svcExtras,
+                        stock: [],
+                        errors: svcErrors
+                    )
                 }
 
                 if let error {
                     Text(error).font(.system(size: 12)).foregroundStyle(.red.opacity(0.9))
                 }
 
-                Button(saving ? "Saving…" : (promoteFromEvent || editing == nil ? "Create" : "Save changes")) {
+                Button(saving ? "Saving…" : (isTrading ? TradingMasterExtras.saveCta(trdTab) : (promoteFromEvent || editing == nil ? "Create" : "Save changes"))) {
                     Task { await saveMaster() }
                 }
                 .disabled(saving || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(.black)
+                .foregroundStyle(palette.onAccent)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
                 .background(accent)
@@ -373,7 +1062,7 @@ struct TradingMastersSheetHost: View {
                                 .foregroundStyle(unitCategory == cat ? Color.black : Color.white.opacity(0.85))
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
-                                .background(unitCategory == cat ? accent : Color(red: 0.09, green: 0.11, blue: 0.15))
+                                .background(unitCategory == cat ? accent : palette.insetColor)
                                 .clipShape(Capsule())
                         }
                         .buttonStyle(.plain)
@@ -394,7 +1083,7 @@ struct TradingMastersSheetHost: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
                             .padding(.horizontal, 8)
-                            .background(unit == entry.code ? accent : Color(red: 0.09, green: 0.11, blue: 0.15))
+                            .background(unit == entry.code ? accent : palette.insetColor)
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                     }
                     .buttonStyle(.plain)
@@ -404,7 +1093,7 @@ struct TradingMastersSheetHost: View {
                 TextField("Units of base (e.g. pc) per pack", text: $conversion)
                     .textFieldStyle(.plain)
                     .padding(12)
-                    .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                    .background(palette.insetColor)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .foregroundStyle(.white)
             }
@@ -415,23 +1104,32 @@ struct TradingMastersSheetHost: View {
                 .keyboardType(.decimalPad)
                 .textFieldStyle(.plain)
                 .padding(12)
-                .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                .background(palette.insetColor)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(.white)
             TextField("Purchase price", text: $purchasePrice)
                 .keyboardType(.decimalPad)
                 .textFieldStyle(.plain)
                 .padding(12)
-                .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                .background(palette.insetColor)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(.white)
-            includesChips("Sale GST", selection: $saleIncludes)
-            includesChips("Purchase GST", selection: $purchaseIncludes)
+            // Sale and purchase GST inclusion are the same on a SKU.
+            includesChips("GST", selection: Binding(
+                get: {
+                    if !saleIncludes.isEmpty { return saleIncludes }
+                    return purchaseIncludes
+                },
+                set: { value in
+                    saleIncludes = value
+                    purchaseIncludes = value
+                }
+            ))
             TextField("HSN (optional)", text: $hsn)
                 .keyboardType(.numberPad)
                 .textFieldStyle(.plain)
                 .padding(12)
-                .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                .background(palette.insetColor)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(.white)
                 .onChange(of: hsn) { _, value in
@@ -448,7 +1146,7 @@ struct TradingMastersSheetHost: View {
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(10)
-                        .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                        .background(palette.insetColor)
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                 }
                 .buttonStyle(.plain)
@@ -462,7 +1160,7 @@ struct TradingMastersSheetHost: View {
                 .keyboardType(.decimalPad)
                 .textFieldStyle(.plain)
                 .padding(12)
-                .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                .background(palette.insetColor)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(.white)
         }
@@ -492,38 +1190,130 @@ struct TradingMastersSheetHost: View {
     private func openEdit(_ master: OperatingMasterPayload) {
         editing = master
         name = master.name
+        code = master.code ?? ""
         unit = master.unit ?? "pc"
-        conversion = master.conversionToBase ?? ""
+        unitCategory = CreateSkuRules.category(forUnit: unit)
+        conversion = {
+            let existing = master.conversionToBase ?? ""
+            if !existing.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return existing }
+            return CreateSkuRules.defaultConversion(unit) ?? ""
+        }()
         sellPrice = master.sellPrice ?? ""
         purchasePrice = master.purchasePrice ?? ""
+        mrp = master.mrp ?? ""
         hsn = master.hsn ?? ""
         gstRate = master.gstRate ?? ""
-        if let sale = master.salePriceIncludesGst ?? master.priceIncludesGst {
-            saleIncludes = sale == "YES" ? "Included" : (sale == "NO" ? "Added" : "")
-        } else {
-            saleIncludes = ""
-        }
-        if let purchase = master.purchasePriceIncludesGst {
-            purchaseIncludes = purchase == "YES" ? "Included" : (purchase == "NO" ? "Added" : "")
-        } else {
-            purchaseIncludes = ""
-        }
+        let includesWire = master.salePriceIncludesGst
+            ?? master.purchasePriceIncludesGst
+            ?? master.priceIncludesGst
+        let includesLabel: String = {
+            guard let includesWire else { return "" }
+            switch includesWire {
+            case "YES": return "Included"
+            case "NO": return "Added"
+            default: return ""
+            }
+        }()
+        saleIncludes = includesLabel
+        purchaseIncludes = includesLabel
+        let extras = master.payload?.mapValues { $0.value }
+        phone = DistributionMasterExtras.string(extras, "phone")
+        email = DistributionMasterExtras.string(extras, "email")
+        paymentTerms = DistributionMasterExtras.string(extras, "paymentTerms")
+        address = DistributionMasterExtras.string(extras, "address")
+        preferred = DistributionMasterExtras.bool(extras, "preferred")
+        gstRegistration = master.gstRegistration?.nilIfBlank
+            ?? DistributionMasterExtras.string(extras, "gstRegistration").nilIfBlank
+            ?? "REGISTERED"
+        leadName = DistributionMasterExtras.string(extras, "leadName")
+        printer = DistributionMasterExtras.string(extras, "printer")
+        skuCategory = master.category?.nilIfBlank ?? DistributionMasterExtras.string(extras, "category")
+        pack = DistributionMasterExtras.string(extras, "pack")
+        masterStatus = (master.status ?? "").uppercased() == "INACTIVE" ? "INACTIVE" : "ACTIVE"
+        partyCategory = DistributionMasterExtras.string(extras, "partyCategory")
+        displayOrder = {
+            switch extras?["displayOrder"] {
+            case let i as Int: return String(i)
+            case let d as Double: return String(Int(d))
+            case let s as String: return s
+            default: return ""
+            }
+        }()
+        holdsCategories = TradingMasterExtras.strings(extras, "holdsCategories")
+        defaultWarehouseId = DistributionMasterExtras.string(extras, "defaultWarehouseMasterId")
+        barcode = (master.barcode ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            ? DistributionMasterExtras.string(extras, "barcode")
+            : (master.barcode ?? "")
+        trackBatch = master.tracked == true || DistributionMasterExtras.bool(extras, "trackBatch")
+        isServicePackage = DistributionMasterExtras.bool(extras, "isPackage")
+            || DistributionMasterExtras.bool(extras, "package")
+        svcExtras = ConsumerP1.extrasFromPayload(extras)
+        svcKind = ConsumerP1.catalogueKinds.contains(master.kind.uppercased()) ? master.kind.uppercased() : "SERVICE"
+        svcErrors = [:]
+        mfgKind = ManufacturingP1.masterKinds.contains(master.kind.uppercased()) ? master.kind.uppercased() : "SKU"
+        mfgReorderPoint = ManufacturingP1.readPayloadDecimal(extras, "reorderPoint")
+        mfgMinStock = ManufacturingP1.readPayloadDecimal(extras, "minStock")
+        mfgBom = ManufacturingP1.bomFromPayload(extras)
+        mfgErrors = [:]
         formOpen = true
     }
 
     private func clearForm() {
         name = ""
+        code = ""
         unit = "pc"
         unitCategory = "Count"
         conversion = ""
         sellPrice = ""
         purchasePrice = ""
+        mrp = ""
+        optionalDetailsOpen = false
         saleIncludes = ""
         purchaseIncludes = ""
         hsn = ""
         gstRate = ""
         hsnHits = []
         hsnNote = nil
+        isServicePackage = false
+        svcExtras = ConsumerP1.MasterExtras()
+        svcKind = "SERVICE"
+        svcErrors = [:]
+        error = nil
+        gstRegistration = "REGISTERED"
+        phone = ""
+        email = ""
+        paymentTerms = ""
+        address = ""
+        preferred = false
+        leadName = ""
+        printer = ""
+        skuCategory = ""
+        pack = ""
+        masterStatus = "ACTIVE"
+        partyCategory = ""
+        displayOrder = ""
+        holdsCategories = []
+        defaultWarehouseId = ""
+        barcode = ""
+        trackBatch = false
+        mfgKind = "SKU"
+        mfgReorderPoint = ""
+        mfgMinStock = ""
+        mfgBom = []
+        mfgErrors = [:]
+    }
+
+    private func clearPriceListForm() {
+        plName = ""
+        plChannel = ""
+        plValidFrom = ""
+        plValidTo = ""
+        plGstRate = ""
+        plStatus = "ACTIVE"
+        plPrices = [:]
+        plMargin = ""
+        plScheme = ""
+        plMinOrder = ""
         error = nil
     }
 
@@ -557,6 +1347,10 @@ struct TradingMastersSheetHost: View {
                 }
             }
             remote = payload.items
+            if usesExtras && tab == .catalogue,
+               let lists = try? await APIClient.shared.listOperatingPriceLists(companyId: companyId, momentId: momentId) {
+                priceLists = lists.items
+            }
             error = nil
         } catch {
             // Keep projection-derived fallback rows when the company list fails.
@@ -571,31 +1365,60 @@ struct TradingMastersSheetHost: View {
             error = "Masters need a company."
             return
         }
-        if tab == .catalogue, OperatingSeedUoms.needsPackConversion(unit),
-           conversion.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            error = "Units per pack is required for pack/box/carton/dozen"
+        if tab == .catalogue, !CreateSkuRules.canSave(name: name, unit: unit, conversion: conversion) {
+            error = "Enter a name and a positive conversion factor for pack, box, carton or dozen."
             return
+        }
+        if manufacturingCatalogue {
+            mfgErrors = ManufacturingP1.validateMasterExtras(kind: effectiveMasterKind, reorderPoint: mfgReorderPoint, minStock: mfgMinStock, bom: mfgBom)
+            if let first = mfgErrors.values.sorted().first {
+                error = first
+                return
+            }
+        }
+        if isConsumerService {
+            svcErrors = ConsumerP1.validateMasterExtras(kind: consumerMasterKind, extras: svcExtras)
+            if let first = svcErrors.values.sorted().first {
+                error = first
+                return
+            }
         }
         saving = true
         error = nil
         defer { saving = false }
-        let conversionArg: String? = {
-            guard tab == .catalogue, OperatingSeedUoms.needsPackConversion(unit) else { return nil }
-            let t = conversion.trimmingCharacters(in: .whitespacesAndNewlines)
-            return t.isEmpty ? nil : t
-        }()
         do {
             if let existing = editing, !promoteFromEvent, let version = existing.version {
                 var body = OperatingMasterUpdateBody(expectedVersion: version)
                 body.name = trimmed
                 if tab == .catalogue {
-                    body.unit = unit
-                    body.conversionToBase = conversionArg
-                    body.sellPrice = BusinessSetupAmountFormatting.plainAmount(sellPrice).nilIfBlank
-                    body.purchasePrice = BusinessSetupAmountFormatting.plainAmount(purchasePrice).nilIfBlank
+                    CreateSkuPayload.applyCatalogueFields(
+                        to: &body,
+                        code: code,
+                        unit: unit,
+                        category: unitCategory,
+                        conversion: conversion,
+                        sellPrice: sellPrice,
+                        purchasePrice: purchasePrice,
+                        mrp: mrp,
+                        barcode: barcode,
+                        tracked: trackBatch,
+                        saleIncludes: includesWire(saleIncludes),
+                        purchaseIncludes: includesWire(purchaseIncludes)
+                    )
                     body.hsn = hsn.nilIfBlank
                     body.gstRate = gstRate.nilIfBlank
                     body.gstApplicable = gstRate.isEmpty ? nil : "YES"
+                }
+                if isConsumerService, tab == .catalogue || consumerMasterKind == "STAFF" {
+                    body.payload = consumerServicePayload(existing: existing)
+                }
+                if usesExtras {
+                    body.status = masterStatus
+                    if tab == .principals { body.gstRegistration = gstRegistration }
+                    body.payload = distributionPayload(existing: existing)
+                }
+                if manufacturingCatalogue {
+                    body.payload = manufacturingPayload(base: body.payload, existing: existing)
                 }
                 _ = try await APIClient.shared.updateOperatingMaster(
                     companyId: companyId,
@@ -605,20 +1428,41 @@ struct TradingMastersSheetHost: View {
                 )
             } else {
                 // New or EVENT promote → CREATE table master.
-                var body = OperatingMasterCreateBody(kind: tab.masterKind, name: trimmed)
+                var body = OperatingMasterCreateBody(kind: effectiveMasterKind, name: trimmed)
                 body.momentId = momentId
                 if tab == .catalogue {
-                    body.unit = unit
-                    body.conversionToBase = conversionArg
-                    body.sellPrice = BusinessSetupAmountFormatting.plainAmount(sellPrice).nilIfBlank
-                    body.purchasePrice = BusinessSetupAmountFormatting.plainAmount(purchasePrice).nilIfBlank
+                    CreateSkuPayload.applyCatalogueFields(
+                        to: &body,
+                        code: code,
+                        unit: unit,
+                        category: unitCategory,
+                        conversion: conversion,
+                        sellPrice: sellPrice,
+                        purchasePrice: purchasePrice,
+                        mrp: mrp,
+                        barcode: barcode,
+                        tracked: trackBatch,
+                        saleIncludes: includesWire(saleIncludes),
+                        purchaseIncludes: includesWire(purchaseIncludes)
+                    )
                     body.hsn = hsn.nilIfBlank
                     body.gstRate = gstRate.nilIfBlank
                     body.gstApplicable = gstRate.isEmpty ? nil : "YES"
-                    body.salePriceIncludesGst = includesWire(saleIncludes)
-                    body.purchasePriceIncludesGst = includesWire(purchaseIncludes)
-                } else if tab == .principals {
+                } else if tab == .principals && !isConsumerService {
                     body.kind = "SUPPLIER"
+                }
+                if isConsumerService, tab == .catalogue || consumerMasterKind == "STAFF" {
+                    body.payload = consumerServicePayload(existing: nil)
+                }
+                if usesExtras {
+                    body.status = masterStatus
+                    if tab == .principals { body.gstRegistration = gstRegistration }
+                    // EVENT promote carries no table payload; start from the form extras only.
+                    body.payload = distributionPayload(existing: nil)
+                }
+                if manufacturingCatalogue {
+                    let merged = manufacturingPayload(base: body.payload, existing: nil)
+                    body.payload = merged.isEmpty ? nil : merged
                 }
                 _ = try await APIClient.shared.createOperatingMaster(
                     companyId: companyId,
@@ -661,6 +1505,493 @@ struct TradingMastersSheetHost: View {
         }
     }
 
+    /// Manufacturing extras over the stored (or already merged) payload; nil values clear keys.
+    private func manufacturingPayload(base: [String: OperatingPayloadValue]?, existing: OperatingMasterPayload?) -> [String: OperatingPayloadValue] {
+        var merged = base ?? DistributionMasterExtras.merge(existing: existing?.payload?.mapValues { $0.value }, extras: [:])
+        let extras = ManufacturingP1.masterPayloadExtras(kind: effectiveMasterKind, reorderPoint: mfgReorderPoint, minStock: mfgMinStock, bom: mfgBom)
+        let applied = DistributionMasterExtras.merge(existing: nil, extras: extras)
+        for key in extras.keys { merged.removeValue(forKey: key) }
+        merged.merge(applied) { _, new in new }
+        return merged
+    }
+
+    // MARK: - DST-FORM extras
+
+    /// Consumer Services packages live on SERVICE payload (`isPackage` / `package`).
+    private func consumerServicePayload(existing: OperatingMasterPayload?) -> [String: OperatingPayloadValue]? {
+        var extras: [String: OperatingPayloadValue?] = consumerMasterKind == "SERVICE"
+            ? ["isPackage": .bool(isServicePackage), "package": .bool(isServicePackage)]
+            : [:]
+        // P1 extras (duration / SAC / package / recipe / commission / reorder); nil clears a key.
+        for (key, value) in ConsumerP1.masterPayloadExtras(kind: consumerMasterKind, extras: svcExtras) {
+            extras.updateValue(value, forKey: key)
+        }
+        let merged = DistributionMasterExtras.merge(
+            existing: existing?.payload?.mapValues { $0.value },
+            extras: extras
+        )
+        return merged.isEmpty ? nil : merged
+    }
+
+    /// Form extras merged over the stored payload (retail keys survive a PATCH).
+    private func distributionPayload(existing: OperatingMasterPayload?) -> [String: OperatingPayloadValue]? {
+        let extras: [String: OperatingPayloadValue?]
+        if isTrading {
+            switch tab {
+            case .principals:
+                extras = [
+                    "phone": .string(phone),
+                    "email": .string(email),
+                    "partyCategory": .string(partyCategory),
+                    "paymentTerms": .string(paymentTerms),
+                    "address": .string(address),
+                    "preferred": .bool(preferred),
+                    "gstRegistration": .string(gstRegistration),
+                ]
+            case .locations:
+                extras = [
+                    "printer": .string(printer),
+                    "displayOrder": Int(displayOrder).map { OperatingPayloadValue.number(Double($0)) },
+                    "holdsCategories": .strings(holdsCategories),
+                    "leadName": .string(leadName),
+                ]
+            case .catalogue:
+                extras = [
+                    "category": .string(skuCategory),
+                    "pack": .string(pack),
+                    "defaultWarehouseMasterId": .string(defaultWarehouseId),
+                    "barcode": .string(barcode),
+                    "trackBatch": .bool(trackBatch),
+                ]
+            case .invite:
+                return nil
+            }
+            let merged = DistributionMasterExtras.merge(
+                existing: existing?.payload?.mapValues { $0.value },
+                extras: extras
+            )
+            return merged.isEmpty ? nil : merged
+        }
+        switch tab {
+        case .principals:
+            extras = [
+                "phone": .string(phone),
+                "email": .string(email),
+                "paymentTerms": .string(paymentTerms),
+                "address": .string(address),
+                "preferred": .bool(preferred),
+                "gstRegistration": .string(gstRegistration),
+            ]
+        case .locations:
+            extras = ["leadName": .string(leadName), "printer": .string(printer)]
+        case .catalogue:
+            extras = [
+                "category": .string(skuCategory),
+                "pack": .string(pack),
+                "defaultWarehouseMasterId": .string(defaultWarehouseId),
+                "barcode": .string(barcode),
+                "trackBatch": .bool(trackBatch),
+            ]
+        case .invite:
+            return nil
+        }
+        let merged = DistributionMasterExtras.merge(
+            existing: existing?.payload?.mapValues { $0.value },
+            extras: extras
+        )
+        return merged.isEmpty ? nil : merged
+    }
+
+    private var distributionExtras: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            switch tab {
+            case .principals:
+                chipRow("GST registration", options: DistributionMasterExtras.gstRegistrations, selection: $gstRegistration)
+                Text(DistributionMasterExtras.gstRegistrationNote(gstRegistration))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.55))
+                masterField("Phone (optional)", text: $phone, keyboard: .phonePad)
+                masterField("Email (optional)", text: $email, keyboard: .emailAddress)
+                chipRow(
+                    "Payment terms",
+                    options: DistributionMasterExtras.paymentTerms.map { ($0, $0) },
+                    selection: $paymentTerms,
+                    allowsClear: true
+                )
+                masterField("Address (optional)", text: $address)
+                chipRow(
+                    "Preferred",
+                    options: [("Yes", "YES"), ("No", "NO")],
+                    selection: Binding(
+                        get: { preferred ? "YES" : "NO" },
+                        set: { preferred = $0 == "YES" }
+                    )
+                )
+            case .locations:
+                masterField("Warehouse in-charge / route lead (optional)", text: $leadName)
+                masterField("Invoice printer (optional)", text: $printer)
+            case .catalogue:
+                chipRow(
+                    "Category",
+                    options: DistributionMasterExtras.skuCategories.map { ($0, $0) },
+                    selection: $skuCategory,
+                    allowsClear: true
+                )
+                masterField("Pack / case size (optional)", text: $pack)
+            case .invite:
+                EmptyView()
+            }
+            if tab != .invite {
+                chipRow("Status", options: DistributionMasterExtras.statuses, selection: $masterStatus)
+            }
+        }
+    }
+
+    // MARK: - TRD-FORM extras (`5:17995`, `5:18086`, `5:18165`)
+
+    private var warehouseMasters: [OperatingMasterPayload] {
+        remote.filter { ["WAREHOUSE", "LOCATION"].contains($0.kind.uppercased()) }
+    }
+
+    private var tradingExtras: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            switch tab {
+            case .principals:
+                chipRow("GST registration", options: TradingMasterExtras.gstRegistrations, selection: $gstRegistration)
+                Text(DistributionMasterExtras.gstRegistrationNote(gstRegistration))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.55))
+                masterField("Phone", text: $phone, keyboard: .phonePad)
+                masterField("Email (optional)", text: $email, keyboard: .emailAddress)
+                chipRow(
+                    "Type",
+                    options: TradingMasterExtras.partyCategories.map { ($0, $0) },
+                    selection: $partyCategory,
+                    allowsClear: true
+                )
+                chipRow(
+                    "Payment terms",
+                    options: TradingMasterExtras.paymentTerms.map { ($0, $0) },
+                    selection: $paymentTerms,
+                    allowsClear: true
+                )
+                masterField("Address", text: $address)
+                chipRow(
+                    "Status",
+                    options: TradingMasterExtras.partyStatuses,
+                    selection: Binding(
+                        get: { TradingMasterExtras.partyStatusChip(status: masterStatus, preferred: preferred) },
+                        set: { chip in
+                            let wire = TradingMasterExtras.partyStatusWire(chip)
+                            masterStatus = wire.status
+                            preferred = wire.preferred
+                        }
+                    )
+                )
+            case .locations:
+                chipRow(
+                    "Challan printer",
+                    options: TradingMasterExtras.challanPrinters.map { ($0, $0) },
+                    selection: $printer,
+                    allowsClear: true
+                )
+                masterField("Display order", text: Binding(
+                    get: { displayOrder },
+                    set: { displayOrder = $0.filter(\.isNumber) }
+                ), keyboard: .numberPad)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Holds stock").font(.system(size: 12)).foregroundStyle(Color.white.opacity(0.55))
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(TradingMasterExtras.holdsStock, id: \.self) { option in
+                                let on = holdsCategories.contains { $0.caseInsensitiveCompare(option) == .orderedSame }
+                                Button {
+                                    holdsCategories = TradingMasterExtras.toggle(holdsCategories, option)
+                                } label: {
+                                    Text(option)
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(on ? Color.black : Color.white.opacity(0.85))
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 8)
+                                        .background(on ? accent : palette.insetColor)
+                                        .clipShape(Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                }
+                masterField("Sales exec (optional)", text: $leadName)
+                chipRow("Status", options: TradingMasterExtras.locationStatuses, selection: $masterStatus)
+            case .catalogue:
+                chipRow(
+                    "Category",
+                    options: TradingMasterExtras.skuCategories.map { ($0, $0) },
+                    selection: $skuCategory,
+                    allowsClear: true
+                )
+                masterField("Pack / case size (optional)", text: $pack)
+                if !warehouseMasters.isEmpty {
+                    chipRow(
+                        "Default warehouse",
+                        options: warehouseMasters.map { ($0.name, $0.id) },
+                        selection: $defaultWarehouseId,
+                        allowsClear: true
+                    )
+                }
+                masterField("Barcode / EAN (optional)", text: $barcode, keyboard: .numberPad)
+                chipRow(
+                    "Track batch / expiry",
+                    options: TradingMasterExtras.trackBatchOptions,
+                    selection: Binding(
+                        get: { trackBatch ? "ON" : "OFF" },
+                        set: { trackBatch = $0 == "ON" }
+                    )
+                )
+                chipRow("Status", options: DistributionMasterExtras.statuses, selection: $masterStatus)
+            case .invite:
+                EmptyView()
+            }
+            if tab != .invite {
+                Text(TradingMasterExtras.saveFootnote(trdTab))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.45))
+            }
+        }
+    }
+
+    private func masterField(_ label: String, text: Binding<String>, keyboard: UIKeyboardType = .default) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label).font(.system(size: 12)).foregroundStyle(Color.white.opacity(0.55))
+            TextField(label, text: text)
+                .textFieldStyle(.plain)
+                .keyboardType(keyboard)
+                .textInputAutocapitalization(keyboard == .emailAddress ? .never : .sentences)
+                .padding(12)
+                .background(palette.insetColor)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .foregroundStyle(.white)
+        }
+    }
+
+    /// DST-FORM chip row (label → wire code). `allowsClear` lets a second tap unset the value.
+    private func chipRow(
+        _ title: String,
+        options: [(label: String, code: String)],
+        selection: Binding<String>,
+        allowsClear: Bool = false
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.system(size: 12)).foregroundStyle(Color.white.opacity(0.55))
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(options, id: \.code) { option in
+                        let on = selection.wrappedValue.caseInsensitiveCompare(option.code) == .orderedSame
+                        Button {
+                            selection.wrappedValue = (allowsClear && on) ? "" : option.code
+                        } label: {
+                            Text(option.label)
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundStyle(on ? Color.black : Color.white.opacity(0.85))
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 8)
+                                .background(on ? accent : palette.insetColor)
+                                .clipShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: - DST-FORM price list (`5:8094`)
+
+    private var catalogueSkus: [OperatingMasterPayload] {
+        remote.filter { ["SKU", "PRODUCT"].contains($0.kind.uppercased()) && ($0.source ?? "MASTER") != "EVENT" }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+    }
+
+    private var priceListSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Price lists · \(priceLists.count)")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(.white)
+                Spacer()
+                Button("New price list") {
+                    clearPriceListForm()
+                    plValidFrom = Self.isoDay(Date())
+                    priceListFormOpen = true
+                }
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(accent)
+            }
+            ForEach(priceLists) { list in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(list.name)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(.white)
+                    Text([
+                        list.channel?.nilIfBlank,
+                        "from \(list.validFrom)",
+                        list.validTo?.nilIfBlank.map { "to \($0)" },
+                        "\(list.lines?.count ?? 0) SKU",
+                        (list.status ?? "").uppercased() == "INACTIVE" ? "Inactive" : nil,
+                    ].compactMap { $0 }.joined(separator: " · "))
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.55))
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(palette.insetColor)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+        }
+        .padding(.top, 8)
+    }
+
+    private var priceListFormBody: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(priceListTitle)
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(.white)
+                if isTrading {
+                    Text("Buyer price list · SKU rates, scheme %, valid dates before a Sales Order can use it")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.white.opacity(0.55))
+                }
+                masterField("Name", text: $plName)
+                if isTrading {
+                    chipRow(
+                        "Channel",
+                        options: TradingMasterExtras.priceListChannels.map { ($0, $0) },
+                        selection: $plChannel,
+                        allowsClear: true
+                    )
+                    masterField("Default margin % (optional)", text: $plMargin, keyboard: .decimalPad)
+                    masterField("Scheme % (optional · blank = Off)", text: $plScheme, keyboard: .decimalPad)
+                    masterField("Min order (optional)", text: $plMinOrder, keyboard: .decimalPad)
+                } else {
+                    masterField("Channel (optional)", text: $plChannel)
+                }
+                masterField("Valid from (YYYY-MM-DD)", text: $plValidFrom)
+                masterField("Valid to (YYYY-MM-DD, optional)", text: $plValidTo)
+                masterField("GST rate %", text: $plGstRate, keyboard: .decimalPad)
+                chipRow("Status", options: DistributionMasterExtras.statuses, selection: $plStatus)
+                if catalogueSkus.isEmpty {
+                    Text("Create a SKU first — a price list prices SKUs, it does not invent them.")
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.white.opacity(0.55))
+                }
+                ForEach(catalogueSkus) { sku in
+                    HStack(spacing: 8) {
+                        Text(sku.name)
+                            .font(.system(size: 13))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        TextField("Price", text: Binding(
+                            get: { plPrices[sku.id] ?? "" },
+                            set: { plPrices[sku.id] = $0 }
+                        ))
+                        .keyboardType(.decimalPad)
+                        .textFieldStyle(.plain)
+                        .padding(10)
+                        .frame(width: 110)
+                        .background(palette.insetColor)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                        .foregroundStyle(.white)
+                    }
+                }
+                if let error {
+                    Text(error).font(.system(size: 12)).foregroundStyle(.red.opacity(0.9))
+                }
+                Button(saving ? "Saving…" : (isTrading ? TradingMasterExtras.saveCta(.priceLists) : "Create price list")) {
+                    Task { await savePriceList() }
+                }
+                .disabled(saving || plName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.black)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(accent)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .padding(16)
+        }
+    }
+
+    private func savePriceList() async {
+        let trimmed = plName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard let companyId else {
+            error = "Masters need a company."
+            return
+        }
+        let from = plValidFrom.trimmingCharacters(in: .whitespacesAndNewlines).nilIfBlank ?? Self.isoDay(Date())
+        let dayPattern = #"^\d{4}-\d{2}-\d{2}$"#
+        if from.range(of: dayPattern, options: .regularExpression) == nil {
+            error = "Valid from must be YYYY-MM-DD."
+            return
+        }
+        if let to = plValidTo.nilIfBlank {
+            if to.range(of: dayPattern, options: .regularExpression) == nil {
+                error = "Valid to must be YYYY-MM-DD."
+                return
+            }
+            if to < from {
+                error = "Valid to must be on or after valid from."
+                return
+            }
+        }
+        let lines = plPrices.compactMap { id, raw -> OperatingPriceListLineInput? in
+            let price = BusinessSetupAmountFormatting.plainAmount(raw)
+            guard !price.isEmpty else { return nil }
+            return OperatingPriceListLineInput(masterId: id, price: price, schemePct: nil)
+        }
+        saving = true
+        error = nil
+        defer { saving = false }
+        do {
+            _ = try await APIClient.shared.createOperatingPriceList(
+                companyId: companyId,
+                body: OperatingPriceListCreateBody(
+                    name: trimmed,
+                    momentId: momentId,
+                    channel: plChannel.nilIfBlank,
+                    priceUnit: nil,
+                    marginPct: isTrading ? BusinessSetupAmountFormatting.plainAmount(plMargin).nilIfBlank : nil,
+                    schemePct: isTrading ? BusinessSetupAmountFormatting.plainAmount(plScheme).nilIfBlank : nil,
+                    gstRate: BusinessSetupAmountFormatting.plainAmount(plGstRate).nilIfBlank,
+                    validFrom: from,
+                    validTo: plValidTo.nilIfBlank,
+                    warehouseMasterId: nil,
+                    minOrder: isTrading ? BusinessSetupAmountFormatting.plainAmount(plMinOrder).nilIfBlank : nil,
+                    status: plStatus,
+                    lines: lines.isEmpty ? nil : lines
+                ),
+                idempotencyKey: UUID().uuidString
+            )
+            priceListFormOpen = false
+            clearPriceListForm()
+            await reloadMasters()
+            onSaved()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private static func isoDay(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
+    }
+
     private func includesWire(_ label: String) -> String? {
         switch label {
         case "Included": return "YES"
@@ -682,7 +2013,7 @@ struct TradingMastersSheetHost: View {
                             .foregroundStyle((selection.wrappedValue == label || (label == "Default" && selection.wrappedValue.isEmpty)) ? Color.black : Color.white.opacity(0.85))
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
-                            .background((selection.wrappedValue == label || (label == "Default" && selection.wrappedValue.isEmpty)) ? accent : Color(red: 0.09, green: 0.11, blue: 0.15))
+                            .background((selection.wrappedValue == label || (label == "Default" && selection.wrappedValue.isEmpty)) ? accent : palette.insetColor)
                             .clipShape(Capsule())
                     }
                     .buttonStyle(.plain)

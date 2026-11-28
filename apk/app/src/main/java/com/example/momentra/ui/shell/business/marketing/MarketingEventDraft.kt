@@ -1,18 +1,10 @@
 package com.example.momentra.ui.shell.business.marketing
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.OperatingContractBody
 import com.example.momentra.data.api.OperatingLineBody
 import com.example.momentra.data.api.OperatingProjectionDto
-import com.example.momentra.ui.theme.PlusJakartaSans
+
 
 data class MarketingEventDraft(
     val eventType: String,
@@ -48,6 +40,8 @@ data class MarketingEventDraft(
     val periodEnd: String? = null,
     val supersedesEventId: String? = null,
     val lines: List<OperatingLineBody>? = null,
+    /** QA-02 proof / publishing link. */
+    val evidenceUrl: String? = null,
     val masterSellPrice: String? = null,
     val masterPurchasePrice: String? = null,
     val masterGstRate: String? = null,
@@ -57,8 +51,17 @@ data class MarketingEventDraft(
 )
 
 /**
- * V4 placeholder — client-campaign typed capture chrome was pruned; Pulse/typed form remain.
+ * Legacy stub — Client Campaign Quick Adds live in
+ * [com.example.momentra.ui.shell.business.shared.ClientMarketingQuickAddHub]
+ * (Figma MKT-HUB-v5), wired from [OperatingMomentPage].
  */
+@Deprecated(
+    message = "Use ClientMarketingQuickAddHub for CLIENT_CAMPAIGN",
+    replaceWith = ReplaceWith(
+        "ClientMarketingQuickAddHub",
+        "com.example.momentra.ui.shell.business.shared.ClientMarketingQuickAddHub",
+    ),
+)
 @Composable
 fun MarketingQuickAddHub(
     model: OperatingProjectionDto,
@@ -66,15 +69,8 @@ fun MarketingQuickAddHub(
     onRecord: (MarketingEventDraft) -> Unit,
     onDecide: (eventId: String, decision: String) -> Unit,
 ) {
-    Box(Modifier.fillMaxWidth().padding(16.dp)) {
-        Text(
-            "Quick Adds for ${model.title ?: "campaign"} reopen from Pulse actions.",
-            color = Color.White.copy(alpha = 0.70f),
-            fontSize = 13.sp,
-            fontFamily = PlusJakartaSans,
-        )
-    }
     @Suppress("UNUSED_PARAMETER")
     fun keep(a: Any?, b: Any?, c: Any?) = Unit
-    keep(momentId, onRecord, onDecide)
+    keep(model, momentId, onRecord)
+    keep(onDecide, null, null)
 }

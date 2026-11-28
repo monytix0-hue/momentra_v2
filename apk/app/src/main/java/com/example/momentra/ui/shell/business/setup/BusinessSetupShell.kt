@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.imeNestedScroll
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
+import com.example.momentra.data.api.ApiClient
 import com.example.momentra.domain.CreateMomentOutcome
 import com.example.momentra.ui.create.MomentCreateViewModel
 import com.example.momentra.ui.shell.business.shared.IndiaStateCatalog
@@ -235,6 +237,22 @@ fun BusinessSetupShell(
         }
     }
 
+    // Client Campaign People card: company members from the real API only (Figma 5:33148).
+    var teamMembers by remember { mutableStateOf<List<BusinessSetupTeamMember>>(emptyList()) }
+    var gstCollapsed by remember { mutableStateOf(false) }
+    LaunchedEffect(typeCode, linkedCompanyId) {
+        val cid = linkedCompanyId
+        teamMembers = if (BusinessSetupClientCampaign.applies(typeCode) && !cid.isNullOrBlank()) {
+            runCatching { ApiClient.apiService.listCompanyMembers(cid).data.members }
+                .map { BusinessSetupClientCampaign.members(it) }
+                .getOrDefault(emptyList())
+        } else {
+            emptyList()
+        }
+    }
+    val isClientCampaign = BusinessSetupClientCampaign.applies(typeCode)
+    val modeLocked = family == BusinessSetupFamily.MARKETING && draftMomentId != null
+
     val titleValue = run {
         val raw = values[spec.defaultTitleKey]?.trim().orEmpty()
         when {
@@ -253,7 +271,8 @@ fun BusinessSetupShell(
                 Brush.verticalGradient(
                     listOf(theme.canvasTop.copy(alpha = 0.85f), theme.canvas, theme.canvas),
                 ),
-            ),
+            )
+            .statusBarsPadding(),
     ) {
         Column(
             modifier = Modifier
@@ -358,6 +377,14 @@ fun BusinessSetupShell(
                     typeCode = code
                     reseed(code, priorTitle)
                 },
+                title = if (family == BusinessSetupFamily.MARKETING) {
+                    BusinessSetupClientCampaign.modeTilesTitle(
+                        family.chips.firstOrNull { it.typeCode == typeCode }?.label ?: spec.eyebrow,
+                    )
+                } else {
+                    "Kind of business"
+                },
+                locked = modeLocked,
             )
 
             val labelIndex = remember(spec) {
@@ -369,8 +396,9 @@ fun BusinessSetupShell(
                 gstRegistered.equals("Not now", ignoreCase = true)
             val gstDependent = setOf(
                 "gstType", "gstState", "gstin", "filingFrequency",
-                "gstRegistration", "salePriceIncludesGst", "gstEffectiveFrom",
+                "gstRegistration", "salePriceIncludesGst", "gstEffectiveFrom", "taxRate",
             )
+            val hideStaticTeam = isClientCampaign && BusinessSetupClientCampaign.me(teamMembers) != null
             spec.sections.forEachIndexed { index, section ->
                 BusinessSetupDocumentKit.SectionCard(
                     theme = theme,
@@ -378,9 +406,7 @@ fun BusinessSetupShell(
                     title = section.title,
                     subtitle = section.subtitle,
                 ) {
-                    section.fields.forEach { field ->
-                        val hideGst = field.key in gstDependent && gstOff
-                        if (hideGst) return@forEach
+                    val renderField: @Composable (BusinessSetupFieldSpec, Boolean) -> Unit = { field, compact ->
                         when (val kind = field.kind) {
                             is BusinessSetupFieldSpec.Kind.PanelHeader -> {
                                 BusinessSetupDocumentKit.PanelHeader(theme = theme, title = kind.title)
@@ -417,13 +443,19 @@ fun BusinessSetupShell(
                                         helper = field.helper,
                                         error = fieldErrors[field.key],
                                         forceUppercase = field.key == "gstin",
+                                        badge = if (isClientCampaign) {
+                                            BusinessSetupClientCampaign.badge(field.key, values[field.key].orEmpty())
+                                        } else {
+                                            null
+                                        },
                                     )
                                 }
                             }
                             is BusinessSetupFieldSpec.Kind.Choice -> {
-                                if (field.key == "currency") {
+                                if (field.key in BusinessSetupClientCampaign.DROPDOWN_KEYS) {
                                     BusinessSetupDocumentKit.CurrencyDropdown(
                                         theme = theme,
+                                        compact = compact && field.key == "currency",
                                         label = field.label,
                                         options = kind.options,
                                         selected = values[field.key].orEmpty().ifEmpty {
@@ -480,7 +512,12 @@ fun BusinessSetupShell(
                                             fieldErrors.remove(field.key)
                                         },
                                         error = fieldErrors[field.key],
-                                        helper = field.helper,
+                                        helper = if (isClientCampaign && field.key == "channels") {
+                                            BusinessSetupClientCampaign.selectedCountText(values[field.key].orEmpty())
+                                                ?: field.helper
+                                        } else {
+                                            field.helper
+                                        },
                                     )
                                 }
                             }
@@ -539,6 +576,52 @@ fun BusinessSetupShell(
                                 )
                             }
                         }
+                    }
+                    BusinessSetupClientCampaignViews.SectionLead(
+                        theme = theme,
+                        sectionId = section.id,
+                        typeCode = typeCode,
+                        values = values,
+                        teamMembers = teamMembers,
+                        titleValue = titleValue,
+                        modeLocked = modeLocked,
+                        gstCollapsed = gstCollapsed,
+                        onToggleGst = { gstCollapsed = !gstCollapsed },
+                    )
+                    val visibleFields = if (section.id == "gst" && gstCollapsed) {
+                        emptyList()
+                    } else {
+                        section.fields.filterNot {
+                            (it.key in gstDependent && gstOff) || (it.key == "teamMembers" && hideStaticTeam)
+                        }
+                    }
+                    BusinessSetupFieldRowPair.rows(
+                        fields = visibleFields,
+                        pairs = spec.pairs,
+                    ).forEach { row ->
+                        val second = row.second
+                        if (second == null) {
+                            renderField(row.first, false)
+                        } else {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalAlignment = Alignment.Top,
+                            ) {
+                                Box(modifier = Modifier.weight(1f)) { renderField(row.first, true) }
+                                Box(modifier = Modifier.weight(1f)) { renderField(second, true) }
+                            }
+                        }
+                    }
+                    BusinessSetupClientCampaignViews.SectionFooter(
+                        theme = theme,
+                        sectionId = section.id,
+                        typeCode = typeCode,
+                        values = values,
+                        teamMembers = teamMembers,
+                    )
+                    BusinessSetupDocuments.sectionNote(typeCode, section.id)?.let { note ->
+                        BusinessSetupDocumentKit.InfoNote(theme = theme, title = note.first, message = note.second)
                     }
                     if (section.id == "people") {
                         BusinessSetupInviteSection(

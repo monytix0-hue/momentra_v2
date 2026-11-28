@@ -99,6 +99,73 @@ struct HubPalette {
                 onAccent: BusinessTokens.Colors.marketingOwnOnAccent
             )
         }
+        if ClientMarketingHub.isClient(code) {
+            return HubPalette(
+                bg: BusinessTokens.Colors.marketingCanvas,
+                card: BusinessTokens.Colors.marketingSurface,
+                border: BusinessTokens.Colors.marketingAccent.opacity(0.28),
+                muted: BusinessTokens.Colors.marketingHint,
+                text: BusinessTokens.Colors.marketingLabel,
+                accent: BusinessTokens.Colors.marketingAccent,
+                onAccent: BusinessTokens.Colors.marketingOnAccent
+            )
+        }
+        if code == "STANDARD_PRODUCTION" {
+            return HubPalette(
+                bg: BusinessTokens.Colors.manufacturingCanvas,
+                card: BusinessTokens.Colors.manufacturingSurface,
+                border: BusinessTokens.Colors.manufacturingAccent.opacity(0.28),
+                muted: BusinessTokens.Colors.manufacturingHint,
+                text: BusinessTokens.Colors.manufacturingLabel,
+                accent: BusinessTokens.Colors.manufacturingAccent,
+                onAccent: BusinessTokens.Colors.manufacturingOnAccent
+            )
+        }
+        if code == "MADE_TO_ORDER" {
+            // Soft-amber / zinc kit (MTO-HUB), matching Android MadeToOrderAmber.
+            return HubPalette(
+                bg: BusinessTokens.Colors.manufacturingCanvas,
+                card: BusinessTokens.Colors.manufacturingSurface,
+                border: BusinessTokens.Colors.manufacturingAccent.opacity(0.28),
+                muted: BusinessTokens.Colors.manufacturingHint,
+                text: Color(hex: "#FFFFFF"),
+                accent: BusinessTokens.Colors.manufacturingAccent,
+                onAccent: BusinessTokens.Colors.manufacturingOnAccent
+            )
+        }
+        if code == "CONSUMER_SERVICE" {
+            return HubPalette(
+                bg: BusinessTokens.Colors.servicesCanvas,
+                card: BusinessTokens.Colors.servicesSurface,
+                border: BusinessTokens.Colors.servicesAccent.opacity(0.28),
+                muted: BusinessTokens.Colors.servicesHint,
+                text: Color(hex: "#FAFAF9"),
+                accent: BusinessTokens.Colors.servicesAccent,
+                onAccent: BusinessTokens.Colors.servicesOnAccent
+            )
+        }
+        if code == "RETAIL_STORE" {
+            return HubPalette(
+                bg: BusinessTokens.Colors.retailCanvas,
+                card: BusinessTokens.Colors.retailSurface,
+                border: BusinessTokens.Colors.retailAccent.opacity(0.28),
+                muted: OperatingV12.subtitle,
+                text: OperatingV12.sectionTitle,
+                accent: BusinessTokens.Colors.retailAccent,
+                onAccent: OperatingV12.deepInk
+            )
+        }
+        if code == "RESTAURANT_FOOD" {
+            return HubPalette(
+                bg: BusinessTokens.Colors.restaurantCanvas,
+                card: BusinessTokens.Colors.restaurantSurface,
+                border: BusinessTokens.Colors.restaurantAccent.opacity(0.28),
+                muted: OperatingV12.subtitle,
+                text: Color(hex: "#FAFAF9"),
+                accent: BusinessTokens.Colors.restaurantAccent,
+                onAccent: BusinessTokens.Colors.restaurantOnAccent
+            )
+        }
         let familyUpper = family?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let tradingWholesale = code == "TRADING_WHOLESALE" ||
             (familyUpper == "TRADING_DISTRIBUTION" && code != DistributionDealershipHub.typeCode)
@@ -175,6 +242,8 @@ struct OperatingMomentHubView: View {
     var onViewAllAttention: () -> Void = {}
     var onQuickAddCode: (String) -> Void = { _ in }
     var onGenerateStory: () -> Void = {}
+    /// DST-QA Saved toast "View" → Pulse (Distribution + Trading only).
+    var onOpenPulse: () -> Void = {}
 
     @State private var projection: OperatingProjectionPayload?
     @State private var widgets: WidgetsProjectionPayload?
@@ -186,9 +255,16 @@ struct OperatingMomentHubView: View {
     @State private var quickAddSearch = ""
     @State private var titleText = ""
     @State private var amountText = ""
+    /// True while the fallback quick-add save is in flight — blocks double-submit (each tap posts a new event).
+    @State private var submittingQuickAdd = false
     @State private var tick = 0
     @State private var loading = true
     @State private var tradingViewAll: TradingSheetState? = nil
+    @State private var manufacturingViewAll: ManufacturingViewAllRequest? = nil
+    @State private var restaurantViewAll: RestaurantViewAllRequest? = nil
+    @State private var consumerViewAll: ConsumerViewAllRequest? = nil
+    /// MKT Client per-widget View all (P01…ME04).
+    @State private var clientViewAll: ClientViewAllRequest? = nil
     /// Identifiable wrapper so `.sheet(item:)` always presents with a stable code (no empty first frame).
     @State private var captureItem: CaptureSheetCode? = nil
     @State private var mastersTab: String? = nil
@@ -197,6 +273,11 @@ struct OperatingMomentHubView: View {
     @State private var reverseConfirmRow: OperatingActivityPayload? = nil
     @State private var reviseSeed: OperatingActivityPayload? = nil
     @State private var activityActionError: String? = nil
+    /// DST-QA `34:16855` Saved toast (Distribution + Trading). Token guards the auto-hide.
+    @State private var savedToastToken: Int = 0
+    @State private var savedToastVisible = false
+    /// A Quick Add that kept saving after "Back to hub" and then failed.
+    @State private var qaBackgroundError: String? = nil
 
     private var captureCode: String? {
         get { captureItem?.code }
@@ -225,8 +306,42 @@ struct OperatingMomentHubView: View {
         DistributionDealershipHub.isDistribution(typeCode)
     }
 
+    /// DST-QA Saved toast applies to Distribution, Trading, Marketing, Manufacturing, and Retail.
+    private var usesQaSavedToast: Bool {
+        isDistribution || isTradingWholesale || isClient || isOwn || isManufacturing || isRetailStore || isRestaurantFood || isConsumerService
+    }
+
+    /// Marketing variant for the shared Mk* sheets (Own = OWN_BUSINESS_CAMPAIGN).
+    private var marketingVariant: MarketingVariant { isOwn ? .own : .client }
+
+    /// Own Quick Add / hub routing: capture + Hold / Transfer open sheets, master tiles open masters,
+    /// client-only codes (INVOICE / COLLECTION / SALE / REPRINT) never open on Own.
+    private func routeOwn(_ code: String) {
+        switch MarketingHubTarget.forCode(code, variant: .own) {
+        case .capture, .utility:
+            captureCode = code.uppercased()
+        case .masters(let tab):
+            mastersTab = tab
+        case .unavailable(let c):
+            confirm = MarketingVariantRules.isClientOnly(c) ? MarketingVariantRules.ownClientOnlyMessage : chromeOnlyMessage(for: c)
+        }
+    }
+
+    private func showSavedToast() {
+        savedToastToken += 1
+        let token = savedToastToken
+        savedToastVisible = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + OperatingQaStates.savedToastSeconds) {
+            if savedToastToken == token { savedToastVisible = false }
+        }
+    }
+
     private var isOwn: Bool {
         OwnMarketingHub.isOwn(typeCode)
+    }
+
+    private var isClient: Bool {
+        ClientMarketingHub.isClient(typeCode)
     }
 
     /// HubPalette-aligned: exact wholesale subtype, or trading family that is not dealership.
@@ -236,96 +351,232 @@ struct OperatingMomentHubView: View {
         return family == "TRADING_DISTRIBUTION" && !isDistribution
     }
 
-    /// Figma Trading / Distribution V12 — shared hub path (Android `OperatingMomentPage`).
+    private var isStandardProduction: Bool {
+        typeCode == "STANDARD_PRODUCTION"
+    }
+
+    private var isMadeToOrder: Bool {
+        typeCode == "MADE_TO_ORDER"
+    }
+
+    private var isConsumerService: Bool {
+        typeCode == "CONSUMER_SERVICE"
+    }
+
+    private var isRetailStore: Bool {
+        typeCode == "RETAIL_STORE"
+    }
+
+    private var isRestaurantFood: Bool {
+        typeCode == "RESTAURANT_FOOD"
+    }
+
+    /// Standard Production + Made-to-Order share the Manufacturing board strip & void path.
+    private var isManufacturing: Bool {
+        isStandardProduction || isMadeToOrder
+    }
+
+    /// Soft amber for MTO / plant amber for Standard / teal Service / rose Retail / ember Restaurant / flame Distribution / emerald Trading.
+    /// The new verticals share `palette.accent` exactly; only Distribution/Trading keep their
+    /// legacy RGB literals for byte parity with the capture chrome.
+    private var captureAccent: Color {
+        if isClient { return BusinessTokens.Colors.marketingAccent }
+        if isOwn { return BusinessTokens.Colors.marketingOwnAccent }
+        if isRestaurantFood { return BusinessTokens.Colors.restaurantAccent }
+        if isRetailStore { return BusinessTokens.Colors.retailAccent }
+        if isConsumerService { return BusinessTokens.Colors.servicesAccent }
+        if isMadeToOrder || isStandardProduction { return BusinessTokens.Colors.manufacturingAccent }
+        if isDistribution { return Color(red: 0.92, green: 0.35, blue: 0.05) }
+        return Color(red: 0.06, green: 0.73, blue: 0.51)
+    }
+
+    /// Figma Trading / Distribution / MFG / MTO / Service / Retail / Restaurant V12 — shared hub path (Android `OperatingMomentPage`).
     private var usesOperatingV12Hub: Bool {
-        isTradingWholesale || isDistribution
+        isTradingWholesale || isDistribution || isManufacturing || isConsumerService || isRetailStore || isRestaurantFood
     }
 
     @State private var storyConfigOpen = false
 
+    // Stack-depth guard: the original single `body` VStack closure compiled (Debug) to a ~420 KB stack frame
+    // (plus a ~140 KB `body` frame), which overflowed the 1 MB main-thread stack on first Business render.
+    // Each section below is evaluated sequentially in its own small frame instead.
+    @ViewBuilder
+    // AnyView keeps this frame small in Debug (a typed 5-way _ConditionalContent needed ~160 KB of stack).
+    private var hubHeaderSection: some View {
+        if isOwn, tab == .pulse {
+            AnyView(hubOwnHeroHeader)
+        } else if isClient, tab == .pulse {
+            AnyView(hubClientHeroHeader)
+        } else if isOwn, tab != .quickAdd {
+            AnyView(hubOwnTabHeader)
+        } else if isClient, tab != .quickAdd {
+            AnyView(hubClientTabHeader)
+        } else if !isOwn && !isClient && !(usesOperatingV12Hub && tab != .quickAdd) {
+            AnyView(hubDefaultHeader)
+        }
+    }
+
+    private var hubOwnHeroHeader: some View {
+        OwnMarketingHeroHeader(
+            projection: projection,
+            momentTitle: momentTitle,
+            palette: palette
+        )
+    }
+
+    private var hubClientHeroHeader: some View {
+        ClientMarketingHeroHeader(
+            projection: projection,
+            momentTitle: momentTitle,
+            palette: palette
+        )
+    }
+
+    private var hubClientTabHeader: some View {
+        ClientMarketingTabHeader(
+            tab: tab,
+            projection: projection,
+            momentTitle: momentTitle,
+            palette: palette
+        )
+    }
+
+    @ViewBuilder
+    private var hubOwnTabHeader: some View {
+        OwnMarketingTabHeader(
+            tab: tab,
+            projection: projection,
+            momentTitle: momentTitle
+        )
+        switch tab {
+        case .moments:
+            OwnMarketingMomentsStrip(projection: projection, palette: palette)
+        case .life:
+            OwnMarketingLifeStrip(projection: projection, palette: palette)
+        case .memory:
+            OwnMarketingMemoryStrip(projection: projection, palette: palette)
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private var hubDefaultHeader: some View {
+        Text(familyKicker(projection?.familyCode))
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(palette.accent)
+        Text(
+            projection?.title.flatMap { $0.isEmpty ? nil : $0 }
+                ?? momentTitle
+                ?? projection?.subtypeLabel
+                ?? "Business moment"
+        )
+        .font(.system(size: 22, weight: .semibold))
+        .foregroundStyle(palette.text)
+        if let party = projection?.partyName, !party.isEmpty {
+            Text(party).font(.system(size: 13)).foregroundStyle(palette.muted)
+        }
+        if let role = projection?.role, !role.isEmpty {
+            Text(role.replacingOccurrences(of: "_", with: " "))
+                .font(.system(size: 12))
+                .foregroundStyle(palette.accent)
+        }
+    }
+
+    @ViewBuilder
+    private var hubStatusSection: some View {
+        if loading && projection == nil {
+            ProgressView().tint(palette.accent).frame(maxWidth: .infinity).padding()
+        }
+
+        if let error, projection == nil {
+            infoCard(label: "Couldn't load", body: error)
+            Button("Retry") { tick += 1 }.foregroundStyle(palette.accent)
+        }
+
+        if let confirm {
+            infoCard(label: "Saved", body: confirm)
+        }
+
+        if let qaBackgroundError {
+            infoCard(label: "Not saved", body: qaBackgroundError)
+        }
+    }
+
+    /// Bundle shared inputs + host actions for a vertical view in `Verticals/`.
+    private func makeContext(_ projection: OperatingProjectionPayload) -> HubContext {
+        HubContext(
+            momentId: momentId,
+            momentTypeCode: momentTypeCode,
+            companyId: companyId,
+            tab: tab,
+            projection: projection,
+            widgets: widgets,
+            palette: palette,
+            onCapture: { captureCode = $0 },
+            onOpenMasters: { mastersTab = $0 },
+            onOpenRow: { activityActionRow = $0 },
+            onQuickAddCode: { onQuickAddCode($0) },
+            onGenerateStory: { storyConfigOpen = true },
+            onOpenPulse: { onOpenPulse() },
+            onViewAllAttention: { onViewAllAttention() },
+            onOpenQuickAdd: { onOpenQuickAdd() },
+            onBackgroundFailure: { qaBackgroundError = $0 },
+            onSaved: { tick += 1 }
+        )
+    }
+
+    @ViewBuilder
+    private var hubTabContentSection: some View {
+        // Extracted verticals own their tab content + view-all sheet + quick-add form.
+        // Unextracted verticals keep the inline logic below until they move to Verticals/.
+        if let projection, BusinessOperatingVertical.forSubtype(typeCode) == .retailStore {
+            RetailStoreVerticalContent(ctx: makeContext(projection))
+        } else {
+            switch tab {
+            case .pulse, .moments, .life, .memory:
+                if usesOperatingV12Hub {
+                    if let projection {
+                        operatingV12Body(projection)
+                    }
+                } else {
+                    widgetBlocks(for: tab.screenCode ?? "PULSE")
+                    boardFallback
+                }
+            case .quickAdd:
+                quickAddForm
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var hubFooterSection: some View {
+        if let sources, !usesOperatingV12Hub {
+            sourceSection(sources)
+        }
+
+        if tab != .quickAdd && !usesOperatingV12Hub {
+            Button("Quick Adds", action: onOpenQuickAdd).foregroundStyle(palette.accent)
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                if isOwn, tab == .pulse {
-                    OwnMarketingHeroHeader(
-                        projection: projection,
-                        momentTitle: momentTitle,
-                        palette: palette
-                    )
-                } else if isOwn, tab != .quickAdd {
-                    OwnMarketingTabHeader(
-                        tab: tab,
-                        projection: projection,
-                        momentTitle: momentTitle
-                    )
-                } else if !isOwn && !(usesOperatingV12Hub && tab != .quickAdd) {
-                    Text(familyKicker(projection?.familyCode))
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(palette.accent)
-                    Text(
-                        projection?.title.flatMap { $0.isEmpty ? nil : $0 }
-                            ?? momentTitle
-                            ?? projection?.subtypeLabel
-                            ?? "Business moment"
-                    )
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(palette.text)
-                    if typeCode == "CLIENT_CAMPAIGN" {
-                        Text("Plan. Launch. Measure.")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(palette.accent)
-                    }
-                    if let party = projection?.partyName, !party.isEmpty {
-                        Text(party).font(.system(size: 13)).foregroundStyle(palette.muted)
-                    }
-                    if let role = projection?.role, !role.isEmpty {
-                        Text(role.replacingOccurrences(of: "_", with: " "))
-                            .font(.system(size: 12))
-                            .foregroundStyle(palette.accent)
-                    }
-                }
-
-                if loading && projection == nil {
-                    ProgressView().tint(palette.accent).frame(maxWidth: .infinity).padding()
-                }
-
-                if let error, projection == nil {
-                    infoCard(label: "Couldn't load", body: error)
-                    Button("Retry") { tick += 1 }.foregroundStyle(palette.accent)
-                }
-
-                if let confirm, !isOwn {
-                    infoCard(label: "Saved", body: confirm)
-                }
-
-                switch tab {
-                case .pulse, .moments, .life, .memory:
-                    if usesOperatingV12Hub {
-                        if let projection {
-                            operatingV12Body(projection)
-                        }
-                    } else {
-                        widgetBlocks(for: tab.screenCode ?? "PULSE")
-                        boardFallback
-                    }
-                case .quickAdd:
-                    quickAddForm
-                }
-
-                if let sources, !usesOperatingV12Hub {
-                    sourceSection(sources)
-                }
-
-                if tab != .quickAdd && !usesOperatingV12Hub {
-                    Button("Quick Adds", action: onOpenQuickAdd).foregroundStyle(palette.accent)
-                }
+                hubHeaderSection
+                hubStatusSection
+                hubTabContentSection
+                hubFooterSection
             }
             .padding(20)
         }
         .background(palette.bg)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if tab == .memory && isOwn {
-                OwnGenerateBusinessStoryButton(palette: palette, action: onGenerateStory)
+            if tab == .memory && (isOwn || isClient) {
+                OwnGenerateBusinessStoryButton(
+                    palette: palette,
+                    action: (isClient || isOwn) ? { storyConfigOpen = true } : onGenerateStory
+                )
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .background(palette.bg.opacity(0.95))
@@ -339,6 +590,13 @@ struct OperatingMomentHubView: View {
                 TradingBoardSheet(
                     state: sheet,
                     model: model,
+                    theme: {
+                        if isRetailStore { return .retail }
+                        if isRestaurantFood { return .restaurant }
+                        if isDistribution { return .distribution }
+                        if isConsumerService { return .consumerService }
+                        return .trading
+                    }(),
                     onDismiss: { tradingViewAll = nil },
                     onFooterAction: { action in
                         switch action {
@@ -349,7 +607,9 @@ struct OperatingMomentHubView: View {
                         case "MEMORY":
                             storyConfigOpen = true
                         default:
-                            if isTradingWholesale || isDistribution {
+                            if isConsumerService {
+                                captureCode = "SERVICE"
+                            } else if isTradingWholesale || isDistribution || isRestaurantFood || isRetailStore {
                                 captureCode = "SALE"
                             } else {
                                 onOpenQuickAdd()
@@ -366,12 +626,101 @@ struct OperatingMomentHubView: View {
         }
         .sheet(isPresented: $storyConfigOpen) {
             if let projection {
+                let chrome = BusinessOperatingVertical.forSubtype(typeCode)?.storyChrome
+                    ?? BusinessOperatingVertical.tradingWholesale.storyChrome
                 OperatingStoryConfigSheet(
                     model: projection,
                     momentId: momentId,
-                    theme: isDistribution ? .distribution : .trading,
-                    noun: isDistribution ? "Distribution" : "Trading",
-                    onDismiss: { storyConfigOpen = false }
+                    theme: chrome.theme,
+                    noun: chrome.noun,
+                    onDismiss: { storyConfigOpen = false },
+                    flavor: chrome.flavor
+                )
+            }
+        }
+        .sheet(item: $clientViewAll) { request in
+            if let model = projection {
+                ClientMarketingViewAllSheet(
+                    widgetId: request.widgetId,
+                    momentId: momentId,
+                    model: model,
+                    onDismiss: { clientViewAll = nil },
+                    onFooterAction: { action in
+                        clientViewAll = nil
+                        // Let the view-all sheet finish dismissing before presenting the next one.
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            switch action {
+                            case "PAYMENT": captureCode = "PAYMENT"
+                            case "ATTENTION": captureCode = "UPDATE"
+                            case "MEMORY": storyConfigOpen = true
+                            default: onOpenQuickAdd()
+                            }
+                        }
+                    },
+                    variant: marketingVariant
+                )
+            }
+        }
+        .sheet(item: $manufacturingViewAll) { request in
+            if let model = projection {
+                ManufacturingViewAllSheet(
+                    widgetId: request.widgetId,
+                    momentId: momentId,
+                    model: model,
+                    onDismiss: { manufacturingViewAll = nil },
+                    onFooterAction: { action in
+                        manufacturingViewAll = nil
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            switch action {
+                            case "PAYMENT": captureCode = "PAYMENT"
+                            case "ATTENTION": captureCode = "ISSUE"
+                            case "MEMORY": storyConfigOpen = true
+                            default: onOpenQuickAdd()
+                            }
+                        }
+                    }
+                )
+            }
+        }
+        .sheet(item: $restaurantViewAll) { request in
+            if let model = projection {
+                RestaurantViewAllSheet(
+                    widgetId: request.widgetId,
+                    momentId: momentId,
+                    model: model,
+                    onDismiss: { restaurantViewAll = nil },
+                    onFooterAction: { action in
+                        restaurantViewAll = nil
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            switch action {
+                            case "PAYMENT": captureCode = "PAYMENT"
+                            case "ATTENTION": captureCode = "ISSUE"
+                            case "MEMORY": storyConfigOpen = true
+                            default: captureCode = "SALE"
+                            }
+                        }
+                    }
+                )
+            }
+        }
+        .sheet(item: $consumerViewAll) { request in
+            if let model = projection {
+                ConsumerViewAllSheet(
+                    widgetId: request.widgetId,
+                    momentId: momentId,
+                    model: model,
+                    onDismiss: { consumerViewAll = nil },
+                    onFooterAction: { action in
+                        consumerViewAll = nil
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                            switch action {
+                            case "PAYMENT": captureCode = "PAYMENT"
+                            case "ATTENTION": captureCode = "ISSUE"
+                            case "MEMORY": storyConfigOpen = true
+                            default: captureCode = "SERVICE"
+                            }
+                        }
+                    }
                 )
             }
         }
@@ -380,18 +729,38 @@ struct OperatingMomentHubView: View {
                 momentId: momentId,
                 projection: projection,
                 initialCode: item.code,
-                accent: isDistribution
-                    ? Color(red: 0.92, green: 0.35, blue: 0.05)
-                    : Color(red: 0.06, green: 0.73, blue: 0.51),
+                accent: captureAccent,
                 revisesEventId: reviseSeed?.id,
                 seedActivity: reviseSeed,
                 onDismiss: {
                     captureItem = nil
                     reviseSeed = nil
                 },
-                onSaved: { tick += 1 }
+                onSaved: {
+                    tick += 1
+                    if usesQaSavedToast {
+                        qaBackgroundError = nil
+                        showSavedToast()
+                    }
+                },
+                onBackgroundFailure: { message in
+                    qaBackgroundError = message
+                }
             )
         }
+        // `34:16855`: Saved toast sits at the top of the hub (4.2 s auto-hide).
+        .overlay(alignment: .top) {
+            if savedToastVisible {
+                OperatingHubSavedToast(accent: captureAccent) {
+                    savedToastVisible = false
+                    onOpenPulse()
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: savedToastVisible)
         .sheet(isPresented: Binding(
             get: { mastersTab != nil },
             set: { if !$0 { mastersTab = nil; mastersEditId = nil } }
@@ -399,12 +768,10 @@ struct OperatingMomentHubView: View {
             TradingMastersSheetHost(
                 momentId: momentId,
                 projection: projection,
-                initialTab: mastersTab ?? "Principals",
+                initialTab: mastersTab ?? (isClient ? ClientMarketingHub.mastersClientsTab : (isOwn ? MarketingMasterCopy.ownTabVendors : "Principals")),
                 companyId: companyId,
                 editingMasterId: mastersEditId,
-                accent: isDistribution
-                    ? Color(red: 0.92, green: 0.35, blue: 0.05)
-                    : Color(red: 0.06, green: 0.73, blue: 0.51),
+                accent: captureAccent,
                 onDismiss: {
                     mastersTab = nil
                     mastersEditId = nil
@@ -504,6 +871,20 @@ struct OperatingMomentHubView: View {
     }
 
     private func reverseActivity(_ row: OperatingActivityPayload) async {
+        if isManufacturing {
+            // Manufacturing void: carries the opened version (409 on a stale row) and surfaces
+            // the server's "void the linked … first" child block verbatim.
+            do {
+                _ = try await APIClient.shared.recordManufacturingEvent(
+                    momentId: momentId,
+                    request: ManufacturingPayload.voidRequest(row)
+                )
+                tick += 1
+            } catch {
+                activityActionError = ManufacturingPayload.saveFailureMessage(error)
+            }
+            return
+        }
         do {
             _ = try await APIClient.shared.recordOperatingEvent(
                 momentId: momentId,
@@ -533,13 +914,25 @@ struct OperatingMomentHubView: View {
         let theme = OperatingV12Theme.forSubtype(model.subtype ?? momentTypeCode, tab: tab)
         let onCapture: (String) -> Void = { code in
             BusinessMomentFamilyConfig.setPendingQuickAdd(momentId: momentId, code: code)
-            if isTradingWholesale || isDistribution {
+            if usesOperatingV12Hub {
                 captureCode = code.uppercased()
             } else {
                 onQuickAddCode(code)
             }
         }
         let onViewAll: (String) -> Void = { code in
+            if isManufacturing {
+                manufacturingViewAll = ManufacturingViewAllRequest(widgetId: code)
+                return
+            }
+            if isRestaurantFood {
+                restaurantViewAll = RestaurantViewAllRequest(widgetId: code)
+                return
+            }
+            if isConsumerService {
+                consumerViewAll = ConsumerViewAllRequest(widgetId: code)
+                return
+            }
             if let sheet = tradingSheetForPulseOrBoard(code) {
                 tradingViewAll = sheet
             }
@@ -549,13 +942,26 @@ struct OperatingMomentHubView: View {
         }
         switch tab {
         case .pulse:
-            OperatingV12PulseScreen(
-                model: model,
-                theme: theme,
-                onCapture: onCapture,
-                onViewAll: onViewAll,
-                onOpenRow: onOpenRow
-            )
+            if isManufacturing {
+                VStack(alignment: .leading, spacing: 16) {
+                    ManufacturingBoardStrip(model: model, onViewAll: onViewAll)
+                    OperatingV12PulseScreen(
+                        model: model,
+                        theme: theme,
+                        onCapture: onCapture,
+                        onViewAll: onViewAll,
+                        onOpenRow: onOpenRow
+                    )
+                }
+            } else {
+                OperatingV12PulseScreen(
+                    model: model,
+                    theme: theme,
+                    onCapture: onCapture,
+                    onViewAll: onViewAll,
+                    onOpenRow: onOpenRow
+                )
+            }
         case .moments:
             OperatingV12MomentsScreen(
                 model: model,
@@ -565,13 +971,26 @@ struct OperatingMomentHubView: View {
                 onOpenRow: onOpenRow
             )
         case .life:
-            OperatingV12LifeScreen(
-                model: model,
-                theme: theme,
-                onCapture: onCapture,
-                onViewAll: onViewAll,
-                onOpenRow: onOpenRow
-            )
+            if isManufacturing {
+                VStack(alignment: .leading, spacing: 16) {
+                    ManufacturingBoardStrip(model: model, onViewAll: onViewAll)
+                    OperatingV12LifeScreen(
+                        model: model,
+                        theme: theme,
+                        onCapture: onCapture,
+                        onViewAll: onViewAll,
+                        onOpenRow: onOpenRow
+                    )
+                }
+            } else {
+                OperatingV12LifeScreen(
+                    model: model,
+                    theme: theme,
+                    onCapture: onCapture,
+                    onViewAll: onViewAll,
+                    onOpenRow: onOpenRow
+                )
+            }
         case .memory:
             OperatingV12MemoryScreen(
                 model: model,
@@ -614,7 +1033,7 @@ struct OperatingMomentHubView: View {
     private func widgetTitle(_ w: OperatingWidgetPayload, clientCampaign: Bool) -> String {
         let server = w.title ?? ""
         if clientCampaign {
-            return ClientCampaignHubWidgets.displayTitle(widgetId: w.widgetId, serverTitle: server)
+            return ClientMarketingHub.displayTitle(widgetId: w.widgetId, serverTitle: server)
         }
         if OwnMarketingHub.isOwn(typeCode) {
             return OwnMarketingHub.displayTitle(widgetId: w.widgetId, serverTitle: server)
@@ -625,27 +1044,22 @@ struct OperatingMomentHubView: View {
         return server.isEmpty ? w.widgetId : server
     }
 
-    private var clientCampaignPulseWidgets: [OperatingWidgetPayload] {
-        guard ClientCampaignHubWidgets.isClientCampaign(momentTypeCode ?? projection?.subtype) else { return [] }
-        let screen = tab.screenCode ?? "PULSE"
-        let filtered = (widgets?.widgets ?? []).filter {
-            ($0.screen ?? "").caseInsensitiveCompare(screen) == .orderedSame
-        }
-        return ClientCampaignHubWidgets.sortWidgets(screen: screen, widgets: filtered)
-    }
-
     @ViewBuilder
     private var boardFallback: some View {
         if tab == .pulse {
-            let skipPulseFallback = ClientCampaignHubWidgets.isClientCampaign(momentTypeCode ?? projection?.subtype)
-                && !clientCampaignPulseWidgets.isEmpty
-            if skipPulseFallback {
-                EmptyView()
-            } else if isOwn {
+            if isOwn {
                 OwnMarketingPulseGroups(
                     groups: projection?.pulseMetrics ?? [],
                     palette: palette,
-                    onViewAllAttention: onViewAllAttention
+                    onViewAllAttention: onViewAllAttention,
+                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
+                )
+            } else if isClient {
+                ClientMarketingPulseGroups(
+                    groups: projection?.pulseMetrics ?? [],
+                    palette: palette,
+                    onViewAllAttention: onViewAllAttention,
+                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
                 )
             } else if isDistribution {
                 ForEach(projection?.pulseMetrics ?? []) { group in
@@ -673,6 +1087,21 @@ struct OperatingMomentHubView: View {
             OwnMarketingBoardSections(
                 sections: sections,
                 heading: OwnMarketingHub.tabHeading(tab),
+                palette: palette,
+                onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
+            )
+        } else if isClient {
+            let sections: [OperatingBoardSectionPayload] = {
+                switch tab {
+                case .moments: return projection?.boards?.moments ?? []
+                case .life: return projection?.boards?.life ?? []
+                case .memory: return projection?.boards?.memory ?? []
+                default: return []
+                }
+            }()
+            ClientMarketingBoardSections(
+                sections: sections,
+                heading: ClientMarketingHub.tabHeading(tab),
                 palette: palette
             )
         } else {
@@ -727,13 +1156,8 @@ struct OperatingMomentHubView: View {
     }
 
     private var boardHeading: String {
-        if ClientCampaignHubWidgets.isClientCampaign(momentTypeCode ?? projection?.subtype) {
-            switch tab {
-            case .moments: return "Plan, people, and channels"
-            case .life: return "How this campaign connects"
-            case .memory: return "What stays on record"
-            default: return "Campaign structure"
-            }
+        if ClientMarketingHub.isClient(momentTypeCode ?? projection?.subtype) {
+            return ClientMarketingHub.tabHeading(tab)
         }
         switch tab {
         case .life: return "How this moment connects"
@@ -865,9 +1289,9 @@ struct OperatingMomentHubView: View {
         let filtered = (widgets?.widgets ?? []).filter {
             ($0.screen ?? "").caseInsensitiveCompare(screen) == .orderedSame
         }
-        let list: [OperatingWidgetPayload] = {
-            if subtype == ClientCampaignHubWidgets.typeCode {
-                return ClientCampaignHubWidgets.sortWidgets(screen: screen, widgets: filtered)
+        let sorted: [OperatingWidgetPayload] = {
+            if ClientMarketingHub.isClient(subtype) {
+                return ClientMarketingHub.sortWidgets(screen: screen, widgets: filtered)
             }
             if OwnMarketingHub.isOwn(subtype) {
                 return OwnMarketingHub.sortWidgets(screen: screen, widgets: filtered)
@@ -877,6 +1301,20 @@ struct OperatingMomentHubView: View {
             }
             return filtered
         }()
+        // Prefer rich Pulse / board tiles when they already cover a widget code.
+        let list = OperatingHubWidgetDedup.withoutRichTileDuplicates(
+            sorted,
+            typeCode: subtype,
+            pulseGroups: tab == .pulse ? (projection?.pulseMetrics ?? []) : [],
+            boardSections: {
+                switch tab {
+                case .moments: return projection?.boards?.moments ?? []
+                case .life: return projection?.boards?.life ?? []
+                case .memory: return projection?.boards?.memory ?? []
+                default: return []
+                }
+            }()
+        )
         if !list.isEmpty {
             if OwnMarketingHub.isOwn(subtype) {
                 OwnMarketingWidgetCards(
@@ -884,7 +1322,17 @@ struct OperatingMomentHubView: View {
                     financeVisible: widgets?.financeVisible == true,
                     palette: palette,
                     onOpenSources: { id in Task { await openSources(id) } },
-                    onViewAll: onViewAllAttention
+                    onViewAll: onViewAllAttention,
+                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
+                )
+            } else if ClientMarketingHub.isClient(subtype) {
+                ClientMarketingWidgetCards(
+                    widgets: list,
+                    financeVisible: widgets?.financeVisible == true,
+                    palette: palette,
+                    onOpenSources: { id in Task { await openSources(id) } },
+                    onViewAll: onViewAllAttention,
+                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
                 )
             } else {
                 Text("Widgets")
@@ -898,7 +1346,7 @@ struct OperatingMomentHubView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
-                                Text(widgetTitle(w, clientCampaign: subtype == ClientCampaignHubWidgets.typeCode))
+                                Text(widgetTitle(w, clientCampaign: ClientMarketingHub.isClient(subtype)))
                                     .font(.system(size: 11))
                                     .foregroundStyle(palette.muted)
                                 Spacer()
@@ -946,36 +1394,67 @@ struct OperatingMomentHubView: View {
     @ViewBuilder
     private var quickAddForm: some View {
         let adds = projection?.quickAdds ?? []
-        if isOwn {
+        if isClient {
+            ClientMarketingQuickAddHub(
+                projection: projection,
+                palette: palette,
+                onOpenCapture: { code in
+                    captureCode = code.uppercased()
+                    onQuickAddCode(code.uppercased())
+                },
+                onOpenMasters: { tab in
+                    mastersTab = tab
+                },
+                onChromeOnly: { code in
+                    confirm = chromeOnlyMessage(for: code)
+                },
+                onOpenUtility: { code in
+                    captureCode = code.uppercased()
+                }
+            )
+        } else if isOwn {
             OwnMarketingQuickAddHub(
                 projection: projection,
                 palette: palette,
-                selectedCode: $selectedQuickAdd,
-                onSubmit: { eventType, title, amount in
-                    await submitOwnQuickAdd(eventType: eventType, title: title, amount: amount)
+                onOpenCapture: { code in
+                    if MarketingVariantRules.isClientOnly(code) {
+                        confirm = MarketingVariantRules.ownClientOnlyMessage
+                        return
+                    }
+                    captureCode = code.uppercased()
+                    onQuickAddCode(code.uppercased())
+                },
+                onOpenMasters: { tab in
+                    mastersTab = tab
+                },
+                onChromeOnly: { code in
+                    // Own Hold / Transfer are real sheets now (MKT-OWN-QA-HOLD / -TRANSFER).
+                    routeOwn(code)
                 }
             )
-        } else if isTradingWholesale || isDistribution, let projection {
+        } else if usesOperatingV12Hub, let projection {
             OperatingV12HubScreen(
                 model: projection,
-                theme: isDistribution
-                    ? OperatingV12Theme.distributionForScreen(.quickAdd)
-                    : OperatingV12Theme.tradingForScreen(.quickAdd),
+                theme: OperatingV12Theme.forSubtype(typeCode, tab: .quickAdd),
                 onCapture: { code in
-                    captureCode = code.uppercased()
+                    let hint = code.uppercased()
+                    // Restaurant utilities are real writes. Ignore leftover Trading Hold/Transfer/Reprint chrome.
+                    if isRestaurantFood && (hint == "HOLD" || hint == "TRANSFER" || hint == "REPRINT") {
+                        return
+                    }
+                    captureCode = hint
                 },
                 onOpenMasters: { tab in
                     mastersTab = tab
                 }
             )
         } else {
-            let client = ClientCampaignHubWidgets.isClientCampaign(momentTypeCode ?? projection?.subtype)
             Text("Quick Adds")
-                .font(.system(size: client ? 28 : 18, weight: .semibold))
+                .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(palette.text)
-            Text(client ? "Plan. Launch. Measure." : "Post a real capture — empty tiles stay honest until you add.")
-                .font(.system(size: client ? 15 : 12, weight: client ? .bold : .regular))
-                .foregroundStyle(client ? palette.accent : palette.muted)
+            Text("Post a real capture — empty tiles stay honest until you add.")
+                .font(.system(size: 12))
+                .foregroundStyle(palette.muted)
             if adds.isEmpty {
                 Text("Your role cannot add to this moment.")
                     .font(.system(size: 13))
@@ -986,13 +1465,10 @@ struct OperatingMomentHubView: View {
             OperatingHubFlowLayout(spacing: 10) {
                 ForEach(adds) { add in
                     let on = add.code == selectedQuickAdd
-                    let label = client
-                        ? MarketingClientQuickAddCopy.hubTileLabel(add.code)
-                        : add.label
                     Button {
                         selectedQuickAdd = add.code
                     } label: {
-                        Text(label)
+                        Text(add.label)
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(on ? palette.accent : palette.text)
                             .padding(.horizontal, 14)
@@ -1005,19 +1481,6 @@ struct OperatingMomentHubView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                     }
                 }
-            }
-            if client, !selectedQuickAdd.isEmpty {
-                Text(MarketingClientQuickAddCopy.why(selectedQuickAdd))
-                    .font(.system(size: 12))
-                    .foregroundStyle(Color(hex: "#C4B5FD"))
-                    .padding(12)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color(hex: "#8B5CF6").opacity(0.12))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color(hex: "#8B5CF6").opacity(0.40), lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             TextField("Title", text: $titleText)
                 .textFieldStyle(.plain)
@@ -1033,16 +1496,26 @@ struct OperatingMomentHubView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .foregroundStyle(palette.text)
             }
-            Button(client ? MarketingClientQuickAddCopy.cta(selectedQuickAdd) : "Add") {
+            Button("Add") {
                 Task { await submitQuickAdd() }
             }
-            .disabled(selectedQuickAdd.isEmpty || titleText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .disabled(submittingQuickAdd || selectedQuickAdd.isEmpty || titleText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .font(.system(size: 15, weight: .semibold))
             .foregroundStyle(palette.onAccent)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .background(palette.accent)
             .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    private func chromeOnlyMessage(for code: String) -> String {
+        switch code.uppercased() {
+        case "HOLD": return "Hold is not available on this moment."
+        case "TRANSFER": return "Transfer is not available on this moment."
+        case "REPRINT": return "Reprint is chrome-only — no write API yet"
+        case "KOT_REPRINT": return "KOT Reprint is chrome-only — same ticket id; no printer/PDF API yet"
+        default: return "\(code) is unavailable on this moment"
         }
     }
 
@@ -1077,6 +1550,8 @@ struct OperatingMomentHubView: View {
             if let pending = BusinessMomentFamilyConfig.consumePendingQuickAdd(momentId: momentId) {
                 if isTradingWholesale || isDistribution {
                     captureCode = pending
+                } else if isOwn {
+                    routeOwn(pending)
                 } else if tab == .quickAdd {
                     selectedQuickAdd = pending
                 }
@@ -1112,6 +1587,9 @@ struct OperatingMomentHubView: View {
     }
 
     private func submitQuickAdd() async {
+        guard !submittingQuickAdd else { return }
+        submittingQuickAdd = true
+        defer { submittingQuickAdd = false }
         let title = titleText.trimmingCharacters(in: .whitespacesAndNewlines)
         let amount = amountText.trimmingCharacters(in: .whitespacesAndNewlines)
         do {
@@ -1130,19 +1608,6 @@ struct OperatingMomentHubView: View {
         }
     }
 
-    private func submitOwnQuickAdd(eventType: String, title: String, amount: String?) async {
-        do {
-            _ = try await APIClient.shared.recordOperatingEvent(
-                momentId: momentId,
-                eventType: eventType,
-                title: title,
-                amount: amount
-            )
-            tick += 1
-        } catch {
-            self.error = error.localizedDescription
-        }
-    }
 }
 
 /// Simple wrapping layout for metric tiles / quick-add chips.

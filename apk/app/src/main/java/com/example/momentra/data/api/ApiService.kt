@@ -1042,6 +1042,10 @@ interface ApiService {
     suspend fun getBusinessMomentWidgetSources(
         @Path("momentId") momentId: String,
         @Path("widgetId") widgetId: String,
+        @Query("period") period: String? = null,
+        @Query("status") status: String? = null,
+        @Query("from") from: String? = null,
+        @Query("to") to: String? = null,
     ): SuccessEnvelope<WidgetSourcesDto>
 
     @GET("v1/business/moments/{momentId}/ledger")

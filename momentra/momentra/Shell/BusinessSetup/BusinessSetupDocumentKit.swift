@@ -113,18 +113,22 @@ enum BusinessSetupDocumentKit {
         let theme: BusinessSetupTheme
         let chips: [BusinessSetupChip]
         let selected: String
+        /// Panel heading; marketing uses "Business Moment · … (fixed at creation)".
+        var title: String = "Kind of business"
+        /// Once the Moment exists its mode is fixed: other tiles are dimmed and inert.
+        var locked: Bool = false
         var onSelect: (String) -> Void
 
         var body: some View {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Kind of business")
+                Text(title)
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(theme.hint)
                 HStack(spacing: 6) {
                     ForEach(chips) { chip in
                         let isOn = chip.typeCode == selected
                         Button {
-                            onSelect(chip.typeCode)
+                            if !locked { onSelect(chip.typeCode) }
                         } label: {
                             VStack(spacing: 6) {
                                 Text("◈")
@@ -150,6 +154,8 @@ enum BusinessSetupDocumentKit {
                             )
                         }
                         .buttonStyle(.plain)
+                        .disabled(locked && !isOn)
+                        .opacity(locked && !isOn ? 0.45 : 1)
                     }
                 }
             }
@@ -210,6 +216,8 @@ enum BusinessSetupDocumentKit {
         var helper: String = ""
         var error: String? = nil
         var forceUppercase: Bool = false
+        /// Figma trailing badge inside the input (Client only, Invoiced, Primary).
+        var badge: String? = nil
 
         private var showError: Bool { BusinessSetupFieldChrome.hasError(error) }
 
@@ -218,19 +226,12 @@ enum BusinessSetupDocumentKit {
                 Text(label)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(theme.label)
-                TextField(placeholder, text: uppercaseBinding)
-                    .font(.system(size: 15, weight: .medium))
-                    .foregroundStyle(BusinessTokens.Colors.textPrimary)
-                    .textInputAutocapitalization(forceUppercase ? .characters : .sentences)
-                    .keyboardType(
-                        BusinessSetupAmountFormatting.isAmountHelper(helper)
-                            ? .decimalPad
-                            : .default
-                    )
-                    .submitLabel(BusinessSetupFieldInputPolicy.submitLabel)
-                    .onSubmit {
-                        BusinessSetupFieldInputPolicy.resignKeyboard()
+                HStack(spacing: 8) {
+                    textInput
+                    if let badge, !badge.isEmpty {
+                        BusinessSetupClientCampaignViews.Badge(theme: theme, text: badge)
                     }
+                }
                     .padding(.horizontal, 14)
                     .frame(height: 44)
                     .background(theme.inset, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -245,17 +246,37 @@ enum BusinessSetupDocumentKit {
                     Text(error)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(BusinessTokens.Colors.signalDanger)
-                } else if !helper.isEmpty {
-                    Text(helper)
+                } else if !BusinessSetupAmountFormatting.visibleHelper(helper).isEmpty {
+                    Text(BusinessSetupAmountFormatting.visibleHelper(helper))
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(theme.hint)
                 }
             }
         }
 
+        private var textInput: some View {
+            TextField(placeholder, text: uppercaseBinding)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(BusinessTokens.Colors.textPrimary)
+                .textInputAutocapitalization(forceUppercase ? .characters : .sentences)
+                .keyboardType(
+                    BusinessSetupAmountFormatting.isAmountHelper(helper)
+                        ? .decimalPad
+                        : .default
+                )
+                .submitLabel(BusinessSetupFieldInputPolicy.submitLabel)
+                .onSubmit {
+                    BusinessSetupFieldInputPolicy.resignKeyboard()
+                }
+        }
+
         private var uppercaseBinding: Binding<String> {
             Binding(
-                get: { text },
+                get: {
+                    BusinessSetupAmountFormatting.isAmountHelper(helper)
+                        ? BusinessSetupAmountFormatting.displayAmount(text)
+                        : text
+                },
                 set: { newValue in
                     if forceUppercase {
                         text = BusinessSetupDateFormatting.forceUppercaseInput(newValue)
@@ -265,6 +286,35 @@ enum BusinessSetupDocumentKit {
                         text = newValue
                     }
                 }
+            )
+        }
+    }
+
+    /// Accent-tinted info card (Figma "Why" panel).
+    struct InfoNote: View {
+        let theme: BusinessSetupTheme
+        let title: String
+        let message: String
+
+        var body: some View {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(theme.accent)
+                Text(message)
+                    .font(.system(size: 11, weight: .regular))
+                    .foregroundStyle(theme.hint)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                theme.accent.opacity(0.08),
+                in: RoundedRectangle(cornerRadius: 12, style: .continuous)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(theme.accent.opacity(0.24), lineWidth: 1)
             )
         }
     }
@@ -565,6 +615,8 @@ enum BusinessSetupDocumentKit {
         @Binding var selected: String
         var helper: String = ""
         var error: String? = nil
+        /// Half-width Figma row: show `INR ₹` instead of the full option label.
+        var compact: Bool = false
 
         private var showError: Bool { BusinessSetupFieldChrome.hasError(error) }
         private var shown: String {
@@ -582,8 +634,9 @@ enum BusinessSetupDocumentKit {
                     }
                 } label: {
                     HStack {
-                        Text(shown.isEmpty ? "Select currency" : shown)
+                        Text(shown.isEmpty ? "Select currency" : (compact ? BusinessSetupFieldRowPair.compactCurrency(shown) : shown))
                             .font(.system(size: 15, weight: .medium))
+                            .lineLimit(1)
                             .foregroundStyle(
                                 shown.isEmpty ? theme.hint : BusinessTokens.Colors.textPrimary
                             )

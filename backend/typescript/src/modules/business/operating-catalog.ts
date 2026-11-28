@@ -8,12 +8,21 @@ import {
   isManufacturingSubtype,
   manufacturingMeasure,
   manufacturingStock,
+  manufacturingHoldActive,
+  manufacturingEffectiveQuotationStatus,
+  manufacturingQuoteExpiry,
+  manufacturingQuoteValidityDays,
+  manufacturingJobStatus,
   type ManufacturingEvent,
 } from './operating-manufacturing';
+import { manufacturingP1Projection, type ManufacturingP1Projection } from './operating-manufacturing-p1';
+import { consumerP1Projection, consumerTodaySchedule, type ConsumerP1Projection } from './operating-consumer-service-p1';
 import {
   appointmentSummary,
   budgetAttention,
   customersNetworkDetail,
+  isParkedRetailSale,
+  isHeldAppointmentSlot,
   isRetailSubtype,
   moneyMovingDetail,
   outcomeCoverage,
@@ -143,7 +152,7 @@ export interface QuickAddDef {
 /** Hub tile kind: WRITE posts via operating-events; NAV opens masters/sheets only. */
 export type QuickAddHubKind = 'WRITE' | 'NAV';
 
-export type QuickAddHubGroupId = 'CORE' | 'SUPPORT' | 'UTILITIES';
+export type QuickAddHubGroupId = 'CORE' | 'SUPPORT' | 'UTILITIES' | 'FULFILMENT' | 'JOURNEY';
 
 export interface QuickAddHubTile {
   code: string;
@@ -167,7 +176,11 @@ export interface QuickAddHub {
   groups: QuickAddHubGroup[];
 }
 
-/** Own Business Campaign hub — Figma MKT-OWN groups; HOLD/TRANSFER stay chrome-only. */
+/**
+ * Own Business hub — Figma MKT-OWN-HUB `5:37135`; Core 7 WRITE; Issue→UPDATE; no Invoice /
+ * Collection / Reprint (v5.1 AT-11). HOLD / TRANSFER are real utility writes (QA-11 / QA-12):
+ * HOLD posts UPDATE{holdStatus} and blocks Spend only; TRANSFER posts REVISION{CHANNEL_ALLOCATION}.
+ */
 export function ownBusinessQuickAddHub(): QuickAddHub {
   return {
     groups: [
@@ -179,27 +192,26 @@ export function ownBusinessQuickAddHub(): QuickAddHub {
           { code: 'PROGRESS', label: 'Progress', subtitle: 'Milestone update', kind: 'WRITE', needsAmount: false },
           { code: 'SPEND', label: 'Spend', subtitle: 'Media · vendor bill', kind: 'WRITE', needsAmount: true },
           { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle open AP', kind: 'WRITE', needsAmount: true },
-          { code: 'REVISION', label: 'Budget / Revision', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
-          { code: 'APPROVAL', label: 'Approval', subtitle: 'Decision · sign-off', kind: 'WRITE', needsAmount: false },
-          { code: 'UPDATE', label: 'Update', subtitle: 'Team note · risk', kind: 'WRITE', needsAmount: false },
+          { code: 'REVISION', label: 'Budget', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
           { code: 'RESULT', label: 'Result', subtitle: 'Campaign outcome', kind: 'WRITE', needsAmount: true },
+          { code: 'APPROVAL', label: 'Approval', subtitle: 'Decision · sign-off', kind: 'WRITE', needsAmount: false },
         ],
       },
       {
         id: 'SUPPORT',
         title: 'Support & management',
         tiles: [
-          { code: 'VENDORS_CREATORS', label: 'Vendors & creators', kind: 'NAV', chromeOnly: true },
-          { code: 'VENDOR_RATES', label: 'Vendor rates', kind: 'NAV', chromeOnly: true },
-          { code: 'CHANNELS_TEAMS', label: 'Channels & teams', kind: 'NAV', chromeOnly: true },
-          { code: 'INVITE_QR', label: 'Invite & QR', kind: 'NAV', chromeOnly: true },
+          { code: 'VENDORS_CREATORS', label: 'Vendors & creators', subtitle: 'Agencies · media', kind: 'NAV', chromeOnly: true },
+          { code: 'VENDOR_RATES', label: 'Vendor rates', subtitle: 'Media · creator rates', kind: 'NAV', chromeOnly: true },
+          { code: 'CHANNELS_TEAMS', label: 'Channels & teams', subtitle: 'Media · pods', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · roles', kind: 'NAV', chromeOnly: true },
           {
             code: 'ISSUE',
             label: 'Issue',
             kind: 'NAV',
             chromeOnly: true,
             mapsTo: 'UPDATE',
-            subtitle: 'Raises Pulse alert',
+            subtitle: 'Update · blocker · risk',
           },
         ],
       },
@@ -207,8 +219,451 @@ export function ownBusinessQuickAddHub(): QuickAddHub {
         id: 'UTILITIES',
         title: 'Utilities',
         tiles: [
-          { code: 'HOLD', label: 'Hold', kind: 'NAV', chromeOnly: true, subtitle: 'Pause · no write API' },
-          { code: 'TRANSFER', label: 'Transfer', kind: 'NAV', chromeOnly: true, subtitle: 'Move · no write API' },
+          { code: 'HOLD', label: 'Hold', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'UPDATE', subtitle: 'Pause campaign' },
+          { code: 'TRANSFER', label: 'Transfer', kind: 'WRITE', chromeOnly: false, needsAmount: true, mapsTo: 'REVISION', subtitle: 'Move budget' },
+        ],
+      },
+    ],
+  };
+}
+
+/** Client Campaign hub — Figma MKT-HUB-v5; Invoice/Collection Client-only; HOLD/TRANSFER/REPRINT chrome-only. */
+export function clientCampaignQuickAddHub(): QuickAddHub {
+  return {
+    groups: [
+      {
+        id: 'CORE',
+        title: 'Core actions',
+        tiles: [
+          { code: 'ACTIVITY', label: 'Activity', subtitle: 'Task · brief · due', kind: 'WRITE', needsAmount: false },
+          { code: 'PROGRESS', label: 'Progress', subtitle: 'Milestone update', kind: 'WRITE', needsAmount: false },
+          { code: 'SPEND', label: 'Spend', subtitle: 'Media · vendor bill', kind: 'WRITE', needsAmount: true },
+          { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle open AP', kind: 'WRITE', needsAmount: true },
+          { code: 'INVOICE', label: 'Invoice', subtitle: 'Client bill · GST', kind: 'WRITE', needsAmount: true },
+          { code: 'COLLECTION', label: 'Collection', subtitle: 'Allocate open AR', kind: 'WRITE', needsAmount: true },
+          { code: 'REVISION', label: 'Budget', subtitle: 'Versioned review', kind: 'WRITE', needsAmount: true },
+          { code: 'RESULT', label: 'Result', subtitle: 'Campaign outcome', kind: 'WRITE', needsAmount: true },
+          { code: 'APPROVAL', label: 'Approval', subtitle: 'Decision · sign-off', kind: 'WRITE', needsAmount: false },
+        ],
+      },
+      {
+        id: 'SUPPORT',
+        title: 'Support & management',
+        tiles: [
+          { code: 'CLIENTS_VENDORS', label: 'Clients & vendors', subtitle: 'Brands · agencies', kind: 'NAV', chromeOnly: true },
+          { code: 'SERVICES_RATE_CARD', label: 'Services & rate card', subtitle: 'Retainers · rates', kind: 'NAV', chromeOnly: true },
+          { code: 'CHANNELS_TEAMS', label: 'Channels & teams', subtitle: 'Media · pods', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · sales', kind: 'NAV', chromeOnly: true },
+          {
+            code: 'ISSUE',
+            label: 'Issue',
+            kind: 'NAV',
+            chromeOnly: true,
+            mapsTo: 'UPDATE',
+            subtitle: 'Update · blocker · risk',
+          },
+        ],
+      },
+      {
+        id: 'UTILITIES',
+        title: 'Utilities',
+        tiles: [
+          // Client-only real actions (approved): HOLD posts UPDATE{holdStatus}; TRANSFER posts
+          // REVISION{CHANNEL_ALLOCATION}, zero spend; REPRINT reads GET .../documents/INVOICE.
+          { code: 'HOLD', label: 'Hold', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'UPDATE', subtitle: 'Pause campaign' },
+          { code: 'TRANSFER', label: 'Transfer', kind: 'WRITE', chromeOnly: false, needsAmount: true, mapsTo: 'REVISION', subtitle: 'Move budget' },
+          { code: 'REPRINT', label: 'Reprint', kind: 'NAV', chromeOnly: false, mapsTo: 'INVOICE', subtitle: 'Client only' },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Standard Production hub — Figma MFG-HUB-v3 · Forge & Form.
+ * Contract: Manufacturing & MTO v3.1 (Standard column). No MTO quotation tiles.
+ * HOLD posts UPDATE{holdStatus} and blocks production/stock/cost on the held work order;
+ * TRANSFER posts STOCK{stockAction:TRANSFER} (no revenue); REPRINT reads invoice or job card.
+ */
+export function standardProductionQuickAddHub(): QuickAddHub {
+  return {
+    groups: [
+      {
+        id: 'CORE',
+        title: 'Core actions',
+        tiles: [
+          { code: 'SALE', label: 'Sale', subtitle: 'Invoice · customer · GST', kind: 'WRITE', needsAmount: true },
+          { code: 'PURCHASE', label: 'Purchase', subtitle: 'Materials · supplier', kind: 'WRITE', needsAmount: true },
+          { code: 'COLLECTION', label: 'Collection', subtitle: 'Allocate open AR', kind: 'WRITE', needsAmount: true },
+          { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle open AP', kind: 'WRITE', needsAmount: true },
+          { code: 'SPEND', label: 'Expense', subtitle: 'Running cost · job', kind: 'WRITE', needsAmount: true },
+          { code: 'STOCK', label: 'Stock', subtitle: 'Adjust · count · custody', kind: 'WRITE', needsAmount: false },
+          { code: 'CUSTOMER_ORDER', label: 'Order', subtitle: 'SO · PO · work order', kind: 'WRITE', needsAmount: false },
+          { code: 'PRODUCTION', label: 'Production', subtitle: 'Batch · accept / reject', kind: 'WRITE', needsAmount: false },
+          { code: 'BUDGET', label: 'Budget', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
+        ],
+      },
+      {
+        id: 'SUPPORT',
+        title: 'Support & management',
+        tiles: [
+          { code: 'VENDORS_BUYERS', label: 'Vendors', subtitle: 'Suppliers · buyers', kind: 'NAV', chromeOnly: true },
+          { code: 'PRODUCTS_BOM', label: 'Products & BOM', subtitle: 'Parts · WIP · FG', kind: 'NAV', chromeOnly: true },
+          { code: 'LINES_STORES', label: 'Lines & stores', subtitle: 'Stations · floors', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · roles', kind: 'NAV', chromeOnly: true },
+          {
+            code: 'ISSUE',
+            label: 'Issue',
+            kind: 'WRITE',
+            chromeOnly: false,
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+            subtitle: 'Update · blocker · risk',
+          },
+        ],
+      },
+      {
+        id: 'FULFILMENT',
+        title: 'Fulfilment',
+        tiles: [
+          { code: 'RETURN', label: 'Credit note', subtitle: 'Credit note · restock', kind: 'WRITE', needsAmount: true },
+          { code: 'DELIVERY', label: 'Delivery', subtitle: 'Receipt in · dispatch out', kind: 'WRITE', needsAmount: false },
+          { code: 'APPROVAL', label: 'Governed', subtitle: 'Governed decision', kind: 'WRITE', needsAmount: false },
+          {
+            code: 'REWORK',
+            label: 'Scrap · job',
+            subtitle: 'Scrap · job work',
+            kind: 'WRITE',
+            mapsTo: 'STOCK',
+            needsAmount: false,
+          },
+        ],
+      },
+      {
+        id: 'UTILITIES',
+        title: 'Utilities',
+        tiles: [
+          { code: 'HOLD', label: 'Hold', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'UPDATE', subtitle: 'Work order pause' },
+          { code: 'TRANSFER', label: 'Transfer', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'STOCK', subtitle: 'Stock · WIP move' },
+          { code: 'REPRINT', label: 'Reprint', kind: 'NAV', chromeOnly: false, subtitle: 'Invoice · job card' },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Made-to-Order hub — Figma MTO-HUB · Zinc & Copper.
+ * Contract: Manufacturing & MTO v3.1 (MTO column). Quotation + Journey required (RP-15 inverse).
+ * HOLD posts UPDATE{holdStatus} and blocks production/stock/cost on the held job;
+ * TRANSFER posts STOCK{stockAction:TRANSFER} (no revenue); REPRINT reads invoice or job card.
+ */
+export function madeToOrderQuickAddHub(): QuickAddHub {
+  return {
+    groups: [
+      {
+        id: 'CORE',
+        title: 'Core actions',
+        tiles: [
+          { code: 'SALE', label: 'Sale', subtitle: 'Against order · GST', kind: 'WRITE', needsAmount: true },
+          { code: 'PURCHASE', label: 'Purchase', subtitle: 'Materials · supplier', kind: 'WRITE', needsAmount: true },
+          { code: 'COLLECTION', label: 'Collection', subtitle: 'Allocate open AR', kind: 'WRITE', needsAmount: true },
+          { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle open AP', kind: 'WRITE', needsAmount: true },
+          { code: 'SPEND', label: 'Expense', subtitle: 'Running cost · job link', kind: 'WRITE', needsAmount: true },
+          { code: 'STOCK', label: 'Stock', subtitle: 'Adjust · count · custody', kind: 'WRITE', needsAmount: false },
+          {
+            code: 'QUOTATION',
+            label: 'Quotation',
+            subtitle: 'Quote → accept → job',
+            kind: 'WRITE',
+            mapsTo: 'CUSTOMER_ORDER',
+            needsAmount: false,
+          },
+          { code: 'PRODUCTION', label: 'Production', subtitle: 'Against job · accept / reject', kind: 'WRITE', needsAmount: false },
+          { code: 'BUDGET', label: 'Budget', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
+        ],
+      },
+      {
+        id: 'SUPPORT',
+        title: 'Support & management',
+        tiles: [
+          { code: 'VENDORS_BUYERS', label: 'Vendors', subtitle: 'Suppliers · buyers', kind: 'NAV', chromeOnly: true },
+          { code: 'PRODUCTS_BOM', label: 'Products & BOM', subtitle: 'Parts · WIP · FG', kind: 'NAV', chromeOnly: true },
+          { code: 'LINES_STORES', label: 'Lines & stores', subtitle: 'Stations · floors', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · roles', kind: 'NAV', chromeOnly: true },
+          {
+            code: 'ISSUE',
+            label: 'Issue',
+            kind: 'WRITE',
+            chromeOnly: false,
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+            subtitle: 'Update · blocker · risk',
+          },
+        ],
+      },
+      {
+        id: 'JOURNEY',
+        title: 'Journey',
+        tiles: [
+          {
+            code: 'CONFIRM',
+            label: 'Accept order',
+            subtitle: 'Confirm quote · SO',
+            kind: 'WRITE',
+            mapsTo: 'CUSTOMER_ORDER',
+            needsAmount: false,
+          },
+          {
+            code: 'OPEN_JOB',
+            label: 'Open job',
+            subtitle: 'From confirmed order',
+            kind: 'WRITE',
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+          },
+          {
+            code: 'QUOTE_REVISE',
+            label: 'Quote revise',
+            subtitle: 'Version · expire',
+            kind: 'WRITE',
+            mapsTo: 'CUSTOMER_ORDER',
+            needsAmount: false,
+          },
+          {
+            code: 'JOB_STATUS',
+            label: 'Job status',
+            subtitle: 'Active · blocked · hold',
+            kind: 'WRITE',
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+          },
+        ],
+      },
+      {
+        id: 'FULFILMENT',
+        title: 'Fulfilment',
+        tiles: [
+          { code: 'RETURN', label: 'Credit note', subtitle: 'Credit note · restock', kind: 'WRITE', needsAmount: true },
+          { code: 'DELIVERY', label: 'Delivery', subtitle: 'Receipt in · dispatch out', kind: 'WRITE', needsAmount: false },
+          { code: 'APPROVAL', label: 'Governed', subtitle: 'Governed decision', kind: 'WRITE', needsAmount: false },
+          {
+            code: 'REWORK',
+            label: 'Scrap · job',
+            subtitle: 'Scrap · job work',
+            kind: 'WRITE',
+            mapsTo: 'STOCK',
+            needsAmount: false,
+          },
+        ],
+      },
+      {
+        id: 'UTILITIES',
+        title: 'Utilities',
+        tiles: [
+          { code: 'HOLD', label: 'Hold', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'UPDATE', subtitle: 'Job pause' },
+          { code: 'TRANSFER', label: 'Transfer', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'STOCK', subtitle: 'WIP · job move' },
+          { code: 'REPRINT', label: 'Reprint', kind: 'NAV', chromeOnly: false, subtitle: 'Invoice · job card' },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Consumer Services hub — Figma SVC-HUB-v5 · BrightCare.
+ * Contract: Retail Food Consumer v5 (Consumer Services column).
+ * Booking / start / complete / no-show / cancel / hold never post revenue or output GST.
+ * Only a finalized SERVICE charge posts revenue, AR, and output GST.
+ * HOLD is a reserved-slot APPOINTMENT draft (holdStatus HELD) until Confirm or Finalize Charge.
+ * TRANSFER reassigns staff/room on one open booking (never stock, never revenue).
+ * REPRINT is a GET of a posted SERVICE invoice (kind INVOICE), same number, no new charge.
+ */
+export function consumerServiceQuickAddHub(): QuickAddHub {
+  return {
+    groups: [
+      {
+        id: 'CORE',
+        title: 'Core actions',
+        tiles: [
+          { code: 'SERVICE', label: 'Charge', subtitle: 'Finalize / walk-in', kind: 'WRITE', needsAmount: true },
+          { code: 'PURCHASE', label: 'Purchase', subtitle: 'Supplies · receive', kind: 'WRITE', needsAmount: true },
+          { code: 'COLLECTION', label: 'Collection', subtitle: 'Charge AR', kind: 'WRITE', needsAmount: true },
+          { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle AP', kind: 'WRITE', needsAmount: true },
+          { code: 'SPEND', label: 'Expense', subtitle: 'Service running', kind: 'WRITE', needsAmount: true },
+          { code: 'STOCK', label: 'Stock', subtitle: 'Supply count', kind: 'WRITE', needsAmount: false },
+          { code: 'APPOINTMENT', label: 'Booking', subtitle: 'Appoint / walk-in', kind: 'WRITE', needsAmount: false },
+          {
+            code: 'STATUS',
+            label: 'Status',
+            subtitle: 'Start · complete',
+            kind: 'WRITE',
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+          },
+          { code: 'BUDGET', label: 'Budget', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
+          { code: 'ISSUE', label: 'Issue', subtitle: 'Update · approval', kind: 'WRITE', needsAmount: false },
+        ],
+      },
+      {
+        id: 'SUPPORT',
+        title: 'Support & management',
+        tiles: [
+          { code: 'CLIENTS', label: 'Clients', subtitle: 'Guests · patients', kind: 'NAV', chromeOnly: true },
+          { code: 'SERVICES_RATE_CARD', label: 'Services', subtitle: 'Offerings · packages', kind: 'NAV', chromeOnly: true },
+          { code: 'ROOMS_STAFF', label: 'Rooms', subtitle: 'Rooms · chairs · staff', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · roles', kind: 'NAV', chromeOnly: true },
+        ],
+      },
+      {
+        id: 'UTILITIES',
+        title: 'Utilities',
+        tiles: [
+          { code: 'HOLD', label: 'Hold', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'APPOINTMENT', subtitle: 'Pause a slot' },
+          { code: 'TRANSFER', label: 'Transfer', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'UPDATE', subtitle: 'Staff · room' },
+          { code: 'REPRINT', label: 'Reprint', kind: 'NAV', chromeOnly: false, mapsTo: 'INVOICE', subtitle: 'Invoice copy' },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Retail Store hub — Figma RTL-HUB-v5 · Harbor Mart.
+ * Contract: Retail Food Consumer v5 (Retail column).
+ * Order = commitment; posted SALE owns revenue once; Collection/Payment allocate only.
+ * HOLD parks a POS draft (SALE{holdStatus:HELD, parkedBillStatus:PARKED}) — no revenue, stock, GST, or tender until Charge.
+ * TRANSFER posts STOCK{stockAction:TRANSFER} at cost (never revenue; no GST within the same GSTIN).
+ * REPRINT is a GET of a posted SALE receipt (kind INVOICE), same bill number, no new sale.
+ */
+export function retailStoreQuickAddHub(): QuickAddHub {
+  return {
+    groups: [
+      {
+        id: 'CORE',
+        title: 'Core actions',
+        tiles: [
+          { code: 'SALE', label: 'Sale', subtitle: 'Quick or itemized', kind: 'WRITE', needsAmount: true },
+          { code: 'PURCHASE', label: 'Purchase', subtitle: 'Goods · receive', kind: 'WRITE', needsAmount: true },
+          { code: 'COLLECTION', label: 'Collection', subtitle: 'Allocate open AR', kind: 'WRITE', needsAmount: true },
+          { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle open AP', kind: 'WRITE', needsAmount: true },
+          { code: 'SPEND', label: 'Expense', subtitle: 'Store running', kind: 'WRITE', needsAmount: true },
+          { code: 'STOCK', label: 'Stock', subtitle: 'Count · damage', kind: 'WRITE', needsAmount: false },
+          { code: 'ORDER', label: 'Order', subtitle: 'Optional customer', kind: 'WRITE', needsAmount: false },
+          {
+            code: 'STATUS',
+            label: 'Status',
+            subtitle: 'Dispatch / fulfil',
+            kind: 'WRITE',
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+          },
+          { code: 'BUDGET', label: 'Budget', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
+          { code: 'ISSUE', label: 'Issue', subtitle: 'Update · approval', kind: 'WRITE', needsAmount: false },
+        ],
+      },
+      {
+        id: 'SUPPORT',
+        title: 'Support & management',
+        tiles: [
+          { code: 'SUPPLIERS', label: 'Suppliers', subtitle: 'Vendors', kind: 'NAV', chromeOnly: true },
+          { code: 'CATALOGUE', label: 'Catalogue', subtitle: 'SKU · UOM', kind: 'NAV', chromeOnly: true },
+          { code: 'LOCATIONS', label: 'Locations', subtitle: 'Stores · aisles', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · roles', kind: 'NAV', chromeOnly: true },
+        ],
+      },
+      {
+        id: 'UTILITIES',
+        title: 'Utilities',
+        tiles: [
+          { code: 'HOLD', label: 'Hold', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'SALE', subtitle: 'Park a bill' },
+          { code: 'TRANSFER', label: 'Transfer', kind: 'WRITE', chromeOnly: false, needsAmount: false, mapsTo: 'STOCK', subtitle: 'Move stock' },
+          { code: 'REPRINT', label: 'Reprint', kind: 'NAV', chromeOnly: false, mapsTo: 'INVOICE', subtitle: 'Receipt copy' },
+          {
+            code: 'PURCHASE_ORDER',
+            label: 'Purchase Order',
+            subtitle: 'Supplier',
+            kind: 'WRITE',
+            mapsTo: 'ORDER',
+            needsAmount: false,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/**
+ * Restaurant Food hub — Figma RST-HUB-v5 · Spice Route.
+ * Contract: Retail Food Consumer v5 (Food / Restaurant column).
+ * Order / KOT / Status ≠ revenue; posted SALE (bill) owns revenue once.
+ * KOT Reprint stays chrome-only (no printer/PDF write API).
+ */
+export function restaurantFoodQuickAddHub(): QuickAddHub {
+  return {
+    groups: [
+      {
+        id: 'CORE',
+        title: 'Core actions',
+        tiles: [
+          { code: 'SALE', label: 'Sale', subtitle: 'Bill / direct sale', kind: 'WRITE', needsAmount: true },
+          { code: 'PURCHASE', label: 'Purchase', subtitle: 'Ingredients', kind: 'WRITE', needsAmount: true },
+          { code: 'COLLECTION', label: 'Collection', subtitle: 'AR · platform', kind: 'WRITE', needsAmount: true },
+          { code: 'PAYMENT', label: 'Payment', subtitle: 'Settle AP', kind: 'WRITE', needsAmount: true },
+          { code: 'SPEND', label: 'Expense', subtitle: 'Kitchen · platform', kind: 'WRITE', needsAmount: true },
+          { code: 'STOCK', label: 'Stock', subtitle: 'Count · waste', kind: 'WRITE', needsAmount: false },
+          { code: 'ORDER', label: 'Order', subtitle: 'Food / catering', kind: 'WRITE', needsAmount: false },
+          {
+            code: 'STATUS',
+            label: 'Status',
+            subtitle: 'Prep · fulfill',
+            kind: 'WRITE',
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+          },
+          { code: 'BUDGET', label: 'Budget', subtitle: 'Versioned revise', kind: 'WRITE', needsAmount: true },
+          { code: 'ISSUE', label: 'Issue', subtitle: 'Update · approval', kind: 'WRITE', needsAmount: false },
+        ],
+      },
+      {
+        id: 'SUPPORT',
+        title: 'Support & management',
+        tiles: [
+          { code: 'VENDORS', label: 'Vendors', subtitle: 'Suppliers', kind: 'NAV', chromeOnly: true },
+          { code: 'MENU', label: 'Menu', subtitle: 'Items · modifiers', kind: 'NAV', chromeOnly: true },
+          { code: 'STATIONS', label: 'Stations', subtitle: 'Prep · pass', kind: 'NAV', chromeOnly: true },
+          { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join Moment', kind: 'NAV', chromeOnly: true },
+        ],
+      },
+      {
+        id: 'UTILITIES',
+        title: 'Utilities',
+        tiles: [
+          {
+            code: 'KOT_SEND',
+            label: 'KOT Send',
+            subtitle: 'Kitchen ticket',
+            kind: 'WRITE',
+            mapsTo: 'ORDER',
+            needsAmount: false,
+          },
+          {
+            code: 'KOT_FIRE',
+            label: 'KOT Fire',
+            subtitle: 'Release held lines',
+            kind: 'WRITE',
+            mapsTo: 'UPDATE',
+            needsAmount: false,
+          },
+          { code: 'KOT_REPRINT', label: 'KOT Reprint', kind: 'NAV', chromeOnly: false, subtitle: 'Same ticket id' },
+          {
+            code: 'PURCHASE_ORDER',
+            label: 'Purchase Order',
+            subtitle: 'Supplier',
+            kind: 'WRITE',
+            mapsTo: 'ORDER',
+            needsAmount: false,
+          },
         ],
       },
     ],
@@ -358,7 +813,8 @@ export const OPERATING_FAMILIES: OperatingFamily[] = [
         code: 'CONSUMER_SERVICE',
         label: 'Consumer Service',
         partyLabel: 'Service',
-        quickAdds: ['SERVICE', 'APPOINTMENT', 'PURCHASE', 'SPEND', 'PAYMENT', 'COLLECTION', 'BUDGET', 'TARGET', 'UPDATE', 'ISSUE', 'APPROVAL', 'STOCK'],
+        // RETURN (P1): refund / credit note against a posted charge or a booking's unapplied deposit.
+        quickAdds: ['SERVICE', 'APPOINTMENT', 'PURCHASE', 'SPEND', 'PAYMENT', 'COLLECTION', 'BUDGET', 'TARGET', 'UPDATE', 'ISSUE', 'APPROVAL', 'STOCK', 'RETURN'],
         targetMetrics: ['REVENUE', 'ORDERS', 'CUSTOM_COUNT'],
         requiresChannel: true,
       },
@@ -375,7 +831,23 @@ export const OPERATING_FAMILIES: OperatingFamily[] = [
         code: 'STANDARD_PRODUCTION',
         label: 'Standard Production',
         partyLabel: 'Plant',
-        quickAdds: ['PRODUCTION', 'PURCHASE', 'SPEND', 'SALE', 'CUSTOMER_ORDER', 'DELIVERY', 'PAYMENT', 'COLLECTION', 'BUDGET', 'TARGET', 'UPDATE', 'ISSUE', 'APPROVAL', 'STOCK'],
+        quickAdds: [
+          'PRODUCTION',
+          'PURCHASE',
+          'SPEND',
+          'SALE',
+          'CUSTOMER_ORDER',
+          'DELIVERY',
+          'PAYMENT',
+          'COLLECTION',
+          'BUDGET',
+          'TARGET',
+          'UPDATE',
+          'ISSUE',
+          'APPROVAL',
+          'STOCK',
+          'RETURN',
+        ],
         targetMetrics: ['REVENUE', 'PRODUCTION_OUTPUT', 'DELIVERY_COUNT', 'ORDERS'],
         requiresChannel: false,
       },
@@ -383,7 +855,23 @@ export const OPERATING_FAMILIES: OperatingFamily[] = [
         code: 'MADE_TO_ORDER',
         label: 'Made-to-Order',
         partyLabel: 'Workshop',
-        quickAdds: ['PRODUCTION', 'PURCHASE', 'SPEND', 'SALE', 'CUSTOMER_ORDER', 'DELIVERY', 'PAYMENT', 'COLLECTION', 'BUDGET', 'TARGET', 'UPDATE', 'ISSUE', 'APPROVAL', 'STOCK'],
+        quickAdds: [
+          'PRODUCTION',
+          'PURCHASE',
+          'SPEND',
+          'SALE',
+          'CUSTOMER_ORDER',
+          'DELIVERY',
+          'PAYMENT',
+          'COLLECTION',
+          'BUDGET',
+          'TARGET',
+          'UPDATE',
+          'ISSUE',
+          'APPROVAL',
+          'STOCK',
+          'RETURN',
+        ],
         targetMetrics: ['REVENUE', 'PRODUCTION_OUTPUT', 'DELIVERY_COUNT', 'ORDERS'],
         requiresChannel: false,
       },
@@ -523,6 +1011,10 @@ export interface OperatingPreferences {
   offerType: string;
   supportingTarget: string;
   promotedProducts: string;
+  /** CLIENT_CAMPAIGN client commercials (Figma 5:33148): canonical label, e.g. `Net 15`. */
+  paymentTerms: string;
+  /** CLIENT_CAMPAIGN default tax on the client fee: canonical label, e.g. `GST 18%`. */
+  taxRate: string;
   /** COMPANY (default) = any active company member; RESTRICTED = grant/Moment membership required. */
   momentAccess: 'COMPANY' | 'RESTRICTED';
   /** Durable company logo media id from HeroCard upload; optional passthrough. */
@@ -1354,6 +1846,8 @@ function normalizeMarketingPreferences(
   | 'offerType'
   | 'supportingTarget'
   | 'promotedProducts'
+  | 'paymentTerms'
+  | 'taxRate'
 > {
   const empty = {
     clientFee: '',
@@ -1371,6 +1865,8 @@ function normalizeMarketingPreferences(
     offerType: '',
     supportingTarget: '',
     promotedProducts: '',
+    paymentTerms: '',
+    taxRate: '',
   };
   if (familyCode !== 'MARKETING_CAMPAIGNS') return empty;
   const client = subtype === 'CLIENT_CAMPAIGN';
@@ -1391,7 +1887,21 @@ function normalizeMarketingPreferences(
     offerType: String(prefs.offerType ?? '').trim(),
     supportingTarget: String(prefs.supportingTarget ?? '').trim(),
     promotedProducts: String(prefs.promotedProducts ?? prefs.promotedBrand ?? '').trim(),
+    paymentTerms: client ? canonicalChoice(prefs.paymentTerms, CLIENT_PAYMENT_TERMS) : '',
+    taxRate: client ? canonicalChoice(prefs.taxRate, CLIENT_TAX_RATES) : '',
   };
+}
+
+/** Client Campaign payment-terms options (lockstep with iOS / Android setup chips). */
+export const CLIENT_PAYMENT_TERMS = ['Due on receipt', 'Net 7', 'Net 15', 'Net 30', 'Net 45', 'Net 60'] as const;
+/** Client Campaign default tax options on the client fee. */
+export const CLIENT_TAX_RATES = ['GST 18%', 'GST 12%', 'GST 5%', 'GST 0%', 'Exempt'] as const;
+
+/** Case/space-insensitive match to a canonical option; unknown values are dropped (closed prefs). */
+function canonicalChoice(value: unknown, allowed: readonly string[]): string {
+  const key = String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+  if (!key) return '';
+  return allowed.find((option) => option.toLowerCase() === key) ?? '';
 }
 
 function gstChoice(value: unknown, allowed: string[]): string {
@@ -1493,6 +2003,12 @@ export interface OperatingEventRow {
   idempotencyKey?: string | null;
   /** Append-only correction marker; SUPERSEDED originals stay in audit history but drop from finance. */
   ledgerStatus?: 'SUPERSEDED' | null;
+  /** Payload `activityStatus` — `CANCELLED` once voided. */
+  activityStatus?: string | null;
+  /** Server insert time (ISO). */
+  createdAt?: string | null;
+  /** Optimistic-lock version of the row. */
+  version?: number | null;
 }
 
 export interface OperatingLine {
@@ -1502,8 +2018,16 @@ export interface OperatingLine {
   unitPrice?: string | null;
   discount?: string | null;
   gstRate?: string | null;
+  /** POS itemized: a tracked SKU posts one linked stock reduction on the sale. */
+  tracked?: boolean | null;
   masterId?: string | null;
   baseQuantity?: string | null;
+  /** Manufacturing P1: batch / lot carried on a sale or delivery line (present only when written). */
+  batchNumber?: string | null;
+  batchMasterId?: string | null;
+  /** Consumer P1: `RETAIL` add-on line on a SERVICE charge and the item master it sells. */
+  lineKind?: string | null;
+  itemMasterId?: string | null;
 }
 
 export interface OperatingMaster {
@@ -1547,6 +2071,16 @@ export interface OperatingProjection {
   startDate: string;
   endDate: string;
   participants: string[];
+  /**
+   * Manufacturing P1 (present only on Manufacturing moments): open/expired/superseded quotes,
+   * master-keyed stock with per-location balances, low-stock alerts, BOM shortages, costing.
+   */
+  manufacturing?: ManufacturingP1Projection;
+  /**
+   * Consumer Services P1 (present only on CONSUMER_SERVICE moments): IST schedule + staff / room
+   * slot grid, staff utilization + commission, low stock, packages, client history, win-back, credit.
+   */
+  consumerService?: ConsumerP1Projection;
   masters: Array<{
     id: string;
     /** MASTER rows are table-backed and editable; EVENT rows are the legacy fallback. */
@@ -1624,6 +2158,20 @@ export interface OperatingProjection {
     status: string | null;
     orderSide: string | null;
     estimatedAmount: string | null;
+    /** Row version for optimistic-concurrency edits (`expectedVersion` on PATCH). */
+    version?: number;
+    /** Manufacturing only (present when known): quotation / job status and live hold state. */
+    quotationStatus?: string;
+    productionStatus?: string;
+    holdStatus?: string;
+    /** Manufacturing P1 (present when known). `quotationStatus` above reads EXPIRED past expiry. */
+    quoteValidUntil?: string;
+    supersededByEventId?: string;
+    supersedesQuotationId?: string;
+    jobStatus?: string;
+    orderStatus?: string;
+    batchNumber?: string;
+    autoOpened?: boolean;
   }>;
   life: { channels: string[]; openCommitments: number; resultProgress: string };
   memory: { revisions: Array<{ id: string; title: string; occurredAt: string }> };
@@ -1744,6 +2292,60 @@ function num(value: string | null | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+/** Manufacturing activity facts clients need for parent pickers and hold guards. */
+type ManufacturingActivityFacts = {
+  quotationStatus?: string;
+  productionStatus?: string;
+  holdStatus?: string;
+  quoteValidUntil?: string;
+  supersededByEventId?: string;
+  supersedesQuotationId?: string;
+  jobStatus?: string;
+  orderStatus?: string;
+  batchNumber?: string;
+  autoOpened?: boolean;
+};
+
+function manufacturingActivityFacts(
+  row: OperatingEventRow,
+  events: ManufacturingEvent[],
+  quote: { validityDays: number | null; asOf: Date } = { validityDays: null, asOf: new Date() }
+): ManufacturingActivityFacts {
+  const out: ManufacturingActivityFacts = {};
+  const c = row.contract;
+  if (c?.quotationStatus) {
+    out.quotationStatus = manufacturingEffectiveQuotationStatus(row, quote.validityDays, quote.asOf) ?? c.quotationStatus;
+    if (c.quotationStatus !== 'ACCEPTED') {
+      const expiry = manufacturingQuoteExpiry(row, quote.validityDays);
+      if (expiry) out.quoteValidUntil = expiry;
+    }
+  }
+  if (c?.productionStatus) out.productionStatus = c.productionStatus;
+  if (c?.supersededByEventId) out.supersededByEventId = c.supersededByEventId;
+  if (c?.supersedesQuotationId) out.supersedesQuotationId = c.supersedesQuotationId;
+  if (c?.orderStatus && row.eventType === 'CUSTOMER_ORDER') out.orderStatus = c.orderStatus;
+  if (c?.autoOpened) out.autoOpened = true;
+  const batch = c?.batchNumber ?? row.lines?.find((line) => line.batchNumber)?.batchNumber ?? null;
+  if (batch) out.batchNumber = batch;
+  const isJobRow =
+    (row.eventType === 'UPDATE' && c?.productionStatus && !c.holdStatus && c.productionStatus === 'PLANNED' && c.updateType !== 'STATUS') ||
+    (row.eventType === 'CUSTOMER_ORDER' &&
+      (!c?.quotationStatus || c.quotationStatus === 'ACCEPTED') &&
+      (Boolean(c?.productionStatus) ||
+        String(c?.orderStatus ?? '').toUpperCase() === 'CANCELLED' ||
+        events.some((e) => e.parentEventId === row.operatingEventId && (e.eventType === 'UPDATE' || e.eventType === 'PRODUCTION'))));
+  if (isJobRow) {
+    const status = manufacturingJobStatus(row.operatingEventId, events);
+    if (status) out.jobStatus = status;
+  }
+  if (row.eventType === 'CUSTOMER_ORDER' || row.eventType === 'PRODUCTION') {
+    if (manufacturingHoldActive(events, row.operatingEventId)) out.holdStatus = 'HELD';
+  } else if (row.contract?.holdStatus === 'HELD' || row.contract?.holdStatus === 'RELEASED') {
+    out.holdStatus = row.contract.holdStatus;
+  }
+  return out;
+}
+
 function toManufacturing(row: OperatingEventRow): ManufacturingEvent {
   return {
     operatingEventId: row.operatingEventId,
@@ -1760,17 +2362,24 @@ function toManufacturing(row: OperatingEventRow): ManufacturingEvent {
     lines: row.lines,
     contract: row.contract,
     rejectedQuantity: row.rejectedQuantity,
+    ledgerStatus: row.ledgerStatus ?? null,
+    activityStatus: row.activityStatus ?? null,
+    createdAt: row.createdAt ?? null,
   };
 }
 
 function money(value: number): string {
-  return value.toFixed(2);
+  return value.toFixed(4);
 }
 
 function effective(row: OperatingEventRow): boolean {
   // P2/P3: SUPERSEDED + REVERSAL excluded from finance/analytics; retained in activity history.
   if (row.ledgerStatus === 'SUPERSEDED') return false;
   if (row.eventType === 'REVERSAL') return false;
+  // Parked / voided Retail POS drafts are activity-only until Charged. Manufacturing / marketing
+  // UPDATE holds stay effective — this filter is SALE/SERVICE only.
+  if (isParkedRetailSale(row)) return false;
+  if (isHeldAppointmentSlot(row)) return false;
   return row.approvalStatus !== 'PENDING' && row.approvalStatus !== 'REJECTED' && row.paymentStatus !== 'CANCELLED';
 }
 
@@ -2338,9 +2947,63 @@ export function projectOperatingMoment(args: {
     .map((code) => QA[code])
     .filter((def) => canSubmit(args.role, def))
     .map((def) => ({ code: def.code, label: def.label, needsAmount: def.needsAmount }));
-  const quickAddHub = ownCampaign ? ownBusinessQuickAddHub() : null;
-  const tagline = ownCampaign ? 'Plan. Launch. Measure.' : null;
+  const standardProduction = args.prefs.subtype === 'STANDARD_PRODUCTION';
+  const madeToOrder = args.prefs.subtype === 'MADE_TO_ORDER';
+  const consumerService = args.prefs.subtype === 'CONSUMER_SERVICE';
+  const retailStore = args.prefs.subtype === 'RETAIL_STORE';
+  const restaurantFood = args.prefs.subtype === 'RESTAURANT_FOOD';
+  const quickAddHub = ownCampaign
+    ? ownBusinessQuickAddHub()
+    : clientCampaign
+      ? clientCampaignQuickAddHub()
+      : standardProduction
+        ? standardProductionQuickAddHub()
+        : madeToOrder
+          ? madeToOrderQuickAddHub()
+          : consumerService
+            ? consumerServiceQuickAddHub()
+            : retailStore
+              ? retailStoreQuickAddHub()
+              : restaurantFood
+                ? restaurantFoodQuickAddHub()
+                : null;
+  const tagline = ownCampaign || clientCampaign
+    ? 'Plan. Launch. Measure.'
+    : standardProduction
+      ? 'Plan. Make. Fulfil.'
+      : madeToOrder
+        ? 'Quote. Confirm. Make. Invoice.'
+        : consumerService
+          ? 'Book. Deliver. Charge.'
+          : retailStore
+            ? 'Stock. Sell. Settle.'
+            : restaurantFood
+              ? 'Order. Serve. Collect.'
+              : null;
+  const manufacturingActivity = isManufacturingSubtype(args.prefs.subtype) ? args.events.map(toManufacturing) : null;
+  const manufacturingQuoteClock = { validityDays: manufacturingQuoteValidityDays(args.prefs.quoteValidity), asOf };
+  const manufacturingBlock: ManufacturingP1Projection | null = manufacturingActivity
+    ? manufacturingP1Projection({
+        events: manufacturingActivity,
+        masters: args.masterRows ?? [],
+        quoteValidity: args.prefs.quoteValidity,
+        asOf,
+        financeVisible: visible,
+      })
+    : null;
+  const consumerBlock: ConsumerP1Projection | null =
+    args.prefs.subtype === 'CONSUMER_SERVICE'
+      ? consumerP1Projection({
+          events: args.events,
+          masters: args.masterRows ?? [],
+          positions: stockPositions(args.events),
+          asOf,
+          financeVisible: visible,
+        })
+      : null;
   return {
+    ...(manufacturingBlock ? { manufacturing: manufacturingBlock } : {}),
+    ...(consumerBlock ? { consumerService: consumerBlock } : {}),
     retired: false,
     familyCode: args.familyCode,
     subtype: args.prefs.subtype,
@@ -2398,6 +3061,8 @@ export function projectOperatingMoment(args: {
       status: row.contract?.appointmentStatus ?? row.contract?.orderStatus ?? null,
       orderSide: row.contract?.orderSide ?? null,
       estimatedAmount: row.eventType === 'ORDER' ? row.contract?.estimatedAmount ?? null : null,
+      ...(row.version != null ? { version: row.version } : {}),
+      ...(manufacturingActivity ? manufacturingActivityFacts(row, manufacturingActivity, manufacturingQuoteClock) : {}),
     })),
     life: {
       channels: args.prefs.channels,
@@ -2799,7 +3464,7 @@ function operatingBoards(args: {
     lifeSection('L3', 'Money Moving', MONEY_MOVING_TYPES),
     lifeSection('L4', labels.l4, executionTypes(familyCode)),
     peopleToday(lifeEvents, prefs),
-    ...familyLifeSections(familyCode, args.subtype, lifeEvents, visible, currency),
+    ...familyLifeSections(familyCode, args.subtype, lifeEvents, visible, currency, args.asOf),
   ];
   const monthly = monthlyHistory(
     pulseEvents,
@@ -2831,7 +3496,7 @@ function operatingBoards(args: {
     settlementChains(pulseEvents, visible),
     ...familyMemorySections(familyCode, pulseEvents, visible, currency),
   ];
-  if (isRetailSubtype(args.subtype)) decorateRetailBoards(moments, life, memory, args.events, visible, currency, args.asOf);
+  if (isRetailSubtype(args.subtype)) decorateRetailBoards(moments, life, memory, args.events, visible, currency, args.asOf, args.subtype);
   if (isTradingSubtype(args.subtype)) {
     decorateTradingBoards(moments, life, memory, args.events, visible, currency, args.asOf, network);
     applyTradingBoardMetrics({ moments, life, memory }, args.events, visible, currency, args.asOf);
@@ -3036,7 +3701,8 @@ function decorateRetailBoards(
   events: OperatingEventRow[],
   visible: boolean,
   currency: string,
-  asOf: Date
+  asOf: Date,
+  subtype?: string
 ): void {
   const sales = moments.find((section) => section.code === 'sales');
   if (sales && (events.some((row) => row.eventType === 'SALE' || row.eventType === 'SERVICE' || row.eventType === 'ORDER'))) {
@@ -3044,7 +3710,7 @@ function decorateRetailBoards(
     sales.coverage = salesCoverage(events);
   }
   const stock = moments.find((section) => section.code === 'stock');
-  const positions = stockPositions(events);
+  const positions = stockPositions(events, { inferSaleStock: String(subtype ?? '').toUpperCase() !== 'RESTAURANT_FOOD' });
   if (stock && positions.length > 0) {
     stock.detail = positions
       .map((position) => {
@@ -3190,7 +3856,8 @@ function familyLifeSections(
   subtype: string,
   events: OperatingEventRow[],
   visible: boolean,
-  currency: string
+  currency: string,
+  asOf: Date = new Date()
 ): OperatingBoardSection[] {
   if (familyCode === 'TRADING_DISTRIBUTION') {
     return [
@@ -3199,10 +3866,8 @@ function familyLifeSections(
     ];
   }
   if (subtype === 'CONSUMER_SERVICE') {
-    const today = new Date().toISOString().slice(0, 10);
-    const rows = events.filter(
-      (row) => row.eventType === 'APPOINTMENT' && row.occurredAt.slice(0, 10) === today && row.approvalStatus !== 'REJECTED'
-    );
+    // P1: the IST (Asia/Kolkata) calendar day, never UTC; no cancelled / no-show / voided / held rows.
+    const rows = consumerTodaySchedule(events, asOf);
     return [
       {
         code: 'schedule',

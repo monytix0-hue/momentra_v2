@@ -9,6 +9,37 @@ val DISTRIBUTION_STORY_PAGES: List<String> = listOf("Dealers", "Routes", "Stock"
 val MANUFACTURING_STORY_PAGES: List<String> = listOf("Orders", "Production", "Delivery", "People")
 val MTO_STORY_PAGES: List<String> = listOf("Orders", "Making", "Delivery", "People")
 val MARKETING_STORY_PAGES: List<String> = listOf("Campaign", "Spend", "Results", "People")
+/** RST-STORY chapter labels — live compose still drives P1–P8 payloads. */
+val RESTAURANT_STORY_PAGES: List<String> = listOf(
+    "The Business Moment",
+    "A Business in Motion",
+    "What the Business Earned",
+    "Money Moving",
+    "The Work Behind It",
+    "The People Behind It",
+    "What Carries Forward",
+    "The Story So Far",
+)
+val RETAIL_STORY_PAGES: List<String> = listOf(
+    "The Business Moment",
+    "A Business in Motion",
+    "What the Business Earned",
+    "Money Moving",
+    "The Work Behind It",
+    "The People Behind It",
+    "What Carries Forward",
+    "The Story So Far",
+)
+val CONSUMER_STORY_PAGES: List<String> = listOf(
+    "The Business Moment",
+    "A Business in Motion",
+    "What the Business Earned",
+    "Money Moving",
+    "The Work Behind It",
+    "The People Behind It",
+    "What Carries Forward",
+    "The Story So Far",
+)
 
 /**
  * Create Business Story for Trading and Distribution — Figma TRD-STORY / DST-STORY
@@ -22,6 +53,8 @@ internal fun OperatingStoryConfigSheet(
     noun: String,
     chapters: List<String>,
     onDismiss: () -> Unit,
+    /** Copy / period / chart flavor. [StoryFlavor.DEFAULT] keeps Trading / Dist / Client untouched. */
+    flavor: StoryFlavor = StoryFlavor.DEFAULT,
 ) {
     // `chapters` retained for API compatibility with Dist/Marketing hosts; v3 always uses P1–P8.
     TradingStoryV3Flow(
@@ -30,5 +63,6 @@ internal fun OperatingStoryConfigSheet(
         theme = theme,
         noun = noun,
         onDismiss = onDismiss,
+        flavor = flavor,
     )
 }

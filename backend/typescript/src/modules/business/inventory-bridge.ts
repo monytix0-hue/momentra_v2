@@ -8,6 +8,12 @@
  */
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
+import {
+  isLiveManufacturingRow,
+  manufacturingMovementsFor,
+  type ManufacturingEvent,
+  type ManufacturingMovement,
+} from './operating-manufacturing';
 
 export type InventoryMovementKind =
   | 'RECEIPT'
@@ -87,7 +93,8 @@ export async function recordInventoryMovement(
       args.locationId ?? null,
       args.sourceEventId,
       args.kind,
-      Math.abs(q).toFixed(4),
+      // ADJUSTMENT keeps its sign (a stock count can lower on-hand); every other kind is directional.
+      args.kind === 'ADJUSTMENT' ? q.toFixed(4) : Math.abs(q).toFixed(4),
       args.unit ?? null,
       args.note ?? null,
       args.occurredAt ?? null,
@@ -111,8 +118,11 @@ export async function syncInventoryFromOperatingEvent(
     unit?: string | null;
     occurredAt?: string | null;
     payload?: Record<string, unknown> | null;
+    /** When given, a PENDING / REJECTED row never moves stock (approval posts it later). */
+    approvalStatus?: string | null;
   }
 ): Promise<void> {
+  if (!inventoryMovesFor(args)) return;
   const contract =
     args.payload?.contract && typeof args.payload.contract === 'object'
       ? (args.payload.contract as Record<string, unknown>)
@@ -126,6 +136,24 @@ export async function syncInventoryFromOperatingEvent(
     args.unit ?? (typeof master?.unit === 'string' ? String(master.unit) : null);
   const qty = qtyOf(args.quantity);
   const type = args.eventType.toUpperCase();
+  // Consumer P1: a finalized SERVICE charge issues exactly the server-stamped `consumableIssues`
+  // (retail add-ons + SERVICE master recipe). Nothing else on a charge infers stock.
+  if (type === 'SERVICE') {
+    for (const mv of serviceIssueMovements(contract)) {
+      await recordInventoryMovement(client, {
+        companyId: args.companyId,
+        momentId: args.momentId,
+        sourceEventId: args.eventId,
+        kind: mv.kind,
+        quantity: mv.quantity,
+        unit: mv.unit,
+        productId: mv.productId,
+        note: mv.note,
+        occurredAt: args.occurredAt,
+      });
+    }
+    return;
+  }
 
   if (type === 'STOCK') {
     const action = String(contract.stockAction ?? '').toUpperCase();
@@ -185,18 +213,25 @@ export async function syncInventoryFromOperatingEvent(
       });
       return;
     }
-    if (action === 'SET' && qty !== 0) {
-      await recordInventoryMovement(client, {
-        companyId: args.companyId,
-        momentId: args.momentId,
-        sourceEventId: args.eventId,
-        kind: 'ADJUSTMENT',
-        quantity: Math.abs(qty).toFixed(4),
-        unit,
-        productId,
-        note: `Stock set to ${Math.abs(qty).toFixed(4)}`,
-        occurredAt: args.occurredAt,
-      });
+    if (action === 'SET') {
+      // A stock count posts the signed delta from the on-hand before it, never |X|.
+      const declared = qtyOf(typeof contract.declaredQuantity === 'string' ? contract.declaredQuantity : args.quantity);
+      let prior = priorOnHand(contract);
+      if (prior == null && productId) prior = (await reconcileInventoryQuantity(client, args.momentId, productId)) ?? 0;
+      const delta = setStockDelta(declared, prior ?? 0);
+      if (delta !== 0) {
+        await recordInventoryMovement(client, {
+          companyId: args.companyId,
+          momentId: args.momentId,
+          sourceEventId: args.eventId,
+          kind: 'ADJUSTMENT',
+          quantity: delta.toFixed(4),
+          unit,
+          productId,
+          note: `Stock set to ${declared.toFixed(4)}`,
+          occurredAt: args.occurredAt,
+        });
+      }
     }
     return;
   }
@@ -344,6 +379,59 @@ export type PlannedInventoryMovement = {
   reason?: string;
 };
 
+/**
+ * Consumer P1 SERVICE stock issues from `contract.consumableIssues` (one ISSUE per item; the note
+ * carries the item so two lines never collapse in `movementExists`). Reversed on void / reject.
+ */
+export function serviceIssueMovements(contract: Record<string, unknown>): PlannedInventoryMovement[] {
+  const issues = Array.isArray(contract.consumableIssues) ? contract.consumableIssues : [];
+  const out: PlannedInventoryMovement[] = [];
+  for (const raw of issues) {
+    if (!raw || typeof raw !== 'object') continue;
+    const rec = raw as Record<string, unknown>;
+    const q = qtyOf(rec.quantity == null ? null : String(rec.quantity));
+    if (!(q > 0)) continue;
+    const name = String(rec.itemName ?? 'item');
+    out.push({
+      kind: 'ISSUE',
+      quantity: q.toFixed(4),
+      unit: typeof rec.unit === 'string' ? rec.unit : null,
+      productId: asUuid(rec.itemMasterId),
+      locationId: null,
+      note: `${rec.source === 'RETAIL' ? 'Retail add-on' : 'Service consumable'} · ${name}`,
+    });
+  }
+  return out;
+}
+
+/**
+ * Whether a row may move stock now: pending / rejected rows wait for approval, and a voided
+ * (`activityStatus: CANCELLED`) row or its zero correction never re-posts stock.
+ */
+export function inventoryMovesFor(args: {
+  approvalStatus?: string | null;
+  payload?: Record<string, unknown> | null;
+}): boolean {
+  const approval = String(args.approvalStatus ?? '').toUpperCase();
+  if (approval === 'PENDING' || approval === 'REJECTED') return false;
+  if (String(args.payload?.activityStatus ?? '').toUpperCase() === 'CANCELLED') return false;
+  return true;
+}
+
+/** Server-owned on-hand before a SET count (`contract.priorQuantity`), or null when unknown. */
+function priorOnHand(contract: Record<string, unknown>): number | null {
+  const raw = contract.priorQuantity;
+  if (raw == null || raw === '') return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** Signed delta a stock count posts: declared − prior (rounded to 4 dp, -0 → 0). */
+export function setStockDelta(declared: number, prior: number): number {
+  const delta = Number((declared - prior).toFixed(4));
+  return delta === 0 ? 0 : delta;
+}
+
 /** Pure planner shared by live writes and historical backfill dry-runs. */
 export function planInventoryMovements(args: {
   eventId: string;
@@ -367,6 +455,8 @@ export function planInventoryMovements(args: {
   const qty = qtyOf(args.quantity);
   const type = args.eventType.toUpperCase();
   const out: PlannedInventoryMovement[] = [];
+
+  if (type === 'SERVICE') return serviceIssueMovements(contract);
 
   if (type === 'STOCK') {
     const action = String(contract.stockAction ?? '').toUpperCase();
@@ -398,14 +488,19 @@ export function planInventoryMovements(args: {
       out.push({ kind: 'ISSUE', quantity: qty.toFixed(4), unit, productId, locationId: null, note: 'Stock reduce' });
       return out;
     }
-    if (action === 'SET' && qty !== 0) {
+    if (action === 'SET') {
+      const declared = qtyOf(typeof contract.declaredQuantity === 'string' ? contract.declaredQuantity : args.quantity);
+      const prior = priorOnHand(contract);
+      const delta = prior == null ? Math.abs(declared) : setStockDelta(declared, prior);
+      if (delta === 0) return [];
       out.push({
         kind: 'ADJUSTMENT',
-        quantity: Math.abs(qty).toFixed(4),
+        quantity: delta.toFixed(4),
         unit,
         productId,
         locationId: null,
-        note: `Stock set to ${Math.abs(qty).toFixed(4)}`,
+        note: `Stock set to ${declared.toFixed(4)}`,
+        ...(prior == null ? { ambiguous: true, reason: 'set_without_prior_quantity' } : {}),
       });
       return out;
     }
@@ -471,4 +566,122 @@ export function planInventoryMovements(args: {
   }
 
   return [];
+}
+
+
+/**
+ * Movement rows the bridge stores for one Manufacturing movement. The note carries the item so
+ * two lines of one event never collapse in `movementExists`.
+ */
+export function manufacturingMovementRows(
+  movements: ManufacturingMovement[]
+): Array<{ kind: InventoryMovementKind; quantity: string; unit: string | null; productId: string | null; locationId: string | null; note: string }> {
+  const seen = new Map<string, number>();
+  return movements.map((mv) => {
+    const base = `${mv.note} · ${mv.item}`;
+    const count = (seen.get(`${mv.kind}:${base}`) ?? 0) + 1;
+    seen.set(`${mv.kind}:${base}`, count);
+    return {
+      kind: mv.kind,
+      quantity: (mv.kind === 'ADJUSTMENT' ? mv.quantity : Math.abs(mv.quantity)).toFixed(4),
+      unit: mv.unit,
+      productId: asUuid(mv.masterId),
+      locationId: asUuid(mv.locationId),
+      note: count > 1 ? `${base} #${count}` : base,
+    };
+  });
+}
+
+/**
+ * Manufacturing inventory sync: posts exactly the movements `manufacturingStock()` replays for
+ * this event (`manufacturingMovementsFor`). Pending, rejected, voided, superseded, and reversal
+ * rows post nothing. `history` must be the moment's full event history (not a 200-row page).
+ */
+export async function syncManufacturingInventory(
+  client: PoolClient,
+  args: { companyId: string; momentId: string; eventId: string; history: ManufacturingEvent[] }
+): Promise<number> {
+  const row = args.history.find((event) => event.operatingEventId === args.eventId);
+  if (!row || !isLiveManufacturingRow(row)) return 0;
+  const rows = manufacturingMovementRows(manufacturingMovementsFor(row, args.history));
+  let posted = 0;
+  for (const mv of rows) {
+    if (!(Math.abs(Number(mv.quantity)) > 0)) continue;
+    const done = await recordInventoryMovement(client, {
+      companyId: args.companyId,
+      momentId: args.momentId,
+      sourceEventId: args.eventId,
+      kind: mv.kind,
+      quantity: mv.quantity,
+      unit: mv.unit,
+      productId: mv.productId,
+      locationId: mv.locationId,
+      note: mv.note,
+      occurredAt: row.occurredAt,
+    });
+    if (done) posted += 1;
+  }
+  return posted;
+}
+
+const REVERSE_KIND: Record<string, InventoryMovementKind> = {
+  RECEIPT: 'ISSUE',
+  ISSUE: 'RECEIPT',
+  TRANSFER_IN: 'TRANSFER_OUT',
+  TRANSFER_OUT: 'TRANSFER_IN',
+  RETURN: 'ISSUE',
+  ADJUSTMENT: 'ADJUSTMENT',
+};
+
+/** Opposite of one stored movement: ADJUSTMENT negates its signed quantity; others flip direction. */
+export function reversedMovement(row: { movement_kind: string; quantity: string }): { kind: InventoryMovementKind; quantity: string } {
+  const kind = REVERSE_KIND[row.movement_kind] ?? 'ADJUSTMENT';
+  const q = Number(row.quantity);
+  if (kind === 'ADJUSTMENT') {
+    // A reversed RETURN/unknown kind falls back to a signed adjustment of the opposite sign.
+    const signed = row.movement_kind === 'ADJUSTMENT' ? -q : -Math.abs(q);
+    return { kind, quantity: signed.toFixed(4) };
+  }
+  return { kind, quantity: Math.abs(q).toFixed(4) };
+}
+
+/**
+ * Reverse every movement a source event posted (e.g. a Manufacturing event rejected after its
+ * movements were stored by an older build). Idempotent: reversal notes are unique per movement.
+ */
+export async function reverseInventoryForSource(
+  client: PoolClient,
+  args: { companyId: string; momentId: string; sourceEventId: string; reason: string }
+): Promise<number> {
+  const rows = await client.query<{
+    movement_kind: string;
+    quantity: string;
+    unit: string | null;
+    product_id: string | null;
+    location_id: string | null;
+    note: string | null;
+  }>(
+    `SELECT movement_kind, quantity::text, unit, product_id, location_id, note
+     FROM business.business_inventory_movement
+     WHERE source_event_id = $1 AND COALESCE(note, '') NOT LIKE $2
+     ORDER BY created_at`,
+    [args.sourceEventId, `${args.reason}:%`]
+  );
+  let n = 0;
+  for (const row of rows.rows) {
+    const opposite = reversedMovement(row);
+    const done = await recordInventoryMovement(client, {
+      companyId: args.companyId,
+      momentId: args.momentId,
+      sourceEventId: args.sourceEventId,
+      kind: opposite.kind,
+      quantity: opposite.quantity,
+      unit: row.unit,
+      productId: row.product_id,
+      locationId: row.location_id,
+      note: `${args.reason}: ${row.movement_kind}${row.note ? ` ${row.note}` : ''}`,
+    });
+    if (done) n += 1;
+  }
+  return n;
 }

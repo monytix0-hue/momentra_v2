@@ -12,6 +12,8 @@ struct OperatingExperienceHost: View {
     var onOpenQuickAdd: () -> Void = {}
     var onViewAllAttention: () -> Void = {}
     var onQuickAddCode: (String) -> Void = { _ in }
+    /// DST-QA Saved toast "View" (`34:16855`) — switch the shell to Pulse.
+    var onOpenPulse: () -> Void = {}
 
     var body: some View {
         OperatingMomentHubView(
@@ -29,8 +31,13 @@ struct OperatingExperienceHost: View {
                 if code == "TRADING_WHOLESALE" || code == "DISTRIBUTION_DEALERSHIP" {
                     return
                 }
+                // MKT Client + Own compose in-hub (OperatingStoryConfigSheet) — no legacy story stub.
+                if MarketingVariant.forSubtype(code) != nil {
+                    return
+                }
                 onStoryReady(momentId)
-            }
+            },
+            onOpenPulse: onOpenPulse
         )
     }
 }

@@ -57,6 +57,7 @@ struct OperatingActivityLinePayload: Decodable, Equatable {
     let unit: String?
     let unitPrice: String?
     let masterId: String?
+    var tracked: Bool? = nil
 }
 
 struct OperatingActivityPayload: Decodable, Identifiable {
@@ -90,6 +91,33 @@ struct OperatingActivityPayload: Decodable, Identifiable {
     let subtitle: String?
     /// ORDER / SALE lines for Bill-from-KOT and Fire/Reprint.
     let lines: [OperatingActivityLinePayload]?
+    var holdStatus: String? = nil
+    var productionStatus: String? = nil
+    var quotationStatus: String? = nil
+    var bomLines: [OperatingConsumptionLineInput]? = nil
+    /// Retail park-bill: PARKED | CHARGED | VOIDED.
+    var parkedBillStatus: String? = nil
+    var entryMode: String? = nil
+    var paymentState: String? = nil
+    /// Restaurant floor table name (preferred over tableNumber alias).
+    var tableName: String? = nil
+    var kotId: String? = nil
+    var kotAction: String? = nil
+    var platformOrderId: String? = nil
+    var packaging: String? = nil
+    var serviceCharge: String? = nil
+    /// Row version — Manufacturing edits send it back as `expectedVersion` (409 on mismatch).
+    var version: Int? = nil
+    /// Manufacturing P1 quote lifecycle (read-time EXPIRED / SUPERSEDED).
+    var quoteValidUntil: String? = nil
+    var supersededByEventId: String? = nil
+    var supersedesQuotationId: String? = nil
+    /// Manufacturing P1 order / job state (CANCELLED orders and terminal jobs leave pickers).
+    var orderStatus: String? = nil
+    var jobStatus: String? = nil
+    var batchNumber: String? = nil
+    /// Server auto-opened the job on confirm (counts as a work order).
+    var autoOpened: Bool? = nil
 }
 
 struct HsnLookupResultPayload: Decodable {
@@ -158,6 +186,8 @@ struct OperatingMasterPayload: Decodable, Identifiable {
     /// Retail catalogue taxonomy from operating_master.payload (not UOM dimension).
     let category: String?
     let subcategory: String?
+    /// Raw `operating_master.payload` — DST-FORM extras (phone, terms, pack, …) live here.
+    let payload: [String: AnyDecodable]?
 }
 
 struct OperatingQuickAddPayload: Decodable, Identifiable {
@@ -312,10 +342,14 @@ struct WidgetSourcesPayload: Decodable {
     let coverage: String
     private let reconciledTotalRaw: FlexibleMetricValue?
     let sources: [WidgetSourceRowPayload]
+    /// Manufacturing P1 drill-down (L01 / L04 / P02 / P04 / M03 / M04 only).
+    let manufacturing: ManufacturingWidgetDetailPayload?
+    /// Consumer Services P1 drill-down (L01 / L04 / M02 / M03 / M04 / P02 / ME03 only).
+    var consumer: ConsumerWidgetDetailPayload? = nil
     var reconciledTotal: String? { reconciledTotalRaw?.stringValue }
 
     enum CodingKeys: String, CodingKey {
-        case widgetId, formula, coverage, sources
+        case widgetId, formula, coverage, sources, manufacturing, consumer
         case reconciledTotalRaw = "reconciledTotal"
     }
 }
@@ -327,6 +361,12 @@ struct WidgetSourceRowPayload: Decodable {
     let amount: String?
     let occurredAt: String
     let ledgerStatus: String?
+    /// MKT-ATTRIBUTION (Own): attributed sales on a RESULT / PROGRESS row (observational).
+    var attributedSales: String? = nil
+    /// Result metric code (`ORDERS`, `LEADS`, …) when the row carries one.
+    var metricCode: String? = nil
+    /// True for observed / attributed outcomes that are never booked revenue.
+    var observational: Bool? = nil
 }
 
 struct TradingStoryOptionsPayload: Decodable {
@@ -369,6 +409,8 @@ struct TradingStoryPagePayload: Decodable, Identifiable {
     let narrative: [String]?
     let sourceRefs: [String]?
     let state: String?
+    /// Optional page chart — Own P3 sends a `RING` (budget used); other pages nil.
+    var chart: StoryRingChart? = nil
 }
 
 struct TradingStoryHeroPayload: Decodable {
@@ -454,6 +496,10 @@ struct OperatingProjectionPayload: Decodable {
     let marketing: MarketingInsightPayload?
     /// Quantified tiles for the six Pulse surfaces, one group per surface (V099+).
     let pulseMetrics: [OperatingPulseMetricGroupPayload]?
+    /// Manufacturing P1 projection block (null for other verticals).
+    var manufacturing: ManufacturingProjectionPayload? = nil
+    /// Consumer Services P1 block (IST schedule, slot grid, staff, packages, clients; null elsewhere).
+    var consumerService: ConsumerP1ProjectionPayload? = nil
 }
 
 struct MarketingInsightPayload: Decodable {
@@ -512,6 +558,11 @@ struct OperatingDocumentLinePayload: Decodable {
     let gstRate: String?
     let masterId: String?
     let masterName: String?
+    /// Manufacturing P1: batch on challan / invoice lines.
+    var batchNumber: String? = nil
+    /// Consumer Services P1: SERVICE / RETAIL line and its SAC code.
+    var lineKind: String? = nil
+    var sacCode: String? = nil
 }
 
 struct OperatingDocumentPartyPayload: Decodable {
@@ -545,6 +596,55 @@ struct OperatingDocumentPayload: Decodable {
     let grandTotal: String?
     let notes: String?
     let reprint: Bool?
+    /// JOB_CARD reprint payload (same job/work-order number).
+    var jobCard: OperatingDocumentJobCardPayload? = nil
+    /// KOT reprint payload (same kotId; reprint == true).
+    var kot: OperatingDocumentKotPayload? = nil
+    /// CHALLAN reprint metadata (itemized DELIVERY only).
+    var challan: OperatingDocumentChallanPayload? = nil
+    /// Consumer Services P1 invoice extras (SVC number, SAC, tip, discount, split, packages).
+    var serviceInvoice: ConsumerServiceInvoicePayload? = nil
+}
+
+struct OperatingDocumentKotPayload: Decodable, Equatable {
+    var kotId: String? = nil
+    var kotAction: String? = nil
+    var tableName: String? = nil
+    var tableNumber: String? = nil
+    var covers: String? = nil
+    var platformOrderId: String? = nil
+    var packaging: String? = nil
+    var serviceCharge: String? = nil
+    var heldLines: [OperatingKotHeldLineInput]? = nil
+}
+
+/// Held kitchen line on KOT Send / Fire. Never posts revenue or stock.
+struct OperatingKotHeldLineInput: Codable, Equatable {
+    var itemName: String
+    var quantity: String? = nil
+    var unit: String? = nil
+    var note: String? = nil
+    var station: String? = nil
+    var held: Bool? = nil
+}
+
+struct OperatingDocumentJobCardPayload: Decodable, Equatable {
+    var jobOrWorkOrderId: String? = nil
+    var productName: String? = nil
+    var produced: String? = nil
+    var accepted: String? = nil
+    var rejected: String? = nil
+    var productionStatus: String? = nil
+}
+
+/// BOM preview / explicit consumption line. `bomLines` never post stock.
+struct OperatingConsumptionLineInput: Codable, Equatable {
+    var itemName: String
+    var quantity: String? = nil
+    var unit: String? = nil
+    /// Manufacturing P1: material / consumable master the line draws from (BOM pre-fill).
+    var masterId: String? = nil
+    var unitCost: String? = nil
 }
 
 // MARK: - Operating masters (company-scoped CRUD)
@@ -575,6 +675,8 @@ struct OperatingPriceListPayload: Decodable, Identifiable {
     let status: String?
     let version: Int?
     let lines: [OperatingPriceListLinePayload]?
+    /// Raw price-list payload — MKT Client rate cards carry `rateCard: true`.
+    let payload: [String: AnyDecodable]?
 }
 
 struct OperatingPriceListListPayload: Decodable {
@@ -608,8 +710,12 @@ struct OperatingMasterCreateBody: Encodable {
     var billingState: String? = nil
     var deliveryState: String? = nil
     var parentMasterId: String? = nil
-    /// Arbitrary JSON — retail uses category / subcategory.
-    var payload: [String: String]? = nil
+    /// DST-FORM party GST registration (REGISTERED | COMPOSITION | UNREGISTERED | NOT_SURE) — stored in payload.
+    var gstRegistration: String? = nil
+    /// ACTIVE | INACTIVE (defaults to ACTIVE server-side).
+    var status: String? = nil
+    /// Arbitrary JSON — retail uses category / subcategory; Distribution extras (phone, pack, …).
+    var payload: [String: OperatingPayloadValue]? = nil
 }
 
 /// The body `PATCH /companies/:companyId/operating-masters/:id` accepts. Every field is
@@ -619,20 +725,27 @@ struct OperatingMasterUpdateBody: Encodable {
     var name: String? = nil
     var code: String? = nil
     var unit: String? = nil
+    var dimension: String? = nil
     var conversionToBase: String? = nil
+    var tracked: Bool? = nil
+    var barcode: String? = nil
     var sellPrice: String? = nil
     var mrp: String? = nil
     var purchasePrice: String? = nil
     var gstApplicable: String? = nil
     var gstRate: String? = nil
+    var salePriceIncludesGst: String? = nil
+    var purchasePriceIncludesGst: String? = nil
     var hsn: String? = nil
     var gstin: String? = nil
     var businessState: String? = nil
     var billingState: String? = nil
     var deliveryState: String? = nil
     var parentMasterId: String? = nil
+    var gstRegistration: String? = nil
     var status: String? = nil
-    var payload: [String: String]? = nil
+    /// Replaces the stored payload — send the merged map (see `DistributionMasterExtras.merge`).
+    var payload: [String: OperatingPayloadValue]? = nil
     var expectedVersion: Int
 }
 
@@ -654,7 +767,10 @@ struct OperatingPriceListCreateBody: Encodable {
     var validTo: String?
     var warehouseMasterId: String?
     var minOrder: String?
+    var status: String? = nil
     var lines: [OperatingPriceListLineInput]?
+    /// MKT Client rate card (`payload.rateCard = true`, `5:32521`). Omitted when nil.
+    var payload: [String: OperatingPayloadValue]? = nil
 }
 
 struct OperatingAllocationInput: Encodable {
@@ -665,6 +781,24 @@ struct OperatingAllocationInput: Encodable {
 struct OperatingPaymentInput: Encodable {
     var method: String
     var amount: String
+}
+
+struct OperatingLineInput: Encodable, Equatable {
+    var itemName: String
+    var quantity: String? = nil
+    var unit: String? = nil
+    var unitPrice: String? = nil
+    var masterId: String? = nil
+    var taxMode: String? = nil
+    var gstRate: String? = nil
+    /// Itemized tracked SKU — server fulfils and posts one linked stock reduction.
+    var tracked: Bool? = nil
+    /// Manufacturing P1 batch on an itemized sale line.
+    var batchNumber: String? = nil
+    var batchMasterId: String? = nil
+    /// Consumer Services P1: SERVICE (default) or RETAIL add-on; retail lines name their stock master.
+    var lineKind: String? = nil
+    var itemMasterId: String? = nil
 }
 
 struct OperatingContractInput: Encodable {
@@ -720,12 +854,110 @@ struct OperatingContractInput: Encodable {
     var transferToMasterId: String? = nil
     var transferFromName: String? = nil
     var transferToName: String? = nil
+    var stockDisposition: String? = nil
+    var consumptionLines: [OperatingConsumptionLineInput]? = nil
+    var bomLines: [OperatingConsumptionLineInput]? = nil
     /// Stock / kitchen station name.
     var locationName: String? = nil
     /// Restaurant floor table label on SALE / ORDER.
     var tableNumber: String? = nil
     /// Restaurant covers / party size.
     var covers: String? = nil
+    /// Preferred restaurant table name (tableNumber is kept as the alias).
+    var tableName: String? = nil
+    var kotId: String? = nil
+    var kotAction: String? = nil
+    var heldLines: [OperatingKotHeldLineInput]? = nil
+    var platformOrderId: String? = nil
+    var packaging: String? = nil
+    var serviceCharge: String? = nil
+    /// DST-QA-03/04 + spend: payment method code (CASH/UPI/BANK/CHEQUE/CARD/CREDIT).
+    var paymentMethod: String? = nil
+    /// UPI reference / cheque number — required by the backend for UPI and CHEQUE.
+    var paymentReference: String? = nil
+    /// DST-QA-05 detailed expense subcategory.
+    var expenseSubcategory: String? = nil
+    /// DST-QA-05 detailed expense purpose.
+    var purpose: String? = nil
+    /// DST-QA-07 budget period kind (MONTH).
+    var budgetPeriodKind: String? = nil
+    // MKT Client (CLIENT_CAMPAIGN) QA-01…QA-10 — all optional, omitted when nil.
+    var updateType: String? = nil
+    var severity: String? = nil
+    var assigneeName: String? = nil
+    var activityType: String? = nil
+    var milestone: String? = nil
+    var ownerName: String? = nil
+    var percentComplete: Double? = nil
+    var proofRequired: Bool? = nil
+    var asOf: String? = nil
+    var attributionWindow: String? = nil
+    var attributionModel: String? = nil
+    var metricRows: [OperatingMetricRowInput]? = nil
+    var invoiceNumber: String? = nil
+    var invoiceDate: String? = nil
+    var tdsAmount: String? = nil
+    var decisionAction: String? = nil
+    var delegateTo: String? = nil
+    var decideBy: String? = nil
+    var channelMoves: [OperatingChannelMoveInput]? = nil
+    /// Retail park-bill: PARKED | CHARGED | VOIDED.
+    var parkedBillStatus: String? = nil
+    var billNumber: String? = nil
+    var receiptNumber: String? = nil
+    /// Consumer Services room label / master (optional JSON; no migration).
+    var roomName: String? = nil
+    var roomMasterId: String? = nil
+    /// Consumer Services staff master (staffName already exists).
+    var staffMasterId: String? = nil
+    /// Apply an unearned booking deposit when finalizing a SERVICE charge.
+    var advanceApplied: Bool? = nil
+    /// Manufacturing P1 quote lifecycle: validity day and the quote this order supersedes.
+    var quoteValidUntil: String? = nil
+    var supersedesQuotationId: String? = nil
+    /// Manufacturing P1 batch / location / product master on Production / Sale / Delivery.
+    var productMasterId: String? = nil
+    var locationMasterId: String? = nil
+    var batchNumber: String? = nil
+    var batchMasterId: String? = nil
+    /// Consumer Services booking / hold end (full ISO); the start is the event `occurredAt`.
+    var endsAt: String? = nil
+    /// Consumer Services P1 (JSON contract only; no migration): charge extras.
+    var serviceMasterId: String? = nil
+    var sacCode: String? = nil
+    var tipAmount: String? = nil
+    var billDiscountAmount: String? = nil
+    var splitPayments: [ConsumerSplitPaymentInput]? = nil
+    var packageGrant: ConsumerPackageGrantInput? = nil
+    var packageRedemption: ConsumerPackageRedemptionInput? = nil
+    var customerCreditApplied: String? = nil
+    /// Consumer Services P1 cancel / no-show fee and what the deposit does.
+    var cancellationFee: String? = nil
+    var noShowFee: String? = nil
+    var depositDisposition: String? = nil
+    /// Consumer Services P1 RETURN: CASH_REFUND | CUSTOMER_CREDIT.
+    var refundDisposition: String? = nil
+}
+
+/// MKT Client QA-10 metric row (`metricCode` + locked unit).
+struct OperatingMetricRowInput: Encodable, Equatable {
+    var metricCode: String
+    var value: String
+    var unit: String
+}
+
+/// MKT Client channel allocation / budget transfer move (signed; must net to zero).
+struct OperatingChannelMoveInput: Encodable, Equatable {
+    var channelName: String
+    var amount: String
+}
+
+extension String {
+    /// Trimmed-empty → nil (MKT Client helpers; avoids clashing with other `nilIfBlank` helpers).
+    var nilIfBlankMkt: String? {
+        let t = trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty ? nil : t
+    }
 }
 
 struct MeBootstrap: Decodable {
@@ -1015,6 +1247,57 @@ private struct ProjectionEnvelopePayload: Decodable {
 private struct APIErrorBody: Decodable {
     let code: String?
     let message: String?
+    /// `details.fieldErrors` (`{ field: message }`) — MKT Client inline errors. Tolerant of other shapes.
+    let fieldErrors: [String: String]?
+    /// `details.reason` — e.g. `CLIENT_ONLY` (Marketing v5.1 AT-11 on Own campaigns).
+    let reason: String?
+
+    private enum CodingKeys: String, CodingKey { case code, message, details }
+    private struct Details: Decodable {
+        let fieldErrors: [String: String]?
+        let reason: String?
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        code = try? c.decodeIfPresent(String.self, forKey: .code)
+        message = try? c.decodeIfPresent(String.self, forKey: .message)
+        let details = (try? c.decodeIfPresent(Details.self, forKey: .details)) ?? nil
+        fieldErrors = details?.fieldErrors
+        reason = details?.reason
+    }
+}
+
+/// Server `details.fieldErrors` keyed by the Idempotency-Key of the failed write. `APIErrorKind`
+/// stays a plain string enum (backward compatible); callers that care (MKT Client capture) read
+/// the map for the key they sent. Thread-safe.
+enum OperatingFieldErrorsRegistry {
+    private static let lock = NSLock()
+    private static var byKey: [String: [String: String]] = [:]
+
+    /// Reserved map key carrying `details.reason` (stripped by `MarketingCaptureValidation.failure`).
+    static let reasonKey = "_reason"
+
+    /// Records field errors plus `details.reason` (under [reasonKey]) for [key].
+    static func record(_ errors: [String: String]?, reason: String?, key: String?) {
+        var merged = errors ?? [:]
+        if let reason, !reason.isEmpty { merged[reasonKey] = reason }
+        record(merged, key: key)
+    }
+
+    static func record(_ errors: [String: String]?, key: String?) {
+        guard let key, let errors, !errors.isEmpty else { return }
+        lock.lock(); defer { lock.unlock() }
+        byKey[key] = errors
+        if byKey.count > 64 { byKey.removeValue(forKey: byKey.keys.first!) }
+    }
+
+    /// Returns and clears the field errors for [key] (empty when the server sent none).
+    static func take(key: String?) -> [String: String] {
+        guard let key else { return [:] }
+        lock.lock(); defer { lock.unlock() }
+        return byKey.removeValue(forKey: key) ?? [:]
+    }
 }
 
 enum APIConfig {
@@ -2210,6 +2493,7 @@ final class APIClient {
         endDate: String,
         detail: String = "SUMMARY",
         includeGst: Bool = false,
+        mode: String? = nil,
         idempotencyKey: String = UUID().uuidString
     ) async throws -> TradingStoryPreviewStartPayload {
         struct Body: Encodable {
@@ -2217,10 +2501,20 @@ final class APIClient {
             let endDate: String
             let detail: String
             let includeGst: Bool
+            let mode: String?
+            enum CodingKeys: String, CodingKey { case startDate, endDate, detail, includeGst, mode }
+            func encode(to encoder: Encoder) throws {
+                var c = encoder.container(keyedBy: CodingKeys.self)
+                try c.encode(startDate, forKey: .startDate)
+                try c.encode(endDate, forKey: .endDate)
+                try c.encode(detail, forKey: .detail)
+                try c.encode(includeGst, forKey: .includeGst)
+                try c.encodeIfPresent(mode, forKey: .mode)
+            }
         }
         return try await authorizedPost(
             path: "v1/business/moments/\(momentId)/stories/preview",
-            body: Body(startDate: startDate, endDate: endDate, detail: detail, includeGst: includeGst),
+            body: Body(startDate: startDate, endDate: endDate, detail: detail, includeGst: includeGst, mode: mode),
             idempotencyKey: idempotencyKey
         )
     }
@@ -5886,6 +6180,8 @@ final class APIClient {
         let membershipType: String
         let status: String
         let displayName: String?
+        /// Caller's own membership (backend CM-18); nil on older servers.
+        var isSelf: Bool? = nil
     }
 
     struct CompanyMembersPayload: Decodable {
@@ -6029,10 +6325,26 @@ final class APIClient {
 
     func getBusinessMomentWidgetSources(
         momentId: String,
-        widgetId: String
+        widgetId: String,
+        period: String? = nil,
+        status: String? = nil,
+        from: String? = nil,
+        to: String? = nil
     ) async throws -> WidgetSourcesPayload {
-        try await authorizedGet(
-            path: "v1/business/moments/\(momentId)/widgets/\(widgetId)/sources"
+        // `period` this_month | last_month | custom (+ from/to); `status` all | open | done | overdue | settled.
+        var query: [String: String] = [:]
+        if let period, !period.isEmpty { query["period"] = period }
+        if let status, !status.isEmpty { query["status"] = status }
+        if let from, !from.isEmpty { query["from"] = from }
+        if let to, !to.isEmpty { query["to"] = to }
+        if query.isEmpty {
+            return try await authorizedGet(
+                path: "v1/business/moments/\(momentId)/widgets/\(widgetId)/sources"
+            )
+        }
+        return try await authorizedGet(
+            path: "v1/business/moments/\(momentId)/widgets/\(widgetId)/sources",
+            query: query
         )
     }
 
@@ -6066,11 +6378,29 @@ final class APIClient {
         body: OperatingMasterCreateBody,
         idempotencyKey: String
     ) async throws -> OperatingMasterPayload {
-        try await authorizedPost(
-            path: "v1/companies/\(companyId)/operating-masters",
-            body: body,
-            idempotencyKey: idempotencyKey
-        )
+        do {
+            return try await authorizedPost(
+                path: "v1/companies/\(companyId)/operating-masters",
+                body: body,
+                idempotencyKey: idempotencyKey
+            )
+        } catch let error as APIErrorKind {
+            // Production (api.momentra.tech) still uses a create schema that rejects `status`.
+            // The column and PATCH already accept it; retry once without the key so Save SKU
+            // works until that schema is deployed. Defaults to ACTIVE server-side.
+            if case .validation(let message) = error,
+               body.status != nil,
+               ApiValidationMessage.unrecognizedKeys(message).contains("status") {
+                var stripped = body
+                stripped.status = nil
+                return try await authorizedPost(
+                    path: "v1/companies/\(companyId)/operating-masters",
+                    body: stripped,
+                    idempotencyKey: UUID().uuidString
+                )
+            }
+            throw error
+        }
     }
 
     func updateOperatingMaster(
@@ -6135,13 +6465,63 @@ final class APIClient {
         )
     }
 
-    func decideOperatingEvent(momentId: String, eventId: String, decision: String) async throws -> RecordOperatingEventResult {
-        struct Body: Encodable { let decision: String }
+    /// `APPROVED` | `REJECTED` | `CHANGES_REQUESTED` (+ reason). Pass a draft-scoped key so a
+    /// retry of the same decision dedupes server-side; omitted keys keep the old per-call UUID.
+    func decideOperatingEvent(
+        momentId: String,
+        eventId: String,
+        decision: String,
+        reason: String? = nil,
+        idempotencyKey: String? = nil
+    ) async throws -> RecordOperatingEventResult {
+        struct Body: Encodable { let decision: String; let reason: String? }
         return try await authorizedPost(
             path: "v1/business/moments/\(momentId)/operating-events/\(eventId)/decision",
-            body: Body(decision: decision),
-            idempotencyKey: UUID().uuidString
+            body: Body(decision: decision, reason: reason?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfBlankMkt),
+            idempotencyKey: idempotencyKey ?? UUID().uuidString
         )
+    }
+
+    /// Backend `occurredAt` is `z.string().datetime({ offset: true })` — needs `Z` or `±HH:MM`.
+    /// UI often stores `yyyy-MM-dd`; `ISO8601DateFormatter` may emit `+0530` (no colon) which Zod rejects.
+    static func normalizeOperatingOccurredAt(_ raw: String?) -> String? {
+        let trimmed = (raw ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        if trimmed.contains("T") {
+            if trimmed.hasSuffix("Z")
+                || trimmed.range(of: #"[+-]\d{2}:\d{2}$"#, options: .regularExpression) != nil {
+                return trimmed
+            }
+            // `+0530` / `-0530` → insert colon for Zod.
+            if let m = trimmed.range(of: #"[+-]\d{4}$"#, options: .regularExpression) {
+                var s = trimmed
+                let i = s.index(m.lowerBound, offsetBy: 3)
+                s.insert(":", at: i)
+                return s
+            }
+            return trimmed + "Z"
+        }
+
+        let day = String(trimmed.prefix(10))
+        guard day.count == 10,
+              day.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil
+        else { return nil }
+
+        let dayFmt = DateFormatter()
+        dayFmt.calendar = Calendar(identifier: .gregorian)
+        dayFmt.locale = Locale(identifier: "en_US_POSIX")
+        dayFmt.timeZone = TimeZone.current
+        dayFmt.dateFormat = "yyyy-MM-dd"
+        if day == dayFmt.string(from: Date()) { return nil }
+        guard let date = dayFmt.date(from: day) else { return nil }
+
+        let out = DateFormatter()
+        out.calendar = Calendar(identifier: .gregorian)
+        out.locale = Locale(identifier: "en_US_POSIX")
+        out.timeZone = TimeZone.current
+        out.dateFormat = "yyyy-MM-dd'T'HH:mm:ssXXX"
+        return out.string(from: Calendar.current.startOfDay(for: date))
     }
 
     func recordOperatingEvent(
@@ -6166,6 +6546,7 @@ final class APIClient {
         dueAt: String? = nil,
         contract: OperatingContractInput? = nil,
         lineItems: [(itemName: String, quantity: String?, unit: String?, unitPrice: String?, masterId: String?, taxMode: String?, gstRate: String?)]? = nil,
+        lines: [OperatingLineInput]? = nil,
         reportingMode: String? = nil,
         metricCode: String? = nil,
         budgetCategory: String? = nil,
@@ -6196,7 +6577,9 @@ final class APIClient {
         masterBusinessState: String? = nil,
         masterBillingState: String? = nil,
         masterDeliveryState: String? = nil,
-        masterGstin: String? = nil
+        masterGstin: String? = nil,
+        evidenceUrl: String? = nil,
+        expectedVersion: Int? = nil
     ) async throws -> RecordOperatingEventResult {
         struct Line: Encodable {
             let itemName: String
@@ -6206,6 +6589,7 @@ final class APIClient {
             let masterId: String?
             let taxMode: String?
             let gstRate: String?
+            let tracked: Bool?
         }
         struct Master: Encodable {
             let masterId: String?
@@ -6261,21 +6645,39 @@ final class APIClient {
             let periodStart: String?
             let periodEnd: String?
             let supersedesEventId: String?
+            let evidenceUrl: String?
+            /// Optimistic concurrency on a PATCH (409 when the row moved on).
+            let expectedVersion: Int?
         }
-        let fromItems = (lineItems ?? []).compactMap { row -> Line? in
-            let name = row.itemName.trimmingCharacters(in: .whitespaces)
+        func wireLineAmount(_ raw: String?) -> String? {
+            let plain = BusinessSetupAmountFormatting.plainAmount(raw ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            return plain.isEmpty ? nil : plain
+        }
+        func encodeLine(_ itemName: String, quantity: String?, unit: String?, unitPrice: String?, masterId: String?, taxMode: String?, gstRate: String?, tracked: Bool?) -> Line? {
+            let name = itemName.trimmingCharacters(in: .whitespaces)
             guard !name.isEmpty else { return nil }
+            let tax = taxMode?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+            let wireTax = (tax == "INCLUSIVE" || tax == "EXCLUSIVE") ? tax : nil
             return Line(
                 itemName: name,
-                quantity: row.quantity,
-                unit: row.unit,
-                unitPrice: row.unitPrice,
-                masterId: row.masterId,
-                taxMode: row.taxMode,
-                gstRate: row.gstRate
+                quantity: wireLineAmount(quantity) ?? quantity,
+                unit: unit,
+                unitPrice: wireLineAmount(unitPrice),
+                masterId: masterId,
+                taxMode: wireTax,
+                gstRate: wireTax == nil ? nil : wireLineAmount(gstRate),
+                tracked: tracked
             )
         }
-        let lines: [Line]? = {
+        let fromTyped = (lines ?? []).compactMap {
+            encodeLine($0.itemName, quantity: $0.quantity, unit: $0.unit, unitPrice: $0.unitPrice, masterId: $0.masterId, taxMode: $0.taxMode, gstRate: $0.gstRate, tracked: $0.tracked)
+        }
+        let fromItems = (lineItems ?? []).compactMap {
+            encodeLine($0.itemName, quantity: $0.quantity, unit: $0.unit, unitPrice: $0.unitPrice, masterId: $0.masterId, taxMode: $0.taxMode, gstRate: $0.gstRate, tracked: nil)
+        }
+        let encodedLines: [Line]? = {
+            if !fromTyped.isEmpty { return fromTyped }
             if !fromItems.isEmpty { return fromItems }
             if let itemName, !itemName.trimmingCharacters(in: .whitespaces).isEmpty {
                 return [Line(
@@ -6285,7 +6687,8 @@ final class APIClient {
                     unitPrice: unitPrice,
                     masterId: nil,
                     taxMode: nil,
-                    gstRate: nil
+                    gstRate: nil,
+                    tracked: nil
                 )]
             }
             return nil
@@ -6322,11 +6725,11 @@ final class APIClient {
             channelName: channelName,
             counterpartyName: counterpartyName,
             paymentStatus: paymentStatus,
-            occurredAt: occurredAt,
+            occurredAt: Self.normalizeOperatingOccurredAt(occurredAt),
             parentEventId: parentEventId,
             quantity: quantity,
             unit: unit,
-            lines: lines,
+            lines: encodedLines,
             master: master,
             dueAt: dueAt,
             contract: contract,
@@ -6345,19 +6748,46 @@ final class APIClient {
             effectiveFrom: effectiveFrom,
             periodStart: periodStart,
             periodEnd: periodEnd,
-            supersedesEventId: supersedesEventId
+            supersedesEventId: supersedesEventId,
+            evidenceUrl: evidenceUrl,
+            expectedVersion: (revisesEventId?.isEmpty == false) ? expectedVersion : nil
         )
         if let revisesEventId, !revisesEventId.isEmpty {
             return try await authorizedPatch(
                 path: "v1/business/moments/\(momentId)/operating-events/\(revisesEventId)",
                 body: body,
-                idempotencyKey: UUID().uuidString
+                idempotencyKey: idempotencyKey ?? UUID().uuidString
+            )
+        }
+        // Draft-scoped key: a retry of the same Quick Add draft reuses the key so the
+        // backend dedupes instead of double-posting (DST-QA validation/permission retry).
+        return try await authorizedPost(
+            path: "v1/business/moments/\(momentId)/operating-events",
+            body: body,
+            idempotencyKey: idempotencyKey ?? UUID().uuidString
+        )
+    }
+
+    /// Manufacturing writes: the request is already the exact wire body (see `ManufacturingPayload`).
+    /// PATCHes when `request.revisesEventId` is set; otherwise POSTs a new event.
+    func recordManufacturingEvent(
+        momentId: String,
+        request: ManufacturingWriteRequest,
+        idempotencyKey: String? = nil
+    ) async throws -> RecordOperatingEventResult {
+        var body = request
+        body.occurredAt = Self.normalizeOperatingOccurredAt(request.occurredAt)
+        if let target = request.revisesEventId, !target.isEmpty {
+            return try await authorizedPatch(
+                path: "v1/business/moments/\(momentId)/operating-events/\(target)",
+                body: body,
+                idempotencyKey: idempotencyKey ?? UUID().uuidString
             )
         }
         return try await authorizedPost(
             path: "v1/business/moments/\(momentId)/operating-events",
             body: body,
-            idempotencyKey: UUID().uuidString
+            idempotencyKey: idempotencyKey ?? UUID().uuidString
         )
     }
 
@@ -8106,6 +8536,7 @@ final class APIClient {
         }
         guard (200 ..< 300).contains(http.statusCode) else {
             let errBody = try? decoder.decode(APIErrorBody.self, from: data)
+            OperatingFieldErrorsRegistry.record(errBody?.fieldErrors, reason: errBody?.reason, key: idempotencyKey)
             throw APIErrorKind.from(status: http.statusCode, code: errBody?.code, message: errBody?.message)
         }
         let envelope = try decoder.decode(SuccessEnvelope<T>.self, from: data)
@@ -8154,6 +8585,7 @@ final class APIClient {
         }
         guard (200 ..< 300).contains(http.statusCode) else {
             let errBody = try? decoder.decode(APIErrorBody.self, from: data)
+            OperatingFieldErrorsRegistry.record(errBody?.fieldErrors, reason: errBody?.reason, key: idempotencyKey)
             throw APIErrorKind.from(status: http.statusCode, code: errBody?.code, message: errBody?.message)
         }
         let envelope = try decoder.decode(SuccessEnvelope<T>.self, from: data)

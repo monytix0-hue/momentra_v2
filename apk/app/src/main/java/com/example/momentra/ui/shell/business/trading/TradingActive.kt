@@ -180,6 +180,9 @@ internal fun tradingSheetForCode(code: String): TradingSheetState? = when (code)
     "orders" -> TradingSheetState.OrdersCommitments
     "stock" -> TradingSheetState.StockProducts
     "network" -> TradingSheetState.PeopleNetwork
+    "M1" -> TradingSheetState.MyRestaurant
+    "M2" -> TradingSheetState.MomentPeople
+    "M3" -> TradingSheetState.BusinessNetwork
     "M4" -> TradingSheetState.OpenCommitments
     "L1" -> TradingSheetState.LifeCurrentBusiness
     "L2" -> TradingSheetState.LifeDealersChannels
@@ -201,4 +204,32 @@ fun tradingSheetForPulseOrBoard(code: String): TradingSheetState? = when (code) 
     "ACTIVITY" -> TradingSheetState.Activity
     "GST" -> TradingSheetState.Gst
     else -> tradingSheetForCode(code)
+}
+
+/** Restaurant Food · Spice Route View-all — M1/M2/network use RST sheet titles. */
+fun restaurantSheetForPulseOrBoard(code: String): TradingSheetState? = when (com.example.momentra.ui.shell.business.restaurant.RestaurantCapture.canonicalId(code)) {
+    "M01" -> TradingSheetState.MyRestaurant
+    "M02" -> TradingSheetState.MomentPeople
+    "M03" -> TradingSheetState.BusinessNetwork
+    "M04" -> TradingSheetState.OpenCommitments
+    "L02" -> TradingSheetState.OrdersCommitments
+    "L04" -> TradingSheetState.StockProducts
+    "ME03", "ME04" -> TradingSheetState.PeoplePatterns
+    else -> tradingSheetForPulseOrBoard(code)
+}
+
+/**
+ * Retail Store · Harbor Mart View-all — Moments titles from Figma
+ * (`5:81897` My Retail Business, `5:82177` Open Commitments, `5:82091` Network, `5:81997` People).
+ */
+fun retailSheetForPulseOrBoard(code: String): TradingSheetState? = when (com.example.momentra.ui.shell.business.retail.RetailCapture.canonicalId(code)) {
+    "M01" -> TradingSheetState.MyRetailBusiness
+    "M02" -> TradingSheetState.RetailPeople
+    "M03" -> TradingSheetState.BusinessNetwork
+    "M04" -> TradingSheetState.OpenCommitments
+    "L02" -> TradingSheetState.OrdersCommitments
+    "L04" -> TradingSheetState.StockProducts
+    "ME03" -> TradingSheetState.PeoplePatterns
+    "ME04" -> TradingSheetState.PeoplePatterns
+    else -> tradingSheetForPulseOrBoard(code)
 }

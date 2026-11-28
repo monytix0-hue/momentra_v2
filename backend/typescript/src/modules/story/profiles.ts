@@ -10,7 +10,8 @@ export type StoryFamilyProfile =
   | 'MARKETING_CAMPAIGN'
   | 'RETAIL_FOOD_CONSUMER'
   | 'MANUFACTURING_MADE_TO_ORDER'
-  | 'TRADING_DISTRIBUTION';
+  | 'TRADING_DISTRIBUTION'
+  | 'CONSUMER_SERVICE';
 
 export type StoryChapterId =
   | 'cover'
@@ -44,6 +45,13 @@ export type StoryChapterId =
   | 'mf-people'
   | 'mf-attention'
   | 'mf-sofar'
+  | 'srv-moment'
+  | 'srv-motion'
+  | 'srv-bookings'
+  | 'srv-money'
+  | 'srv-network'
+  | 'srv-attention'
+  | 'srv-sofar'
   | 'trd-moment'
   | 'trd-motion'
   | 'trd-orders'
@@ -99,6 +107,7 @@ export function resolveStoryFamilyProfile(input: {
   if ((input.businessFamily ?? '').toUpperCase() === 'RETAIL_CONSUMER') return 'RETAIL_FOOD_CONSUMER';
   if ((input.businessFamily ?? '').toUpperCase() === 'MANUFACTURING_PRODUCTION') return 'MANUFACTURING_MADE_TO_ORDER';
   if ((input.businessFamily ?? '').toUpperCase() === 'TRADING_DISTRIBUTION') return 'TRADING_DISTRIBUTION';
+  if ((input.businessFamily ?? '').toUpperCase() === 'CONSUMER_SERVICE') return 'CONSUMER_SERVICE';
   const type = (input.momentTypeCode ?? '').toUpperCase();
   const family = (input.groupFamily ?? '').toUpperCase();
   if (type === 'TRADING_WHOLESALE' || type === 'DISTRIBUTION_DEALERSHIP') return 'TRADING_DISTRIBUTION';
@@ -263,6 +272,23 @@ export function getStoryComposer(profile: StoryFamilyProfile): StoryFamilyCompos
         shareBlurb: (title, m) =>
           `${title} — trading story. Net sales ${m.sales ?? 'not recorded'}. Momentra.`,
       };
+    case 'CONSUMER_SERVICE':
+      return {
+        profile,
+        displayLabel: 'Service Story',
+        coverEyebrow: 'Services',
+        closeLine: 'The service, as recorded.',
+        metricKeys: [
+          { key: 'bookings', label: 'Bookings' },
+          { key: 'completed', label: 'Completed' },
+          { key: 'revenue', label: 'Revenue' },
+          { key: 'clients', label: 'Clients' },
+        ],
+        moneyCategoriesHint: ['Services', 'Products', 'Travel', 'Expenses', 'Other'],
+        omitPlaces: true,
+        shareBlurb: (title, m) =>
+          `${title} — service story. Revenue ${m.revenue ?? 'not recorded'}. Momentra.`,
+      };
     default:
       return {
         ...EXPERIENCE_BASE,
@@ -332,3 +358,25 @@ export const DISTRIBUTION_STORY_CHAPTERS: StoryChapterId[] = [
   'dst-attention',
   'dst-sofar',
 ];
+
+export const SERVICE_STORY_CHAPTERS: StoryChapterId[] = [
+  'srv-moment',
+  'srv-motion',
+  'srv-bookings',
+  'srv-money',
+  'srv-network',
+  'srv-attention',
+  'srv-sofar',
+];
+
+/**
+ * Headline money label for Story P1/P3. A Marketing client campaign earns invoiced
+ * agency fees, not net sales (Marketing v5.1 §Story); every other operating subtype
+ * keeps "Net sales".
+ */
+export function storySalesLabel(subtype: string | null | undefined): string {
+  const code = String(subtype ?? '').toUpperCase();
+  if (code === 'CLIENT_CAMPAIGN') return 'Invoiced fees';
+  if (code === 'MADE_TO_ORDER') return 'Invoiced on orders';
+  return 'Net sales';
+}

@@ -48,4 +48,17 @@ class OwnMarketingHubTest {
         assertEquals(BusinessTokens.Colors.MARKETING_OWNAccent, palette.accent)
         assertEquals(BusinessTokens.Colors.MARKETING_OWNSurface, palette.card)
     }
+
+    @Test
+    fun tabHeadingsMatchHarborContract() {
+        assertEquals("Campaigns & commitments", OwnMarketingHub.tabHeading(OperatingTab.MOMENTS))
+        assertEquals("Today · live campaign", OwnMarketingHub.tabHeading(OperatingTab.LIFE))
+        assertEquals("Memory & patterns", OwnMarketingHub.tabHeading(OperatingTab.MEMORY))
+    }
+
+    @Test
+    fun surfaceKpisOmitBlankFinance() {
+        assertTrue(OwnMarketingHub.surfaceKpis(null).isEmpty())
+        assertTrue(OwnMarketingHub.todayKpis(null).isEmpty())
+    }
 }

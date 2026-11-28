@@ -1,5 +1,51 @@
 import Foundation
 
+/// Turns a raw Zod issues JSON array into a short sentence. Ordinary messages stay as-is.
+enum ApiValidationMessage {
+    static func humanize(_ raw: String) -> String {
+        guard let issues = parseIssues(raw), !issues.isEmpty else { return raw }
+        return issues.map(describe).joined(separator: " ")
+    }
+
+    /// Keys flagged as `unrecognized_keys` in a raw Zod `error.message`.
+    static func unrecognizedKeys(_ raw: String) -> [String] {
+        guard let issues = parseIssues(raw) else { return [] }
+        return issues.flatMap { issue -> [String] in
+            guard (issue["code"] as? String) == "unrecognized_keys" else { return [] }
+            return (issue["keys"] as? [String]) ?? []
+        }
+    }
+
+    private static func parseIssues(_ raw: String) -> [[String: Any]]? {
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.hasPrefix("["),
+              let data = trimmed.data(using: .utf8),
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]]
+        else { return nil }
+        return obj
+    }
+
+    private static func describe(_ issue: [String: Any]) -> String {
+        if (issue["code"] as? String) == "unrecognized_keys" {
+            let keys = (issue["keys"] as? [String]) ?? []
+            if keys.count == 1 {
+                return "This form sent a field the server doesn't accept: \(keys[0])."
+            }
+            if keys.count > 1 {
+                return "This form sent fields the server doesn't accept: \(keys.joined(separator: ", "))."
+            }
+        }
+        let message = (issue["message"] as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let path = ((issue["path"] as? [Any]) ?? [])
+            .map { "\($0)" }
+            .filter { !$0.isEmpty }
+            .joined(separator: ".")
+        if message.isEmpty { return "Please check the form and try again." }
+        return path.isEmpty ? message : "\(path): \(message)"
+    }
+}
+
 enum APIErrorKind: Error, Equatable {
     case unauthenticated(String)
     case forbidden(String)
@@ -34,7 +80,7 @@ extension APIErrorKind: LocalizedError {
         case .forbidden(let message): return message
         case .notFound(let message): return message
         case .conflict(let message): return message
-        case .validation(let message): return message
+        case .validation(let message): return ApiValidationMessage.humanize(message)
         case .rateLimited(let message): return message
         case .server(let message): return message
         case .network(let message): return message

@@ -1296,7 +1296,8 @@ struct AppShellView: View {
                 onQuickAddCode: { code in
                     BusinessMomentFamilyConfig.setPendingQuickAdd(momentId: momentId, code: code)
                     model.selectBottomDestination(.create)
-                }
+                },
+                onOpenPulse: { model.selectBottomDestination(.pulse) }
             )
             .id(momentId)
         } else if model.selectedContext == .business,

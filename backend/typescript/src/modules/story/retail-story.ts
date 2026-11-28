@@ -1,7 +1,8 @@
 import { RETAIL_STORY_CHAPTERS, getStoryComposer } from './profiles';
 import type { StorySnapshot } from './snapshot';
+import type { OperatingEventRow } from '../business/operating-catalog';
+import { composeRetailSnapshot, isRetailStoreStorySubtype } from './retail-story-v3';
 
-/** Phase 1A: Business V4 tear-down — empty story builder. */
 export interface RetailStoryInput {
   momentId: string;
   title: string;
@@ -9,13 +10,15 @@ export interface RetailStoryInput {
   currency?: string;
   startAt?: string | null;
   endAt?: string | null;
+  events?: OperatingEventRow[];
+  monthlyTarget?: number | null;
+  targetMetric?: string | null;
   channels?: string[];
   participants?: string[];
-  events?: unknown[];
   [key: string]: unknown;
 }
 
-export function composeRetailStory(input: RetailStoryInput): StorySnapshot {
+function emptyRetailStub(input: RetailStoryInput): StorySnapshot {
   const composer = getStoryComposer('RETAIL_FOOD_CONSUMER');
   return {
     identity: {
@@ -51,4 +54,28 @@ export function composeRetailStory(input: RetailStoryInput): StorySnapshot {
     chapters: [...RETAIL_STORY_CHAPTERS],
     display: composer,
   };
+}
+
+/**
+ * RETAIL_STORE only — Harbor Mart P1–P8 from posted facts (`composeRetailSnapshot`).
+ * Restaurant is composed in `restaurant-story-v3.ts` (never here).
+ * Consumer Services is composed in `consumer-story-v3.ts` (never here).
+ */
+export function composeRetailStory(input: RetailStoryInput): StorySnapshot {
+  if (!isRetailStoreStorySubtype(input.subtype)) {
+    return emptyRetailStub(input);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const start = String(input.startAt ?? '').slice(0, 10) || today;
+  const end = String(input.endAt ?? '').slice(0, 10) || today;
+  return composeRetailSnapshot({
+    momentId: input.momentId,
+    title: input.title,
+    currency: String(input.currency ?? 'INR'),
+    events: input.events ?? [],
+    start,
+    end,
+    monthlyTarget: input.monthlyTarget ?? null,
+    targetMetric: input.targetMetric ?? null,
+  });
 }

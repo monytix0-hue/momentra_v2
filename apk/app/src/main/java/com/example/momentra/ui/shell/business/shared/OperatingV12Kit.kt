@@ -113,7 +113,7 @@ data class OperatingV12Theme(
     val partyNoun: String,
     val motionLine: String,
     val isTrading: Boolean,
-    /** `trading` | `distribution` | `manufacturing` | `madeToOrder` */
+    /** `trading` | `distribution` | `manufacturing` | `madeToOrder` | `consumerService` | `retailStore` | `restaurantFood` */
     val verticalKey: String = if (isTrading) "trading" else "distribution",
     /** Pulse section card fill — Own plum `#2A1030`; others keep kit default. */
     val surface: Color = OperatingV12.pulseSurface,
@@ -128,6 +128,12 @@ data class OperatingV12Theme(
         get() = verticalKey == "manufacturing" || verticalKey == "madeToOrder"
     val isMadeToOrder: Boolean
         get() = verticalKey == "madeToOrder"
+    val isConsumerService: Boolean
+        get() = verticalKey == "consumerService"
+    val isRetailStore: Boolean
+        get() = verticalKey == "retailStore"
+    val isRestaurantFood: Boolean
+        get() = verticalKey == "restaurantFood"
 
     companion object {
         fun trading() = tradingForScreen(OperatingTab.PULSE)
@@ -247,6 +253,56 @@ data class OperatingV12Theme(
             verticalKey = "madeToOrder",
         )
 
+        /** SVC-PULSE-v12 / SVC-HUB-v5 — Consumer Service (BrightCare). Teal → lime. */
+        fun consumerService() = OperatingV12Theme(
+            accent = Color(0xFF0D9488),
+            canvas = Color(0xFF042F2E),
+            heroStart = Color(0xFF0D9488),
+            heroEnd = Color(0xFF84CC16),
+            label = "Consumer Services",
+            partyNoun = "Clients",
+            motionLine = "Book. Deliver. Charge.",
+            isTrading = false,
+            verticalKey = "consumerService",
+            surface = Color(0xFF134E4A),
+            canvasTop = Color(0xFF115E59),
+            softLink = Color(0xFF84CC16),
+        )
+
+        /** RTL-PULSE-v12 / RTL-HUB-v5 — Retail Store (Harbor Mart). Rose on maroon/slate. */
+        fun retailStore() = OperatingV12Theme(
+            accent = Color(0xFFF43F5E),
+            canvas = Color(0xFF0B0A1F),
+            heroStart = Color(0xFFF43F5E),
+            heroEnd = Color(0xFFE11D48),
+            label = "Retail",
+            partyNoun = "Customers",
+            motionLine = "Stock. Sell. Settle.",
+            isTrading = false,
+            verticalKey = "retailStore",
+            surface = Color(0xFF2A1A1F),
+            canvasTop = Color(0xFF4C0519),
+            inset = Color(0xFF170D11),
+            softLink = Color(0xFFFB7185),
+        )
+
+        /** RST-PULSE-v12 / RST-HUB-v5 — Restaurant Food (Spice Route). Wine → ember. */
+        fun restaurantFood() = OperatingV12Theme(
+            accent = Color(0xFFEA580C),
+            canvas = Color(0xFF1C1917),
+            heroStart = Color(0xFF881337),
+            heroEnd = Color(0xFFEA580C),
+            label = "Restaurant",
+            partyNoun = "Guests",
+            motionLine = "Order. Serve. Collect.",
+            isTrading = false,
+            verticalKey = "restaurantFood",
+            surface = Color(0xFF292524),
+            canvasTop = Color(0xFF44403C),
+            inset = Color(0xFF1C1917),
+            softLink = Color(0xFFFCD34D),
+        )
+
         /** Client campaign — indigo `#6366F1` (MKT-PULSE-v12); canvas `#0F172A` from business.tokens. */
         fun marketingClient() = OperatingV12Theme(
             accent = Color(0xFF6366F1),
@@ -285,6 +341,9 @@ data class OperatingV12Theme(
             "DISTRIBUTION_DEALERSHIP" -> distribution()
             "STANDARD_PRODUCTION" -> manufacturing()
             "MADE_TO_ORDER" -> madeToOrder()
+            "CONSUMER_SERVICE" -> consumerService()
+            "RETAIL_STORE" -> retailStore()
+            "RESTAURANT_FOOD" -> restaurantFood()
             "CLIENT_CAMPAIGN" -> marketingClient()
             "OWN_BUSINESS_CAMPAIGN" -> marketingOwn()
             else -> trading()
@@ -851,7 +910,40 @@ fun OperatingV12HubHero(
     val currency = model.currency ?: "INR"
     val gstLabel = if (model.gstTracking.equals("YES", ignoreCase = true)) "GST on" else "GST off"
     val meta = "$business · $fy · $currency · $gstLabel"
-    val fill = Color(0xFF151D2E)
+    val isDistribution = theme.verticalKey == "distribution"
+    val isPlant = theme.verticalKey == "manufacturing"
+    val isMto = theme.verticalKey == "madeToOrder"
+    val isSvc = theme.verticalKey == "consumerService"
+    val isRtl = theme.verticalKey == "retailStore"
+    val isRst = theme.verticalKey == "restaurantFood"
+    // DST-HUB-v11 hero fill `#13203A`; MFG/MTO zinc; SVC teal; RTL rose; RST stone; Trading `#151D2E`.
+    val fill = when {
+        isRst -> Color(0xFF292524)
+        isRtl -> Color(0xFF2A1A1F)
+        isSvc -> Color(0xFF134E4A)
+        isDistribution -> Color(0xFF13203A)
+        isPlant || isMto -> Color(0xFF27272A)
+        else -> Color(0xFF151D2E)
+    }
+    val eyebrow = when {
+        isRst -> "RESTAURANT"
+        isRtl -> "RETAIL"
+        isSvc -> "SERVICES"
+        isMto -> "MAKE TO ORDER"
+        isPlant -> "MAKE TO STOCK"
+        isDistribution -> "QUICK ADDS"
+        else -> "QUICK ADDS · v11.1"
+    }
+    val tagline = model.tagline?.takeIf { it.isNotBlank() } ?: theme.motionLine
+    val blurb = when {
+        isRst -> "Order → prep → ready → fulfill → bill → collect. KOT and status never post revenue; spoilage and fees must not duplicate facts."
+        isRtl -> "Posted sale owns revenue once. Quick amount ≠ SKU move. Order is commitment only; collection and payment allocate."
+        isSvc -> "Booking and completion are not revenue. Finalized charge posts once. Deposits stay distinct until allocated."
+        isMto -> "Quote, confirm, make and invoice in one Moment — quotes and orders never become revenue until a posted invoice."
+        isPlant -> "Accepted output becomes sellable; invoice owns revenue — not quote, order, or advance."
+        isDistribution -> "Dispatch moves goods on a route; Record Sale raises the dealer invoice."
+        else -> "Dispatch moves goods on a route; Record Sale raises the buyer invoice."
+    }
     Box(
         Modifier
             .fillMaxWidth()
@@ -874,7 +966,7 @@ fun OperatingV12HubHero(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                "QUICK ADDS · v11.1",
+                eyebrow,
                 color = OperatingV12.cyan,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.Bold,
@@ -889,7 +981,7 @@ fun OperatingV12HubHero(
                 fontSize = 28.sp,
             )
             Text(
-                theme.motionLine,
+                tagline,
                 color = theme.accent,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.Bold,
@@ -903,7 +995,7 @@ fun OperatingV12HubHero(
                 fontSize = 12.sp,
             )
             Text(
-                "Dispatch moves goods on a route; Record Sale raises the buyer invoice.",
+                blurb,
                 color = Color(0xFF94A3B8),
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.Medium,
@@ -1079,6 +1171,43 @@ fun OperatingV12SectionHead(
         Text(title, color = OperatingV12.sectionTitle, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(1f))
         if (trailing != null) {
             Text(trailing, color = trailingTone, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 11.sp)
+        }
+    }
+}
+
+data class OperatingV12GridItem(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val icon: Int,
+)
+
+@Composable
+fun OperatingV12ActionTileGrid(
+    title: String,
+    trailing: String,
+    items: List<OperatingV12GridItem>,
+    theme: OperatingV12Theme,
+    onOpen: (OperatingV12GridItem) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OperatingV12SectionHead(title, trailing, OperatingV12.cyan)
+        items.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { item ->
+                    OperatingV12ActionTile(
+                        theme = theme,
+                        title = item.title,
+                        subtitle = item.subtitle,
+                        icon = item.icon,
+                        onClick = { onOpen(item) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                repeat(3 - row.size) {
+                    Spacer(Modifier.weight(1f))
+                }
+            }
         }
     }
 }
