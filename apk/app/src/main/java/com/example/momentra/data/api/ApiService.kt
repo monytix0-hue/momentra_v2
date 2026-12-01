@@ -1282,6 +1282,14 @@ interface ApiService {
         @Body body: AddCompanyMemberBody,
     ): SuccessEnvelope<AddCompanyMemberResultDto>
 
+    @PATCH("v1/companies/{companyId}/members/{membershipId}")
+    suspend fun updateCompanyMemberRole(
+        @Path("companyId") companyId: String,
+        @Path("membershipId") membershipId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: UpdateCompanyMemberRoleBody,
+    ): SuccessEnvelope<UpdateCompanyMemberRoleResultDto>
+
     // --- Business Deployment Closure POST routes ---
 
     @POST("v1/moments/{momentId}/milestones")

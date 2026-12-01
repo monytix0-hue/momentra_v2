@@ -3649,6 +3649,19 @@ data class AddCompanyMemberResultDto(
     val status: String,
 )
 
+data class UpdateCompanyMemberRoleBody(
+    @SerializedName("operatingRole") val operatingRole: String,
+)
+
+data class UpdateCompanyMemberRoleResultDto(
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("membershipId") val membershipId: String,
+    @SerializedName("userId") val userId: String,
+    @SerializedName("membershipType") val membershipType: String,
+    @SerializedName("operatingRole") val operatingRole: String,
+    val status: String,
+)
+
 // --- Business Deployment Closure POST bodies + results ---
 
 data class CreateMilestoneBody(

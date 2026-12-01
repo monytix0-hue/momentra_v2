@@ -13,10 +13,23 @@ func buildOperatingLovOptions(
     productMrp: String? = nil,
     onHandQty: String? = nil,
     returnDirection: String = "",
-    deliveryDirection: String = ""
+    deliveryDirection: String = "",
+    /// Fresh `listOperatingMasters` rows — merged for party / product pickers before projection refresh.
+    tableMasters: [OperatingMasterPayload] = []
 ) -> [OperatingLovOption] {
     let picker = kind.uppercased()
-    let masters = projection?.masters ?? []
+    let masters: [OperatingMasterPayload] = {
+        guard !tableMasters.isEmpty else { return projection?.masters ?? [] }
+        var seen = Set<String>()
+        var rows: [OperatingMasterPayload] = []
+        for master in tableMasters + (projection?.masters ?? []) {
+            let key = master.id.isEmpty
+                ? "\(master.kind.uppercased())|\(master.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())"
+                : master.id
+            if seen.insert(key).inserted { rows.append(master) }
+        }
+        return rows
+    }()
     let rows: [OperatingLovOption]
     switch picker {
     case OperatingLovKind.openInvoices:

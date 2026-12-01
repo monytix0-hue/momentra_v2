@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { assertGovernanceAllowed } from '../governance/resolver';
-import { insertDomainEventAndOutbox } from '../../platform/events/outbox';
+import { insertAudit, insertDomainEventAndOutbox } from '../../platform/events/outbox';
 
 export interface CompanyMemberInfo {
   companyId: string;
@@ -220,6 +220,128 @@ export async function addCompanyMember(
     companyId,
     userId: body.userId,
     membershipType: body.membershipType,
+    status: 'ACTIVE',
+  };
+}
+
+/** Exact set allowed by V102 ck_company_invite__operating_role / invite mint. */
+const OPERATING_MEMBER_ROLES = [
+  'OPERATIONS_LEAD',
+  'FINANCE',
+  'APPROVER',
+  'CONTRIBUTOR',
+] as const;
+
+/** Same mapping as business invite mint: finance/approver → ADMIN, else MEMBER. */
+export function membershipTypeForOperatingRole(operatingRole: string): 'ADMIN' | 'MEMBER' {
+  const role = operatingRole.toUpperCase();
+  return role === 'FINANCE' || role === 'APPROVER' ? 'ADMIN' : 'MEMBER';
+}
+
+export const updateCompanyMemberRoleSchema = z
+  .object({
+    operatingRole: z.enum(OPERATING_MEMBER_ROLES),
+  })
+  .strict();
+
+export type UpdateCompanyMemberRoleInput = z.infer<typeof updateCompanyMemberRoleSchema>;
+
+/**
+ * OWNER/ADMIN updates another ACTIVE member's operating role (and derived membership_type).
+ * Cannot retarget the company OWNER row — use ownership transfer for that.
+ */
+export async function updateCompanyMemberRole(
+  client: PoolClient,
+  ctx: RequestContext,
+  companyId: string,
+  membershipId: string,
+  body: UpdateCompanyMemberRoleInput
+): Promise<{
+  companyId: string;
+  membershipId: string;
+  userId: string;
+  membershipType: string;
+  operatingRole: string;
+  status: string;
+}> {
+  const actor = await assertActiveCompanyMember(client, ctx, companyId);
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'COMPANY_UPDATE',
+    resourceType: 'COMPANY',
+    companyId,
+  });
+  if (actor.membershipType !== 'OWNER' && actor.membershipType !== 'ADMIN') {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Only OWNER or ADMIN may change member roles.', 403);
+  }
+
+  const target = await client.query<{
+    company_membership_id: string;
+    user_id: string;
+    membership_type: string;
+    operating_role: string | null;
+    status: string;
+  }>(
+    `SELECT company_membership_id, user_id, membership_type, operating_role, status
+     FROM business.company_membership
+     WHERE company_id = $1 AND company_membership_id = $2
+     FOR UPDATE`,
+    [companyId, membershipId]
+  );
+  if (!target.rows[0] || target.rows[0].status !== 'ACTIVE') {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Active company member not found.', 404);
+  }
+  const row = target.rows[0];
+  if (row.membership_type === 'OWNER') {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Cannot change the owner role here. Transfer ownership instead.',
+      400
+    );
+  }
+
+  const operatingRole = body.operatingRole;
+  const membershipType = membershipTypeForOperatingRole(operatingRole);
+
+  await client.query(
+    `UPDATE business.company_membership
+     SET operating_role = $3,
+         membership_type = $4,
+         updated_at = now(),
+         version = version + 1
+     WHERE company_id = $1 AND company_membership_id = $2 AND status = 'ACTIVE'`,
+    [companyId, membershipId, operatingRole, membershipType]
+  );
+
+  const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {
+    eventName: 'CompanyMemberRoleUpdated',
+    domainCode: 'BUSINESS',
+    aggregateType: 'COMPANY',
+    aggregateId: companyId,
+    scopeType: 'COMPANY',
+    scopeId: companyId,
+    payload: {
+      companyId,
+      membershipId,
+      userId: row.user_id,
+      operatingRole,
+      membershipType,
+      previousOperatingRole: row.operating_role,
+      previousMembershipType: row.membership_type,
+    },
+  });
+  await insertAudit(client, ctx, 'COMPANY_MEMBER_ROLE_UPDATE', 'COMPANY_MEMBERSHIP', membershipId, domainEventId, {
+    companyId,
+    membershipId,
+    operatingRole,
+    membershipType,
+  });
+
+  return {
+    companyId,
+    membershipId,
+    userId: row.user_id,
+    membershipType,
+    operatingRole,
     status: 'ACTIVE',
   };
 }

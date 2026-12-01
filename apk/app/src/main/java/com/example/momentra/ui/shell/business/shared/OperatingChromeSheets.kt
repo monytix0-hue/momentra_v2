@@ -126,7 +126,9 @@ fun OperatingChromeSheets(
                 tab = tab,
                 model = model,
                 context = OperatingMasterContext(
-                    companyId = companyId,
+                    // Prefer the moment's projection company — shell `companyId` can be the
+                    // viewer's home company when invited into another firm's moment.
+                    companyId = model.companyId?.takeIf { it.isNotBlank() } ?: companyId,
                     momentId = OperatingChromeState.momentId,
                     onChanged = {
                         // Drop stale projection peek so Sale/Purchase LOV sees updated SKU prices.

@@ -28,7 +28,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.R
+import com.example.momentra.data.api.OperatingMasterBody
 import com.example.momentra.data.api.OperatingProjectionDto
+import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.shell.business.mto.MtoCaptureCopy
 import com.example.momentra.ui.shell.business.mto.MtoToastHost
 import com.example.momentra.ui.shell.business.mto.MtoToastKind
@@ -201,21 +203,41 @@ fun TradingQuickAddHub(
         }
 
         val createMaster: suspend (String, String, String?, String?) -> Unit = { kind, name, unit, conversion ->
-            onRecord(
-                TradingEventDraft(
-                    eventType = "UPDATE",
-                    title = name,
-                    amount = null,
-                    note = null,
-                    channelName = null,
-                    counterpartyName = null,
-                    paymentStatus = null,
-                    unit = unit,
-                    itemName = name,
-                    masterKind = kind,
-                    conversionToBase = conversion,
-                ),
+            // Prefer projection company so invitee LOV creates (SKU / godown / party) land on the moment firm.
+            val companyId = model.companyId?.takeIf { it.isNotBlank() }
+            val tableKinds = setOf(
+                "BUYER", "CUSTOMER", "SUPPLIER", "DEALER", "PRINCIPAL", "VENDOR",
+                "PRODUCT", "SKU", "WAREHOUSE", "LOCATION", "UOM", "CHANNEL",
             )
+            if (companyId != null && kind.uppercase() in tableKinds) {
+                val result = BusinessSliceRepository().createMaster(
+                    companyId,
+                    OperatingMasterBody(
+                        kind = kind.uppercase(),
+                        name = name,
+                        momentId = momentId ?: OperatingChromeState.momentId,
+                        unit = unit,
+                        conversionToBase = conversion,
+                    ),
+                )
+                if (result.isFailure) throw result.exceptionOrNull() ?: IllegalStateException("Could not create master")
+            } else {
+                onRecord(
+                    TradingEventDraft(
+                        eventType = "UPDATE",
+                        title = name,
+                        amount = null,
+                        note = null,
+                        channelName = null,
+                        counterpartyName = null,
+                        paymentStatus = null,
+                        unit = unit,
+                        itemName = name,
+                        masterKind = kind,
+                        conversionToBase = conversion,
+                    ),
+                )
+            }
         }
 
 

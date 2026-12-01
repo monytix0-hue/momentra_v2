@@ -241,6 +241,61 @@ func mergeProductLovCommercial(
     return merged
 }
 
+/// Merge live `listOperatingMasters` into BUYER/SUPPLIER LOVs so Principals / LOV creates appear before projection refresh.
+func mergePartyLovMasters(
+    options: [OperatingLovOption],
+    tableMasters: [OperatingMasterPayload],
+    pickerKind: String
+) -> [OperatingLovOption] {
+    let picker = pickerKind.uppercased()
+    let parties = tableMasters.filter {
+        OperatingLovKindMatch.masterMatches(pickerKind: picker, masterKind: $0.kind)
+    }
+    guard !parties.isEmpty else { return options }
+    var byId: [String: OperatingMasterPayload] = [:]
+    var byName: [String: OperatingMasterPayload] = [:]
+    for party in parties {
+        if !party.id.isEmpty { byId[party.id] = party }
+        let key = party.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if !key.isEmpty { byName[key] = party }
+    }
+    var merged = options.map { option -> OperatingLovOption in
+        let key = option.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard let table = byId[option.id] ?? byName[key] else { return option }
+        return OperatingLovOption(
+            id: table.id.isEmpty ? option.id : table.id,
+            name: option.name,
+            kind: option.kind,
+            subtitle: option.subtitle,
+            unit: option.unit,
+            detailAmount: option.detailAmount,
+            category: option.category
+        )
+    }
+    var seenIds = Set(merged.map(\.id).filter { !$0.isEmpty })
+    var seenNames = Set(
+        merged.map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+            .filter { !$0.isEmpty }
+    )
+    for party in parties {
+        let nameKey = party.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if party.id.isEmpty || nameKey.isEmpty { continue }
+        if seenIds.contains(party.id) || seenNames.contains(nameKey) { continue }
+        seenIds.insert(party.id)
+        seenNames.insert(nameKey)
+        merged.append(
+            OperatingLovOption(
+                id: party.id,
+                name: party.name,
+                kind: picker,
+                subtitle: party.kind.uppercased() == picker ? nil : party.kind,
+                category: "All"
+            )
+        )
+    }
+    return merged
+}
+
 /// Merge live `listOperatingMasters` into LOCATION LOV so a warehouse saved in Masters appears before projection refresh.
 func mergeLocationLovMasters(
     options: [OperatingLovOption],
@@ -452,8 +507,11 @@ struct SearchableOperatingLovSheet: View {
 
     private var productPicker: Bool { kind.uppercased() == "PRODUCT" }
     private var locationPicker: Bool { kind.uppercased() == "LOCATION" }
-    /// PRODUCT + LOCATION hydrate from live `listOperatingMasters` (masters save must not wait on projection).
-    private var liveMasterPicker: Bool { productPicker || locationPicker }
+    private var partyPicker: Bool {
+        ["BUYER", "CUSTOMER", "SUPPLIER"].contains(kind.uppercased())
+    }
+    /// PRODUCT + LOCATION + party hydrate from live `listOperatingMasters` (masters save must not wait on projection).
+    private var liveMasterPicker: Bool { productPicker || locationPicker || partyPicker }
     private var uomPicker: Bool { kind.uppercased() == "UOM" }
     private var needsUnit: Bool { productPicker || uomPicker }
 
@@ -604,6 +662,12 @@ struct SearchableOperatingLovSheet: View {
                 )
                 if productPicker {
                     mergedOptions = mergeProductLovCommercial(options: options, tableMasters: list.items)
+                } else if partyPicker {
+                    mergedOptions = mergePartyLovMasters(
+                        options: options,
+                        tableMasters: list.items,
+                        pickerKind: kind
+                    )
                 } else {
                     mergedOptions = mergeLocationLovMasters(options: options, tableMasters: list.items)
                 }
