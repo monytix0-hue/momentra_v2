@@ -117,6 +117,7 @@ export async function listCompanyMembers(
     membershipId: string;
     userId: string;
     membershipType: string;
+    operatingRole: string | null;
     status: string;
     displayName: string | null;
     /** True for the caller's own membership (setup owner card / "You"). */
@@ -128,10 +129,12 @@ export async function listCompanyMembers(
     company_membership_id: string;
     user_id: string;
     membership_type: string;
+    operating_role: string | null;
     status: string;
     display_name: string | null;
   }>(
-    `SELECT cm.company_membership_id, cm.user_id, cm.membership_type, cm.status, up.display_name
+    `SELECT cm.company_membership_id, cm.user_id, cm.membership_type, cm.operating_role,
+            cm.status, up.display_name
      FROM business.company_membership cm
      LEFT JOIN core.user_profile up ON up.user_id = cm.user_id
      WHERE cm.company_id = $1
@@ -144,6 +147,7 @@ export async function listCompanyMembers(
       membershipId: r.company_membership_id,
       userId: r.user_id,
       membershipType: r.membership_type,
+      operatingRole: r.operating_role,
       status: r.status,
       displayName: r.display_name,
       isSelf: r.user_id === ctx.userId,

@@ -20,6 +20,8 @@ export const mintCompanyInviteSchema = z
     companyId: z.string().uuid(),
     membershipType: z.enum(['ADMIN', 'MEMBER', 'CONTRACTOR', 'OBSERVER']).default('MEMBER'),
     operatingRole: z.enum(OPERATING_INVITE_ROLES).optional(),
+    /** Optional Business moment title from the shell; falls back to company display_name. */
+    title: z.string().trim().min(1).max(200).optional(),
   })
   .strict();
 
@@ -47,6 +49,8 @@ export interface RedeemCompanyInviteResult {
   membershipType: string;
   operatingRole?: string;
   alreadyMember: boolean;
+  /** Peer hosts to refresh (Activity / projections) — parity with group redeem. */
+  notifyUserIds?: string[];
 }
 
 const DISPLAY_ORIGIN = (
@@ -150,6 +154,10 @@ export async function mintCompanyInvite(
   }
 
   const code = await allocateCode(client);
+  const titleBase = (body.title?.trim() || company.rows[0].display_name).slice(0, 200);
+  const titleSnapshot = body.operatingRole
+    ? `${titleBase}${SNAPSHOT_ROLE}${body.operatingRole}`
+    : titleBase;
   const inserted = await client.query<{
     invite_id: string;
     invite_code: string;
@@ -168,9 +176,7 @@ export async function mintCompanyInvite(
       ctx.userId,
       body.companyId,
       body.membershipType,
-      body.operatingRole
-        ? `${company.rows[0].display_name}${SNAPSHOT_ROLE}${body.operatingRole}`
-        : company.rows[0].display_name,
+      titleSnapshot,
       body.operatingRole ?? null,
     ]
   );
@@ -308,6 +314,21 @@ export async function redeemCompanyInvite(
     [row.invite_id, ctx.userId, membershipId]
   );
 
+  const displayName = (
+    await client.query<{ display_name: string | null }>(
+      `SELECT display_name FROM core.user_profile WHERE user_id = $1`,
+      [ctx.userId]
+    )
+  ).rows[0]?.display_name;
+  const activityTitle = displayName ? `${displayName} joined` : 'Someone joined the business';
+
+  const peers = await client.query<{ user_id: string }>(
+    `SELECT user_id FROM business.company_membership
+     WHERE company_id = $1 AND status = 'ACTIVE' AND user_id <> $2`,
+    [row.company_id, ctx.userId]
+  );
+  const notifyUserIds = peers.rows.map((r) => r.user_id);
+
   await insertDomainEventAndOutbox(client, ctx, {
     eventName: 'CompanyInviteRedeemed',
     domainCode: 'BUSINESS',
@@ -336,6 +357,8 @@ export async function redeemCompanyInvite(
       userId: ctx.userId,
       membershipType: row.membership_type,
       viaInvite: true,
+      actorDisplayName: displayName ?? null,
+      targetUserIds: notifyUserIds,
     },
   });
   await insertAudit(client, ctx, 'COMPANY_MEMBER_ADD', 'COMPANY_MEMBERSHIP', membershipId, domainEventId, {
@@ -343,6 +366,24 @@ export async function redeemCompanyInvite(
     membershipId,
     membershipType: row.membership_type,
   });
+
+  const activityPayload = {
+    inviteCode: code,
+    companyId: row.company_id,
+    membershipId,
+    userId: ctx.userId,
+  };
+
+  for (const uid of notifyUserIds) {
+    await client.query(
+      `INSERT INTO projection.recent_activity (
+         user_id, source_event_id, domain_code, scope_type, scope_id,
+         activity_code, title, occurred_at, activity_payload, projection_version
+       ) VALUES ($1, $2, 'BUSINESS', 'COMPANY', $3::uuid, $4, $5, now(), $6::jsonb, 1)
+       ON CONFLICT (user_id, source_event_id) DO NOTHING`,
+      [uid, domainEventId, row.company_id, 'BUSINESS_MEMBER_JOINED', activityTitle, JSON.stringify(activityPayload)]
+    );
+  }
 
   return {
     inviteId: row.invite_id,
@@ -353,5 +394,6 @@ export async function redeemCompanyInvite(
     membershipType: row.membership_type,
     operatingRole: redeemRole ?? undefined,
     alreadyMember: false,
+    notifyUserIds,
   };
 }
