@@ -20,10 +20,14 @@ object PendingCompanyJoinInvite {
         }
     }
 
+    /** Read without clearing — sheet presentation must not burn the code on dismiss. */
+    fun peek(prefs: AppPreferences): String? =
+        (_code.value ?: prefs.getPendingCompanyJoinCode())?.takeIf { it.isNotBlank() }
+
     fun consume(prefs: AppPreferences): String? {
-        val next = _code.value ?: prefs.getPendingCompanyJoinCode()
+        val next = peek(prefs)
         _code.value = null
         prefs.clearPendingCompanyJoinCode()
-        return next?.takeIf { it.isNotBlank() }
+        return next
     }
 }

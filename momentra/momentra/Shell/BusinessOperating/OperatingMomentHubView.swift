@@ -1067,7 +1067,14 @@ struct OperatingMomentHubView: View {
                     groups: projection?.pulseMetrics ?? [],
                     palette: palette,
                     onViewAllAttention: onViewAllAttention,
-                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
+                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) },
+                    projection: projection,
+                    onEditActivity: { id in
+                        if let row = projection?.activity?.first(where: { $0.id == id })
+                            ?? projection?.openActivities?.first(where: { $0.id == id }) {
+                            handleActivityEdit(row)
+                        }
+                    }
                 )
             } else if isClient {
                 ClientMarketingPulseGroups(

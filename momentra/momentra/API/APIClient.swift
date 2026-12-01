@@ -76,6 +76,10 @@ struct OperatingActivityPayload: Decodable, Identifiable {
     let parentEventId: String?
     let status: String?
     var activityType: String? = nil
+    var lifecycleStage: String? = nil
+    var activityScope: String? = nil
+    var channelFamily: String? = nil
+    var channelId: String? = nil
     var ownerName: String? = nil
     let orderSide: String?
     let estimatedAmount: String?
@@ -506,6 +510,25 @@ struct OperatingProjectionPayload: Decodable {
     var consumerService: ConsumerP1ProjectionPayload? = nil
 }
 
+struct MarketingStageReadinessPayload: Decodable {
+    let stage: String?
+    let label: String?
+    let eligible: Int?
+    let done: Int?
+    let started: Int?
+    let blocked: Int?
+    let overdue: Int?
+    let status: String?
+    let legacy: Int?
+}
+
+struct MarketingFamilyRollupPayload: Decodable {
+    let family: String?
+    let label: String?
+    let activities: Int?
+    let spend: String?
+}
+
 struct MarketingInsightPayload: Decodable {
     let cpl: String?
     let pacing: String?
@@ -523,6 +546,8 @@ struct MarketingInsightPayload: Decodable {
     let orderAchievement: String?
     let salesAchievement: String?
     let roas: String?
+    var stageReadiness: [MarketingStageReadinessPayload]? = nil
+    var familyRollups: [MarketingFamilyRollupPayload]? = nil
 }
 
 struct GstPositionSourcePayload: Decodable, Identifiable {
@@ -890,6 +915,13 @@ struct OperatingContractInput: Encodable {
     var severity: String? = nil
     var assigneeName: String? = nil
     var activityType: String? = nil
+    var lifecycleStage: String? = nil
+    var activityScope: String? = nil
+    var channelId: String? = nil
+    var channelFamily: String? = nil
+    var platformMethod: String? = nil
+    var templateKey: String? = nil
+    var templateVersion: String? = nil
     var milestone: String? = nil
     var ownerName: String? = nil
     var percentComplete: Double? = nil

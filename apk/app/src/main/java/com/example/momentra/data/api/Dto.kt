@@ -1323,6 +1323,10 @@ data class OperatingActivityDto(
     val parentEventId: String? = null,
     val status: String? = null,
     val activityType: String? = null,
+    val lifecycleStage: String? = null,
+    val activityScope: String? = null,
+    val channelFamily: String? = null,
+    val channelId: String? = null,
     val ownerName: String? = null,
     val orderSide: String? = null,
     val estimatedAmount: String? = null,
@@ -1989,6 +1993,13 @@ data class OperatingContractBody(
     val severity: String? = null,
     val assigneeName: String? = null,
     val activityType: String? = null,
+    val lifecycleStage: String? = null,
+    val activityScope: String? = null,
+    val channelId: String? = null,
+    val channelFamily: String? = null,
+    val platformMethod: String? = null,
+    val templateKey: String? = null,
+    val templateVersion: String? = null,
     val milestone: String? = null,
     val ownerName: String? = null,
     val percentComplete: Double? = null,
@@ -2094,6 +2105,25 @@ data class RecordOperatingEventBody(
     val expectedVersion: Int? = null,
 )
 
+data class MarketingStageReadinessDto(
+    val stage: String? = null,
+    val label: String? = null,
+    val eligible: Int? = null,
+    val done: Int? = null,
+    val started: Int? = null,
+    val blocked: Int? = null,
+    val overdue: Int? = null,
+    val status: String? = null,
+    val legacy: Int? = null,
+)
+
+data class MarketingFamilyRollupDto(
+    val family: String? = null,
+    val label: String? = null,
+    val activities: Int? = null,
+    val spend: String? = null,
+)
+
 data class MarketingInsightDto(
     val cpl: String? = null,
     val pacing: String? = null,
@@ -2111,6 +2141,8 @@ data class MarketingInsightDto(
     val orderAchievement: String? = null,
     val salesAchievement: String? = null,
     val roas: String? = null,
+    val stageReadiness: List<MarketingStageReadinessDto>? = null,
+    val familyRollups: List<MarketingFamilyRollupDto>? = null,
 )
 
 data class RecordOperatingEventResultDto(

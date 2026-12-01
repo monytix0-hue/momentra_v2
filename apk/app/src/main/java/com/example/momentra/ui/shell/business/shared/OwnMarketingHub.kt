@@ -51,6 +51,7 @@ import com.example.momentra.data.api.OperatingPulseMetricGroupDto
 import com.example.momentra.data.api.OperatingQuickAddHubTileDto
 import com.example.momentra.data.api.OperatingWidgetDto
 import com.example.momentra.ui.shell.business.marketing.MarketingClientModes
+import com.example.momentra.ui.shell.business.marketing.MarketingTaxonomy
 import com.example.momentra.ui.theme.PlusJakartaSans
 import com.example.momentra.ui.theme.generated.BusinessTokens
 import kotlinx.coroutines.delay
@@ -610,16 +611,36 @@ fun OwnMarketingPulseGroups(
     palette: HubPalette,
     onViewAllAttention: () -> Unit,
     onViewAllWidget: ((String) -> Unit)? = null,
+    projection: OperatingProjectionDto? = null,
+    onEditActivity: ((String) -> Unit)? = null,
 ) {
+    val activityRows = remember(projection?.activity) {
+        projection?.activity
+            ?.filter { it.eventType.equals("ACTIVITY", ignoreCase = true) }
+            ?.take(5)
+            ?.map { row ->
+                val stage = row.lifecycleStage?.let { MarketingTaxonomy.stageLabel(it) }
+                val family = row.channelFamily?.let { MarketingTaxonomy.familyLabel(it) }
+                val scope = row.activityScope?.let {
+                    if (MarketingTaxonomy.scopeCode(it) == "CHANNEL") "Channel" else "Campaign"
+                }
+                val sub = listOfNotNull(stage, scope, family, row.channelName).filter { it.isNotBlank() }.joinToString(" · ")
+                val title = if (sub.isBlank()) row.title else "${row.title} · $sub"
+                Triple(title, row.badge ?: row.status ?: "Open", row.id)
+            }
+            .orEmpty()
+    }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         groups.forEach { group ->
             val widgetId = OWN_VIEW_ALL.widgetForPulseGroup(group.code)
+            val isActivity = group.code.equals("ACTIVITY", ignoreCase = true)
             OwnSectionCard(
                 displayCode = OwnMarketingHub.pulseGroupDisplayCode(group.code, group.displayCode),
                 title = ownPulseGroupTitle(group.code),
                 metrics = group.metrics.map { m ->
                     (m.label.ifBlank { m.key }) to m.value
                 },
+                editableRows = if (isActivity) activityRows else emptyList(),
                 why = group.why,
                 palette = palette,
                 onViewAll = when {
@@ -629,6 +650,7 @@ fun OwnMarketingPulseGroups(
                     group.code.equals("ATTENTION", ignoreCase = true) -> onViewAllAttention
                     else -> null
                 },
+                onEditActivity = onEditActivity,
             )
         }
     }
@@ -707,10 +729,12 @@ private fun OwnSectionCard(
     detail: String? = null,
     metrics: List<Pair<String, String>> = emptyList(),
     rows: List<Pair<String, String>> = emptyList(),
+    editableRows: List<Triple<String, String, String?>> = emptyList(),
     why: String? = null,
     palette: HubPalette,
     onViewAll: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
+    onEditActivity: ((String) -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier
@@ -809,6 +833,36 @@ private fun OwnSectionCard(
                     modifier = Modifier.weight(1f),
                 )
                 Text(badge, color = palette.accent, fontSize = 11.sp, fontFamily = PlusJakartaSans)
+            }
+        }
+        editableRows.forEach { (rowTitle, badge, activityId) ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(BusinessTokens.Colors.MARKETING_OWNInset)
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    rowTitle,
+                    color = palette.text,
+                    fontSize = 13.sp,
+                    fontFamily = PlusJakartaSans,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(badge, color = palette.accent, fontSize = 11.sp, fontFamily = PlusJakartaSans)
+                if (activityId != null && onEditActivity != null) {
+                    Text(
+                        "Edit",
+                        color = BusinessTokens.Colors.MARKETING_OWNAccentSoftLink,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = PlusJakartaSans,
+                        modifier = Modifier.clickable { onEditActivity(activityId) },
+                    )
+                }
             }
         }
         why?.takeIf { it.isNotBlank() }?.let {

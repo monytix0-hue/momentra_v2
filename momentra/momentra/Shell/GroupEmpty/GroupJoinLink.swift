@@ -111,10 +111,16 @@ final class JoinCompanyInviteStore: ObservableObject {
         UserDefaults.standard.set(code, forKey: Self.prefsKey)
     }
 
-    func consume() -> String? {
+    /// Read without clearing — sheet presentation must not burn the code on dismiss.
+    func peek() -> String? {
         let code = pendingCode ?? UserDefaults.standard.string(forKey: Self.prefsKey)
+        return code?.isEmpty == false ? code : nil
+    }
+
+    func consume() -> String? {
+        let code = peek()
         pendingCode = nil
         UserDefaults.standard.removeObject(forKey: Self.prefsKey)
-        return code?.isEmpty == false ? code : nil
+        return code
     }
 }

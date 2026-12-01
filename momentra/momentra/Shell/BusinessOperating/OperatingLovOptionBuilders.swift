@@ -413,7 +413,12 @@ func buildMarketingClientLovOptions(kind: String, projection: OperatingProjectio
         }
     case OperatingLovKind.openActivities:
         rows = openActivitySource.filter { $0.eventType.uppercased() == "ACTIVITY" && !closed($0.status) }.map {
-            let typeLabel = $0.activityType?
+            let stage = $0.lifecycleStage.map { MarketingTaxonomy.stageLabel($0) }
+            let scope = $0.activityScope.map {
+                MarketingTaxonomy.scopeCode($0) == "CHANNEL" ? "Channel" : "Campaign"
+            }
+            let family = $0.channelFamily.map { MarketingTaxonomy.familyLabel($0) }
+            let action = $0.activityType?
                 .replacingOccurrences(of: "_", with: " ")
                 .lowercased()
                 .split(separator: " ")
@@ -421,7 +426,14 @@ func buildMarketingClientLovOptions(kind: String, projection: OperatingProjectio
                 .joined(separator: " ")
             return OperatingLovOption(
                 id: $0.id, name: $0.title, kind: k,
-                subtitle: joined([typeLabel, $0.channelName, $0.status?.replacingOccurrences(of: "_", with: " ").lowercased()])
+                subtitle: joined([
+                    stage,
+                    scope,
+                    family,
+                    $0.channelName,
+                    action,
+                    $0.status?.replacingOccurrences(of: "_", with: " ").lowercased(),
+                ])
             )
         }
     case OperatingLovKind.teamMember:

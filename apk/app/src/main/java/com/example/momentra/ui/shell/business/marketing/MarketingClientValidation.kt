@@ -87,7 +87,13 @@ object MarketingClientValidation {
         }
         when (v.mode) {
             MarketingClientModes.ACTIVITY -> {
-                if (blank(v.activityType)) e["activityType"] = "Choose an activity type."
+                if (blank(v.lifecycleStage)) e["lifecycleStage"] = "Choose a lifecycle stage."
+                if (blank(v.activityScope)) e["activityScope"] = "Choose campaign or channel scope."
+                if (MarketingTaxonomy.scopeCode(v.activityScope) == "CHANNEL") {
+                    if (blank(v.channelFamily)) e["channelFamily"] = "Choose a channel family."
+                    if (blank(v.channel)) e["channel"] = "Pick a configured channel for channel-scoped work."
+                }
+                if (blank(v.activityType)) e["activityType"] = "Choose an operational action."
                 if (blank(v.dueDate)) e["dueDate"] = "Due date is required."
             }
             MarketingClientModes.PROGRESS -> {

@@ -1033,13 +1033,31 @@ class AppShellViewModel(
                 val companies = meRepository.listCompanies().getOrElse { emptyList() }
                 val matched = companies.firstOrNull { it.companyId == dto.companyId }
                     ?: CompanySummary(companyId = dto.companyId, displayName = "Company")
+                val merged = listOf(matched) + companies.filter { it.companyId != matched.companyId }
                 _state.update {
                     it.copy(
                         selectedContext = AppContext.BUSINESS,
-                        companies = if (companies.isEmpty()) listOf(matched) else companies,
+                        companies = merged,
+                        bottomDestination = BottomDestination.PULSE,
+                        selectedMomentByContext = it.selectedMomentByContext,
                     )
                 }
-                onCompanyCreated(matched)
+                // Membership is live; bootstrap may lag — retry until company moments appear.
+                var appeared = false
+                for (attempt in 0 until 4) {
+                    meRepository.getBootstrap().onSuccess { boot ->
+                        bootstrap = boot
+                        if (boot.businessMoments.any { it.companyId == dto.companyId }) {
+                            appeared = true
+                        }
+                        applyBootstrapInventory(boot, networkRefresh = true)
+                    }
+                    if (appeared) break
+                    delay(350L * (attempt + 1))
+                }
+                // Scopes moments to company and picks an active moment when inventory has one.
+                selectCompany(matched)
+                refreshVisibleBusinessTab(forcePrefetch = true)
             }
             onResult(result)
         }

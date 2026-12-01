@@ -154,8 +154,13 @@ struct MarketingClientFormValues: Equatable {
     var title: String = ""
     var amount: String = ""
     var note: String = ""
-    // QA-01
-    var activityType: String = MarketingClientQuickAddCopy.activityTypes[0]
+    // QA-01 (v6 lifecycle)
+    var lifecycleStage: String = MarketingTaxonomy.lifecycleStages[0]
+    var activityScope: String = MarketingTaxonomy.activityScopes[0]
+    var channelFamily: String = ""
+    var suggestionName: String = ""
+    /// Operational action (Creative/Publish/…) — independent of lifecycle stage.
+    var activityType: String = MarketingTaxonomy.operationalActions[0]
     var milestone: String = ""
     var dueDate: String = ""
     var ownerName: String = ""
@@ -390,8 +395,11 @@ enum MarketingClientDrafts {
         )
         switch v.mode {
         case MarketingClientModes.activity:
+            let scope = MarketingTaxonomy.scopeCode(v.activityScope)
+            let channelName = scope == "CHANNEL" ? blank(v.channel) : nil
             var d = base
-            d.title = blank(v.title) ?? "\(v.activityType) activity"
+            d.title = blank(v.title) ?? blank(v.suggestionName) ?? "\(v.lifecycleStage) activity"
+            d.channelName = channelName
             d.occurredAt = day(v.plannedStart)
             d.dueAt = day(v.dueDate)
             d.activityStatus = "OPEN"
@@ -402,6 +410,9 @@ enum MarketingClientDrafts {
                 note,
             ])
             var c = OperatingContractInput()
+            c.lifecycleStage = MarketingTaxonomy.stageCode(v.lifecycleStage)
+            c.activityScope = scope
+            c.channelFamily = scope == "CHANNEL" ? MarketingTaxonomy.familyCode(v.channelFamily) : nil
             c.activityType = v.activityType.uppercased()
             c.milestone = blank(v.milestone)
             c.ownerName = blank(v.ownerName)

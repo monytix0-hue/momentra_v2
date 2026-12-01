@@ -937,7 +937,7 @@ final class AppShellModel: ObservableObject {
         return result
     }
 
-    /// Redeem company invite then select the joined company in Business.
+    /// Redeem company invite then land on Business with that company's moment (group-join parity).
     @discardableResult
     func redeemCompanyInviteCode(_ code: String, using createModel: MomentCreateModel) async -> Bool {
         guard let result = await createModel.redeemCompanyInvite(code: code) else { return false }
@@ -945,13 +945,38 @@ final class AppShellModel: ObservableObject {
         if selectedContext != .business {
             selectContext(.business)
         }
-        let companies = await createModel.listCompanies()
-        self.companies = companies
-        if let company = companies.first(where: { $0.companyId == result.companyId }) {
-            onCompanyCreated(company)
+        let listed = await createModel.listCompanies()
+        let company = listed.first(where: { $0.companyId == result.companyId })
+            ?? CompanySummary(companyId: result.companyId, displayName: "Company")
+        if companies.contains(where: { $0.companyId == company.companyId }) {
+            companies = [company] + companies.filter { $0.companyId != company.companyId }
         } else {
-            onCompanyCreated(CompanySummary(companyId: result.companyId, displayName: "Company"))
+            companies = [company] + listed.filter { $0.companyId != company.companyId }
         }
+
+        // Membership is live; bootstrap may lag — retry until company moments appear.
+        var appeared = false
+        for attempt in 0..<4 {
+            do {
+                let boot = try await gateway.getBootstrap()
+                bootstrap = boot
+                if boot.businessMoments.contains(where: { $0.companyId == result.companyId }) {
+                    appeared = true
+                }
+                applyBootstrapInventory(boot, networkRefresh: true)
+            } catch {
+                break
+            }
+            if appeared { break }
+            try? await Task.sleep(nanoseconds: UInt64(350_000_000 * (attempt + 1)))
+        }
+
+        bottomDestination = .pulse
+        lastNonCreateDestination = .pulse
+        tabByContext[.business] = .pulse
+        // Scopes moments to company and picks an active moment when inventory has one.
+        selectCompany(company)
+        refreshVisibleBusinessTab(forcePrefetch: true)
         return true
     }
 

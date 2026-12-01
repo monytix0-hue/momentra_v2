@@ -124,7 +124,7 @@ struct AppShellView: View {
         if let pending = JoinInviteStore.shared.consume() {
             pendingGroupJoin = PendingGroupJoin(id: pending)
         }
-        if let companyCode = JoinCompanyInviteStore.shared.consume() {
+        if let companyCode = JoinCompanyInviteStore.shared.peek() {
             pendingCompanyJoin = PendingCompanyJoin(id: companyCode)
         }
         handlePendingPushDeepLink()
@@ -142,7 +142,7 @@ struct AppShellView: View {
     private func handleCompanyPendingCode(_ code: String?) {
         guard let code, !code.isEmpty else { return }
         guard pendingCompanyJoin == nil else { return }
-        if let pending = JoinCompanyInviteStore.shared.consume() {
+        if let pending = JoinCompanyInviteStore.shared.peek() {
             pendingCompanyJoin = PendingCompanyJoin(id: pending)
         }
     }
@@ -158,6 +158,9 @@ struct AppShellView: View {
         Task { await inboxBadge.refresh() }
         if model.selectedContext == .group {
             model.refreshVisibleGroupTab()
+        }
+        if pendingCompanyJoin == nil, let companyCode = JoinCompanyInviteStore.shared.peek() {
+            pendingCompanyJoin = PendingCompanyJoin(id: companyCode)
         }
     }
 
@@ -533,6 +536,7 @@ struct AppShellView: View {
                             userInfo: [NSLocalizedDescriptionKey: "Invite not found or no longer valid."]
                         )
                     }
+                    _ = JoinCompanyInviteStore.shared.consume()
                     pendingCompanyJoin = nil
                     joinFeedbackMessage = "Joined business"
                 }

@@ -62,6 +62,7 @@ import {
   parseMarketingFacts,
   validateMarketingWrite,
   marketingFieldErrors,
+  normalizeMarketingActivityContract,
   normalizeMarketingPaymentState,
   nextMarketingInvoiceNumber,
   prepareMarketingSpend,
@@ -300,6 +301,13 @@ export const recordOperatingEventSchema = z
         severity: z.enum(MARKETING_SEVERITIES).nullish(),
         assigneeName: z.string().max(160).nullish(),
         activityType: z.string().max(80).nullish(),
+        lifecycleStage: z.string().max(40).nullish(),
+        activityScope: z.enum(['CAMPAIGN', 'CHANNEL', 'CAMPAIGN_LEVEL', 'CHANNEL_SPECIFIC']).nullish(),
+        channelId: z.string().max(120).nullish(),
+        channelFamily: z.string().max(40).nullish(),
+        platformMethod: z.string().max(40).nullish(),
+        templateKey: z.string().max(80).nullish(),
+        templateVersion: z.string().max(40).nullish(),
         milestone: z.string().max(160).nullish(),
         ownerName: z.string().max(160).nullish(),
         percentComplete: z.number().min(0).max(100).nullish(),
@@ -1306,7 +1314,11 @@ export async function recordOperatingEvent(
     if (isMarketingSubtype(prefs.subtype)) {
       const postedType = def.code === 'INVOICE' && body.eventType.toUpperCase() === 'SALE' ? 'INVOICE' : def.code;
       if (postedType === 'INVOICE' && !body.counterpartyName) body.counterpartyName = prefs.partyName;
-      marketingContract = pickMarketingContract(body.contract);
+      marketingContract = normalizeMarketingActivityContract({
+        eventType: postedType,
+        channelName: body.channelName,
+        contract: pickMarketingContract(body.contract),
+      });
       if (def.code === 'SPEND' || def.code === 'VENDOR_COST') {
         const spend = prepareMarketingSpend({
           eventType: def.code,
@@ -1873,6 +1885,14 @@ const MARKETING_CONTRACT_KEYS = [
   'severity',
   'assigneeName',
   'activityType',
+  'lifecycleStage',
+  'activityScope',
+  'channelId',
+  'channelFamily',
+  'platformMethod',
+  'templateKey',
+  'templateVersion',
+  'legacyUnclassified',
   'milestone',
   'ownerName',
   'percentComplete',
@@ -1911,6 +1931,10 @@ export function marketingContractPayload(contract: MarketingClientContract): Rec
   for (const key of MARKETING_CONTRACT_KEYS) {
     const value = (contract as Record<string, unknown>)[key];
     if (value === undefined || value === null || value === '') continue;
+    if (typeof value === 'boolean') {
+      out[key] = value;
+      continue;
+    }
     out[key] = (key === 'invoiceDate' || key === 'asOf' || key === 'decideBy') && typeof value === 'string' ? value.slice(0, 10) : value;
   }
   return out;
@@ -2481,9 +2505,13 @@ export async function reviseOperatingEvent(
     payload.contract = checked.contract;
   } else if (!voiding && isMarketingSubtype(prefs.subtype)) {
     const siblings = existing.filter((row) => row.operatingEventId !== eventId);
-    const marketingContract = pickMarketingContract(
-      mergeOperatingContract(current.contract, body.contract) as RecordOperatingEventInput['contract']
-    );
+    const marketingContract = normalizeMarketingActivityContract({
+      eventType: current.eventType,
+      channelName: body.channelName ?? current.channelName,
+      contract: pickMarketingContract(
+        mergeOperatingContract(current.contract, body.contract) as RecordOperatingEventInput['contract']
+      ),
+    });
     const mf = current.marketing ?? parseMarketingFacts({ contract: current.contract ?? {} }, null);
     const checked = validateMarketingWrite(
       {

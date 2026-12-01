@@ -476,15 +476,15 @@ private fun ChannelTeamForm(
 ) {
     var type by remember { mutableStateOf("Channel") }
     var name by remember { mutableStateOf("") }
-    var group by remember { mutableStateOf("Paid") }
+    var group by remember { mutableStateOf(MarketingTaxonomy.CHANNEL_FAMILIES.first()) }
     var platform by remember { mutableStateOf("") }
     var metric by remember { mutableStateOf("LEADS") }
     var nameError by remember { mutableStateOf<String?>(null) }
     MkSection(if (type == "Channel") "New channel" else "New team member", theme)
     MkChips(MarketingMasterCopy.TEAM_TYPES, type, theme) { type = it }
-    MkField("Name (M)", name, if (type == "Channel") "Paid social" else "Priya Shah", theme, nameError) { name = it; nameError = null }
+    MkField("Name (M)", name, if (type == "Channel") "Instagram Reels · Brand" else "Priya Shah", theme, nameError) { name = it; nameError = null }
     if (type == "Channel") {
-        MkLabel("Channel group", theme)
+        MkLabel("Channel family", theme)
         MkChips(MarketingMasterCopy.CHANNEL_GROUPS, group, theme) { group = it }
         MkField("Platform", platform, "Meta · Google · LinkedIn", theme) { platform = it }
         MkLabel("Primary metric", theme)
