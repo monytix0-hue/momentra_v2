@@ -17,6 +17,8 @@ fun buildOperatingLovOptions(
     productMrp: String? = null,
     onHandQty: String? = null,
     currencySymbol: String = "₹",
+    returnDirection: String = "",
+    deliveryDirection: String = "",
 ): List<OperatingLovOption> {
     val picker = kind.uppercase()
     return when (picker) {
@@ -25,8 +27,8 @@ fun buildOperatingLovOptions(
         OperatingLovKind.OBLIGATION -> obligationLovOptionsForMode(mode, model)
         OperatingLovKind.OPEN_ORDERS, OperatingLovKind.SALES_ORDER, OperatingLovKind.PURCHASE_ORDER ->
             openOrderRows(model, picker)
-        OperatingLovKind.PENDING_DELIVERIES -> pendingDeliveryRows(model)
-        OperatingLovKind.RETURNABLE -> returnableRows(model)
+        OperatingLovKind.PENDING_DELIVERIES -> pendingDeliveryRows(model, deliveryDirection)
+        OperatingLovKind.RETURNABLE -> returnableRows(model, returnDirection)
         OperatingLovKind.PENDING_REQUESTS -> pendingRequestRows(model)
         OperatingLovKind.LINKED_SOURCE -> linkedSourceRows(model)
         OperatingLovKind.PAYMENT_METHOD -> OperatingLovSeeds.paymentMethods
@@ -38,6 +40,7 @@ fun buildOperatingLovOptions(
         OperatingLovKind.NOTE -> OperatingLovSeeds.notes
         OperatingLovKind.EXPENSE_TYPE, OperatingLovKind.EXPENSE_CATEGORY ->
             expenseTypeRows(model.masters.orEmpty()) + OperatingLovSeeds.expenseTypes
+        OperatingLovKind.EXPENSE_PAYEE -> expensePayeeRows(model)
         OperatingLovKind.AMOUNT_NOW, OperatingLovKind.DOCUMENT_AMOUNT ->
             OperatingLovSeeds.amountPresets(picker, openAmount, currencySymbol)
         OperatingLovKind.LINE_QTY -> OperatingLovSeeds.lineQtys
@@ -117,6 +120,34 @@ fun masterBackedLovOptions(
     return fromMasters + local.filter { it.kind.equals(picker, true) } + seeds
 }
 
+internal fun expensePayeeRows(model: OperatingProjectionDto): List<OperatingLovOption> {
+    val spendIds = model.activity
+        .filter { it.eventType.equals("SPEND", ignoreCase = true) }
+        .map { it.id }
+        .toSet()
+    val names = mutableListOf<String>()
+    for (row in model.activity) {
+        if (!row.eventType.equals("SPEND", ignoreCase = true)) continue
+        if (row.approvalStatus.equals("REJECTED", ignoreCase = true)) continue
+        val name = row.counterpartyName?.trim().orEmpty()
+        if (name.isNotEmpty()) names.add(name)
+    }
+    for (row in model.paymentReadiness) {
+        if (row.id !in spendIds) continue
+        val name = row.counterpartyName?.trim().orEmpty()
+        if (name.isNotEmpty()) names.add(name)
+    }
+    return names.distinctBy { it.lowercase() }.map { name ->
+        OperatingLovOption(
+            id = "expense-payee-${name.lowercase()}",
+            name = name,
+            kind = OperatingLovKind.EXPENSE_PAYEE,
+            subtitle = "From a past expense",
+            category = "All",
+        )
+    }
+}
+
 private fun obligationRows(model: OperatingProjectionDto, receivable: Boolean): List<OperatingLovOption> =
     model.paymentReadiness.mapNotNull { row ->
         val wanted = if (receivable) row.relevance == "RECEIVABLE" else {
@@ -163,13 +194,17 @@ private fun obligationLovOptionsForMode(mode: String, model: OperatingProjection
         )
     }
 
+internal fun openOrderMatchesPicker(rowOrderSide: String?, pickerKind: String): Boolean =
+    when (pickerKind.uppercase()) {
+        OperatingLovKind.PURCHASE_ORDER -> rowOrderSide == "PURCHASE"
+        else -> rowOrderSide != "PURCHASE"
+    }
+
 private fun openOrderRows(model: OperatingProjectionDto, side: String): List<OperatingLovOption> {
-    val purchaseSide = side == OperatingLovKind.PURCHASE_ORDER
     return model.activity.mapNotNull { row ->
         if (row.eventType != "ORDER") return@mapNotNull null
         if (row.status == "COMPLETED" || row.status == "CANCELLED") return@mapNotNull null
-        if (purchaseSide && row.orderSide != "PURCHASE") return@mapNotNull null
-        if (!purchaseSide && side != OperatingLovKind.OPEN_ORDERS && row.orderSide == "PURCHASE") return@mapNotNull null
+        if (!openOrderMatchesPicker(row.orderSide, side)) return@mapNotNull null
         val subtitle = listOfNotNull(
             row.counterpartyName?.takeIf { it.isNotBlank() },
             row.status?.takeIf { it.isNotBlank() } ?: "Open",
@@ -186,15 +221,20 @@ private fun openOrderRows(model: OperatingProjectionDto, side: String): List<Ope
     }
 }
 
-private fun pendingDeliveryRows(model: OperatingProjectionDto): List<OperatingLovOption> =
+private fun pendingDeliveryRows(model: OperatingProjectionDto, deliveryDirection: String = ""): List<OperatingLovOption> =
     model.activity.mapNotNull { row ->
         val type = row.eventType.uppercase()
-        if (type !in setOf("SALE", "PURCHASE", "SHIPMENT", "DELIVERY", "ORDER")) return@mapNotNull null
+        if (type !in setOf("SALE", "PURCHASE")) return@mapNotNull null
+        val incoming = deliveryDirection.contains("Incoming", ignoreCase = true)
+        val outgoing = deliveryDirection.contains("Outgoing", ignoreCase = true)
+        if (incoming && type != "PURCHASE") return@mapNotNull null
+        if (outgoing && type != "SALE") return@mapNotNull null
         if (row.status.equals("COMPLETED", true) || row.status.equals("CANCELLED", true)) return@mapNotNull null
-        val outgoing = type in setOf("SALE", "SHIPMENT", "DELIVERY") || row.orderSide != "PURCHASE"
+        if (row.orderStatus.equals("CANCELLED", true)) return@mapNotNull null
+        val isOutgoing = type == "SALE"
         val qty = row.quantity?.takeIf { it.isNotBlank() }
         val subtitle = listOfNotNull(
-            if (outgoing) "Outgoing" else "Incoming",
+            if (isOutgoing) "Outgoing" else "Incoming",
             qty?.let { "$it pending" },
             row.counterpartyName?.takeIf { it.isNotBlank() },
         ).joinToString(" · ")
@@ -208,11 +248,21 @@ private fun pendingDeliveryRows(model: OperatingProjectionDto): List<OperatingLo
         )
     }
 
-private fun returnableRows(model: OperatingProjectionDto): List<OperatingLovOption> =
-    model.activity.mapNotNull { row ->
+private fun returnableRows(
+    model: OperatingProjectionDto,
+    returnDirection: String = "",
+): List<OperatingLovOption> {
+    val directed = returnDirection.isNotBlank()
+    val customerReturn = TradingReturnableSources.isCustomerReturn(returnDirection)
+    return model.activity.mapNotNull { row ->
+        if (directed) {
+            if (!TradingReturnableSources.isEligible(row, customerReturn)) return@mapNotNull null
+        } else {
+            val type = row.eventType.uppercase()
+            if (type !in setOf("SALE", "PURCHASE")) return@mapNotNull null
+            if (row.status.equals("CANCELLED", true)) return@mapNotNull null
+        }
         val type = row.eventType.uppercase()
-        if (type !in setOf("SALE", "PURCHASE")) return@mapNotNull null
-        if (row.status.equals("CANCELLED", true)) return@mapNotNull null
         val subtitle = listOfNotNull(
             row.counterpartyName?.takeIf { it.isNotBlank() },
             row.quantity?.takeIf { it.isNotBlank() }?.let { "$it returnable" },
@@ -223,10 +273,11 @@ private fun returnableRows(model: OperatingProjectionDto): List<OperatingLovOpti
             name = row.title,
             kind = OperatingLovKind.RETURNABLE,
             subtitle = subtitle.ifBlank { null },
-            detailAmount = row.amount,
+            detailAmount = row.estimatedAmount ?: row.amount,
             category = "All",
         )
     }
+}
 
 private fun pendingRequestRows(model: OperatingProjectionDto): List<OperatingLovOption> {
     val fromAttention = model.attention.filter { it.kind.equals("APPROVAL", true) }.map { item ->
@@ -353,11 +404,18 @@ fun buildMarketingClientLovOptions(kind: String, model: OperatingProjectionDto):
         OperatingLovKind.OPEN_ACTIVITIES -> model.activity.filter {
             it.eventType.equals("ACTIVITY", true) && !closed(it.status)
         }.map {
+            val typeLabel = it.activityType
+                ?.replace('_', ' ')
+                ?.lowercase()
+                ?.split(' ')
+                ?.joinToString(" ") { w -> w.replaceFirstChar { c -> c.titlecase() } }
             OperatingLovOption(
                 id = it.id,
                 name = it.title,
                 kind = k,
-                subtitle = listOfNotNull(it.channelName, it.status?.replace('_', ' ')?.lowercase()).joinToString(" · ").ifBlank { null },
+                subtitle = listOfNotNull(typeLabel, it.channelName, it.status?.replace('_', ' ')?.lowercase())
+                    .joinToString(" · ")
+                    .ifBlank { null },
             )
         }
         OperatingLovKind.TEAM_MEMBER -> (model.participants + mastersOf("STAFF").map { it.name })

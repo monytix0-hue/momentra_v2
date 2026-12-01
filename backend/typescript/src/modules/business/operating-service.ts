@@ -53,17 +53,19 @@ import {
 import { PAYMENT_METHODS, STOCK_REASONS } from './operating-retail-contract';
 import { listMastersForCompany, resolveMasterRefs } from './operating-masters';
 import { uomDimension } from './operating-trading-lov';
+import { type GstPostingContract } from './operating-gst';
 import { gstStateCodeOf } from './operating-gst-states';
 import { buildGstrSummary, type GstrSummary } from './operating-gstr';
 import {
   isMarketingSubtype,
-  marketingTaxSnapshot,
   observationDelta,
   parseMarketingFacts,
   validateMarketingWrite,
   marketingFieldErrors,
   normalizeMarketingPaymentState,
   nextMarketingInvoiceNumber,
+  prepareMarketingSpend,
+  priceMarketingClientInvoice,
   MARKETING_UTILITIES,
   marketingClientOnlyCheck,
   MARKETING_DECISION_ACTIONS,
@@ -71,6 +73,7 @@ import {
   MARKETING_SEVERITIES,
   MARKETING_UPDATE_TYPES,
   type MarketingClientContract,
+  type MarketingWrite,
 } from './operating-marketing';
 import {
   isManufacturingSubtype,
@@ -1289,6 +1292,7 @@ export async function recordOperatingEvent(
       amount,
       quantity: body.quantity ?? null,
       allowUnlinked: !openParent,
+      events: existing,
     });
     if (!allocation.ok) {
       throw new AppError(ErrorCode.VALIDATION_FAILED, allocation.message, 400);
@@ -1296,13 +1300,63 @@ export async function recordOperatingEvent(
     if (isMarketingSubtype(prefs.subtype)) {
       const postedType = def.code === 'INVOICE' && body.eventType.toUpperCase() === 'SALE' ? 'INVOICE' : def.code;
       if (postedType === 'INVOICE' && !body.counterpartyName) body.counterpartyName = prefs.partyName;
-      const tax = marketingTaxSnapshot({
-        gstEnabled: tradingGstContext(prefs).enabled,
-        amount,
-        gstRate: body.contract?.gstRate ?? null,
-      });
-      amount = tax.amount;
       marketingContract = pickMarketingContract(body.contract);
+      if (def.code === 'SPEND' || def.code === 'VENDOR_COST') {
+        const spend = prepareMarketingSpend({
+          eventType: def.code,
+          amount,
+          paymentState: body.paymentState,
+          receivedAmount: body.contract?.receivedAmount,
+          dueAt: body.dueAt,
+        });
+        if (!spend.ok) {
+          const fieldErrors = marketingFieldErrors(spend.message);
+          throw new AppError(ErrorCode.VALIDATION_FAILED, spend.message, 400, fieldErrors ? { fieldErrors } : undefined);
+        }
+        paymentStatus = spend.value.paymentStatus;
+        amount = spend.value.amount;
+        settleChild = spend.value.settleChild;
+        body.paymentState = spend.value.paymentState;
+        body.contract = { ...(body.contract ?? {}), receivedAmount: spend.value.receivedAmount };
+      }
+      if (postedType === 'INVOICE' && prefs.subtype === 'CLIENT_CAMPAIGN') {
+        const rawMode = body.contract?.taxMode;
+        const taxMode: GstPostingContract['taxMode'] =
+          rawMode === 'INCLUSIVE' || rawMode === 'EXCLUSIVE' || rawMode === 'NOT_CONFIGURED'
+            ? rawMode
+            : body.contract?.gstRate
+              ? 'EXCLUSIVE'
+              : null;
+        const rawJurisdiction = body.contract?.taxJurisdiction;
+        const taxContract: GstPostingContract = {
+          taxMode,
+          gstRate: body.contract?.gstRate ?? null,
+          taxJurisdiction: rawJurisdiction === 'INTRA' || rawJurisdiction === 'INTER' ? rawJurisdiction : null,
+          placeOfSupply: body.contract?.placeOfSupply ?? null,
+          discount: body.contract?.discount ?? null,
+        };
+        const priced = priceMarketingClientInvoice({
+          subtype: prefs.subtype,
+          gst: tradingGstContext(prefs),
+          title: body.title,
+          amount,
+          lines: (body.lines ?? []).map((line) => ({
+            itemName: line.itemName,
+            quantity: line.quantity,
+            unitPrice: line.unitPrice,
+            gstRate: line.gstRate,
+            taxMode: line.taxMode === 'INCLUSIVE' || line.taxMode === 'EXCLUSIVE' ? line.taxMode : null,
+          })),
+          contract: taxContract,
+          partyState: body.contract?.placeOfSupply ?? null,
+        });
+        if (!priced.ok) {
+          const fieldErrors = marketingFieldErrors(priced.message);
+          throw new AppError(ErrorCode.VALIDATION_FAILED, priced.message, 400, fieldErrors ? { fieldErrors } : undefined);
+        }
+        amount = priced.amount;
+        body.contract = { ...(body.contract ?? {}), ...priced.contract };
+      }
       if (def.code === 'REVISION' && body.revisionKind === 'CHANNEL_ALLOCATION' && !amount && marketingContract.channelMoves?.length) {
         const moved = marketingContract.channelMoves.reduce((total, move) => total + Math.max(0, Number(move.amount)), 0);
         amount = moved > 0 ? moved.toFixed(4) : null;
@@ -1545,6 +1599,8 @@ export async function recordOperatingEvent(
         payload,
         // Stock moves only once approved — a pending row posts nothing until the checker approves.
         approvalStatus,
+        momentSubtype: prefs.subtype,
+        parentEventId,
       });
     }
     if (settleChild && approvalStatus !== 'PENDING') {
@@ -1575,10 +1631,11 @@ export async function recordOperatingEvent(
     // Consumer charge: the explicit settle child (balance above deposits / part paid) is the whole
     // new cash; a deposit-covered charge posts no second COLLECTION (no double-counted cash).
     const skipGenericSettlement =
-      consumerMoment &&
-      ((def.code === 'SERVICE' &&
-        (Boolean(settleChild) || retailContract?.advanceApplied === true || Number(retailContract?.customerCreditApplied ?? 0) > 0)) ||
-        def.code === 'RETURN');
+      (isMarketingSubtype(prefs.subtype) && Boolean(settleChild)) ||
+      (consumerMoment &&
+        ((def.code === 'SERVICE' &&
+          (Boolean(settleChild) || retailContract?.advanceApplied === true || Number(retailContract?.customerCreditApplied ?? 0) > 0)) ||
+          def.code === 'RETURN'));
     const childId = skipGenericSettlement
       ? null
       : await ensureSettlement(client, ctx, momentId, companyId, prefs.currency, {
@@ -1750,6 +1807,8 @@ export async function decideOperatingEvent(
         occurredAt: row.occurred_at.toISOString(),
         payload: row.payload,
         approvalStatus: 'APPROVED',
+        momentSubtype: prefs.subtype,
+        parentEventId: row.parent_event_id,
       });
     }
     if (consumerMoment) {
@@ -2414,6 +2473,50 @@ export async function reviseOperatingEvent(
     revisedStatus = checked.paymentStatus as typeof revisedStatus;
     revisedQuantity = checked.quantity;
     payload.contract = checked.contract;
+  } else if (!voiding && isMarketingSubtype(prefs.subtype)) {
+    const siblings = existing.filter((row) => row.operatingEventId !== eventId);
+    const marketingContract = pickMarketingContract(
+      mergeOperatingContract(current.contract, body.contract) as RecordOperatingEventInput['contract']
+    );
+    const mf = current.marketing ?? parseMarketingFacts({ contract: current.contract ?? {} }, null);
+    const checked = validateMarketingWrite(
+      {
+        eventType: current.eventType,
+        subtype: prefs.subtype ?? '',
+        amount: revisedAmount ?? null,
+        quantity: body.quantity ?? current.quantity ?? null,
+        unit: body.unit ?? current.unit ?? null,
+        parentEventId: body.parentEventId ?? current.parentEventId ?? null,
+        metricCode: body.metricCode ?? body.metric ?? mf?.metricCode ?? null,
+        reportingMode: (body.reportingMode ?? mf?.reportingMode ?? null) as MarketingWrite['reportingMode'],
+        revisionKind: (body.revisionKind ?? null) as MarketingWrite['revisionKind'],
+        activityStatus: (body.activityStatus ?? current.activityStatus ?? null) as MarketingWrite['activityStatus'],
+        attributedSales: body.attributedSales ?? null,
+        costBasis: body.costBasis ?? null,
+        creativeVersion: body.creativeVersion ?? null,
+        counterpartyName: body.counterpartyName ?? current.counterpartyName ?? null,
+        campaignClient: prefs.partyName,
+        channelName: body.channelName ?? current.channelName ?? null,
+        resultSource: body.resultSource ?? null,
+        periodStart: body.periodStart ?? null,
+        periodEnd: body.periodEnd ?? null,
+        supersedesEventId: eventId,
+        contract: marketingContract,
+        evidenceUrl: body.evidenceUrl ?? null,
+        note: body.note ?? null,
+        dueAt: body.dueAt ?? current.dueAt ?? null,
+        occurredAt: body.occurredAt ?? current.occurredAt ?? null,
+        idempotencyKey: body.idempotencyKey ?? null,
+      },
+      siblings
+    );
+    if (!checked.ok) {
+      const fieldErrors = marketingFieldErrors(checked.message);
+      throw new AppError(ErrorCode.VALIDATION_FAILED, checked.message, 400, fieldErrors ? { fieldErrors } : undefined);
+    }
+    revisedQuantity = body.quantity ?? current.quantity ?? null;
+    Object.assign(payload, marketingContractPayload(marketingContract));
+    revisedParent = body.parentEventId ?? current.parentEventId ?? null;
   } else if (
     !voiding &&
     isManufacturingSubtype(prefs.subtype) &&
@@ -2659,6 +2762,8 @@ export async function reviseOperatingEvent(
         occurredAt: body.occurredAt ?? current.occurredAt,
         payload,
         approvalStatus: current.approvalStatus,
+        momentSubtype: prefs.subtype,
+        parentEventId: revisedParent ?? current.parentEventId ?? null,
       });
     }
   } else if (manufacturingMoment && voiding) {

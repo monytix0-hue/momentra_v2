@@ -115,6 +115,14 @@ enum MarketingCaptureValidation {
                 e["counterparty"] = "Choose a saved vendor."
             }
             if blank(v.occurredOn) { e["occurredOn"] = "Spend date is required." }
+            if v.spendStatus == "Part paid" {
+                let total = dec(v.amount)
+                let paid = dec(v.paidAmount)
+                if paid == nil || total == nil || paid! <= 0 || paid! >= total! {
+                    e["receivedAmount"] = "Part paid must be more than zero and less than the total."
+                }
+            }
+            if v.spendStatus == "Unpaid" && blank(v.dueDate) { e["dueDate"] = "Pay by is required when unpaid." }
         case MarketingClientModes.payment, MarketingClientModes.collection:
             let isPayment = v.mode == MarketingClientModes.payment
             if blank(v.parentEventId) { e["parentEventId"] = "Choose the open record this settles." }
@@ -223,6 +231,7 @@ enum MarketingCaptureValidation {
         case "counterparty": return mode == MarketingClientModes.spend ? "vendor" : "client"
         case "channelMoves", "channel": return mode == MarketingClientModes.revision ? "channelMoves" : "channel"
         case "budgetCategory": return "spendCategory"
+        case "receivedAmount": return "receivedAmount"
         case "holdStatus": return "reason"
         default: return key
         }

@@ -7,6 +7,8 @@ enum OperatingLovKind {
     static let customer = "CUSTOMER"
     static let supplier = "SUPPLIER"
     static let payee = "PAYEE"
+    /// Trading expense payee — saved SPEND names only; not party masters.
+    static let expensePayee = "EXPENSE_PAYEE"
     static let staff = "STAFF"
     static let channel = "CHANNEL"
     static let location = "LOCATION"
@@ -64,7 +66,7 @@ enum OperatingLovKind {
         case product: return "Product"
         case buyer, customer: return "Customer"
         case supplier: return "Supplier"
-        case payee: return "Payee"
+        case payee, expensePayee: return "Payee"
         case staff: return "Staff"
         case channel: return "Channel / route"
         case location: return "Location"
@@ -117,6 +119,7 @@ enum OperatingLovKind {
         case product: return "Search product or SKU"
         case buyer, customer: return "Search customer or GSTIN"
         case payee: return "Search payee"
+        case expensePayee: return "Search or type expense payee"
         case staff: return "Search staff"
         case channel: return "Search channel or route"
         case location: return "Search a stock location"
@@ -154,6 +157,7 @@ enum OperatingLovKind {
         case channel: return "Channels set in Setup"
         case location, paymentMethod, paymentTerms, carrier: return "Options set in Setup"
         case uom: return "Conversions from product"
+        case expensePayee: return "+ Add custom payee"
         case openInvoices: return "Only unpaid / part-paid sales"
         case openPayables: return "Only unpaid / part-paid bills"
         case pendingDeliveries: return "Cannot deliver against an order"
@@ -175,6 +179,7 @@ enum OperatingLovKind {
         case channel: return "Optional field"
         case location, paymentMethod, paymentTerms, carrier: return "Owner / Admin manage"
         case uom: return "Product master"
+        case expensePayee: return "Not saved to masters"
         case openInvoices: return "Never posts a sale"
         case openPayables: return "No new purchase"
         case pendingDeliveries: return "Physical movement only"
@@ -205,6 +210,10 @@ enum OperatingLovKind {
         case expenseType, expenseCategory: return "EXPENSE_CATEGORY"
         default: return kind.uppercased()
         }
+    }
+
+    static func allowsFreeTextEntry(_ kind: String) -> Bool {
+        kind.uppercased() == expensePayee
     }
 }
 
@@ -324,22 +333,28 @@ enum OperatingLovSeeds {
         return rows
     }
 
+    /// Positive (non-zero) amount, or nil when the field is blank / zero / junk.
+    static func positivePriceAmount(_ raw: String?) -> String? {
+        guard let t = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
+        let plain = t.replacingOccurrences(of: "₹", with: "").replacingOccurrences(of: ",", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let value = Decimal(string: plain), value > 0 else { return nil }
+        return plain
+    }
+
     static func pricePresets(list: String?, trading: String?, promo: String?) -> [OperatingLovOption] {
-        func money(_ raw: String?) -> String? {
-            guard let t = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
-            return t
-        }
-        var rows: [OperatingLovOption] = [
-            .init(
+        var rows: [OperatingLovOption] = []
+        if let list = positivePriceAmount(list) {
+            rows.append(.init(
                 id: "seed-price-list",
                 name: "List price",
                 kind: OperatingLovKind.price,
                 subtitle: "From the product master",
-                detailAmount: money(list),
+                detailAmount: list,
                 category: "All"
-            ),
-        ]
-        if let trading = money(trading) {
+            ))
+        }
+        if let trading = positivePriceAmount(trading), trading != positivePriceAmount(list) {
             rows.append(.init(
                 id: "seed-price-trading",
                 name: "₹\(trading)",
@@ -349,7 +364,7 @@ enum OperatingLovSeeds {
                 category: "All"
             ))
         }
-        if let promo = money(promo) {
+        if let promo = positivePriceAmount(promo) {
             rows.append(.init(
                 id: "seed-price-promo",
                 name: "₹\(promo)",
@@ -359,14 +374,7 @@ enum OperatingLovSeeds {
                 category: "All"
             ))
         }
-        rows.append(.init(
-            id: "seed-price-open",
-            name: "₹0",
-            kind: OperatingLovKind.price,
-            subtitle: "To be confirmed",
-            detailAmount: "0",
-            category: "All"
-        ))
+        // Never add a ₹0 "To be confirmed" row — hide rows with no data.
         rows.append(.init(
             id: "seed-price-custom",
             name: "Custom price",
@@ -375,6 +383,16 @@ enum OperatingLovSeeds {
             category: "All"
         ))
         return rows
+    }
+
+    /// Chip labels for a LOV sheet. "All" is listed once; the row is empty when every option is uncategorised.
+    static func lovChipCategories(from options: [OperatingLovOption]) -> [String] {
+        let extras = Set(
+            options.compactMap { $0.category?.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .filter { !$0.isEmpty && $0.caseInsensitiveCompare("All") != .orderedSame }
+        )
+        if extras.isEmpty { return [] }
+        return ["All"] + extras.sorted()
     }
 
     static func isCustomSentinel(_ option: OperatingLovOption) -> Bool {

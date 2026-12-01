@@ -121,4 +121,18 @@ class TradingQuickAddCopyTest {
         assertTrue(!OperatingSeedUoms.needsPackConversion("kg"))
         assertTrue(!OperatingSeedUoms.needsPackConversion("pc"))
     }
+
+    @Test
+    fun returnEmptyBodySplitsCustomerAndSupplier() {
+        assertTrue(TradingQuickAddCopy.emptyBody("RETURN").contains("no posted sale with returnable"))
+        assertTrue(TradingQuickAddCopy.emptyBody("RETURN").contains("no free-standing credit note"))
+        assertTrue(
+            TradingQuickAddCopy.emptyBody("RETURN", returnDirection = "Supplier return")
+                .contains("no posted purchase with returnable"),
+        )
+        assertTrue(
+            TradingQuickAddCopy.emptyBody("RETURN", returnDirection = "Supplier return")
+                .contains("no free-standing debit note"),
+        )
+    }
 }

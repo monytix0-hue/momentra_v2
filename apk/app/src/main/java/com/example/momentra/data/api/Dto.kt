@@ -1320,6 +1320,8 @@ data class OperatingActivityDto(
     val unit: String? = null,
     val parentEventId: String? = null,
     val status: String? = null,
+    val activityType: String? = null,
+    val ownerName: String? = null,
     val orderSide: String? = null,
     val estimatedAmount: String? = null,
     /** Restaurant floor table on ORDER / SALE activity rows. */

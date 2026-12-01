@@ -23,7 +23,7 @@ import {
   type MarketingEvent,
   type MarketingWrite,
 } from '../src/modules/business/operating-marketing';
-import { ownBusinessQuickAddHub, quickAddsForSubtype, type OperatingEventRow } from '../src/modules/business/operating-catalog';
+import { ownBusinessQuickAddHub, quickAddsForSubtype, validateOperatingAllocation, type OperatingEventRow } from '../src/modules/business/operating-catalog';
 import {
   MARKETING_MASTER_PAYLOAD_KEYS,
   marketingOwnMasterCheck,
@@ -91,6 +91,93 @@ function failed(result: ReturnType<typeof validateMarketingWrite>): string {
   assert.equal(result.ok, false, 'expected the write to be rejected');
   return (result as { message: string }).message;
 }
+
+function asOperatingRow(row: MarketingEvent): OperatingEventRow {
+  return {
+    operatingEventId: row.operatingEventId,
+    eventType: row.eventType,
+    title: row.title,
+    note: null,
+    amount: row.amount,
+    currencyCode: null,
+    counterpartyName: row.counterpartyName ?? null,
+    channelName: row.channelName ?? null,
+    paymentRelevance: 'NONE',
+    paymentStatus: row.paymentStatus,
+    approvalStatus: row.approvalStatus,
+    submittedByUserId: 'u',
+    decidedByUserId: null,
+    occurredAt: row.occurredAt,
+    parentEventId: row.parentEventId ?? null,
+    quantity: row.quantity ?? null,
+    marketing: row.marketing ?? null,
+    activityStatus: row.activityStatus ?? row.marketing?.activityStatus ?? null,
+  };
+}
+
+function validateMarketingOperatingWrite(
+  input: MarketingWrite,
+  existing: MarketingEvent[],
+  opts?: { operatingEventId?: string | null }
+): { ok: true } | { ok: false; message: string } {
+  const parent = input.parentEventId ? existing.find((row) => row.operatingEventId === input.parentEventId) ?? null : null;
+  const events = existing.map(asOperatingRow);
+  const allocation = validateOperatingAllocation({
+    eventType: input.eventType,
+    parent: parent ? asOperatingRow(parent) : null,
+    siblings: parent ? events.filter((item) => item.parentEventId === parent.operatingEventId) : [],
+    amount: input.amount,
+    quantity: input.quantity,
+    operatingEventId: opts?.operatingEventId ?? null,
+    events,
+  });
+  if (!allocation.ok) return allocation;
+  return validateMarketingWrite(input, existing);
+}
+
+describe('MKT-07 Own RESULT optional ACTIVITY parent', () => {
+  const act = mrow('act-own', 'ACTIVITY', {}, { activityType: 'PUBLISH' });
+
+  it('allows RESULT without parent and with optional open ACTIVITY', () => {
+    okw(validateMarketingWrite(write({ eventType: 'RESULT', quantity: '0', metricCode: 'LEADS' }), []));
+    okw(
+      validateMarketingOperatingWrite(
+        write({ eventType: 'RESULT', parentEventId: 'act-own', quantity: '3', metricCode: 'CLICKS' }),
+        [act]
+      )
+    );
+  });
+});
+
+describe('Own MKT-01…03A allocation gates', () => {
+  const parentAct = mrow('act-1', 'ACTIVITY', {}, { activityType: 'CREATIVE' });
+
+  it('PROGRESS→ACTIVITY passes allocation + marketing; INVOICE still blocked on Own', () => {
+    okw(
+      validateMarketingOperatingWrite(
+        write({ eventType: 'PROGRESS', parentEventId: 'act-1', quantity: '10', unit: '%', activityStatus: 'IN_PROGRESS' }),
+        [parentAct]
+      )
+    );
+    assert.equal(validateMarketingWrite(write({ eventType: 'INVOICE', amount: '100' }), []).ok, false);
+    assert.equal(validateMarketingWrite(write({ eventType: 'COLLECTION', amount: '100', parentEventId: 'x' }), []).ok, false);
+  });
+
+  it('rejects ACTIVITY self-link under allocation', () => {
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'ACTIVITY',
+        parent: asOperatingRow(parentAct),
+        siblings: [],
+        amount: null,
+        quantity: null,
+        operatingEventId: 'act-1',
+        events: [parentAct].map(asOperatingRow),
+      }).ok,
+      false
+    );
+  });
+});
 
 describe('Own Quick Adds: the eight shared writes', () => {
   it('Own exposes exactly ACTIVITY…RESULT (no INVOICE / COLLECTION / SALE)', () => {

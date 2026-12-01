@@ -1,6 +1,7 @@
 package com.example.momentra.ui.shell.business.shared
 
 import com.example.momentra.ui.shell.business.setup.BusinessSetupAmountFormatting
+import java.math.BigDecimal
 
 /**
  * Shared DST/TRD picker kind catalog — titles, search hints, footers, and seed rows
@@ -12,6 +13,8 @@ object OperatingLovKind {
     const val CUSTOMER = "CUSTOMER"
     const val SUPPLIER = "SUPPLIER"
     const val PAYEE = "PAYEE"
+    /** Trading expense payee — saved SPEND names only; not party masters. */
+    const val EXPENSE_PAYEE = "EXPENSE_PAYEE"
     const val STAFF = "STAFF"
     const val CHANNEL = "CHANNEL"
     const val LOCATION = "LOCATION"
@@ -75,6 +78,7 @@ object OperatingLovKind {
         BUYER, CUSTOMER -> "Customer"
         SUPPLIER -> "Supplier"
         PAYEE -> "Payee"
+        EXPENSE_PAYEE -> "Payee"
         STAFF -> "Staff"
         CHANNEL -> "Channel / route"
         LOCATION -> "Location"
@@ -124,6 +128,7 @@ object OperatingLovKind {
         BUYER, CUSTOMER -> "Search customer or GSTIN"
         SUPPLIER -> "Search supplier"
         PAYEE -> "Search payee"
+        EXPENSE_PAYEE -> "Search or type expense payee"
         STAFF -> "Search staff"
         CHANNEL -> "Search channel or route"
         LOCATION -> "Search a stock location"
@@ -160,6 +165,7 @@ object OperatingLovKind {
         CHANNEL -> "Channels set in Setup"
         LOCATION, PAYMENT_METHOD, PAYMENT_TERMS, CARRIER -> "Options set in Setup"
         UOM -> "Conversions from product"
+        EXPENSE_PAYEE -> "+ Add custom payee"
         OPEN_INVOICES -> "Only unpaid / part-paid sales"
         OPEN_PAYABLES -> "Only unpaid / part-paid bills"
         PENDING_DELIVERIES -> "Cannot deliver against an order"
@@ -182,6 +188,7 @@ object OperatingLovKind {
         CHANNEL -> "Optional field"
         LOCATION, PAYMENT_METHOD, PAYMENT_TERMS, CARRIER -> "Owner / Admin manage"
         UOM -> "Product master"
+        EXPENSE_PAYEE -> "Not saved to masters"
         OPEN_INVOICES -> "Never posts a sale"
         OPEN_PAYABLES -> "No new purchase"
         PENDING_DELIVERIES -> "Physical movement only"
@@ -204,6 +211,9 @@ object OperatingLovKind {
         else -> false
     }
 
+    /** Free-text entry in the LOV sheet without creating a party master. */
+    fun allowsFreeTextEntry(kind: String): Boolean = kind.uppercase() == EXPENSE_PAYEE
+
     fun masterKindForCreate(kind: String): String = when (kind.uppercase()) {
         BUYER, CUSTOMER -> "BUYER"
         PAYEE -> "VENDOR"
@@ -217,7 +227,7 @@ object OperatingLovKind {
         PENDING_DELIVERIES, RETURNABLE, PENDING_REQUESTS, LINKED_SOURCE,
         PAYMENT_METHOD, PAYMENT_TERMS, CARRIER, STOCK_REASON, RETURN_REASON, REASON, NOTE,
         EXPENSE_TYPE, EXPENSE_CATEGORY, AMOUNT_NOW, DOCUMENT_AMOUNT, LINE_QTY, STOCK_QTY, PRICE,
-        UOM, STAFF, LOCATION, CHANNEL, PAYEE,
+        UOM, STAFF, LOCATION, CHANNEL, PAYEE, EXPENSE_PAYEE,
         GST_RATE, DECISION, BILL_KIND, MOVEMENT_TYPE, NOTIFY, DATE_VALUE,
     )
 }
@@ -529,58 +539,72 @@ object OperatingLovSeeds {
         return rows
     }
 
+    /** Non-zero amount with currency glyphs stripped, or null when blank / zero / junk. */
+    fun positivePriceAmount(raw: String?): String? {
+        val trimmed = raw?.trim()?.takeIf { it.isNotBlank() } ?: return null
+        val plain = trimmed.replace("₹", "").replace(",", "").trim()
+        val value = plain.toBigDecimalOrNull() ?: return null
+        return if (value > BigDecimal.ZERO) plain else null
+    }
+
     fun pricePresets(
         listPrice: String?,
         tradingPrice: String?,
         promoPrice: String?,
         currencySymbol: String = "₹",
     ): List<OperatingLovOption> {
-        fun money(raw: String?) = raw?.trim()?.takeIf { it.isNotBlank() }
-        return listOfNotNull(
-            OperatingLovOption(
+        val list = positivePriceAmount(listPrice)
+        val trading = positivePriceAmount(tradingPrice)
+        val promo = positivePriceAmount(promoPrice)
+        val rows = mutableListOf<OperatingLovOption>()
+        if (list != null) {
+            rows += OperatingLovOption(
                 id = "seed-price-list",
                 name = "List price",
                 kind = OperatingLovKind.PRICE,
                 subtitle = "From the product master",
-                detailAmount = money(listPrice),
+                detailAmount = list,
                 category = "All",
-            ),
-            money(tradingPrice)?.let {
-                OperatingLovOption(
-                    id = "seed-price-trading",
-                    name = "$currencySymbol${BusinessSetupAmountFormatting.formatIndianAmount(it)}",
-                    kind = OperatingLovKind.PRICE,
-                    subtitle = "Current trading price",
-                    detailAmount = it,
-                    category = "All",
-                )
-            },
-            money(promoPrice)?.let {
-                OperatingLovOption(
-                    id = "seed-price-promo",
-                    name = "$currencySymbol${BusinessSetupAmountFormatting.formatIndianAmount(it)}",
-                    kind = OperatingLovKind.PRICE,
-                    subtitle = "Promotional price",
-                    detailAmount = it,
-                    category = "All",
-                )
-            },
-            OperatingLovOption(
-                id = "seed-price-open",
-                name = "${currencySymbol}0",
+            )
+        }
+        if (trading != null && (list == null || trading.toBigDecimal() != list.toBigDecimal())) {
+            rows += OperatingLovOption(
+                id = "seed-price-trading",
+                name = "$currencySymbol${BusinessSetupAmountFormatting.formatIndianAmount(trading)}",
                 kind = OperatingLovKind.PRICE,
-                subtitle = "To be confirmed",
-                detailAmount = "0",
+                subtitle = "Current trading price",
+                detailAmount = trading,
                 category = "All",
-            ),
-            OperatingLovOption(
-                id = "seed-price-custom",
-                name = "Custom price",
+            )
+        }
+        if (promo != null) {
+            rows += OperatingLovOption(
+                id = "seed-price-promo",
+                name = "$currencySymbol${BusinessSetupAmountFormatting.formatIndianAmount(promo)}",
                 kind = OperatingLovKind.PRICE,
-                subtitle = "Type it on the sheet",
+                subtitle = "Promotional price",
+                detailAmount = promo,
                 category = "All",
-            ),
+            )
+        }
+        // Never add a ₹0 "To be confirmed" row — hide rows with no data.
+        rows += OperatingLovOption(
+            id = "seed-price-custom",
+            name = "Custom price",
+            kind = OperatingLovKind.PRICE,
+            subtitle = "Type it on the sheet",
+            category = "All",
         )
+        return rows
+    }
+
+    /** Chip labels for a LOV sheet. "All" is listed once; empty when every option is uncategorised. */
+    fun lovChipCategories(options: List<OperatingLovOption>): List<String> {
+        val extras = options.mapNotNull { option ->
+            option.category?.trim()?.takeIf { it.isNotEmpty() && !it.equals("All", ignoreCase = true) }
+        }.toSortedSet()
+        if (extras.isEmpty()) return emptyList()
+        return listOf("All") + extras
     }
 
     fun stockQtyPresets(onHand: String?): List<OperatingLovOption> {
