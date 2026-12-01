@@ -273,9 +273,10 @@ class BusinessSliceRepository(
         kind: String? = null,
         search: String? = null,
         momentId: String? = null,
+        momentIdExact: Boolean? = null,
         includeArchived: Boolean? = null,
     ): Result<List<com.example.momentra.data.api.OperatingMasterDto>> = runCatching {
-        api.listOperatingMasters(companyId, kind, search, momentId, includeArchived).data.items
+        api.listOperatingMasters(companyId, kind, search, momentId, momentIdExact, includeArchived).data.items
     }.recoverCatching { e -> throw mapError(e) }
 
     suspend fun createMaster(

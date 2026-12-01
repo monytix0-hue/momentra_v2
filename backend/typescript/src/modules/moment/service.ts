@@ -176,6 +176,8 @@ export interface MomentResult {
   version: number;
   momentTypeCode?: string;
   setupId?: string;
+  /** PRODUCT/SKU masters with moment_id = this moment archived during delete (business only). */
+  archivedSkuCount?: number;
 }
 
 const PERSONAL_SYSTEM_LABELS: Record<string, string> = {
@@ -2197,7 +2199,8 @@ export async function deleteMoment(
   client: PoolClient,
   ctx: RequestContext,
   momentId: string,
-  expectedVersion: number
+  expectedVersion: number,
+  opts: { archiveMomentSkus?: boolean } = {}
 ): Promise<MomentResult> {
   await assertGovernanceAllowed(client, ctx, { actionCode: 'MOMENT_DELETE', resourceType: 'MOMENT', momentId });
   await assertMomentLifecycleLeader(client, ctx, momentId);
@@ -2237,6 +2240,31 @@ export async function deleteMoment(
       );
     }
   }
+
+  let archivedSkuCount = 0;
+  if (opts.archiveMomentSkus === true && row.domain_code === 'BUSINESS') {
+    const bound = await client.query<{ company_id: string | null }>(
+      `SELECT company_id FROM business.business_moment_context WHERE moment_id = $1`,
+      [momentId]
+    );
+    const companyId = bound.rows[0]?.company_id ?? null;
+    if (companyId) {
+      // Catalogue create defaults to SKU; PRODUCT is the sibling kind — archive both when tagged to this moment.
+      // Never touch company-shared rows (moment_id IS NULL).
+      const archived = await client.query<{ master_id: string }>(
+        `UPDATE business.operating_master
+         SET status = 'ARCHIVED', version = version + 1, updated_at = now()
+         WHERE company_id = $1
+           AND moment_id = $2
+           AND kind IN ('SKU', 'PRODUCT')
+           AND status <> 'ARCHIVED'
+         RETURNING master_id`,
+        [companyId, momentId]
+      );
+      archivedSkuCount = archived.rows.length;
+    }
+  }
+
   const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {
     eventName: 'MomentDeleted',
     domainCode: row.domain_code,
@@ -2244,11 +2272,18 @@ export async function deleteMoment(
     aggregateId: row.moment_id,
     scopeType: 'MOMENT',
     scopeId: row.moment_id,
-    payload: { momentId: row.moment_id, status: 'DELETED' },
+    payload: {
+      momentId: row.moment_id,
+      status: 'DELETED',
+      archiveMomentSkus: opts.archiveMomentSkus === true,
+      archivedSkuCount,
+    },
   });
   await insertAudit(client, ctx, 'MOMENT_DELETE', 'MOMENT', row.moment_id, domainEventId, {
     momentId: row.moment_id,
     status: 'DELETED',
+    archiveMomentSkus: opts.archiveMomentSkus === true,
+    archivedSkuCount,
   });
   return {
     momentId: row.moment_id,
@@ -2256,6 +2291,7 @@ export async function deleteMoment(
     title: row.title,
     status: row.status,
     version: parseInt(row.version, 10),
+    archivedSkuCount: opts.archiveMomentSkus === true ? archivedSkuCount : undefined,
   };
 }
 

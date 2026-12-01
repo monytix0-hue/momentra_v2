@@ -1059,6 +1059,7 @@ interface ApiService {
         @Query("kind") kind: String? = null,
         @Query("search") search: String? = null,
         @Query("momentId") momentId: String? = null,
+        @Query("momentIdExact") momentIdExact: Boolean? = null,
         @Query("includeArchived") includeArchived: Boolean? = null,
     ): SuccessEnvelope<OperatingMasterListDto>
 

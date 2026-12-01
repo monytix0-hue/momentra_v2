@@ -100,9 +100,16 @@ class MomentLifecycleRepository(
             ).data
         }.recoverCatching { e -> throw mapError(e) }
 
-    suspend fun delete(momentId: String, expectedVersion: Long): Result<MomentLifecycleResultDto> {
+    suspend fun delete(
+        momentId: String,
+        expectedVersion: Long,
+        archiveMomentSkus: Boolean = false,
+    ): Result<MomentLifecycleResultDto> {
         val key = UUID.randomUUID().toString()
-        val body = MomentVersionBody(expectedVersion = expectedVersion)
+        val body = MomentVersionBody(
+            expectedVersion = expectedVersion,
+            archiveMomentSkus = archiveMomentSkus.takeIf { it },
+        )
         return runCatching {
             api.deleteMoment(
                 momentId = momentId,

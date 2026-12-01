@@ -409,10 +409,15 @@ fun ManageMomentSheet(
             ManageMomentPane.DELETE -> {
                 DeletePane(
                     momentTitle = momentTitle,
+                    isBusiness = isBusiness,
+                    companyId = companyId,
+                    momentId = momentId,
                     busy = busy,
                     error = error,
                     onClose = { pane = ManageMomentPane.MENU },
-                    onDelete = { runLifecycle { repo.delete(momentId, it) } },
+                    onDelete = { archiveSkus ->
+                        runLifecycle { repo.delete(momentId, it, archiveMomentSkus = archiveSkus) }
+                    },
                 )
             }
             ManageMomentPane.CONFIRM_PAUSE -> {
@@ -865,11 +870,28 @@ private fun RenamePane(
 @Composable
 private fun DeletePane(
     momentTitle: String,
+    isBusiness: Boolean,
+    companyId: String?,
+    momentId: String,
     busy: Boolean,
     error: String?,
     onClose: () -> Unit,
-    onDelete: () -> Unit,
+    onDelete: (archiveMomentSkus: Boolean) -> Unit,
 ) {
+    var taggedSkuCount by remember(momentId, companyId) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(isBusiness, companyId, momentId) {
+        if (!isBusiness || companyId.isNullOrBlank()) {
+            taggedSkuCount = 0
+            return@LaunchedEffect
+        }
+        val repo = com.example.momentra.data.repository.BusinessSliceRepository()
+        val sku = repo.listMasters(companyId, kind = "SKU", momentId = momentId, momentIdExact = true)
+            .getOrElse { emptyList() }
+        val product = repo.listMasters(companyId, kind = "PRODUCT", momentId = momentId, momentIdExact = true)
+            .getOrElse { emptyList() }
+        taggedSkuCount = (sku + product).distinctBy { it.id }.size
+    }
+
     SheetHeader(title = "Delete Permanently?", subtitle = momentTitle, onClose = onClose)
     Spacer(Modifier.height(16.dp))
     Box(
@@ -896,20 +918,60 @@ private fun DeletePane(
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
+    if (isBusiness) {
+        Spacer(Modifier.height(8.dp))
+        val count = taggedSkuCount
+        Text(
+            when {
+                count == null -> "Checking SKUs created for this moment…"
+                count == 0 -> "No SKUs are tagged only to this moment. Shared company catalogue stays either way."
+                else ->
+                    "$count SKU${if (count == 1) "" else "s"} tagged to this moment. " +
+                        "Delete SKUs archives those; shared company catalogue stays."
+            },
+            color = TextMuted,
+            fontSize = 12.sp,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
     error?.let {
         Spacer(Modifier.height(8.dp))
         Text(it, color = RedText, fontSize = 12.sp)
     }
     Spacer(Modifier.height(16.dp))
-    Button(
-        onClick = onDelete,
-        enabled = !busy,
-        modifier = Modifier.fillMaxWidth(),
-        colors = ButtonDefaults.buttonColors(containerColor = Red),
-        shape = RoundedCornerShape(12.dp),
-    ) {
-        if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
-        else Text("Delete", fontWeight = FontWeight.Bold)
+    if (isBusiness) {
+        Button(
+            onClick = { onDelete(false) },
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = Red),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
+            else Text("Keep SKUs", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(8.dp))
+        Button(
+            onClick = { onDelete(true) },
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7F1D1D)),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Text("Delete SKUs", fontWeight = FontWeight.Bold, color = Color.White)
+        }
+    } else {
+        Button(
+            onClick = { onDelete(false) },
+            enabled = !busy,
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = Red),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            if (busy) CircularProgressIndicator(modifier = Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
+            else Text("Delete", fontWeight = FontWeight.Bold)
+        }
     }
     TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) {
         Text("Cancel", color = TextMuted)

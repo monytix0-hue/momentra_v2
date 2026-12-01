@@ -560,11 +560,14 @@ v1Router.get('/companies/:companyId/operating-masters', async (req, res, next) =
     const kind = query.kind == null ? undefined : param(query.kind);
     const search = query.search == null ? undefined : param(query.search);
     const momentId = query.momentId == null ? undefined : param(query.momentId);
+    const momentIdExact =
+      param(query.momentIdExact ?? '') === 'true' || param(query.momentIdExact ?? '') === '1';
     const data = await withDb((client) =>
       operatingMasters.listOperatingMasters(client, ctx, param(req.params.companyId), {
         kind,
         search,
         momentId,
+        momentIdExact,
         includeArchived: param(query.includeArchived ?? '') === 'true',
       })
     );
@@ -2599,8 +2602,11 @@ v1Router.post('/moments/:momentId/delete', requireIdempotencyKey, async (req, re
   try {
     const ctx = req.requestContext!;
     const expectedVersion = parseVersion(req.body);
+    const archiveMomentSkus = req.body?.archiveMomentSkus === true;
     const result = await withDb((client) =>
-      momentService.deleteMoment(client, ctx, param(req.params.momentId), expectedVersion)
+      momentService.deleteMoment(client, ctx, param(req.params.momentId), expectedVersion, {
+        archiveMomentSkus,
+      })
     );
     res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
   } catch (e) {
@@ -2612,8 +2618,11 @@ v1Router.delete('/moments/:momentId', requireIdempotencyKey, async (req, res, ne
   try {
     const ctx = req.requestContext!;
     const expectedVersion = parseVersion(req.body);
+    const archiveMomentSkus = req.body?.archiveMomentSkus === true;
     const result = await withDb((client) =>
-      momentService.deleteMoment(client, ctx, param(req.params.momentId), expectedVersion)
+      momentService.deleteMoment(client, ctx, param(req.params.momentId), expectedVersion, {
+        archiveMomentSkus,
+      })
     );
     res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
   } catch (e) {

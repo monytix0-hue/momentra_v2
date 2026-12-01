@@ -2378,6 +2378,7 @@ final class APIClient {
         let title: String
         let status: String
         let version: Int
+        let archivedSkuCount: Int?
     }
 
     func getMomentDetail(momentId: String) async throws -> MomentDetailPayload {
@@ -2421,7 +2422,8 @@ final class APIClient {
                 domainCode: "",
                 title: title ?? "",
                 status: "ACTIVE",
-                version: expectedVersion
+                version: expectedVersion,
+                archivedSkuCount: nil
             )
         ) {
             try await self.authorizedPatch(
@@ -2765,10 +2767,17 @@ final class APIClient {
     func deleteMoment(
         momentId: String,
         expectedVersion: Int,
+        archiveMomentSkus: Bool = false,
         idempotencyKey: String = UUID().uuidString
     ) async throws -> MomentLifecycleResult {
-        struct Body: Encodable { let expectedVersion: Int }
-        let body = Body(expectedVersion: expectedVersion)
+        struct Body: Encodable {
+            let expectedVersion: Int
+            let archiveMomentSkus: Bool?
+        }
+        let body = Body(
+            expectedVersion: expectedVersion,
+            archiveMomentSkus: archiveMomentSkus ? true : nil
+        )
         return try await queueIfOffline(
             method: "POST",
             path: "v1/moments/\(momentId)/delete",
@@ -2780,7 +2789,8 @@ final class APIClient {
                 domainCode: "",
                 title: "",
                 status: "DELETED",
-                version: expectedVersion
+                version: expectedVersion,
+                archivedSkuCount: nil
             )
         ) {
             try await self.authorizedPost(
@@ -6367,12 +6377,14 @@ final class APIClient {
         kind: String? = nil,
         search: String? = nil,
         momentId: String? = nil,
+        momentIdExact: Bool = false,
         includeArchived: Bool = false
     ) async throws -> OperatingMasterListPayload {
         var query: [String: String] = [:]
         if let kind, !kind.isEmpty { query["kind"] = kind }
         if let search, !search.isEmpty { query["search"] = search }
         if let momentId, !momentId.isEmpty { query["momentId"] = momentId }
+        if momentIdExact { query["momentIdExact"] = "true" }
         if includeArchived { query["includeArchived"] = "true" }
         return try await authorizedGet(path: "v1/companies/\(companyId)/operating-masters", query: query)
     }

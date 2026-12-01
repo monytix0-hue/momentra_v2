@@ -862,6 +862,7 @@ data class UpdateMomentBody(
 
 data class MomentVersionBody(
     @SerializedName("expectedVersion") val expectedVersion: Long,
+    @SerializedName("archiveMomentSkus") val archiveMomentSkus: Boolean? = null,
 )
 
 data class MomentLifecycleResultDto(
@@ -870,6 +871,7 @@ data class MomentLifecycleResultDto(
     val title: String,
     val status: String,
     val version: Long,
+    @SerializedName("archivedSkuCount") val archivedSkuCount: Int? = null,
 )
 
 data class CreateExpenseBody(
