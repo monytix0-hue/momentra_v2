@@ -142,6 +142,8 @@ internal fun OperatingMastersSheet(
     }
     val repo = remember { BusinessSliceRepository() }
     val scope = rememberCoroutineScope()
+    // Prefer projection company so invitees list/create/update/archive under the moment firm.
+    val resolvedCompanyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId
     var refresh by remember(tab) { mutableIntStateOf(0) }
     var remote by remember(tab) { mutableStateOf<List<OperatingMasterDto>>(emptyList()) }
     var prices by remember(tab) { mutableStateOf<List<OperatingPriceListDto>>(emptyList()) }
@@ -159,8 +161,8 @@ internal fun OperatingMastersSheet(
         form = tab
     }
 
-    LaunchedEffect(model.companyId, context.companyId, tab, refresh) {
-        val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId ?: return@LaunchedEffect
+    LaunchedEffect(resolvedCompanyId, tab, refresh) {
+        val companyId = resolvedCompanyId ?: return@LaunchedEffect
         if (tab == OperatingMasterTab.Invite) return@LaunchedEffect
         if (tab == OperatingMasterTab.PriceLists) {
             repo.listPriceLists(companyId, context.momentId).fold(
@@ -325,7 +327,7 @@ internal fun OperatingMastersSheet(
                 onError = { error = it },
             )
             OperatingMasterTab.PriceLists -> {
-                if (context.companyId == null) {
+                if (resolvedCompanyId == null) {
                     MasterHint("Masters need a company. This moment is not attached to one yet.", theme)
                 } else {
                     MasterCta(newLabel, theme) { priceFormOpen = true }
@@ -342,7 +344,7 @@ internal fun OperatingMastersSheet(
                 }
             }
             else -> {
-                if (context.companyId == null) {
+                if (resolvedCompanyId == null) {
                     MasterHint("Masters need a company. This moment is not attached to one yet.", theme)
                 } else {
                     if (partySectionsEnabled) {
@@ -385,7 +387,7 @@ internal fun OperatingMastersSheet(
     }
 
     val openForm = form
-    if (openForm != null && context.companyId != null) {
+    if (openForm != null && resolvedCompanyId != null) {
         OperatingSheetScrim(
             onDismiss = { form = null; editing = null },
             accent = theme.accent,
@@ -396,7 +398,7 @@ internal fun OperatingMastersSheet(
                 tab = openForm,
                 existing = editing,
                 model = model,
-                context = context,
+                context = context.copy(companyId = resolvedCompanyId),
                 theme = theme,
                 knownMasters = remote,
                 initialSection = partySection,
@@ -411,7 +413,7 @@ internal fun OperatingMastersSheet(
             )
         }
     }
-    if (priceFormOpen && context.companyId != null) {
+    if (priceFormOpen && resolvedCompanyId != null) {
         OperatingSheetScrim(
             onDismiss = { priceFormOpen = false },
             accent = theme.accent,
@@ -420,7 +422,7 @@ internal fun OperatingMastersSheet(
         ) {
             OperatingPriceListForm(
                 masters = rows.filter { it.kind.uppercase() == "SKU" || it.kind.uppercase() == "PRODUCT" },
-                context = context,
+                context = context.copy(companyId = resolvedCompanyId),
                 theme = theme,
                 trading = trd,
                 onDismiss = { priceFormOpen = false },
@@ -1007,7 +1009,8 @@ private fun OperatingMasterForm(
                 existing?.let { current ->
                     scope.launch {
                         saving = true
-                        repo.archiveMaster(context.companyId.orEmpty(), current.id, current.version).fold(
+                        val archiveCompanyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId.orEmpty()
+                        repo.archiveMaster(archiveCompanyId, current.id, current.version).fold(
                             onSuccess = {
                                 if (model.subtype.equals("MADE_TO_ORDER", ignoreCase = true)) {
                                     com.example.momentra.ui.shell.business.mto.MtoToastHost.show(
@@ -1323,7 +1326,8 @@ private fun OperatingMasterForm(
                     .clickable(enabled = !saving) {
                         scope.launch {
                             saving = true
-                            repo.archiveMaster(context.companyId.orEmpty(), existing!!.id, existing.version).fold(
+                            val archiveCompanyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId.orEmpty()
+                            repo.archiveMaster(archiveCompanyId, existing!!.id, existing.version).fold(
                                 onSuccess = {
                                     if (model.subtype.equals("MADE_TO_ORDER", ignoreCase = true)) {
                                         com.example.momentra.ui.shell.business.mto.MtoToastHost.show(
@@ -1355,7 +1359,7 @@ private fun OperatingMasterForm(
                 .clip(RoundedCornerShape(14.dp))
                 .background(theme.accent)
                 .clickable(enabled = !saving && name.isNotBlank()) {
-                    val companyId = context.companyId ?: return@clickable
+                    val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId ?: return@clickable
                     val baseDraft = OperatingMasterDraft(
                         kind = kind,
                         name = name,

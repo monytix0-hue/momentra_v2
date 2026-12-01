@@ -2154,18 +2154,21 @@ struct TradingCaptureForm: View {
             }
         }()
         let partyKind = ["BUYER", "CUSTOMER", "SUPPLIER", "DEALER", "PRINCIPAL", "VENDOR"].contains(masterKind)
+        let tableKind = partyKind || ["PRODUCT", "SKU", "WAREHOUSE", "LOCATION", "UOM", "CHANNEL"].contains(masterKind)
         do {
             var optionId = "local-\(trimmed)"
-            // Parties: company table master (Marketing createParty / Principals) so itemized LOVs
-            // and other users see them via listOperatingMasters — not EVENT-only UPDATE.
-            if partyKind, let companyId = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines),
+            // Table masters (parties / SKU / godown) so peers see them via listOperatingMasters —
+            // not EVENT-only UPDATE under the invitee's home company.
+            if tableKind, let companyId = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines),
                !companyId.isEmpty {
                 let created = try await APIClient.shared.createOperatingMaster(
                     companyId: companyId,
                     body: OperatingMasterCreateBody(
                         kind: masterKind,
                         name: trimmed,
-                        momentId: momentId
+                        momentId: momentId,
+                        unit: unit,
+                        conversionToBase: conversion
                     ),
                     idempotencyKey: UUID().uuidString
                 )

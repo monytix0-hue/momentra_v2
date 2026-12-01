@@ -3,7 +3,7 @@ title: Business invite codes redeem on company /c/ not group /j/
 author: Resolvingpoint-dot
 date: 2026-12-01
 branch: feat/business-v4-greenfield
-cost: { minutes: 211, tokens: 320983 }
+cost: { minutes: 237, tokens: 409582 }
 id: l-0650d3c2
 scope: repo
 status: active
@@ -32,6 +32,7 @@ Company invite mint accepts optional `title` (Business moment name) in `title_sn
 In AppShellScreen, host BusinessShellInviteSheet outside the `selectedContext == GROUP` sheet block. MomentSwitcher sets businessInviteSheetOpen in BUSINESS context, so nesting the sheet under the Group-only if made the invite button a no-op on Android.
 OWNER/ADMIN can PATCH `operating_role` (+ derived `membership_type`) on ACTIVE non-OWNER company memberships from Business invite Members chips. Route: `PATCH /v1/companies/:companyId/members/:membershipId`. FINANCE/APPROVER → ADMIN, else MEMBER — same mapping as invite mint.
 When creating operating masters (Suppliers & buyers / Principals) on a shared business moment, clients must POST to the **moment's** `projection.companyId`, never the invitee's home/shell company. Server rejects `momentId` that does not belong to the path `companyId` (`assertMomentBelongsToCompany` in operating-masters).
+Invitee SKU, godown (WAREHOUSE), channel, and LOV create/update/archive writes must use the moment projection companyId, for the same reason as Principals: shell companyId is the invitee's home firm and orphans masters away from peers. LOV create for PRODUCT/SKU/WAREHOUSE/LOCATION also calls createOperatingMaster (table) because EVENT-only UPDATE left listOperatingMasters empty for other members.
 
 ## Tried and ruled out
 - Sharing company invites on `/j/` or letting `GroupJoinLink` take the last path segment of a `/c/` URL: clients hit `GET /v1/group/invites/{code}` and return RESOURCE_NOT_FOUND ("Invite not found").
@@ -41,6 +42,7 @@ Writing both COMPANY and MOMENT recent_activity rows for the same `source_event_
 Leaving the company invite host inside the Group finance/invite sheet cluster — unreachable when context is BUSINESS.
 Leaving role as static text on the invite Members list; clients already had Group participant role chips as the UX model.
 Relying on shell `companyId` alone — Sandeep on Kaveri wrote 6 SUPPLIER/BUYER rows under Deccan Enterprises while tagging Kaveri's moment_id; Santosh (Gate QA) never saw them in projection.
+Relying on EVENT-derived companyMasters alone for SKU/godown LOV creates — itemized LOVs that load via listOperatingMasters still miss those rows for peers.
 
 ## Watch out
 - Stale QRs minted before the `/c/` mint fix still look like group links; remint after deploy.
@@ -53,6 +55,7 @@ Stale `/j/` QRs still redeem as Group. `CompanyMemberPayload.operatingRole` is o
 iOS GroupInvitePeopleSheet still has no selectedContext == .group guard; Android group sheets remain Group-gated. Keep Business invite hosts sibling to (not inside) Group-only composition.
 After promoting someone to FINANCE/APPROVER they become ADMIN and can themselves change roles. OWNER row stays label-only; use ownership transfer for that.
 Android: OperatingChromeSheets + OperatingMastersSheet prefer `model.companyId`. iOS: TradingMastersSheetHost `resolvedCompanyId` prefers projection. Repair orphaned rows by updating `operating_master.company_id` to the moment's company from `business_moment_context`.
+OperatingMastersSheet archive/update must prefer model.companyId; price-list form must receive context.copy(companyId = resolvedCompanyId). Repair mismatched operating_master.company_id to the moment's business_moment_context.company_id.
 
 ## In the code
 - `backend/typescript/src/modules/business/company-invite-service.ts` builds `/c/` invitePath and inviteUrl.
