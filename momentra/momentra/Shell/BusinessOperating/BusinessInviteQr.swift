@@ -28,6 +28,8 @@ struct BusinessInviteQrView: View {
     @State private var saved = false
     @State private var showShare = false
     @State private var shareItems: [Any] = []
+    @State private var members: [APIClient.CompanyMemberPayload] = []
+    @State private var membersLoading = false
 
     private var roles: [(code: String, label: String)] {
         distribution
@@ -101,12 +103,14 @@ struct BusinessInviteQrView: View {
                 contactsSection
                 linkSection
                 qrSection
+                membersSection
             } else {
                 ownerOnlyBanner
             }
             footnote
         }
         .task(id: momentId) { await resolveCompanyId() }
+        .task(id: companyId ?? "") { await loadMembers() }
         .task(id: "\(companyId ?? "")|\(roleCode)|\(canInvite)") { await remint() }
         .task { await loadContacts() }
         .sheet(isPresented: $showShare) {
@@ -370,6 +374,68 @@ struct BusinessInviteQrView: View {
         }
     }
 
+    private var membersSection: some View {
+        let active = members.filter { $0.status.caseInsensitiveCompare("ACTIVE") == .orderedSame }
+        return Group {
+            if membersLoading && active.isEmpty {
+                ProgressView().tint(accent)
+            } else if !active.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Members (\(active.count))")
+                        .font(.system(size: 11, weight: .bold))
+                        .tracking(0.4)
+                        .foregroundStyle(muted)
+                    ForEach(active) { member in
+                        businessInviteMemberRow(member)
+                    }
+                }
+            }
+        }
+    }
+
+    private func businessInviteMemberRow(_ member: APIClient.CompanyMemberPayload) -> some View {
+        let trimmedName = member.displayName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let name = trimmedName.isEmpty
+            ? (member.isSelf == true ? "You" : "Member")
+            : trimmedName
+        let roleLabel: String = {
+            if let code = member.operatingRole?.trimmingCharacters(in: .whitespacesAndNewlines), !code.isEmpty {
+                return Self.viewerRoleLabel(code)
+            }
+            return member.membershipType.replacingOccurrences(of: "_", with: " ").capitalized
+        }()
+        let active = member.status.caseInsensitiveCompare("ACTIVE") == .orderedSame
+        return HStack(spacing: 10) {
+            initialsAvatar(name)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                Text(roleLabel)
+                    .font(.system(size: 11))
+                    .foregroundStyle(muted)
+            }
+            Spacer(minLength: 0)
+            Text(active ? "Active" : member.status.capitalized)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(active ? accent : Color(red: 0.96, green: 0.72, blue: 0.24))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(
+                    (active ? accent : Color(red: 0.96, green: 0.72, blue: 0.24)).opacity(0.12),
+                    in: Capsule()
+                )
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(field, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(chipStroke, lineWidth: 1)
+        )
+    }
+
     private var ownerOnlyBanner: some View {
         Text("Invites are owner-only. Ask the owner or an admin for the link — no role is granted without them.")
             .font(.system(size: 11))
@@ -433,21 +499,39 @@ struct BusinessInviteQrView: View {
         }
     }
 
+    private func loadMembers() async {
+        guard let companyId, !companyId.isEmpty else {
+            members = []
+            return
+        }
+        membersLoading = true
+        defer { membersLoading = false }
+        do {
+            members = try await APIClient.shared.listCompanyMembers(companyId: companyId)
+        } catch {
+            // Keep prior roster on transient failure.
+        }
+    }
+
     private func remint() async {
         guard canInvite, let companyId, !companyId.isEmpty else { return }
         minting = true
         mintError = nil
         defer { minting = false }
         do {
+            let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+            let momentTitle = trimmedTitle.isEmpty ? nil : trimmedTitle
             let minted = try await APIClient.shared.mintCompanyInvite(
                 companyId: companyId,
                 membershipType: Self.membership(for: roleCode),
                 operatingRole: roleCode,
+                title: momentTitle,
                 idempotencyKey: UUID().uuidString
             )
             invite = minted
             copied = false
             saved = false
+            await loadMembers()
         } catch {
             if invite == nil {
                 mintError = error.localizedDescription

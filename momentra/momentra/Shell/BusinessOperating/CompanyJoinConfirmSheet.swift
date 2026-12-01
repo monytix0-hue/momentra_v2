@@ -15,7 +15,9 @@ struct CompanyJoinConfirmSheet: View {
 
     private let bg = Color(hex: "#161B26")
     private let field = Color(hex: "#252230")
-    private let accent = Color(hex: "#E8621A")
+    /// TradingInvitePalette accent — business teal (APK `TradingInvitePalette`), not Group orange.
+    private let accent = Color(hex: "#0FBA82")
+    private let accentSoft = Color(hex: "#5EE0B0")
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -69,7 +71,7 @@ struct CompanyJoinConfirmSheet: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                             .background(
-                                LinearGradient(colors: [accent, Color(hex: "#FFB598")], startPoint: .leading, endPoint: .trailing),
+                                LinearGradient(colors: [accent, accentSoft], startPoint: .leading, endPoint: .trailing),
                                 in: RoundedRectangle(cornerRadius: 14)
                             )
                     }

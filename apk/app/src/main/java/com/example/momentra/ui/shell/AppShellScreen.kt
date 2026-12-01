@@ -1009,22 +1009,6 @@ fun AppShellScreen(
                     currentUserId = identity.userId,
                 )
             }
-            if (businessInviteSheetOpen) {
-                val businessInviteMomentId = state.selectedMomentId
-                if (businessInviteMomentId != null) {
-                    ModalBottomSheet(
-                        onDismissRequest = { businessInviteSheetOpen = false },
-                        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-                        containerColor = Color(0xFF12161F),
-                        dragHandle = null,
-                    ) {
-                        BusinessShellInviteSheet(
-                            momentId = businessInviteMomentId,
-                            title = state.selectedMomentTitle ?: "Business",
-                        )
-                    }
-                }
-            }
             GroupBudgetSheet(
                 momentId = state.selectedMomentId!!,
                 visible = groupBudgetSheetOpen,
@@ -1117,6 +1101,24 @@ fun AppShellScreen(
                     groupSettlementSheetOpen = true
                 },
             )
+        }
+        // Business invite must live outside the Group-only sheet block — MomentSwitcher
+        // sets businessInviteSheetOpen while selectedContext == BUSINESS.
+        if (businessInviteSheetOpen) {
+            val businessInviteMomentId = state.selectedMomentId
+            if (businessInviteMomentId != null) {
+                ModalBottomSheet(
+                    onDismissRequest = { businessInviteSheetOpen = false },
+                    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                    containerColor = Color(0xFF12161F),
+                    dragHandle = null,
+                ) {
+                    BusinessShellInviteSheet(
+                        momentId = businessInviteMomentId,
+                        title = state.selectedMomentTitle ?: "Business",
+                    )
+                }
+            }
         }
         if (showJoinQrScanner) {
             GroupJoinQrScanner(

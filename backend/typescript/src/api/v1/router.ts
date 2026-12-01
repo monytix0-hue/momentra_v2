@@ -5333,7 +5333,11 @@ v1Router.post('/company/invites/:code/redeem', requireIdempotencyKey, async (req
         return { result: r, resourceId: r.inviteId };
       },
     });
-    publishProjectionUpdated(ctx.userId, ['BUSINESS_MOMENTS'], ctx.correlationId);
+    const hints = ['BUSINESS_MOMENTS', 'BUSINESS_ACTIVITY', 'BUSINESS_MEMBERS'];
+    const targets = new Set<string>([ctx.userId, ...(result.notifyUserIds ?? [])]);
+    for (const uid of targets) {
+      publishProjectionUpdated(uid, hints, ctx.correlationId);
+    }
     res.status(200).json(commandEnvelope(result, ctx.correlationId));
   } catch (e) {
     next(e);

@@ -35,8 +35,10 @@ import com.example.momentra.ui.theme.PlusJakartaSans
 
 private val SheetBg = Color(0xFF161B26)
 private val FieldBg = Color(0xFF252230)
-private val Accent = Color(0xFFE8621A)
-private val Red = Color(0xFFF87171)
+/** TradingInvitePalette accent — business teal, not Group trip orange. */
+private val Accent = TradingInvitePalette.accent
+private val AccentSoft = Color(0xFF5EE0B0)
+private val Red = TradingInvitePalette.negative
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -151,7 +153,7 @@ fun CompanyJoinConfirmSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(Brush.horizontalGradient(listOf(Accent, Color(0xFFFFB598))))
+                    .background(Brush.horizontalGradient(listOf(Accent, AccentSoft)))
                     .clickable(enabled = joinEnabled) {
                         joining = true
                         error = null

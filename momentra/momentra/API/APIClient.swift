@@ -2974,23 +2974,32 @@ final class APIClient {
         companyId: String,
         membershipType: String = "MEMBER",
         operatingRole: String? = nil,
+        title: String? = nil,
         idempotencyKey: String
     ) async throws -> CompanyInvite {
         struct Body: Encodable {
             let companyId: String
             let membershipType: String
             let operatingRole: String?
+            let title: String?
             func encode(to encoder: Encoder) throws {
                 var c = encoder.container(keyedBy: CodingKeys.self)
                 try c.encode(companyId, forKey: .companyId)
                 try c.encode(membershipType, forKey: .membershipType)
                 try c.encodeIfPresent(operatingRole, forKey: .operatingRole)
+                try c.encodeIfPresent(title, forKey: .title)
             }
-            private enum CodingKeys: String, CodingKey { case companyId, membershipType, operatingRole }
+            private enum CodingKeys: String, CodingKey { case companyId, membershipType, operatingRole, title }
         }
+        let trimmedTitle = title?.trimmingCharacters(in: .whitespacesAndNewlines)
         return try await authorizedPost(
             path: "v1/company/invites",
-            body: Body(companyId: companyId, membershipType: membershipType, operatingRole: operatingRole),
+            body: Body(
+                companyId: companyId,
+                membershipType: membershipType,
+                operatingRole: operatingRole,
+                title: (trimmedTitle?.isEmpty == false) ? trimmedTitle : nil
+            ),
             idempotencyKey: idempotencyKey
         )
     }
@@ -6224,6 +6233,7 @@ final class APIClient {
         let membershipId: String
         let userId: String
         let membershipType: String
+        let operatingRole: String?
         let status: String
         let displayName: String?
         /// Caller's own membership (backend CM-18); nil on older servers.

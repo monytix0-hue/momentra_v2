@@ -2295,10 +2295,16 @@ export async function getBusinessMomentProjection(
     }>(
       `SELECT ra.activity_code, ra.title, ra.occurred_at, ra.activity_payload, bmc.business_family
        FROM projection.recent_activity ra
-       JOIN business.business_moment_context bmc
-         ON bmc.moment_id = ra.scope_id::uuid AND bmc.company_id = $1 AND bmc.status = 'ACTIVE'
-       WHERE ra.scope_type = 'MOMENT'
-         AND ra.domain_code = 'BUSINESS'
+       LEFT JOIN business.business_moment_context bmc
+         ON ra.scope_type = 'MOMENT'
+        AND bmc.moment_id = ra.scope_id::uuid
+        AND bmc.company_id = $1
+        AND bmc.status = 'ACTIVE'
+       WHERE ra.domain_code = 'BUSINESS'
+         AND (
+           (ra.scope_type = 'MOMENT' AND bmc.moment_id IS NOT NULL)
+           OR (ra.scope_type = 'COMPANY' AND ra.scope_id = $1::uuid)
+         )
        ORDER BY ra.occurred_at DESC
        LIMIT 8`,
       [scope.companyId]
@@ -2686,14 +2692,17 @@ export async function getBusinessMomentActivity(
             NULLIF(btrim(up.display_name), '') AS actor_display_name
      FROM projection.recent_activity ra
      LEFT JOIN core.user_profile up ON up.user_id = ra.user_id
-     WHERE ra.scope_type = 'MOMENT'
-       AND ra.scope_id = $1::uuid
-       AND ra.domain_code = 'BUSINESS'
-       AND EXISTS (
-         SELECT 1 FROM business.business_moment_context gate
-         WHERE gate.moment_id = ra.scope_id
-           AND gate.company_id = $2::uuid
-           AND gate.status = 'ACTIVE'
+     WHERE ra.domain_code = 'BUSINESS'
+       AND (
+         (ra.scope_type = 'MOMENT'
+           AND ra.scope_id = $1::uuid
+           AND EXISTS (
+             SELECT 1 FROM business.business_moment_context gate
+             WHERE gate.moment_id = ra.scope_id
+               AND gate.company_id = $2::uuid
+               AND gate.status = 'ACTIVE'
+           ))
+         OR (ra.scope_type = 'COMPANY' AND ra.scope_id = $2::uuid)
        )
        AND (
          $3::timestamptz IS NULL

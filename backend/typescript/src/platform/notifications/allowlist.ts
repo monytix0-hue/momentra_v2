@@ -469,7 +469,9 @@ export function notificationCopy(
         body: itemTitle ? `${actor} opened “${itemTitle}”.` : `${actor} opened an issue.`,
       };
     case 'CompanyMemberAdded':
-      return { title: 'New member', body: `${actor} added a company member.` };
+      return payload?.viaInvite
+        ? { title: 'Someone joined', body: `${actor} joined your business.` }
+        : { title: 'New member', body: `${actor} added a company member.` };
     case 'InvestorUpdateCreated':
       return { title: 'Investor update', body: `${actor} posted an investor update.` };
     case 'MeetingRecordCreated':

@@ -213,6 +213,20 @@ export async function resolveRecipients(
     for (const row of admins.rows) pushUnique(row.user_id);
   }
 
+  // CompanyMemberAdded → other ACTIVE company members (invite / roster join)
+  if (ev.event_name === 'CompanyMemberAdded' && targeted.length === 0) {
+    const companyId =
+      (typeof payload.companyId === 'string' ? payload.companyId : null) ?? ev.scope_id;
+    if (companyId) {
+      const members = await pool.query<{ user_id: string }>(
+        `SELECT user_id FROM business.company_membership
+         WHERE company_id = $1 AND status = 'ACTIVE' AND user_id <> $2`,
+        [companyId, ev.actor_user_id]
+      );
+      for (const row of members.rows) pushUnique(row.user_id);
+    }
+  }
+
   // BusinessIssueCreated → organizers when no targets
   if (ev.event_name === 'BusinessIssueCreated' && momentId && targeted.length === 0) {
     const admins = await pool.query<{ user_id: string }>(

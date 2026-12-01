@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.CompanyInviteDto
+import com.example.momentra.data.api.CompanyMemberDto
 import com.example.momentra.data.api.MintCompanyInviteBody
 import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.shell.empty.group.DeviceContact
@@ -329,6 +330,8 @@ internal fun BusinessInviteQr(
     var saved by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var contacts by remember { mutableStateOf<List<DeviceContact>>(emptyList()) }
+    var members by remember { mutableStateOf<List<CompanyMemberDto>>(emptyList()) }
+    var membersLoading by remember { mutableStateOf(false) }
     var hasContacts by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
@@ -338,6 +341,15 @@ internal fun BusinessInviteQr(
 
     val canInvite = role == "OWNER_ADMIN"
     val displayName = title.takeIf { it.isNotBlank() } ?: "this $noun"
+    val momentTitle = title.takeIf { it.isNotBlank() }
+
+    suspend fun refreshMembers(id: String) {
+        membersLoading = true
+        runCatching { ApiClient.apiService.listCompanyMembers(id).data.members }
+            .onSuccess { members = it }
+            .onFailure { /* keep prior roster */ }
+        membersLoading = false
+    }
 
     LaunchedEffect(momentId) {
         if (momentId.isNullOrBlank()) return@LaunchedEffect
@@ -345,6 +357,11 @@ internal fun BusinessInviteQr(
             ApiClient.apiService.listBusinessMoments(limit = 50).data.items
                 .firstOrNull { it.momentId == momentId }?.companyId
         }.onSuccess { companyId = it }.onFailure { companyId = null }
+    }
+
+    LaunchedEffect(companyId) {
+        val id = companyId ?: return@LaunchedEffect
+        refreshMembers(id)
     }
 
     LaunchedEffect(companyId, roleCode) {
@@ -359,6 +376,7 @@ internal fun BusinessInviteQr(
                     companyId = id,
                     membershipType = businessInviteMembership(roleCode),
                     operatingRole = roleCode,
+                    title = momentTitle,
                 ),
             ).data
         }.fold(
@@ -366,6 +384,7 @@ internal fun BusinessInviteQr(
                 invite = it
                 copied = false
                 saved = false
+                refreshMembers(id)
             },
             onFailure = { if (invite == null) mintError = it.message ?: "Could not mint an invite" },
         )
@@ -777,6 +796,29 @@ internal fun BusinessInviteQr(
                 }
             }
         }
+
+        val activeMembers = members.filter { it.status.equals("ACTIVE", ignoreCase = true) }
+        if (membersLoading && activeMembers.isEmpty()) {
+            CircularProgressIndicator(
+                color = palette.accent,
+                modifier = Modifier.size(22.dp),
+                strokeWidth = 2.dp,
+            )
+        } else if (activeMembers.isNotEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Members (${activeMembers.size})",
+                    color = palette.textMuted,
+                    fontFamily = PlusJakartaSans,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 11.sp,
+                    letterSpacing = 0.4.sp,
+                )
+                activeMembers.forEach { member ->
+                    BusinessInviteMemberRow(member = member, palette = palette)
+                }
+            }
+        }
     } else {
         Text(
             "Invites are owner-only. Ask the owner or an admin for the link — no role is granted without them.",
@@ -840,6 +882,74 @@ internal val TradingInvitePalette = InvitePalette(
     warning = Color(0xFFF5B83D),
     negative = Color(0xFFF87171),
 )
+
+@Composable
+private fun BusinessInviteMemberRow(
+    member: CompanyMemberDto,
+    palette: InvitePalette,
+) {
+    val name = member.displayName?.takeIf { it.isNotBlank() }
+        ?: if (member.isSelf == true) "You" else "Member"
+    val roleLabel = member.operatingRole?.takeIf { it.isNotBlank() }?.let { businessInviteRoleLabel(it) }
+        ?: member.membershipType.replace('_', ' ').lowercase().replaceFirstChar { it.titlecase() }
+    val active = member.status.equals("ACTIVE", ignoreCase = true)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(palette.field)
+            .border(1.dp, palette.chipStroke, RoundedCornerShape(8.dp))
+            .padding(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(CircleShape)
+                .background(palette.accent.copy(alpha = 0.2f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?",
+                color = palette.accent,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = PlusJakartaSans,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                name,
+                color = palette.textPrimary,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                fontFamily = PlusJakartaSans,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                roleLabel,
+                color = palette.textMuted,
+                fontSize = 11.sp,
+                fontFamily = PlusJakartaSans,
+            )
+        }
+        Text(
+            if (active) "Active" else member.status.replaceFirstChar { it.titlecase() },
+            color = if (active) palette.accent else palette.warning,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            fontFamily = PlusJakartaSans,
+            modifier = Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .background(
+                    if (active) palette.accent.copy(alpha = 0.12f) else palette.warning.copy(alpha = 0.12f),
+                )
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+        )
+    }
+}
 
 /** Shell moment-switcher invite — resolves operating role then hosts [BusinessInviteQr]. */
 @Composable

@@ -3,7 +3,7 @@ title: Business invite codes redeem on company /c/ not group /j/
 author: Resolvingpoint-dot
 date: 2026-12-01
 branch: feat/business-v4-greenfield
-cost: { minutes: 103, tokens: 176421 }
+cost: { minutes: 158, tokens: 282995 }
 id: l-0650d3c2
 scope: repo
 status: active
@@ -28,11 +28,15 @@ touches:
 - Clients pass `archiveMomentSkus` on `POST /v1/moments/:id/delete`. Listing for the prompt uses `momentIdExact=true`.
 After company invite redeem, shells must retry getBootstrap, applyBootstrapInventory, then selectCompany — because redeem only creates company_membership and onCompanyCreated forced Empty/First Moment while discarding bootstrap. Otherwise the app opens and membership exists but no business moment appears.
 Marketing QA-01 uses seven lifecycle stages (Plan→Review) and twelve channel families as presentation roll-ups. Operational action (Creative/Publish/Booking/…) stays independent for evidence/booking gates. Server derives channelFamily; clients mirror marketing-taxonomy.ts. Own Pulse Edit wired like Client (MKT-08). Legacy chips map without rewriting posted money.
+Company invite mint accepts optional `title` (Business moment name) in `title_snapshot`; redeem of a new member fans out `projection.recent_activity` with `BUSINESS`/`COMPANY`/`BUSINESS_MEMBER_JOINED` to other ACTIVE members, returns `notifyUserIds`, and puts `targetUserIds` + `actorDisplayName` + `viaInvite` on `CompanyMemberAdded` so the notification worker notifies hosts. Business activity/pulse queries also include COMPANY-scoped rows. CompanyJoinConfirm uses TradingInvitePalette teal; BusinessInviteQr shows Members via listCompanyMembers and remints with moment title on `/c/`.
+In AppShellScreen, host BusinessShellInviteSheet outside the `selectedContext == GROUP` sheet block. MomentSwitcher sets businessInviteSheetOpen in BUSINESS context, so nesting the sheet under the Group-only if made the invite button a no-op on Android.
 
 ## Tried and ruled out
 - Sharing company invites on `/j/` or letting `GroupJoinLink` take the last path segment of a `/c/` URL: clients hit `GET /v1/group/invites/{code}` and return RESOURCE_NOT_FOUND ("Invite not found").
 - Archiving the whole company catalogue on moment delete: breaks multi-moment companies.
 Merging Client and Own flows; replacing the 17 widgets; treating family as a second cost/result dimension.
+Writing both COMPANY and MOMENT recent_activity rows for the same `source_event_id` — unique `(user_id, source_event_id)` makes the second insert a no-op; prefer COMPANY scope + projection query widen instead.
+Leaving the company invite host inside the Group finance/invite sheet cluster — unreachable when context is BUSINESS.
 
 ## Watch out
 - Stale QRs minted before the `/c/` mint fix still look like group links; remint after deploy.
@@ -41,6 +45,8 @@ Merging Client and Own flows; replacing the 17 widgets; treating family as a sec
 - Old shared SKUs with null moment_id will not be removed by Delete SKUs; remint/retag if users expect wipe-all.
 Do not consume the pending /c/ join code when the confirm sheet opens; only after successful Join. Otherwise dismiss burns the invite until the link is opened again.
 Campaign-scope activities must not carry a channel. Suggestion selection only prefills name/action — Save creates the ACTIVITY. Do not silent-reclassify historical spend/results.
+Stale `/j/` QRs still redeem as Group. `CompanyMemberPayload.operatingRole` is optional for older servers. Remint after deploy for teal join preview with moment title.
+iOS GroupInvitePeopleSheet still has no selectedContext == .group guard; Android group sheets remain Group-gated. Keep Business invite hosts sibling to (not inside) Group-only composition.
 
 ## In the code
 - `backend/typescript/src/modules/business/company-invite-service.ts` builds `/c/` invitePath and inviteUrl.

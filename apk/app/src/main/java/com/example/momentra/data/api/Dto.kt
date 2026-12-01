@@ -817,6 +817,8 @@ data class MintCompanyInviteBody(
     @SerializedName("companyId") val companyId: String,
     @SerializedName("membershipType") val membershipType: String = "MEMBER",
     @SerializedName("operatingRole") val operatingRole: String? = null,
+    /** Optional Business moment title from the shell; backend falls back to company display name. */
+    @SerializedName("title") val title: String? = null,
 )
 
 data class RedeemCompanyInviteResultDto(
@@ -3627,6 +3629,7 @@ data class CompanyMemberDto(
     @SerializedName("membershipId") val membershipId: String,
     @SerializedName("userId") val userId: String,
     @SerializedName("membershipType") val membershipType: String,
+    @SerializedName("operatingRole") val operatingRole: String? = null,
     val status: String = "ACTIVE",
     @SerializedName("displayName") val displayName: String? = null,
     /** Caller's own membership (backend CM-18); null on older servers. */
