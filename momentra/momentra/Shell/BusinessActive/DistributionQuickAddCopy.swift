@@ -133,7 +133,7 @@ enum DistributionQuickAddCopy {
         }
     }
 
-    static func emptyBody(mode: String, party: String? = nil) -> String {
+    static func emptyBody(mode: String, party: String? = nil, returnDirection: String? = nil) -> String {
         let who = (party ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         func name(_ fallback: String) -> String { who.isEmpty ? fallback : who }
         switch mode.uppercased() {
@@ -142,6 +142,9 @@ enum DistributionQuickAddCopy {
         case "PAYMENT", "REIMBURSE":
             return "\(name("This supplier")) has no unpaid or part-paid purchases or expenses. Record a purchase first, or pick another supplier. Payment never creates a purchase."
         case "RETURN":
+            if (returnDirection ?? "").localizedCaseInsensitiveContains("Supplier") {
+                return "\(name("This party")) has no posted purchase with returnable qty or amount. A return needs an eligible source — no free-standing debit note."
+            }
             return "\(name("This party")) has no posted sale with returnable qty or amount. A return needs an eligible source — no free-standing credit note."
         case "SHIPMENT", "DELIVERY":
             return "\(name("This party")) has no undelivered sale or unreceived purchase qty. Delivery never creates a sale or purchase."

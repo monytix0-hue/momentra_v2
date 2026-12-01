@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// One cart line for Itemized SALE / PURCHASE / ORDER (APK `savedLines` parity).
 struct TradingCaptureLine: Identifiable, Equatable {
@@ -104,6 +105,8 @@ struct TradingCaptureDraft {
     var paymentReference = ""
     /// DST-QA-05 Detailed expense purpose.
     var purpose = ""
+    /// Latest remaining amount suggested for TRD settlement prefill (`settlementPrefill`).
+    var settlementAmountSuggestion: String?
 }
 
 /// APK `ExpenseGroups` taxonomy for SPEND Detailed.
@@ -157,9 +160,25 @@ struct TradingCaptureForm: View {
     @State private var obligationPrefillShipment = false
     @State private var seeded = false
     @State private var browserKind: OperatingBrowserKind? = nil
+    @State private var tableMasters: [OperatingMasterPayload] = []
+    @State private var typeInKind: String? = nil
+    @State private var lastOrderCommitmentPrefill: String? = nil
+    @FocusState private var focusedLov: String?
 
     private var isDistribution: Bool {
         (projection?.subtype ?? "").uppercased() == "DISTRIBUTION_DEALERSHIP"
+    }
+
+    private var isTradingWholesale: Bool {
+        (projection?.subtype ?? "").uppercased() == "TRADING_WHOLESALE"
+    }
+
+    private var usesTradingSettlementLayout: Bool {
+        isTradingWholesale || isDistribution
+    }
+
+    private var selectedPaymentRow: OperatingPaymentPayload? {
+        projection?.paymentReadiness?.first(where: { $0.id == draft.parentEventId })
     }
 
     /// TRD-QA (`33:16306`, `39:15741`, `44:15726`, `44:15784`): Trading · Northstar shares the
@@ -306,6 +325,14 @@ struct TradingCaptureForm: View {
                 .padding(.vertical, 12)
                 .background(Color(red: 0.04, green: 0.05, blue: 0.09))
         }
+        .task(id: "\(projection?.companyId ?? "")-\(momentId)") {
+            await loadTableMasters()
+        }
+        .onChange(of: typeInKind) { _, kind in
+            guard let kind else { return }
+            focusedLov = kind
+            typeInKind = nil
+        }
         .onAppear {
             // Baseline after the defaults below land, so seeded values don't count as edits.
             DispatchQueue.main.async {
@@ -333,6 +360,10 @@ struct TradingCaptureForm: View {
                draft.channel.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 draft.channel = firstChannel
             }
+            if ["ORDER", "CUSTOMER_ORDER"].contains(mode.uppercased()) {
+                draft.orderSide = TradingOrderSheetPolicy.resolvedOrderSide(draft.orderSide)
+                applyOrderCommitmentPrefill()
+            }
         }
         .sheet(item: Binding(
             get: { lovKind.map { CaptureSheetCode(code: $0) } },
@@ -342,13 +373,28 @@ struct TradingCaptureForm: View {
                 kind: item.code,
                 title: operatingLovTitle(for: item.code),
                 options: lovOptions(for: item.code),
-                canAdd: OperatingLovKind.canCreateMaster(item.code),
+                canAdd: OperatingLovKind.allowsFreeTextEntry(item.code)
+                    || OperatingLovKind.canCreateMaster(item.code),
                 accent: accent,
                 companyId: projection?.companyId,
                 momentId: momentId,
                 onSelect: { applyLov(kind: item.code, option: $0) },
                 onAdd: { name, unit, conversion in
-                    Task { await createMaster(kind: item.code, name: name, unit: unit, conversion: conversion) }
+                    if OperatingLovKind.allowsFreeTextEntry(item.code) {
+                        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+                        guard !trimmed.isEmpty else { return }
+                        applyLov(
+                            kind: item.code,
+                            option: OperatingLovOption(
+                                id: "custom-expense-payee-\(trimmed.lowercased())",
+                                name: trimmed,
+                                kind: item.code,
+                                category: "All"
+                            )
+                        )
+                    } else {
+                        Task { await createMaster(kind: item.code, name: name, unit: unit, conversion: conversion) }
+                    }
                 },
                 onDismiss: { lovKind = nil }
             )
@@ -359,6 +405,8 @@ struct TradingCaptureForm: View {
                 kind: kind,
                 accent: accent,
                 distribution: isDistribution,
+                companyId: projection?.companyId,
+                momentId: momentId,
                 onAdd: { item in
                     applyBrowserItem(item)
                     browserKind = nil
@@ -382,7 +430,9 @@ struct TradingCaptureForm: View {
             draft.parentEventId = item.id
             if draft.title.isEmpty { draft.title = item.name }
             if let party = item.party { draft.counterparty = party }
-            if let amt = item.unitPrice { draft.amount = amt }
+            if let amt = item.unitPrice {
+                draft.amount = amt
+            }
         case .parts, .materials, .services:
             priorOnHand = item.onHand
             draft.itemName = item.name
@@ -433,8 +483,9 @@ struct TradingCaptureForm: View {
             if picked == "Reprint" { mode = "REPRINT"; draft.entryMode = "Quick amount"; return }
             draft.entryMode = picked
         }
+        openOrdersLink
         if draft.entryMode == "Itemized" {
-            itemizedEditor(addLabel: "+ Add item to sale")
+            itemizedEditor(addLabel: "+ Add item to sale", includeOpenOrdersLink: false)
             fieldError("lines")
             amountHero(label: "Sale total", readOnly: true, value: linesTotalRaw ?? draft.amount)
         } else {
@@ -464,7 +515,6 @@ struct TradingCaptureForm: View {
             fieldError("dueDate")
             lovField("Payment terms", value: draft.paymentTerms, kind: OperatingLovKind.paymentTerms)
         }
-        lovField("Open orders", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.openOrders)
         if draft.entryMode == "Itemized" {
             Text("Delivery status").font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
             chipRow(
@@ -486,9 +536,24 @@ struct TradingCaptureForm: View {
 
     @ViewBuilder
     private var purchaseBody: some View {
+        let itemized = draft.entryMode.localizedCaseInsensitiveContains("Item")
+        let payWire = TradingQuickAddPolicy.normalizePaymentState(draft.paymentChoice.ifBlankDefault("Pay later"))
+        let receiptWire = itemized
+            ? (TradingQuickAddPolicy.normalizeReceiptState(draft.receiptState) ?? "AWAITING")
+            : "AWAITING"
+        let flags = TradingQuickAddPolicy.purchaseFields(
+            itemized: itemized,
+            paymentState: payWire,
+            receiptState: receiptWire
+        )
         chipRow(["Quick cost", "Itemized"], selected: draft.entryMode) { draft.entryMode = $0 }
-        if draft.entryMode == "Itemized" {
-            itemizedEditor(addLabel: "+ Add item to purchase")
+        if itemized {
+            lovField(
+                "Open purchase orders",
+                value: draft.parentEventId.isEmpty ? "" : draft.title,
+                kind: OperatingLovKind.purchaseOrder
+            )
+            itemizedEditor(addLabel: "+ Add item to purchase", includeOpenOrdersLink: false)
             amountHero(label: "Purchase total", readOnly: true, value: linesTotalRaw ?? draft.amount)
         } else {
             amountHero(label: "Purchase amount (M)", readOnly: false, value: draft.amount)
@@ -497,19 +562,52 @@ struct TradingCaptureForm: View {
         if gstTrackingOn {
             gstSupplySection
         }
-        field("Title", text: $draft.title)
         lovField("Supplier", value: draft.counterparty, kind: "SUPPLIER")
         fieldError("party")
         nativeDate("Purchase date", iso: $draft.occurredAt)
         paymentChips(saleStyle: false)
-        if draft.paymentChoice == "Part paid" {
+        if flags.showPaidNow {
             field("Paid now", text: $draft.receivedAmount)
+            fieldError("received")
         }
-        chipRow(["Received now", "Receive later"], selected: draft.receiptState) { draft.receiptState = $0 }
+        if flags.showPaymentDue {
+            nativeDate("Payment due date", iso: $draft.dueAt)
+            fieldError("dueDate")
+        }
+        if flags.showReceiptState {
+            chipRow(
+                ["Fully received", "Partially received", "Receive later"],
+                selected: receiptChipLabel(receiptWire)
+            ) { draft.receiptState = $0 }
+        }
+        if flags.showReceivedQty {
+            field("Quantity received now", text: $draft.quantityReceived)
+            fieldError("quantity")
+        }
+        if flags.showReceiptDue {
+            nativeDate("Receipt due date", iso: $draft.goodsDueAt)
+        }
+        if !itemized {
+            Text("Quick cost does not add stock until goods are received on a later record.")
+                .font(.system(size: 12))
+                .foregroundStyle(Color.white.opacity(0.45))
+        } else {
+            Text("Stock moves only for the quantity received now.")
+                .font(.system(size: 12))
+                .foregroundStyle(Color.white.opacity(0.45))
+        }
         if gstTrackingOn {
             moreDetailsSection(includeTax: false, includeOwnership: true)
         } else {
             moreDetailsSection(includeTax: true, includeOwnership: true)
+        }
+    }
+
+    private func receiptChipLabel(_ wire: String) -> String {
+        switch wire {
+        case "PART_RECEIVED": return "Partially received"
+        case "AWAITING": return "Receive later"
+        default: return "Fully received"
         }
     }
 
@@ -518,17 +616,41 @@ struct TradingCaptureForm: View {
         if tradingQa && !hasOpenSource {
             emptySourceCard
         }
-        amountHero(label: "Collection amount (M)", readOnly: false, value: draft.amount)
-        fieldError("amount")
-        lovField("Amount now", value: draft.amount, kind: OperatingLovKind.amountNow)
-        field("Title", text: $draft.title)
-        lovField("Customer", value: draft.counterparty, kind: "BUYER")
-        lovField("Open invoices", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.openInvoices)
-        fieldError("source")
-        nativeDate("Collection date", iso: $draft.occurredAt)
-        methodChips
-        referenceField
-        moreDetailsSection(includeTax: false)
+        if usesTradingSettlementLayout {
+            lovField(
+                "Open invoices",
+                value: selectedPaymentRow?.title ?? "",
+                kind: OperatingLovKind.openInvoices
+            )
+            fieldError("source")
+            settlementBalanceSummary(collection: true)
+            amountHero(label: "Collection amount (M)", readOnly: false, value: draft.amount)
+                .onChange(of: selectedPaymentRow?.amount) { _, remaining in
+                    refreshTradingSettlementAmount(remaining: remaining)
+                }
+            fieldError("amount")
+            lovField(
+                isDistribution ? "Customer / dealer" : "Customer",
+                value: draft.counterparty,
+                kind: "BUYER"
+            )
+            nativeDate("Collection date", iso: $draft.occurredAt)
+            methodChips
+            referenceField
+            moreDetailsSection(includeTax: false)
+        } else {
+            amountHero(label: "Collection amount (M)", readOnly: false, value: draft.amount)
+            fieldError("amount")
+            lovField("Amount now", value: draft.amount, kind: OperatingLovKind.amountNow)
+            field("Title", text: $draft.title)
+            lovField("Customer", value: draft.counterparty, kind: "BUYER")
+            lovField("Open invoices", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.openInvoices)
+            fieldError("source")
+            nativeDate("Collection date", iso: $draft.occurredAt)
+            methodChips
+            referenceField
+            moreDetailsSection(includeTax: false)
+        }
     }
 
     @ViewBuilder
@@ -536,17 +658,37 @@ struct TradingCaptureForm: View {
         if tradingQa && !hasOpenSource {
             emptySourceCard
         }
-        amountHero(label: "Payment amount (M)", readOnly: false, value: draft.amount)
-        fieldError("amount")
-        lovField("Document amount", value: draft.amount, kind: OperatingLovKind.documentAmount)
-        field("Title", text: $draft.title)
-        lovField("Supplier / payee", value: draft.counterparty, kind: OperatingLovKind.payee)
-        lovField("Open payables", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.openPayables)
-        fieldError("source")
-        nativeDate("Payment date", iso: $draft.occurredAt)
-        methodChips
-        referenceField
-        moreDetailsSection(includeTax: false)
+        if usesTradingSettlementLayout {
+            lovField(
+                "Open payables",
+                value: selectedPaymentRow?.title ?? "",
+                kind: OperatingLovKind.openPayables
+            )
+            fieldError("source")
+            settlementBalanceSummary(collection: false)
+            amountHero(label: "Payment amount (M)", readOnly: false, value: draft.amount)
+                .onChange(of: selectedPaymentRow?.amount) { _, remaining in
+                    refreshTradingSettlementAmount(remaining: remaining)
+                }
+            fieldError("amount")
+            lovField("Supplier / payee", value: draft.counterparty, kind: OperatingLovKind.payee)
+            nativeDate("Payment date", iso: $draft.occurredAt)
+            methodChips
+            referenceField
+            moreDetailsSection(includeTax: false)
+        } else {
+            amountHero(label: "Payment amount (M)", readOnly: false, value: draft.amount)
+            fieldError("amount")
+            lovField("Document amount", value: draft.amount, kind: OperatingLovKind.documentAmount)
+            field("Title", text: $draft.title)
+            lovField("Supplier / payee", value: draft.counterparty, kind: OperatingLovKind.payee)
+            lovField("Open payables", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.openPayables)
+            fieldError("source")
+            nativeDate("Payment date", iso: $draft.occurredAt)
+            methodChips
+            referenceField
+            moreDetailsSection(includeTax: false)
+        }
     }
 
     @ViewBuilder
@@ -562,13 +704,13 @@ struct TradingCaptureForm: View {
         if draft.spendDetail {
             field("Purpose", text: $draft.purpose)
         }
-        lovField("Payee", value: draft.counterparty, kind: OperatingLovKind.payee)
-        fieldError("party")
         lovField("Payment method", value: draft.method.isEmpty ? "Cash" : draft.method, kind: OperatingLovKind.paymentMethod)
         referenceField
         nativeDate("Spend date", iso: $draft.occurredAt)
         paymentChips(saleStyle: false)
         if draft.paymentChoice != "Paid" {
+            lovField("Payee", value: draft.counterparty, kind: OperatingLovKind.expensePayee)
+            fieldError("party")
             nativeDate("Due date", iso: $draft.dueAt)
             fieldError("dueDate")
         }
@@ -587,17 +729,6 @@ struct TradingCaptureForm: View {
             if picked == "Transfer" { mode = "TRANSFER"; return }
             draft.stockAction = stockAction(from: picked)
         }
-        TradingAmountHero(
-            label: "Quantity (M)",
-            currency: "Qty · \(draft.unit.ifBlankDefault("pc"))",
-            accent: accent,
-            text: $draft.quantity,
-            hint: "Shows prior → delta → result",
-            isQuantity: true,
-            unitOverride: "Qty · \(draft.unit.ifBlankDefault("pc"))"
-        )
-        field("Title", text: $draft.title)
-        fieldError("quantity")
         lovField("Item / SKU", value: draft.itemName, kind: "PRODUCT")
         fieldError("item")
         HStack(spacing: 12) {
@@ -609,6 +740,16 @@ struct TradingCaptureForm: View {
                 .foregroundStyle(accent)
         }
         lovField("UOM", value: draft.unit, kind: "UOM")
+        TradingAmountHero(
+            label: "Quantity (M)",
+            currency: "Qty · \(draft.unit.ifBlankDefault("pc"))",
+            accent: accent,
+            text: $draft.quantity,
+            hint: "Shows prior → delta → result",
+            isQuantity: true,
+            unitOverride: "Qty · \(draft.unit.ifBlankDefault("pc"))"
+        )
+        fieldError("quantity")
         lovField("Location", value: draft.location, kind: OperatingLovKind.location)
         lovField("Stock reason", value: draft.stockReason, kind: OperatingLovKind.stockReason)
         fieldError("reason")
@@ -617,71 +758,34 @@ struct TradingCaptureForm: View {
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(Color(hex: 0xFBBF24))
         }
-        lovField("Stock quantity", value: draft.quantity, kind: OperatingLovKind.stockQty)
         nativeDate("Count date", iso: $draft.occurredAt)
         moreDetailsSection(includeTax: false, includeOwnership: true)
     }
 
     @ViewBuilder
     private var orderBody: some View {
-        if isDistribution {
-            // DST-QA-11 — Buyer / dealer; fulfillment status; dispatch note.
-            field("Buyer / dealer *", text: $draft.counterparty)
-            field("Order / dispatch reference *", text: $draft.title)
-            chipRow(["Open", "In progress", "Dispatched", "Completed", "Cancelled", "Delayed", "Blocked"], selected: draft.activityStatus) {
-                draft.activityStatus = $0
-            }
-            field("Fulfillment note", text: $draft.note)
-            amountHero(label: "Value · Optional", readOnly: false, value: draft.amount)
-            nativeDate("Order date", iso: $draft.occurredAt)
-            summaryCard("After save", ["Saves a dispatch note.", "This does not create a sale or a money record."])
-        } else {
-            chipRow(["Customer order", "Supplier order", "Delivery"], selected: draft.orderSide) { picked in
-                if picked == "Delivery" { mode = "SHIPMENT"; return }
-                draft.orderSide = picked
-            }
-            amountHero(label: "Commitment amount", readOnly: false, value: draft.amount)
-            field("Title *", text: $draft.title)
-            lovField(
-                draft.orderSide.hasPrefix("Supplier") ? "Supplier" : "Customer",
-                value: draft.counterparty,
-                kind: draft.orderSide.hasPrefix("Supplier") ? "SUPPLIER" : "BUYER"
-            )
-            nativeDate("Order date", iso: $draft.occurredAt)
-            itemizedEditor(addLabel: "+ Add line")
-            nativeDate("Expected delivery", iso: $draft.dueAt)
-            chipRow(["Open confirmed", "Draft", "Cancelled"], selected: draft.activityStatus) {
-                draft.activityStatus = $0
-            }
-            moreDetailsSection(includeTax: true)
-        }
+        tradingOrderFields
     }
 
     @ViewBuilder
     private var shipmentBody: some View {
-        if isDistribution {
-            // DST-QA-12 — Shipment / delivery reference; delivery status; delivery note; dealer.
-            field("Shipment / delivery reference *", text: $draft.title)
-            chipRow(["Delivered", "Out for delivery", "Delayed", "Blocked", "Cancelled"], selected: draft.activityStatus) {
-                draft.activityStatus = $0
-            }
-            field("Delivery note *", text: $draft.note)
-            field("Dealer *", text: $draft.counterparty)
-            field("Linked dispatch", text: $draft.parentEventId)
-            // Shared DST-QA validation requires a positive quantity for SHIPMENT/DELIVERY — the
-            // input was missing here, so Save stayed disabled with an invisible "quantity" error.
-            field("Quantity", text: $draft.quantity)
-            fieldError("quantity")
-            amountHero(label: "Value · Optional", readOnly: false, value: draft.amount)
-            summaryCard("After save", ["Saves a delivery note.", "Money totals stay unchanged."])
-        } else {
-            chipRow(["Outgoing", "Incoming", "Hold DO"], selected: draft.shipmentDirection) { picked in
-                if picked == "Hold DO" {
-                    mode = "HOLD"
-                    draft.holdTarget = "Shipment"
-                    return
-                }
-                draft.shipmentDirection = picked
+        chipRow(["Outgoing", "Incoming"], selected: draft.shipmentDirection) { picked in
+            draft.shipmentDirection = picked
+            draft.parentEventId = ""
+            draft.title = ""
+            draft.quantity = ""
+            draft.counterparty = ""
+            draft.remainingHint = ""
+            draft.savedLines = []
+        }
+            lovField(
+                draft.shipmentDirection == "Incoming" ? "Purchase source *" : "Sale source *",
+                value: draft.parentEventId.isEmpty ? "" : draft.title,
+                kind: OperatingLovKind.pendingDeliveries
+            )
+            fieldError("source")
+            if !draft.savedLines.isEmpty {
+                deliveryLineCart
             }
             TradingAmountHero(
                 label: "Qty delivered (M)",
@@ -692,29 +796,34 @@ struct TradingCaptureForm: View {
                 isQuantity: true,
                 unitOverride: "Qty · \(draft.unit.ifBlankDefault("pc"))"
             )
-            field("Title", text: $draft.title)
-            lovField(
-                draft.shipmentDirection == "Incoming" ? "Purchase source *" : "Sale source *",
-                value: draft.parentEventId.isEmpty ? "" : draft.title,
-                kind: OperatingLovKind.pendingDeliveries
-            )
+            .onChange(of: draft.savedLines) { _, lines in
+                let sum = TradingDeliveryPrefillPolicy.sumLineQty(lines)
+                if !sum.isEmpty { draft.quantity = sum }
+            }
+            fieldError("quantity")
             lovField("Party", value: draft.counterparty, kind: draft.shipmentDirection == "Incoming" ? "SUPPLIER" : "BUYER")
             nativeDate("Delivery date", iso: $draft.occurredAt)
             lovField("Carrier / ref", value: draft.carrier, kind: OperatingLovKind.carrier)
             lovField("UOM", value: draft.unit, kind: "UOM")
             lovField("Note", value: draft.note, kind: OperatingLovKind.note)
             moreDetailsSection(includeTax: false)
-        }
     }
 
     @ViewBuilder
     private var returnBody: some View {
-        chipRow(["Customer return", "Supplier return"], selected: draft.returnDirection) {
-            draft.returnDirection = $0
+        chipRow(["Customer return", "Supplier return"], selected: draft.returnDirection) { picked in
+            draft.returnDirection = picked
+            draft.parentEventId = ""
+            draft.amount = ""
+            draft.counterparty = ""
+            draft.quantity = ""
+            draft.savedLines = []
         }
         if tradingQa && !hasOpenSource {
             emptySourceCard
         }
+        lovField("Returnable source *", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.returnable)
+        fieldError("source")
         chipRow(["Quick amount", "Itemized"], selected: draft.entryMode) { draft.entryMode = $0 }
         if draft.entryMode == "Itemized" {
             itemizedEditor(addLabel: "+ Add returned item")
@@ -724,8 +833,6 @@ struct TradingCaptureForm: View {
         }
         fieldError("amount")
         field("Title *", text: $draft.title)
-        lovField("Returnable source *", value: draft.parentEventId.isEmpty ? "" : draft.title, kind: OperatingLovKind.returnable)
-        fieldError("source")
         lovField(
             "Party",
             value: draft.counterparty,
@@ -951,6 +1058,53 @@ struct TradingCaptureForm: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
+    @ViewBuilder
+    private var tradingOrderFields: some View {
+        let side = TradingOrderSheetPolicy.resolvedOrderSide(draft.orderSide)
+        chipRow(TradingOrderSheetPolicy.modeChips, selected: side) { picked in
+            draft.orderSide = TradingOrderSheetPolicy.resolvedOrderSide(picked)
+        }
+        field("Title *", text: $draft.title)
+        lovField(
+            TradingOrderSheetPolicy.partyLabel(
+                purchaseSide: side.hasPrefix("Supplier"),
+                distribution: isDistribution
+            ),
+            value: draft.counterparty,
+            kind: side.hasPrefix("Supplier") ? "SUPPLIER" : "BUYER"
+        )
+        nativeDate("Order date", iso: $draft.occurredAt)
+        itemizedEditor(addLabel: "+ Add line")
+        orderCommitmentHero
+        nativeDate("Expected delivery", iso: $draft.dueAt)
+        chipRow(["Open confirmed", "Draft", "Cancelled"], selected: draft.activityStatus) {
+            draft.activityStatus = $0
+        }
+        moreDetailsSection(includeTax: true)
+    }
+
+    private var orderCommitmentPrefill: String? {
+        TradingOrderSheetPolicy.commitmentPrefill(
+            quantity: draft.quantity,
+            unitPrice: draft.unitPrice,
+            extraLineTotals: draft.savedLines.compactMap(\.lineTotal)
+        )
+    }
+
+    private var orderCommitmentHero: some View {
+        amountHero(label: "Commitment amount", readOnly: true, value: draft.amount)
+            .onChange(of: draft.quantity) { _, _ in applyOrderCommitmentPrefill() }
+            .onChange(of: draft.unitPrice) { _, _ in applyOrderCommitmentPrefill() }
+            .onChange(of: draft.savedLines) { _, _ in applyOrderCommitmentPrefill() }
+    }
+
+    private func applyOrderCommitmentPrefill() {
+        if let next = orderCommitmentPrefill {
+            draft.amount = next
+        }
+        lastOrderCommitmentPrefill = orderCommitmentPrefill
+    }
+
     private func amountHero(label: String, readOnly: Bool, value: String) -> some View {
         TradingAmountHero(
             label: label,
@@ -979,28 +1133,43 @@ struct TradingCaptureForm: View {
         let options = saleStyle
             ? ["Received", "Part paid", "Pay later"]
             : ["Paid", "Part paid", "Pay later"]
-        return chipRow(options, selected: draft.paymentChoice) { draft.paymentChoice = $0 }
+        return chipRow(options, selected: draft.paymentChoice) { picked in
+            draft.paymentChoice = picked
+            if mode.uppercased() == "SPEND", picked == "Paid" {
+                draft.counterparty = ""
+                draft.receivedAmount = ""
+            }
+        }
     }
 
     @ViewBuilder
-    private func itemizedEditor(addLabel: String) -> some View {
+    private var openOrdersLink: some View {
+        Button(TradingSaleSheetPolicy.openOrdersLabel) { browserKind = .openOrders }
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(accent)
+    }
+
+    @ViewBuilder
+    private func itemizedEditor(addLabel: String, includeOpenOrdersLink: Bool = true) -> some View {
         lovField("Item", value: draft.itemName, kind: "PRODUCT")
         HStack(spacing: 12) {
-            Button("SKU browser") { browserKind = .parts }
+            ForEach(TradingSaleSheetPolicy.linksBelowItem(isTradingSale: !includeOpenOrdersLink), id: \.self) { label in
+                Button(label) {
+                    switch label {
+                    case "SKU browser": browserKind = .parts
+                    case TradingSaleSheetPolicy.openOrdersLabel: browserKind = .openOrders
+                    default: browserKind = .batch
+                    }
+                }
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(accent)
-            Button("Open orders") { browserKind = .openOrders }
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(accent)
-            Button("Batch FEFO") { browserKind = .batch }
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(accent)
+            }
         }
         HStack(spacing: 8) {
-            lovField("Qty", value: draft.quantity, kind: OperatingLovKind.lineQty)
+            lovOrTypeField("Qty", text: $draft.quantity, kind: OperatingLovKind.lineQty, keyboard: .numberPad)
             lovField("Unit", value: draft.unit, kind: "UOM")
         }
-        lovField("Unit price", value: draft.unitPrice, kind: OperatingLovKind.price)
+        lovOrTypeField("Unit price", text: $draft.unitPrice, kind: OperatingLovKind.price, keyboard: .decimalPad)
         if !draft.itemName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             Button(addLabel) { addPendingLine() }
                 .font(.system(size: 13, weight: .semibold))
@@ -1202,7 +1371,7 @@ struct TradingCaptureForm: View {
                 if $0 == "Not configured" { draft.supplyChoice = "" }
             }
             if draft.taxMode != "Not configured" {
-                Text("Supply")
+                Text(mode.uppercased() == "PURCHASE" ? "Supplier location" : "Supply")
                     .font(.system(size: 11))
                     .foregroundStyle(draft.highlightSupply ? Color.red.opacity(0.9) : Color.white.opacity(0.55))
                 chipRow(
@@ -1276,6 +1445,61 @@ struct TradingCaptureForm: View {
             }
             .padding(12)
             .background(Color.white.opacity(0.04))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+    }
+
+    private var allMasters: [OperatingMasterPayload] {
+        var seen = Set<String>()
+        var rows: [OperatingMasterPayload] = []
+        for master in tableMasters + (projection?.masters ?? []) {
+            let key = master.id.isEmpty
+                ? "\(master.kind.uppercased())|\(master.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())"
+                : master.id
+            if seen.insert(key).inserted { rows.append(master) }
+        }
+        return rows
+    }
+
+    private func loadTableMasters() async {
+        guard let companyId = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !companyId.isEmpty else { return }
+        do {
+            let list = try await APIClient.shared.listOperatingMasters(companyId: companyId, momentId: momentId)
+            tableMasters = list.items
+        } catch {
+            // Keep any previously loaded table rows; product pickers still have the projection.
+        }
+    }
+
+    private func lovOrTypeField(
+        _ label: String,
+        text: Binding<String>,
+        kind: String,
+        keyboard: UIKeyboardType
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label).font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
+            HStack(spacing: 8) {
+                TextField(
+                    "",
+                    text: text,
+                    prompt: Text(kind.uppercased() == OperatingLovKind.price ? "Type a price" : "Type a quantity")
+                        .foregroundStyle(Color.white.opacity(0.45))
+                )
+                .textFieldStyle(.plain)
+                .keyboardType(keyboard)
+                .foregroundStyle(.white)
+                .focused($focusedLov, equals: kind)
+                Button { lovKind = kind } label: {
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(Color.white.opacity(0.45))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(12)
+            .background(Color(red: 0.09, green: 0.11, blue: 0.15))
             .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
@@ -1422,7 +1646,7 @@ struct TradingCaptureForm: View {
         }
         let openAmount = projection?.paymentReadiness?.first(where: { $0.id == draft.parentEventId })?.amount
             ?? draft.amount.nilIfBlank
-        let product = (projection?.masters ?? []).first(where: {
+        let product = allMasters.first(where: {
             $0.id == draft.productMasterId || $0.name.caseInsensitiveCompare(draft.itemName) == .orderedSame
         })
         return buildOperatingLovOptions(
@@ -1435,7 +1659,9 @@ struct TradingCaptureForm: View {
             productSell: product?.sellPrice,
             productBuy: product?.purchasePrice,
             productMrp: product?.mrp,
-            onHandQty: nil
+            onHandQty: nil,
+            returnDirection: draft.returnDirection,
+            deliveryDirection: draft.shipmentDirection
         )
     }
 
@@ -1479,18 +1705,94 @@ struct TradingCaptureForm: View {
     }
 
     private func applyObligationPayment(_ p: OperatingPaymentPayload) {
+        let priorParent = draft.parentEventId
         draft.parentEventId = p.id
-        if draft.counterparty.isEmpty, let c = p.counterpartyName { draft.counterparty = c }
-        if draft.amount.isEmpty { draft.amount = p.amount }
+        let remaining = p.amount ?? ""
+        if usesTradingSettlementLayout, !remaining.isEmpty {
+            draft.amount = TradingQuickAddPolicy.settlementPrefill(
+                sourceChanged: priorParent != p.id,
+                current: draft.amount,
+                previousSuggestion: draft.settlementAmountSuggestion,
+                remaining: remaining
+            )
+            draft.settlementAmountSuggestion = remaining
+        } else if draft.amount.isEmpty {
+            draft.amount = remaining
+        }
+        if let c = p.counterpartyName, !c.isEmpty { draft.counterparty = c }
         if draft.title.isEmpty { draft.title = p.title }
         draft.remainingHint = ""
+    }
+
+    private func clearTradingSettlementSource() {
+        draft.parentEventId = ""
+        draft.amount = ""
+        draft.counterparty = ""
+        draft.settlementAmountSuggestion = nil
+    }
+
+    private func refreshTradingSettlementAmount(remaining: String?) {
+        guard usesTradingSettlementLayout, !draft.parentEventId.isEmpty, let remaining, !remaining.isEmpty else { return }
+        draft.amount = TradingQuickAddPolicy.settlementPrefill(
+            sourceChanged: false,
+            current: draft.amount,
+            previousSuggestion: draft.settlementAmountSuggestion,
+            remaining: remaining
+        )
+        draft.settlementAmountSuggestion = remaining
+    }
+
+    @ViewBuilder
+    private func settlementBalanceSummary(collection: Bool) -> some View {
+        if let row = selectedPaymentRow, let outstanding = row.amount, !outstanding.isEmpty {
+            let original = row.total?.nilIfBlank ?? outstanding
+            let title = collection ? "Sale balance" : "Payable balance"
+            let originalLabel = collection ? "Original sale" : "Original"
+            let settledLabel = collection ? "Previously collected" : "Previously paid"
+            let settled = Self.settledSoFar(original: original, outstanding: outstanding)
+            let lines: [String] = {
+                var out = ["\(originalLabel) · \(currency) \(original)"]
+                if let settled, !settled.isEmpty, Self.nonZeroAmount(settled) {
+                    out.append("\(settledLabel) · \(currency) \(settled)")
+                }
+                out.append("Outstanding · \(currency) \(outstanding)")
+                return out
+            }()
+            summaryCard(title, lines)
+        }
+    }
+
+    private static func settledSoFar(original: String, outstanding: String) -> String? {
+        guard let o = Decimal(string: original), let rem = Decimal(string: outstanding) else { return nil }
+        let paid = max(0, o - rem)
+        return NSDecimalNumber(decimal: paid).stringValue
+    }
+
+    private static func nonZeroAmount(_ value: String) -> Bool {
+        guard let d = Decimal(string: value) else { return false }
+        return d > 0
     }
 
     private func applyObligationActivity(_ a: OperatingActivityPayload, prefillShipment: Bool) {
         draft.parentEventId = a.id
         if draft.counterparty.isEmpty, let c = a.counterpartyName { draft.counterparty = c }
         if draft.title.isEmpty { draft.title = a.title }
-        if let q = a.quantity {
+        let activity = projection?.activity ?? []
+        if prefillShipment, usesTradingSettlementLayout {
+            let remaining = TradingDeliveryPrefillPolicy.remainingLines(parent: a, activity: activity)
+            if !remaining.isEmpty {
+                draft.savedLines = remaining
+                draft.quantity = TradingDeliveryPrefillPolicy.sumLineQty(remaining)
+                remaining.first.map { draft.unit = $0.unit }
+                draft.remainingHint = "\(draft.quantity) \(draft.unit.ifBlankDefault("pc")) · \(a.title)"
+            } else if let q = a.quantity {
+                if draft.quantity.isEmpty || prefillShipment { draft.quantity = q }
+                let unit = a.unit ?? draft.unit.ifBlankDefault("pc")
+                draft.remainingHint = "\(q) \(unit) · \(a.title)"
+            } else {
+                draft.remainingHint = a.title
+            }
+        } else if let q = a.quantity {
             if draft.quantity.isEmpty || prefillShipment { draft.quantity = q }
             let unit = a.unit ?? draft.unit.ifBlankDefault("pc")
             draft.remainingHint = "\(q) \(unit) · \(a.title)"
@@ -1501,9 +1803,36 @@ struct TradingCaptureForm: View {
         if draft.amount.isEmpty, let amt = a.amount { draft.amount = amt }
     }
 
+    @ViewBuilder
+    private var deliveryLineCart: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Deliver now").font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
+            ForEach($draft.savedLines) { $line in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(line.itemName).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
+                    HStack {
+                        Text("Qty now").font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
+                        TextField("Qty", text: $line.quantity)
+                            .keyboardType(.decimalPad)
+                            .textFieldStyle(.plain)
+                            .padding(8)
+                            .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                            .clipShape(RoundedRectangle(cornerRadius: 8))
+                            .foregroundStyle(.white)
+                        Text(line.unit).font(.system(size: 11)).foregroundStyle(Color.white.opacity(0.55))
+                    }
+                }
+                .padding(10)
+                .background(Color(red: 0.09, green: 0.11, blue: 0.15))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+        }
+    }
+
     private func applyLov(kind: String, option: OperatingLovOption) {
         if OperatingLovSeeds.isCustomSentinel(option) {
             lovKind = nil
+            typeInKind = kind
             return
         }
         switch kind.uppercased() {
@@ -1531,6 +1860,8 @@ struct TradingCaptureForm: View {
             }
             if draft.title.isEmpty { draft.title = option.name }
             syncAmountFromLines()
+        case OperatingLovKind.expensePayee:
+            draft.counterparty = option.name
         case "BUYER", "CUSTOMER", "SUPPLIER", "PAYEE", "STAFF":
             draft.counterparty = option.name
         case "CHANNEL", "LOCATION":
@@ -1583,17 +1914,30 @@ struct TradingCaptureForm: View {
         case "SALES_ORDER", "PURCHASE_ORDER", "OPEN_ORDERS",
              "PENDING_DELIVERIES", "RETURNABLE", "PENDING_REQUESTS",
              "OPEN_INVOICES", "OPEN_PAYABLES", "LINKED_SOURCE":
-            draft.parentEventId = option.id
-            if let amt = option.detailAmount?.nilIfBlank,
-               ["OPEN_INVOICES", "OPEN_PAYABLES"].contains(kind.uppercased()) {
-                draft.amount = amt
-            }
-            if let act = projection?.activity?.first(where: { $0.id == option.id }) {
-                applyObligationActivity(act, prefillShipment: false)
-            } else if let pay = projection?.paymentReadiness?.first(where: { $0.id == option.id }) {
+            if
+                usesTradingSettlementLayout,
+                mode.uppercased() == "COLLECTION" || mode.uppercased() == "PAYMENT",
+                ["OPEN_INVOICES", "OPEN_PAYABLES"].contains(kind.uppercased()),
+                let pay = projection?.paymentReadiness?.first(where: { $0.id == option.id })
+            {
                 applyObligationPayment(pay)
-            } else if draft.title.isEmpty {
-                draft.title = option.name
+            } else {
+                draft.parentEventId = option.id
+                if let amt = option.detailAmount?.nilIfBlank,
+                   ["OPEN_INVOICES", "OPEN_PAYABLES"].contains(kind.uppercased()) {
+                    draft.amount = amt
+                }
+                if let act = projection?.activity?.first(where: { $0.id == option.id }) {
+                    applyObligationActivity(
+                        act,
+                        prefillShipment: kind.uppercased() == OperatingLovKind.pendingDeliveries
+                            && (mode.uppercased() == "SHIPMENT" || mode.uppercased() == "DELIVERY")
+                    )
+                } else if let pay = projection?.paymentReadiness?.first(where: { $0.id == option.id }) {
+                    applyObligationPayment(pay)
+                } else if draft.title.isEmpty {
+                    draft.title = option.name
+                }
             }
         case "OBLIGATION":
             if let pay = projection?.paymentReadiness?.first(where: { $0.id == option.id }) {
@@ -1966,13 +2310,43 @@ struct TradingCaptureForm: View {
         let contract: OperatingContractInput? = {
             var c = OperatingContractInput()
             c.entryMode = Self.entryModeWire(draft.entryMode)
-            c.paymentState = Self.paymentStateWire(
-                choice: draft.paymentChoice,
-                mode: mode,
-                receiptState: draft.receiptState
-            )
-            c.receiptState = mode.uppercased() == "PURCHASE" ? Self.receiptStateWire(draft.receiptState) : nil
-            c.receivedAmount = BusinessSetupAmountFormatting.plainAmount(draft.receivedAmount).nilIfBlank
+            let purchaseItemized = mode.uppercased() == "PURCHASE"
+                && draft.entryMode.localizedCaseInsensitiveContains("Item")
+            let purchaseNorm: TradingQuickAddPolicy.NormalizedPurchasePayload? =
+                mode.uppercased() == "PURCHASE"
+                ? TradingQuickAddPolicy.normalizePurchasePayload(
+                    itemized: purchaseItemized,
+                    paymentLabelOrWire: draft.paymentChoice,
+                    receiptLabelOrWire: draft.receiptState,
+                    receivedAmount: BusinessSetupAmountFormatting.plainAmount(draft.receivedAmount).nilIfBlank,
+                    quantityReceived: BusinessSetupAmountFormatting.plainAmount(draft.quantityReceived).nilIfBlank,
+                    promisedAt: draft.goodsDueAt.nilIfBlank
+                )
+                : nil
+            let expenseNorm: TradingQuickAddPolicy.NormalizedExpensePayload? =
+                mode.uppercased() == "SPEND"
+                ? TradingQuickAddPolicy.normalizeExpensePayload(
+                    paymentLabelOrWire: draft.paymentChoice,
+                    counterparty: draft.counterparty,
+                    receivedAmount: BusinessSetupAmountFormatting.plainAmount(draft.receivedAmount).nilIfBlank,
+                    dueAt: draft.dueAt.nilIfBlank
+                )
+                : nil
+            c.paymentState = mode.uppercased() == "PURCHASE"
+                ? purchaseNorm?.paymentState
+                : mode.uppercased() == "SPEND"
+                ? expenseNorm?.paymentState
+                : Self.paymentStateWire(
+                    choice: draft.paymentChoice,
+                    mode: mode,
+                    receiptState: draft.receiptState
+                )
+            c.receiptState = mode.uppercased() == "PURCHASE" ? purchaseNorm?.receiptState : nil
+            c.receivedAmount = mode.uppercased() == "PURCHASE"
+                ? purchaseNorm?.receivedAmount
+                : mode.uppercased() == "SPEND"
+                ? expenseNorm?.receivedAmount
+                : BusinessSetupAmountFormatting.plainAmount(draft.receivedAmount).nilIfBlank
             c.stockAction = stockAction
             c.stockReason = stockReasonWire
             c.expenseCategory = mode.uppercased() == "SPEND" ? draft.expenseCategory.nilIfBlank : nil
@@ -2021,6 +2395,7 @@ struct TradingCaptureForm: View {
             }
             if mode.uppercased() == "SHIPMENT" || mode.uppercased() == "DELIVERY" {
                 c.shipmentStatus = shipmentStatusWire(draft.activityStatus)
+                c.orderSide = draft.shipmentDirection.localizedCaseInsensitiveContains("Incoming") ? "PURCHASE" : "SALES"
             }
             if mode.uppercased() == "HOLD" {
                 c.holdStatus = draft.holdAction.lowercased().contains("no") ? "RELEASED" : "HELD"
@@ -2037,6 +2412,13 @@ struct TradingCaptureForm: View {
                 }
                 if saleGoodsStatusWire != "DELIVERED" {
                     c.promisedAt = draft.goodsDueAt.nilIfBlank ?? draft.occurredAt.nilIfBlank
+                }
+            }
+            if mode.uppercased() == "PURCHASE" {
+                c.quantityReceived = purchaseNorm?.quantityReceived
+                c.promisedAt = purchaseNorm?.promisedAt
+                if purchaseNorm?.paymentState == "PAID" {
+                    c.receivedAmount = effectiveAmount
                 }
             }
             if !draft.fxNote.isEmpty {
@@ -2076,7 +2458,16 @@ struct TradingCaptureForm: View {
                 amount: effectiveAmount,
                 note: noteParts.isEmpty ? nil : noteParts.joined(separator: " · "),
                 channelName: draft.channel.nilIfBlank,
-                counterpartyName: draft.counterparty.nilIfBlank,
+                counterpartyName: (
+                    mode.uppercased() == "SPEND"
+                        ? TradingQuickAddPolicy.normalizeExpensePayload(
+                            paymentLabelOrWire: draft.paymentChoice,
+                            counterparty: draft.counterparty,
+                            receivedAmount: BusinessSetupAmountFormatting.plainAmount(draft.receivedAmount).nilIfBlank,
+                            dueAt: draft.dueAt.nilIfBlank
+                        ).counterpartyName
+                        : draft.counterparty.nilIfBlank
+                ),
                 paymentStatus: needsPaymentStatus ? paymentApiStatus : nil,
                 occurredAt: Self.wireOccurredAt(draft.occurredAt),
                 parentEventId: parentForPost,
@@ -2085,7 +2476,14 @@ struct TradingCaptureForm: View {
                 itemName: draft.itemName.nilIfBlank ?? draft.savedLines.first?.itemName,
                 unitPrice: BusinessSetupAmountFormatting.plainAmount(draft.unitPrice).nilIfBlank,
                 revisesEventId: revises,
-                dueAt: draft.dueAt.nilIfBlank,
+                dueAt: mode.uppercased() == "SPEND"
+                    ? TradingQuickAddPolicy.normalizeExpensePayload(
+                        paymentLabelOrWire: draft.paymentChoice,
+                        counterparty: draft.counterparty,
+                        receivedAmount: BusinessSetupAmountFormatting.plainAmount(draft.receivedAmount).nilIfBlank,
+                        dueAt: draft.dueAt.nilIfBlank
+                    ).dueAt
+                    : draft.dueAt.nilIfBlank,
                 contract: contract,
                 lineItems: lines.isEmpty ? nil : lines,
                 metricCode: draft.metricCode.nilIfBlank,
@@ -2188,9 +2586,19 @@ struct TradingCaptureForm: View {
         case "PAYMENT", "REIMBURSE":
             return (projection?.paymentReadiness ?? []).contains { $0.relevance.uppercased() == "PAYABLE" }
         case "RETURN":
-            let source = draft.returnDirection.hasPrefix("Supplier") ? "PURCHASE" : "SALE"
+            let customer = TradingReturnableSources.isCustomerReturn(draft.returnDirection)
             return (projection?.activity ?? []).contains {
-                $0.eventType.uppercased() == source && ($0.approvalStatus ?? "").uppercased() != "REJECTED"
+                TradingReturnableSources.isEligible(
+                    eventType: $0.eventType,
+                    orderSide: $0.orderSide,
+                    status: $0.status,
+                    orderStatus: $0.orderStatus,
+                    approvalStatus: $0.approvalStatus,
+                    quantity: $0.quantity,
+                    amount: $0.amount,
+                    estimatedAmount: $0.estimatedAmount,
+                    customerReturn: customer
+                )
             }
         default:
             return true
@@ -2315,7 +2723,7 @@ struct TradingCaptureForm: View {
                     .font(.system(size: 11, weight: .bold))
                     .tracking(0.8)
                     .foregroundStyle(accent)
-                Text(DistributionQuickAddCopy.emptyBody(mode: mode, party: draft.counterparty.nilIfBlank))
+                Text(DistributionQuickAddCopy.emptyBody(mode: mode, party: draft.counterparty.nilIfBlank, returnDirection: draft.returnDirection))
                     .font(.system(size: 13))
                     .foregroundStyle(Color(hex: 0xC7D1E0))
                     .fixedSize(horizontal: false, vertical: true)

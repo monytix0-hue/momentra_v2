@@ -63,11 +63,13 @@ import {
   marketingAchievement,
   marketingAttention,
   marketingCpl,
+  marketingCurrentActivityStatus,
   marketingMetricTarget,
   marketingProgress,
   marketingRoas,
   rollMarketingLedger,
   MARKETING_METRICS,
+  type MarketingEvent,
 } from './operating-marketing';
 import {
   marketingBoardDisplayCode,
@@ -201,7 +203,8 @@ export function ownBusinessQuickAddHub(): QuickAddHub {
         id: 'SUPPORT',
         title: 'Support & management',
         tiles: [
-          { code: 'VENDORS_CREATORS', label: 'Vendors & creators', subtitle: 'Agencies · media', kind: 'NAV', chromeOnly: true },
+          { code: 'SUPPLIERS', label: 'Suppliers', subtitle: 'Vendors · buyers', kind: 'NAV', chromeOnly: true },
+          { code: 'BUYERS', label: 'Buyers', subtitle: 'Customers · dealers', kind: 'NAV', chromeOnly: true },
           { code: 'VENDOR_RATES', label: 'Vendor rates', subtitle: 'Media · creator rates', kind: 'NAV', chromeOnly: true },
           { code: 'CHANNELS_TEAMS', label: 'Channels & teams', subtitle: 'Media · pods', kind: 'NAV', chromeOnly: true },
           { code: 'INVITE_QR', label: 'Invite & QR', subtitle: 'Join · people · roles', kind: 'NAV', chromeOnly: true },
@@ -2156,6 +2159,9 @@ export interface OperatingProjection {
     unit: string | null;
     parentEventId: string | null;
     status: string | null;
+    /** Marketing ACTIVITY contract — picker subtitles (Creative, Publish, …). */
+    activityType?: string | null;
+    ownerName?: string | null;
     orderSide: string | null;
     estimatedAmount: string | null;
     /** Row version for optimistic-concurrency edits (`expectedVersion` on PATCH). */
@@ -2388,14 +2394,19 @@ const SETTLED_STATUSES = new Set(['COLLECTED', 'PAID', 'SETTLED', 'CANCELLED']);
 const REQUIRED_PARENT: Record<string, readonly string[]> = {
   PAYMENT: ['PURCHASE', 'SPEND', 'VENDOR_COST'],
   COLLECTION: ['SALE', 'SERVICE', 'CUSTOMER_ORDER', 'INVOICE'],
-  SHIPMENT: ['ORDER', 'CUSTOMER_ORDER'],
-  DELIVERY: ['ORDER', 'CUSTOMER_ORDER'],
+  SHIPMENT: ['SALE', 'PURCHASE'],
+  DELIVERY: ['SALE', 'PURCHASE'],
 };
 const OPTIONAL_PARENT: Record<string, readonly string[]> = {
   SERVICE: ['APPOINTMENT'],
   PRODUCTION: ['CUSTOMER_ORDER', 'TARGET'],
   SALE: ['CUSTOMER_ORDER', 'ORDER', 'APPOINTMENT'],
+  PROGRESS: ['ACTIVITY'],
+  SPEND: ['ACTIVITY'],
+  ACTIVITY: ['ACTIVITY'],
+  RESULT: ['ACTIVITY'],
 };
+const MARKETING_ACTIVITY_PARENT_CHILDREN = new Set(['PROGRESS', 'SPEND', 'ACTIVITY', 'RESULT']);
 const QUANTITY_CHILDREN = new Set(['SHIPMENT', 'DELIVERY', 'PRODUCTION']);
 
 function settled(row: OperatingEventRow): boolean {
@@ -2555,6 +2566,38 @@ export function operatingContinuity(
   };
 }
 
+function marketingActivityParentCycle(
+  events: OperatingEventRow[],
+  childId: string | null,
+  parentId: string
+): boolean {
+  let cursor: string | null = parentId;
+  const seen = new Set<string>();
+  while (cursor) {
+    if (childId && cursor === childId) return true;
+    if (seen.has(cursor)) return true;
+    seen.add(cursor);
+    const row = events.find((item) => item.operatingEventId === cursor);
+    if (!row || row.eventType !== 'ACTIVITY') break;
+    cursor = row.parentEventId ?? null;
+  }
+  return false;
+}
+
+function toMarketingEventRow(row: OperatingEventRow): MarketingEvent {
+  return {
+    operatingEventId: row.operatingEventId,
+    eventType: row.eventType,
+    title: row.title,
+    amount: row.amount,
+    paymentStatus: row.paymentStatus,
+    approvalStatus: row.approvalStatus,
+    occurredAt: row.occurredAt,
+    parentEventId: row.parentEventId ?? null,
+    marketing: row.marketing ?? null,
+  };
+}
+
 export function validateOperatingAllocation(input: {
   eventType: string;
   parent: OperatingEventRow | null;
@@ -2562,6 +2605,10 @@ export function validateOperatingAllocation(input: {
   amount: string | null;
   quantity: string | null;
   allowUnlinked?: boolean;
+  /** When editing or client-preassigned ids — blocks self-link on ACTIVITY depend-on. */
+  operatingEventId?: string | null;
+  /** Full moment history for ACTIVITY dependency cycle checks. */
+  events?: OperatingEventRow[];
 }): { ok: true } | { ok: false; message: string } {
   const required = REQUIRED_PARENT[input.eventType];
   const optional = OPTIONAL_PARENT[input.eventType];
@@ -2573,6 +2620,25 @@ export function validateOperatingAllocation(input: {
   const allowed = required ?? optional;
   if (!allowed?.includes(input.parent.eventType)) {
     return { ok: false, message: 'That record cannot be linked here.' };
+  }
+  if (input.parent.eventType === 'ACTIVITY' && MARKETING_ACTIVITY_PARENT_CHILDREN.has(input.eventType)) {
+    if (input.operatingEventId && input.operatingEventId === input.parent.operatingEventId) {
+      return { ok: false, message: 'An activity cannot depend on itself.' };
+    }
+    if (input.events?.length && input.eventType === 'ACTIVITY') {
+      if (marketingActivityParentCycle(input.events, input.operatingEventId ?? null, input.parent.operatingEventId)) {
+        return { ok: false, message: 'That dependency would cycle.' };
+      }
+    }
+    const parentMarketing = toMarketingEventRow(input.parent);
+    const status = marketingCurrentActivityStatus(
+      parentMarketing,
+      (input.events ?? [input.parent]).map(toMarketingEventRow)
+    );
+    if (activityClosed(status)) {
+      return { ok: false, message: 'That activity is already done.' };
+    }
+    return { ok: true };
   }
   if (
     (input.parent.eventType === 'ORDER' || input.parent.eventType === 'APPOINTMENT') &&
@@ -3044,7 +3110,12 @@ export function projectOperatingMoment(args: {
           }))),
     ],
     paymentReadiness: visibleReadiness,
-    activity: pulseEvents.map((row) => ({
+    activity: (() => {
+      const marketingRows =
+        args.familyCode === 'MARKETING_CAMPAIGNS'
+          ? pulseEvents.map(toMarketingEventRow)
+          : null;
+      return pulseEvents.map((row) => ({
       id: row.operatingEventId,
       title: displayTitle(row),
       eventType: row.eventType,
@@ -3058,12 +3129,25 @@ export function projectOperatingMoment(args: {
       quantity: row.quantity ?? null,
       unit: row.unit ?? row.lines?.[0]?.unit ?? null,
       parentEventId: row.parentEventId ?? null,
-      status: row.contract?.appointmentStatus ?? row.contract?.orderStatus ?? null,
+      status:
+        args.familyCode === 'MARKETING_CAMPAIGNS' && row.eventType === 'ACTIVITY' && marketingRows
+          ? marketingCurrentActivityStatus(toMarketingEventRow(row), marketingRows) ??
+            row.activityStatus ??
+            row.marketing?.activityStatus ??
+            'OPEN'
+          : row.contract?.appointmentStatus ?? row.contract?.orderStatus ?? null,
+      ...(args.familyCode === 'MARKETING_CAMPAIGNS' && row.eventType === 'ACTIVITY'
+        ? {
+            activityType: row.marketing?.activityType ?? null,
+            ownerName: row.marketing?.ownerName ?? null,
+          }
+        : {}),
       orderSide: row.contract?.orderSide ?? null,
       estimatedAmount: row.eventType === 'ORDER' ? row.contract?.estimatedAmount ?? null : null,
       ...(row.version != null ? { version: row.version } : {}),
       ...(manufacturingActivity ? manufacturingActivityFacts(row, manufacturingActivity, manufacturingQuoteClock) : {}),
-    })),
+    }));
+    })(),
     life: {
       channels: args.prefs.channels,
       openCommitments: pulseEvents.filter(
@@ -3221,12 +3305,17 @@ function tradingFinanceTotals(
   const bundle = computeTradingFacts({ events, financeVisible: visible });
   const m = bundle.metrics;
   const orZero = (id: keyof typeof m) => money(m[id].missing || m[id].value == null ? 0 : m[id].value!);
+  const rows = events.filter(effective);
   return {
     sales: orZero('M03'),
     received: orZero('M04'),
     outstanding: orZero('M05'),
     payable: orZero('M09'),
-    eligibleCost: orZero('M07'),
+    eligibleCost: money(
+      rows
+        .filter((row) => quickAddDef(row.eventType)?.consumesBudget === true)
+        .reduce((total, row) => total + recognizedValue(row), 0)
+    ),
     cashPaid: orZero('M08'),
   };
 }

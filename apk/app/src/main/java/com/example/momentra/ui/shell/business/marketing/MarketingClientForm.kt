@@ -92,9 +92,12 @@ data class MarketingClientFormValues(
     val evidenceUrl: String = "",
     val occurredOn: String = "",
     // QA-03 Spend
+    val spendStatus: String = "Unpaid",
+    val paidAmount: String = "",
     val spendCategory: String = MarketingClientQuickAddCopy.SPEND_CATEGORIES.first(),
     val vendor: String = "",
     // QA-04 / QA-06
+    val settleMode: String = "Partial",
     val method: String = MarketingClientQuickAddCopy.PAYMENT_METHODS.first(),
     val reference: String = "",
     val tdsAmount: String = "",
@@ -105,6 +108,9 @@ data class MarketingClientFormValues(
     /** Blank = server auto-numbers (`Auto · INV-xxxx`). */
     val invoiceNumber: String = "",
     val invoiceDate: String = "",
+    val taxMode: String = "EXCLUSIVE",
+    val gstRate: String = "18",
+    val parentInvoiceTotal: String? = null,
     // QA-07 Revision
     val revisionKind: String = "BUDGET",
     val reason: String = "",
@@ -132,6 +138,8 @@ data class MarketingClientFormValues(
     /** Date-conflict card: another supplied date the operator must confirm against. */
     val conflictingDate: String? = null,
     val conflictConfirmed: Boolean = false,
+    val revisesEventId: String? = null,
+    val expectedVersion: Int? = null,
 )
 
 /** What a Save does: post one or more events, or decide an existing approval. */
@@ -177,6 +185,26 @@ object MarketingClientDrafts {
 
     fun updateTypeCode(label: String): String =
         MarketingClientQuickAddCopy.UPDATE_TYPES.firstOrNull { it.first.equals(label.trim(), true) }?.second ?: "NOTE"
+
+    fun spendPaymentState(label: String): String? = when (label.trim().lowercase()) {
+        "paid" -> "PAID"
+        "part paid" -> "PART_PAID"
+        "unpaid" -> "PAY_LATER"
+        else -> null
+    }
+
+    fun invoiceGstSummary(taxable: BigDecimal, ratePercent: BigDecimal, exclusive: Boolean): Triple<BigDecimal, BigDecimal, BigDecimal> {
+        if (ratePercent.signum() <= 0) return Triple(taxable, BigDecimal.ZERO, taxable)
+        return if (exclusive) {
+            val gst = taxable.multiply(ratePercent).divide(BigDecimal(100), 2, java.math.RoundingMode.HALF_UP)
+            Triple(taxable, gst, taxable + gst)
+        } else {
+            val divisor = BigDecimal.ONE.add(ratePercent.divide(BigDecimal(100), 6, java.math.RoundingMode.HALF_UP))
+            val taxablePart = taxable.divide(divisor, 2, java.math.RoundingMode.HALF_UP)
+            val gst = taxable - taxablePart
+            Triple(taxablePart, gst, taxable)
+        }
+    }
 
     /** QA-02: incremental adds to prior %, capped at 100; cumulative is the new total. */
     fun progressAfter(mode: String, prior: String?, entered: String?): BigDecimal? {
@@ -228,6 +256,8 @@ object MarketingClientDrafts {
             counterpartyName = null,
             paymentStatus = null,
             idempotencyKey = idempotencyKey,
+            revisesEventId = v.revisesEventId,
+            expectedVersion = v.expectedVersion,
         )
         return when (v.mode) {
             MarketingClientModes.ACTIVITY -> MarketingClientSubmission.Record(
@@ -238,8 +268,13 @@ object MarketingClientDrafts {
                         dueAt = day(v.dueDate),
                         activityStatus = "OPEN",
                         creativeVersion = v.creativeVersion.trim().ifBlank { null },
+                        parentEventId = v.parentEventId,
                         note = listOfNotNull(
-                            v.dependsOn.trim().ifBlank { null }?.let { "Blocked by $it" },
+                            if (v.parentEventId.isNullOrBlank()) {
+                                v.dependsOn.trim().ifBlank { null }?.let { "Blocked by $it" }
+                            } else {
+                                null
+                            },
                             note,
                         ).joinToString(" · ").ifBlank { null },
                         contract = OperatingContractBody(
@@ -274,20 +309,29 @@ object MarketingClientDrafts {
                     ),
                 )
             }
-            MarketingClientModes.SPEND -> MarketingClientSubmission.Record(
-                listOf(
-                    base.copy(
-                        title = v.title.trim().ifBlank { v.parentLabel.trim().ifBlank { "${v.spendCategory} spend" } },
-                        amount = cleanAmount(v.amount),
-                        counterpartyName = v.vendor.trim().ifBlank { null },
-                        budgetCategory = v.spendCategory.trim().uppercase().replace(' ', '_').ifBlank { null },
-                        paymentStatus = "PENDING",
-                        parentEventId = v.parentEventId,
-                        occurredAt = occurredAt(v.occurredOn, zone),
-                        dueAt = day(v.dueDate),
+            MarketingClientModes.SPEND -> {
+                val payState = spendPaymentState(v.spendStatus)
+                val received = when (payState) {
+                    "PAID" -> cleanAmount(v.amount)
+                    "PART_PAID" -> cleanAmount(v.paidAmount)
+                    else -> "0"
+                }
+                MarketingClientSubmission.Record(
+                    listOf(
+                        base.copy(
+                            title = v.title.trim().ifBlank { v.parentLabel.trim().ifBlank { "${v.spendCategory} spend" } },
+                            amount = cleanAmount(v.amount),
+                            counterpartyName = v.vendor.trim().ifBlank { null },
+                            budgetCategory = v.spendCategory.trim().uppercase().replace(' ', '_').ifBlank { null },
+                            paymentState = payState,
+                            parentEventId = v.parentEventId,
+                            occurredAt = occurredAt(v.occurredOn, zone),
+                            dueAt = if (payState == "PAID") null else day(v.dueDate),
+                            contract = OperatingContractBody(receivedAmount = received),
+                        ),
                     ),
-                ),
-            )
+                )
+            }
             MarketingClientModes.PAYMENT -> MarketingClientSubmission.Record(
                 listOf(
                     base.copy(
@@ -330,6 +374,9 @@ object MarketingClientDrafts {
                             contract = OperatingContractBody(
                                 invoiceNumber = v.invoiceNumber.trim().ifBlank { null },
                                 invoiceDate = day(v.invoiceDate),
+                                taxMode = v.taxMode.trim().uppercase().ifBlank { null },
+                                gstRate = cleanAmount(v.gstRate),
+                                taxJurisdiction = "INTRA",
                             ),
                         ),
                     ),
@@ -448,6 +495,7 @@ object MarketingClientDrafts {
                         val label = MarketingClientQuickAddCopy.RESULT_METRICS.firstOrNull { it.second == code }?.first ?: code
                         base.copy(
                             title = v.title.trim().ifBlank { label },
+                            parentEventId = v.parentEventId,
                             metricCode = code,
                             quantity = value,
                             unit = row.unit,

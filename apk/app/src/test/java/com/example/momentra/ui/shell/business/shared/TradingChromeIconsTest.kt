@@ -26,13 +26,14 @@ class TradingChromeIconsTest {
         }
     }
 
-    @Test(expected = IllegalStateException::class)
-    fun unknownPulseCodeFailsLoudly() {
-        TradingChromeIcons.pulseActionDrawable("UNKNOWN")
+    @Test
+    fun unknownPulseCodeUsesGenericReceiptTile() {
+        // Fail-soft: unknown server codes must not crash the hub (iOS parity).
+        assertEquals(R.drawable.qa_receipt, TradingChromeIcons.pulseActionDrawable("UNKNOWN"))
     }
 
-    @Test(expected = IllegalStateException::class)
-    fun unknownHubTileFailsLoudly() {
-        TradingChromeIcons.hubDrawable("NOT_A_TILE")
+    @Test
+    fun unknownHubTileUsesGenericClipboardTile() {
+        assertEquals(R.drawable.qa_clipboard, TradingChromeIcons.hubDrawable("NOT_A_TILE"))
     }
 }

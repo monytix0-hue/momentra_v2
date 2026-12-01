@@ -199,7 +199,7 @@ enum TradingMasterExtras {
         switch tab {
         case .principals: return "Party saved · available in PO / SO"
         case .locations: return "Saved · beat ready"
-        case .catalogue, .priceLists: return "Master saved · available in browser on next open"
+        case .catalogue, .priceLists: return "Master saved · now in Products and the SKU browser"
         case .invite: return "Roles apply on join"
         }
     }
@@ -243,6 +243,62 @@ enum TradingMasterExtras {
 
     static func strings(_ payload: [String: Any]?, _ key: String) -> [String] {
         ((payload?[key] as? [Any]) ?? []).compactMap { ($0 as? String)?.nilIfBlankTrimmed }
+    }
+}
+
+/// Trading / Distribution party lists. Role is `operating_master.kind` (BUYER / SUPPLIER / …).
+enum PartyMasterSection: String, CaseIterable, Identifiable {
+    case suppliers
+    case buyers
+
+    var id: String { rawValue }
+
+    static let supplierKinds: Set<String> = ["SUPPLIER", "PRINCIPAL", "VENDOR"]
+    static let buyerKinds: Set<String> = ["BUYER", "CUSTOMER", "DEALER"]
+
+    var kinds: Set<String> {
+        switch self {
+        case .suppliers: return Self.supplierKinds
+        case .buyers: return Self.buyerKinds
+        }
+    }
+
+    func title(distribution: Bool) -> String {
+        switch self {
+        case .suppliers: return distribution ? "Principals" : "Suppliers"
+        case .buyers: return distribution ? "Dealers" : "Buyers"
+        }
+    }
+
+    func singular(distribution: Bool) -> String {
+        switch self {
+        case .suppliers: return distribution ? "principal" : "supplier"
+        case .buyers: return distribution ? "dealer" : "buyer"
+        }
+    }
+
+    func newCta(distribution: Bool) -> String {
+        "+ New \(singular(distribution: distribution))"
+    }
+
+    func formTitle(distribution: Bool, editingName: String?) -> String {
+        if let editingName { return "Edit \(editingName)" }
+        return "New \(singular(distribution: distribution))"
+    }
+
+    func saveCta(distribution: Bool) -> String {
+        "Save \(singular(distribution: distribution))"
+    }
+
+    func createKind(distribution: Bool) -> String {
+        switch self {
+        case .suppliers: return distribution ? "PRINCIPAL" : "SUPPLIER"
+        case .buyers: return distribution ? "DEALER" : "BUYER"
+        }
+    }
+
+    static func section(forKind kind: String) -> PartyMasterSection {
+        buyerKinds.contains(kind.uppercased()) ? .buyers : .suppliers
     }
 }
 

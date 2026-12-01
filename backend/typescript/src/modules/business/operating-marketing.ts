@@ -4,6 +4,8 @@
  * and attribution only — attributed sales are never booked revenue.
  */
 
+import { stampPostedGst, type GstPostingContext, type GstPostingContract } from './operating-gst';
+
 /** Contract §3.1 channel names. Offline channels are included; impressions are never required. */
 export const MARKETING_CHANNEL_LOV = [
   'Search Ads',
@@ -561,6 +563,10 @@ function currentActivityStatus(row: MarketingEvent, events: MarketingEvent[]): M
   return latest ?? factsOf(row).activityStatus;
 }
 
+export function marketingCurrentActivityStatus(row: MarketingEvent, events: MarketingEvent[]): string | null {
+  return currentActivityStatus(row, events);
+}
+
 /** ATT-01–ATT-09 from the v3 Needs Attention contract. ATT-10 and ATT-11 keep their shipped meanings. */
 export function marketingAttention(args: {
   events: MarketingEvent[];
@@ -1018,10 +1024,17 @@ function validateClientContract(
     if (!(num(c.tdsAmount) >= 0)) return { ok: false, message: 'TDS cannot be negative.' };
   }
   if (c.metricRows && c.metricRows.length > 0) {
+    const measured = c.metricRows.filter((row) => (row.value ?? '').toString().trim() !== '');
+    if (measured.length === 0) {
+      return {
+        ok: false,
+        message: 'Each metric row needs a metric and a value. Blank = not measured (≠ 0).',
+      };
+    }
     const seen = new Set<string>();
-    for (const row of c.metricRows) {
+    for (const row of measured) {
       const code = row.metricCode.trim().toUpperCase();
-      if (!code || !(row.value ?? '').toString().trim()) return { ok: false, message: 'Each metric row needs a metric and a value.' };
+      if (!code) return { ok: false, message: 'Each metric row needs a metric and a value.' };
       if (seen.has(code)) return { ok: false, message: 'Each metric appears once per result.' };
       seen.add(code);
       const locked = lockedMetricUnit(code);
@@ -1034,6 +1047,11 @@ function validateClientContract(
 }
 
 const MARKETING_FIELD_FOR_MESSAGE: Array<[RegExp, string]> = [
+  [/^Paid amount cannot exceed the total\./, 'receivedAmount'],
+  [/^Part paid must be more than zero and less than the total\./, 'receivedAmount'],
+  [/^Choose a GST rate before saving/, 'gstRate'],
+  [/^Confirm whether this supply is inside your state or outside it\./, 'taxJurisdiction'],
+  [/^Choose whether the price includes GST\./, 'taxMode'],
   [/^Add proof before marking this done\./, 'evidenceUrl'],
   [/^Choose a severity/, 'severity'],
   [/^Add a reason for (this decision|the hold)\./, 'reason'],
@@ -1052,6 +1070,7 @@ const MARKETING_FIELD_FOR_MESSAGE: Array<[RegExp, string]> = [
   [/^Percent complete/, 'percentComplete'],
   [/^Progress needs a status/, 'activityStatus'],
   [/^Progress belongs to an open activity\./, 'parentEventId'],
+  [/^That activity is already done\./, 'parentEventId'],
   [/^Choose the open record this settles\./, 'parentEventId'],
   [/^Choose an open spend or invoice on this campaign\./, 'parentEventId'],
   [/^Use the party already on that record\./, 'counterparty'],
@@ -1172,6 +1191,15 @@ export function validateMarketingWrite(
   if (input.eventType === 'RESULT') {
     const overlap = overlappingResult(input, existing);
     if (!overlap.ok) return overlap;
+    if (input.parentEventId) {
+      const parent = existing.find((row) => row.operatingEventId === input.parentEventId);
+      if (!parent || parent.eventType !== 'ACTIVITY' || !effective(parent)) {
+        return { ok: false, message: 'Progress belongs to an open activity.' };
+      }
+      if (activityClosed(currentActivityStatus(parent, existing))) {
+        return { ok: false, message: 'That activity is already done.' };
+      }
+    }
   }
   if (input.eventType === 'PAYMENT' || input.eventType === 'COLLECTION') {
     if (!input.parentEventId) return { ok: false, message: 'Choose the open record this settles.' };
@@ -1290,7 +1318,104 @@ export function marketingMetricTarget(
   return supporting[code] ?? null;
 }
 
-/** Marketing has no tax ledger. A missing or unconfigured rate is never stored as 0%. */
+export interface MarketingSpendSettlement {
+  paymentStatus: 'PENDING' | 'PAID';
+  amount: string;
+  paymentState: 'PAID' | 'PART_PAID' | 'PAY_LATER';
+  receivedAmount: string;
+  settleChild: { type: 'PAYMENT'; amount: string } | null;
+}
+
+/** SPEND / VENDOR_COST part-paid wiring — mirrors trading validateExpense settleChild. */
+export function prepareMarketingSpend(input: {
+  eventType: string;
+  amount: string | null;
+  paymentState?: string | null;
+  receivedAmount?: string | null;
+  dueAt?: string | null;
+}): { ok: true; value: MarketingSpendSettlement } | { ok: false; message: string } {
+  if (input.eventType !== 'SPEND' && input.eventType !== 'VENDOR_COST') {
+    return {
+      ok: true,
+      value: {
+        paymentStatus: 'PENDING',
+        amount: money(num(input.amount)),
+        paymentState: 'PAY_LATER',
+        receivedAmount: money(0),
+        settleChild: null,
+      },
+    };
+  }
+  const amount = num(input.amount);
+  if (!(amount > 0)) return { ok: false, message: 'Amount is required.' };
+  const state = normalizeMarketingPaymentState(input.paymentState) ?? 'PAY_LATER';
+  const paid = state === 'PAID' ? amount : state === 'PAY_LATER' ? 0 : num(input.receivedAmount);
+  if (paid - amount > 0.00005) return { ok: false, message: 'Paid amount cannot exceed the total.' };
+  if (state === 'PART_PAID' && !(paid > 0 && paid < amount)) {
+    return { ok: false, message: 'Part paid must be more than zero and less than the total.' };
+  }
+  if (paid < amount && state !== 'PAID' && !day(input.dueAt)) {
+    return { ok: false, message: 'Due date is required when a balance remains.' };
+  }
+  return {
+    ok: true,
+    value: {
+      paymentStatus: state === 'PAID' ? 'PAID' : 'PENDING',
+      amount: money(amount),
+      paymentState: state,
+      receivedAmount: money(paid),
+      settleChild: state === 'PART_PAID' ? { type: 'PAYMENT', amount: money(paid) } : null,
+    },
+  };
+}
+
+export type MarketingInvoiceLine = {
+  itemName?: string | null;
+  quantity?: string | null;
+  unitPrice?: string | null;
+  gstRate?: string | null;
+  taxMode?: 'INCLUSIVE' | 'EXCLUSIVE' | null;
+};
+
+/**
+ * Client-campaign INVOICE GST — same stampPostedGst path as trading; frozen snapshot on issue.
+ * Own / disabled GST / NOT_CONFIGURED leaves the entered amount untouched.
+ */
+export function priceMarketingClientInvoice(args: {
+  subtype: string;
+  gst: GstPostingContext | null;
+  title: string;
+  amount: string | null;
+  lines?: MarketingInvoiceLine[] | null;
+  contract: GstPostingContract;
+  partyState?: string | null;
+}): { ok: true; amount: string; contract: GstPostingContract } | { ok: false; message: string } {
+  if (args.subtype !== 'CLIENT_CAMPAIGN') {
+    return { ok: true, amount: money(num(args.amount)), contract: args.contract };
+  }
+  const entered = num(args.amount);
+  if (!(entered > 0)) return { ok: false, message: 'Invoice amount is required.' };
+  const priced = stampPostedGst({
+    gst: args.gst,
+    side: 'SALE',
+    entered,
+    title: args.title,
+    lines: (args.lines ?? []).map((line) => ({
+      quantity: line.quantity,
+      unitPrice: line.unitPrice,
+      gstRate: line.gstRate,
+      taxMode: line.taxMode,
+      discount: null,
+      master: null,
+    })),
+    partyState: args.partyState,
+    contract: args.contract,
+  });
+  if (!priced.ok) return priced;
+  return { ok: true, amount: money(priced.amount), contract: args.contract };
+}
+
+/** @deprecated Use {@link priceMarketingClientInvoice}. Kept for older callers/tests naming. */
 export function marketingTaxSnapshot(args: {
   gstEnabled: boolean;
   amount: string | null;

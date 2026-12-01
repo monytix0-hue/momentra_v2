@@ -80,6 +80,8 @@ struct TradingMastersSheetHost: View {
     @State private var svcKind = "SERVICE"
     @State private var svcExtras = ConsumerP1.MasterExtras()
     @State private var svcErrors: [String: String] = [:]
+    /// Suppliers vs buyers list inside the shared principals tab (TRD / DST).
+    @State private var partySection: PartyMasterSection = .suppliers
 
     enum MasterTab: String, CaseIterable, Identifiable {
         case principals = "Principals"
@@ -173,6 +175,7 @@ struct TradingMastersSheetHost: View {
             case .invite: return tab.masterKind
             }
         }
+        if partySectionsEnabled { return partySection.createKind(distribution: isDistribution) }
         guard isRestaurantFood else { return tab.masterKind }
         switch tab {
         case .catalogue: return "MENU_DISH"
@@ -195,6 +198,7 @@ struct TradingMastersSheetHost: View {
     }
 
     private var effectiveKinds: Set<String> {
+        if partySectionsEnabled { return partySection.kinds }
         var kinds = tab.kinds
         if isConsumerService {
             switch tab {
@@ -240,6 +244,9 @@ struct TradingMastersSheetHost: View {
 
     /// Masters that carry payload extras, status and price lists.
     private var usesExtras: Bool { isDistribution || isTrading }
+
+    /// Split supplier / buyer lists on Trading and Distribution. Role is master `kind`.
+    private var partySectionsEnabled: Bool { usesExtras && tab == .principals && !isConsumerService }
 
     /// Per-moment Create SKU / masters surface tokens (replaces hardcoded navy).
     private var palette: OperatingMasterPalette { OperatingMasterPalette.forSubtype(projection?.subtype) }
@@ -374,8 +381,31 @@ struct TradingMastersSheetHost: View {
         }
         if promoteFromEvent { return "Save as \(tab.singular)" }
         if editing != nil { return "Edit \(editing?.name ?? tab.singular)" }
+        if partySectionsEnabled {
+            return partySection.formTitle(distribution: isDistribution, editingName: nil)
+        }
         if isTrading { return TradingMasterExtras.formTitle(trdTab, editingName: nil) }
         return "New \(tab.singular)"
+    }
+
+    private var partySectionBar: some View {
+        HStack(spacing: 8) {
+            ForEach(PartyMasterSection.allCases) { section in
+                let on = partySection == section
+                Button {
+                    partySection = section
+                } label: {
+                    Text(section.title(distribution: isDistribution))
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(on ? Color.black : Color.white.opacity(0.9))
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(on ? accent : palette.insetColor)
+                        .clipShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
     }
 
     private var listBody: some View {
@@ -406,12 +436,17 @@ struct TradingMastersSheetHost: View {
                         .font(.system(size: 13))
                         .foregroundStyle(Color.white.opacity(0.6))
                 } else {
+                    if partySectionsEnabled {
+                        partySectionBar
+                    }
                     Button {
                         editing = nil
                         clearForm()
                         formOpen = true
                     } label: {
-                        Text(isTrading ? TradingMasterExtras.newCta(trdTab) : "New \(tab.singular)")
+                        Text(partySectionsEnabled
+                             ? partySection.newCta(distribution: isDistribution)
+                             : (isTrading ? TradingMasterExtras.newCta(trdTab) : "New \(tab.singular)"))
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(.black)
                             .frame(maxWidth: .infinity)
@@ -679,7 +714,7 @@ struct TradingMastersSheetHost: View {
             .buttonStyle(.plain)
             .disabled(saving || !skuFormCanSave)
             if usesExtras {
-                Text("Master saved · available in browser on next open")
+                Text("Master saved · now in Products and the SKU browser")
                     .font(.system(size: 10))
                     .foregroundStyle(palette.bodyColor)
                     .multilineTextAlignment(.center)
@@ -993,6 +1028,10 @@ struct TradingMastersSheetHost: View {
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(palette.inkColor)
 
+                if partySectionsEnabled {
+                    partySectionBar
+                }
+
                 TextField("Name", text: $name)
                     .textFieldStyle(.plain)
                     .padding(12)
@@ -1019,7 +1058,7 @@ struct TradingMastersSheetHost: View {
                     Text(error).font(.system(size: 12)).foregroundStyle(.red.opacity(0.9))
                 }
 
-                Button(saving ? "Saving…" : (isTrading ? TradingMasterExtras.saveCta(trdTab) : (promoteFromEvent || editing == nil ? "Create" : "Save changes"))) {
+                Button(saving ? "Saving…" : (partySectionsEnabled ? partySection.saveCta(distribution: isDistribution) : (isTrading ? TradingMasterExtras.saveCta(trdTab) : (promoteFromEvent || editing == nil ? "Create" : "Save changes")))) {
                     Task { await saveMaster() }
                 }
                 .disabled(saving || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -1255,6 +1294,9 @@ struct TradingMastersSheetHost: View {
         mfgMinStock = ManufacturingP1.readPayloadDecimal(extras, "minStock")
         mfgBom = ManufacturingP1.bomFromPayload(extras)
         mfgErrors = [:]
+        if partySectionsEnabled {
+            partySection = PartyMasterSection.section(forKind: master.kind)
+        }
         formOpen = true
     }
 
@@ -1390,6 +1432,9 @@ struct TradingMastersSheetHost: View {
             if let existing = editing, !promoteFromEvent, let version = existing.version {
                 var body = OperatingMasterUpdateBody(expectedVersion: version)
                 body.name = trimmed
+                if partySectionsEnabled {
+                    body.kind = effectiveMasterKind
+                }
                 if tab == .catalogue {
                     CreateSkuPayload.applyCatalogueFields(
                         to: &body,
@@ -1448,8 +1493,6 @@ struct TradingMastersSheetHost: View {
                     body.hsn = hsn.nilIfBlank
                     body.gstRate = gstRate.nilIfBlank
                     body.gstApplicable = gstRate.isEmpty ? nil : "YES"
-                } else if tab == .principals && !isConsumerService {
-                    body.kind = "SUPPLIER"
                 }
                 if isConsumerService, tab == .catalogue || consumerMasterKind == "STAFF" {
                     body.payload = consumerServicePayload(existing: nil)

@@ -199,9 +199,16 @@ internal fun OperatingMastersSheet(
         )
     }
 
+    val dist = model.subtype.equals("DISTRIBUTION_DEALERSHIP", ignoreCase = true) ||
+        OperatingChromeState.distributionChrome
+    // TRD-MASTER (`5:17796` / `5:17856` / `5:17938`) — Trading · Northstar titles.
+    val trd = !dist && TradingMasterCopy.isTrading(model.subtype)
+    val partySectionsEnabled = (trd || dist) && tab == OperatingMasterTab.Principals
+    var partySection by remember(tab) { mutableStateOf(PartyMasterSection.SUPPLIERS) }
+
     // Table rows are authority; event-derived rows fill kinds the table has not got yet.
-    val rows = remember(remote, model.masters, tab) {
-        val kinds = tab.kinds()
+    val rows = remember(remote, model.masters, tab, partySection, partySectionsEnabled) {
+        val kinds = if (partySectionsEnabled) partySection.kinds() else tab.kinds()
         val fromTable = remote.filter { kinds.contains(it.kind.uppercase()) }
         val seen = fromTable.map { "${it.kind.uppercase()}|${it.name.trim().lowercase()}" }.toSet()
         val fromEvents = model.masters.orEmpty()
@@ -209,11 +216,6 @@ internal fun OperatingMastersSheet(
             .filterNot { "${it.kind.uppercase()}|${it.name.trim().lowercase()}" in seen }
         (fromTable + fromEvents).sortedBy { it.name.lowercase() }
     }
-
-    val dist = model.subtype.equals("DISTRIBUTION_DEALERSHIP", ignoreCase = true) ||
-        OperatingChromeState.distributionChrome
-    // TRD-MASTER (`5:17796` / `5:17856` / `5:17938`) — Trading · Northstar titles.
-    val trd = !dist && TradingMasterCopy.isTrading(model.subtype)
     val sheetTitle = when {
         dist -> DistributionMasterCopy.tabTitle(tab)
         trd -> TradingMasterCopy.tabTitle(tab)
@@ -242,6 +244,7 @@ internal fun OperatingMastersSheet(
         else -> tab.note
     }
     val newLabel = when {
+        partySectionsEnabled -> partySection.newCta(dist)
         dist -> DistributionMasterCopy.newCta(tab)
         trd -> TradingMasterCopy.newCta(tab)
         else -> "New ${tab.singular}"
@@ -342,6 +345,14 @@ internal fun OperatingMastersSheet(
                 if (context.companyId == null) {
                     MasterHint("Masters need a company. This moment is not attached to one yet.", theme)
                 } else {
+                    if (partySectionsEnabled) {
+                        PartySectionBar(
+                            selected = partySection,
+                            distribution = dist,
+                            theme = theme,
+                            onSelect = { partySection = it },
+                        )
+                    }
                     MasterCta(newLabel, theme) { form = tab }
                     if (rows.isEmpty()) {
                         BusinessEmptyState(
@@ -357,6 +368,9 @@ internal fun OperatingMastersSheet(
                             // EVENT rows promote into a table master on save (create);
                             // MASTER rows PATCH in place.
                             editing = master
+                            if (partySectionsEnabled) {
+                                partySection = PartyMasterSection.fromKind(master.kind)
+                            }
                             form = tab
                         }
                     }
@@ -385,6 +399,7 @@ internal fun OperatingMastersSheet(
                 context = context,
                 theme = theme,
                 knownMasters = remote,
+                initialSection = partySection,
                 onDismiss = { form = null; editing = null },
                 onSaved = {
                     form = null
@@ -551,20 +566,20 @@ private fun OperatingMasterForm(
     context: OperatingMasterContext,
     theme: OperatingSheetTheme,
     knownMasters: List<OperatingMasterDto> = emptyList(),
+    initialSection: PartyMasterSection = PartyMasterSection.SUPPLIERS,
     onDismiss: () -> Unit,
     onSaved: () -> Unit,
     onError: (String) -> Unit,
 ) {
     val repo = remember { BusinessSliceRepository() }
     val scope = rememberCoroutineScope()
-    var contactRole by remember {
+    val formDist = model.subtype.equals("DISTRIBUTION_DEALERSHIP", ignoreCase = true) ||
+        OperatingChromeState.distributionChrome
+    val formTrd = !formDist && TradingMasterCopy.isTrading(model.subtype)
+    val partySectionsEnabled = (formTrd || formDist) && tab == OperatingMasterTab.Principals
+    var partySection by remember {
         mutableStateOf(
-            when (existing?.kind?.uppercase()) {
-                "SUPPLIER" -> "Supplier"
-                "BUYER", "CUSTOMER", "DEALER" -> "Customer"
-                "PRINCIPAL" -> "Both"
-                else -> "Customer"
-            },
+            existing?.kind?.let { PartyMasterSection.fromKind(it) } ?: initialSection,
         )
     }
     var consumerLocationKind by remember {
@@ -593,8 +608,7 @@ private fun OperatingMasterForm(
         svcCatalogue -> svcKind
         OperatingChromeState.consumerChrome && tab == OperatingMasterTab.Locations -> consumerLocationKind
         tab != OperatingMasterTab.Principals -> existing?.kind?.uppercase() ?: defaultKindFor(tab)
-        contactRole == "Supplier" -> "SUPPLIER"
-        contactRole == "Both" -> "PRINCIPAL"
+        partySectionsEnabled -> partySection.createKind(formDist)
         else -> "CUSTOMER"
     }
     val isSku = kind == "SKU" || kind == "PRODUCT"
@@ -776,6 +790,7 @@ private fun OperatingMasterForm(
     val extras = dist || trd || OperatingChromeState.consumerChrome
     val promoteFromEvent = existing?.source == "EVENT"
     val formHeading = when {
+        partySectionsEnabled -> partySection.formTitle(formDist, existing?.name?.takeIf { !promoteFromEvent })
         dist -> DistributionMasterCopy.formTitle(tab, existing?.name)
         trd -> TradingMasterCopy.formTitle(tab, existing?.name?.takeIf { !promoteFromEvent })
         tab == OperatingMasterTab.Principals && existing == null -> "Add Business Contact"
@@ -785,6 +800,7 @@ private fun OperatingMasterForm(
     }
     val saveLabel = when {
         saving -> "Saving…"
+        partySectionsEnabled -> partySection.saveCta(formDist)
         dist -> DistributionMasterCopy.saveCta(tab, existing != null && !promoteFromEvent)
         trd -> TradingMasterCopy.saveCta(tab)
         existing == null || promoteFromEvent -> "Create"
@@ -1029,30 +1045,16 @@ private fun OperatingMasterForm(
             fontWeight = FontWeight.SemiBold,
             fontSize = 22.sp,
         )
-        if (tab == OperatingMasterTab.Principals) {
-            // QA-01 / CF-02 — Supplier vs Customer segments; PRINCIPAL = both roles, one record.
-            Text("Contact role", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(
-                    "Supplier" to "Someone you purchase from",
-                    "Customer" to "Someone you sell to",
-                    "Both" to "Supplier and customer",
-                ).forEach { (label, hint) ->
-                    val on = contactRole == label
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (on) theme.accent else theme.inset)
-                            .border(1.dp, if (on) theme.accent else theme.border, RoundedCornerShape(10.dp))
-                            .clickable { contactRole = label }
-                            .padding(horizontal = 8.dp, vertical = 8.dp),
-                    ) {
-                        Text(label, color = if (on) theme.canvas else theme.ink, fontFamily = PlusJakartaSans, fontSize = 13.sp)
-                        Text(hint, color = if (on) theme.canvas.copy(alpha = 0.85f) else theme.body, fontFamily = PlusJakartaSans, fontSize = 10.sp)
-                    }
-                }
-            }
+        if (partySectionsEnabled) {
+            Text("Party role", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+            PartySectionBar(
+                selected = partySection,
+                distribution = formDist,
+                theme = theme,
+                onSelect = { partySection = it },
+            )
+        } else if (tab == OperatingMasterTab.Principals) {
+            // Other verticals keep a single contacts list; default kind stays CUSTOMER.
         }
         MasterField(if (tab == OperatingMasterTab.Principals) "Business / Contact Name" else "Name", name, theme) { name = it }
         MasterField("Code (optional)", code, theme) { code = it }
@@ -1726,6 +1728,37 @@ private fun DistChipRow(
                     .border(1.dp, if (on) theme.accent else theme.border, RoundedCornerShape(10.dp))
                     .clickable { onPick(code) }
                     .padding(horizontal = 10.dp, vertical = 7.dp),
+            )
+        }
+    }
+}
+
+
+@Composable
+private fun PartySectionBar(
+    selected: PartyMasterSection,
+    distribution: Boolean,
+    theme: OperatingSheetTheme,
+    onSelect: (PartyMasterSection) -> Unit,
+) {
+    Row(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        PartyMasterSection.entries.forEach { section ->
+            val on = selected == section
+            Text(
+                section.title(distribution),
+                color = if (on) theme.canvas else theme.ink,
+                fontFamily = PlusJakartaSans,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(if (on) theme.accent else theme.inset)
+                    .border(1.dp, if (on) theme.accent else theme.border, RoundedCornerShape(999.dp))
+                    .clickable { onSelect(section) }
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
             )
         }
     }

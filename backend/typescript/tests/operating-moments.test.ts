@@ -669,7 +669,7 @@ describe('operating allocation continuity', () => {
       }).ok,
       true
     );
-    const order = posted('order', 'ORDER', { quantity: '100' });
+    const sale = posted('sale', 'SALE', { quantity: '100', amount: '10000', paymentStatus: 'PENDING', paymentRelevance: 'RECEIVABLE' });
     assert.equal(
       validateOperatingAllocation({
         eventType: 'DELIVERY',
@@ -680,11 +680,11 @@ describe('operating allocation continuity', () => {
       }).ok,
       false
     );
-    const delivered = posted('drop', 'DELIVERY', { quantity: '70', parentEventId: 'order' });
+    const delivered = posted('drop', 'DELIVERY', { quantity: '70', parentEventId: 'sale' });
     assert.equal(
       validateOperatingAllocation({
         eventType: 'DELIVERY',
-        parent: order,
+        parent: sale,
         siblings: [delivered],
         amount: null,
         quantity: '40',
@@ -694,7 +694,7 @@ describe('operating allocation continuity', () => {
     assert.equal(
       validateOperatingAllocation({
         eventType: 'SHIPMENT',
-        parent: order,
+        parent: sale,
         siblings: [delivered],
         amount: null,
         quantity: '100',

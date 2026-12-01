@@ -37,6 +37,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
@@ -242,6 +244,8 @@ internal class CaptureForm(
     var unit by mutableStateOf(unit)
     var unitPrice by mutableStateOf("")
     var parentId by mutableStateOf("")
+    /** Latest remaining amount suggested for TRD settlement prefill (`settlementPrefill`). */
+    var settlementAmountSuggestion by mutableStateOf<String?>(null)
     var masterKind by mutableStateOf(masterKind)
     var entryMode by mutableStateOf("Quick amount")
     /** Itemized cart for POS-style capture; mirrors iOS `savedLines`. */
@@ -271,6 +275,7 @@ internal class CaptureForm(
     /** Linked master for a `MASTERS` capture; linking by id keeps identity stable. */
     var masterId by mutableStateOf<String?>(null)
     var lovKind by mutableStateOf<String?>(null)
+    var typeInKind by mutableStateOf<String?>(null)
     var localMasters by mutableStateOf<List<OperatingLovOption>>(emptyList())
     var taxMode by mutableStateOf("Not configured")
     var taxAmount by mutableStateOf("")
@@ -421,8 +426,39 @@ internal class CaptureForm(
         }
     }
 
+    private fun tradingSettlementMode(mode: String, model: OperatingProjectionDto): Boolean =
+        model.subtype in setOf("TRADING_WHOLESALE", "DISTRIBUTION_DEALERSHIP") &&
+            mode in setOf("COLLECTION", "PAYMENT")
+
+    fun applyTradingSettlementObligation(option: OperatingLovOption, model: OperatingProjectionDto) {
+        val priorParent = parentId
+        val row = model.paymentReadiness.firstOrNull { it.id == option.id }
+        parentId = option.id
+        val remaining = row?.amount?.takeIf { it.isNotBlank() } ?: option.detailAmount.orEmpty()
+        if (remaining.isNotBlank()) {
+            amount = TradingQuickAddPolicy.settlementPrefill(
+                sourceChanged = priorParent != option.id,
+                current = amount,
+                previousSuggestion = settlementAmountSuggestion,
+                remaining = remaining,
+            )
+            settlementAmountSuggestion = remaining
+        }
+        row?.counterpartyName?.takeIf { it.isNotBlank() }?.let { party = it }
+    }
+
+    fun clearTradingSettlementSource() {
+        parentId = ""
+        amount = ""
+        party = ""
+        settlementAmountSuggestion = null
+    }
+
     fun applyLov(kind: String, option: OperatingLovOption, mode: String, model: OperatingProjectionDto) {
-        if (isCustomLovSentinel(option)) return
+        if (isCustomLovSentinel(option)) {
+            typeInKind = kind
+            return
+        }
         when (kind.uppercase()) {
             "PRODUCT" -> {
                 itemName = option.name
@@ -443,6 +479,7 @@ internal class CaptureForm(
                     option = option,
                 )
             }
+            OperatingLovKind.EXPENSE_PAYEE -> party = option.name
             "BUYER", "CUSTOMER", "SUPPLIER", "PAYEE", "STAFF" -> {
                 party = option.name
                 applyPartySupply(option.name, model)
@@ -485,28 +522,52 @@ internal class CaptureForm(
             "PENDING_DELIVERIES", "RETURNABLE", "PENDING_REQUESTS",
             "OPEN_INVOICES", "OPEN_PAYABLES",
             -> {
-                parentId = option.id
-                option.detailAmount?.takeIf {
-                    it.isNotBlank() && kind.uppercase() in setOf("OPEN_INVOICES", "OPEN_PAYABLES", "OBLIGATION")
-                }?.let { amount = it }
-                model.activity.firstOrNull { it.id == option.id }?.let { row ->
-                    row.counterpartyName?.takeIf { it.isNotBlank() }?.let { party = it }
-                    row.channelName?.takeIf { it.isNotBlank() }?.let { channel = it }
-                    row.quantity?.takeIf { it.isNotBlank() }?.let { quantity = it }
-                    row.unit?.takeIf { it.isNotBlank() }?.let { unit = it }
-                    if (itemName.isBlank()) itemName = row.title
-                }
-                model.paymentReadiness.firstOrNull { it.id == option.id }?.let { row ->
-                    row.counterpartyName?.takeIf { it.isNotBlank() }?.let { party = it }
-                    row.amount.takeIf { it.isNotBlank() }?.let { amount = it }
+                if (
+                    tradingSettlementMode(mode, model) &&
+                    kind.uppercase() in setOf("OPEN_INVOICES", "OPEN_PAYABLES", "OBLIGATION")
+                ) {
+                    applyTradingSettlementObligation(option, model)
+                } else {
+                    parentId = option.id
+                    option.detailAmount?.takeIf {
+                        it.isNotBlank() && kind.uppercase() in setOf("OPEN_INVOICES", "OPEN_PAYABLES", "OBLIGATION")
+                    }?.let { amount = it }
+                    model.activity.firstOrNull { it.id == option.id }?.let { row ->
+                        row.counterpartyName?.takeIf { it.isNotBlank() }?.let { party = it }
+                        row.channelName?.takeIf { it.isNotBlank() }?.let { channel = it }
+                        row.quantity?.takeIf { it.isNotBlank() }?.let { quantity = it }
+                        row.unit?.takeIf { it.isNotBlank() }?.let { unit = it }
+                        if (itemName.isBlank()) itemName = row.title
+                        if (
+                            kind.uppercase() == "PENDING_DELIVERIES" &&
+                            mode == "SHIPMENT" &&
+                            model.subtype in setOf("TRADING_WHOLESALE", "DISTRIBUTION_DEALERSHIP")
+                        ) {
+                            val remaining = TradingDeliveryPrefillPolicy.remainingLines(row, model.activity)
+                            if (remaining.isNotEmpty()) {
+                                savedLines = remaining
+                                TradingDeliveryPrefillPolicy.sumLineQty(remaining).takeIf { it.isNotBlank() }?.let { quantity = it }
+                            } else {
+                                savedLines = emptyList()
+                            }
+                        }
+                    }
+                    model.paymentReadiness.firstOrNull { it.id == option.id }?.let { row ->
+                        row.counterpartyName?.takeIf { it.isNotBlank() }?.let { party = it }
+                        row.amount.takeIf { it.isNotBlank() }?.let { amount = it }
+                    }
                 }
             }
             "OBLIGATION" -> {
-                parentId = option.id
-                option.detailAmount?.takeIf { it.isNotBlank() }?.let { amount = it }
-                model.paymentReadiness.firstOrNull { it.id == option.id }?.counterpartyName
-                    ?.takeIf { it.isNotBlank() }
-                    ?.let { party = it }
+                if (tradingSettlementMode(mode, model)) {
+                    applyTradingSettlementObligation(option, model)
+                } else {
+                    parentId = option.id
+                    option.detailAmount?.takeIf { it.isNotBlank() }?.let { amount = it }
+                    model.paymentReadiness.firstOrNull { it.id == option.id }?.counterpartyName
+                        ?.takeIf { it.isNotBlank() }
+                        ?.let { party = it }
+                }
             }
             "LINKED_SOURCE" -> {
                 itemName = option.name
@@ -917,9 +978,9 @@ fun OperatingCaptureSheet(
                 OperatingChromeState.quickAddHint = "hold"
                 onDismiss()
             }
+            // Delivery was removed from the Trading Order / plan chips; leftover state stays on this sheet as a customer order.
             trading && mode == "ORDER" && form.orderSideLabel.equals("Delivery", true) -> {
-                OperatingChromeState.quickAddHint = "shipment"
-                onDismiss()
+                form.orderSideLabel = TradingOrderSheetPolicy.resolvedOrderSideLabel(form.orderSideLabel)
             }
             trading && mode == "STOCK" && form.stockAction.equals("Transfer", true) -> {
                 OperatingChromeState.quickAddHint = "transfer"
@@ -1312,7 +1373,7 @@ private fun SaleServiceCapture(
                 }
             }
         } else if (RetailCapture.isItemized(form.entryMode)) {
-            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it })
+            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
             BrowserLaunchRow()
             BusinessAddLineButton(form, label = "+ Add line")
             BusinessPosLineCart(form, currency, title = "Cart")
@@ -1369,7 +1430,11 @@ private fun SaleServiceCapture(
             ChoiceBlock("Entry", listOf("Quick Sale", "Itemised Sale"), form.entryMode.ifBlank { "Quick Sale" }) { form.entryMode = it }
         }
         val itemizedSale = form.entryMode.contains("Itemis", ignoreCase = true) || form.entryMode.equals("Itemized", ignoreCase = true)
-        if (form.entryMode.equals("Return", true) || form.entryMode.equals("Reprint", true)) {
+        val saleHandoff = form.entryMode.equals("Return", true) || form.entryMode.equals("Reprint", true)
+        if (trading && !saleHandoff) {
+            OpenOrdersLaunchLink()
+        }
+        if (saleHandoff) {
             Text(
                 "Opens the ${form.entryMode.lowercase()} sheet from the hub — this sale draft is not posted.",
                 color = LocalOperatingCaptureChrome.current.hint,
@@ -1378,8 +1443,8 @@ private fun SaleServiceCapture(
             )
         } else if (itemizedSale) {
             if (lovTrade) {
-                LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it })
-                BrowserLaunchRow()
+                LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
+                BrowserLaunchRow(showOrders = false)
             } else {
                 ItemLine(
                     form.itemName, form.quantity, form.unit, form.unitPrice,
@@ -1599,15 +1664,24 @@ private fun PurchaseVendorCapture(
         Text("Pending approval. Submission is not payment.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
         SummaryCard("After approval", purchaseSummary(model, currency, typed, form.choice.startsWith("Pending")))
     } else if (trading) {
-        // TRD-QA-02 — Quick cost · Itemized; Paid / Part paid / Pay later; Received now · Receive later.
+        // TRD-QA-02 — Quick cost · Itemized; payment × receipt matrix via TradingQuickAddPolicy.
         ChoiceBlock(
             "",
             listOf("Quick cost", "Itemized"),
             if (form.entryMode.contains("Item", ignoreCase = true)) "Itemized" else "Quick cost",
         ) { form.entryMode = it }
         val itemized = form.entryMode.contains("Item", ignoreCase = true)
+        val purchasePay = TradingQuickAddPolicy.normalizePaymentState(form.choice.ifBlank { "Pay later" })
+        val purchaseReceipt = if (itemized) {
+            TradingQuickAddPolicy.normalizeReceiptState(form.receiptState) ?: "AWAITING"
+        } else {
+            "AWAITING"
+        }
+        val purchaseFlags = TradingQuickAddPolicy.purchaseFields(itemized, purchasePay, purchaseReceipt)
         if (itemized) {
-            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it })
+            val linked = model.activity.firstOrNull { it.id == form.parentId }?.title.orEmpty()
+            LovField("Open purchase orders", linked, "None · optional") { form.lovKind = "PURCHASE_ORDER" }
+            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
             BusinessAddLineButton(form, label = "+ Add item to purchase")
             BusinessPosLineCart(form, currency, title = "Purchase items")
             val linesTotal = captureLinesTotalRaw(form)
@@ -1625,22 +1699,40 @@ private fun PurchaseVendorCapture(
             AmountBlock("Purchase amount (M)", currency, form.amount, ">0") { form.amount = it }
         }
         GstPriceFields(form, model, purchase = true)
-        LovField("Supplier (C/M)", form.party, "Supplier name") { form.lovKind = "SUPPLIER" }
+        LovField("Supplier (C/M)", form.party, "Required") { form.lovKind = "SUPPLIER" }
         OpsQaFieldError(form, "party")
         ReadField("Purchase date (M)", form.dateText) { form.dateOpen = true }
         ChoiceBlock("Payment state (M)", listOf("Paid", "Part paid", "Pay later"), form.choice.ifBlank { "Pay later" }) { form.choice = it }
-        if (form.choice == "Part paid") {
+        if (purchaseFlags.showPaidNow) {
             EditField("Paid now (C)", form.receivedAmount, "< total") { form.receivedAmount = it }
+            OpsQaFieldError(form, "received")
         }
-        ChoiceBlock(
-            "Goods (M)",
-            listOf("Received now", "Receive later"),
-            when {
-                form.receiptState.contains("later", true) || form.receiptState.contains("Await", true) -> "Receive later"
-                else -> "Received now"
-            },
-        ) {
-            form.receiptState = if (it == "Receive later") "Receive later" else "Fully received"
+        if (purchaseFlags.showPaymentDue) {
+            ReadField("Payment due date (C)", form.dueDateText, dangerLabel = true) { form.dueDateOpen = true }
+            OpsQaFieldError(form, "dueDate")
+        }
+        if (purchaseFlags.showReceiptState) {
+            ChoiceBlock(
+                "Goods receipt (M)",
+                listOf("Fully received", "Partially received", "Receive later"),
+                when (purchaseReceipt) {
+                    "PART_RECEIVED" -> "Partially received"
+                    "AWAITING" -> "Receive later"
+                    else -> "Fully received"
+                },
+            ) { form.receiptState = it }
+        }
+        if (purchaseFlags.showReceivedQty) {
+            EditField("Quantity received now", form.quantityReceived, "Less than ordered qty") { form.quantityReceived = it }
+            OpsQaFieldError(form, "quantity")
+        }
+        if (purchaseFlags.showReceiptDue) {
+            ReadField("Receipt due date", form.goodsDueText) { form.goodsDueOpen = true }
+        }
+        if (!itemized) {
+            Text("Quick cost does not add stock until goods are received on a later record.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+        } else {
+            Text("Stock moves only for the quantity received now.", color = SheetMuted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
         }
         MoreDetails(form.moreOpen, "Tax, FX, ownership, and note. Optional.") { form.moreOpen = !form.moreOpen }
         if (form.moreOpen) {
@@ -1653,7 +1745,7 @@ private fun PurchaseVendorCapture(
         if (lovTrade) {
             val linked = model.activity.firstOrNull { it.id == form.parentId }?.title.orEmpty()
             LovField("Purchase order", linked, "None · optional") { form.lovKind = "PURCHASE_ORDER" }
-            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it })
+            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
         } else {
             ItemLine(
                 form.itemName, form.quantity, form.unit, form.unitPrice,
@@ -1775,6 +1867,12 @@ private fun SpendCapture(
         if (form.moreOpen) NoteField("Note", form.note, "Optional") { form.note = it }
         SummaryCard("After approval", spendSummary(model, currency, typed))
     } else if (trading) {
+        LaunchedEffect(form.choice) {
+            if (form.choice.equals("Paid", ignoreCase = true)) {
+                form.party = ""
+                form.receivedAmount = ""
+            }
+        }
         // TRD-QA-05 — Quick · Detailed; amount-first; Paid / Part paid / Pay later; Payee (C).
         ChoiceBlock(
             "",
@@ -1786,7 +1884,6 @@ private fun SpendCapture(
             LovField("Expense type (M)", form.expenseGroup.ifBlank { form.expenseCategory }, "expense type") {
                 form.lovKind = OperatingLovKind.EXPENSE_TYPE
             }
-            LovField("Payee", form.party, "payee") { form.lovKind = OperatingLovKind.PAYEE }
             LovField("Payment method", form.detail, "method") { form.lovKind = OperatingLovKind.PAYMENT_METHOD }
             // UPI / Cheque expenses carry a UTR / cheque no. — the server rejects them without one.
             if (DistributionQuickAddCopy.referenceRequired(form.detail)) OpsQaReferenceField(form)
@@ -1795,8 +1892,6 @@ private fun SpendCapture(
                 form.expenseGroup = it
                 form.expenseCategory = ""
             }
-            // Payee shows in the same position as the lovTrade LOV (after amount) for layout consistency.
-            EditField("Payee (C · if payable)", form.party, "Hidden when Paid") { form.party = it }
         }
         OpsQaFieldError(form, "category")
         if (form.entryMode.contains("Detail", ignoreCase = true)) {
@@ -1813,6 +1908,12 @@ private fun SpendCapture(
         ReadField("Date (M)", form.dateText) { form.dateOpen = true }
         ChoiceBlock("Payment state (M)", listOf("Paid", "Part paid", "Pay later"), form.choice.ifBlank { "Paid" }) { form.choice = it }
         if (form.choice != "Paid") {
+            if (lovTrade) {
+                LovField("Payee (C)", form.party, "payee") { form.lovKind = OperatingLovKind.EXPENSE_PAYEE }
+            } else {
+                EditField("Payee (C)", form.party, "Required") { form.party = it }
+            }
+            OpsQaFieldError(form, "party")
             ReadField("Due date (C)", form.dueDateText, dangerLabel = true) { form.dueDateOpen = true }
             OpsQaFieldError(form, "dueDate")
         }
@@ -1893,6 +1994,49 @@ private fun SpendCapture(
     }
 }
 
+private fun settlementOpenBalanceLines(
+    row: com.example.momentra.data.api.OperatingPaymentDto?,
+    currency: String,
+    collection: Boolean,
+): List<String>? {
+    val outstanding = row?.amount?.takeIf { it.isNotBlank() } ?: return null
+    val original = row.total?.takeIf { it.isNotBlank() } ?: outstanding
+    val settledLabel = if (collection) "Previously collected" else "Previously paid"
+    val originalLabel = if (collection) "Original sale" else "Original"
+    val settled = runCatching {
+        val o = original.toBigDecimalOrNull() ?: return@runCatching null
+        val rem = outstanding.toBigDecimalOrNull() ?: return@runCatching null
+        o.subtract(rem).coerceAtLeast(BigDecimal.ZERO).setScale(2, RoundingMode.HALF_UP).toPlainString()
+    }.getOrNull()
+    return listOfNotNull(
+        "$originalLabel · $currency $original",
+        settled?.takeIf { bd -> (bd.toBigDecimalOrNull() ?: BigDecimal.ZERO) > BigDecimal.ZERO }
+            ?.let { "$settledLabel · $currency $it" },
+        "Outstanding · $currency $outstanding",
+    )
+}
+
+@Composable
+private fun TradingSettlementAmountRefresh(
+    form: CaptureForm,
+    model: OperatingProjectionDto,
+    mode: String,
+) {
+    if (model.subtype !in setOf("TRADING_WHOLESALE", "DISTRIBUTION_DEALERSHIP")) return
+    if (mode != "COLLECTION" && mode != "PAYMENT") return
+    val remaining = model.paymentReadiness.firstOrNull { it.id == form.parentId }?.amount.orEmpty()
+    LaunchedEffect(form.parentId, remaining) {
+        if (form.parentId.isBlank() || remaining.isBlank()) return@LaunchedEffect
+        form.amount = TradingQuickAddPolicy.settlementPrefill(
+            sourceChanged = false,
+            current = form.amount,
+            previousSuggestion = form.settlementAmountSuggestion,
+            remaining = remaining,
+        )
+        form.settlementAmountSuggestion = remaining
+    }
+}
+
 @Composable
 private fun PaymentReimburseCapture(
     form: CaptureForm,
@@ -1933,22 +2077,27 @@ private fun PaymentReimburseCapture(
         if (form.moreOpen) NoteField("Note", form.note, "Optional") { form.note = it }
         TradingWhyPanel(marketingQaWhy("PAYMENT", model.subtype.equals("OWN_BUSINESS_CAMPAIGN", ignoreCase = true)))
     } else if (trading && mode == "PAYMENT") {
-        // TRD-QA-04 — amount-first; Supplier / payee; Eligible payable; Method (O).
-        AmountBlock("Payment amount (M)", currency, form.amount, "≤ outstanding") { form.amount = it }
-        OpsQaFieldError(form, "amount")
-        LovField("Supplier / payee (M)", form.party, "Supplier name") { form.lovKind = "SUPPLIER" }
-        val selected = model.paymentReadiness.firstOrNull { it.id == form.parentId }?.title.orEmpty()
+        // TRD-QA-04 — source-first; remaining balance; editable payment amount.
+        TradingSettlementAmountRefresh(form, model, mode)
+        val open = model.paymentReadiness.firstOrNull { it.id == form.parentId }
+        val selected = open?.title.orEmpty()
         if (model.paymentReadiness.none { it.relevance == "PAYABLE" }) {
             // DST-QA-04 `44:17101` / TRD `44:15726` empty: Payment never creates a purchase.
             OpsQaEmptyCard(opsQaEmptyTitle("PAYMENT", distribution).orEmpty(), opsQaEmptyBody("PAYMENT", form.party, distribution))
         } else {
             LovField(
-                "Eligible payable (M)",
+                "Open payables (M)",
                 selected,
                 if (model.paymentReadiness.none { it.relevance == "PAYABLE" }) "Nothing is open" else "LOV",
             ) { form.lovKind = "OBLIGATION" }
         }
         OpsQaFieldError(form, "source")
+        settlementOpenBalanceLines(open, currency, collection = false)?.let { lines ->
+            SummaryCard("Payable balance", lines)
+        }
+        AmountBlock("Payment amount (M)", currency, form.amount, "≤ outstanding") { form.amount = it }
+        OpsQaFieldError(form, "amount")
+        LovField("Supplier / payee (M)", form.party, "Supplier name") { form.lovKind = "SUPPLIER" }
         ReadField("Payment date (M)", form.dateText) { form.dateOpen = true }
         // `43:16820` method picker on both verticals; UPI / Cheque need the reference.
         LovField("Payment method (O)", form.detail, "method") { form.lovKind = OperatingLovKind.PAYMENT_METHOD }
@@ -2071,30 +2220,30 @@ private fun CollectionCapture(
         EditField("Purpose / reference", form.purpose, "Required") { form.purpose = it }
         SummaryCard("After mark received", collectionSummary(model, currency, typed))
     } else if (trading) {
-        // TRD-QA-03 — amount-first; Customer; Eligible sale source; Method (O).
+        // TRD-QA-03 — source-first; remaining balance; editable collection amount.
+        TradingSettlementAmountRefresh(form, model, mode)
         val open = model.paymentReadiness.firstOrNull { it.id == form.parentId }
-        AmountBlock("Collection amount (M)", currency, form.amount, "≤ outstanding") { form.amount = it }
-        open?.counterpartyName?.takeIf { it.isNotBlank() }?.let { name ->
-            if (form.party.isBlank()) form.party = name
-        }
-        OpsQaFieldError(form, "amount")
-        LovField("Customer (M)", form.party, "Customer / dealer") { form.lovKind = "BUYER" }
         if (model.paymentReadiness.none { it.relevance == "RECEIVABLE" }) {
             // DST-QA-03 `39:15815` / TRD `39:15741` empty: Collection never creates a sale.
             OpsQaEmptyCard(opsQaEmptyTitle("COLLECTION", distribution).orEmpty(), opsQaEmptyBody("COLLECTION", form.party, distribution))
         } else {
             LovField(
-                "Eligible sale source (M)",
+                "Open invoices (M)",
                 open?.title.orEmpty(),
                 if (model.paymentReadiness.none { it.relevance == "RECEIVABLE" }) "Nothing is open" else "LOV",
             ) { form.lovKind = "OBLIGATION" }
         }
         OpsQaFieldError(form, "source")
+        settlementOpenBalanceLines(open, currency, collection = true)?.let { lines ->
+            SummaryCard("Sale balance", lines)
+        }
+        AmountBlock("Collection amount (M)", currency, form.amount, "≤ outstanding") { form.amount = it }
+        OpsQaFieldError(form, "amount")
+        LovField("Customer (M)", form.party, "Customer / dealer") { form.lovKind = "BUYER" }
         ReadField("Collection date (M)", form.dateText) { form.dateOpen = true }
         if (lovTrade) {
             LovField("Payment method (O)", form.detail, "method") { form.lovKind = OperatingLovKind.PAYMENT_METHOD }
             if (opsQaShowsReference(distribution, form.detail)) OpsQaReferenceField(form)
-            LovField("Amount now", form.amount, "amount") { form.lovKind = OperatingLovKind.AMOUNT_NOW }
         } else {
             EditField("Method (O)", form.detail, "Cash/UPI/Bank…") { form.detail = it }
         }
@@ -2389,75 +2538,8 @@ private fun OrderCapture(
                 fontSize = 12.sp,
             )
         }
-        distribution -> {
-            // DST-QA-11 — Buyer / dealer; fulfillment status; dispatch note.
-            EditField("Buyer / dealer", form.party, "Required") { form.party = it }
-            EditField("Order / dispatch reference", form.purpose, "Required") { form.purpose = it }
-            ChoiceBlock(
-                "Fulfillment status",
-                listOf("Open", "In progress", "Dispatched", "Completed", "Cancelled", "Delayed", "Blocked"),
-                form.choice,
-            ) { form.choice = it }
-            NoteField("Fulfillment note", form.note, "Optional") { form.note = it }
-            AmountBlock("Value · Optional", currency, form.amount, "Leave blank if there is no amount") { form.amount = it }
-            FieldRow {
-                ReadField("Recorded by", actor.substringBefore(" ·"), Modifier.weight(1f))
-                ReadField("Draft time", form.dateText, Modifier.weight(1f)) { form.dateOpen = true }
-            }
-            SummaryCard(
-                "After save",
-                listOf("Saves a dispatch note.", "This does not create a sale or a money record."),
-            )
-        }
         lovTrade && trading -> {
-            // TRD-QA-11 — Customer order · Supplier order · Delivery (Delivery opens SHIPMENT).
-            // CF-05: maps Customer→Sales order, Supplier→Purchase order. Quotation stays in More details.
-            val orderChip = when {
-                form.orderSideLabel.equals("Delivery", true) -> "Delivery"
-                form.orderSideLabel.startsWith("Purchase") -> "Supplier order"
-                else -> "Customer order"
-            }
-            ChoiceBlock("", listOf("Customer order", "Supplier order", "Delivery"), orderChip) {
-                form.orderSideLabel = when (it) {
-                    "Delivery" -> "Delivery"
-                    "Supplier order" -> "Purchase order"
-                    else -> "Sales order"
-                }
-            }
-            if (!form.orderSideLabel.equals("Delivery", true)) {
-                LovField(
-                    if (form.orderSideLabel.startsWith("Purchase")) "Supplier (M · purchase order)" else "Customer (M · sales order)",
-                    form.party,
-                    "party",
-                ) {
-                    form.lovKind = if (form.orderSideLabel.startsWith("Purchase")) "SUPPLIER" else "BUYER"
-                }
-                ReadField("Order date (M)", form.dateText) { form.dateOpen = true }
-                LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it })
-                BusinessAddLineButton(form, label = "+ Add line")
-                BusinessPosLineCart(form, currency, title = "Lines")
-                EditField("Expected delivery", form.link, "Terms") { form.link = it }
-                ChoiceBlock("Status (H)", listOf("Open confirmed", "Draft", "Cancelled"), form.choice.ifBlank { "Open confirmed" }) { form.choice = it }
-                AmountBlock("Commitment amount", currency, form.amount, "Nothing posted") { form.amount = it }
-                MoreDetails(form.moreOpen, opsQaMoreDetailsLabel(distribution)) { form.moreOpen = !form.moreOpen }
-                if (form.moreOpen) {
-                    ChoiceBlock(
-                        "Also available (CF-05)",
-                        listOf("Keep as order", "Save as Quotation"),
-                        if (form.goodsStatusLabel.startsWith("Quotation", true)) "Save as Quotation" else "Keep as order",
-                    ) {
-                        form.goodsStatusLabel = if (it.startsWith("Save")) "Quotation" else ""
-                        if (form.goodsStatusLabel.startsWith("Quotation")) form.orderSideLabel = "Quotation"
-                    }
-                    if (form.orderSideLabel.startsWith("Quotation")) {
-                        ChoiceBlock("Quote status", listOf("Draft", "Sent", "Accepted", "Rejected", "Expired"), form.choice.ifBlank { "Sent" }) { form.choice = it }
-                    }
-                    NoteField("Note", form.note, "Optional") { form.note = it }
-                }
-                TradingWhyPanel(opsQaWhy("ORDER", distribution))
-            } else {
-                OpsQaHandoffPlaceholder("Opening delivery…")
-            }
+            TradingOrderCapture(form, currency, distribution)
         }
         lovTrade -> {
             // QA-02 / CF-05 — Quotation ≠ Sales order ≠ Purchase order (non-Trading lovTrade).
@@ -2466,7 +2548,7 @@ private fun OrderCapture(
                 listOf("Quotation", "Sales order", "Purchase order"),
                 form.orderSideLabel.ifBlank { "Sales order" },
             ) { form.orderSideLabel = it }
-            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it })
+            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
             LovField(
                 when {
                     form.orderSideLabel.startsWith("Purchase") -> "Supplier"
@@ -2526,6 +2608,66 @@ private fun OrderCapture(
 }
 
 @Composable
+private fun TradingOrderCapture(
+    form: CaptureForm,
+    currency: String,
+    distribution: Boolean,
+) {
+    val extras = TradingOrderSheetPolicy.extraLineTotals(form.savedLines)
+    val prefill = TradingOrderSheetPolicy.commitmentPrefill(form.quantity, form.unitPrice, extras)
+    LaunchedEffect(form.orderSideLabel) {
+        val normalized = TradingOrderSheetPolicy.resolvedOrderSideLabel(form.orderSideLabel)
+        if (form.orderSideLabel != normalized) form.orderSideLabel = normalized
+    }
+    LaunchedEffect(prefill) {
+        if (prefill != null) form.amount = prefill
+    }
+    val orderChip = TradingOrderSheetPolicy.resolvedChip(form.orderSideLabel)
+    ChoiceBlock("", TradingOrderSheetPolicy.modeChips, orderChip) {
+        form.orderSideLabel = when (it) {
+            "Supplier order" -> "Purchase order"
+            else -> "Sales order"
+        }
+    }
+    LovField(
+        TradingOrderSheetPolicy.partyLabel(form.orderSideLabel.startsWith("Purchase"), distribution),
+        form.party,
+        "party",
+    ) {
+        form.lovKind = if (form.orderSideLabel.startsWith("Purchase")) "SUPPLIER" else "BUYER"
+    }
+    ReadField("Order date (M)", form.dateText) { form.dateOpen = true }
+    LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
+    BusinessAddLineButton(form, label = "+ Add line")
+    BusinessPosLineCart(form, currency, title = "Lines")
+    AmountBlock(
+        "Commitment amount",
+        currency,
+        form.amount,
+        "Sum of lines · read-only",
+        readOnly = true,
+    ) {}
+    EditField("Expected delivery", form.link, "Terms") { form.link = it }
+    ChoiceBlock("Status (H)", listOf("Open confirmed", "Draft", "Cancelled"), form.choice.ifBlank { "Open confirmed" }) { form.choice = it }
+    MoreDetails(form.moreOpen, opsQaMoreDetailsLabel(distribution)) { form.moreOpen = !form.moreOpen }
+    if (form.moreOpen) {
+        ChoiceBlock(
+            "Also available (CF-05)",
+            listOf("Keep as order", "Save as Quotation"),
+            if (form.goodsStatusLabel.startsWith("Quotation", true)) "Save as Quotation" else "Keep as order",
+        ) {
+            form.goodsStatusLabel = if (it.startsWith("Save")) "Quotation" else ""
+            if (form.goodsStatusLabel.startsWith("Quotation")) form.orderSideLabel = "Quotation"
+        }
+        if (form.orderSideLabel.startsWith("Quotation")) {
+            ChoiceBlock("Quote status", listOf("Draft", "Sent", "Accepted", "Rejected", "Expired"), form.choice.ifBlank { "Sent" }) { form.choice = it }
+        }
+        NoteField("Note", form.note, "Optional") { form.note = it }
+    }
+    TradingWhyPanel(opsQaWhy("ORDER", distribution))
+}
+
+@Composable
 private fun ShipmentCapture(
     form: CaptureForm,
     model: OperatingProjectionDto,
@@ -2536,47 +2678,56 @@ private fun ShipmentCapture(
     distribution: Boolean,
 ) {
     if (lovTrade) {
-        // TRD-QA-12 / CF-06 — Outgoing · Incoming · Hold DO (Hold opens HOLD sheet).
+        // TRD-QA-12 / CF-06 — Outgoing · Incoming (Hold DO stays on the HOLD Quick Add tile).
         ChoiceBlock(
             if (trading) "" else "Movement",
-            if (trading) listOf("Outgoing", "Incoming", "Hold DO") else listOf("Outgoing sale", "Incoming purchase"),
+            if (trading) listOf("Outgoing", "Incoming") else listOf("Outgoing sale", "Incoming purchase"),
             form.movementLabel.ifBlank { if (trading) "Outgoing" else "Outgoing sale" },
         ) {
             form.movementLabel = it
             form.parentId = ""
-        }
-        if (trading && form.movementLabel.equals("Hold DO", true)) {
-            OpsQaHandoffPlaceholder("Opening hold…")
-            return
-        }
-        if (distribution) {
-            // DST-QA-12 — Shipment / delivery reference; delivery status; delivery note; dealer.
-            EditField("Shipment / delivery reference", form.purpose, "Required") { form.purpose = it }
-            ChoiceBlock(
-                "Delivery status",
-                listOf("Delivered", "Out for delivery", "Delayed", "Blocked", "Cancelled"),
-                form.choice,
-            ) { form.choice = it }
-            NoteField("Delivery note", form.note, "Required") { form.note = it }
-            EditField("Dealer", form.party, "Required") { form.party = it }
-            EditField("Linked dispatch", form.link, "Optional") { form.link = it }
-            AmountBlock("Value · Optional", currency, form.amount, "Leave blank if there is no amount") { form.amount = it }
-            SummaryCard(
-                "After save",
-                listOf("Saves a delivery note.", "Money totals stay unchanged."),
-            )
-            return
+            form.purpose = ""
+            form.quantity = ""
+            form.party = ""
+            form.receivedAmount = ""
+            form.link = ""
+            form.savedLines = emptyList()
         }
         val sourceType = if (form.movementLabel.contains("Incoming", ignoreCase = true)) "PURCHASE" else "SALE"
         val sources = model.activity.filter { it.eventType == sourceType }
+        if (trading && form.parentId.isNotBlank()) {
+            LaunchedEffect(form.parentId, model.activity) {
+                val parent = model.activity.firstOrNull { it.id == form.parentId } ?: return@LaunchedEffect
+                val remaining = TradingDeliveryPrefillPolicy.remainingLines(parent, model.activity)
+                if (remaining.isNotEmpty()) {
+                    form.savedLines = remaining
+                    TradingDeliveryPrefillPolicy.sumLineQty(remaining).takeIf { it.isNotBlank() }?.let { form.quantity = it }
+                    remaining.firstOrNull()?.unit?.takeIf { it.isNotBlank() }?.let { form.unit = it }
+                } else if (parent.lines.orEmpty().isEmpty()) {
+                    form.savedLines = emptyList()
+                }
+            }
+            LaunchedEffect(form.savedLines) {
+                TradingDeliveryPrefillPolicy.sumLineQty(form.savedLines).takeIf { it.isNotBlank() }?.let { form.quantity = it }
+            }
+        }
         if (trading) {
+            val sourceLabel = if (sourceType == "SALE") "Sale source (M)" else "Purchase source (M)"
+            LovField(sourceLabel, form.purpose.ifBlank {
+                sources.firstOrNull { it.id == form.parentId }?.title.orEmpty()
+            }, "delivery") { form.lovKind = OperatingLovKind.PENDING_DELIVERIES }
+            OpsQaFieldError(form, "source")
+            if (form.savedLines.isNotEmpty()) {
+                BusinessPosLineCart(form, currency, title = "Deliver now")
+            }
             AmountBlock("Qty delivered (M)", "Qty · ${form.unit.ifBlank { "pc" }}", form.quantity, "≤ remaining") { form.quantity = it }
+            OpsQaFieldError(form, "quantity")
         }
         Text(
             if (sources.isEmpty()) {
                 if (sourceType == "SALE") "No posted sale to deliver." else "No posted purchase to receive."
             } else if (sourceType == "SALE") {
-                if (trading) "Source sale (M · outgoing)" else "Reference sale / sales order"
+                if (trading) "Sale source (M · outgoing)" else "Reference sale / sales order"
             } else {
                 if (trading) "Source purchase (M · incoming)" else "Reference purchase"
             },
@@ -2584,7 +2735,7 @@ private fun ShipmentCapture(
             fontFamily = PlusJakartaSans,
             fontSize = 12.sp,
         )
-        sources.take(8).forEach { row ->
+        if (!trading) sources.take(8).forEach { row ->
             TextButton(onClick = {
                 form.parentId = row.id
                 form.purpose = row.title
@@ -2608,9 +2759,6 @@ private fun ShipmentCapture(
             val prefill = pending?.let { "${it.stripTrailingZeros().toPlainString()} ${form.unit.ifBlank { "pc" }} ${selected?.title.orEmpty()}" }.orEmpty()
             ReadField("Prefill remaining", prefill.ifBlank { "Select a source" }) {}
             ReadField("Delivery date (M)", form.dateText) { form.dateOpen = true }
-            LovField("Pending deliveries", form.purpose.ifBlank {
-                sources.firstOrNull { it.id == form.parentId }?.title.orEmpty()
-            }, "delivery") { form.lovKind = OperatingLovKind.PENDING_DELIVERIES }
             LovField("Carrier / ref (O)", form.detail.ifBlank { form.purpose }, "carrier") {
                 form.lovKind = OperatingLovKind.CARRIER
             }
@@ -3036,12 +3184,12 @@ private fun StockCapture(
             }
         }
         if (!form.stockAction.equals("Transfer", true)) {
-            AmountBlock("Quantity (M)", "Qty · ${form.unit.ifBlank { "pc" }}", form.quantity, "Shows prior → delta → result") { form.quantity = it }
-            OpsQaFieldError(form, "quantity")
             LovField("Item / SKU (M)", form.purpose, "product") { form.lovKind = "PRODUCT" }
             OpsQaFieldError(form, "item")
             if (lovTrade) BrowserLaunchRow(showOrders = false)
             LovField("UOM (M)", form.unit, "Compatible LOV") { form.lovKind = "UOM" }
+            AmountBlock("Quantity (M)", "Qty · ${form.unit.ifBlank { "pc" }}", form.quantity, "Shows prior → delta → result") { form.quantity = it }
+            OpsQaFieldError(form, "quantity")
             if (lovTrade) {
                 LovField("Location (C)", form.channel, "location") { form.lovKind = OperatingLovKind.LOCATION }
                 LovField("Stock reason (M)", form.stockReason, "reason") { form.lovKind = OperatingLovKind.STOCK_REASON }
@@ -3049,7 +3197,6 @@ private fun StockCapture(
                 if (OperatingStockReasons.reasonCode(form.stockReason) == "loss") {
                     Text("Loss / theft waits for an owner or admin approval before stock moves.", color = Color(0xFFFBBF24), fontFamily = PlusJakartaSans, fontSize = 12.sp)
                 }
-                LovField("Stock quantity", form.quantity, "qty") { form.lovKind = OperatingLovKind.STOCK_QTY }
             } else {
                 EditField("Location (C)", form.channel, "If multi-location") { form.channel = it }
                 ChoiceBlock("Reason (M)", listOf("Opening count", "Stocktake", "Damage", "Waste", "Return", "Correction"), form.stockReason.ifBlank { "Stocktake" }) {
@@ -3138,8 +3285,7 @@ private fun ReturnCapture(
     distribution: Boolean,
     lovTrade: Boolean = trading || distribution,
 ) {
-    val customerReturn = form.returnDirection.startsWith("Customer")
-    val sourceType = if (customerReturn) "SALE" else "PURCHASE"
+    val customerReturn = TradingReturnableSources.isCustomerReturn(form.returnDirection)
     ChoiceBlock(
         if (trading) "" else "Return type",
         listOf("Customer return", "Supplier return"),
@@ -3147,19 +3293,31 @@ private fun ReturnCapture(
     ) {
         form.returnDirection = it
         form.parentId = ""
-    }
-    if (trading) {
-        // TRD-QA-07 — amount-first; source; goods movement chips; reason; date.
-        AmountBlock("Credit amount (M)", currency, form.amount, "Within eligible") { form.amount = it }
+        form.amount = ""
+        form.party = ""
+        form.quantity = ""
+        form.savedLines = emptyList()
     }
     val sources = model.activity
-        .filter { it.eventType == sourceType && it.approvalStatus != "REJECTED" && it.approvalStatus?.startsWith("PENDING") != true }
+        .filter { TradingReturnableSources.isEligible(it, customerReturn) }
         .take(25)
     if (trading && sources.isEmpty()) {
-        // DST-QA-07 `44:17159` / TRD `44:15784` empty: no free-standing credit note.
-        OpsQaEmptyCard(opsQaEmptyTitle("RETURN", distribution).orEmpty(), opsQaEmptyBody("RETURN", form.party, distribution))
+        // DST-QA-07 `44:17159` / TRD `44:15784` empty: no free-standing credit/debit note.
+        OpsQaEmptyCard(
+            opsQaEmptyTitle("RETURN", distribution).orEmpty(),
+            opsQaEmptyBody("RETURN", form.party, distribution, form.returnDirection),
+        )
     }
-    if (trading) OpsQaFieldError(form, "amount")
+    if (trading) {
+        LovField(
+            "Returnable source *",
+            model.activity.firstOrNull { it.id == form.parentId }?.title.orEmpty(),
+            "source",
+        ) {
+            form.lovKind = OperatingLovKind.RETURNABLE
+        }
+        OpsQaFieldError(form, "source")
+    }
     if (!(trading && sources.isEmpty())) Text(
         if (sources.isEmpty()) {
             if (customerReturn) "No posted sale to return against." else "No posted purchase to return against."
@@ -3195,6 +3353,10 @@ private fun ReturnCapture(
             )
         }
     }
+    if (trading) {
+        AmountBlock("Credit amount (M)", currency, form.amount, "Within eligible") { form.amount = it }
+        OpsQaFieldError(form, "amount")
+    }
     if (!trading) {
         AmountBlock("Credit amount", currency, form.amount, "Positive amount · cannot exceed the source") { form.amount = it }
     }
@@ -3204,7 +3366,7 @@ private fun ReturnCapture(
             form.entryMode = "Itemized"
         }
         if (form.itemName.isNotBlank() || form.entryMode == "Itemized") {
-            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, showPrice = false)
+            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, showPrice = false, form = form)
         }
         val goodsChip = when {
             form.goodsOutcome.contains("Pending", true) -> "Pending inspection"
@@ -3219,9 +3381,6 @@ private fun ReturnCapture(
             }
         }
         if (lovTrade) {
-            LovField("Returnable source", model.activity.firstOrNull { it.id == form.parentId }?.title.orEmpty(), "source") {
-                form.lovKind = OperatingLovKind.RETURNABLE
-            }
             LovField("Return reason (M)", form.returnReason, "reason") { form.lovKind = OperatingLovKind.RETURN_REASON }
         } else {
             EditField("Reason (M)", form.returnReason, "Damage/Defect…") { form.returnReason = it.take(80) }
@@ -3235,7 +3394,7 @@ private fun ReturnCapture(
         EditField("Reason", form.returnReason, "Required") { form.returnReason = it.take(80) }
         ChoiceBlock("Items", listOf("Quick amount", "Itemized"), form.entryMode) { form.entryMode = it }
         if (form.entryMode == "Itemized") {
-            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, showPrice = false)
+            LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, showPrice = false, form = form)
         } else if (form.goodsOutcome == "To stock") {
             FieldRow {
                 EditField("Qty returned", form.quantity, "Required", Modifier.weight(1f)) { form.quantity = it }
@@ -3896,7 +4055,10 @@ private fun CaptureSheetFooter(
             lovTrade && mode == "UPDATE" -> form.purpose.isNotBlank()
             lovTrade && mode == "ISSUE" -> form.purpose.isNotBlank()
             lovTrade && (mode == "ORDER" || mode == "PURCHASE_ORDER") -> form.party.isNotBlank() || form.channel.isNotBlank()
-            lovTrade && mode == "SHIPMENT" -> form.parentId.isNotBlank() && form.quantity.isNotBlank()
+            lovTrade && mode == "SHIPMENT" -> {
+                form.parentId.isNotBlank() &&
+                    (form.quantity.isNotBlank() || form.savedLines.isNotEmpty())
+            }
             lovTrade && mode == "BUDGET" -> form.purpose.isNotBlank() && amountBd(form.amount)?.let { it > BigDecimal.ZERO } == true
             lovTrade && (mode == "COLLECTION" || mode == "PAYMENT") -> {
                 val entered = amountBd(form.amount)
@@ -4082,6 +4244,7 @@ private fun CaptureSheetFooter(
                         lovTrade = lovTrade,
                         quantityReceived = form.quantityReceived,
                         orderSideLabel = form.orderSideLabel,
+                        movementLabel = form.movementLabel,
                         goodsStatusLabel = form.goodsStatusLabel,
                         goodsDueDay = form.goodsDueDate.toString(),
                         gstRate = form.gstRate,
@@ -4620,23 +4783,26 @@ private fun CaptureLovHost(
         val companyId = model.companyId
         val momentId = OperatingChromeState.momentId
         val repo = remember { BusinessSliceRepository() }
-        LaunchedEffect(pickerKind, companyId, momentId, projectionProductOptions) {
-            if (pickerKind != "PRODUCT" || companyId.isNullOrBlank()) {
+        var tableMasters by remember(companyId, momentId) {
+            mutableStateOf<List<OperatingMasterDto>>(emptyList())
+        }
+        LaunchedEffect(companyId, momentId) {
+            if (companyId.isNullOrBlank()) return@LaunchedEffect
+            repo.listMasters(companyId, momentId = momentId).fold(
+                onSuccess = { tableMasters = it },
+                onFailure = { },
+            )
+        }
+        LaunchedEffect(pickerKind, projectionProductOptions, tableMasters) {
+            if (pickerKind != "PRODUCT") {
                 productLovOptions = projectionProductOptions
                 return@LaunchedEffect
             }
-            productLovOptions = projectionProductOptions
-            repo.listMasters(companyId, momentId = momentId).fold(
-                onSuccess = { table ->
-                    productLovOptions = mergeProductLovCommercial(projectionProductOptions, table)
-                },
-                onFailure = {
-                    productLovOptions = projectionProductOptions
-                },
-            )
+            productLovOptions = mergeProductLovCommercial(projectionProductOptions, tableMasters)
         }
-        val product = model.masters.orEmpty().firstOrNull { it.id == form.productMasterId }
-            ?: model.masters.orEmpty().firstOrNull { it.name.equals(form.itemName, true) }
+        val allMasters = tableMasters + model.masters.orEmpty()
+        val product = allMasters.firstOrNull { it.id.isNotBlank() && it.id == form.productMasterId }
+            ?: allMasters.firstOrNull { it.name.equals(form.itemName, true) }
         val openAmt = model.paymentReadiness.firstOrNull { it.id == form.parentId }?.amount
         val locationSeed = model.location?.trim().orEmpty()
         val builtBase = if (pickerKind == "PRODUCT") {
@@ -4667,6 +4833,8 @@ private fun CaptureLovHost(
                 productBuy = product?.purchasePrice,
                 productMrp = product?.mrp,
                 onHandQty = form.quantity.takeIf { it.isNotBlank() },
+                returnDirection = form.returnDirection,
+                deliveryDirection = if (mode in setOf("SHIPMENT", "DELIVERY")) form.movementLabel else "",
             )
         }.let { rows ->
             val listed = if (
@@ -4692,7 +4860,7 @@ private fun CaptureLovHost(
         val selectedId = when (pickerKind) {
             OperatingLovKind.PRODUCT -> form.productMasterId ?: form.itemName
             OperatingLovKind.BUYER, OperatingLovKind.CUSTOMER, OperatingLovKind.SUPPLIER,
-            OperatingLovKind.PAYEE, OperatingLovKind.STAFF,
+            OperatingLovKind.PAYEE, OperatingLovKind.EXPENSE_PAYEE, OperatingLovKind.STAFF,
             -> form.party
             OperatingLovKind.CHANNEL, OperatingLovKind.LOCATION -> form.channel
             OperatingLovKind.UOM -> form.unit
@@ -4714,7 +4882,8 @@ private fun CaptureLovHost(
             )) 20 else null,
             options = builtBase,
             selectedId = selectedId,
-            canAdd = onCreateMaster != null && OperatingLovKind.canCreateMaster(pickerKind),
+            canAdd = OperatingLovKind.allowsFreeTextEntry(pickerKind) ||
+                (onCreateMaster != null && OperatingLovKind.canCreateMaster(pickerKind)),
             unitChoices = if (pickerKind == OperatingLovKind.PRODUCT) OperatingSeedUoms.all else emptyList(),
             accent = when {
                 roseSheet -> RetailRose.rose
@@ -4723,18 +4892,35 @@ private fun CaptureLovHost(
             },
             onSelect = { option -> form.applyLov(kind, option, mode, model) },
             onAdd = { name, unitArg, conversion ->
-                val createKind = OperatingLovKind.masterKindForCreate(kind)
-                val created = OperatingLovOption(
-                    id = "local-$createKind-${name.lowercase()}",
-                    name = name,
-                    kind = kind,
-                    unit = unitArg ?: if (kind.equals("UOM", true)) name else null,
-                    subtitle = unitArg,
-                    category = "All",
-                )
-                form.localMasters = form.localMasters + created
-                form.applyLov(kind, created, mode, model)
-                onCreateMaster?.let { create -> scope.launch { create(createKind, name, unitArg, conversion) } }
+                if (OperatingLovKind.allowsFreeTextEntry(pickerKind)) {
+                    val trimmed = name.trim()
+                    if (trimmed.isNotEmpty()) {
+                        form.applyLov(
+                            kind,
+                            OperatingLovOption(
+                                id = "custom-expense-payee-${trimmed.lowercase()}",
+                                name = trimmed,
+                                kind = pickerKind,
+                                category = "All",
+                            ),
+                            mode,
+                            model,
+                        )
+                    }
+                } else {
+                    val createKind = OperatingLovKind.masterKindForCreate(kind)
+                    val created = OperatingLovOption(
+                        id = "local-$createKind-${name.lowercase()}",
+                        name = name,
+                        kind = kind,
+                        unit = unitArg ?: if (kind.equals("UOM", true)) name else null,
+                        subtitle = unitArg,
+                        category = "All",
+                    )
+                    form.localMasters = form.localMasters + created
+                    form.applyLov(kind, created, mode, model)
+                    onCreateMaster?.let { create -> scope.launch { create(createKind, name, unitArg, conversion) } }
+                }
             },
             onDismiss = { form.lovKind = null },
         )
@@ -5467,6 +5653,7 @@ private fun buildDraft(
     quantityReceived: String = "",
     dueAtDay: String? = null,
     orderSideLabel: String = "Sales order",
+    movementLabel: String = "Outgoing",
     goodsStatusLabel: String = "Deliver later",
     goodsDueDay: String? = null,
     gstRate: String = "",
@@ -6084,6 +6271,14 @@ private fun buildDraft(
         note.takeIf { it.isNotBlank() },
         choice.takeIf { it.isNotBlank() && mode in setOf("ISSUE", "STOCK", "ORDER", "SHIPMENT", "APPOINTMENT", "SPEND", "PERSON", "ROLE", "INVITE", "SUPPLIER", "PARTNER") },
     ).joinToString(" · ").ifBlank { null }
+    val spendNorm = if (lovTrade && mode == "SPEND") {
+        TradingQuickAddPolicy.normalizeExpensePayload(
+            choice,
+            party,
+            receivedAmount,
+            dueAtDay ?: link.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}.*""")) },
+        )
+    } else null
     val retailContract = if (retail || restaurant || service || trading || distribution) {
         val itemized = entryMode.contains("Itemised", ignoreCase = true) ||
             entryMode.equals("Itemized", ignoreCase = true) ||
@@ -6141,9 +6336,25 @@ private fun buildDraft(
             ownership.equals("Consignment", ignoreCase = true) -> "CONSIGNMENT"
             else -> "OWNED"
         }
+        val purchaseItemizedEntry = entryMode.contains("Item", ignoreCase = true)
+        val purchaseNorm = if (lovTrade && mode == "PURCHASE") {
+            TradingQuickAddPolicy.normalizePurchasePayload(
+                itemized = purchaseItemizedEntry,
+                paymentLabelOrWire = choice,
+                receiptLabelOrWire = receiptState,
+                receivedAmount = receivedAmount,
+                quantityReceived = quantityReceived,
+                promisedAt = goodsDueDay,
+            )
+        } else {
+            null
+        }
+        val purchasePayWire = purchaseNorm?.paymentState ?: purchasePay
         val receiptCode = when {
             mode != "PURCHASE" -> null
+            purchaseNorm != null -> purchaseNorm.receiptState
             entryMode.equals("Quick amount", ignoreCase = true) && itemName.isBlank() -> "AWAITING"
+            !purchaseItemizedEntry && entryMode.contains("Quick", ignoreCase = true) -> "AWAITING"
             receiptState.equals("Part received", ignoreCase = true) || receiptState.equals("Partially received", ignoreCase = true) -> "PART_RECEIVED"
             receiptState.equals("Awaiting receipt", ignoreCase = true) || receiptState.equals("Receive later", ignoreCase = true) -> "AWAITING"
             else -> "RECEIVED"
@@ -6165,8 +6376,11 @@ private fun buildDraft(
         val paidOrReceived = when {
             mode in setOf("SALE", "SERVICE") && salePay == "PART_PAID" -> receivedAmount.ifBlank { null }
             mode in setOf("SALE", "SERVICE") && salePay == "RECEIVED" -> resolvedAmount.ifBlank { null }
-            mode in setOf("PURCHASE", "SPEND") && purchasePay == "PART_PAID" -> receivedAmount.ifBlank { null }
-            mode in setOf("PURCHASE", "SPEND") && purchasePay == "PAID" -> resolvedAmount.ifBlank { null }
+            mode == "PURCHASE" && purchasePayWire == "PART_PAID" -> (purchaseNorm?.receivedAmount ?: receivedAmount.ifBlank { null })
+            mode == "PURCHASE" && purchasePayWire == "PAID" -> resolvedAmount.ifBlank { null }
+            mode == "SPEND" && purchasePay == "PART_PAID" ->
+                (spendNorm?.receivedAmount ?: receivedAmount.ifBlank { null })
+            mode == "SPEND" && purchasePay == "PAID" -> resolvedAmount.ifBlank { null }
             else -> null
         }
         val taxApplies = lovTrade && mode in setOf("SALE", "PURCHASE")
@@ -6180,13 +6394,15 @@ private fun buildDraft(
             entryMode = if (mode in setOf("SALE", "SERVICE")) if (itemized) "ITEMIZED" else "QUICK" else if (mode == "PURCHASE") if (itemized) "ITEMIZED" else "QUICK" else null,
             paymentState = when (mode) {
                 "SALE", "SERVICE" -> salePay
-                "PURCHASE", "SPEND" -> purchasePay
+                "PURCHASE" -> purchasePayWire
+                "SPEND" -> spendNorm?.paymentState ?: purchasePay
                 else -> null
             },
             receiptState = receiptCode,
             receivedAmount = paidOrReceived,
             quantityReceived = when {
-                mode == "PURCHASE" && receiptCode == "PART_RECEIVED" -> quantityReceived.ifBlank { null }
+                mode == "PURCHASE" && receiptCode == "PART_RECEIVED" ->
+                    (purchaseNorm?.quantityReceived ?: quantityReceived.ifBlank { null })
                 // QA-04 — quantity delivered now on partially delivered itemised sale.
                 lovTrade && mode in setOf("SALE", "SERVICE") && goodsStatusLabel.contains("Partial", ignoreCase = true) ->
                     quantityReceived.ifBlank { null }
@@ -6207,6 +6423,7 @@ private fun buildDraft(
             ownership = ownershipCode,
             shipmentStatus = shipmentStatus,
             promisedAt = when {
+                purchaseNorm?.promisedAt != null -> purchaseNorm.promisedAt
                 lovTrade && (
                     (mode in setOf("SALE", "SERVICE") && !goodsStatusLabel.contains("Fully", ignoreCase = true)) ||
                         (mode == "PURCHASE" && receiptState != "Fully received" && receiptState != "Received")
@@ -6237,12 +6454,15 @@ private fun buildDraft(
                 }
             } else null,
             returnReason = if (mode == "RETURN") returnReason.trim().take(80).ifBlank { null } else null,
-            orderSide = if ((lovTrade || restaurant) && mode in setOf("ORDER", "PURCHASE_ORDER")) {
-                when {
+            orderSide = when {
+                lovTrade && mode in setOf("SHIPMENT", "DELIVERY") ->
+                    if (movementLabel.contains("Incoming", ignoreCase = true)) "PURCHASE" else "SALES"
+                (lovTrade || restaurant) && mode in setOf("ORDER", "PURCHASE_ORDER") -> when {
                     mode == "PURCHASE_ORDER" || orderSideLabel.startsWith("Purchase") -> "PURCHASE"
                     else -> "SALES"
                 }
-            } else null,
+                else -> null
+            },
             quotationStatus = if (lovTrade && mode in setOf("ORDER", "PURCHASE_ORDER")) {
                 when {
                     orderSideLabel.startsWith("Quotation") -> when (choice.lowercase()) {
@@ -6279,7 +6499,11 @@ private fun buildDraft(
         amount = resolvedAmount.ifBlank { null },
         note = savedNote,
         channelName = channel.ifBlank { null },
-        counterpartyName = if (production && mode == "PRODUCTION") null else party.ifBlank { null },
+        counterpartyName = when {
+            production && mode == "PRODUCTION" -> null
+            spendNorm != null -> spendNorm.counterpartyName
+            else -> party.ifBlank { null }
+        },
         paymentStatus = payment,
         occurredAt = occurredAt,
         quantity = quantity.ifBlank { null },
@@ -6358,8 +6582,11 @@ private fun buildDraft(
         periodEnd = if (marketing && mode == "RESULT" && eventType != "PROGRESS") periodEnd.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}""")) } else null,
         supersedesEventId = if (marketing && mode == "RESULT") supersedesId.ifBlank { null } else null,
         idempotencyKey = if (marketing || retail || restaurant || service || standard || job) idempotencyKey else null,
-        dueAt = dueAtDay?.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}.*""")) }
-            ?: link.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}.*""")) },
+        dueAt = when {
+            spendNorm != null -> spendNorm.dueAt?.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}.*""")) }
+            else -> dueAtDay?.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}.*""")) }
+                ?: link.takeIf { it.matches(Regex("""\d{4}-\d{2}-\d{2}.*""")) }
+        },
         contract = retailContract,
         masterId = if (lineItemName.isNotBlank()) productMasterId?.takeIf { it.isNotBlank() } else null,
     )
@@ -6651,6 +6878,7 @@ internal fun EditField(
     placeholder: String,
     modifier: Modifier = Modifier.fillMaxWidth(),
     error: Boolean = false,
+    focusRequester: FocusRequester? = null,
     onValue: (String) -> Unit,
 ) {
     val chrome = LocalOperatingCaptureChrome.current
@@ -6698,7 +6926,9 @@ internal fun EditField(
                     if (value.isEmpty()) Text(placeholder, color = chrome.hint, fontFamily = PlusJakartaSans, fontSize = if (trading) 15.sp else 14.sp)
                     inner()
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
             )
         }
     }
@@ -6860,8 +7090,12 @@ private fun opsQaMoreDetailsLabel(distribution: Boolean): String =
 private fun opsQaEmptyTitle(mode: String, distribution: Boolean): String? =
     if (distribution) DistributionQuickAddCopy.emptyTitle(mode) else TradingQuickAddCopy.emptyTitle(mode)
 
-private fun opsQaEmptyBody(mode: String, party: String?, distribution: Boolean): String =
-    if (distribution) DistributionQuickAddCopy.emptyBody(mode, party) else TradingQuickAddCopy.emptyBody(mode, party)
+private fun opsQaEmptyBody(mode: String, party: String?, distribution: Boolean, returnDirection: String? = null): String =
+    if (distribution) {
+        DistributionQuickAddCopy.emptyBody(mode, party, returnDirection)
+    } else {
+        TradingQuickAddCopy.emptyBody(mode, party, returnDirection)
+    }
 
 private fun marketingClientContextLine(eventType: String, mode: String, model: OperatingProjectionDto): String {
     val key = MarketingClientQuickAddCopy.catalogMode(eventType, mode)
@@ -7074,7 +7308,7 @@ internal fun mergeProductLovCommercial(
     if (products.isEmpty()) return options
     val byId = products.associateBy { it.id }
     val byName = preferPricedMastersByName(products).associateBy { it.name.trim().lowercase() }
-    return options.map { option ->
+    val merged = options.map { option ->
         val table = byId[option.id]
             ?: byName[option.name.trim().lowercase()]
             ?: return@map option
@@ -7096,7 +7330,37 @@ internal fun mergeProductLovCommercial(
                 table.code?.takeIf { it.isNotBlank() },
             ).joinToString(" · ").ifBlank { option.subtitle },
         )
+    }.toMutableList()
+    val seenIds = merged.map { it.id }.filter { it.isNotBlank() }.toMutableSet()
+    val seenNames = merged.map { it.name.trim().lowercase() }.filter { it.isNotBlank() }.toMutableSet()
+    for (product in preferPricedMastersByName(products)) {
+        val nameKey = product.name.trim().lowercase()
+        if (product.id in seenIds || nameKey in seenNames) continue
+        if (product.id.isBlank() || nameKey.isBlank()) continue
+        seenIds += product.id
+        seenNames += nameKey
+        val unit = OperatingSeedUoms.canonical(product.unit).ifBlank { product.unit.orEmpty() }.takeIf { it.isNotBlank() }
+        val subtitle = listOfNotNull(
+            unit?.let { "Base unit: $it" },
+            product.code?.takeIf { it.isNotBlank() },
+        ).joinToString(" · ").ifBlank { null }
+        merged += OperatingLovOption(
+            id = product.id,
+            name = product.name,
+            kind = "PRODUCT",
+            unit = unit,
+            subtitle = subtitle,
+            conversionToBase = product.conversionToBase,
+            sellPrice = product.sellPrice,
+            purchasePrice = product.purchasePrice,
+            mrp = product.mrp,
+            hsn = product.hsn,
+            gstRate = product.gstRate,
+            salePriceIncludesGst = product.salePriceIncludesGst,
+            purchasePriceIncludesGst = product.purchasePriceIncludesGst,
+        )
     }
+    return merged
 }
 
 private fun lovOptions(
@@ -7154,6 +7418,19 @@ private fun lovOptions(
 }
 
 @Composable
+private fun OpenOrdersLaunchLink() {
+    val accent = LocalOperatingCaptureChrome.current.accent
+    Text(
+        TradingSaleSheetPolicy.OPEN_ORDERS_LABEL,
+        color = accent,
+        fontFamily = PlusJakartaSans,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 12.sp,
+        modifier = Modifier.clickable { OperatingChromeState.partsBrowserOpen = "orders" },
+    )
+}
+
+@Composable
 private fun BrowserLaunchRow(showOrders: Boolean = true) {
     val accent = LocalOperatingCaptureChrome.current.accent
     Row(
@@ -7178,7 +7455,7 @@ private fun BrowserLaunchRow(showOrders: Boolean = true) {
         )
         if (showOrders) {
             Text(
-                "Open orders",
+                TradingSaleSheetPolicy.OPEN_ORDERS_LABEL,
                 color = accent,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.SemiBold,
@@ -7205,7 +7482,15 @@ internal fun LovItemLine(
     onQuantity: (String) -> Unit,
     onPrice: (String) -> Unit,
     showPrice: Boolean = true,
+    form: CaptureForm? = null,
 ) {
+    val priceFocus = remember { FocusRequester() }
+    LaunchedEffect(form?.typeInKind) {
+        if (form?.typeInKind?.equals(OperatingLovKind.PRICE, ignoreCase = true) == true) {
+            runCatching { priceFocus.requestFocus() }
+            form?.typeInKind = null
+        }
+    }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         LovField("Product", itemName, "product", Modifier.weight(1f), onPickProduct)
         Text(
@@ -7227,7 +7512,7 @@ internal fun LovItemLine(
     FieldRow {
         EditField("Qty", quantity, "1", Modifier.weight(1f)) { onQuantity(it) }
         LovField("UOM", unit, "UOM", Modifier.weight(1f), onPickUom)
-        if (showPrice) EditField("Price", unitPrice, "0", Modifier.weight(1f)) { onPrice(it) }
+        if (showPrice) EditField("Price", unitPrice, "0", Modifier.weight(1f), focusRequester = priceFocus) { onPrice(it) }
     }
     if (showPrice) {
         val qty = quantity.toBigDecimalOrNull()
@@ -7486,7 +7771,7 @@ private fun GstPriceFields(form: CaptureForm, model: OperatingProjectionDto, pur
         return
     }
     ChoiceBlock(
-        "Supply",
+        if (purchase) "Supplier location" else "Supply",
         listOf("Inside your state", "Outside your state"),
         when (form.supplyChoice) {
             "INTRA" -> "Inside your state"
@@ -7836,8 +8121,8 @@ private fun opsQaValidationInput(mode: String, form: CaptureForm, model: Operati
         "COLLECTION" -> model.paymentReadiness.any { it.relevance == "RECEIVABLE" }
         "PAYMENT" -> model.paymentReadiness.any { it.relevance == "PAYABLE" }
         "RETURN" -> {
-            val sourceType = if (form.returnDirection.startsWith("Supplier")) "PURCHASE" else "SALE"
-            model.activity.any { it.eventType == sourceType && it.approvalStatus != "REJECTED" }
+            val customer = TradingReturnableSources.isCustomerReturn(form.returnDirection)
+            model.activity.any { TradingReturnableSources.isEligible(it, customer) }
         }
         else -> true
     }

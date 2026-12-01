@@ -172,138 +172,70 @@ object ClientMarketingHub {
 
 // region Headers
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ClientMarketingHeroHeader(
     projection: OperatingProjectionDto?,
     momentTitle: String?,
     palette: HubPalette,
 ) {
-    val title = projection?.title?.takeIf { it.isNotBlank() }
-        ?: momentTitle?.takeIf { it.isNotBlank() }
-        ?: projection?.subtypeLabel?.takeIf { it.isNotBlank() }
-        ?: "Client Campaign"
-
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            "$title Pulse",
-            color = palette.text,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PlusJakartaSans,
-        )
-
-        val owner = projection?.role?.replace('_', ' ')?.trim()?.takeIf { it.isNotEmpty() }
-        val party = projection?.partyName?.trim()?.takeIf { it.isNotEmpty() }
-        val subtitle = listOfNotNull(owner?.let { "Owner: $it" }, party).joinToString(" · ")
-        if (subtitle.isNotEmpty()) {
+    val title = ClientMarketingFigmaModel.momentName(projection, momentTitle)
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                subtitle,
-                color = BusinessTokens.Colors.MARKETINGAccentSoft,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = PlusJakartaSans,
-            )
-        }
-
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            ClientChip(label = "Client Campaign", selected = true)
-            val campaign = projection?.title?.takeIf { it.isNotBlank() && it != title }
-            if (campaign != null) ClientChip(label = campaign)
-            val periodParts = listOfNotNull(
-                projection?.startDate?.take(7)?.takeIf { it.isNotBlank() },
-                projection?.endDate?.take(7)?.takeIf { it.isNotBlank() },
-            ).distinct().sorted()
-            val periodText = periodParts.joinToString("–")
-            val currency = projection?.currency?.trim()?.takeIf { it.isNotEmpty() }
-            val meta = listOfNotNull(periodText.takeIf { it.isNotEmpty() }, currency).joinToString(" · ")
-            if (meta.isNotEmpty()) ClientChip(label = meta)
-        }
-
-        val tagline = projection?.tagline?.takeIf { it.isNotBlank() } ?: ClientMarketingHub.TAGLINE
-        val heroStats = ClientMarketingHub.buildHeroStats(projection)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(24.dp))
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(
-                            BusinessTokens.Colors.MARKETINGHeroStart,
-                            BusinessTokens.Colors.MARKETINGHeroEnd,
-                        ),
-                        start = Offset(0f, 0f),
-                        end = Offset(900f, 400f),
-                    ),
-                )
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text(
-                "${title.uppercase()} · CLIENT CAMPAIGN",
-                color = BusinessTokens.Colors.MARKETINGLabel,
-                fontSize = 11.sp,
+                "$title Pulse",
+                color = ClientMktPalette.text,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
                 fontFamily = PlusJakartaSans,
             )
-            Text(
-                tagline,
-                color = Color.White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = PlusJakartaSans,
-            )
-            if (heroStats.isNotEmpty()) {
+            // Figma "Owner · client" line: only the client party is on the projection.
+            ClientMarketingFigmaModel.clean(projection?.partyName)?.let { party ->
                 Text(
-                    heroStats,
-                    color = BusinessTokens.Colors.MARKETINGLabel,
+                    party,
+                    color = ClientMktPalette.violet,
                     fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
                     fontFamily = PlusJakartaSans,
                 )
             }
         }
+        ClientMktContextChips(ClientMarketingFigmaModel.contextChips(projection, momentTitle))
+        ClientMktPulseHero(
+            label = ClientMarketingFigmaModel.heroLabel(projection, momentTitle),
+            tagline = ClientMarketingFigmaModel.clean(projection?.tagline) ?: ClientMarketingHub.TAGLINE,
+            stats = ClientMarketingFigmaModel.heroStats(projection),
+        )
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+/** Moments / Life / Memory header: title, subtitle, context chips, then the Figma summary card. */
 @Composable
 fun ClientMarketingTabHeader(
     tab: OperatingTab,
     projection: OperatingProjectionDto?,
     momentTitle: String?,
 ) {
-    val heading = when (tab) {
-        OperatingTab.MOMENTS -> "Moments"
-        OperatingTab.LIFE -> "Life"
-        OperatingTab.MEMORY -> "Memory"
-        else -> "Pulse"
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            heading,
-            color = BusinessTokens.Colors.MARKETINGLabel,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            fontFamily = PlusJakartaSans,
-        )
-        Text(
-            ClientMarketingHub.tabHeading(tab),
-            color = BusinessTokens.Colors.MARKETINGAccentSoft,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            fontFamily = PlusJakartaSans,
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            ClientChip(label = "Client Campaign", selected = true)
-            val name = (projection?.title ?: momentTitle)?.trim()?.takeIf { it.isNotEmpty() }
-            if (name != null) ClientChip(label = name)
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                ClientMarketingFigmaModel.tabTitle(tab),
+                color = ClientMktPalette.text,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                fontFamily = PlusJakartaSans,
+            )
+            ClientMarketingFigmaModel.tabSubtitle(tab)?.let { subtitle ->
+                Text(
+                    subtitle,
+                    color = ClientMktPalette.violet,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    fontFamily = PlusJakartaSans,
+                )
+            }
         }
+        ClientMktContextChips(ClientMarketingFigmaModel.contextChips(projection, momentTitle))
+        ClientMarketingFigmaModel.summary(projection, tab, momentTitle)?.let { ClientMktSummaryView(it) }
     }
 }
 
@@ -383,29 +315,12 @@ fun ClientMarketingPulseGroups(
     onViewAllAttention: () -> Unit,
     /** Pulse group → its own view-all (TARGET_BUDGET→P01 … ACTIVITY→P05). */
     onViewAllWidget: ((String) -> Unit)? = null,
+    /** Figma AN-P01…AN-P05 cards read rows straight from the projection. */
+    projection: OperatingProjectionDto? = null,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        groups.forEach { group ->
-            ClientSectionCard(
-                displayCode = ClientMarketingHub.pulseGroupDisplayCode(group.code, group.displayCode),
-                title = clientPulseGroupTitle(group.code),
-                metrics = group.metrics.map { m ->
-                    (m.label.ifBlank { m.key }) to m.value
-                },
-                why = group.why,
-                palette = palette,
-                onViewAll = run {
-                    val widgetId = ClientMarketingViewAll.widgetForPulseGroup(group.code)
-                    when {
-                        onViewAllWidget != null && widgetId != null -> {
-                            { onViewAllWidget(widgetId) }
-                        }
-                        group.code.equals("ATTENTION", ignoreCase = true) -> onViewAllAttention
-                        else -> null
-                    }
-                },
-            )
-        }
+    val cards = ClientMarketingFigmaModel.pulseCards(projection)
+    ClientMktCardList(cards) { widgetId ->
+        if (onViewAllWidget != null) onViewAllWidget(widgetId) else if (widgetId == "P04") onViewAllAttention()
     }
 }
 
@@ -414,42 +329,12 @@ fun ClientMarketingBoardSections(
     sections: List<OperatingBoardSectionDto>,
     heading: String,
     palette: HubPalette,
+    tab: OperatingTab = OperatingTab.MOMENTS,
+    projection: OperatingProjectionDto? = null,
+    onViewAllWidget: ((String) -> Unit)? = null,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(
-            heading,
-            color = palette.text,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Medium,
-            fontFamily = PlusJakartaSans,
-        )
-        if (sections.isEmpty()) {
-            ClientSectionCard(
-                displayCode = null,
-                title = "This campaign",
-                detail = "Nothing recorded yet.",
-                palette = palette,
-            )
-        } else {
-            sections.forEach { section ->
-                ClientSectionCard(
-                    displayCode = section.displayCode,
-                    title = section.title,
-                    detail = section.detail.ifBlank { "Nothing recorded yet." },
-                    metrics = section.metrics.map { m ->
-                        (m.label.ifBlank { m.key }) to m.value
-                    },
-                    rows = section.rows.map { row ->
-                        val amount = row.amount?.let { " · $it" }.orEmpty()
-                        val badge = row.badge ?: row.eventType.replace('_', ' ')
-                        (row.title + amount) to badge
-                    },
-                    why = section.why,
-                    palette = palette,
-                )
-            }
-        }
-    }
+    // No board heading here: the tab header already titles the screen (Figma has no second heading).
+    ClientMktCardList(ClientMarketingFigmaModel.boardCards(projection, tab), onViewAllWidget)
 }
 
 private fun clientPulseGroupTitle(code: String): String = when (code.uppercase()) {
@@ -591,6 +476,8 @@ fun ClientMarketingQuickAddHub(
     onChromeOnly: (String) -> Unit = {},
     /** HOLD / TRANSFER / REPRINT utility sheets; null keeps the legacy chrome-only path. */
     onOpenUtility: ((String) -> Unit)? = null,
+    /** Business moment name for the hero meta line (Figma "Brightline · Skyline II · Client · …"). */
+    momentTitle: String? = null,
 ) {
     val writeAdds = projection?.quickAdds.orEmpty()
     val hub = projection?.quickAddHub
@@ -608,67 +495,12 @@ fun ClientMarketingQuickAddHub(
             (subtitle?.contains(q, ignoreCase = true) == true)
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Header card — eyebrow, title, tagline, meta, search (matches iOS ClientMarketingHub.swift)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(20.dp))
-                .background(palette.card)
-                .border(1.dp, palette.border, RoundedCornerShape(20.dp))
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                "QUICK ADDS · v5",
-                color = BusinessTokens.Colors.MARKETINGAccentSoft,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = PlusJakartaSans,
-            )
-            Text(
-                "Quick Adds",
-                color = palette.text,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = PlusJakartaSans,
-            )
-            Text(
-                projection?.tagline?.takeIf { it.isNotBlank() } ?: ClientMarketingHub.TAGLINE,
-                color = palette.accent,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                fontFamily = PlusJakartaSans,
-            )
-            val meta = listOfNotNull(
-                projection?.partyName?.takeIf { it.isNotBlank() },
-                projection?.title?.takeIf { it.isNotBlank() },
-                "Client",
-                projection?.currency?.takeIf { it.isNotBlank() },
-            ).joinToString(" · ")
-            if (meta.isNotEmpty()) {
-                Text(meta, color = palette.muted, fontSize = 12.sp, fontFamily = PlusJakartaSans)
-            }
-            BasicTextField(
-                value = query,
-                onValueChange = { query = it },
-                singleLine = true,
-                textStyle = TextStyle(color = palette.text, fontSize = 13.sp, fontFamily = PlusJakartaSans),
-                cursorBrush = SolidColor(palette.accent),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BusinessTokens.Colors.MARKETINGInset)
-                    .border(1.dp, palette.border, RoundedCornerShape(12.dp))
-                    .padding(12.dp),
-                decorationBox = { inner ->
-                    if (query.isEmpty()) {
-                        Text("Search actions…", color = palette.muted, fontSize = 13.sp, fontFamily = PlusJakartaSans)
-                    }
-                    inner()
-                },
-            )
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
+        ClientMktQuickAddHero(
+            tagline = ClientMarketingFigmaModel.clean(projection?.tagline) ?: ClientMarketingHub.TAGLINE,
+            meta = ClientMarketingFigmaModel.quickAddMeta(projection, momentTitle),
+        )
+        ClientMktSearchField(query) { query = it }
 
         // Empty state when no quick adds available
         val hasAnyTiles = groups.isNotEmpty() || writeAdds.isNotEmpty()
@@ -696,7 +528,7 @@ fun ClientMarketingQuickAddHub(
                             MarketingMasterCopy.tabForTile(tile.code) == null
                         OperatingV12GridItem(
                             id = tile.code,
-                            title = MarketingHubTiles.title(tile.code, tile.label),
+                            title = ClientMarketingFigmaModel.hubTileTitle(tile.code, tile.label),
                             subtitle = if (unavailable) "Unavailable" else MarketingHubTiles.subtitle(tile.code, tile.subtitle, own = false),
                             icon = TradingChromeIcons.hubDrawable(tile.code),
                         )
@@ -757,33 +589,7 @@ fun ClientMarketingQuickAddHub(
             }
         }
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(BusinessTokens.Colors.MARKETINGInset.copy(alpha = 0.55f))
-                .border(
-                    1.dp,
-                    BusinessTokens.Colors.MARKETINGAccentSoft.copy(alpha = 0.35f),
-                    RoundedCornerShape(16.dp),
-                )
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Text(
-                "Why these tiles save differently",
-                color = BusinessTokens.Colors.MARKETINGAccentSoft,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = PlusJakartaSans,
-            )
-            Text(
-                "• Spend ≠ payment\n• Invoice ≠ collection\n• Client fee invoiced ≠ automatic P&L revenue\n• Attributed sales ≠ ledger revenue\n• Missing denominators stay unavailable — never 0%",
-                color = BusinessTokens.Colors.MARKETINGHint,
-                fontSize = 12.sp,
-                fontFamily = PlusJakartaSans,
-            )
-        }
+        ClientMktQuickAddWhy()
     }
 }
 

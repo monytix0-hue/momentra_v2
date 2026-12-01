@@ -34,6 +34,10 @@ final class TradingQuickAddCopyTests: XCTestCase {
         XCTAssertEqual(DistributionQuickAddCopy.emptyTitle(mode: "RETURN"), "NOTHING TO RETURN")
         XCTAssertNil(DistributionQuickAddCopy.emptyTitle(mode: "SALE"))
         XCTAssertTrue(DistributionQuickAddCopy.emptyBody(mode: "PAYMENT", party: "Shree Agencies").hasPrefix("Shree Agencies has no unpaid"))
+        XCTAssertTrue(DistributionQuickAddCopy.emptyBody(mode: "RETURN").contains("no posted sale with returnable"))
+        XCTAssertTrue(DistributionQuickAddCopy.emptyBody(mode: "RETURN").contains("no free-standing credit note"))
+        XCTAssertTrue(DistributionQuickAddCopy.emptyBody(mode: "RETURN", returnDirection: "Supplier return").contains("no posted purchase with returnable"))
+        XCTAssertTrue(DistributionQuickAddCopy.emptyBody(mode: "RETURN", returnDirection: "Supplier return").contains("no free-standing debit note"))
         XCTAssertEqual(DistributionQuickAddCopy.stickyEmpty(mode: "COLLECTION"), "Nothing to allocate")
         XCTAssertEqual(DistributionQuickAddCopy.stickyEmpty(mode: "RETURN"), "Nothing to record")
     }

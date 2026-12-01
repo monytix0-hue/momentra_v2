@@ -29,12 +29,15 @@ struct OperatingPartsBrowserSheet: View {
     let kind: OperatingBrowserKind
     var accent: Color = Color(red: 0.06, green: 0.73, blue: 0.51)
     var distribution: Bool = false
+    var companyId: String? = nil
+    var momentId: String? = nil
     var onAdd: (OperatingBrowserItem) -> Void
     var onCreateNew: () -> Void = {}
     var onDismiss: () -> Void
 
     @State private var query = ""
     @State private var selectedCat = "All"
+    @State private var tableMasters: [OperatingMasterPayload] = []
 
     private var sheetBg: Color { Color(red: 0.06, green: 0.07, blue: 0.10) }
     private var fieldBg: Color { Color(red: 0.09, green: 0.11, blue: 0.15) }
@@ -85,7 +88,7 @@ struct OperatingPartsBrowserSheet: View {
     }
 
     private var items: [OperatingBrowserItem] {
-        browserItemsFromProjection(model, kind: kind)
+        browserItemsFromProjection(model, kind: kind, tableMasters: tableMasters)
     }
 
     private var filtered: [OperatingBrowserItem] {
@@ -190,15 +193,44 @@ struct OperatingPartsBrowserSheet: View {
                 }
             }
         }
+        .task(id: "\(companyId ?? "")-\(momentId ?? "")") {
+            await loadTableMasters()
+        }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .onAppear { selectedCat = categories.first ?? "All" }
     }
+
+    private func loadTableMasters() async {
+        let cid = (companyId ?? model?.companyId)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !cid.isEmpty else { return }
+        do {
+            let list = try await APIClient.shared.listOperatingMasters(companyId: cid, momentId: momentId)
+            tableMasters = list.items
+        } catch {
+            // Projection rows remain when the company list cannot be fetched.
+        }
+    }
+}
+
+func unionOperatingMasters(
+    _ table: [OperatingMasterPayload],
+    _ projection: [OperatingMasterPayload]?
+) -> [OperatingMasterPayload] {
+    var seen = Set<String>()
+    var rows: [OperatingMasterPayload] = []
+    for master in table + (projection ?? []) {
+        let nameKey = master.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let key = master.id.isEmpty ? "\(master.kind.uppercased())|\(nameKey)" : master.id
+        if seen.insert(key).inserted { rows.append(master) }
+    }
+    return rows
 }
 
 func browserItemsFromProjection(
     _ model: OperatingProjectionPayload?,
-    kind: OperatingBrowserKind
+    kind: OperatingBrowserKind,
+    tableMasters: [OperatingMasterPayload] = []
 ) -> [OperatingBrowserItem] {
     switch kind {
     case .openOrders:
@@ -206,6 +238,9 @@ func browserItemsFromProjection(
             guard row.eventType.uppercased() == "ORDER" else { return nil }
             let status = (row.status ?? "").uppercased()
             if status == "COMPLETED" || status == "CANCELLED" { return nil }
+            guard openOrderMatchesPicker(rowOrderSide: row.orderSide, pickerKind: OperatingLovKind.openOrders) else {
+                return nil
+            }
             let side = row.orderSide == "PURCHASE" ? "Supplier" : "Customer"
             let meta = [side, row.counterpartyName, row.status ?? "Open", String(row.occurredAt.prefix(10))]
                 .compactMap { value -> String? in
@@ -228,7 +263,7 @@ func browserItemsFromProjection(
             )
         }
     case .batch:
-        return (model?.masters ?? []).compactMap { master in
+        return unionOperatingMasters(tableMasters, model?.masters).compactMap { master in
             let isBatch = master.kind.uppercased() == "BATCH"
                 || (master.code?.localizedCaseInsensitiveContains("batch") == true)
             guard isBatch || master.kind.uppercased() == "PRODUCT" || master.kind.uppercased() == "SKU" else {
@@ -267,7 +302,7 @@ func browserItemsFromProjection(
             default: return []
             }
         }()
-        return (model?.masters ?? []).compactMap { master in
+        return unionOperatingMasters(tableMasters, model?.masters).compactMap { master in
             let mk = master.kind.uppercased()
             guard kinds.contains(mk) || mk.isEmpty else { return nil }
             let category: String = {

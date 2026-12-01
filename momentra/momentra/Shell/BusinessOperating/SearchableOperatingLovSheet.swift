@@ -26,9 +26,11 @@ enum OperatingLovKindMatch {
         let master = masterKind.uppercased()
         switch picker {
         case "BUYER", "CUSTOMER":
-            return ["BUYER", "CUSTOMER", "PRINCIPAL", "DEALER", "PARTY", "CONTACT"].contains(master)
+            // Sales / customer-order pickers: buyers only. PRINCIPAL is a supplier-side role.
+            return ["BUYER", "CUSTOMER", "DEALER", "PARTY", "CONTACT"].contains(master)
         case "SUPPLIER":
-            return ["SUPPLIER", "VENDOR", "PRINCIPAL", "DEALER", "PARTY", "CONTACT"].contains(master)
+            // Purchase / supplier-order pickers: suppliers only. DEALER is a buyer-side role.
+            return ["SUPPLIER", "VENDOR", "PRINCIPAL"].contains(master)
         case "PAYEE":
             return ["VENDOR", "SUPPLIER", "PRINCIPAL", "PAYEE", "PARTY", "STAFF", "CONTACT"].contains(master)
         case "STAFF":
@@ -162,7 +164,7 @@ func mergeProductLovCommercial(
         guard !key.isEmpty else { continue }
         byName[key] = product
     }
-    return options.map { option in
+    var merged = options.map { option in
         let key = option.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard let table = byId[option.id] ?? byName[key] else { return option }
         let unitRaw = (table.unit ?? option.unit)?
@@ -197,6 +199,39 @@ func mergeProductLovCommercial(
             purchasePriceIncludesGst: pick(table.purchasePriceIncludesGst, option.purchasePriceIncludesGst)
         )
     }
+    var seenIds = Set(merged.map(\.id).filter { !$0.isEmpty })
+    var seenNames = Set(merged.map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }.filter { !$0.isEmpty })
+    for product in preferPricedMastersByName(products) {
+        let nameKey = product.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if seenIds.contains(product.id) || seenNames.contains(nameKey) { continue }
+        if product.id.isEmpty || nameKey.isEmpty { continue }
+        seenIds.insert(product.id)
+        seenNames.insert(nameKey)
+        let unitRaw = (product.unit ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let unit = unitRaw.isEmpty ? nil : unitRaw
+        let codePart = product.code.flatMap { raw -> String? in
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
+        }
+        let subtitleParts = [unit.map { "Base unit: \($0)" }, codePart].compactMap { $0 }
+        merged.append(
+            OperatingLovOption(
+                id: product.id,
+                name: product.name,
+                kind: "PRODUCT",
+                subtitle: subtitleParts.isEmpty ? nil : subtitleParts.joined(separator: " · "),
+                unit: unit,
+                sellPrice: product.sellPrice,
+                purchasePrice: product.purchasePrice,
+                mrp: product.mrp,
+                hsn: product.hsn,
+                gstRate: product.gstRate,
+                salePriceIncludesGst: product.salePriceIncludesGst,
+                purchasePriceIncludesGst: product.purchasePriceIncludesGst
+            )
+        )
+    }
+    return merged
 }
 
 func tradingLovOptions(
@@ -306,8 +341,7 @@ struct SearchableOperatingLovSheet: View {
     }
 
     private var categories: [String] {
-        let extras = effectiveOptions.compactMap { $0.category?.nilIfBlank }
-        return ["All"] + Array(Set(extras)).sorted()
+        OperatingLovSeeds.lovChipCategories(from: effectiveOptions)
     }
 
     private var filtered: [OperatingLovOption] {
@@ -356,6 +390,7 @@ struct SearchableOperatingLovSheet: View {
                     .background(fieldBg)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
 
+                    if !categories.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(categories, id: \.self) { cat in
@@ -373,6 +408,7 @@ struct SearchableOperatingLovSheet: View {
                                 .buttonStyle(.plain)
                             }
                         }
+                    }
                     }
 
                     if filtered.isEmpty {
@@ -497,7 +533,7 @@ struct SearchableOperatingLovSheet: View {
             .background(fieldBg)
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .onTapGesture {
-                guard canAdd, left.hasPrefix("+") || right.hasPrefix("+") else { return }
+                guard canAdd, left.hasPrefix("+") || right.hasPrefix("+") || OperatingLovKind.allowsFreeTextEntry(kind) else { return }
                 newName = query.trimmingCharacters(in: .whitespacesAndNewlines)
                 adding = true
             }

@@ -4,9 +4,9 @@ object OperatingLovKindMatch {
 
     private val productKinds = setOf("PRODUCT", "SKU", "BATCH", "PART", "MATERIAL", "RAW", "BOM", "ITEM")
 
-    private val buyerKinds = setOf("BUYER", "CUSTOMER", "PRINCIPAL", "DEALER", "PARTY", "CONTACT")
+    private val buyerKinds = setOf("BUYER", "CUSTOMER", "DEALER", "PARTY", "CONTACT")
 
-    private val supplierKinds = setOf("SUPPLIER", "VENDOR", "PRINCIPAL", "DEALER", "PARTY", "CONTACT")
+    private val supplierKinds = setOf("SUPPLIER", "VENDOR", "PRINCIPAL")
 
     private val payeeKinds = setOf("VENDOR", "SUPPLIER", "PRINCIPAL", "PAYEE", "PARTY", "STAFF", "CONTACT")
 

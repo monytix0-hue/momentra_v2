@@ -47,6 +47,13 @@ function refs(entries: Array<[string, Record<string, unknown>]>): TradingMasterR
 const noEvents: TradingEvent[] = [];
 
 describe('operating master contract', () => {
+  it('includes BUYER and SUPPLIER for split party master sections', () => {
+    assert.equal(OPERATING_MASTER_KINDS.includes('BUYER'), true);
+    assert.equal(OPERATING_MASTER_KINDS.includes('SUPPLIER'), true);
+    assert.equal(createOperatingMasterSchema.safeParse({ kind: 'BUYER', name: 'Acme Retail' }).success, true);
+    assert.equal(createOperatingMasterSchema.safeParse({ kind: 'SUPPLIER', name: 'Acme Retail' }).success, true);
+  });
+
   it('accepts every declared kind and rejects an unknown one', () => {
     for (const kind of OPERATING_MASTER_KINDS) {
       const parsed = createOperatingMasterSchema.safeParse({ kind, name: `Row ${kind}` });
@@ -54,6 +61,14 @@ describe('operating master contract', () => {
     }
     const bad = createOperatingMasterSchema.safeParse({ kind: 'NOT_A_KIND', name: 'Nope' });
     assert.equal(bad.success, false);
+  });
+
+  it('treats identical display names as distinct rows when kinds differ', () => {
+    const sharedName = 'Same Label Pvt Ltd';
+    const buyer = createOperatingMasterSchema.parse({ kind: 'BUYER', name: sharedName });
+    const supplier = createOperatingMasterSchema.parse({ kind: 'SUPPLIER', name: sharedName });
+    assert.equal(buyer.name, supplier.name);
+    assert.notEqual(buyer.kind, supplier.kind);
   });
 
   it('requires a name and rejects unknown fields so a typo cannot silently drop data', () => {
@@ -340,6 +355,7 @@ describe('line.masterId resolution against the master table', () => {
     );
     assert.equal(checked.ok, true);
     if (!checked.ok) return;
-    assert.equal(checked.quantity, '72');
+    // RECEIVED purchases normalize stock qty via money() (4 dp) from converted line base units.
+    assert.equal(checked.quantity, '72.0000');
   });
 });

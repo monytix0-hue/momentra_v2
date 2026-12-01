@@ -131,112 +131,53 @@ struct ClientMarketingHeroHeader: View {
     let momentTitle: String?
     let palette: HubPalette
 
-    private var title: String {
-        projection?.title.flatMap { $0.isEmpty ? nil : $0 }
-            ?? momentTitle
-            ?? projection?.subtypeLabel
-            ?? "Client Campaign"
-    }
+    private var title: String { ClientMarketingFigmaModel.momentName(projection, momentTitle: momentTitle) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("\(title) Pulse")
-                .font(.system(size: 24, weight: .bold))
-                .foregroundStyle(palette.text)
-
-            let owner = projection?.role?
-                .replacingOccurrences(of: "_", with: " ")
-                .trimmingCharacters(in: .whitespacesAndNewlines)
-            let party = projection?.partyName?.trimmingCharacters(in: .whitespacesAndNewlines)
-            let subtitle = [owner.map { "Owner: \($0)" }, party]
-                .compactMap { $0.flatMap { $0.isEmpty ? nil : $0 } }
-                .joined(separator: " · ")
-            if !subtitle.isEmpty {
-                Text(subtitle)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(BusinessTokens.Colors.marketingAccentSoft)
-            }
-
-            FlowLayout(spacing: 6) {
-                ClientChip(label: "Client Campaign", selected: true, palette: palette)
-                if let campaign = projection?.title, !campaign.isEmpty, campaign != title {
-                    ClientChip(label: campaign, palette: palette)
-                }
-                let period = [projection?.startDate.map { String($0.prefix(7)) },
-                              projection?.endDate.map { String($0.prefix(7)) }]
-                    .compactMap { $0 }
-                    .filter { !$0.isEmpty }
-                let periodText = Array(Set(period)).sorted().joined(separator: "–")
-                let currency = projection?.currency?.trimmingCharacters(in: .whitespacesAndNewlines)
-                let meta = [periodText.isEmpty ? nil : periodText, currency.flatMap { $0.isEmpty ? nil : $0 }]
-                    .compactMap { $0 }
-                    .joined(separator: " · ")
-                if !meta.isEmpty {
-                    ClientChip(label: meta, palette: palette)
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(title) Pulse")
+                    .font(v12Font(24, weight: .bold))
+                    .foregroundStyle(ClientMktPalette.text)
+                // Figma "Owner · client" line: only the client party is on the projection.
+                if let party = ClientMarketingFigmaModel.clean(projection?.partyName) {
+                    Text(party)
+                        .font(v12Font(12, weight: .medium))
+                        .foregroundStyle(ClientMktPalette.violet)
                 }
             }
-
-            let tagline = projection?.tagline.flatMap { $0.isEmpty ? nil : $0 } ?? ClientMarketingHub.tagline
-            let heroStats = ClientMarketingHub.buildHeroStats(projection)
-            VStack(alignment: .leading, spacing: 6) {
-                Text("\(title.uppercased()) · CLIENT CAMPAIGN")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(BusinessTokens.Colors.marketingLabel)
-                Text(tagline)
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(.white)
-                if !heroStats.isEmpty {
-                    Text(heroStats)
-                        .font(.system(size: 12))
-                        .foregroundStyle(BusinessTokens.Colors.marketingLabel)
-                }
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                LinearGradient(
-                    colors: [
-                        BusinessTokens.Colors.marketingHeroStart,
-                        BusinessTokens.Colors.marketingHeroEnd,
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
+            ClientMktContextChips(chips: ClientMarketingFigmaModel.contextChips(projection, momentTitle: momentTitle))
+            ClientMktPulseHero(
+                label: ClientMarketingFigmaModel.heroLabel(projection, momentTitle: momentTitle),
+                tagline: ClientMarketingFigmaModel.clean(projection?.tagline) ?? ClientMarketingHub.tagline,
+                stats: ClientMarketingFigmaModel.heroStats(projection)
             )
-            .clipShape(RoundedRectangle(cornerRadius: 24))
         }
     }
 }
 
+/// Moments / Life / Memory header: title, subtitle, context chips, then the Figma summary card.
 struct ClientMarketingTabHeader: View {
     let tab: OperatingHubTab
     let projection: OperatingProjectionPayload?
     let momentTitle: String?
     let palette: HubPalette
 
-    private var heading: String {
-        switch tab {
-        case .moments: return "Moments"
-        case .life: return "Life"
-        case .memory: return "Memory"
-        default: return "Pulse"
-        }
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(heading)
-                .font(.system(size: 24, weight: .bold))
-                .foregroundStyle(palette.text)
-            Text(ClientMarketingHub.tabHeading(tab))
-                .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(BusinessTokens.Colors.marketingAccentSoft)
-            FlowLayout(spacing: 6) {
-                ClientChip(label: "Client Campaign", selected: true, palette: palette)
-                if let name = (projection?.title ?? momentTitle)?.trimmingCharacters(in: .whitespacesAndNewlines),
-                   !name.isEmpty {
-                    ClientChip(label: name, palette: palette)
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(ClientMarketingFigmaModel.tabTitle(tab))
+                    .font(v12Font(24, weight: .bold))
+                    .foregroundStyle(ClientMktPalette.text)
+                if let subtitle = ClientMarketingFigmaModel.tabSubtitle(tab) {
+                    Text(subtitle)
+                        .font(v12Font(12, weight: .medium))
+                        .foregroundStyle(ClientMktPalette.violet)
                 }
+            }
+            ClientMktContextChips(chips: ClientMarketingFigmaModel.contextChips(projection, momentTitle: momentTitle))
+            if let summary = ClientMarketingFigmaModel.summary(projection, tab: tab, momentTitle: momentTitle) {
+                ClientMktSummaryView(summary: summary)
             }
         }
     }
@@ -319,27 +260,17 @@ struct ClientMarketingPulseGroups: View {
     var onViewAllAttention: () -> Void
     /// Per-group View all (TARGET_BUDGET→P01 … ACTIVITY→P05).
     var onViewAllWidget: ((String) -> Void)? = nil
+    /// Figma AN-P01…AN-P05 cards read rows straight from the projection.
+    var projection: OperatingProjectionPayload? = nil
 
-    private func viewAll(_ code: String) -> (() -> Void)? {
-        if let onViewAllWidget, let id = ClientMarketingViewAll.widgetForPulseGroup(code) { return { onViewAllWidget(id) } }
-        return code.uppercased() == "ATTENTION" ? onViewAllAttention : nil
+    private var cards: [ClientMktCard] { ClientMarketingFigmaModel.pulseCards(projection) }
+
+    private func openViewAll(_ widgetId: String) {
+        if let onViewAllWidget { onViewAllWidget(widgetId) } else if widgetId == "P04" { onViewAllAttention() }
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            ForEach(groups) { group in
-                ClientSectionCard(
-                    displayCode: ClientMarketingHub.pulseGroupDisplayCode(code: group.code, server: group.displayCode),
-                    title: clientPulseGroupTitle(group.code),
-                    metrics: (group.metrics ?? []).map { m in
-                        ((m.label.isEmpty ? m.key : m.label), m.value)
-                    },
-                    why: group.why,
-                    palette: palette,
-                    onViewAll: viewAll(group.code)
-                )
-            }
-        }
+        ClientMktCardList(cards: cards, onViewAll: { openViewAll($0) })
     }
 }
 
@@ -347,39 +278,15 @@ struct ClientMarketingBoardSections: View {
     let sections: [OperatingBoardSectionPayload]
     let heading: String
     let palette: HubPalette
+    var tab: OperatingHubTab = .moments
+    var projection: OperatingProjectionPayload? = nil
+    var onViewAllWidget: ((String) -> Void)? = nil
 
+    private var cards: [ClientMktCard] { ClientMarketingFigmaModel.boardCards(projection, tab: tab) }
+
+    // No board heading here: the tab header already titles the screen (Figma has no second heading).
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(heading)
-                .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(palette.text)
-            if sections.isEmpty {
-                ClientSectionCard(
-                    displayCode: nil,
-                    title: "This campaign",
-                    detail: "Nothing recorded yet.",
-                    palette: palette
-                )
-            } else {
-                ForEach(sections) { section in
-                    ClientSectionCard(
-                        displayCode: section.displayCode,
-                        title: section.title,
-                        detail: section.detail.isEmpty ? "Nothing recorded yet." : section.detail,
-                        metrics: (section.metrics ?? []).map { m in
-                            ((m.label.isEmpty ? m.key : m.label), m.value)
-                        },
-                        rows: (section.rows ?? []).map { row in
-                            let amount = row.amount.map { " · \($0)" } ?? ""
-                            let badge = row.badge ?? row.eventType.replacingOccurrences(of: "_", with: " ")
-                            return (row.title + amount, badge)
-                        },
-                        why: section.why,
-                        palette: palette
-                    )
-                }
-            }
-        }
+        ClientMktCardList(cards: cards, onViewAll: onViewAllWidget)
     }
 }
 
@@ -489,6 +396,8 @@ struct ClientMarketingQuickAddHub: View {
     var onChromeOnly: (String) -> Void = { _ in }
     /// HOLD / TRANSFER / REPRINT → `MarketingUtilitySheet` (nil keeps the legacy capture route).
     var onOpenUtility: ((String) -> Void)? = nil
+    /// Business moment name for the hero meta line (Figma "Brightline · Skyline II · Client · …").
+    var momentTitle: String? = nil
 
     @State private var query = ""
 
@@ -513,41 +422,12 @@ struct ClientMarketingQuickAddHub: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("QUICK ADDS · v5")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(BusinessTokens.Colors.marketingAccentSoft)
-                Text("Quick Adds")
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(palette.text)
-                Text(projection?.tagline ?? ClientMarketingHub.tagline)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(palette.accent)
-                let meta = [
-                    projection?.partyName.flatMap { $0.isEmpty ? nil : $0 },
-                    projection?.title.flatMap { $0.isEmpty ? nil : $0 },
-                    "Client",
-                    projection?.currency.flatMap { $0.isEmpty ? nil : $0 },
-                ].compactMap { $0 }.joined(separator: " · ")
-                if !meta.isEmpty {
-                    Text(meta)
-                        .font(.system(size: 12))
-                        .foregroundStyle(palette.muted)
-                }
-                TextField("Search actions…", text: $query)
-                    .textFieldStyle(.plain)
-                    .padding(12)
-                    .background(BusinessTokens.Colors.marketingInset)
-                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(palette.border, lineWidth: 1))
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .foregroundStyle(palette.text)
-            }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(palette.card)
-            .overlay(RoundedRectangle(cornerRadius: 20).stroke(palette.border, lineWidth: 1))
-            .clipShape(RoundedRectangle(cornerRadius: 20))
+        VStack(alignment: .leading, spacing: 24) {
+            ClientMktQuickAddHero(
+                tagline: ClientMarketingFigmaModel.clean(projection?.tagline) ?? ClientMarketingHub.tagline,
+                meta: ClientMarketingFigmaModel.quickAddMeta(projection, momentTitle: momentTitle)
+            )
+            ClientMktSearchField(query: $query)
 
             if !groups.isEmpty {
                 let visible: [(id: String, title: String, trailing: String, tiles: [OperatingQuickAddHubTilePayload])] = groups.compactMap { group in
@@ -575,7 +455,7 @@ struct ClientMarketingQuickAddHub: View {
                             )
                             return OperatingV12GridItem(
                                 id: "\(tile.code)#\(index)",
-                                title: MarketingHubTiles.title(code: tile.code, fallback: tile.label),
+                                title: ClientMarketingFigmaModel.hubTileTitle(code: tile.code, label: tile.label),
                                 subtitle: unavailable
                                     ? "Unavailable"
                                     : MarketingHubTiles.subtitle(code: tile.code, explicit: tile.subtitle, own: false),
@@ -630,22 +510,7 @@ struct ClientMarketingQuickAddHub: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Why these tiles save differently")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(BusinessTokens.Colors.marketingAccentSoft)
-                Text("• Spend ≠ payment\n• Invoice ≠ collection\n• Client fee invoiced ≠ automatic P&L revenue\n• Attributed sales ≠ ledger revenue\n• Missing denominators stay unavailable — never 0%")
-                    .font(.system(size: 12))
-                    .foregroundStyle(BusinessTokens.Colors.marketingHint)
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(BusinessTokens.Colors.marketingInset.opacity(0.55))
-            .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .stroke(BusinessTokens.Colors.marketingAccentSoft.opacity(0.35), lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 16))
+            ClientMktQuickAddWhy()
         }
     }
 

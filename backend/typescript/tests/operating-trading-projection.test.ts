@@ -418,17 +418,24 @@ describe('HOLD semantics', () => {
   });
 
   it('a held dispatch cannot be delivered', () => {
-    const parent = event('order', 'ORDER', {
+    // Delivery parents are posted SALE/PURCHASE (TRD-QA parity); hold still blocks DELIVERED.
+    const parent = event('sale', 'SALE', {
       quantity: '10',
-      contract: { orderStatus: 'PLACED', orderSide: 'SALES' },
+      amount: '1000',
+      contract: { paymentState: 'PAID', orderSide: 'SALES' },
     });
     const blocked = validateTradingWrite(
       write({
         eventType: 'SHIPMENT',
         title: 'Dispatch',
         quantity: '10',
-        parentEventId: 'order',
-        contract: { shipmentStatus: 'DELIVERED', holdStatus: 'HELD', holdReason: 'Payment pending' },
+        parentEventId: 'sale',
+        contract: {
+          shipmentStatus: 'DELIVERED',
+          holdStatus: 'HELD',
+          holdReason: 'Payment pending',
+          orderSide: 'SALES',
+        },
       }),
       asTrading([parent])
     );
@@ -439,8 +446,13 @@ describe('HOLD semantics', () => {
         eventType: 'SHIPMENT',
         title: 'Dispatch',
         quantity: '10',
-        parentEventId: 'order',
-        contract: { shipmentStatus: 'DELIVERED', holdStatus: 'RELEASED', holdReason: 'Payment cleared' },
+        parentEventId: 'sale',
+        contract: {
+          shipmentStatus: 'DELIVERED',
+          holdStatus: 'RELEASED',
+          holdReason: 'Payment cleared',
+          orderSide: 'SALES',
+        },
       }),
       asTrading([parent])
     );

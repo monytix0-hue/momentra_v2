@@ -67,7 +67,7 @@ object DistributionMasterCopy {
 
     fun saveFootnote(tab: OperatingMasterTab): String = when (tab) {
         OperatingMasterTab.Principals -> "Party saved · available in PO / SO"
-        OperatingMasterTab.Catalogue -> "Master saved · available in browser on next open"
+        OperatingMasterTab.Catalogue -> "Master saved · now in Products and the SKU browser"
         OperatingMasterTab.Locations -> "Location saved · available on stock / transfer"
         OperatingMasterTab.PriceLists -> "Price list saved · effective from valid-from"
         OperatingMasterTab.Invite -> "3 invites pending · roles apply on join"

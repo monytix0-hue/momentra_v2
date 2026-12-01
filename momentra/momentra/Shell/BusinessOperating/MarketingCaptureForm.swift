@@ -285,6 +285,9 @@ struct MarketingCaptureForm: View {
     var onSaveFailed: (String) -> Void = { _ in }
     var onValidationFailed: () -> Void = {}
     var onClose: () -> Void = {}
+    /// Pulse Edit → PATCH `revisesEventId` with optimistic `expectedVersion`.
+    var revisesEventId: String? = nil
+    var seedActivity: OperatingActivityPayload? = nil
     /// `.own` = OWN_BUSINESS_CAMPAIGN (MKT-OWN-QA-*); `.client` keeps CLIENT_CAMPAIGN unchanged.
     let variant: MarketingVariant
 
@@ -306,6 +309,8 @@ struct MarketingCaptureForm: View {
         onSaveFailed: @escaping (String) -> Void = { _ in },
         onValidationFailed: @escaping () -> Void = {},
         onClose: @escaping () -> Void = {},
+        revisesEventId: String? = nil,
+        seedActivity: OperatingActivityPayload? = nil,
         variant: MarketingVariant = .client
     ) {
         self.variant = variant
@@ -319,7 +324,12 @@ struct MarketingCaptureForm: View {
         self.onSaveFailed = onSaveFailed
         self.onValidationFailed = onValidationFailed
         self.onClose = onClose
-        let seed = MarketingCaptureForm.seed(code: initialCode, projection: projection)
+        self.revisesEventId = revisesEventId
+        self.seedActivity = seedActivity
+        let seed: MarketingClientFormValues = {
+            if let row = seedActivity { return Self.fromActivity(row, projection: projection, code: initialCode) }
+            return MarketingCaptureForm.seed(code: initialCode, projection: projection)
+        }()
         _values = State(initialValue: seed)
         _pristine = State(initialValue: seed)
     }
@@ -354,6 +364,45 @@ struct MarketingCaptureForm: View {
             v.periodEnd = today
         case MarketingClientModes.update:
             if code.uppercased() == "ISSUE" { v.updateLabel = "Issue" }
+        default:
+            break
+        }
+        return v
+    }
+
+  /// Pulse Edit prefill — keeps stable row id for PATCH.
+    static func fromActivity(_ row: OperatingActivityPayload, projection: OperatingProjectionPayload?, code: String) -> MarketingClientFormValues {
+        let mode = MarketingClientModes.forCode(code) ?? MarketingClientModes.forCode(row.eventType) ?? MarketingClientModes.activity
+        var v = seed(code: mode, projection: projection)
+        let day = String(row.occurredAt.prefix(10))
+        let parent = projection?.activity?.first { $0.id == row.parentEventId }
+        v.title = row.title
+        v.note = row.note ?? ""
+        v.channel = row.channelName ?? v.channel
+        v.revisesEventId = row.id
+        v.expectedVersion = row.version
+        v.parentEventId = row.parentEventId
+        v.parentLabel = parent?.title ?? ""
+        switch mode {
+        case MarketingClientModes.activity:
+            v.plannedStart = day
+            v.ownerName = row.ownerName ?? ""
+            if let t = row.activityType, !t.isEmpty { v.activityType = t }
+        case MarketingClientModes.progress:
+            v.occurredOn = day
+            v.percentComplete = row.quantity ?? ""
+            v.priorPercent = parent?.quantity
+        case MarketingClientModes.spend, MarketingClientModes.payment, MarketingClientModes.collection:
+            v.amount = row.amount ?? ""
+            v.occurredOn = day
+            v.vendor = row.counterpartyName ?? ""
+        case MarketingClientModes.result:
+            v.asOf = day
+            v.periodEnd = day
+            let metric = MarketingClientQuickAddCopy.resultHeadlineMetrics.first { code in
+                row.title.localizedCaseInsensitiveContains(MarketingClientQuickAddCopy.metricLabel(code))
+            } ?? "LEADS"
+            v.metricRows = [MarketingMetricRow(metricCode: metric, value: row.quantity ?? "")]
         default:
             break
         }
@@ -491,7 +540,18 @@ struct MarketingCaptureForm: View {
     private var ownSpendFields: some View {
         MkTextField(label: "Amount (₹)", text: $values.amount, placeholder: "0", error: errors["amount"], keyboard: .decimalPad)
         Text(MarketingOwnQuickAddCopy.spendAmountHelper).font(.system(size: 11)).foregroundStyle(MkUi.theme.body)
-        MkChips(options: MarketingClientQuickAddCopy.spendStatuses, selected: values.spendStatus) { values.spendStatus = $0 }
+        MkChips(options: MarketingClientQuickAddCopy.spendStatuses, selected: values.spendStatus) { picked in
+            values.spendStatus = picked
+            if picked == "Paid" { values.paidAmount = values.amount }
+            if picked == "Unpaid" { values.paidAmount = "" }
+        }
+        if values.spendStatus == "Part paid" {
+            MkTextField(label: "Paid amount (₹)", text: $values.paidAmount, placeholder: "Amount paid now", error: errors["receivedAmount"], keyboard: .decimalPad)
+        } else if values.spendStatus == "Paid", !values.amount.isEmpty {
+            Text("Paid · \(MarketingMoney.formatInr(values.amount)) (full spend total)")
+                .font(.system(size: 11))
+                .foregroundStyle(MkUi.theme.body)
+        }
         MkSelectRow(label: "Spend category", value: values.spendCategory, error: errors["spendCategory"]) { lovTarget = .spendCategory }
         MkSelectRow(
             label: MarketingOwnQuickAddCopy.spendVendorRowLabel(category: values.spendCategory),
@@ -518,7 +578,26 @@ struct MarketingCaptureForm: View {
             lovTarget = .parent
         }
         MkTextField(label: "Amount (₹)", text: $values.amount, placeholder: "0", error: errors["amount"], keyboard: .decimalPad)
-        MkChips(options: MarketingClientQuickAddCopy.spendStatuses, selected: values.spendStatus) { values.spendStatus = $0 }
+        MkChips(options: MarketingClientQuickAddCopy.spendStatuses, selected: values.spendStatus) { picked in
+            values.spendStatus = picked
+            if picked == "Paid" { values.paidAmount = values.amount }
+            if picked == "Unpaid" { values.paidAmount = "" }
+        }
+        if values.spendStatus == "Part paid" {
+            MkTextField(label: "Paid amount (₹)", text: $values.paidAmount, placeholder: "Amount paid now", error: errors["receivedAmount"], keyboard: .decimalPad)
+        } else if values.spendStatus == "Paid", !values.amount.isEmpty {
+            Text("Paid · \(MarketingMoney.formatInr(values.amount)) (full spend total)")
+                .font(.system(size: 12))
+                .foregroundStyle(MkUi.theme.body)
+        }
+        if let total = MarketingMoney.decimal(values.amount), values.spendStatus != "Unpaid" {
+            let paid = values.spendStatus == "Paid" ? total : (MarketingMoney.decimal(values.paidAmount) ?? 0)
+            if paid > 0, paid <= total {
+                Text("Total \(MarketingMoney.formatInr(total)) · Paid \(MarketingMoney.formatInr(paid)) · Remaining \(MarketingMoney.formatInr(total - paid))")
+                    .font(.system(size: 12))
+                    .foregroundStyle(MkUi.theme.accentSoft)
+            }
+        }
         MkSelectRow(label: "Spend category", value: values.spendCategory, error: errors["spendCategory"]) { lovTarget = .spendCategory }
         MkSelectRow(label: "Vendor", value: values.vendor, placeholder: MarketingClientQuickAddCopy.vendorSavedOnly, error: errors["vendor"]) {
             lovTarget = .vendor
@@ -539,11 +618,36 @@ struct MarketingCaptureForm: View {
             placeholder: isPayment ? "Pick an open spend" : "Pick an open invoice",
             error: errors["parentEventId"]
         ) { lovTarget = .parent }
+        if !isPayment {
+            if values.parentEventId != nil {
+                let invTotal = values.parentInvoiceTotal ?? values.parentOpenAmount
+                let outstanding = values.parentOpenAmount
+                let received = MarketingMoney.decimal(invTotal).flatMap { t in
+                    MarketingMoney.decimal(outstanding).map { t - $0 }
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    if let invTotal { Text("Invoice total · \(MarketingMoney.formatInr(invTotal))").font(.system(size: 12)) }
+                    if let received, received > 0 { Text("Received to date · \(MarketingMoney.formatInr(received))").font(.system(size: 12)) }
+                    if let outstanding { Text("Outstanding · \(MarketingMoney.formatInr(outstanding))").font(.system(size: 12, weight: .semibold)) }
+                }
+                .foregroundStyle(MkUi.theme.body)
+            }
+        }
         MkChips(options: MarketingClientQuickAddCopy.settleModes, selected: values.settleMode) { picked in
             values.settleMode = picked
             if picked == "Full", let open = values.parentOpenAmount { values.amount = MarketingMoney.clean(open) ?? values.amount }
         }
+        if isPayment {
+            Text(values.settleMode == "Full" ? "Full payment prefills the open balance." : "Partial lets you edit the amount.")
+                .font(.system(size: 11))
+                .foregroundStyle(MkUi.theme.body)
+        }
         MkTextField(label: isPayment ? "Amount paid (₹)" : "Amount received (₹)", text: $values.amount, placeholder: "0", error: errors["amount"], keyboard: .decimalPad)
+        if let open = values.parentOpenAmount, let amt = MarketingMoney.decimal(values.amount) {
+            Text("Remaining after this · \(MarketingMoney.formatInr((MarketingMoney.decimal(open) ?? 0) - amt))")
+                .font(.system(size: 12))
+                .foregroundStyle(MkUi.theme.accentSoft)
+        }
         MkTextField(label: "TDS (₹)", text: $values.tdsAmount, placeholder: "Optional", error: errors["tdsAmount"], keyboard: .decimalPad)
         if let remaining = MarketingClientDrafts.remainingAfter(open: values.parentOpenAmount, amount: values.amount, tds: values.tdsAmount) {
             Text("Remaining after this · \(MarketingMoney.formatInr(remaining))")
@@ -563,6 +667,10 @@ struct MarketingCaptureForm: View {
             lovTarget = .client
         }
         MkChips(options: MarketingClientQuickAddCopy.invoiceKinds, selected: values.invoiceKind) { values.invoiceKind = $0 }
+        MkChips(options: ["18%", "12%", "5%", "0%"], selected: values.gstRate.isEmpty ? "18%" : "\(values.gstRate)%") { picked in
+            values.gstRate = picked.replacingOccurrences(of: "%", with: "")
+        }
+        MkChips(options: ["Exclusive", "Inclusive"], selected: values.taxMode.capitalized) { values.taxMode = $0.uppercased() }
         MkSectionLabel(text: "Services")
         ForEach($values.invoiceLines) { $line in
             HStack(spacing: 8) {
@@ -594,7 +702,17 @@ struct MarketingCaptureForm: View {
             }
             MkErrorText(text: errors["amount"])
         }
-        MkChips(options: ["Exclusive", "Inclusive"], selected: values.taxMode.capitalized) { values.taxMode = $0.uppercased() }
+        if let taxable = MarketingClientDrafts.invoiceTotal(values.invoiceLines) ?? MarketingMoney.decimal(values.amount),
+           let rate = MarketingMoney.decimal(values.gstRate) {
+            let summary = MarketingClientDrafts.invoiceGstSummary(
+                taxable: taxable,
+                rate: rate,
+                exclusive: values.taxMode.uppercased() != "INCLUSIVE"
+            )
+            Text("Taxable \(MarketingMoney.formatInr(summary.taxable)) · GST \(MarketingMoney.formatInr(summary.gst)) · Total \(MarketingMoney.formatInr(summary.total))")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(MkUi.theme.ink)
+        }
         MkTextField(label: "Invoice number", text: $values.invoiceNumber, placeholder: MarketingClientQuickAddCopy.autoInvoiceLabel(nil), error: errors["invoiceNumber"])
         MkDateField(label: "Invoice date", day: $values.invoiceDate, error: errors["invoiceDate"])
         MkDateField(label: "Due date", day: $values.dueDate, error: errors["dueDate"])
@@ -698,6 +816,16 @@ struct MarketingCaptureForm: View {
             MkInfoCard(title: MarketingOwnQuickAddCopy.resultOrdersSnapshot, message: MarketingOwnQuickAddCopy.resultAttributedNote)
                 .accessibilityIdentifier("mkt-own-result-snapshot")
         }
+        MkSelectRow(
+            label: "Linked activity",
+            value: values.parentLabel,
+            placeholder: "Optional",
+            error: errors["parentEventId"]
+        ) { lovTarget = .parent }
+        MkChips(
+            options: MarketingClientQuickAddCopy.progressModes,
+            selected: values.reportingMode.capitalized
+        ) { values.reportingMode = $0.uppercased() }
         MkSectionLabel(text: "Metrics · \(MarketingClientQuickAddCopy.coverageBlank)")
         ForEach($values.metricRows) { $row in
             HStack(spacing: 8) {
@@ -855,6 +983,10 @@ struct MarketingCaptureForm: View {
             values.parentEventId = o.id
             values.parentLabel = o.name
             values.parentOpenAmount = o.detailAmount
+            if let row = projection?.paymentReadiness?.first(where: { $0.id == o.id }) {
+                values.parentInvoiceTotal = row.total
+                if values.parentCounterparty == nil { values.parentCounterparty = row.counterpartyName }
+            }
             if let act = projection?.activity?.first(where: { $0.id == o.id }) {
                 values.parentCounterparty = act.counterpartyName
                 if mode == MarketingClientModes.progress { values.priorPercent = act.quantity }
@@ -869,7 +1001,10 @@ struct MarketingCaptureForm: View {
         case .requestedBy: values.requestedBy = o.name
         case .delegateTo: values.delegateTo = o.name
         case .assignee: values.assignee = o.name
-        case .dependsOn: values.dependsOn = o.name
+        case .dependsOn:
+            values.dependsOn = o.name
+            values.parentEventId = o.id
+            values.parentLabel = o.name
         case .service:
             values.invoiceLines.append(
                 MarketingInvoiceLine(name: o.name, amount: MarketingMoney.clean(o.sellPrice) ?? "", masterId: o.id, sac: o.hsn, gstRate: o.gstRate)
