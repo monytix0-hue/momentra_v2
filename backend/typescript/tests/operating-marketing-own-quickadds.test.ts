@@ -235,7 +235,10 @@ describe('Own Hold / Transfer utilities are real writes', () => {
     const hub = ownBusinessQuickAddHub();
     const tiles = hub.groups.flatMap((g) => g.tiles);
     const codes = tiles.map((t) => t.code);
-    for (const banned of ['INVOICE', 'COLLECTION', 'REPRINT', 'SERVICES_RATE_CARD']) assert.equal(codes.includes(banned), false);
+    for (const banned of ['INVOICE', 'COLLECTION', 'REPRINT', 'SERVICES_RATE_CARD', 'SUPPLIERS', 'BUYERS']) {
+      assert.equal(codes.includes(banned), false);
+    }
+    assert.equal(codes.includes('VENDORS_CREATORS'), true);
     const util = hub.groups.find((g) => g.id === 'UTILITIES')!;
     assert.deepEqual(util.tiles.map((t) => [t.code, t.kind, t.chromeOnly, t.mapsTo]), [
       ['HOLD', 'WRITE', false, 'UPDATE'],

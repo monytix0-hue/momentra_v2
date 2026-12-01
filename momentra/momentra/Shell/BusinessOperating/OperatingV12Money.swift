@@ -63,28 +63,58 @@ enum OperatingV12Money {
 
     static func number(_ raw: String?) -> Double? { parse(raw) }
 
+    /// Board tiles: currency only for money. Count / qty / duration / ratio stay plain
+    /// (Life Sales count, channels/buyers, Moments on-hand UOMs must never show ₹).
     static func tile(_ metric: OperatingBoardMetricPayload, currency: String?) -> String {
-        let isCount = (metric.unit ?? "").caseInsensitiveCompare("count") == .orderedSame
+        let unitRaw = metric.unit?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let unitLower = unitRaw.lowercased()
+        let keyLower = metric.key.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let isCountUnit = unitLower == "count"
+        let money = isMoneyTile(key: keyLower, unit: unitLower)
         let text: String
-        if isCount {
-            let raw = metric.value.trimmingCharacters(in: .whitespacesAndNewlines)
-            if raw.isEmpty {
-                text = "—"
-            } else if let amount = parse(raw, currency: currency) {
-                text = indianGroupedNumber(abs(amount))
-            } else {
-                text = raw
-            }
-        } else {
+        if money {
             text = grouped(metric.value, currency: currency)
+        } else {
+            text = plainGrouped(metric.value, currency: currency)
         }
-        if let unit = metric.unit?.trimmingCharacters(in: .whitespacesAndNewlines),
-           !unit.isEmpty,
-           !isCount {
-            return "\(text) \(unit)"
-        }
-        return text
+        if isCountUnit || unitRaw.isEmpty || money { return text }
+        return "\(text) \(unitRaw)"
     }
+
+    private static func plainGrouped(_ raw: String?, currency: String?) -> String {
+        let value = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if value.isEmpty { return "—" }
+        if let amount = parse(value, currency: currency) {
+            return indianGroupedNumber(abs(amount))
+        }
+        return value
+    }
+
+    static func isMoneyTile(key: String, unit: String) -> Bool {
+        if unit == "count" { return false }
+        if countOrQtyKeys.contains(key) { return false }
+        if unit.isEmpty { return true }
+        if currencyUnits.contains(unit) { return true }
+        if nonCurrencyUnits.contains(unit) { return false }
+        // Unknown non-empty unit (stock UOM, days, …) → quantity, not money.
+        return false
+    }
+
+    private static let countOrQtyKeys: Set<String> = [
+        "onhand", "skus", "buyers", "suppliers", "channels", "people",
+        "stockmoves", "issues", "updates", "openorders", "intransit", "low",
+        "records", "today", "months", "purchases",
+    ]
+
+    private static let currencyUnits: Set<String> = [
+        "inr", "usd", "eur", "gbp", "aed", "sgd", "money", "currency", "₹",
+    ]
+
+    private static let nonCurrencyUnits: Set<String> = [
+        "qty", "pct", "%", "ratio", "days", "day",
+        "pc", "pcs", "pair", "set", "pack", "box", "carton", "dozen",
+        "kg", "g", "tonne", "l", "ml", "m", "cm", "foot", "sq ft", "sq m",
+    ]
 
     static func compact(_ amount: Double, currency: String?) -> String {
         let code = (currency ?? "INR").uppercased()

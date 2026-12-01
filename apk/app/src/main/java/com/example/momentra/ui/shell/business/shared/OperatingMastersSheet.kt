@@ -1163,16 +1163,26 @@ private fun OperatingMasterForm(
             }
             MasterField("GST rate % (optional)", gstRate, theme, KeyboardType.Decimal) { gstRate = it }
         }
-        if (tab == OperatingMasterTab.Principals) {
+        if (tab == OperatingMasterTab.Principals || tab == OperatingMasterTab.Locations) {
             MasterField("GSTIN (optional)", gstin, theme) { gstin = it.uppercase() }
-            OperatingPickerRow(
-                label = "Billing state",
-                value = state,
-                theme = theme,
-                hint = IndiaStateCatalog.gstinStateHint(gstin, state),
-                placeholder = "Pick a state",
-                onClick = { picker = true },
-            )
+            if (tab == OperatingMasterTab.Principals) {
+                OperatingPickerRow(
+                    label = "Billing state",
+                    value = state,
+                    theme = theme,
+                    hint = IndiaStateCatalog.gstinStateHint(gstin, state),
+                    placeholder = "Pick a state",
+                    onClick = { picker = true },
+                )
+            } else if (gstin.isNotBlank()) {
+                Text(
+                    IndiaStateCatalog.gstinStateHint(gstin, state)
+                        ?: "GSTIN drives place of supply on this branch",
+                    color = theme.body,
+                    fontFamily = PlusJakartaSans,
+                    fontSize = 11.sp,
+                )
+            }
         }
         if (parents.isNotEmpty()) {
             Text("Attach to", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 12.sp)

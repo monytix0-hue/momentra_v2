@@ -665,11 +665,11 @@ struct RetailCaptureForm: View {
         var eventType = mode
         var postAmount: String? = RetailCapture.blankToNil(amount)
         var postQty = RetailCapture.blankToNil(quantity)
-        var parent = RetailCapture.blankToNil(parentId)
+        let parent = RetailCapture.blankToNil(parentId)
         var postedLines: [OperatingLineInput]? = nil
         var revise = revisesEventId
         var paymentStatus: String? = nil
-        var item = RetailCapture.blankToNil(itemName)
+        let item = RetailCapture.blankToNil(itemName)
         var postChannel = RetailCapture.blankToNil(channelName)
         var postCounterparty = RetailCapture.blankToNil(counterparty)
 

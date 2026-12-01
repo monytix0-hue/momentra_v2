@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -49,6 +51,7 @@ import androidx.core.content.ContextCompat
 import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.CompanyInviteDto
 import com.example.momentra.data.api.MintCompanyInviteBody
+import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.shell.empty.group.DeviceContact
 import com.example.momentra.ui.shell.empty.group.generateInviteQrBitmap
 import com.example.momentra.ui.shell.empty.group.inviteMessage
@@ -79,10 +82,54 @@ fun businessInviteRoleLabel(role: String?): String =
         ?: "Member"
 
 object CompanyJoinLink {
+    private val SHORT = Regex("^[a-hj-np-z2-9]{8}$", RegexOption.IGNORE_CASE)
+    private val INVITE_HOSTS = setOf(
+        "momentra.tech",
+        "www.momentra.tech",
+        "momentra.app",
+        "www.momentra.app",
+        "momentra-v2.web.app",
+    )
+
     fun displayPath(code: String): String =
         "https://momentra.tech/c/${code.trim().lowercase()}"
 
     fun qrPayload(code: String): String = displayPath(code)
+
+    /** Prefer `/c/` company links; never treat `/j/` as company. */
+    fun parse(raw: String?): String? {
+        if (raw.isNullOrBlank()) return null
+        val trimmed = raw.trim()
+        extractFromSlashes(trimmed)?.let { return it }
+        val uri = runCatching { android.net.Uri.parse(trimmed) }.getOrNull() ?: return null
+        val scheme = uri.scheme?.lowercase().orEmpty()
+        val host = uri.host?.lowercase().orEmpty()
+        val segments = uri.pathSegments
+        val candidate = when {
+            scheme == "momentra" && (host == "c" || host == "company") ->
+                segments.lastOrNull() ?: uri.getQueryParameter("code")
+            host in INVITE_HOSTS &&
+                segments.isNotEmpty() && (segments[0].equals("c", true) || segments[0].equals("company", true)) ->
+                segments.getOrNull(1)
+            scheme == "momentra" &&
+                (segments.getOrNull(0).equals("c", true) || segments.getOrNull(0).equals("company", true)) ->
+                segments.getOrNull(1)
+            else -> null
+        }
+        return sanitize(candidate) ?: extractFromSlashes(trimmed)
+    }
+
+    private fun extractFromSlashes(raw: String): String? {
+        val parts = raw.substringBefore('?').substringBefore('#').split('/')
+        val marker = parts.indexOfFirst { it.equals("c", true) || it.equals("company", true) }
+        if (marker >= 0) return sanitize(parts.getOrNull(marker + 1))
+        return null
+    }
+
+    private fun sanitize(raw: String?): String? {
+        val value = raw?.trim()?.lowercase()?.trim('/') ?: return null
+        return value.takeIf { SHORT.matches(it) }
+    }
 }
 
 /**
@@ -336,12 +383,9 @@ internal fun BusinessInviteQr(
         if (hasContacts) contacts = withContext(Dispatchers.IO) { loadDeviceContacts(context) }
     }
 
-    val invitePath = invite?.let {
-        it.invitePath.takeIf { path -> path.isNotBlank() }
-            ?: it.inviteUrl.takeIf { url -> url.isNotBlank() }
-            ?: CompanyJoinLink.displayPath(it.inviteCode)
-    }
+    // Always /c/{code} — never trust API invitePath if a stale build returned /j/.
     val inviteCode = invite?.inviteCode?.takeIf { it.isNotBlank() }
+    val invitePath = inviteCode?.let { CompanyJoinLink.displayPath(it) }
     val qrSizePx = with(density) { 168.dp.roundToPx() }
     val qrBitmap = remember(inviteCode, qrSizePx) {
         inviteCode?.let { generateInviteQrBitmap(CompanyJoinLink.qrPayload(it), qrSizePx) }
@@ -778,6 +822,68 @@ internal fun inviteRoleAccess(role: String, distribution: Boolean = false): Stri
             else -> "records activity; money waits for approval"
         }
     }
+
+/** Default shell palette — trading green, same accent as iOS `BusinessInviteQrView`. */
+internal val TradingInvitePalette = InvitePalette(
+    accent = Color(0xFF0FBA82),
+    accentMuted = Color(0xFF0FBA82).copy(alpha = 0.35f),
+    card = Color(0xFF12161F),
+    field = Color(0xFF12171F),
+    chip = Color(0xFF1A2030),
+    chipStroke = Color.White.copy(alpha = 0.18f),
+    divider = Color.White.copy(alpha = 0.12f),
+    qrPlate = Color(0xFF12171F),
+    textPrimary = Color.White,
+    textBody = Color.White.copy(alpha = 0.85f),
+    textMuted = Color.White.copy(alpha = 0.55f),
+    textFaint = Color.White.copy(alpha = 0.42f),
+    warning = Color(0xFFF5B83D),
+    negative = Color(0xFFF87171),
+)
+
+/** Shell moment-switcher invite — resolves operating role then hosts [BusinessInviteQr]. */
+@Composable
+fun BusinessShellInviteSheet(
+    momentId: String,
+    title: String,
+    modifier: Modifier = Modifier,
+) {
+    var viewerRole by remember(momentId) {
+        mutableStateOf(OperatingProjectionCache.peek(momentId)?.role)
+    }
+    LaunchedEffect(momentId) {
+        if (!viewerRole.isNullOrBlank()) return@LaunchedEffect
+        BusinessSliceRepository().getOperating(momentId).onSuccess {
+            OperatingProjectionCache.put(momentId, it)
+            viewerRole = it.role
+        }
+    }
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 28.dp),
+    ) {
+        Text(
+            "Invite team",
+            color = TradingInvitePalette.textPrimary,
+            fontFamily = PlusJakartaSans,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+            modifier = Modifier.padding(top = 8.dp, bottom = 12.dp),
+        )
+        BusinessInviteQr(
+            momentId = momentId,
+            title = title,
+            role = viewerRole,
+            palette = TradingInvitePalette,
+            noun = "moment",
+            onError = { },
+            showIntroHeader = true,
+        )
+    }
+}
 
 @Composable
 private fun InviteOutlineAction(

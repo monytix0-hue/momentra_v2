@@ -4,7 +4,16 @@ import com.example.momentra.data.api.OperatingMasterDto
 import com.example.momentra.data.api.OperatingProjectionDto
 import java.math.BigDecimal
 
-/** Build live DST/TRD picker rows from the operating projection. */
+/** Table rows first, then projection rows that are not already present by id. */
+fun mergeOperatingMasters(
+    table: List<OperatingMasterDto>,
+    projected: List<OperatingMasterDto>,
+): List<OperatingMasterDto> {
+    val seen = table.mapNotNull { it.id.takeIf { id -> id.isNotBlank() } }.toSet()
+    return table + projected.filter { it.id.isBlank() || it.id !in seen }
+}
+
+/** Build live DST/TRD picker rows from the operating projection (+ optional live table masters). */
 fun buildOperatingLovOptions(
     kind: String,
     model: OperatingProjectionDto,
@@ -19,8 +28,11 @@ fun buildOperatingLovOptions(
     currencySymbol: String = "₹",
     returnDirection: String = "",
     deliveryDirection: String = "",
+    /** Fresh `GET operating-masters` rows — merged for LOCATION (and other master-backed kinds). */
+    tableMasters: List<OperatingMasterDto> = emptyList(),
 ): List<OperatingLovOption> {
     val picker = kind.uppercase()
+    val masters = mergeOperatingMasters(tableMasters, model.masters.orEmpty())
     return when (picker) {
         OperatingLovKind.OPEN_INVOICES -> obligationRows(model, receivable = true)
         OperatingLovKind.OPEN_PAYABLES -> obligationRows(model, receivable = false)
@@ -33,13 +45,13 @@ fun buildOperatingLovOptions(
         OperatingLovKind.LINKED_SOURCE -> linkedSourceRows(model)
         OperatingLovKind.PAYMENT_METHOD -> OperatingLovSeeds.paymentMethods
         OperatingLovKind.PAYMENT_TERMS -> OperatingLovSeeds.paymentTerms
-        OperatingLovKind.CARRIER -> carrierRows(model.masters.orEmpty()) + OperatingLovSeeds.carriers
+        OperatingLovKind.CARRIER -> carrierRows(masters) + OperatingLovSeeds.carriers
         OperatingLovKind.STOCK_REASON -> OperatingLovSeeds.stockReasons
         OperatingLovKind.RETURN_REASON -> OperatingLovSeeds.returnReasons
         OperatingLovKind.REASON -> OperatingLovSeeds.reasons
         OperatingLovKind.NOTE -> OperatingLovSeeds.notes
         OperatingLovKind.EXPENSE_TYPE, OperatingLovKind.EXPENSE_CATEGORY ->
-            expenseTypeRows(model.masters.orEmpty()) + OperatingLovSeeds.expenseTypes
+            expenseTypeRows(masters) + OperatingLovSeeds.expenseTypes
         OperatingLovKind.EXPENSE_PAYEE -> expensePayeeRows(model)
         OperatingLovKind.AMOUNT_NOW, OperatingLovKind.DOCUMENT_AMOUNT ->
             OperatingLovSeeds.amountPresets(picker, openAmount, currencySymbol)
@@ -52,7 +64,7 @@ fun buildOperatingLovOptions(
         OperatingLovKind.MOVEMENT_TYPE -> OperatingLovSeeds.movementTypes
         OperatingLovKind.NOTIFY -> OperatingLovSeeds.notifyPresets
         OperatingLovKind.DATE_VALUE -> OperatingLovSeeds.dateValues
-        else -> masterBackedLovOptions(picker, model.masters.orEmpty(), channels, local)
+        else -> masterBackedLovOptions(picker, masters, channels, local)
     }.distinctBy { it.name.trim().lowercase() }
 }
 
@@ -85,7 +97,10 @@ fun masterBackedLovOptions(
                     master.gstin?.takeIf { it.isNotBlank() }?.let { "GSTIN on file" },
                     master.code?.takeIf { it.isNotBlank() },
                 ).joinToString(" · ").ifBlank { null }
-                OperatingLovKind.LOCATION -> master.code?.takeIf { it.isNotBlank() } ?: "Stock location"
+                OperatingLovKind.LOCATION -> listOfNotNull(
+                    master.code?.takeIf { it.isNotBlank() },
+                    master.gstin?.takeIf { it.isNotBlank() }?.let { "GSTIN $it" },
+                ).joinToString(" · ").ifBlank { "Stock location" }
                 OperatingLovKind.CHANNEL -> master.code?.takeIf { it.isNotBlank() } ?: "Channel"
                 else -> null
             }
@@ -374,8 +389,11 @@ fun isCustomLovSentinel(option: OperatingLovOption): Boolean {
 fun buildMarketingClientLovOptions(kind: String, model: OperatingProjectionDto): List<OperatingLovOption> {
     val k = kind.uppercase()
     val masters = model.masters.orEmpty()
+    /** Prefer server `openActivities` (whole Moment); fall back to pulse `activity` for older APIs. */
+    val openActivitySource = model.openActivities.ifEmpty { model.activity }
     fun mastersOf(vararg kinds: String) = masters.filter { it.kind.uppercase() in kinds.toSet() }
-    fun closed(status: String?) = status?.uppercase() in setOf("DONE", "COMPLETED", "CANCELLED", "CLOSED")
+    /** Align with server `activityClosed` — do not treat CLOSED as terminal for marketing pickers. */
+    fun closed(status: String?) = status?.uppercase() in setOf("DONE", "COMPLETED", "CANCELLED")
     val rows: List<OperatingLovOption> = when (k) {
         OperatingLovKind.CLIENT -> {
             val fromMasters = mastersOf("CUSTOMER", "BUYER", "PARTY").map {
@@ -401,7 +419,7 @@ fun buildMarketingClientLovOptions(kind: String, model: OperatingProjectionDto):
                 gstRate = it.gstRate,
             )
         }
-        OperatingLovKind.OPEN_ACTIVITIES -> model.activity.filter {
+        OperatingLovKind.OPEN_ACTIVITIES -> openActivitySource.filter {
             it.eventType.equals("ACTIVITY", true) && !closed(it.status)
         }.map {
             val typeLabel = it.activityType

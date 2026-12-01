@@ -7,19 +7,22 @@ import org.junit.Test
 class TradingSaleSheetPolicyTest {
     @Test
     fun saleLinkRowDropsOpenOrdersAndKeepsSkuAndBatch() {
-        assertEquals(
-            listOf("SKU browser", "Batch FEFO"),
-            TradingSaleSheetPolicy.linksBelowItem(isTradingSale = true),
-        )
-        assertFalse(TradingSaleSheetPolicy.linksBelowItem(isTradingSale = true).contains("Open orders"))
+        val saleLinks = TradingSaleSheetPolicy.linksBelowItem(isTradingSale = true)
+        assertEquals(listOf("SKU browser", "Batch FEFO"), saleLinks)
+        assertFalse(saleLinks.contains(TradingSaleSheetPolicy.OPEN_ORDERS_LABEL))
         assertEquals("Open orders", TradingSaleSheetPolicy.OPEN_ORDERS_LABEL)
     }
 
     @Test
     fun otherSheetsKeepOpenOrdersInTheSharedLaunchRow() {
+        val otherLinks = TradingSaleSheetPolicy.linksBelowItem(isTradingSale = false)
         assertEquals(
             listOf("SKU browser", "Batch FEFO", "Open orders"),
-            TradingSaleSheetPolicy.linksBelowItem(isTradingSale = false),
+            otherLinks,
+        )
+        assertEquals(
+            TradingSaleSheetPolicy.linksBelowItemDefault,
+            otherLinks,
         )
     }
 }

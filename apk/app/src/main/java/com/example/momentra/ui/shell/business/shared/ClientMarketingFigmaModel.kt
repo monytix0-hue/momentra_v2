@@ -37,6 +37,8 @@ data class ClientMktRow(
     val trailingTone: ClientMktTone = ClientMktTone.TEXT,
     val chip: String? = null,
     val tone: ClientMktTone = ClientMktTone.ACCENT,
+    /** Operating event id for Pulse Activity Edit (MKT-08). */
+    val activityId: String? = null,
 )
 
 data class ClientMktRing(
@@ -260,7 +262,8 @@ object ClientMarketingFigmaModel {
                 "FINANCE" -> financeCard(p, group)
                 else -> activityCard(p, group, today)
             }
-            card.takeUnless { it.isEmpty }
+            // Keep empty shells so Figma AN-P0x cards stay visible.
+            card
         }
     }
 
@@ -416,6 +419,7 @@ object ClientMarketingFigmaModel {
                 subtitle = clean(row.subtitle) ?: join(listOf(row.channelName ?: row.counterpartyName, dayMonth(row.occurredAt))),
                 chip = chip,
                 tone = barTone(chip),
+                activityId = row.id.takeIf { row.eventType.equals("ACTIVITY", true) },
             )
         }
         return pulseShell(group, "Activity").copy(stats = stats, rows = list)
@@ -493,7 +497,7 @@ object ClientMarketingFigmaModel {
                 why = clean(section.why) ?: BOARD_WHY[slot.section],
                 viewAllWidget = ClientMarketingViewAll.widgetForSection(slot.section),
                 style = ClientMktCardStyle.BOARD,
-            ).takeUnless { it.isEmpty }
+            ) // Keep empty shells so Figma board cards stay visible.
         }
     }
 
@@ -604,24 +608,44 @@ object ClientMarketingFigmaModel {
                     if (finance) money(p.finance?.payable, p.currency)?.let { add(ClientMktStat("AP open", it)) }
                 },
             )
-            OperatingTab.LIFE -> ClientMktSummary(
-                label = "TODAY",
-                title = "$name · today",
-                chips = listOfNotNull(
-                    longDay(today)?.let { ClientMktChip("Today · $it") },
-                    status?.let { ClientMktChip(it, dot = true) },
-                ),
-                kpis = buildList {
-                    p.life?.let { add(ClientMktStat("Open", it.openCommitments.toString())) }
-                    add(ClientMktStat("Today", p.activity.count { it.occurredAt.take(10) == today }.toString()))
-                },
-            )
+            OperatingTab.LIFE -> {
+                // Figma Life strip: Open · Done · Money in motion.
+                val acts = p.activity
+                val open = acts.count {
+                    val st = (it.status ?: it.badge).orEmpty().uppercase()
+                    st.isEmpty() || st == "OPEN" || st == "IN_PROGRESS" || st == "PLANNED" || st == "BLOCKED"
+                }
+                val done = acts.count {
+                    val st = (it.status ?: it.badge).orEmpty().uppercase()
+                    st == "DONE" || st == "SETTLED" || st == "COMPLETE" || st == "COMPLETED"
+                }
+                ClientMktSummary(
+                    label = "TODAY",
+                    title = "$name · today",
+                    chips = listOfNotNull(
+                        longDay(today)?.let { ClientMktChip("Today · $it") },
+                        status?.let { ClientMktChip(it, dot = true) },
+                    ),
+                    kpis = buildList {
+                        add(ClientMktStat("Open", open.toString()))
+                        add(ClientMktStat("Done", done.toString()))
+                        if (finance) {
+                            money(p.finance?.eligibleCost ?: p.finance?.cashPaid, p.currency)
+                                ?.let { add(ClientMktStat("Money in motion", it)) }
+                        }
+                    },
+                )
+            }
             OperatingTab.MEMORY -> ClientMktSummary(
                 label = "MEMORY · THIS CAMPAIGN",
                 title = "$name · memory",
                 chips = listOfNotNull(join(listOf(monthYear(p.startDate), campaignName(p, momentTitle)))?.let { ClientMktChip(it) }),
                 kpis = buildList {
                     targetPair(p)?.let { add(ClientMktStat(targetMetricLabel(p), it)) }
+                    p.marketing?.pacing?.takeIf { it.isNotBlank() }?.let { add(ClientMktStat("vs last period", it)) }
+                        ?: (p.marketing?.orderAchievement ?: p.marketing?.salesAchievement)
+                            ?.takeIf { it.isNotBlank() }
+                            ?.let { add(ClientMktStat("vs last period", it)) }
                     val b = p.budget
                     if (b != null && b.configured) money(b.amount, p.currency)?.let { add(ClientMktStat("Budget", it)) }
                 },

@@ -232,7 +232,19 @@ internal fun TransferCaptureLayout(
     actor: String,
 ) {
     LovField("Item", form.purpose, "product") { form.lovKind = "PRODUCT" }
-    val locations = model.masters.orEmpty()
+    val repo = remember { BusinessSliceRepository() }
+    val momentId = OperatingChromeState.momentId
+    var tableMasters by remember(model.companyId, momentId) {
+        mutableStateOf(emptyList<com.example.momentra.data.api.OperatingMasterDto>())
+    }
+    LaunchedEffect(model.companyId, momentId) {
+        val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
+        repo.listMasters(companyId, momentId = momentId).fold(
+            onSuccess = { tableMasters = it },
+            onFailure = { },
+        )
+    }
+    val locations = mergeOperatingMasters(tableMasters, model.masters.orEmpty())
         .filter { it.kind.equals("WAREHOUSE", true) || it.kind.equals("LOCATION", true) || it.kind.equals("ROUTE", true) }
     if (locations.isNotEmpty()) {
         Text(

@@ -145,8 +145,17 @@ object MomentThemes {
 
     fun business(momentTypeCode: String?): MomentTheme {
         val code = momentTypeCode?.uppercase().orEmpty()
-        // Business Color System — Obsidian Teal palette (`#10B981`) across all business verticals.
-        return base("BUSINESS", code.ifBlank { "BUSINESS_OPERATIONS" }, Color(0xFF10B981), Color(0xFF34D399))
+        val primary = when {
+            code.contains("DISTRIBUTION") || code.contains("DEALERSHIP") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.DISTRIBUTIONAccent
+            code.contains("RETAIL") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.RETAILAccent
+            code.contains("RESTAURANT") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.RESTAURANTAccent
+            code.contains("SERVICE") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.SERVICESAccent
+            code.contains("MANUFACTURING") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.MANUFACTURINGAccent
+            code.contains("MADE_TO_ORDER") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.MADE_TO_ORDERAccent
+            code.contains("CAMPAIGN") -> com.example.momentra.ui.theme.generated.BusinessTokens.Colors.MARKETINGAccent
+            else -> Color(0xFF10B981)
+        }
+        return base("BUSINESS", code.ifBlank { "BUSINESS_OPERATIONS" }, primary, primary.copy(alpha = 0.8f))
     }
 
     fun resolve(context: AppContext, momentTypeCode: String?): MomentTheme = when (context) {

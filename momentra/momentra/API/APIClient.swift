@@ -481,6 +481,8 @@ struct OperatingProjectionPayload: Decodable {
     let attention: [OperatingAttentionPayload]?
     let paymentReadiness: [OperatingPaymentPayload]?
     let activity: [OperatingActivityPayload]?
+    /// Marketing open ACTIVITY rows for the whole Moment (not pulse-date-filtered). Prefer for Depend-on / Progress / Spend / Result pickers.
+    let openActivities: [OperatingActivityPayload]?
     let life: OperatingLifePayload?
     let memory: OperatingMemoryPayload?
     let boards: OperatingBoardsPayload?

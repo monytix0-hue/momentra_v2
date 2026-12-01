@@ -141,6 +141,7 @@ fun SearchableOperatingLovSheet(
     pageSize: Int? = null,
     selectedId: String? = null,
     searchHint: String? = null,
+    emptyHint: String? = null,
     footerLeft: String? = null,
     footerRight: String? = null,
     onSelect: (OperatingLovOption) -> Unit,
@@ -283,8 +284,14 @@ fun SearchableOperatingLovSheet(
                     fontSize = 13.sp,
                 )
                 if (!canAdd) {
+                    val hint = emptyHint
+                        ?: if (kind.equals(OperatingLovKind.OPEN_ACTIVITIES, ignoreCase = true)) {
+                            "No eligible open activity in this campaign yet — add one first."
+                        } else {
+                            "Ask an admin to add this."
+                        }
                     Text(
-                        "Ask an admin to add this.",
+                        hint,
                         color = BusinessSheetTokens.muted,
                         fontFamily = PlusJakartaSans,
                         fontSize = 12.sp,

@@ -41,6 +41,8 @@
 	<string>Momentra saves invite QR codes to your photo library so you can share them.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Momentra uses your contacts to help you invite people to circles and moments.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Momentra uses your location to find nearby branches and provide location-based financial insights. Your coordinates are not tracked in the background or shared with third parties.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>

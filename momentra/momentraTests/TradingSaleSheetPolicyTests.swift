@@ -4,18 +4,17 @@ import XCTest
 final class TradingSaleSheetPolicyTests: XCTestCase {
 
     func testSaleLinkRowDropsOpenOrdersAndKeepsSkuAndBatch() {
-        XCTAssertEqual(
-            TradingSaleSheetPolicy.linksBelowItem(isTradingSale: true),
-            ["SKU browser", "Batch FEFO"]
-        )
-        XCTAssertFalse(TradingSaleSheetPolicy.linksBelowItem(isTradingSale: true).contains("Open orders"))
+        let saleLinks = TradingSaleSheetPolicy.linksBelowItem(isTradingSale: true)
+        XCTAssertEqual(saleLinks, ["SKU browser", "Batch FEFO"])
+        XCTAssertFalse(saleLinks.contains(TradingSaleSheetPolicy.openOrdersLabel))
         XCTAssertEqual(TradingSaleSheetPolicy.openOrdersLabel, "Open orders")
+        XCTAssertEqual(saleLinks, TradingSaleSheetPolicy.linksBelowItemWithoutOpenOrders)
     }
 
     func testPurchaseOrderAndReturnKeepOpenOrdersInTheSharedLinkRow() {
-        XCTAssertEqual(
-            TradingSaleSheetPolicy.linksBelowItem(isTradingSale: false),
-            ["SKU browser", "Open orders", "Batch FEFO"]
-        )
+        let otherLinks = TradingSaleSheetPolicy.linksBelowItem(isTradingSale: false)
+        XCTAssertEqual(otherLinks, ["SKU browser", "Open orders", "Batch FEFO"])
+        XCTAssertEqual(otherLinks, TradingSaleSheetPolicy.linksBelowItemDefault)
+        XCTAssertTrue(otherLinks.contains(TradingSaleSheetPolicy.openOrdersLabel))
     }
 }

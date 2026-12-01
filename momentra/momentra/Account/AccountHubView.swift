@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import FirebaseAuth
+import CoreLocation
 
 /// Account hub — profile, security, notifications, privacy, devices, help.
 ///
@@ -111,6 +112,15 @@ private struct AccountProfileSection: View {
     @State private var displayName: String
     @State private var saving = false
     @State private var saveError: String?
+    // Birth year is stored locally only until the backend exposes a profile field for it.
+    @AppStorage("momentra_user_birth_year") private var userBirthYear = ""
+    // Observed from the shared LocationConsentManager so the status badge updates live.
+    @ObservedObject private var locationManager = LocationConsentManager.shared
+
+    private var locationAuthorized: Bool {
+        locationManager.authorizationStatus == .authorizedWhenInUse ||
+            locationManager.authorizationStatus == .authorizedAlways
+    }
 
     init(identity: ShellIdentity, onDisplayNameSaved: @escaping (String) -> Void) {
         self.identity = identity
@@ -164,6 +174,62 @@ private struct AccountProfileSection: View {
                     .font(.footnote)
                     .foregroundStyle(.red)
             }
+        }
+
+        // Your Information Section
+        Section(header: Text("Your Information")) {
+            Text("Profile data helps us personalize your financial experience.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+
+            // Age/Birth Year
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Age verification (optional)")
+                    .font(.subheadline.weight(.semibold))
+                Text("Used for personalized financial recommendations. Enter your birth year (e.g., 1990). We verify you're 18+ in our consent flow.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                HStack {
+                    TextField("Birth year", text: $userBirthYear)
+                        .keyboardType(.numberPad)
+                        .frame(maxWidth: 100)
+                        .textFieldStyle(.roundedBorder)
+
+                    Text("Example: \(userBirthYear.count == 4 ? userBirthYear : "1990")")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.top, 4)
+            }
+            .padding(.vertical, 4)
+
+            // Location Permission
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Location access (optional)")
+                    .font(.subheadline.weight(.semibold))
+                Text("Help us find nearby branches and provide location-based financial insights.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                HStack {
+                    Text("When in use")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Image(systemName: locationAuthorized ? "checkmark.circle.fill" : "xmark.circle")
+                        .foregroundColor(locationAuthorized ? .green : .secondary)
+                }
+                .padding(.top, 4)
+
+                Button(locationAuthorized ? "Location enabled" : "Request Location Access") {
+                    if !locationAuthorized {
+                        LocationConsentManager.shared.requestLocationPermission()
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(locationAuthorized)
+            }
+            .padding(.vertical, 4)
         }
 
         if isDirty || saving {
@@ -520,9 +586,20 @@ private struct AccountPrivacyView: View {
     @State private var errorMessage: String?
     @State private var exportItems: [Any] = []
     @State private var showExport = false
+    @State private var trackingPermissionStatus: TrackingConsentManager.Status = .notDetermined
+    @State private var showTrackingDialog = false
+
+    private var currentDeviceId: String { PushNotifications.currentDeviceId }
 
     var body: some View {
         Form {
+            Section(header: Text("Tracking Transparency")) {
+                TrackingAuthorizationSection(
+                    status: trackingPermissionStatus,
+                    currentDeviceId: currentDeviceId
+                )
+            }
+
             Section {
                 if loading {
                     HStack {
@@ -561,6 +638,14 @@ private struct AccountPrivacyView: View {
                     Label("Download my data", systemImage: "square.and.arrow.down")
                 }
                 .accessibilityHint("Creates a JSON summary of your profile, devices and consents.")
+
+                Button {
+                    showTrackingDialog = true
+                } label: {
+                    Label("About tracking", systemImage: "chart.bar.doc.horizontal")
+                }
+                .disabled(trackingPermissionStatus != .notDetermined)
+                .accessibilityHint("Explains cross-app tracking, then asks for your permission.")
             }
 
             Section("Legal") {
@@ -582,10 +667,31 @@ private struct AccountPrivacyView: View {
         }
         .navigationTitle("Privacy & consent")
         .navigationBarTitleDisplayMode(.inline)
-        .task { await loadConsents() }
-        .refreshable { await loadConsents() }
+        .task {
+            await loadConsents()
+            trackingPermissionStatus = TrackingConsentManager.shared.authorizationStatus
+        }
+        .refreshable {
+            await loadConsents()
+        }
         .sheet(isPresented: $showExport) {
             ActivityShareSheet(items: exportItems)
+        }
+        .overlay {
+            if showTrackingDialog {
+                ZStack {
+                    Color.black.opacity(0.4)
+                        .ignoresSafeArea()
+                        .onTapGesture { showTrackingDialog = false }
+                    AppTrackingTransparencyDialog(
+                        isPresented: $showTrackingDialog,
+                        onRequest: {
+                            let _ = await TrackingConsentManager.shared.requestPermission()
+                            trackingPermissionStatus = TrackingConsentManager.shared.authorizationStatus
+                        }
+                    )
+                }
+            }
         }
     }
 

@@ -55,12 +55,10 @@ import com.example.momentra.data.api.OperatingWidgetDto
 import com.example.momentra.data.api.WidgetSourcesDto
 import com.example.momentra.data.api.WidgetsProjectionDto
 import com.example.momentra.data.repository.BusinessSliceRepository
-import com.example.momentra.domain.BottomDestination
 import com.example.momentra.ui.shell.business.appstate.AppStateErrorCodePill
 import com.example.momentra.ui.shell.business.appstate.AppStateEyebrow
 import com.example.momentra.ui.shell.business.appstate.AppStateGlassCard
 import com.example.momentra.ui.shell.business.appstate.AppStateSecondaryButton
-import com.example.momentra.ui.shell.business.appstate.BusinessAppStateAccent
 import com.example.momentra.ui.shell.business.appstate.BusinessAppStateTokens
 import com.example.momentra.ui.shell.business.distribution.DistributionActive
 import com.example.momentra.ui.shell.business.distribution.DistributionEventDraft
@@ -97,14 +95,6 @@ object OperatingProjectionCache {
     }
 }
 
-fun operatingTabFor(destination: BottomDestination): OperatingTab = when (destination) {
-    BottomDestination.MOMENTS -> OperatingTab.MOMENTS
-    BottomDestination.LIFE -> OperatingTab.LIFE
-    BottomDestination.MEMORY -> OperatingTab.MEMORY
-    BottomDestination.CREATE -> OperatingTab.QUICK_ADD
-    else -> OperatingTab.PULSE
-}
-
 /** HubPalette-aligned trading gate — exact wholesale subtype or trading family (not dealership). */
 fun isTradingWholesaleHub(typeCode: String?, familyCode: String?): Boolean {
     val code = typeCode?.trim()?.uppercase()
@@ -129,13 +119,11 @@ fun OperatingMomentPage(
     tab: OperatingTab,
     refreshToken: Long,
     onCreateMoment: () -> Unit,
+    modifier: Modifier = Modifier,
     onOpenQuickAdd: () -> Unit = {},
     onViewAllAttention: () -> Unit = {},
     companyId: String? = null,
-    onSwitchMoment: () -> Unit = {},
     onQuickAddCode: (String) -> Unit = {},
-    onGenerateStory: () -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     if (momentId.isNullOrBlank()) {
         RetiredOrMissingMoment(momentTitle, onCreateMoment, modifier)
@@ -427,7 +415,7 @@ fun OperatingMomentPage(
                 )
                 return
             }
-            model != null && isRestaurantFood -> {
+            model != null -> { // isRestaurantFood
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.distributionChrome = false
                 OperatingChromeState.retailChrome = false
@@ -525,8 +513,6 @@ fun OperatingMomentPage(
                 ClientMarketingHeroHeader(model, momentTitle, palette)
             isClientMarketing && tab != OperatingTab.QUICK_ADD ->
                 ClientMarketingTabHeader(tab, model, momentTitle)
-            isDistribution && model != null ->
-                DistributionHeroHeader(model, momentTitle, palette, companyId ?: model.companyId)
             !isOwnMarketing && !isClientMarketing -> {
                 Text(
                     familyKicker(model?.familyCode),
@@ -547,7 +533,7 @@ fun OperatingMomentPage(
                 }
                 if (!model?.role.isNullOrBlank()) {
                     Text(
-                        model!!.role!!.replace('_', ' '),
+                        model.role.replace('_', ' '),
                         color = palette.accent,
                         fontSize = 12.sp,
                         fontFamily = PlusJakartaSans,
@@ -556,27 +542,14 @@ fun OperatingMomentPage(
             }
         }
 
-        if (tab != OperatingTab.QUICK_ADD && (isDistribution || isTradingWholesale)) {
-            DistributionQuickActionStrip(palette) { code ->
-                momentId?.let { BusinessMomentFamilyConfig.setPendingQuickAdd(it, code) }
-                onQuickAddCode(code)
-            }
-        }
-
         when (tab) {
             OperatingTab.MOMENTS -> {
-                if (isDistribution) DistributionMomentsHero(model, palette)
                 if (isOwnMarketing) OwnMarketingMomentsStrip(model, palette)
             }
             OperatingTab.LIFE -> {
-                if (isDistribution) {
-                    DistributionLifeHeader(palette)
-                    DistributionPaymentChips(model, palette)
-                }
                 if (isOwnMarketing) OwnMarketingLifeStrip(model, palette)
             }
             OperatingTab.MEMORY -> {
-                if (isDistribution) DistributionMemoryHero(model, palette)
                 if (isOwnMarketing) OwnMarketingMemoryStrip(model, palette)
             }
             else -> Unit
@@ -615,8 +588,6 @@ fun OperatingMomentPage(
                         ClientMarketingHub.presentWidgets(screen, screenWidgets)
                     isOwnMarketing ->
                         OwnMarketingHub.presentWidgets(screen, screenWidgets)
-                    isDistribution ->
-                        DistributionDealershipHub.presentWidgets(screen, screenWidgets)
                     else -> screenWidgets
                 }
                 // Prefer rich Pulse / board tiles when they already cover a widget code.
@@ -684,12 +655,11 @@ fun OperatingMomentPage(
                                 onViewAllAttention = onViewAllAttention,
                                 onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
                                 projection = model,
-                            )
-                        isDistribution ->
-                            DistributionPulseMetricCards(
-                                groups = model?.pulseMetrics.orEmpty(),
-                                palette = palette,
-                                onViewAllAttention = onViewAllAttention,
+                                onEditActivity = { id ->
+                                    val row = model?.activity?.firstOrNull { it.id == id }
+                                        ?: model?.openActivities?.firstOrNull { it.id == id }
+                                    if (row != null) OperatingChromeState.reviseCapture = row
+                                },
                             )
                         else -> PulseFallback(model, palette, onViewAllAttention)
                     }
@@ -746,29 +716,6 @@ fun OperatingMomentPage(
                             momentTitle = momentTitle,
                         )
                     }
-                    isDistribution -> {
-                        DistributionQuickAddHub(
-                            adds = model?.quickAdds.orEmpty(),
-                            palette = palette,
-                            initialCode = pending,
-                            onSubmit = { eventType, title, amount ->
-                                repo.recordOperatingEvent(
-                                    momentId = momentId,
-                                    eventType = eventType,
-                                    title = title,
-                                    amount = amount,
-                                    note = null,
-                                ).fold(
-                                    onSuccess = {
-                                        confirm = "Saved $title"
-                                        OperatingProjectionCache.invalidate(momentId)
-                                        tick += 1
-                                    },
-                                    onFailure = { error = it.message },
-                                )
-                            },
-                        )
-                    }
                     isOwnMarketing && model != null -> {
                         // MKT Own QA-01…10 + Hold / Transfer (real writes), masters, Saved toast.
                         // The pending code opens the native sheet in place — never re-navigates (no loop).
@@ -812,9 +759,6 @@ fun OperatingMomentPage(
             }
         }
 
-        if (tab == OperatingTab.MEMORY && isDistribution) {
-            DistributionGenerateStoryButton(palette, onGenerateStory)
-        }
         if (tab == OperatingTab.MEMORY && isOwnMarketing) {
             // Own Memory → `OperatingStoryConfigSheet` (Own flavor, indigo, noun "campaign").
             OwnGenerateBusinessStoryButton(palette) {
@@ -1218,8 +1162,6 @@ private fun TypedOperatingQuickAddForm(
     }
     var titleText by remember { mutableStateOf("") }
     var amountText by remember { mutableStateOf("") }
-    val scope = rememberCoroutineScope()
-    val selectedAdd = adds.firstOrNull { it.code == selected }
 
     Text("Quick Adds", color = palette.text, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, fontFamily = PlusJakartaSans)
     Text(

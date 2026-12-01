@@ -1295,7 +1295,13 @@ export async function recordOperatingEvent(
       events: existing,
     });
     if (!allocation.ok) {
-      throw new AppError(ErrorCode.VALIDATION_FAILED, allocation.message, 400);
+      const fieldErrors = isMarketingSubtype(prefs.subtype) ? marketingFieldErrors(allocation.message) : null;
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        allocation.message,
+        400,
+        fieldErrors ? { fieldErrors } : undefined
+      );
     }
     if (isMarketingSubtype(prefs.subtype)) {
       const postedType = def.code === 'INVOICE' && body.eventType.toUpperCase() === 'SALE' ? 'INVOICE' : def.code;

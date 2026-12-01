@@ -1461,6 +1461,8 @@ data class OperatingProjectionDto(
     val attention: List<OperatingAttentionDto> = emptyList(),
     val paymentReadiness: List<OperatingPaymentDto> = emptyList(),
     val activity: List<OperatingActivityDto> = emptyList(),
+    /** Marketing open ACTIVITY rows for the whole Moment (not pulse-date-filtered). Prefer for Depend-on / Progress / Spend / Result pickers. */
+    val openActivities: List<OperatingActivityDto> = emptyList(),
     val life: OperatingLifeDto? = null,
     val memory: OperatingMemoryDto? = null,
     val boards: OperatingBoardsDto? = null,

@@ -329,11 +329,9 @@ struct MomentSwitcherView: View {
 
                 if let onInvite {
                     Button(action: onInvite) {
-                        Image("GroupQaUserPlus")
-                            .renderingMode(.template)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 16, height: 16)
+                        // SF Symbol matches gearshape — catalog asset can fail silently.
+                        Image(systemName: "person.badge.plus")
+                            .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(accent)
                             .frame(width: 28, height: 28)
                             .contentShape(Rectangle())

@@ -36,4 +36,11 @@ class GroupJoinLinkTest {
         assertNull(GroupJoinLink.parse(jwt))
         assertNull(GroupJoinLink.parse("https://api.example.com/join?token=$jwt"))
     }
+
+    @Test
+    fun rejectsCompanyInvitePaths() {
+        assertNull(GroupJoinLink.parse("https://momentra.tech/c/abcdhkmn"))
+        assertNull(GroupJoinLink.parse("momentra://c/abcdhkmn"))
+        assertNull(GroupJoinLink.parse("https://momentra.tech/company/abcdhkmn"))
+    }
 }

@@ -317,11 +317,17 @@ fun ClientMarketingPulseGroups(
     onViewAllWidget: ((String) -> Unit)? = null,
     /** Figma AN-P01…AN-P05 cards read rows straight from the projection. */
     projection: OperatingProjectionDto? = null,
+    /** Pulse Activity Edit (MKT-08) — operating event id. */
+    onEditActivity: ((String) -> Unit)? = null,
 ) {
     val cards = ClientMarketingFigmaModel.pulseCards(projection)
-    ClientMktCardList(cards) { widgetId ->
-        if (onViewAllWidget != null) onViewAllWidget(widgetId) else if (widgetId == "P04") onViewAllAttention()
-    }
+    ClientMktCardList(
+        cards = cards,
+        onViewAll = { widgetId ->
+            if (onViewAllWidget != null) onViewAllWidget(widgetId) else if (widgetId == "P04") onViewAllAttention()
+        },
+        onEditActivity = onEditActivity,
+    )
 }
 
 @Composable

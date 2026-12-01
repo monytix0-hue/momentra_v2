@@ -64,7 +64,8 @@ object MarketingClientFormDefaults {
     /** Pulse Edit → prefill capture; keeps stable row id on [MarketingClientFormValues.revisesEventId]. */
     fun fromActivity(row: OperatingActivityDto, model: OperatingProjectionDto?): MarketingClientFormValues {
         val mode = MarketingClientModes.forCode(row.eventType) ?: MarketingClientModes.ACTIVITY
-        val parent = row.parentEventId?.let { id -> model?.activity?.find { it.id == id } }
+        val openActs = model?.openActivities?.ifEmpty { null } ?: model?.activity.orEmpty()
+        val parent = row.parentEventId?.let { id -> openActs.find { it.id == id } }
         val day = row.occurredAt.take(10).ifBlank { LocalDate.now().toString() }
         var v = initial(mode, model).copy(
             mode = mode,
@@ -73,23 +74,41 @@ object MarketingClientFormDefaults {
             channel = row.channelName.orEmpty(),
             revisesEventId = row.id.takeIf { it.isNotBlank() },
             expectedVersion = row.version,
-            parentEventId = row.parentEventId,
-            parentLabel = parent?.title.orEmpty(),
         )
         return when (mode) {
             MarketingClientModes.ACTIVITY -> v.copy(
+                parentEventId = row.parentEventId,
+                parentLabel = parent?.title.orEmpty(),
+                dependsOn = parent?.title.orEmpty(),
                 plannedStart = day,
                 ownerName = row.ownerName.orEmpty(),
                 activityType = row.activityType?.takeIf { it.isNotBlank() }
                     ?: MarketingClientQuickAddCopy.ACTIVITY_TYPES.firstOrNull { it.equals(row.title, ignoreCase = true) }
                     ?: v.activityType,
             )
-            MarketingClientModes.PROGRESS -> v.copy(
-                occurredOn = day,
-                percentComplete = row.quantity.orEmpty(),
-                priorPercent = parent?.quantity,
-            )
+            MarketingClientModes.PROGRESS -> {
+                // Progress parent is the ACTIVITY being progressed — never the dependency chain.
+                if (row.eventType.equals("ACTIVITY", true)) {
+                    v.copy(
+                        parentEventId = row.id,
+                        parentLabel = row.title,
+                        priorPercent = row.quantity,
+                        occurredOn = day,
+                        percentComplete = row.quantity.orEmpty(),
+                    )
+                } else {
+                    v.copy(
+                        parentEventId = row.parentEventId,
+                        parentLabel = parent?.title.orEmpty(),
+                        priorPercent = parent?.quantity,
+                        occurredOn = day,
+                        percentComplete = row.quantity.orEmpty(),
+                    )
+                }
+            }
             MarketingClientModes.SPEND, MarketingClientModes.PAYMENT, MarketingClientModes.COLLECTION -> v.copy(
+                parentEventId = row.parentEventId,
+                parentLabel = parent?.title.orEmpty(),
                 amount = row.amount.orEmpty(),
                 occurredOn = day,
                 vendor = row.counterpartyName.orEmpty(),
@@ -100,13 +119,22 @@ object MarketingClientFormDefaults {
                     ?.second
                     ?: "LEADS"
                 v.copy(
+                    parentEventId = row.parentEventId,
+                    parentLabel = parent?.title.orEmpty(),
                     asOf = day,
                     periodEnd = day,
                     metricRows = listOf(MarketingMetricRow(metricCode = metric, value = row.quantity.orEmpty())),
                 )
             }
-            MarketingClientModes.UPDATE -> v.copy(updateLabel = row.subtitle?.ifBlank { null } ?: v.updateLabel)
-            else -> v
+            MarketingClientModes.UPDATE -> v.copy(
+                parentEventId = row.parentEventId,
+                parentLabel = parent?.title.orEmpty(),
+                updateLabel = row.subtitle?.ifBlank { null } ?: v.updateLabel,
+            )
+            else -> v.copy(
+                parentEventId = row.parentEventId,
+                parentLabel = parent?.title.orEmpty(),
+            )
         }
     }
 }
@@ -338,7 +366,7 @@ private fun ActivityFields(
         "None",
         lov(OperatingLovKind.OPEN_ACTIVITIES),
         theme,
-        emptyText = "No eligible open activity — add or reopen one first.",
+        emptyText = "No eligible open activity in this campaign yet — add one first.",
     ) {
         onChange(v.copy(dependsOn = it.name, parentEventId = it.id, parentLabel = it.name))
     }
@@ -357,7 +385,7 @@ private fun ProgressFields(
     MkChips(MarketingClientQuickAddCopy.PROGRESS_MODES, if (v.reportingMode == "CUMULATIVE") "Cumulative" else "Incremental", theme) {
         onChange(v.copy(reportingMode = it.uppercase()))
     }
-    MkSelect("Activity (M)", v.parentLabel, "Pick an open activity in this Moment", lov(OperatingLovKind.OPEN_ACTIVITIES), theme, err("parentEventId"), emptyText = "No open activity yet — add one first.") {
+    MkSelect("Activity (M)", v.parentLabel, "Pick an open activity in this Moment", lov(OperatingLovKind.OPEN_ACTIVITIES), theme, err("parentEventId"), emptyText = "No eligible open activity in this campaign yet — add one first.") {
         val act = model.activity.find { a -> a.id == it.id }
         onChange(v.copy(parentEventId = it.id, parentLabel = it.name, priorPercent = act?.quantity))
     }
@@ -518,7 +546,15 @@ private fun SettleFields(
     ) { opt ->
         val row = model.paymentReadiness.firstOrNull { it.id == opt.id }
         val remaining = opt.detailAmount
-        val prefill = if (v.settleMode == "Full") remaining.orEmpty() else v.amount
+        val openBd = remaining?.toBigDecimalOrNull()
+        val currentBd = v.amount.toBigDecimalOrNull()
+        // Full always takes remaining. Partial proposes remaining when blank/over-balance (MKT-06).
+        val prefill = when {
+            v.settleMode == "Full" -> remaining.orEmpty()
+            currentBd == null || currentBd <= BigDecimal.ZERO -> remaining.orEmpty()
+            openBd != null && currentBd > openBd -> remaining.orEmpty()
+            else -> v.amount
+        }
         onChange(
             v.copy(
                 parentEventId = opt.id,
@@ -803,15 +839,16 @@ private fun ResultFields(
         lov(OperatingLovKind.OPEN_ACTIVITIES),
         theme,
         err("parentEventId"),
-        emptyText = "No open activity yet — add one first.",
+        emptyText = "No eligible open activity in this campaign yet — add one first.",
     ) {
         onChange(v.copy(parentEventId = it.id.takeIf { id -> id.isNotBlank() }, parentLabel = it.name))
     }
     val metrics = lov(OperatingLovKind.METRIC)
+    MkSection("Metrics · ${MarketingClientQuickAddCopy.COVERAGE_BLANK}", theme)
     v.metricRows.forEachIndexed { i, row ->
         val label = MarketingClientQuickAddCopy.RESULT_METRICS.firstOrNull { it.second == row.metricCode }?.first ?: row.metricCode
         MkRow {
-            MkField("Value (M)", row.value, "128", theme, numeric = true, modifier = Modifier.weight(1f), helper = "Unit: ${label.lowercase()} · ${row.unit}") { value ->
+            MkField("Result value", row.value, "Not measured", theme, numeric = true, modifier = Modifier.weight(1f), helper = "Unit: ${label.lowercase()} · ${row.unit}") { value ->
                 onChange(v.copy(metricRows = v.metricRows.mapIndexed { j, r -> if (j == i) r.copy(value = value) else r }))
             }
             Column(Modifier.weight(1f)) {
@@ -830,17 +867,17 @@ private fun ResultFields(
         val next = MarketingClientQuickAddCopy.RESULT_METRICS.map { it.second }.firstOrNull { it !in used } ?: "LEADS"
         onChange(v.copy(metricRows = v.metricRows + MarketingMetricRow(next)))
     }
-    MkInfoCard("Coverage", MarketingClientQuickAddCopy.COVERAGE_BLANK, theme)
-    MkSelect("Channel (M)", v.channel, "Pick a channel", lov(OperatingLovKind.CHANNEL), theme, err("channel")) { onChange(v.copy(channel = it.name)) }
-    MkRow {
-        Column(Modifier.weight(1f)) { DateField("Period from (M)", v.periodStart, theme, err("period")) { onChange(v.copy(periodStart = it)) } }
-        Column(Modifier.weight(1f)) { DateField("Period to (M)", v.periodEnd, theme, null) { onChange(v.copy(periodEnd = it)) } }
-    }
+    MkSelect("Channel (O)", v.channel, "Pick a channel", lov(OperatingLovKind.CHANNEL), theme, err("channel")) { onChange(v.copy(channel = it.name)) }
+    MkLabel("Measurement basis", theme)
     MkChips(MarketingClientQuickAddCopy.PROGRESS_MODES, if (v.reportingMode == "CUMULATIVE") "Cumulative" else "Incremental", theme) {
         onChange(v.copy(reportingMode = it.uppercase()))
     }
     MkLabel("Source", theme)
     MkChips(MarketingClientQuickAddCopy.RESULT_SOURCES, v.resultSource, theme) { onChange(v.copy(resultSource = it)) }
+    MkRow {
+        Column(Modifier.weight(1f)) { DateField("Period from (M)", v.periodStart, theme, err("period")) { onChange(v.copy(periodStart = it)) } }
+        Column(Modifier.weight(1f)) { DateField("Period to (M)", v.periodEnd, theme, null) { onChange(v.copy(periodEnd = it)) } }
+    }
     DateField("As-of date (M)", v.asOf, theme, err("asOf")) { onChange(v.copy(asOf = it)) }
     if (v.metricRows.any { MarketingClientQuickAddCopy.needsAttribution(it.metricCode) }) {
         MkField("Attribution window (C · sales / ROAS)", v.attributionWindow, "01–20 Nov", theme) { onChange(v.copy(attributionWindow = it)) }

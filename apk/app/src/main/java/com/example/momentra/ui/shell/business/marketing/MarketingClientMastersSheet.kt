@@ -62,19 +62,20 @@ internal fun MarketingClientMastersSheet(
     var refresh by remember { mutableIntStateOf(0) }
     var masters by remember { mutableStateOf<List<OperatingMasterDto>>(emptyList()) }
     var rateCards by remember { mutableStateOf<List<OperatingPriceListDto>>(emptyList()) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var loadError by remember { mutableStateOf<String?>(null) }
+    var saveError by remember { mutableStateOf<String?>(null) }
     var form by remember(tab) { mutableStateOf<MkMasterForm?>(null) }
     var saving by remember { mutableStateOf(false) }
 
     LaunchedEffect(context.companyId, refresh) {
         val companyId = context.companyId ?: return@LaunchedEffect
         repo.listMasters(companyId, momentId = context.momentId).fold(
-            onSuccess = { masters = it; error = null },
-            onFailure = { error = it.message },
+            onSuccess = { masters = it; loadError = null },
+            onFailure = { loadError = it.message ?: "Try again." },
         )
         repo.listPriceLists(companyId, context.momentId).fold(
             onSuccess = { lists -> rateCards = lists.filter { MarketingMasterCopy.isRateCard(it) } },
-            onFailure = { },
+            onFailure = { if (loadError == null) loadError = it.message },
         )
     }
 
@@ -87,11 +88,21 @@ internal fun MarketingClientMastersSheet(
         .filterNot { own && MarketingMasterCopy.isClientParty(it) }
         .sortedBy { it.name.lowercase() }
     val tabTitle: (MarketingMasterCopy.Tab) -> String = { t -> if (own) MarketingMasterCopy.ownTitle(t) else t.title }
+    val listEmpty = when (tab) {
+        MarketingMasterCopy.Tab.Services -> rows.isEmpty() && rateCards.isEmpty()
+        else -> rows.isEmpty()
+    }
+    val primaryCreate: MkMasterForm? = when (tab) {
+        MarketingMasterCopy.Tab.ClientsVendors -> MkMasterForm.Party
+        MarketingMasterCopy.Tab.Services -> if (own) MkMasterForm.RateCard else MkMasterForm.Service
+        MarketingMasterCopy.Tab.ChannelsTeams -> MkMasterForm.ChannelTeam
+        MarketingMasterCopy.Tab.Invite -> null
+    }
 
     fun submit(block: suspend (String) -> Result<*>) {
         val companyId = context.companyId
         if (companyId == null) {
-            error = "Masters need a company. This campaign is not attached to one yet."
+            saveError = "Masters need a company. This campaign is not attached to one yet."
             return
         }
         saving = true
@@ -99,11 +110,11 @@ internal fun MarketingClientMastersSheet(
             block(companyId).fold(
                 onSuccess = {
                     form = null
-                    error = null
+                    saveError = null
                     refresh += 1
                     context.onChanged()
                 },
-                onFailure = { error = it.message ?: "Couldn't save." },
+                onFailure = { saveError = it.message ?: "Couldn't save." },
             )
             saving = false
         }
@@ -120,7 +131,8 @@ internal fun MarketingClientMastersSheet(
         MkChips(MarketingMasterCopy.Tab.entries.map(tabTitle), tabTitle(tab), theme) { t ->
             tab = MarketingMasterCopy.Tab.entries.first { tabTitle(it) == t }
         }
-        error?.let { MkInfoCard("Couldn't save", it, theme, MkUi.Danger) }
+        loadError?.let { MkInfoCard("Couldn't load", it, theme, MkUi.Danger) }
+        saveError?.let { MkInfoCard("Couldn't save", it, theme, MkUi.Danger) }
 
         when {
             tab == MarketingMasterCopy.Tab.Invite -> BusinessInviteQr(
@@ -145,7 +157,7 @@ internal fun MarketingClientMastersSheet(
                 ),
                 noun = "campaign",
                 roles = BusinessInviteRoles,
-                onError = { error = it },
+                onError = { saveError = it },
             )
             own && form == MkMasterForm.Party -> OwnPartyForm(theme, saving, onCancel = { form = null }) { name, gst, gstin, payload ->
                 submit { companyId ->
@@ -239,8 +251,8 @@ internal fun MarketingClientMastersSheet(
                     MarketingMasterCopy.Tab.ChannelsTeams -> MkCta("+ Add channel or team member", theme) { form = MkMasterForm.ChannelTeam }
                     else -> Unit
                 }
-                if (rows.isEmpty()) {
-                    Text("Nothing saved yet.", color = theme.body, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+                if (listEmpty && primaryCreate != null) {
+                    MkLink("Nothing yet — add now.", theme) { form = primaryCreate }
                 }
                 rows.forEach { m -> MasterLine(m, theme, own) }
                 if (tab == MarketingMasterCopy.Tab.Services && rateCards.isNotEmpty()) {

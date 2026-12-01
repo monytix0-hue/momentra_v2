@@ -43,6 +43,8 @@ struct TradingMastersSheetHost: View {
     @State private var preferred = false
     @State private var leadName = ""
     @State private var printer = ""
+    /// Branch / warehouse GSTIN (Locations details) — column on operating_master.
+    @State private var gstin = ""
     @State private var skuCategory = ""
     @State private var pack = ""
     @State private var masterStatus = "ACTIVE"
@@ -1266,6 +1268,7 @@ struct TradingMastersSheetHost: View {
             ?? "REGISTERED"
         leadName = DistributionMasterExtras.string(extras, "leadName")
         printer = DistributionMasterExtras.string(extras, "printer")
+        gstin = (master.gstin ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         skuCategory = master.category?.nilIfBlank ?? DistributionMasterExtras.string(extras, "category")
         pack = DistributionMasterExtras.string(extras, "pack")
         masterStatus = (master.status ?? "").uppercased() == "INACTIVE" ? "INACTIVE" : "ACTIVE"
@@ -1329,6 +1332,7 @@ struct TradingMastersSheetHost: View {
         preferred = false
         leadName = ""
         printer = ""
+        gstin = ""
         skuCategory = ""
         pack = ""
         masterStatus = "ACTIVE"
@@ -1462,6 +1466,7 @@ struct TradingMastersSheetHost: View {
                     if tab == .principals { body.gstRegistration = gstRegistration }
                     body.payload = distributionPayload(existing: existing)
                 }
+                if tab == .locations { body.gstin = gstin.nilIfBlank }
                 if manufacturingCatalogue {
                     body.payload = manufacturingPayload(base: body.payload, existing: existing)
                 }
@@ -1503,6 +1508,7 @@ struct TradingMastersSheetHost: View {
                     // EVENT promote carries no table payload; start from the form extras only.
                     body.payload = distributionPayload(existing: nil)
                 }
+                if tab == .locations { body.gstin = gstin.nilIfBlank }
                 if manufacturingCatalogue {
                     let merged = manufacturingPayload(base: body.payload, existing: nil)
                     body.payload = merged.isEmpty ? nil : merged
@@ -1671,6 +1677,10 @@ struct TradingMastersSheetHost: View {
                     )
                 )
             case .locations:
+                masterField("GSTIN (optional)", text: Binding(
+                    get: { gstin },
+                    set: { gstin = $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() }
+                ))
                 masterField("Warehouse in-charge / route lead (optional)", text: $leadName)
                 masterField("Invoice printer (optional)", text: $printer)
             case .catalogue:
@@ -1732,6 +1742,10 @@ struct TradingMastersSheetHost: View {
                     )
                 )
             case .locations:
+                masterField("GSTIN (optional)", text: Binding(
+                    get: { gstin },
+                    set: { gstin = $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() }
+                ))
                 chipRow(
                     "Challan printer",
                     options: TradingMasterExtras.challanPrinters.map { ($0, $0) },

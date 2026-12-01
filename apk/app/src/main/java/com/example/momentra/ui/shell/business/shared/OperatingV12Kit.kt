@@ -449,18 +449,55 @@ object OperatingV12Money {
 
     fun amount(raw: String?, currency: String?): String = grouped(raw, currency)
 
+    /**
+     * Board tiles: currency only for money. Count / qty / duration / ratio stay plain
+     * (Life Sales count, channels/buyers, Moments on-hand UOMs must never show ₹).
+     */
     fun tile(metric: OperatingBoardMetricDto, currency: String?): String {
-        val isCount = metric.unit.equals("count", ignoreCase = true)
-        val text = if (isCount) {
-            val raw = metric.value?.trim().orEmpty()
-            if (raw.isEmpty()) "—"
-            else parse(raw, currency)?.let { indianGroupedNumber(abs(it)) } ?: raw
-        } else {
-            grouped(metric.value, currency)
+        val unitRaw = metric.unit?.trim().orEmpty()
+        val unitLower = unitRaw.lowercase()
+        val keyLower = metric.key.trim().lowercase()
+        val isCountUnit = unitLower == "count"
+        val isMoney = isMoneyTile(key = keyLower, unit = unitLower)
+        val text = when {
+            isMoney -> grouped(metric.value, currency)
+            else -> plainGrouped(metric.value, currency)
         }
-        val unit = metric.unit?.takeIf { it.isNotBlank() && !isCount }
-        return if (unit == null) text else "$text $unit"
+        if (isCountUnit || unitRaw.isEmpty() || isMoney) return text
+        return "$text $unitRaw"
     }
+
+    private fun plainGrouped(raw: String?, currency: String?): String {
+        val value = raw?.trim().orEmpty()
+        if (value.isEmpty()) return "—"
+        return parse(value, currency)?.let { indianGroupedNumber(abs(it)) } ?: value
+    }
+
+    internal fun isMoneyTile(key: String, unit: String): Boolean {
+        if (unit == "count") return false
+        if (key in COUNT_OR_QTY_KEYS) return false
+        if (unit.isEmpty()) return true
+        if (unit in CURRENCY_UNITS) return true
+        if (unit in NON_CURRENCY_UNITS) return false
+        // Unknown non-empty unit (stock UOM, days, …) → quantity, not money.
+        return false
+    }
+
+    private val COUNT_OR_QTY_KEYS = setOf(
+        "onhand", "skus", "buyers", "suppliers", "channels", "people",
+        "stockmoves", "issues", "updates", "openorders", "intransit", "low",
+        "records", "today", "months", "purchases",
+    )
+
+    private val CURRENCY_UNITS = setOf(
+        "inr", "usd", "eur", "gbp", "aed", "sgd", "money", "currency", "₹",
+    )
+
+    private val NON_CURRENCY_UNITS = setOf(
+        "qty", "pct", "%", "ratio", "days", "day",
+        "pc", "pcs", "pair", "set", "pack", "box", "carton", "dozen",
+        "kg", "g", "tonne", "l", "ml", "m", "cm", "foot", "sq ft", "sq m",
+    )
 }
 
 object OperatingV12Date {

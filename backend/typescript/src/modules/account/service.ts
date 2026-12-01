@@ -10,11 +10,31 @@ export const patchMeSchema = z
     displayName: z.string().trim().min(1).max(120).optional(),
     timezone: z.string().trim().min(1).max(64).optional(),
     locale: z.string().trim().min(2).max(32).optional(),
+    // Optional, self-reported demographic / geographical data (V106).
+    // birthYear is validated against a sane 1900..current-year window here; the DB CHECK
+    // is the backstop. Pass null to clear. locationText is a free-form label (no coordinates).
+    // locationConsentGranted mirrors the on-device toggle so withdrawal is honoured cross-device.
+    birthYear: z
+      .number()
+      .int()
+      .min(1900)
+      .max(new Date().getUTCFullYear())
+      .nullable()
+      .optional(),
+    locationText: z.string().trim().min(1).max(160).nullable().optional(),
+    locationConsentGranted: z.boolean().optional(),
   })
   .strict()
-  .refine((b) => b.displayName !== undefined || b.timezone !== undefined || b.locale !== undefined, {
-    message: 'At least one field required',
-  });
+  .refine(
+    (b) =>
+      b.displayName !== undefined ||
+      b.timezone !== undefined ||
+      b.locale !== undefined ||
+      b.birthYear !== undefined ||
+      b.locationText !== undefined ||
+      b.locationConsentGranted !== undefined,
+    { message: 'At least one field required' },
+  );
 
 export type PatchMeInput = z.infer<typeof patchMeSchema>;
 
@@ -40,27 +60,62 @@ export async function patchMe(
   client: PoolClient,
   ctx: RequestContext,
   body: PatchMeInput,
-): Promise<{ userId: string; displayName: string | null; timezone: string; locale: string | null }> {
+): Promise<{
+  userId: string;
+  displayName: string | null;
+  timezone: string;
+  locale: string | null;
+  birthYear: number | null;
+  locationText: string | null;
+  locationConsentGranted: boolean;
+}> {
   await assertGovernanceAllowed(client, ctx, {
     actionCode: 'PROFILE_UPDATE',
     resourceType: 'USER',
     ownerUserId: ctx.userId,
   });
 
+  // Build SET clause and params together so placeholder count always matches param count.
+  // displayName/timezone/locale use COALESCE (omit = preserve). birthYear/locationText use
+  // explicit set-or-clear: `undefined` omits the column entirely; `null` clears it.
+  // locationConsentGranted is a plain boolean (omit = preserve).
+  const params: unknown[] = [ctx.userId];
+  let paramIdx = 2; // $1 is user_id
+  const setClauses: string[] = [
+    `display_name = COALESCE($${paramIdx++}, display_name)`,
+    `timezone = COALESCE($${paramIdx++}, timezone)`,
+    `locale = COALESCE($${paramIdx++}, locale)`,
+  ];
+  params.push(body.displayName ?? null, body.timezone ?? null, body.locale ?? null);
+
+  if (body.birthYear !== undefined) {
+    setClauses.push(`birth_year = $${paramIdx++}::int`);
+    params.push(body.birthYear);
+  }
+  if (body.locationText !== undefined) {
+    setClauses.push(`location_text = $${paramIdx++}::text`);
+    params.push(body.locationText);
+  }
+  if (body.locationConsentGranted !== undefined) {
+    setClauses.push(`location_consent_granted = $${paramIdx++}::boolean`);
+    params.push(body.locationConsentGranted);
+  }
+
+  setClauses.push('updated_at = now()', 'version = version + 1');
+
   const updated = await client.query<{
     display_name: string | null;
     timezone: string;
     locale: string | null;
+    birth_year: number | null;
+    location_text: string | null;
+    location_consent_granted: boolean;
   }>(
     `UPDATE core.user_profile SET
-       display_name = COALESCE($2, display_name),
-       timezone = COALESCE($3, timezone),
-       locale = COALESCE($4, locale),
-       updated_at = now(),
-       version = version + 1
+       ${setClauses.join(',\n       ')}
      WHERE user_id = $1 AND status = 'ACTIVE'
-     RETURNING display_name, timezone, locale`,
-    [ctx.userId, body.displayName ?? null, body.timezone ?? null, body.locale ?? null],
+     RETURNING display_name, timezone, locale, birth_year, location_text, location_consent_granted`,
+    params,
   );
   if (!updated.rowCount) {
     throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Profile not found or not active.', 404);
@@ -77,6 +132,9 @@ export async function patchMe(
       displayName: body.displayName ?? undefined,
       timezone: body.timezone ?? undefined,
       locale: body.locale ?? undefined,
+      birthYear: body.birthYear ?? undefined,
+      locationText: body.locationText ?? undefined,
+      locationConsentGranted: body.locationConsentGranted ?? undefined,
     },
   });
   await insertAudit(client, ctx, 'PROFILE_UPDATE', 'USER', ctx.userId, domainEventId, {
@@ -87,6 +145,9 @@ export async function patchMe(
     displayName: row.display_name,
     timezone: row.timezone,
     locale: row.locale,
+    birthYear: row.birth_year,
+    locationText: row.location_text,
+    locationConsentGranted: row.location_consent_granted,
   };
 }
 
@@ -388,6 +449,9 @@ export async function eraseMe(
        status = 'DELETED',
        display_name = NULL,
        email = $2,
+       birth_year = NULL,
+       location_text = NULL,
+       location_consent_granted = false,
        push_notifications_enabled = false,
        updated_at = now(),
        version = version + 1
@@ -589,6 +653,9 @@ export async function exportMe(
     timezone: string | null;
     locale: string | null;
     status: string;
+    birthYear: number | null;
+    locationText: string | null;
+    locationConsentGranted: boolean;
   };
   devices: Array<{
     deviceId: string;
@@ -614,8 +681,11 @@ export async function exportMe(
     timezone: string | null;
     locale: string | null;
     status: string;
+    birth_year: number | null;
+    location_text: string | null;
+    location_consent_granted: boolean;
   }>(
-    `SELECT email, display_name, timezone, locale, status
+    `SELECT email, display_name, timezone, locale, status, birth_year, location_text, location_consent_granted
      FROM core.user_profile WHERE user_id = $1`,
     [ctx.userId],
   );
@@ -647,6 +717,9 @@ export async function exportMe(
       timezone: p.timezone,
       locale: p.locale,
       status: p.status,
+      birthYear: p.birth_year,
+      locationText: p.location_text,
+      locationConsentGranted: p.location_consent_granted,
     },
     devices: devices.rows.map((d) => ({
       deviceId: d.device_id,

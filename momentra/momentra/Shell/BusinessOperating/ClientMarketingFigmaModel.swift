@@ -25,6 +25,8 @@ struct ClientMktRow: Equatable {
     var trailingTone: ClientMktTone = .text
     var chip: String? = nil
     var tone: ClientMktTone = .accent
+    /// Operating event id for Pulse Activity Edit (MKT-08).
+    var activityId: String? = nil
 }
 
 struct ClientMktRing: Equatable {
@@ -278,7 +280,8 @@ enum ClientMarketingFigmaModel {
             case "FINANCE": card = financeCard(p, group: group)
             default: card = activityCard(p, group: group, today: today)
             }
-            return card.isEmpty ? nil : card
+            // Keep empty shells so Figma AN-P0x / board cards stay visible.
+            return card
         }
     }
 
@@ -429,7 +432,8 @@ enum ClientMarketingFigmaModel {
                 title: row.title,
                 subtitle: clean(row.subtitle) ?? join([row.channelName ?? row.counterpartyName, dayMonth(row.occurredAt)]),
                 chip: chip,
-                tone: barTone(chip)
+                tone: barTone(chip),
+                activityId: row.eventType.uppercased() == "ACTIVITY" ? row.id : nil
             )
         }
         return card
@@ -502,7 +506,8 @@ enum ClientMarketingFigmaModel {
             )
             card.stats = boardStats(p, section: section, today: today)
             card.rows = (section.rows ?? []).prefix(rowLimit).map { boardRow($0, currency: p.currency) }
-            return card.isEmpty ? nil : card
+            // Keep empty shells so Figma AN-P0x / board cards stay visible.
+            return card
         }
     }
 
@@ -607,19 +612,37 @@ enum ClientMarketingFigmaModel {
             if finance, let ap = money(p.finance?.payable, currency: p.currency) { s.kpis.append(.init(label: "AP open", value: ap)) }
             return s
         case .life:
+            // Figma Life strip: Open · Done · Money in motion.
             var s = ClientMktSummary(label: "TODAY", title: "\(name) · today")
             if let day = longDay(today) { s.chips.append(.init(label: "Today · \(day)")) }
             if let status { s.chips.append(.init(label: status, dot: true)) }
-            if let life = p.life { s.kpis.append(.init(label: "Open", value: "\(life.openCommitments)")) }
-            let todayCount = (p.activity ?? []).filter { $0.occurredAt.prefix(10) == today }.count
-            if p.activity != nil { s.kpis.append(.init(label: "Today", value: "\(todayCount)")) }
+            let acts = p.activity ?? []
+            let open = acts.filter {
+                let st = ($0.status ?? $0.badge ?? "").uppercased()
+                return st.isEmpty || st == "OPEN" || st == "IN_PROGRESS" || st == "PLANNED" || st == "BLOCKED"
+            }.count
+            let done = acts.filter {
+                let st = ($0.status ?? $0.badge ?? "").uppercased()
+                return st == "DONE" || st == "SETTLED" || st == "COMPLETE" || st == "COMPLETED"
+            }.count
+            s.kpis.append(.init(label: "Open", value: "\(open)"))
+            s.kpis.append(.init(label: "Done", value: "\(done)"))
+            if finance, let cost = money(p.finance?.eligibleCost ?? p.finance?.cashPaid, currency: p.currency) {
+                s.kpis.append(.init(label: "Money in motion", value: cost))
+            }
             return s
         case .memory:
+            // Figma Memory strip: Leads (or target) · vs last period · Budget.
             var s = ClientMktSummary(label: "MEMORY · THIS CAMPAIGN", title: "\(name) · memory")
             if let chip = join([monthYear(p.startDate), campaignName(p, momentTitle: momentTitle)]) {
                 s.chips.append(.init(label: chip))
             }
             if let pair = targetPair(p) { s.kpis.append(.init(label: targetMetricLabel(p), value: pair)) }
+            if let pace = p.marketing?.pacing, !pace.isEmpty {
+                s.kpis.append(.init(label: "vs last period", value: pace))
+            } else if let achievement = p.marketing?.orderAchievement ?? p.marketing?.salesAchievement, !achievement.isEmpty {
+                s.kpis.append(.init(label: "vs last period", value: achievement))
+            }
             if let b = p.budget, b.configured == true, let amount = money(b.amount, currency: p.currency) {
                 s.kpis.append(.init(label: "Budget", value: amount))
             }

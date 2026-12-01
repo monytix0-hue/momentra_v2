@@ -34,6 +34,9 @@ export interface MeBootstrap {
   timezone: string;
   locale: string | null;
   status: string;
+  birthYear: number | null;
+  locationText: string | null;
+  locationConsentGranted: boolean;
   roles: string[];
   permissions: string[];
   capabilities: string[];
@@ -204,9 +207,12 @@ export async function getMeBootstrap(_client: PoolClient | null, ctx: RequestCon
               timezone: string;
               locale: string | null;
               status: string;
+              birth_year: number | null;
+              location_text: string | null;
+              location_consent_granted: boolean;
               push_notifications_enabled: boolean;
             }>(
-              `SELECT email, display_name, timezone, locale, status, push_notifications_enabled
+              `SELECT email, display_name, timezone, locale, status, birth_year, location_text, location_consent_granted, push_notifications_enabled
              FROM core.user_profile WHERE user_id = $1`,
               [ctx.userId]
             )
@@ -237,6 +243,9 @@ export async function getMeBootstrap(_client: PoolClient | null, ctx: RequestCon
       timezone: string;
       locale: string | null;
       status: string;
+      birth_year: number | null;
+      location_text: string | null;
+      location_consent_granted: boolean;
       push_notifications_enabled: boolean;
     }>;
   };
@@ -256,9 +265,12 @@ export async function getMeBootstrap(_client: PoolClient | null, ctx: RequestCon
       timezone: string;
       locale: string | null;
       status: string;
+      birth_year: number | null;
+      location_text: string | null;
+      location_consent_granted: boolean;
       push_notifications_enabled: boolean;
     }>(
-      `SELECT email, display_name, timezone, locale, status, push_notifications_enabled
+      `SELECT email, display_name, timezone, locale, status, birth_year, location_text, location_consent_granted, push_notifications_enabled
        FROM core.user_profile WHERE user_id = $1`,
       [ctx.userId]
     );
@@ -288,6 +300,9 @@ export async function getMeBootstrap(_client: PoolClient | null, ctx: RequestCon
     timezone: p?.timezone ?? 'UTC',
     locale: p?.locale ?? null,
     status: p?.status ?? 'ACTIVE',
+    birthYear: p?.birth_year ?? null,
+    locationText: p?.location_text ?? null,
+    locationConsentGranted: p?.location_consent_granted ?? false,
     roles: ctx.roles.length ? ctx.roles : ['USER'],
     permissions: ctx.permissions,
     capabilities: mergedCapabilities,

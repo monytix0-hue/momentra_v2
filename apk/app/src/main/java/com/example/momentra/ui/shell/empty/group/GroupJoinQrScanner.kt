@@ -54,6 +54,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.momentra.data.local.AppPreferences
+import com.example.momentra.data.local.PendingCompanyJoinInvite
+import com.example.momentra.ui.shell.business.shared.CompanyJoinLink
 import com.example.momentra.ui.shell.components.MomentraFullscreenDialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -94,9 +97,17 @@ fun GroupJoinQrScanner(
     val accepted = remember { AtomicBoolean(false) }
 
     fun acceptRaw(raw: String): Boolean {
-        val code = GroupJoinLink.parse(raw) ?: return false
+        // Prefer company `/c/` so business invite QRs never redeem as group.
+        val companyCode = CompanyJoinLink.parse(raw)
+        val groupCode = if (companyCode == null) GroupJoinLink.parse(raw) else null
+        val code = companyCode ?: groupCode ?: return false
         if (accepted.compareAndSet(false, true)) {
-            onCode(code)
+            if (companyCode != null) {
+                onCompanyCode?.invoke(companyCode)
+                    ?: PendingCompanyJoinInvite.offer(AppPreferences(context), companyCode)
+            } else {
+                onCode(code)
+            }
             return true
         }
         return false

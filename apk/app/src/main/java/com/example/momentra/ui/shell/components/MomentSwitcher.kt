@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -36,14 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.momentra.R
 import com.example.momentra.ui.shell.maestro.MaestroIds
 import com.example.momentra.ui.shell.tour.TourTargetId
 import com.example.momentra.ui.shell.tour.tourTarget
@@ -161,7 +160,7 @@ fun MomentSwitcher(
             ) {
                 if (onInvite != null) {
                     Icon(
-                        painterResource(R.drawable.ic_group_qa_userplus),
+                        Icons.Outlined.PersonAdd,
                         contentDescription = "Invite people",
                         tint = accent.copy(alpha = if (canOpenSettings) 1f else 0.4f),
                         modifier = Modifier

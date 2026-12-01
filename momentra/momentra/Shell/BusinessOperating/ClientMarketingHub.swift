@@ -262,6 +262,8 @@ struct ClientMarketingPulseGroups: View {
     var onViewAllWidget: ((String) -> Void)? = nil
     /// Figma AN-P01…AN-P05 cards read rows straight from the projection.
     var projection: OperatingProjectionPayload? = nil
+    /// Pulse Activity Edit (MKT-08) — operating event id.
+    var onEditActivity: ((String) -> Void)? = nil
 
     private var cards: [ClientMktCard] { ClientMarketingFigmaModel.pulseCards(projection) }
 
@@ -270,7 +272,7 @@ struct ClientMarketingPulseGroups: View {
     }
 
     var body: some View {
-        ClientMktCardList(cards: cards, onViewAll: { openViewAll($0) })
+        ClientMktCardList(cards: cards, onViewAll: { openViewAll($0) }, onEditActivity: onEditActivity)
     }
 }
 

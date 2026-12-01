@@ -709,13 +709,14 @@ func recordMarketingClientDraft(momentId: String, draft d: MarketingEventDraft) 
         channelName: d.channelName,
         counterpartyName: d.counterpartyName,
         paymentStatus: d.paymentStatus,
+        paymentState: d.paymentState,
         occurredAt: d.occurredAt,
         parentEventId: d.parentEventId,
         quantity: d.quantity,
         unit: d.unit,
+        revisesEventId: d.revisesEventId,
         dueAt: d.dueAt,
         contract: d.contract,
-        paymentState: d.paymentState,
         lineItems: d.lines?.map { ($0.itemName, $0.quantity, $0.unit, $0.unitPrice, $0.masterId, $0.taxMode, $0.gstRate) },
         reportingMode: d.reportingMode,
         metricCode: d.metricCode,
@@ -731,7 +732,6 @@ func recordMarketingClientDraft(momentId: String, draft d: MarketingEventDraft) 
         periodStart: d.periodStart,
         periodEnd: d.periodEnd,
         evidenceUrl: d.evidenceUrl,
-        revisesEventId: d.revisesEventId,
         expectedVersion: d.expectedVersion
     )
 }

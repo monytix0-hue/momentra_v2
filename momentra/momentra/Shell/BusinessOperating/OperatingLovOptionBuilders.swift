@@ -368,11 +368,17 @@ func buildMarketingClientLovOptions(kind: String, projection: OperatingProjectio
     let k = kind.uppercased()
     let masters = projection?.masters ?? []
     let activity = projection?.activity ?? []
+    /// Prefer server `openActivities` (whole Moment); fall back to pulse `activity` for older APIs.
+    let openActivitySource: [OperatingActivityPayload] = {
+        if let dedicated = projection?.openActivities, !dedicated.isEmpty { return dedicated }
+        return activity
+    }()
     func mastersOf(_ kinds: Set<String>) -> [OperatingMasterPayload] {
         masters.filter { kinds.contains($0.kind.uppercased()) }
     }
+    /// Align with server `activityClosed` — do not treat CLOSED as terminal for marketing pickers.
     func closed(_ status: String?) -> Bool {
-        ["DONE", "COMPLETED", "CANCELLED", "CLOSED"].contains((status ?? "").uppercased())
+        ["DONE", "COMPLETED", "CANCELLED"].contains((status ?? "").uppercased())
     }
     func joined(_ parts: [String?]) -> String? {
         let s = parts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: " · ")
@@ -406,7 +412,7 @@ func buildMarketingClientLovOptions(kind: String, projection: OperatingProjectio
             return o
         }
     case OperatingLovKind.openActivities:
-        rows = activity.filter { $0.eventType.uppercased() == "ACTIVITY" && !closed($0.status) }.map {
+        rows = openActivitySource.filter { $0.eventType.uppercased() == "ACTIVITY" && !closed($0.status) }.map {
             let typeLabel = $0.activityType?
                 .replacingOccurrences(of: "_", with: " ")
                 .lowercased()

@@ -375,28 +375,44 @@ struct MarketingCaptureForm: View {
         let mode = MarketingClientModes.forCode(code) ?? MarketingClientModes.forCode(row.eventType) ?? MarketingClientModes.activity
         var v = seed(code: mode, projection: projection)
         let day = String(row.occurredAt.prefix(10))
-        let parent = projection?.activity?.first { $0.id == row.parentEventId }
+        let openActs = (projection?.openActivities?.isEmpty == false ? projection?.openActivities : nil) ?? projection?.activity ?? []
+        let parent = openActs.first { $0.id == row.parentEventId }
         v.title = row.title
         v.note = row.note ?? ""
         v.channel = row.channelName ?? v.channel
         v.revisesEventId = row.id
         v.expectedVersion = row.version
-        v.parentEventId = row.parentEventId
-        v.parentLabel = parent?.title ?? ""
         switch mode {
         case MarketingClientModes.activity:
+            // Depend-on uses parentEventId of the ACTIVITY itself.
+            v.parentEventId = row.parentEventId
+            v.parentLabel = parent?.title ?? ""
+            v.dependsOn = parent?.title ?? ""
             v.plannedStart = day
             v.ownerName = row.ownerName ?? ""
             if let t = row.activityType, !t.isEmpty { v.activityType = t }
         case MarketingClientModes.progress:
+            // Progress parent is the ACTIVITY being progressed — never the dependency chain.
+            if row.eventType.uppercased() == "ACTIVITY" {
+                v.parentEventId = row.id
+                v.parentLabel = row.title
+                v.priorPercent = row.quantity
+            } else {
+                v.parentEventId = row.parentEventId
+                v.parentLabel = parent?.title ?? ""
+                v.priorPercent = parent?.quantity
+            }
             v.occurredOn = day
             v.percentComplete = row.quantity ?? ""
-            v.priorPercent = parent?.quantity
         case MarketingClientModes.spend, MarketingClientModes.payment, MarketingClientModes.collection:
+            v.parentEventId = row.parentEventId
+            v.parentLabel = parent?.title ?? ""
             v.amount = row.amount ?? ""
             v.occurredOn = day
             v.vendor = row.counterpartyName ?? ""
         case MarketingClientModes.result:
+            v.parentEventId = row.parentEventId
+            v.parentLabel = parent?.title ?? ""
             v.asOf = day
             v.periodEnd = day
             let metric = MarketingClientQuickAddCopy.resultHeadlineMetrics.first { code in
@@ -404,7 +420,8 @@ struct MarketingCaptureForm: View {
             } ?? "LEADS"
             v.metricRows = [MarketingMetricRow(metricCode: metric, value: row.quantity ?? "")]
         default:
-            break
+            v.parentEventId = row.parentEventId
+            v.parentLabel = parent?.title ?? ""
         }
         return v
     }
@@ -667,6 +684,10 @@ struct MarketingCaptureForm: View {
             lovTarget = .client
         }
         MkChips(options: MarketingClientQuickAddCopy.invoiceKinds, selected: values.invoiceKind) { values.invoiceKind = $0 }
+        // MKT-05: GST rate sits immediately above Exclusive / Inclusive.
+        Text("GST rate")
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(MkUi.theme.body)
         MkChips(options: ["18%", "12%", "5%", "0%"], selected: values.gstRate.isEmpty ? "18%" : "\(values.gstRate)%") { picked in
             values.gstRate = picked.replacingOccurrences(of: "%", with: "")
         }
@@ -822,10 +843,6 @@ struct MarketingCaptureForm: View {
             placeholder: "Optional",
             error: errors["parentEventId"]
         ) { lovTarget = .parent }
-        MkChips(
-            options: MarketingClientQuickAddCopy.progressModes,
-            selected: values.reportingMode.capitalized
-        ) { values.reportingMode = $0.uppercased() }
         MkSectionLabel(text: "Metrics · \(MarketingClientQuickAddCopy.coverageBlank)")
         ForEach($values.metricRows) { $row in
             HStack(spacing: 8) {
@@ -861,6 +878,13 @@ struct MarketingCaptureForm: View {
         .font(.system(size: 13, weight: .semibold)).foregroundStyle(MkUi.theme.accentSoft)
         MkErrorText(text: errors["metricRows"])
         MkSelectRow(label: "Channel", value: values.channel, placeholder: "Pick a channel", error: errors["channel"]) { lovTarget = .channel }
+        Text("Measurement basis")
+            .font(.system(size: 12, weight: .medium))
+            .foregroundStyle(MkUi.theme.body)
+        MkChips(
+            options: MarketingClientQuickAddCopy.progressModes,
+            selected: values.reportingMode.capitalized
+        ) { values.reportingMode = $0.uppercased() }
         MkChips(options: MarketingClientQuickAddCopy.resultSources, selected: values.resultSource) { values.resultSource = $0 }
         MkDateField(label: "Period start", day: $values.periodStart, error: errors["period"])
         MkDateField(label: "Period end", day: $values.periodEnd)
@@ -992,7 +1016,13 @@ struct MarketingCaptureForm: View {
                 if mode == MarketingClientModes.progress { values.priorPercent = act.quantity }
                 if mode == MarketingClientModes.spend, values.channel.isEmpty { values.channel = act.channelName ?? "" }
             }
-            if values.settleMode == "Full", let open = o.detailAmount { values.amount = MarketingMoney.clean(open) ?? values.amount }
+            if let open = o.detailAmount.flatMap({ MarketingMoney.clean($0) }) {
+                let openDec = MarketingMoney.decimal(open) ?? 0
+                let current = MarketingMoney.decimal(values.amount) ?? 0
+                if values.settleMode == "Full" || current <= 0 || current > openDec {
+                    values.amount = open
+                }
+            }
         case .vendor: values.vendor = o.name
         case .client: values.client = o.name
         case .channel: values.channel = o.name

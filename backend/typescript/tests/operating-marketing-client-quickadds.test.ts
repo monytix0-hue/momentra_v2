@@ -322,6 +322,64 @@ describe('MKT-01…03A allocation + marketing parent links', () => {
       false
     );
   });
+
+  it('maps link rejection to parentEventId fieldErrors (MKT-02/03A)', () => {
+    const msg = 'That record cannot be linked here.';
+    assert.deepEqual(marketingFieldErrors(msg), { parentEventId: msg });
+  });
+
+  it('allows UPDATE Hold linked to an ACTIVITY (optional parent)', () => {
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'UPDATE',
+        parent: asOperatingRow(CREATIVE),
+        siblings: [],
+        amount: null,
+        quantity: null,
+        events: [CREATIVE].map(asOperatingRow),
+      }).ok,
+      true
+    );
+  });
+});
+
+describe('MKT-06 invoice remaining after collection', () => {
+  it('collection against invoice leaves outstanding balance for next settle', () => {
+    const invoice = row(
+      'inv-bal',
+      'INVOICE',
+      { amount: '600000', paymentStatus: 'PENDING', counterpartyName: 'Northstar' },
+      { invoiceNumber: 'INV-0100', invoiceDate: '2026-11-01' }
+    );
+    const collected = row(
+      'col-1',
+      'COLLECTION',
+      { amount: '500000', paymentStatus: 'NONE', parentEventId: 'inv-bal', counterpartyName: 'Northstar' },
+      { tdsAmount: '' }
+    );
+    const open = validateMarketingWrite(
+      write({
+        eventType: 'COLLECTION',
+        parentEventId: 'inv-bal',
+        amount: '100000',
+        counterpartyName: 'Northstar',
+      }),
+      [invoice, collected]
+    );
+    assert.equal(open.ok, true, open.ok ? '' : (open as { message: string }).message);
+    const over = failed(
+      validateMarketingWrite(
+        write({
+          eventType: 'COLLECTION',
+          parentEventId: 'inv-bal',
+          amount: '100001',
+          counterpartyName: 'Northstar',
+        }),
+        [invoice, collected]
+      )
+    );
+    assert.match(over, /more than the amount still open/i);
+  });
 });
 
 describe('QA-01 Activity / QA-02 Progress', () => {

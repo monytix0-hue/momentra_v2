@@ -214,7 +214,11 @@ private fun ClientMktRowText(row: ClientMktRow, style: ClientMktCardStyle, modif
 }
 
 @Composable
-private fun ClientMktRowView(row: ClientMktRow, style: ClientMktCardStyle) {
+private fun ClientMktRowView(
+    row: ClientMktRow,
+    style: ClientMktCardStyle,
+    onEditActivity: ((String) -> Unit)? = null,
+) {
     val pulse = style == ClientMktCardStyle.PULSE
     val shape = RoundedCornerShape(if (pulse) 12.dp else 10.dp)
     val bar = ClientMktPalette.tone(row.tone)
@@ -244,6 +248,17 @@ private fun ClientMktRowView(row: ClientMktRow, style: ClientMktCardStyle) {
         }
         row.trailing?.let { MktText(it, 13, ClientMktPalette.tone(row.trailingTone), FontWeight.Bold) }
         row.chip?.let { ClientMktSeverityChip(it, row.tone, style) }
+        val activityId = row.activityId
+        if (activityId != null && onEditActivity != null) {
+            Text(
+                "Edit",
+                color = ClientMktPalette.accent,
+                fontFamily = PlusJakartaSans,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.clickable { onEditActivity(activityId) },
+            )
+        }
     }
 }
 
@@ -333,7 +348,11 @@ private fun ClientMktRingHero(ring: ClientMktRing) {
 // region Card
 
 @Composable
-fun ClientMktCardView(card: ClientMktCard, onViewAll: ((String) -> Unit)? = null) {
+fun ClientMktCardView(
+    card: ClientMktCard,
+    onViewAll: ((String) -> Unit)? = null,
+    onEditActivity: ((String) -> Unit)? = null,
+) {
     val shape = RoundedCornerShape(20.dp)
     val viewAll = card.viewAllWidget
         ?.takeIf { onViewAll != null && ClientMarketingHub.hasViewAll(it) }
@@ -354,7 +373,7 @@ fun ClientMktCardView(card: ClientMktCard, onViewAll: ((String) -> Unit)? = null
         if (card.rows.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(if (card.flatRows) 0.dp else 8.dp)) {
                 card.rows.forEach { row ->
-                    if (card.flatRows) ClientMktFlatRow(row) else ClientMktRowView(row, card.style)
+                    if (card.flatRows) ClientMktFlatRow(row) else ClientMktRowView(row, card.style, onEditActivity)
                 }
             }
         }
@@ -363,9 +382,13 @@ fun ClientMktCardView(card: ClientMktCard, onViewAll: ((String) -> Unit)? = null
 }
 
 @Composable
-fun ClientMktCardList(cards: List<ClientMktCard>, onViewAll: ((String) -> Unit)? = null) {
+fun ClientMktCardList(
+    cards: List<ClientMktCard>,
+    onViewAll: ((String) -> Unit)? = null,
+    onEditActivity: ((String) -> Unit)? = null,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        cards.forEach { ClientMktCardView(it, onViewAll) }
+        cards.forEach { ClientMktCardView(it, onViewAll, onEditActivity) }
     }
 }
 

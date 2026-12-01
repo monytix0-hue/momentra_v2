@@ -197,6 +197,7 @@ struct ClientMktRowText: View {
 struct ClientMktRowView: View {
     let row: ClientMktRow
     let style: ClientMktCardStyle
+    var onEditActivity: ((String) -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 10) {
@@ -218,6 +219,13 @@ struct ClientMktRowView: View {
             }
             if let chip = row.chip {
                 ClientMktSeverityChip(label: chip, tone: row.tone, style: style)
+            }
+            if let activityId = row.activityId, let onEditActivity {
+                Button("Edit") { onEditActivity(activityId) }
+                    .font(v12Font(12, weight: .semibold))
+                    .foregroundStyle(ClientMktPalette.accent)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Edit \(row.title)")
             }
         }
         .padding(.leading, style == .pulse ? 14 : 12)
@@ -333,6 +341,7 @@ struct ClientMktRingDial: View {
 struct ClientMktCardView: View {
     let card: ClientMktCard
     var onViewAll: ((String) -> Void)? = nil
+    var onEditActivity: ((String) -> Void)? = nil
 
     private var viewAllAction: (() -> Void)? {
         guard let id = card.viewAllWidget, let onViewAll, ClientMarketingHub.hasViewAll(id) else { return nil }
@@ -344,7 +353,7 @@ struct ClientMktCardView: View {
             ClientMktCardHeader(card: card, onViewAll: viewAllAction)
             if let ring = card.ring { ClientMktRingHero(ring: ring) }
             if !card.stats.isEmpty { ClientMktStatsRow(stats: card.stats, style: card.style) }
-            ClientMktCardRows(card: card)
+            ClientMktCardRows(card: card, onEditActivity: onEditActivity)
             if let why = card.why { ClientMktWhy(text: why) }
         }
         .padding(16)
@@ -362,6 +371,7 @@ struct ClientMktCardView: View {
 
 struct ClientMktCardRows: View {
     let card: ClientMktCard
+    var onEditActivity: ((String) -> Void)? = nil
 
     var body: some View {
         if !card.rows.isEmpty {
@@ -370,7 +380,7 @@ struct ClientMktCardRows: View {
                     if card.flatRows {
                         ClientMktFlatRow(row: row)
                     } else {
-                        ClientMktRowView(row: row, style: card.style)
+                        ClientMktRowView(row: row, style: card.style, onEditActivity: onEditActivity)
                     }
                 }
             }
@@ -381,11 +391,12 @@ struct ClientMktCardRows: View {
 struct ClientMktCardList: View {
     let cards: [ClientMktCard]
     var onViewAll: ((String) -> Void)? = nil
+    var onEditActivity: ((String) -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             ForEach(cards) { card in
-                ClientMktCardView(card: card, onViewAll: onViewAll)
+                ClientMktCardView(card: card, onViewAll: onViewAll, onEditActivity: onEditActivity)
             }
         }
     }

@@ -1,7 +1,10 @@
 package com.example.momentra.ui.account
 
+import android.Manifest
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,6 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -46,6 +50,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.ConsentPurposeDto
@@ -119,6 +124,25 @@ fun AccountHubSheet(
     var deletingAccount by remember { mutableStateOf(false) }
     var hubSection by remember { mutableStateOf("home") }
     val appPrefs = remember { AppPreferences(context) }
+
+    // User data collection
+    var userBirthYear by remember { mutableStateOf(appPrefs.getUserBirthYear().orEmpty()) }
+    var locationPermissionGranted by remember { mutableStateOf(appPrefs.isLocationConsentGranted()) }
+    var showLocationRationale by remember { mutableStateOf(false) }
+
+    // Location permission launcher
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        locationPermissionGranted = granted
+        appPrefs.setLocationConsentGranted(granted)
+        if (!granted) {
+            showLocationRationale = true
+            statusMsg = "Location permission denied. You can enable it in Settings."
+        } else {
+            statusMsg = "Location access enabled for nearby branch finder"
+        }
+    }
 
     LaunchedEffect(Unit) {
         DeviceRegistrar.register(context)
@@ -612,6 +636,118 @@ fun AccountHubSheet(
 
             "privacy" -> {
                 SubSectionScaffold(title = "Privacy & Consent", onBack = { hubSection = "home" }) {
+                    // Your Information section
+                    Text("Your Information", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                    Text(
+                        "Profile data helps us personalize your experience and deliver financial insights.",
+                        fontSize = 14.sp,
+                        color = TextSecondary,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+
+                    // Age/Birth Year
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(CardSurface.copy(alpha = 0.3f))
+                            .padding(12.dp)
+                    ) {
+                        Text("Age verification (optional)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                        Text(
+                            "Used for personalized recommendations. Enter your birth year (e.g., 1990). We verify you're 18+ in our consent flow.",
+                            fontSize = 11.sp,
+                            color = TextSecondary,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            OutlinedTextField(
+                                value = userBirthYear,
+                                onValueChange = { input ->
+                                    // Only allow 4 digits
+                                    if (input.isEmpty() || input.length <= 4 && input.all { it.isDigit() }) {
+                                        userBirthYear = input
+                                        appPrefs.setUserBirthYear(input.takeIf { it.length == 4 })
+                                    }
+                                },
+                                label = { Text("Birth year", color = TextSecondary) },
+                                modifier = Modifier.weight(1f),
+                                singleLine = true,
+                                maxLines = 1,
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = BrandPurple,
+                                    unfocusedBorderColor = CardBorder,
+                                    focusedTextColor = TextPrimary,
+                                    unfocusedTextColor = TextPrimary,
+                                ),
+                                keyboardOptions = KeyboardOptions(
+                                    keyboardType = KeyboardType.Number
+                                )
+                            )
+                            Text(
+                                text = "Example: ${if (userBirthYear.length == 4) userBirthYear else "1990"}",
+                                fontSize = 12.sp,
+                                color = TextSecondary
+                            )
+                        }
+                    }
+
+                    // Location
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(CardSurface.copy(alpha = 0.3f))
+                            .padding(12.dp)
+                    ) {
+                        Text("Location access (optional)", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+                        Text(
+                            "Help us find nearby branches and provide location-based financial insights.",
+                            fontSize = 11.sp,
+                            color = TextSecondary,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column {
+                                Text("Allow location access", color = TextPrimary)
+                                Text(
+                                    "When in use",
+                                    fontSize = 11.sp,
+                                    color = TextSecondary
+                                )
+                            }
+                            Switch(
+                                checked = locationPermissionGranted,
+                                onCheckedChange = { granted ->
+                                    if (granted) {
+                                        // Request location permission
+                                        locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+                                    } else {
+                                        // User disabled location access
+                                        locationPermissionGranted = false
+                                        appPrefs.setLocationConsentGranted(false)
+                                        statusMsg = "Location access disabled"
+                                    }
+                                },
+                                colors = SwitchDefaults.colors(checkedThumbColor = Color.White, checkedTrackColor = BrandPurple),
+                                enabled = true
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    // Consent toggles
                     consents.forEach { c ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
