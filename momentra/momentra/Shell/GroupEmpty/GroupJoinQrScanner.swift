@@ -95,9 +95,13 @@ struct GroupJoinQrScanner: View {
 
     private func acceptRaw(_ raw: String) {
         guard !accepted else { return }
-        if let company = CompanyJoinLink.parse(raw), let onCompanyCode {
+        if let company = CompanyJoinLink.parse(raw) {
             accepted = true
-            onCompanyCode(company)
+            if let onCompanyCode {
+                onCompanyCode(company)
+            } else {
+                JoinCompanyInviteStore.shared.offer(company)
+            }
             return
         }
         guard let code = GroupJoinLink.parse(raw) else {

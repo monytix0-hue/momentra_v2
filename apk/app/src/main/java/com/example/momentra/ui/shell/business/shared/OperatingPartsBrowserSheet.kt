@@ -19,6 +19,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.OperatingMasterDto
 import com.example.momentra.data.api.OperatingProjectionDto
+import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.theme.PlusJakartaSans
 
 /**
@@ -158,8 +160,19 @@ fun OperatingPartsBrowserSheet(
     }
     var query by remember { mutableStateOf("") }
     var selectedCat by remember(categories) { mutableStateOf(categories.first()) }
+    var tableMasters by remember { mutableStateOf<List<OperatingMasterDto>>(emptyList()) }
+    val companyId = model.companyId
+    val momentId = OperatingChromeState.momentId
+    val repo = remember { BusinessSliceRepository() }
+    LaunchedEffect(companyId, momentId, kind) {
+        if (companyId.isNullOrBlank()) return@LaunchedEffect
+        repo.listMasters(companyId, momentId = momentId).fold(
+            onSuccess = { tableMasters = it },
+            onFailure = { },
+        )
+    }
 
-    val items = remember(model, kind) { browserItemsFromProjection(model, kind) }
+    val items = remember(model, kind, tableMasters) { browserItemsFromProjection(model, kind, tableMasters) }
     val filtered = items.filter { item ->
         val q = query.trim()
         val matchesQuery = q.isEmpty() ||
@@ -428,9 +441,24 @@ private fun BrowserRow(
     }
 }
 
+internal fun unionOperatingMasters(
+    table: List<OperatingMasterDto>,
+    projection: List<OperatingMasterDto>?,
+): List<OperatingMasterDto> {
+    val seen = mutableSetOf<String>()
+    val rows = mutableListOf<OperatingMasterDto>()
+    for (master in table + projection.orEmpty()) {
+        val nameKey = master.name.trim().lowercase()
+        val key = if (master.id.isBlank()) "${master.kind.uppercase()}|$nameKey" else master.id
+        if (seen.add(key)) rows += master
+    }
+    return rows
+}
+
 internal fun browserItemsFromProjection(
     model: OperatingProjectionDto,
     kind: OperatingBrowserKind,
+    tableMasters: List<OperatingMasterDto> = emptyList(),
 ): List<OperatingBrowserItem> {
     when (kind) {
         OperatingBrowserKind.OpenOrders -> {
@@ -439,6 +467,7 @@ internal fun browserItemsFromProjection(
                 if (row.status.equals("COMPLETED", true) || row.status.equals("CANCELLED", true)) {
                     return@mapNotNull null
                 }
+                if (!openOrderMatchesPicker(row.orderSide, OperatingLovKind.OPEN_ORDERS)) return@mapNotNull null
                 val side = if (row.orderSide == "PURCHASE") "Supplier" else "Customer"
                 val meta = listOfNotNull(
                     side,
@@ -461,7 +490,7 @@ internal fun browserItemsFromProjection(
             }
         }
         OperatingBrowserKind.Batch -> {
-            return model.masters.orEmpty()
+            return unionOperatingMasters(tableMasters, model.masters)
                 .filter { it.kind.equals("BATCH", true) }
                 .map { master ->
                     val code = master.code?.takeIf { it.isNotBlank() }
@@ -485,7 +514,7 @@ internal fun browserItemsFromProjection(
         }
         else -> Unit
     }
-    val masters = model.masters.orEmpty()
+    val masters = unionOperatingMasters(tableMasters, model.masters)
     val kinds = when (kind) {
         OperatingBrowserKind.Parts -> setOf("SKU", "PRODUCT", "BATCH", "PART", "BOM")
         OperatingBrowserKind.Materials -> setOf("SKU", "PRODUCT", "BATCH", "MATERIAL", "RAW")

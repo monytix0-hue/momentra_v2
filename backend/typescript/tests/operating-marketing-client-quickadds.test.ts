@@ -28,11 +28,15 @@ import {
   normalizeMarketingPaymentState,
   parseMarketingFacts,
   rollMarketingLedger,
+  priceMarketingClientInvoice,
+  prepareMarketingSpend,
   validateMarketingWrite,
   type MarketingClientContract,
   type MarketingEvent,
   type MarketingWrite,
 } from '../src/modules/business/operating-marketing';
+import type { GstPostingContext } from '../src/modules/business/operating-gst';
+import { validateOperatingAllocation, type OperatingEventRow } from '../src/modules/business/operating-catalog';
 import { widgetSourceInScope } from '../src/modules/business/operating-widget-service';
 import { storySalesLabel } from '../src/modules/story/profiles';
 import { composeTradingStoryPages } from '../src/modules/story/trading-story-v3';
@@ -90,6 +94,49 @@ function failed(result: ReturnType<typeof validateMarketingWrite>): string {
 
 function field(message: string): string | undefined {
   return Object.keys(marketingFieldErrors(message) ?? {})[0];
+}
+
+function asOperatingRow(row: MarketingEvent): OperatingEventRow {
+  return {
+    operatingEventId: row.operatingEventId,
+    eventType: row.eventType,
+    title: row.title,
+    note: null,
+    amount: row.amount,
+    currencyCode: null,
+    counterpartyName: row.counterpartyName ?? null,
+    channelName: row.channelName ?? null,
+    paymentRelevance: 'NONE',
+    paymentStatus: row.paymentStatus,
+    approvalStatus: row.approvalStatus,
+    submittedByUserId: 'u',
+    decidedByUserId: null,
+    occurredAt: row.occurredAt,
+    parentEventId: row.parentEventId ?? null,
+    quantity: row.quantity ?? null,
+    marketing: row.marketing ?? null,
+    activityStatus: row.activityStatus ?? row.marketing?.activityStatus ?? null,
+  };
+}
+
+function validateMarketingOperatingWrite(
+  input: MarketingWrite,
+  existing: MarketingEvent[],
+  opts?: { operatingEventId?: string | null }
+): { ok: true } | { ok: false; message: string } {
+  const parent = input.parentEventId ? existing.find((row) => row.operatingEventId === input.parentEventId) ?? null : null;
+  const events = existing.map(asOperatingRow);
+  const allocation = validateOperatingAllocation({
+    eventType: input.eventType,
+    parent: parent ? asOperatingRow(parent) : null,
+    siblings: parent ? events.filter((item) => item.parentEventId === parent.operatingEventId) : [],
+    amount: input.amount,
+    quantity: input.quantity,
+    operatingEventId: opts?.operatingEventId ?? null,
+    events,
+  });
+  if (!allocation.ok) return allocation;
+  return validateMarketingWrite(input, existing);
 }
 
 const BASE = { eventType: 'SPEND', title: 'x' };
@@ -176,6 +223,165 @@ describe('schema: QA-01…QA-10 contract fields parse', () => {
   });
 });
 
+describe('MKT-01…03A allocation + marketing parent links', () => {
+  const CREATIVE = row('act-creative', 'ACTIVITY', {}, { activityType: 'CREATIVE', ownerName: 'Asha' });
+  const PUBLISH = row('act-publish', 'ACTIVITY', {}, { activityType: 'PUBLISH' });
+
+  it('allows ACTIVITY depend-on, PROGRESS, and SPEND against an open ACTIVITY parent', () => {
+    const existing = [CREATIVE];
+    const parent = asOperatingRow(CREATIVE);
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'ACTIVITY',
+        parent,
+        siblings: [],
+        amount: null,
+        quantity: null,
+        events: existing.map(asOperatingRow),
+      }).ok,
+      true
+    );
+    assert.equal(
+      validateMarketingOperatingWrite(
+        write({ eventType: 'PROGRESS', parentEventId: 'act-creative', quantity: '40', unit: '%', activityStatus: 'IN_PROGRESS' }),
+        existing
+      ).ok,
+      true
+    );
+    assert.equal(
+      validateMarketingOperatingWrite(
+        write({ eventType: 'SPEND', parentEventId: 'act-creative', amount: '12000' }),
+        existing
+      ).ok,
+      true
+    );
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'SPEND',
+        parent,
+        siblings: [],
+        amount: '12000',
+        quantity: null,
+        events: existing.map(asOperatingRow),
+      }).ok,
+      true
+    );
+    assert.equal(
+      validateMarketingOperatingWrite(
+        write({
+          eventType: 'ACTIVITY',
+          parentEventId: 'act-creative',
+          contract: { activityType: 'CREATIVE' },
+        }),
+        existing
+      ).ok,
+      true
+    );
+  });
+
+  it('rejects self-link, ORDER parent, and closed parent activity', () => {
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'ACTIVITY',
+        parent: asOperatingRow(PUBLISH),
+        siblings: [],
+        amount: null,
+        quantity: null,
+        operatingEventId: 'act-publish',
+        events: [PUBLISH].map(asOperatingRow),
+      }).ok,
+      false
+    );
+    const orderParent: OperatingEventRow = {
+      ...asOperatingRow(CREATIVE),
+      operatingEventId: 'ord-1',
+      eventType: 'ORDER',
+      amount: '5000',
+    };
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'PROGRESS',
+        parent: orderParent,
+        siblings: [],
+        amount: null,
+        quantity: '10',
+        events: [orderParent],
+      }).ok,
+      false
+    );
+    const done = row('act-done', 'ACTIVITY', { marketing: parseMarketingFacts({ activityStatus: 'DONE' }, null) });
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'PROGRESS',
+        parent: asOperatingRow(done),
+        siblings: [],
+        amount: null,
+        quantity: '5',
+        events: [done].map(asOperatingRow),
+      }).ok,
+      false
+    );
+  });
+
+  it('maps link rejection to parentEventId fieldErrors (MKT-02/03A)', () => {
+    const msg = 'That record cannot be linked here.';
+    assert.deepEqual(marketingFieldErrors(msg), { parentEventId: msg });
+  });
+
+  it('allows UPDATE Hold linked to an ACTIVITY (optional parent)', () => {
+    assert.equal(
+      validateOperatingAllocation({
+        eventType: 'UPDATE',
+        parent: asOperatingRow(CREATIVE),
+        siblings: [],
+        amount: null,
+        quantity: null,
+        events: [CREATIVE].map(asOperatingRow),
+      }).ok,
+      true
+    );
+  });
+});
+
+describe('MKT-06 invoice remaining after collection', () => {
+  it('collection against invoice leaves outstanding balance for next settle', () => {
+    const invoice = row(
+      'inv-bal',
+      'INVOICE',
+      { amount: '600000', paymentStatus: 'PENDING', counterpartyName: 'Northstar' },
+      { invoiceNumber: 'INV-0100', invoiceDate: '2026-11-01' }
+    );
+    const collected = row(
+      'col-1',
+      'COLLECTION',
+      { amount: '500000', paymentStatus: 'NONE', parentEventId: 'inv-bal', counterpartyName: 'Northstar' },
+      { tdsAmount: '' }
+    );
+    const open = validateMarketingWrite(
+      write({
+        eventType: 'COLLECTION',
+        parentEventId: 'inv-bal',
+        amount: '100000',
+        counterpartyName: 'Northstar',
+      }),
+      [invoice, collected]
+    );
+    assert.equal(open.ok, true, open.ok ? '' : (open as { message: string }).message);
+    const over = failed(
+      validateMarketingWrite(
+        write({
+          eventType: 'COLLECTION',
+          parentEventId: 'inv-bal',
+          amount: '100001',
+          counterpartyName: 'Northstar',
+        }),
+        [invoice, collected]
+      )
+    );
+    assert.match(over, /more than the amount still open/i);
+  });
+});
+
 describe('QA-01 Activity / QA-02 Progress', () => {
   const ACTIVITY = row('act-1', 'ACTIVITY', {}, { proofRequired: true, ownerName: 'Asha', activityType: 'CREATIVE' });
   it('Done needs proof when the activity requires it', () => {
@@ -214,6 +420,104 @@ describe('QA-03 Spend / QA-04 Payment', () => {
     assert.equal(field(failed(validateMarketingWrite(write({ eventType: 'PAYMENT', parentEventId: 'sp-1', amount: '50000' }), [SPEND]))), 'amount');
     assert.equal(field(failed(validateMarketingWrite(write({ eventType: 'PAYMENT', parentEventId: 'sp-x', amount: '50' }), [SPEND]))), 'parentEventId');
     ok(validateMarketingWrite(write({ eventType: 'PAYMENT', parentEventId: 'sp-1', amount: '40000' }), [SPEND]));
+  });
+});
+
+describe('MKT-03D/E part-paid spend settlement', () => {
+  it('03D part paid 100k / 40k posts one linked payment and leaves AP open', () => {
+    const result = prepareMarketingSpend({
+      eventType: 'SPEND',
+      amount: '100000',
+      paymentState: 'PART_PAID',
+      receivedAmount: '40000',
+      dueAt: '2026-12-01',
+    });
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    assert.equal(result.value.amount, '100000.0000');
+    assert.equal(result.value.paymentStatus, 'PENDING');
+    assert.equal(result.value.paymentState, 'PART_PAID');
+    assert.equal(result.value.receivedAmount, '40000.0000');
+    assert.deepEqual(result.value.settleChild, { type: 'PAYMENT', amount: '40000.0000' });
+  });
+  it('03E rejects invalid part paid bounds', () => {
+    for (const received of ['0', '100000', '150000']) {
+      const bad = prepareMarketingSpend({
+        eventType: 'SPEND',
+        amount: '100000',
+        paymentState: 'PART_PAID',
+        receivedAmount: received,
+        dueAt: '2026-12-01',
+      });
+      assert.equal(bad.ok, false, `expected reject for received ${received}`);
+      if (!bad.ok) assert.equal(field(bad.message), 'receivedAmount');
+    }
+    const unpaid = prepareMarketingSpend({
+      eventType: 'SPEND',
+      amount: '50000',
+      paymentState: 'PAY_LATER',
+      receivedAmount: '0',
+      dueAt: '2026-12-01',
+    });
+    assert.equal(unpaid.ok, true);
+    if (unpaid.ok) assert.equal(unpaid.value.settleChild, null);
+    const paid = prepareMarketingSpend({
+      eventType: 'SPEND',
+      amount: '50000',
+      paymentState: 'PAID',
+      receivedAmount: '50000',
+    });
+    assert.equal(paid.ok, true);
+    if (paid.ok) {
+      assert.equal(paid.value.paymentStatus, 'PAID');
+      assert.equal(paid.value.settleChild, null);
+    }
+  });
+});
+
+describe('MKT-05A client invoice GST', () => {
+  const gst: GstPostingContext = {
+    enabled: true,
+    businessState: 'Maharashtra',
+    businessStateCode: '27',
+    saleIncludesGst: false,
+    purchaseIncludesGst: false,
+    registration: 'REGULAR',
+  };
+
+  it('05A exclusive 100k @18% → AR 118k with frozen tax snapshot', () => {
+    const contract = { taxMode: 'EXCLUSIVE' as const, gstRate: '18', taxJurisdiction: 'INTRA' as const, placeOfSupply: 'Maharashtra' };
+    const priced = priceMarketingClientInvoice({
+      subtype: CLIENT,
+      gst,
+      title: 'Agency fees',
+      amount: '100000',
+      lines: null,
+      contract,
+      partyState: 'Maharashtra',
+    });
+    assert.equal(priced.ok, true);
+    if (!priced.ok) return;
+    assert.equal(priced.amount, '118000.0000');
+    assert.equal(priced.contract.taxStatus, 'CALCULATED');
+    assert.equal(priced.contract.gstRate, '18');
+    assert.equal(priced.contract.gst?.invoiceTotal, '118000.0000');
+    assert.equal(priced.contract.gst?.taxableAmount, '100000.0000');
+  });
+});
+
+describe('MKT-06 collection remaining / over-allocation', () => {
+  const INVOICE_AR = row('inv-ar', 'INVOICE', {
+    amount: '118000',
+    paymentStatus: 'PENDING',
+    counterpartyName: 'Northstar',
+  });
+  it('collection within remaining succeeds; over-allocation fails', () => {
+    ok(validateMarketingWrite(write({ eventType: 'COLLECTION', parentEventId: 'inv-ar', amount: '60000' }), [INVOICE_AR]));
+    const partial = row('col-p', 'COLLECTION', { amount: '50000', parentEventId: 'inv-ar' });
+    ok(validateMarketingWrite(write({ eventType: 'COLLECTION', parentEventId: 'inv-ar', amount: '68000' }), [INVOICE_AR, partial]));
+    const msg = failed(validateMarketingWrite(write({ eventType: 'COLLECTION', parentEventId: 'inv-ar', amount: '69000' }), [INVOICE_AR, partial]));
+    assert.equal(field(msg), 'amount');
   });
 });
 
@@ -413,10 +717,50 @@ describe('QA-10 Result: multi-metric rows with locked units', () => {
       )
     );
     assert.equal(field(dup), 'metricRows');
-    assert.equal(
-      field(failed(validateMarketingWrite(write({ eventType: 'RESULT', contract: { metricRows: [{ metricCode: 'LEADS', value: '', unit: 'count' }] } }), []))),
-      'metricRows'
+    const blankOnly = failed(
+      validateMarketingWrite(write({ eventType: 'RESULT', contract: { metricRows: [{ metricCode: 'LEADS', value: '', unit: 'count' }] } }), [])
     );
+    assert.equal(field(blankOnly), 'metricRows');
+    assert.match(blankOnly, /Blank = not measured/);
+  });
+});
+
+describe('MKT-07 Result optional ACTIVITY parent (Client)', () => {
+  const ACT = row('act-open', 'ACTIVITY');
+  const DONE = row('act-done', 'ACTIVITY', { marketing: parseMarketingFacts({ activityStatus: 'DONE' }, null) });
+
+  it('allows RESULT with no parent and explicit zero metric', () => {
+    ok(validateMarketingWrite(write({ eventType: 'RESULT', quantity: '5', metricCode: 'LEADS' }), []));
+    ok(
+      validateMarketingWrite(
+        write({
+          eventType: 'RESULT',
+          contract: {
+            metricRows: [
+              { metricCode: 'LEADS', value: '', unit: 'count' },
+              { metricCode: 'CTR', value: '0', unit: '%' },
+            ],
+          },
+        }),
+        []
+      )
+    );
+  });
+
+  it('accepts optional open ACTIVITY parent via allocation + marketing', () => {
+    ok(
+      validateMarketingOperatingWrite(
+        write({ eventType: 'RESULT', parentEventId: 'act-open', quantity: '10', metricCode: 'LEADS' }),
+        [ACT]
+      )
+    );
+    const closed = failed(
+      validateMarketingOperatingWrite(
+        write({ eventType: 'RESULT', parentEventId: 'act-done', quantity: '10', metricCode: 'LEADS' }),
+        [DONE]
+      )
+    );
+    assert.equal(field(closed), 'parentEventId');
   });
 });
 

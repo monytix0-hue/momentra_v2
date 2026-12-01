@@ -549,13 +549,24 @@ struct OperatingMomentHubView: View {
         }
     }
 
+    /// Client uses the Figma indigo story CTA (5:30454); Own keeps its fuchsia → amber button.
+    @ViewBuilder
+    private var memoryStoryButton: some View {
+        if isClient {
+            ClientMarketingStoryButton(action: { storyConfigOpen = true })
+        } else {
+            OwnGenerateBusinessStoryButton(palette: palette, action: { storyConfigOpen = true })
+        }
+    }
+
     @ViewBuilder
     private var hubFooterSection: some View {
         if let sources, !usesOperatingV12Hub {
             sourceSection(sources)
         }
 
-        if tab != .quickAdd && !usesOperatingV12Hub {
+        // Client Figma frames end at the last card — Quick adds lives in the bottom bar.
+        if tab != .quickAdd && !usesOperatingV12Hub && !isClient {
             Button("Quick Adds", action: onOpenQuickAdd).foregroundStyle(palette.accent)
         }
     }
@@ -573,10 +584,7 @@ struct OperatingMomentHubView: View {
         .background(palette.bg)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if tab == .memory && (isOwn || isClient) {
-                OwnGenerateBusinessStoryButton(
-                    palette: palette,
-                    action: (isClient || isOwn) ? { storyConfigOpen = true } : onGenerateStory
-                )
+                memoryStoryButton
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .background(palette.bg.opacity(0.95))
@@ -853,6 +861,13 @@ struct OperatingMomentHubView: View {
     }
 
     private func captureModeForActivity(_ row: OperatingActivityPayload) -> String {
+        if isClient || isOwn {
+            if let mode = MarketingClientModes.forCode(row.eventType) { return mode }
+            switch row.eventType.uppercased() {
+            case "VENDOR_COST": return MarketingClientModes.spend
+            default: return row.eventType.uppercased()
+            }
+        }
         switch row.eventType.uppercased() {
         case "SPEND": return "SPEND"
         case "PAYMENT": return "PAYMENT"
@@ -1059,7 +1074,14 @@ struct OperatingMomentHubView: View {
                     groups: projection?.pulseMetrics ?? [],
                     palette: palette,
                     onViewAllAttention: onViewAllAttention,
-                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
+                    onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) },
+                    projection: projection,
+                    onEditActivity: { id in
+                        if let row = projection?.activity?.first(where: { $0.id == id })
+                            ?? projection?.openActivities?.first(where: { $0.id == id }) {
+                            handleActivityEdit(row)
+                        }
+                    }
                 )
             } else if isDistribution {
                 ForEach(projection?.pulseMetrics ?? []) { group in
@@ -1102,7 +1124,10 @@ struct OperatingMomentHubView: View {
             ClientMarketingBoardSections(
                 sections: sections,
                 heading: ClientMarketingHub.tabHeading(tab),
-                palette: palette
+                palette: palette,
+                tab: tab,
+                projection: projection,
+                onViewAllWidget: { clientViewAll = ClientViewAllRequest(widgetId: $0) }
             )
         } else {
             let sections: [OperatingBoardSectionPayload] = {
@@ -1410,7 +1435,8 @@ struct OperatingMomentHubView: View {
                 },
                 onOpenUtility: { code in
                     captureCode = code.uppercased()
-                }
+                },
+                momentTitle: momentTitle
             )
         } else if isOwn {
             OwnMarketingQuickAddHub(

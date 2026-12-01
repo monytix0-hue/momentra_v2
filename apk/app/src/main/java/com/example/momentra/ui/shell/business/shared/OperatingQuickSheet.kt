@@ -3627,7 +3627,7 @@ private fun MastersCapture(
                                 form.masterId = master.id
                                 form.itemName = master.name
                                 master.unit?.takeIf { it.isNotBlank() }?.let { form.unit = it }
-                                form.applyProductMasterPrefill(master, mode)
+                                form.applyProductMasterPrefill(master, "SALE") // Mode doesn't matter much for plain masters capture, defaulting to SALE
                             }
                         }
                         .padding(10.dp),

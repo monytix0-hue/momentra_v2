@@ -72,10 +72,12 @@ class TradingCaptureValidationTest {
 
     @Test
     fun referenceFieldShowsForUpiAndChequeOnTrading() {
+        // Reference is method-driven (UPI/Cheque), not distribution-gated.
         assertTrue(opsQaShowsReference(distribution = false, methodLabel = "UPI"))
         assertTrue(opsQaShowsReference(distribution = false, methodLabel = "Cheque"))
         assertFalse(opsQaShowsReference(distribution = false, methodLabel = "Cash"))
         assertFalse(opsQaShowsReference(distribution = false, methodLabel = null))
-        assertTrue(opsQaShowsReference(distribution = true, methodLabel = "Cash"))
+        assertFalse(opsQaShowsReference(distribution = true, methodLabel = "Cash"))
+        assertTrue(opsQaShowsReference(distribution = true, methodLabel = "UPI"))
     }
 }

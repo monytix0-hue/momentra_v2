@@ -612,7 +612,7 @@ struct RestaurantCaptureForm: View {
         var postNote = RestaurantCapture.blankToNil(note)
         var contract = OperatingContractInput()
         var resolvedTitle = title
-        var revise = revisesEventId
+        let revise = revisesEventId
 
         switch mode {
         case "SALE":

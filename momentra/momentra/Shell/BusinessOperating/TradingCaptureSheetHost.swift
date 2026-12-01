@@ -282,6 +282,8 @@ struct TradingCaptureSheetHost: View {
                 onSaveFailed: failed,
                 onValidationFailed: { qaRef.showValidation() },
                 onClose: { onDismiss() },
+                revisesEventId: revisesEventId,
+                seedActivity: seedActivity,
                 variant: variant
             )
         }

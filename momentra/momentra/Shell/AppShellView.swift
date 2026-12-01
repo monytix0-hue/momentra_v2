@@ -16,6 +16,7 @@ struct AppShellView: View {
     @State private var groupBudgetSheetPresented = false
     @State private var groupParticipantsSheetPresented = false
     @State private var groupInviteSheetPresented = false
+    @State private var businessInviteSheetPresented = false
     @State private var groupMomentDirectoryOpen = false
     @State private var businessMomentDirectoryOpen = false
     @State private var businessGap: BusinessGapPage?
@@ -470,6 +471,17 @@ struct AppShellView: View {
                 )
             }
         }
+        .sheet(isPresented: $businessInviteSheetPresented) {
+            if let momentId = model.selectedMomentId {
+                BusinessShellInviteSheet(
+                    momentId: momentId,
+                    title: model.selectedMomentTitle ?? "Business",
+                    companyIdHint: model.moments.first(where: { $0.momentId == momentId })?.companyId
+                        ?? model.selectedCompany?.companyId,
+                    isPresented: $businessInviteSheetPresented
+                )
+            }
+        }
         .sheet(item: $groupCollabKind) { kind in
             if let momentId = model.selectedMomentId {
                 GroupCollabSheet(
@@ -504,6 +516,25 @@ struct AppShellView: View {
                     } else {
                         joinFeedbackMessage = "Joined group"
                     }
+                }
+            )
+        }
+        .sheet(item: $pendingCompanyJoin) { pending in
+            CompanyJoinConfirmSheet(
+                code: pending.code,
+                onClose: { pendingCompanyJoin = nil },
+                onJoin: {
+                    let code = pending.code
+                    let ok = await model.redeemCompanyInviteCode(code, using: createModel)
+                    if !ok {
+                        throw NSError(
+                            domain: "Momentra",
+                            code: 404,
+                            userInfo: [NSLocalizedDescriptionKey: "Invite not found or no longer valid."]
+                        )
+                    }
+                    pendingCompanyJoin = nil
+                    joinFeedbackMessage = "Joined business"
                 }
             )
         }
@@ -1077,7 +1108,16 @@ struct AppShellView: View {
                             guard model.selectedMomentId != nil else { return }
                             showManageMoment = true
                         },
-                        onInvite: model.selectedContext == .group ? { groupInviteSheetPresented = true } : nil,
+                        onInvite: {
+                            switch model.selectedContext {
+                            case .group:
+                                groupInviteSheetPresented = true
+                            case .business:
+                                businessInviteSheetPresented = true
+                            default:
+                                break
+                            }
+                        },
                         useDirectorySelector: model.selectedContext == .group || model.selectedContext == .business,
                         onOpenDirectory: {
                             if model.selectedContext == .business {

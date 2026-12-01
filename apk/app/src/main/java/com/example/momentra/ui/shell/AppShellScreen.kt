@@ -56,6 +56,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.platform.LocalContext
 import com.example.momentra.data.local.AppPreferences
 import com.example.momentra.data.local.OfflineOutbox
+import com.example.momentra.data.local.PendingCompanyJoinInvite
 import com.example.momentra.data.local.PendingJoinInvite
 import com.example.momentra.data.local.PendingDeepLink
 import com.example.momentra.data.repository.AccountRepository
@@ -107,6 +108,8 @@ import com.example.momentra.ui.shell.business.appstate.BusinessAppStateSpecs
 import com.example.momentra.ui.shell.business.appstate.BusinessAppStateViewAllSheet
 import com.example.momentra.ui.shell.business.shared.BusinessMomentFamilyConfig
 import com.example.momentra.ui.shell.business.shared.BusinessQuickAddKind
+import com.example.momentra.ui.shell.business.shared.BusinessShellInviteSheet
+import com.example.momentra.ui.shell.business.shared.CompanyJoinConfirmSheet
 import com.example.momentra.ui.shell.business.shared.OperatingChromeState
 import com.example.momentra.ui.shell.business.shared.OperatingMomentCatalog
 import com.example.momentra.ui.shell.business.shared.OperatingMomentPage
@@ -204,6 +207,7 @@ fun AppShellScreen(
     val tourRegistry = rememberTourTargetRegistry()
 
     var pendingGroupJoinCode by remember { mutableStateOf<String?>(null) }
+    var pendingCompanyJoinCode by remember { mutableStateOf<String?>(null) }
     var inboxOpen by remember { mutableStateOf(false) }
     var storyMomentId by remember { mutableStateOf<String?>(null) }
     var unreadNotificationCount by remember { mutableIntStateOf(0) }
@@ -255,6 +259,16 @@ fun AppShellScreen(
         }
     }
 
+    LaunchedEffect(state.identity?.userId) {
+        if (state.identity?.userId == null) return@LaunchedEffect
+        prefs.getPendingCompanyJoinCode()?.let { PendingCompanyJoinInvite.hydrate(it) }
+        PendingCompanyJoinInvite.code.collect { offered ->
+            if (offered.isNullOrBlank()) return@collect
+            val code = PendingCompanyJoinInvite.consume(prefs) ?: return@collect
+            pendingCompanyJoinCode = code
+        }
+    }
+
 
     LaunchedEffect(state.identity?.userId) {
         if (state.identity?.userId == null) return@LaunchedEffect
@@ -300,6 +314,7 @@ fun AppShellScreen(
     var groupBudgetSheetOpen by remember { mutableStateOf(false) }
     var groupParticipantsSheetOpen by remember { mutableStateOf(false) }
     var groupInviteSheetOpen by remember { mutableStateOf(false) }
+    var businessInviteSheetOpen by remember { mutableStateOf(false) }
     var groupMomentDirectoryOpen by remember { mutableStateOf(false) }
     var businessMomentDirectoryOpen by remember { mutableStateOf(false) }
     var groupDirectoryPreferCompleted by remember { mutableStateOf(false) }
@@ -631,10 +646,14 @@ fun AppShellScreen(
                         onSettings = {
                             if (state.selectedMomentId != null) showManageMoment = true
                         },
-                        onInvite = if (state.selectedContext == AppContext.GROUP) {
-                            { groupInviteSheetOpen = true }
-                        } else {
-                            null
+                        onInvite = when (state.selectedContext) {
+                            AppContext.GROUP -> {
+                                { groupInviteSheetOpen = true }
+                            }
+                            AppContext.BUSINESS -> {
+                                { businessInviteSheetOpen = true }
+                            }
+                            else -> null
                         },
                         useDirectorySelector = state.selectedContext == AppContext.GROUP ||
                             state.selectedContext == AppContext.BUSINESS,
@@ -984,6 +1003,22 @@ fun AppShellScreen(
                     currentUserId = identity.userId,
                 )
             }
+            if (businessInviteSheetOpen) {
+                val businessInviteMomentId = state.selectedMomentId
+                if (businessInviteMomentId != null) {
+                    ModalBottomSheet(
+                        onDismissRequest = { businessInviteSheetOpen = false },
+                        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                        containerColor = Color(0xFF12161F),
+                        dragHandle = null,
+                    ) {
+                        BusinessShellInviteSheet(
+                            momentId = businessInviteMomentId,
+                            title = state.selectedMomentTitle ?: "Business",
+                        )
+                    }
+                }
+            }
             GroupBudgetSheet(
                 momentId = state.selectedMomentId!!,
                 visible = groupBudgetSheetOpen,
@@ -1083,6 +1118,10 @@ fun AppShellScreen(
                     showJoinQrScanner = false
                     pendingGroupJoinCode = code
                 },
+                onCompanyCode = { code ->
+                    showJoinQrScanner = false
+                    pendingCompanyJoinCode = code
+                },
                 onDismiss = { showJoinQrScanner = false },
             )
         }
@@ -1113,6 +1152,38 @@ fun AppShellScreen(
                                         Toast.LENGTH_SHORT
                                     },
                                 ).show()
+                                onFinished()
+                            },
+                            onFailure = {
+                                Toast.makeText(
+                                    context,
+                                    it.message ?: "Could not join",
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                                onFinished()
+                            },
+                        )
+                    }
+                },
+            )
+        }
+        pendingCompanyJoinCode?.let { code ->
+            CompanyJoinConfirmSheet(
+                code = code,
+                visible = true,
+                onDismiss = { pendingCompanyJoinCode = null },
+                onJoin = { onFinished ->
+                    shellViewModel.redeemCompanyInvite(code) { result ->
+                        result.fold(
+                            onSuccess = {
+                                pendingCompanyJoinCode = null
+                                val message = when {
+                                    it.alreadyMember -> "Already a member"
+                                    it.companyId.isBlank() || it.companyId == OfflineOutbox.LOCAL_ID ->
+                                        "Invite queued — you’ll join when you’re back online."
+                                    else -> "Joined business"
+                                }
+                                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
                                 onFinished()
                             },
                             onFailure = {

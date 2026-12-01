@@ -49,6 +49,8 @@ object GroupJoinLink {
 
     private fun extractFromSlashes(raw: String): String? {
         val parts = raw.substringBefore('?').substringBefore('#').split('/')
+        // Never claim company `/c/` links — those redeem via CompanyJoinLink.
+        if (parts.any { it.equals("c", true) || it.equals("company", true) }) return null
         val marker = parts.indexOfFirst { it.equals("j", true) || it.equals("join", true) }
         if (marker >= 0) return sanitize(parts.getOrNull(marker + 1))
         return sanitize(parts.lastOrNull())

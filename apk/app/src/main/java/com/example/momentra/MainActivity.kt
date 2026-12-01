@@ -22,6 +22,7 @@ import com.example.momentra.data.local.PendingCompanyJoinInvite
 import com.example.momentra.data.security.AppLockSession
 import com.example.momentra.data.security.AppLockStore
 import com.example.momentra.ui.AppRoot
+import com.example.momentra.ui.shell.business.shared.CompanyJoinLink
 import com.example.momentra.ui.shell.empty.group.GroupJoinLink
 import com.example.momentra.ui.shell.perf.ShellPerf
 import com.example.momentra.ui.theme.MomentraTheme
@@ -88,7 +89,13 @@ class MainActivity : FragmentActivity() {
 
     private fun handleJoinIntent(intent: Intent?) {
         val uri = intent?.data ?: return
-        GroupJoinLink.parse(uri.toString())?.let { code ->
+        val raw = uri.toString()
+        // Company `/c/` before group `/j/` so business invites never hit group redeem.
+        CompanyJoinLink.parse(raw)?.let { code ->
+            PendingCompanyJoinInvite.offer(AppPreferences(this), code)
+            return
+        }
+        GroupJoinLink.parse(raw)?.let { code ->
             PendingJoinInvite.offer(AppPreferences(this), code)
         }
     }

@@ -9,6 +9,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  LOCATION_MASTER_KINDS,
   OPERATING_MASTER_KINDS,
   OPERATING_MASTER_STATUSES,
   PARTY_GST_REGISTRATIONS,
@@ -16,9 +17,11 @@ import {
   createOperatingMasterSchema,
   createPriceListSchema,
   masterPayloadWithExtras,
+  normalizeMasterGstin,
   updateOperatingMasterSchema,
   updatePriceListSchema,
 } from '../src/modules/business/operating-masters';
+import { AppError, ErrorCode } from '../src/platform/errors/errors';
 import {
   validateTradingWrite,
   type TradingEvent,
@@ -47,6 +50,13 @@ function refs(entries: Array<[string, Record<string, unknown>]>): TradingMasterR
 const noEvents: TradingEvent[] = [];
 
 describe('operating master contract', () => {
+  it('includes BUYER and SUPPLIER for split party master sections', () => {
+    assert.equal(OPERATING_MASTER_KINDS.includes('BUYER'), true);
+    assert.equal(OPERATING_MASTER_KINDS.includes('SUPPLIER'), true);
+    assert.equal(createOperatingMasterSchema.safeParse({ kind: 'BUYER', name: 'Acme Retail' }).success, true);
+    assert.equal(createOperatingMasterSchema.safeParse({ kind: 'SUPPLIER', name: 'Acme Retail' }).success, true);
+  });
+
   it('accepts every declared kind and rejects an unknown one', () => {
     for (const kind of OPERATING_MASTER_KINDS) {
       const parsed = createOperatingMasterSchema.safeParse({ kind, name: `Row ${kind}` });
@@ -54,6 +64,14 @@ describe('operating master contract', () => {
     }
     const bad = createOperatingMasterSchema.safeParse({ kind: 'NOT_A_KIND', name: 'Nope' });
     assert.equal(bad.success, false);
+  });
+
+  it('treats identical display names as distinct rows when kinds differ', () => {
+    const sharedName = 'Same Label Pvt Ltd';
+    const buyer = createOperatingMasterSchema.parse({ kind: 'BUYER', name: sharedName });
+    const supplier = createOperatingMasterSchema.parse({ kind: 'SUPPLIER', name: sharedName });
+    assert.equal(buyer.name, supplier.name);
+    assert.notEqual(buyer.kind, supplier.kind);
   });
 
   it('requires a name and rejects unknown fields so a typo cannot silently drop data', () => {
@@ -340,6 +358,33 @@ describe('line.masterId resolution against the master table', () => {
     );
     assert.equal(checked.ok, true);
     if (!checked.ok) return;
-    assert.equal(checked.quantity, '72');
+    // RECEIVED purchases normalize stock qty via money() (4 dp) from converted line base units.
+    assert.equal(checked.quantity, '72.0000');
+  });
+});
+
+describe('location master GSTIN', () => {
+  it('lists warehouse / location / route / station as location kinds', () => {
+    assert.deepEqual([...LOCATION_MASTER_KINDS], ['LOCATION', 'WAREHOUSE', 'ROUTE', 'STATION']);
+  });
+
+  it('normalizes a valid warehouse GSTIN and blanks to null', () => {
+    assert.equal(normalizeMasterGstin('WAREHOUSE', '  27aaaaa0000a1z2  '), '27AAAAA0000A1Z2');
+    assert.equal(normalizeMasterGstin('LOCATION', ''), null);
+    assert.equal(normalizeMasterGstin('ROUTE', null), null);
+  });
+
+  it('rejects a bad checksum on location kinds with fieldErrors.gstin', () => {
+    assert.throws(
+      () => normalizeMasterGstin('WAREHOUSE', '27ABCDE1234F1Z5'),
+      (err: unknown) =>
+        err instanceof AppError &&
+        err.code === ErrorCode.VALIDATION_FAILED &&
+        Boolean((err.details as { fieldErrors?: { gstin?: string } })?.fieldErrors?.gstin)
+    );
+  });
+
+  it('leaves party GSTIN lenient (schema-only) so mid-typed drafts still save', () => {
+    assert.equal(normalizeMasterGstin('DEALER', '29ABCDE1234F1Z5'), '29ABCDE1234F1Z5');
   });
 });

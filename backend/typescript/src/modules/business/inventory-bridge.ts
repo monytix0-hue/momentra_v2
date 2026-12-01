@@ -14,6 +14,7 @@ import {
   type ManufacturingEvent,
   type ManufacturingMovement,
 } from './operating-manufacturing';
+import { isTradingSubtype } from './operating-trading-contract';
 
 export type InventoryMovementKind =
   | 'RECEIPT'
@@ -22,6 +23,17 @@ export type InventoryMovementKind =
   | 'TRANSFER_OUT'
   | 'ADJUSTMENT'
   | 'RETURN';
+
+export type PlannedInventoryMovement = {
+  kind: InventoryMovementKind;
+  quantity: string;
+  unit: string | null;
+  productId: string | null;
+  locationId: string | null;
+  note: string;
+  ambiguous?: boolean;
+  reason?: string;
+};
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -35,6 +47,110 @@ function qtyOf(raw: string | null | undefined): number {
   if (raw == null || raw === '') return 0;
   const n = Number(raw);
   return Number.isFinite(n) ? n : 0;
+}
+
+export type InventoryParentContext = {
+  eventType: string;
+  quantity: string | null;
+  contract?: Record<string, unknown> | null;
+  lines?: Array<Record<string, unknown>>;
+};
+
+/** Trading / distribution: revenue on SALE, stock on DELIVERED fulfilment only. */
+export function saleIssuesInventoryOnPost(momentSubtype?: string | null): boolean {
+  if (isTradingSubtype(momentSubtype)) return false;
+  if (String(momentSubtype ?? '').toUpperCase() === 'RESTAURANT_FOOD') return false;
+  return true;
+}
+
+function fulfillmentIsDelivered(contract: Record<string, unknown>): boolean {
+  const status = String(contract.shipmentStatus ?? 'IN_TRANSIT').toUpperCase();
+  return status === 'DELIVERED';
+}
+
+function fulfillmentIncoming(contract: Record<string, unknown>, parentEventType?: string | null): boolean {
+  const side = String(contract.orderSide ?? '').toUpperCase();
+  if (side === 'PURCHASE') return true;
+  if (side === 'SALES') return false;
+  return String(parentEventType ?? '').toUpperCase() === 'PURCHASE';
+}
+
+function orderedQuantityFromParent(parent: InventoryParentContext): number {
+  const lines = parent.lines ?? [];
+  if (lines.length > 0) {
+    return lines.reduce((total, line) => total + qtyOf(String(line.quantity ?? '')), 0);
+  }
+  return qtyOf(parent.quantity);
+}
+
+/** Match tradingStockPositions: do not receipt again what PURCHASE already received. */
+function fulfillmentStockQuantity(
+  deliveryQty: number,
+  parent: InventoryParentContext | null | undefined,
+  contract: Record<string, unknown>
+): number {
+  if (!(deliveryQty > 0)) return 0;
+  if (!parent || !fulfillmentIncoming(contract, parent.eventType)) return deliveryQty;
+  if (String(parent.eventType).toUpperCase() !== 'PURCHASE') return deliveryQty;
+  const ordered = orderedQuantityFromParent(parent);
+  const rs = String(parent.contract?.receiptState ?? '').toUpperCase();
+  const receivedOnPurchase =
+    rs === 'RECEIVED' ? ordered : rs === 'PART_RECEIVED' ? qtyOf(String(parent.contract?.quantityReceived ?? '')) : 0;
+  return Math.min(deliveryQty, Math.max(0, ordered - receivedOnPurchase));
+}
+
+function payloadLines(payload?: Record<string, unknown> | null): Array<Record<string, unknown>> {
+  const lines = payload?.lines;
+  return Array.isArray(lines) ? lines.filter((line) => line && typeof line === 'object') as Array<Record<string, unknown>> : [];
+}
+
+function appendFulfillmentMovements(
+  out: PlannedInventoryMovement[],
+  args: {
+    eventType: string;
+    quantity: string | null;
+    unit: string | null;
+    productId: string | null;
+    contract: Record<string, unknown>;
+    payload?: Record<string, unknown> | null;
+    parent?: InventoryParentContext | null;
+  }
+): void {
+  const type = args.eventType.toUpperCase();
+  if (type !== 'SHIPMENT' && type !== 'DELIVERY') return;
+  if (!fulfillmentIsDelivered(args.contract)) return;
+  const incoming = fulfillmentIncoming(args.contract, args.parent?.eventType ?? null);
+  const kind: InventoryMovementKind = incoming ? 'RECEIPT' : 'ISSUE';
+  const headerQty = qtyOf(args.quantity);
+  const stockQty = fulfillmentStockQuantity(headerQty, args.parent, args.contract);
+  const lines = payloadLines(args.payload);
+  if (lines.length > 0) {
+    if (incoming && !(stockQty > 0)) return;
+    for (const line of lines) {
+      const lineQty = qtyOf(String(line.quantity ?? ''));
+      if (!(lineQty > 0)) continue;
+      const lineProduct =
+        asUuid(line.masterId) ?? asUuid(line.productId) ?? asUuid(line.itemMasterId);
+      out.push({
+        kind,
+        quantity: lineQty.toFixed(4),
+        unit: typeof line.unit === 'string' ? line.unit : args.unit,
+        productId: lineProduct ?? args.productId,
+        locationId: null,
+        note: `${type} ${incoming ? 'receipt' : 'issue'}`,
+      });
+    }
+    return;
+  }
+  if (!(stockQty > 0)) return;
+  out.push({
+    kind,
+    quantity: stockQty.toFixed(4),
+    unit: args.unit,
+    productId: args.productId,
+    locationId: null,
+    note: `${type} ${incoming ? 'receipt' : 'issue'}`,
+  });
 }
 
 async function movementExists(
@@ -120,6 +236,9 @@ export async function syncInventoryFromOperatingEvent(
     payload?: Record<string, unknown> | null;
     /** When given, a PENDING / REJECTED row never moves stock (approval posts it later). */
     approvalStatus?: string | null;
+    momentSubtype?: string | null;
+    parentEventId?: string | null;
+    parent?: InventoryParentContext | null;
   }
 ): Promise<void> {
   if (!inventoryMovesFor(args)) return;
@@ -300,19 +419,51 @@ export async function syncInventoryFromOperatingEvent(
     return;
   }
 
-  if (type === 'SALE' || type === 'SHIPMENT' || type === 'DELIVERY') {
-    if (!(qty > 0)) return;
-    await recordInventoryMovement(client, {
-      companyId: args.companyId,
-      momentId: args.momentId,
-      sourceEventId: args.eventId,
-      kind: 'ISSUE',
-      quantity: qty.toFixed(4),
+  if (type === 'SALE') {
+    if (saleIssuesInventoryOnPost(args.momentSubtype) && qty > 0) {
+      await recordInventoryMovement(client, {
+        companyId: args.companyId,
+        momentId: args.momentId,
+        sourceEventId: args.eventId,
+        kind: 'ISSUE',
+        quantity: qty.toFixed(4),
+        unit,
+        productId,
+        note: 'SALE issue',
+        occurredAt: args.occurredAt,
+      });
+    }
+    return;
+  }
+
+  if (type === 'SHIPMENT' || type === 'DELIVERY') {
+    const parent =
+      args.parent ??
+      (args.parentEventId ? await loadInventoryParentContext(client, args.parentEventId) : null);
+    const planned: PlannedInventoryMovement[] = [];
+    appendFulfillmentMovements(planned, {
+      eventType: type,
+      quantity: args.quantity,
       unit,
       productId,
-      note: `${type} issue`,
-      occurredAt: args.occurredAt,
+      contract,
+      payload: args.payload,
+      parent,
     });
+    for (const mv of planned) {
+      await recordInventoryMovement(client, {
+        companyId: args.companyId,
+        momentId: args.momentId,
+        sourceEventId: args.eventId,
+        kind: mv.kind,
+        quantity: mv.quantity,
+        unit: mv.unit,
+        productId: mv.productId,
+        locationId: mv.locationId,
+        note: mv.note,
+        occurredAt: args.occurredAt,
+      });
+    }
     return;
   }
 
@@ -368,17 +519,6 @@ export async function reconcileInventoryQuantity(
 }
 
 
-export type PlannedInventoryMovement = {
-  kind: InventoryMovementKind;
-  quantity: string;
-  unit: string | null;
-  productId: string | null;
-  locationId: string | null;
-  note: string;
-  ambiguous?: boolean;
-  reason?: string;
-};
-
 /**
  * Consumer P1 SERVICE stock issues from `contract.consumableIssues` (one ISSUE per item; the note
  * carries the item so two lines never collapse in `movementExists`). Reversed on void / reject.
@@ -433,6 +573,37 @@ export function setStockDelta(declared: number, prior: number): number {
 }
 
 /** Pure planner shared by live writes and historical backfill dry-runs. */
+async function loadInventoryParentContext(
+  client: PoolClient,
+  parentEventId: string
+): Promise<InventoryParentContext | null> {
+  const r = await client.query<{
+    event_type: string;
+    quantity: string | null;
+    payload: Record<string, unknown> | null;
+  }>(
+    `SELECT event_type, quantity::text, payload
+     FROM business.operating_event
+     WHERE operating_event_id = $1
+     LIMIT 1`,
+    [parentEventId]
+  );
+  const row = r.rows[0];
+  if (!row) return null;
+  const payload = row.payload ?? {};
+  const contract =
+    payload.contract && typeof payload.contract === 'object'
+      ? (payload.contract as Record<string, unknown>)
+      : {};
+  const lines = payloadLines(payload);
+  return {
+    eventType: row.event_type,
+    quantity: row.quantity,
+    contract,
+    lines: lines.length > 0 ? lines : undefined,
+  };
+}
+
 export function planInventoryMovements(args: {
   eventId: string;
   eventType: string;
@@ -440,6 +611,8 @@ export function planInventoryMovements(args: {
   unit?: string | null;
   payload?: Record<string, unknown> | null;
   title?: string | null;
+  momentSubtype?: string | null;
+  parent?: InventoryParentContext | null;
 }): PlannedInventoryMovement[] {
   const contract =
     args.payload?.contract && typeof args.payload.contract === 'object'
@@ -552,9 +725,23 @@ export function planInventoryMovements(args: {
     return out;
   }
 
-  if (type === 'SALE' || type === 'SHIPMENT' || type === 'DELIVERY') {
-    if (!(qty > 0)) return [];
-    out.push({ kind: 'ISSUE', quantity: qty.toFixed(4), unit, productId, locationId: null, note: `${type} issue` });
+  if (type === 'SALE') {
+    if (saleIssuesInventoryOnPost(args.momentSubtype) && qty > 0) {
+      out.push({ kind: 'ISSUE', quantity: qty.toFixed(4), unit, productId, locationId: null, note: 'SALE issue' });
+    }
+    return out;
+  }
+
+  if (type === 'SHIPMENT' || type === 'DELIVERY') {
+    appendFulfillmentMovements(out, {
+      eventType: type,
+      quantity: args.quantity,
+      unit,
+      productId,
+      contract,
+      payload: args.payload,
+      parent: args.parent,
+    });
     return out;
   }
 

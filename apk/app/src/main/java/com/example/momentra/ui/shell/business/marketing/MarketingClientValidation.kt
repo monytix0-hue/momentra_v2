@@ -112,6 +112,14 @@ object MarketingClientValidation {
                     e["counterparty"] = "Choose a saved vendor."
                 }
                 if (blank(v.occurredOn)) e["occurredOn"] = "Spend date is required."
+                if (v.spendStatus == "Part paid") {
+                    val total = bd(v.amount)
+                    val paid = bd(v.paidAmount)
+                    if (paid == null || total == null || paid.signum() <= 0 || paid >= total) {
+                        e["receivedAmount"] = "Part paid must be more than zero and less than the total."
+                    }
+                }
+                if (v.spendStatus == "Unpaid" && blank(v.dueDate)) e["dueDate"] = "Pay by is required when unpaid."
             }
             MarketingClientModes.PAYMENT, MarketingClientModes.COLLECTION -> {
                 if (blank(v.parentEventId)) e["parentEventId"] = "Choose the open record this settles."

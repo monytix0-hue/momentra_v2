@@ -463,11 +463,30 @@ struct MarketingClientMastersView: View {
         .padding(.top, 10)
     }
 
+    private var listEmpty: Bool {
+        switch tab {
+        case .services: return rows.isEmpty && rateCards.isEmpty
+        case .invite: return false
+        default: return rows.isEmpty
+        }
+    }
+
+    private var primaryCreate: FormKind? {
+        switch tab {
+        case .clientsVendors: return .party
+        case .services: return own ? .rateCard : .service
+        case .channelsTeams: return .channelTeam
+        case .invite: return nil
+        }
+    }
+
     @ViewBuilder
     private var listBody: some View {
         if loading { ProgressView().tint(MkUi.theme.accent) }
-        Text("\(rows.count) record\(rows.count == 1 ? "" : "s")")
-            .font(.system(size: 12)).foregroundStyle(MkUi.theme.body)
+        if !loading {
+            Text("\(rows.count) record\(rows.count == 1 ? "" : "s")")
+                .font(.system(size: 12)).foregroundStyle(MkUi.theme.body)
+        }
         ForEach(rows) { m in
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
@@ -479,6 +498,11 @@ struct MarketingClientMastersView: View {
             .padding(12)
             .background(MkUi.fieldBg)
             .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+        if !loading, listEmpty, let primaryCreate {
+            Button("Nothing yet — add now.") { form = primaryCreate }
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(MkUi.theme.accentSoft)
         }
         if tab == .services {
             MkSectionLabel(text: own ? "Vendor rates · \(rateCards.count)" : "Rate cards · \(rateCards.count)")
@@ -513,20 +537,23 @@ struct MarketingClientMastersView: View {
     }
 
     private var footerButtons: some View {
-        HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             switch tab {
             case .clientsVendors:
-                MkPrimaryButton(title: own ? "+ Add vendor or creator" : "+ New client or vendor") { form = .party }
+                MkPrimaryButton(title: own ? "+ Add vendor or creator" : "+ Add client or vendor") { form = .party }
             case .services:
                 if own {
                     // Own: no SERVICE masters / SAC-GST — vendor rates only.
                     MkPrimaryButton(title: "+ Create vendor rate") { form = .rateCard }
                 } else {
+                    // Figma / Android: primary service, secondary rate-card link.
                     MkPrimaryButton(title: "+ Create service") { form = .service }
-                    MkPrimaryButton(title: "+ Create rate card") { form = .rateCard }
+                    Button("+ Create rate card") { form = .rateCard }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(MkUi.theme.accentSoft)
                 }
             case .channelsTeams:
-                MkPrimaryButton(title: "+ Add channel or team") { form = .channelTeam }
+                MkPrimaryButton(title: "+ Add channel or team member") { form = .channelTeam }
             case .invite:
                 EmptyView()
             }

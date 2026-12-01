@@ -43,7 +43,7 @@ describe('Company invites (Group parity)', () => {
     await closePool();
   });
 
-  it('mints invite with /j/ URL and role, redeems idempotently', async () => {
+  it('mints invite with /c/ URL and role, redeems idempotently', async () => {
     const ownerUid = `co-own-${randomUUID().slice(0, 8)}`;
     const joinerUid = `co-join-${randomUUID().slice(0, 8)}`;
     await ensureUser(userIdFor(ownerUid), `${ownerUid}@invite.local`);
@@ -68,8 +68,8 @@ describe('Company invites (Group parity)', () => {
 
     assert.equal(mint.status, 201, JSON.stringify(mint.body));
     assert.match(mint.body.data.inviteCode, /^[a-hj-np-z2-9]{8}$/);
-    assert.equal(mint.body.data.invitePath, `momentra.tech/j/${mint.body.data.inviteCode}`);
-    assert.equal(mint.body.data.inviteUrl, `https://momentra.tech/j/${mint.body.data.inviteCode}`);
+    assert.equal(mint.body.data.invitePath, `momentra.tech/c/${mint.body.data.inviteCode}`);
+    assert.equal(mint.body.data.inviteUrl, `https://momentra.tech/c/${mint.body.data.inviteCode}`);
     assert.equal(mint.body.data.operatingRole, 'FINANCE');
 
     const preview = await request(app)

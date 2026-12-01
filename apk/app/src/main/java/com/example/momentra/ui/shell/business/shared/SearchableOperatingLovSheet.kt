@@ -141,6 +141,7 @@ fun SearchableOperatingLovSheet(
     pageSize: Int? = null,
     selectedId: String? = null,
     searchHint: String? = null,
+    emptyHint: String? = null,
     footerLeft: String? = null,
     footerRight: String? = null,
     onSelect: (OperatingLovOption) -> Unit,
@@ -158,7 +159,7 @@ fun SearchableOperatingLovSheet(
     var page by remember { mutableIntStateOf(1) }
     LaunchedEffect(query, chip) { page = 1 }
     val categories = remember(options) {
-        (listOf("All") + options.mapNotNull { it.category?.takeIf(String::isNotBlank) }).distinct()
+        OperatingLovSeeds.lovChipCategories(options)
     }
     val filtered = remember(query, options, kind, chip) {
         val q = query.trim().lowercase()
@@ -252,7 +253,7 @@ fun SearchableOperatingLovSheet(
                     modifier = Modifier.padding(start = 8.dp),
                 )
             }
-            if (categories.size > 1) {
+            if (categories.isNotEmpty()) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
@@ -274,17 +275,6 @@ fun SearchableOperatingLovSheet(
                         )
                     }
                 }
-            } else {
-                Text(
-                    "All",
-                    color = BusinessSheetTokens.bg,
-                    fontFamily = PlusJakartaSans,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 13.sp,
-                    modifier = Modifier
-                        .background(accent, RoundedCornerShape(999.dp))
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                )
             }
             if (filtered.isEmpty()) {
                 Text(
@@ -294,8 +284,14 @@ fun SearchableOperatingLovSheet(
                     fontSize = 13.sp,
                 )
                 if (!canAdd) {
+                    val hint = emptyHint
+                        ?: if (kind.equals(OperatingLovKind.OPEN_ACTIVITIES, ignoreCase = true)) {
+                            "No eligible open activity in this campaign yet — add one first."
+                        } else {
+                            "Ask an admin to add this."
+                        }
                     Text(
-                        "Ask an admin to add this.",
+                        hint,
                         color = BusinessSheetTokens.muted,
                         fontFamily = PlusJakartaSans,
                         fontSize = 12.sp,
@@ -384,7 +380,7 @@ fun SearchableOperatingLovSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(BusinessSheetTokens.field, RoundedCornerShape(12.dp))
-                        .clickable(enabled = canAdd && rightFooter.startsWith("+")) {
+                        .clickable(enabled = canAdd && (leftFooter.startsWith("+") || rightFooter.startsWith("+"))) {
                             newName = query
                             adding = true
                         }

@@ -932,7 +932,7 @@ struct OperatingV12SectionCard: View {
                             ForEach(row) { metric in
                                 OperatingV12Tile(
                                     label: labels[metric.key] ?? metric.label,
-                                    value: OperatingV12Money.amount(metric.value, currency: model.currency),
+                                    value: OperatingV12Money.tile(metric, currency: model.currency),
                                     tone: OperatingV12.tone(metric.tone, key: metric.key, accent: theme.accent)
                                 )
                             }

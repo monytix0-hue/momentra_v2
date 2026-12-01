@@ -55,6 +55,18 @@ function num(value: string | number | null | undefined): number {
   return Number.isFinite(n) ? n : 0;
 }
 
+/** Posted commercial value (taxable base when GST snapshot present). */
+function recognizedAmount(row: OperatingEventRow): number {
+  const taxable = row.contract?.gst?.taxableAmount;
+  if (taxable != null && taxable !== '') return num(taxable);
+  return num(row.amount);
+}
+
+function customerReturn(row: OperatingEventRow): boolean {
+  const direction = row.contract?.returnDirection;
+  return direction == null || direction === 'CUSTOMER';
+}
+
 function effective(row: OperatingEventRow): boolean {
   if (row.ledgerStatus === 'SUPERSEDED') return false;
   if (row.eventType === 'REVERSAL') return false;
@@ -78,7 +90,21 @@ function obligationOpen(
         child.eventType === childType
     )
     .reduce((total, child) => total + num(child.amount), 0);
-  return Math.max(0, num(row.amount) - settled);
+  const credited = events.reduce((total, child) => {
+    if (child.eventType !== 'RETURN' || !effective(child)) return total;
+    if (child.parentEventId !== row.operatingEventId) return total;
+    if (child.contract?.refundDisposition) return total;
+    if (childType === 'COLLECTION' && !customerReturn(child)) return total;
+    if (childType === 'PAYMENT' && child.contract?.returnDirection === 'CUSTOMER') return total;
+    return total + recognizedAmount(child);
+  }, 0);
+  const covered = Math.max(settled + num(row.contract?.customerCreditApplied), num(row.contract?.receivedAmount));
+  const invoiceTotal = row.contract?.gst?.invoiceTotal;
+  const obligationBase =
+    childType === 'COLLECTION' && invoiceTotal != null && invoiceTotal !== ''
+      ? num(invoiceTotal)
+      : num(row.amount);
+  return Math.max(0, obligationBase - covered - credited);
 }
 
 function metric(
@@ -133,11 +159,21 @@ export function computeTradingFacts(args: ComputeTradingFactsArgs): TradingFacts
   const shipments = live.filter((row) => row.eventType === 'SHIPMENT' || row.eventType === 'DELIVERY');
 
   const credits = returns
-    .filter((row) => row.parentEventId && saleIds.has(row.parentEventId))
-    .reduce((total, row) => total + num(row.amount), 0);
-  const grossSales = sales.reduce((total, row) => total + num(row.amount), 0);
+    .filter((row) => row.parentEventId && saleIds.has(row.parentEventId) && customerReturn(row))
+    .reduce((total, row) => total + recognizedAmount(row), 0);
+  const grossSales = sales.reduce((total, row) => total + recognizedAmount(row), 0);
   const netSales = Math.max(0, grossSales - credits);
-  const collected = collections.reduce((total, row) => total + num(row.amount), 0);
+  let collected = collections.reduce((total, row) => total + num(row.amount), 0);
+  for (const row of sales) {
+    if (row.paymentStatus !== 'COLLECTED') continue;
+    const linked = live.some(
+      (child) =>
+        effective(child) &&
+        child.parentEventId === row.operatingEventId &&
+        child.eventType === 'COLLECTION'
+    );
+    if (!linked) collected += num(row.amount);
+  }
   const spentPurchases = purchases.reduce((total, row) => total + num(row.amount), 0);
   const operatingExpenses = spends.reduce((total, row) => total + num(row.amount), 0);
   const paid = payments.reduce((total, row) => total + num(row.amount), 0);
@@ -250,9 +286,16 @@ export function computeTradingFacts(args: ComputeTradingFactsArgs): TradingFacts
     M04: metric(
       'M04',
       'Collections',
-      hide(collections.length > 0 ? collected : null),
+      hide(
+        collections.length > 0 || sales.some((row) => row.paymentStatus === 'COLLECTED')
+          ? collected
+          : null
+      ),
       'INR',
-      collections.map((r) => r.operatingEventId)
+      [
+        ...collections.map((r) => r.operatingEventId),
+        ...sales.filter((row) => row.paymentStatus === 'COLLECTED').map((r) => r.operatingEventId),
+      ]
     ),
     M05: metric(
       'M05',

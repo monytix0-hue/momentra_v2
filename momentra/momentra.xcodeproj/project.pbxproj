@@ -413,7 +413,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "find \"${SRCROOT}/momentra\" \\( -name '*.sync-conflict*.swift' -o -name '.syncthing*.swift.tmp' \\) -print -delete 2>/dev/null || true\n";
+			shellScript = "find \"${SRCROOT}\" \\( -path '*/.git/*' -o -path '*/.dd/*' -o -path '*/DerivedData/*' \\) -prune -o \\( -name '*.sync-conflict*.swift' -o -name '.syncthing*.swift.tmp' -o -name '.syncthing.*.tmp' \\) -print -delete 2>/dev/null || true\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -619,7 +619,10 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
-				EXCLUDED_SOURCE_FILE_NAMES = "*.sync-conflict*";
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"*.sync-conflict*",
+					".syncthing*",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Momentra;
@@ -684,7 +687,10 @@
 				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
-				EXCLUDED_SOURCE_FILE_NAMES = "*.sync-conflict*";
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"*.sync-conflict*",
+					".syncthing*",
+				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Momentra;

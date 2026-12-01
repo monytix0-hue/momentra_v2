@@ -14,6 +14,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.momentra.R
 import com.example.momentra.data.api.OperatingActivityDto
+import com.example.momentra.ui.shell.business.marketing.ClientMarketingSaveFlow
+import com.example.momentra.ui.shell.business.marketing.MarketingClientCaptureSheet
+import com.example.momentra.ui.shell.business.marketing.MarketingClientDrafts
+import com.example.momentra.ui.shell.business.marketing.MarketingClientModes
+import com.example.momentra.ui.shell.business.marketing.MarketingClientValidation
+import com.example.momentra.ui.shell.business.marketing.MarketingVariant
+import com.example.momentra.ui.shell.business.marketing.recordMarketingClientDraft
 import com.example.momentra.data.api.OperatingProjectionDto
 import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.theme.PlusJakartaSans
@@ -384,6 +391,60 @@ fun OperatingChromeSheets(
     val reviseRow = OperatingChromeState.reviseCapture
     if (reviseRow != null) {
         val mode = captureModeForActivity(reviseRow)
+        val marketingRevise = OperatingChromeState.marketingChrome || OperatingChromeState.ownMarketingChrome
+        if (marketingRevise) {
+            val marketingMode = MarketingClientModes.forCode(mode) ?: MarketingClientModes.ACTIVITY
+            val mktVariant = if (OperatingChromeState.ownMarketingChrome) MarketingVariant.OWN else MarketingVariant.CLIENT
+            val mktTheme = com.example.momentra.ui.shell.business.marketing.MarketingVariantRules.sheetTheme(mktVariant)
+            val flow = remember { ClientMarketingSaveFlow() }
+            var serverErrors by remember(reviseRow.id) { mutableStateOf<Map<String, String>>(emptyMap()) }
+            OperatingSheetScrim(
+                onDismiss = { OperatingChromeState.reviseCapture = null },
+                accent = mktTheme.accent,
+                surface = mktTheme.canvas,
+                border = mktTheme.border,
+                expandFully = true,
+            ) {
+                MarketingClientCaptureSheet(
+                    mode = marketingMode,
+                    model = model,
+                    theme = mktTheme,
+                    serverErrors = serverErrors,
+                    onDirtyChange = {},
+                    onValidationFailed = { serverErrors = it },
+                    onSave = { values ->
+                        val momentId = OperatingChromeState.momentId ?: return@MarketingClientCaptureSheet
+                        val key = flow.keyFor(ClientMarketingSaveFlow.scope(marketingMode, momentId))
+                        val submission = MarketingClientDrafts.build(values, key)
+                        scope.launch {
+                            flow.submit(
+                                submission,
+                                record = { draft -> recordMarketingClientDraft(repo, momentId, draft) },
+                                decide = { repo.decideOperatingEvent(momentId, it.eventId, it.decision, it.reason, it.idempotencyKey) },
+                            ).fold(
+                                onSuccess = {
+                                    flow.onSaved(ClientMarketingSaveFlow.scope(marketingMode, momentId))
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    OperatingChromeState.refresh += 1
+                                    OperatingChromeState.reviseCapture = null
+                                },
+                                onFailure = { e ->
+                                    val failure = MarketingClientValidation.failure(e)
+                                    serverErrors = failure.fieldErrors.ifEmpty {
+                                        failure.message?.let { mapOf("server" to it) }.orEmpty()
+                                    }
+                                },
+                            )
+                        }
+                    },
+                    onClose = { OperatingChromeState.reviseCapture = null },
+                    onOpenMasters = { tab -> OperatingChromeState.mastersOpen = tab },
+                    onBrowseServices = {},
+                    seedActivity = reviseRow,
+                    variant = mktVariant,
+                )
+            }
+        } else {
         val variant = when {
             OperatingChromeState.consumerChrome -> "service"
             OperatingChromeState.restaurantChrome -> "restaurant"
@@ -454,6 +515,7 @@ fun OperatingChromeSheets(
                 },
             )
         }
+        }
     }
 
     actionError?.let { msg ->
@@ -473,6 +535,14 @@ fun OperatingChromeSheets(
 private fun isRevisableActivity(row: OperatingActivityDto): Boolean {
     val type = row.eventType.uppercase()
     if (type == "REVERSAL" || type == "CORRECTION") return false
+    val marketing = OperatingChromeState.marketingChrome || OperatingChromeState.ownMarketingChrome
+  if (marketing) {
+        return type in setOf(
+            "ACTIVITY", "PROGRESS", "SPEND", "VENDOR_COST", "PAYMENT", "RESULT",
+            "INVOICE", "SALE", "COLLECTION", "REVISION", "BUDGET", "TARGET",
+            "UPDATE", "ISSUE", "APPROVAL",
+        )
+    }
     return type in setOf(
         "SALE", "PURCHASE", "SPEND", "PAYMENT", "COLLECTION", "STOCK",
         "ORDER", "SHIPMENT", "DELIVERY", "RETURN", "UPDATE", "ISSUE",
@@ -502,6 +572,13 @@ private fun openMasterEdit(row: OperatingActivityDto, model: OperatingProjection
 
 private fun captureModeForActivity(row: OperatingActivityDto): String {
     val type = row.eventType.uppercase()
+    val marketing = OperatingChromeState.marketingChrome || OperatingChromeState.ownMarketingChrome
+    if (marketing) {
+        return MarketingClientModes.forCode(type) ?: when (type) {
+            "VENDOR_COST" -> MarketingClientModes.SPEND
+            else -> type
+        }
+    }
     return when (type) {
         "SPEND" -> "SPEND"
         "PAYMENT" -> "PAYMENT"

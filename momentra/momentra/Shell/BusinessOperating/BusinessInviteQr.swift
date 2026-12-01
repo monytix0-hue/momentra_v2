@@ -54,13 +54,9 @@ struct BusinessInviteQrView: View {
         return t.isEmpty ? "this moment" : t
     }
 
+    /// Always `/c/{code}` — never trust API invitePath if a stale build returned `/j/`.
     private var invitePath: String? {
-        guard let invite else { return nil }
-        let path = invite.invitePath.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !path.isEmpty { return path }
-        let url = invite.inviteUrl.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !url.isEmpty { return url }
-        let code = invite.inviteCode.trimmingCharacters(in: .whitespacesAndNewlines)
+        let code = invite?.inviteCode.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !code.isEmpty else { return nil }
         return CompanyJoinLink.displayPath(code: code)
     }
@@ -526,6 +522,48 @@ struct BusinessInviteQrView: View {
         default:
             guard let role, !role.isEmpty else { return "Member" }
             return role.lowercased().replacingOccurrences(of: "_", with: " ").capitalized
+        }
+    }
+}
+
+/// Shell moment-switcher invite — loads operating role then hosts `BusinessInviteQrView`.
+struct BusinessShellInviteSheet: View {
+    let momentId: String
+    let title: String
+    var companyIdHint: String? = nil
+    @Binding var isPresented: Bool
+
+    @State private var viewerRole: String?
+    @State private var companyId: String?
+
+    private let sheetBg = Color(red: 0.07, green: 0.09, blue: 0.14)
+
+    var body: some View {
+        NativeSheetScaffold(
+            title: "Invite team",
+            onClose: { isPresented = false },
+            background: sheetBg
+        ) {
+            ScrollView {
+                BusinessInviteQrView(
+                    momentId: momentId,
+                    title: title,
+                    viewerRole: viewerRole,
+                    companyIdHint: companyId ?? companyIdHint,
+                    showIntroHeader: true
+                )
+                .padding(.horizontal, 16)
+                .padding(.bottom, 24)
+            }
+            .background(sheetBg)
+        }
+        .task(id: momentId) {
+            if let proj = try? await APIClient.shared.getOperatingMoment(momentId: momentId) {
+                viewerRole = proj.role
+                if let cid = proj.companyId?.trimmingCharacters(in: .whitespacesAndNewlines), !cid.isEmpty {
+                    companyId = cid
+                }
+            }
         }
     }
 }

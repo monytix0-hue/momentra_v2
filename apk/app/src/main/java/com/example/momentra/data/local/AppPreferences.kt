@@ -238,6 +238,30 @@ class AppPreferences(context: Context) {
             .apply()
     }
 
+    // --- User profile: optional age & location consent (local until backend exposes profile fields) ---
+
+    /** Four-digit birth year string, or null if the user never entered one. Local-only. */
+    fun getUserBirthYear(): String? =
+        prefs.getString(KEY_USER_BIRTH_YEAR, null)?.takeIf { it.length == 4 }
+
+    fun setUserBirthYear(year: String?) {
+        val editor = prefs.edit()
+        if (year.isNullOrBlank()) {
+            editor.remove(KEY_USER_BIRTH_YEAR)
+        } else {
+            editor.putString(KEY_USER_BIRTH_YEAR, year)
+        }
+        editor.apply()
+    }
+
+    /** Whether the user granted location access through the privacy section. Local-only flag. */
+    fun isLocationConsentGranted(): Boolean =
+        prefs.getBoolean(KEY_LOCATION_CONSENT_GRANTED, false)
+
+    fun setLocationConsentGranted(granted: Boolean) {
+        prefs.edit().putBoolean(KEY_LOCATION_CONSENT_GRANTED, granted).apply()
+    }
+
     companion object {
         private const val PREFS_NAME = "momentra_app_prefs"
         private const val KEY_ONBOARDING_SEEN = "momentra_onboarding_seen"
@@ -256,6 +280,8 @@ class AppPreferences(context: Context) {
         private const val KEY_PERSONAL_EVENING_NUDGE = "personal_evening_nudge_enabled"
         private const val KEY_PERSONAL_TODAY_SAVE = "personal_today_save_seen"
         private const val KEY_PERSONAL_SIMPLE_CTA_DISMISSED = "personal_simple_cta_dismissed"
+        private const val KEY_USER_BIRTH_YEAR = "momentra_user_birth_year"
+        private const val KEY_LOCATION_CONSENT_GRANTED = "momentra_location_consent_granted"
 
         private fun selectedPersonalMomentKey(userId: String): String =
             "selected_personal_moment_$userId"

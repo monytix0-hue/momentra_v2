@@ -61,7 +61,8 @@ fun ClientMarketingQuickAddHost(
     initialCode: String?,
     repo: BusinessSliceRepository,
     onSaved: () -> Unit,
-) = MarketingQuickAddHost(MarketingVariant.CLIENT, model, momentId, palette, initialCode, repo, onSaved)
+    momentTitle: String? = null,
+) = MarketingQuickAddHost(MarketingVariant.CLIENT, model, momentId, palette, initialCode, repo, onSaved, momentTitle)
 
 /**
  * Marketing Quick Add host for [MarketingVariant.CLIENT] (`CLIENT_CAMPAIGN`) and
@@ -79,6 +80,8 @@ fun MarketingQuickAddHost(
     initialCode: String?,
     repo: BusinessSliceRepository,
     onSaved: () -> Unit,
+    /** Business moment name for the Client hub hero meta line. */
+    momentTitle: String? = null,
 ) {
     val scope = rememberCoroutineScope()
     val qa = remember { OperatingQaController() }
@@ -212,6 +215,7 @@ fun MarketingQuickAddHost(
             onOpenCapture = { code -> open(code) },
             onOpenMasters = { tab -> OperatingChromeState.mastersOpen = tab },
             onOpenUtility = { code -> open(code) },
+            momentTitle = momentTitle,
         )
         MarketingVariant.OWN -> OwnMarketingQuickAddHub(
             projection = model,

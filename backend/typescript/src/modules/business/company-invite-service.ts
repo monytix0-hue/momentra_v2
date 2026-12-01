@@ -82,7 +82,8 @@ function toInviteViews(row: {
   membership_type: string;
   expires_at: Date | string;
 }): CompanyInviteResult {
-  const hostPath = `${DISPLAY_HOST}/j/${row.invite_code}`;
+  // Company invites use /c/ so clients redeem via /v1/company/invites (not group /j/).
+  const hostPath = `${DISPLAY_HOST}/c/${row.invite_code}`;
   const expiresAt =
     row.expires_at instanceof Date ? row.expires_at.toISOString() : String(row.expires_at);
   const snapshot = splitInviteSnapshot(row.title_snapshot);
@@ -90,7 +91,7 @@ function toInviteViews(row: {
     inviteId: row.invite_id,
     inviteCode: row.invite_code,
     invitePath: hostPath,
-    inviteUrl: `${DISPLAY_ORIGIN}/j/${row.invite_code}`,
+    inviteUrl: `${DISPLAY_ORIGIN}/c/${row.invite_code}`,
     status: row.status,
     title: snapshot.title,
     companyId: row.company_id,

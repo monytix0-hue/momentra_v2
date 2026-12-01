@@ -123,6 +123,40 @@ class ClientMarketingHubSaveFlowTest {
     }
 
     @Test
+    fun spendPaymentStateMapsUiLabelToBackendCode() {
+        assertEquals("PAY_LATER", MarketingClientDrafts.spendPaymentState("Unpaid"))
+        assertEquals("PART_PAID", MarketingClientDrafts.spendPaymentState("Part paid"))
+        assertEquals("PAID", MarketingClientDrafts.spendPaymentState("Paid"))
+    }
+
+    @Test
+    fun spendDraftRespectsSelectedPaymentStatus() {
+        val v = MarketingClientFormValues(
+            mode = MarketingClientModes.SPEND,
+            amount = "42000",
+            spendStatus = "Paid",
+            occurredOn = "2026-11-29",
+        )
+        val sub = MarketingClientDrafts.build(v, "spend-key-1") as MarketingClientSubmission.Record
+        assertEquals("PAID", sub.drafts.first().paymentState)
+        assertEquals("42000", sub.drafts.first().contract?.receivedAmount)
+    }
+
+    @Test
+    fun spendPartPaidEmbedsReceivedAmount() {
+        val v = MarketingClientFormValues(
+            mode = MarketingClientModes.SPEND,
+            amount = "42000",
+            spendStatus = "Part paid",
+            paidAmount = "15000",
+            occurredOn = "2026-11-29",
+        )
+        val sub = MarketingClientDrafts.build(v, "spend-pp-1") as MarketingClientSubmission.Record
+        assertEquals("PART_PAID", sub.drafts.first().paymentState)
+        assertEquals("15000", sub.drafts.first().contract?.receivedAmount)
+    }
+
+    @Test
     fun marketingQaCopySaysCampaign() {
         OperatingQaState.entries.forEach { s ->
             val copy = OperatingQaCopy.marketing(s)

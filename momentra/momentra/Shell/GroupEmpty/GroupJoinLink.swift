@@ -40,6 +40,10 @@ enum GroupJoinLink {
         let parts = raw.split(separator: "?").first.map(String.init) ?? raw
         let segs = parts.split(separator: "#").first.map(String.init) ?? parts
         let pieces = segs.split(separator: "/").map(String.init)
+        // Never claim company `/c/` links — those redeem via CompanyJoinLink.
+        if pieces.contains(where: { $0.lowercased() == "c" || $0.lowercased() == "company" }) {
+            return nil
+        }
         if let marker = pieces.firstIndex(where: { $0.lowercased() == "j" || $0.lowercased() == "join" }) {
             return sanitize(pieces.dropFirst(marker + 1).first)
         }

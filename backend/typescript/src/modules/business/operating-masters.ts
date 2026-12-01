@@ -15,11 +15,20 @@ import { manufacturingMasterPayloadCheck } from './operating-manufacturing-p1';
 import { consumerMasterPayloadCheck } from './operating-consumer-service-p1';
 import type { PoolClient } from 'pg';
 import { z } from 'zod';
-import { gstStateName } from './operating-gst-states';
+import { gstStateName, normalizeGstState } from './operating-gst-states';
+import { validateGstin } from './operating-gstin';
 import { HSN_FORMAT_MESSAGE, isValidHsnCode } from './operating-hsn';
 import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { assertGovernanceAllowed } from '../governance/resolver';
+
+/** Location-kind masters that may carry a branch GSTIN on the shared `gstin` column. */
+export const LOCATION_MASTER_KINDS = [
+  'LOCATION',
+  'WAREHOUSE',
+  'ROUTE',
+  'STATION',
+] as const;
 
 export const OPERATING_MASTER_KINDS = [
   'SKU',
@@ -560,6 +569,32 @@ const MASTER_COLUMNS = `master_id, company_id, moment_id, kind, name, code, unit
   gstin, business_state, billing_state, delivery_state, parent_master_id, status, payload,
   version, created_at, updated_at`;
 
+/**
+ * Blank GSTIN → null. Location kinds validate checksum/state; other kinds keep a trimmed uppercase string
+ * (party drafts may still be mid-type).
+ */
+export function normalizeMasterGstin(
+  kind: string | null | undefined,
+  gstin: string | null | undefined,
+  billingState?: string | null
+): string | null {
+  if (gstin == null) return null;
+  const raw = String(gstin).trim();
+  if (!raw) return null;
+  const kindUp = String(kind ?? '').trim().toUpperCase();
+  if (!(LOCATION_MASTER_KINDS as readonly string[]).includes(kindUp)) {
+    return raw.toUpperCase().slice(0, 20);
+  }
+  const stateCode = normalizeGstState(billingState)?.code ?? null;
+  const checked = validateGstin(raw, stateCode);
+  if (!checked.ok) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, checked.message, 400, {
+      fieldErrors: { gstin: checked.message },
+    });
+  }
+  return checked.gstin;
+}
+
 function isoDay(value: string | null | undefined): string | null {
   const text = String(value ?? '').trim();
   if (!text) return null;
@@ -752,6 +787,7 @@ export async function createOperatingMaster(
     throwMasterCheck(marketingOwnMasterCheck(await momentSetupSubtype(client, body.momentId), body));
   }
   applyManufacturingPayloadCheck(body.kind, body);
+  const gstin = normalizeMasterGstin(body.kind, body.gstin, body.billingState);
   try {
     const inserted = await client.query<MasterRow>(
       `INSERT INTO business.operating_master (
@@ -787,7 +823,7 @@ export async function createOperatingMaster(
         body.salePriceIncludesGst ?? null,
         body.purchasePriceIncludesGst ?? null,
         isoDay(body.gstEffectiveFrom),
-        body.gstin ?? null,
+        gstin,
         body.businessState ?? null,
         body.billingState ?? null,
         body.deliveryState ?? null,
@@ -818,15 +854,21 @@ export async function updateOperatingMaster(
   if (body.momentId) {
     throwMasterCheck(marketingOwnMasterCheck(await momentSetupSubtype(client, body.momentId), body));
   }
+  const needsKindLookup = Boolean(body.payload || body.gstin != null) && !body.kind;
+  const kindRow = needsKindLookup
+    ? await client.query<{ kind: string }>(
+        `SELECT kind FROM business.operating_master WHERE company_id = $1 AND master_id = $2`,
+        [companyId, masterId]
+      ).catch(() => ({ rows: [] as Array<{ kind: string }> }))
+    : null;
+  const resolvedKind = body.kind ?? kindRow?.rows[0]?.kind ?? null;
   if (body.payload) {
-    const kindRow = body.kind
-      ? null
-      : await client.query<{ kind: string }>(
-          `SELECT kind FROM business.operating_master WHERE company_id = $1 AND master_id = $2`,
-          [companyId, masterId]
-        ).catch(() => ({ rows: [] as Array<{ kind: string }> }));
-    applyManufacturingPayloadCheck(body.kind ?? kindRow?.rows[0]?.kind ?? null, body);
+    applyManufacturingPayloadCheck(resolvedKind, body);
   }
+  const gstin =
+    body.gstin === undefined
+      ? undefined
+      : normalizeMasterGstin(resolvedKind, body.gstin, body.billingState);
   try {
     const updated = await client.query<MasterRow>(
       `UPDATE business.operating_master SET
@@ -885,7 +927,7 @@ export async function updateOperatingMaster(
         body.salePriceIncludesGst ?? null,
         body.purchasePriceIncludesGst ?? null,
         isoDay(body.gstEffectiveFrom),
-        body.gstin ?? null,
+        gstin ?? null,
         body.businessState ?? null,
         body.billingState ?? null,
         body.deliveryState ?? null,

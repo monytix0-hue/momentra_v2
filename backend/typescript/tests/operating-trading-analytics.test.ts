@@ -298,13 +298,28 @@ describe('trading / distribution functional analytics NA-T / M0 / M2', () => {
       contract: saleWrite.contract,
     });
     assert.equal(tradingStockPositions(asTrading([opening, sale])).find((row) => row.item === 'SKU-T')?.onHand, 10);
+    const shipWrite = validateTradingWrite(
+      write({
+        eventType: 'SHIPMENT',
+        title: 'SKU-T',
+        quantity: '2',
+        unit: 'pcs',
+        parentEventId: 'sale',
+        lines: [{ itemName: 'SKU-T', quantity: '2', unit: 'pcs', unitPrice: '0' }],
+        contract: { shipmentStatus: 'DELIVERED', orderSide: 'SALES' },
+      }),
+      asTrading([opening, sale])
+    );
+    assert.equal(shipWrite.ok, true);
+    if (!shipWrite.ok) return;
     const delivered = event('ship', 'SHIPMENT', {
       title: 'SKU-T',
       quantity: '2',
       unit: 'pcs',
       occurredAt: '2026-10-11T00:00:00.000Z',
+      parentEventId: 'sale',
       lines: [{ itemName: 'SKU-T', quantity: '2', unit: 'pcs', unitPrice: '0' }],
-      contract: { shipmentStatus: 'DELIVERED' },
+      contract: shipWrite.contract,
     });
     assert.equal(tradingStockPositions(asTrading([opening, sale, delivered])).find((row) => row.item === 'SKU-T')?.onHand, 8);
   });
@@ -520,7 +535,16 @@ describe('trading / distribution functional analytics NA-T / M0 / M2', () => {
       counterpartyName: 'Supplier B',
       paymentRelevance: 'PAYABLE',
       paymentStatus: 'PENDING',
-      contract: { receiptState: 'AWAITING', paymentState: 'PART_PAID', receivedAmount: '30000.0000', ownership: 'OWNED' },
+      dueAt: '2026-10-31',
+      contract: {
+        receiptState: 'AWAITING',
+        paymentState: 'PART_PAID',
+        receivedAmount: '30000.0000',
+        ownership: 'OWNED',
+        promisedAt: '2026-10-25',
+        entryMode: 'ITEMIZED',
+      },
+      lines: [{ itemName: 'Widget', quantity: '40', unit: 'pc', unitPrice: '2000' }],
     });
     const pay = event('pay', 'PAYMENT', {
       amount: '30000.0000',
@@ -1029,33 +1053,32 @@ describe('trading / distribution functional analytics NA-T / M0 / M2', () => {
         }),
       ],
     });
-    const stock = tradingStockPositions([
-      {
-        operatingEventId: 'open',
-        eventType: 'STOCK',
-        title: 'Widget',
-        amount: null,
-        paymentStatus: 'NONE',
-        approvalStatus: 'NONE',
-        occurredAt: '2026-10-10T10:00:00.000Z',
-        quantity: '10',
-        unit: 'pc',
-        contract: { stockAction: 'SET', stockReason: 'opening', ownership: 'OWNED' },
-      },
-      {
-        operatingEventId: 'drop',
-        eventType: 'DELIVERY',
-        title: 'Widget',
-        amount: null,
-        paymentStatus: 'NONE',
-        approvalStatus: 'NONE',
-        occurredAt: '2026-10-11T10:00:00.000Z',
-        parentEventId: 'sale',
-        quantity: '4',
-        unit: 'pc',
-        contract: { shipmentStatus: 'DELIVERED' },
-      },
-    ]);
+    const stock = tradingStockPositions(
+      asTrading([
+        event('open', 'STOCK', {
+          title: 'Widget',
+          quantity: '10',
+          unit: 'pc',
+          contract: { stockAction: 'SET', stockReason: 'opening', ownership: 'OWNED' },
+        }),
+        event('sale', 'SALE', {
+          title: 'Widget',
+          amount: '1000.0000',
+          quantity: '4',
+          counterpartyName: 'Buyer A',
+          paymentStatus: 'COLLECTED',
+          paymentRelevance: 'RECEIVABLE',
+          contract: { entryMode: 'QUICK', paymentState: 'RECEIVED', goodsStatus: 'LATER' },
+        }),
+        event('drop', 'DELIVERY', {
+          title: 'Widget',
+          quantity: '4',
+          unit: 'pc',
+          parentEventId: 'sale',
+          contract: { shipmentStatus: 'DELIVERED', orderSide: 'SALES' },
+        }),
+      ])
+    );
     assert.equal(stock[0]?.onHand, 6);
     assert.ok(view.attention.some((item) => item.kind === 'PENDING_ORDER'));
     assert.ok(view.attention.some((item) => item.kind === 'PENDING_DELIVERY'));
@@ -1277,6 +1300,8 @@ describe('trading / distribution functional analytics NA-T / M0 / M2', () => {
     const postedSale = event('sale', 'SALE', {
       title: 'Exclusive sale',
       amount: exclusive.amount,
+      quantity: '1',
+      unit: 'pc',
       paymentStatus: 'PENDING',
       paymentRelevance: 'RECEIVABLE',
       counterpartyName: 'Buyer',
@@ -1544,6 +1569,8 @@ describe('trading / distribution functional analytics NA-T / M0 / M2', () => {
     const posted = event('sale5', 'SALE', {
       title: 'Added sale',
       amount: added.amount,
+      quantity: '1',
+      unit: 'pc',
       paymentStatus: 'PENDING',
       paymentRelevance: 'RECEIVABLE',
       counterpartyName: 'Buyer',

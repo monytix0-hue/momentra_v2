@@ -75,6 +75,8 @@ struct OperatingActivityPayload: Decodable, Identifiable {
     let unit: String?
     let parentEventId: String?
     let status: String?
+    var activityType: String? = nil
+    var ownerName: String? = nil
     let orderSide: String?
     let estimatedAmount: String?
     /// Restaurant floor table on ORDER / SALE activity rows.
@@ -479,6 +481,8 @@ struct OperatingProjectionPayload: Decodable {
     let attention: [OperatingAttentionPayload]?
     let paymentReadiness: [OperatingPaymentPayload]?
     let activity: [OperatingActivityPayload]?
+    /// Marketing open ACTIVITY rows for the whole Moment (not pulse-date-filtered). Prefer for Depend-on / Progress / Spend / Result pickers.
+    let openActivities: [OperatingActivityPayload]?
     let life: OperatingLifePayload?
     let memory: OperatingMemoryPayload?
     let boards: OperatingBoardsPayload?
@@ -6533,6 +6537,7 @@ final class APIClient {
         channelName: String? = nil,
         counterpartyName: String? = nil,
         paymentStatus: String? = nil,
+        paymentState: String? = nil,
         occurredAt: String? = nil,
         parentEventId: String? = nil,
         quantity: String? = nil,
@@ -6621,6 +6626,7 @@ final class APIClient {
             let channelName: String?
             let counterpartyName: String?
             let paymentStatus: String?
+            let paymentState: String?
             let occurredAt: String?
             let parentEventId: String?
             let quantity: String?
@@ -6725,6 +6731,7 @@ final class APIClient {
             channelName: channelName,
             counterpartyName: counterpartyName,
             paymentStatus: paymentStatus,
+            paymentState: paymentState,
             occurredAt: Self.normalizeOperatingOccurredAt(occurredAt),
             parentEventId: parentEventId,
             quantity: quantity,
