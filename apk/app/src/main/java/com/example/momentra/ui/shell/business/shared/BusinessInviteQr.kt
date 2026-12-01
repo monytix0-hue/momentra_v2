@@ -35,6 +35,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,6 +53,7 @@ import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.CompanyInviteDto
 import com.example.momentra.data.api.CompanyMemberDto
 import com.example.momentra.data.api.MintCompanyInviteBody
+import com.example.momentra.data.api.UpdateCompanyMemberRoleBody
 import com.example.momentra.data.repository.BusinessSliceRepository
 import com.example.momentra.ui.shell.empty.group.DeviceContact
 import com.example.momentra.ui.shell.empty.group.generateInviteQrBitmap
@@ -64,6 +66,7 @@ import com.example.momentra.ui.theme.PlusJakartaSans
 import com.example.momentra.ui.theme.RestaurantEmber
 import com.example.momentra.ui.theme.RetailRose
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
@@ -318,6 +321,7 @@ internal fun BusinessInviteQr(
 ) {
     val context = LocalContext.current
     val density = LocalDensity.current
+    val scope = rememberCoroutineScope()
     var companyId by remember(momentId) { mutableStateOf<String?>(null) }
     var roleCode by remember { mutableStateOf(defaultRoleCode) }
     var roleLabel by remember {
@@ -332,6 +336,8 @@ internal fun BusinessInviteQr(
     var contacts by remember { mutableStateOf<List<DeviceContact>>(emptyList()) }
     var members by remember { mutableStateOf<List<CompanyMemberDto>>(emptyList()) }
     var membersLoading by remember { mutableStateOf(false) }
+    var busyMembershipId by remember { mutableStateOf<String?>(null) }
+    var memberRoleError by remember { mutableStateOf<String?>(null) }
     var hasContacts by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
@@ -815,7 +821,46 @@ internal fun BusinessInviteQr(
                     letterSpacing = 0.4.sp,
                 )
                 activeMembers.forEach { member ->
-                    BusinessInviteMemberRow(member = member, palette = palette)
+                    BusinessInviteMemberRow(
+                        member = member,
+                        palette = palette,
+                        roles = roles,
+                        canEditRole = canInvite &&
+                            !member.membershipType.equals("OWNER", ignoreCase = true),
+                        busy = busyMembershipId == member.membershipId,
+                        onRoleChange = { nextRole ->
+                            val id = companyId ?: return@BusinessInviteMemberRow
+                            scope.launch {
+                                busyMembershipId = member.membershipId
+                                memberRoleError = null
+                                runCatching {
+                                    ApiClient.apiService.updateCompanyMemberRole(
+                                        companyId = id,
+                                        membershipId = member.membershipId,
+                                        idempotencyKey = UUID.randomUUID().toString(),
+                                        body = UpdateCompanyMemberRoleBody(operatingRole = nextRole),
+                                    ).data
+                                }.fold(
+                                    onSuccess = {
+                                        busyMembershipId = null
+                                        refreshMembers(id)
+                                    },
+                                    onFailure = {
+                                        busyMembershipId = null
+                                        memberRoleError = it.message ?: "Could not update role"
+                                    },
+                                )
+                            }
+                        },
+                    )
+                }
+                memberRoleError?.let { err ->
+                    Text(
+                        err,
+                        color = palette.negative,
+                        fontSize = 12.sp,
+                        fontFamily = PlusJakartaSans,
+                    )
                 }
             }
         }
@@ -883,71 +928,118 @@ internal val TradingInvitePalette = InvitePalette(
     negative = Color(0xFFF87171),
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BusinessInviteMemberRow(
     member: CompanyMemberDto,
     palette: InvitePalette,
+    roles: List<Pair<String, String>>,
+    canEditRole: Boolean,
+    busy: Boolean,
+    onRoleChange: (String) -> Unit,
 ) {
     val name = member.displayName?.takeIf { it.isNotBlank() }
         ?: if (member.isSelf == true) "You" else "Member"
-    val roleLabel = member.operatingRole?.takeIf { it.isNotBlank() }?.let { businessInviteRoleLabel(it) }
-        ?: member.membershipType.replace('_', ' ').lowercase().replaceFirstChar { it.titlecase() }
+    val selectedRole = member.operatingRole?.takeIf { it.isNotBlank() }?.uppercase()
+    val roleLabel = selectedRole?.let { code ->
+        roles.firstOrNull { it.first.equals(code, ignoreCase = true) }?.second
+            ?: businessInviteRoleLabel(code)
+    } ?: member.membershipType.replace('_', ' ').lowercase().replaceFirstChar { it.titlecase() }
     val active = member.status.equals("ACTIVE", ignoreCase = true)
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .background(palette.field)
             .border(1.dp, palette.chipStroke, RoundedCornerShape(8.dp))
             .padding(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(28.dp)
-                .clip(CircleShape)
-                .background(palette.accent.copy(alpha = 0.2f)),
-            contentAlignment = Alignment.Center,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?",
-                color = palette.accent,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = PlusJakartaSans,
-            )
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                name,
-                color = palette.textPrimary,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 13.sp,
-                fontFamily = PlusJakartaSans,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                roleLabel,
-                color = palette.textMuted,
-                fontSize = 11.sp,
-                fontFamily = PlusJakartaSans,
-            )
-        }
-        Text(
-            if (active) "Active" else member.status.replaceFirstChar { it.titlecase() },
-            color = if (active) palette.accent else palette.warning,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = PlusJakartaSans,
-            modifier = Modifier
-                .clip(RoundedCornerShape(999.dp))
-                .background(
-                    if (active) palette.accent.copy(alpha = 0.12f) else palette.warning.copy(alpha = 0.12f),
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(palette.accent.copy(alpha = 0.2f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "?",
+                    color = palette.accent,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = PlusJakartaSans,
                 )
-                .padding(horizontal = 8.dp, vertical = 4.dp),
-        )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    name,
+                    color = palette.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 13.sp,
+                    fontFamily = PlusJakartaSans,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    roleLabel,
+                    color = palette.textMuted,
+                    fontSize = 11.sp,
+                    fontFamily = PlusJakartaSans,
+                )
+            }
+            Text(
+                if (active) "Active" else member.status.replaceFirstChar { it.titlecase() },
+                color = if (active) palette.accent else palette.warning,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = PlusJakartaSans,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(
+                        if (active) palette.accent.copy(alpha = 0.12f) else palette.warning.copy(alpha = 0.12f),
+                    )
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+            )
+        }
+        if (canEditRole) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                roles.forEach { (code, label) ->
+                    val selected = selectedRole == code.uppercase()
+                    Text(
+                        label,
+                        color = if (selected) palette.textPrimary else palette.textMuted,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = PlusJakartaSans,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(
+                                if (selected) palette.accent.copy(alpha = 0.25f) else palette.chip,
+                            )
+                            .border(
+                                1.dp,
+                                if (selected) palette.accent else palette.chipStroke,
+                                RoundedCornerShape(999.dp),
+                            )
+                            .then(
+                                if (!busy && !selected) {
+                                    Modifier.clickable { onRoleChange(code) }
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                }
+            }
+        }
     }
 }
 

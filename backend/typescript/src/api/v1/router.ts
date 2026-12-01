@@ -760,6 +760,42 @@ v1Router.get('/companies/:companyId/members', async (req, res, next) => {
   }
 });
 
+v1Router.patch(
+  '/companies/:companyId/members/:membershipId',
+  requireIdempotencyKey,
+  async (req, res, next) => {
+    try {
+      const ctx = req.requestContext!;
+      const body = parseBody(businessMembership.updateCompanyMemberRoleSchema, req.body ?? {});
+      const result = await runCommand({
+        operationCode: 'COMPANY_MEMBER_ROLE_UPDATE',
+        idempotencyKey: req.idempotencyKey!,
+        body,
+        ctx,
+        resourceType: 'COMPANY_MEMBERSHIP',
+        execute: async (client, b) => {
+          const r = await businessMembership.updateCompanyMemberRole(
+            client,
+            ctx,
+            param(req.params.companyId),
+            param(req.params.membershipId),
+            b as z.infer<typeof businessMembership.updateCompanyMemberRoleSchema>
+          );
+          return { result: r, resourceId: r.membershipId };
+        },
+      });
+      publishProjectionUpdated(
+        ctx.userId,
+        ['BUSINESS_PULSE', 'BUSINESS_OPERATING', 'BUSINESS_MOMENTS'],
+        ctx.correlationId
+      );
+      res.json(commandEnvelope(result, ctx.correlationId));
+    } catch (e) {
+      next(e);
+    }
+  }
+);
+
 v1Router.post('/companies/:companyId/leave', requireIdempotencyKey, async (req, res, next) => {
   try {
     const ctx = req.requestContext!;

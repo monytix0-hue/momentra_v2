@@ -382,7 +382,14 @@ struct MarketingClientMastersView: View {
     @State private var error: String?
     @State private var form: FormKind? = nil
 
-    private var resolvedCompanyId: String? { companyId ?? projection?.companyId }
+    /// Prefer the moment's projection company — shell `companyId` can be the invitee's home firm.
+    private var resolvedCompanyId: String? {
+        let fromProjection = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let fromProjection, !fromProjection.isEmpty { return fromProjection }
+        let fromProp = companyId?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let fromProp, !fromProp.isEmpty { return fromProp }
+        return nil
+    }
 
     private var rows: [OperatingMasterPayload] {
         let kinds = own ? MarketingMasterCopy.ownKinds(tab) : tab.kinds

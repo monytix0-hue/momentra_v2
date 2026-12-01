@@ -6296,6 +6296,15 @@ final class APIClient {
         let status: String
     }
 
+    struct UpdateCompanyMemberRoleResult: Decodable {
+        let companyId: String
+        let membershipId: String
+        let userId: String
+        let membershipType: String
+        let operatingRole: String
+        let status: String
+    }
+
     struct BusinessInvoiceLineInput: Encodable {
         let description: String
         let quantity: String
@@ -7228,6 +7237,22 @@ final class APIClient {
         return try await authorizedPost(
             path: "v1/companies/\(companyId)/members",
             body: Body(userId: userId, membershipType: membershipType),
+            idempotencyKey: idempotencyKey
+        )
+    }
+
+    func updateCompanyMemberRole(
+        companyId: String,
+        membershipId: String,
+        operatingRole: String,
+        idempotencyKey: String = UUID().uuidString
+    ) async throws -> UpdateCompanyMemberRoleResult {
+        struct Body: Encodable {
+            let operatingRole: String
+        }
+        return try await authorizedPatch(
+            path: "v1/companies/\(companyId)/members/\(membershipId)",
+            body: Body(operatingRole: operatingRole),
             idempotencyKey: idempotencyKey
         )
     }

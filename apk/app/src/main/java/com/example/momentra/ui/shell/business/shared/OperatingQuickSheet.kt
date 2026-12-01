@@ -6555,7 +6555,19 @@ private fun buildDraft(
             else -> parentId.ifBlank { null }
         },
         revisesEventId = if ((mode == "ORDER" || mode == "APPOINTMENT") && parentId.isNotBlank()) parentId else revisesEventId?.takeIf { it.isNotBlank() },
-        masterKind = if (mode == "MASTERS") masterKind.ifBlank { null } else null,
+        // Relationship Quick Adds (Add Supplier / Partner) must post nested payload.master
+        // so companyMasters EVENT fallback lists them in itemized LOVs for every member —
+        // same path as LOV "Create" which already sets masterKind on UPDATE.
+        masterKind = when (mode) {
+            "MASTERS" -> masterKind.ifBlank { null }
+            "SUPPLIER" -> if (distribution) "PRINCIPAL" else "SUPPLIER"
+            "PARTNER" -> when {
+                choice.equals("Vendor", ignoreCase = true) -> "VENDOR"
+                client -> "CUSTOMER"
+                else -> "SUPPLIER"
+            }
+            else -> null
+        },
         masterGstApplicable = if (mode == "MASTERS") when (gstApplicable) {
             "Yes" -> "YES"
             "No" -> "NO"

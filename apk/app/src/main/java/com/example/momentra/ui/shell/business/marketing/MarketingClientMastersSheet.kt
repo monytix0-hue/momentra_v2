@@ -67,8 +67,11 @@ internal fun MarketingClientMastersSheet(
     var form by remember(tab) { mutableStateOf<MkMasterForm?>(null) }
     var saving by remember { mutableStateOf(false) }
 
-    LaunchedEffect(context.companyId, refresh) {
-        val companyId = context.companyId ?: return@LaunchedEffect
+    // Prefer projection company so invitees don't list/write under their home firm.
+    val resolvedCompanyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId
+
+    LaunchedEffect(resolvedCompanyId, refresh) {
+        val companyId = resolvedCompanyId ?: return@LaunchedEffect
         repo.listMasters(companyId, momentId = context.momentId).fold(
             onSuccess = { masters = it; loadError = null },
             onFailure = { loadError = it.message ?: "Try again." },
@@ -100,7 +103,7 @@ internal fun MarketingClientMastersSheet(
     }
 
     fun submit(block: suspend (String) -> Result<*>) {
-        val companyId = context.companyId
+        val companyId = resolvedCompanyId
         if (companyId == null) {
             saveError = "Masters need a company. This campaign is not attached to one yet."
             return

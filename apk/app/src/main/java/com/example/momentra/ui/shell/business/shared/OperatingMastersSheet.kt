@@ -159,8 +159,8 @@ internal fun OperatingMastersSheet(
         form = tab
     }
 
-    LaunchedEffect(context.companyId, tab, refresh) {
-        val companyId = context.companyId ?: return@LaunchedEffect
+    LaunchedEffect(model.companyId, context.companyId, tab, refresh) {
+        val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId ?: return@LaunchedEffect
         if (tab == OperatingMasterTab.Invite) return@LaunchedEffect
         if (tab == OperatingMasterTab.PriceLists) {
             repo.listPriceLists(companyId, context.momentId).fold(
@@ -814,7 +814,8 @@ private fun OperatingMasterForm(
     }
 
     fun submitMaster() {
-        val companyId = context.companyId ?: return
+        // Prefer projection company so invitees don't write masters under their home company.
+        val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: context.companyId ?: return
         if (isSku && !CreateSkuRules.canSave(name, unit, conversionToBase)) {
             localError = "Enter a name and a positive conversion factor for pack, box, carton or dozen."
             return

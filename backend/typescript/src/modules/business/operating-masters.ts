@@ -236,6 +236,33 @@ async function momentSetupSubtype(client: PoolClient, momentId: string | null | 
   return row.rows[0]?.subtype ?? null;
 }
 
+/**
+ * Masters are company-scoped; a momentId on the body must belong to that company.
+ * Without this, an invited member can POST their home companyId + host momentId and
+ * orphan parties (Sandeep/Deccan vs Kaveri/Gate QA).
+ */
+async function assertMomentBelongsToCompany(
+  client: PoolClient,
+  companyId: string,
+  momentId: string
+): Promise<void> {
+  const row = await client.query<{ company_id: string }>(
+    `SELECT company_id FROM business.business_moment_context WHERE moment_id = $1`,
+    [momentId]
+  );
+  const owner = row.rows[0]?.company_id;
+  if (!owner) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Moment is not attached to a company.', 400, {
+      fieldErrors: { momentId: 'Unknown business moment.' },
+    });
+  }
+  if (owner !== companyId) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Moment does not belong to this company.', 400, {
+      fieldErrors: { momentId: 'Use the company that owns this moment.' },
+    });
+  }
+}
+
 /** P1: validates + normalizes Manufacturing payload keys (bom, reorderPoint, minStock) in place. */
 function applyManufacturingPayloadCheck(kind: string | null | undefined, body: { payload?: Record<string, unknown> | undefined }): void {
   if (!body.payload) return;
@@ -795,6 +822,7 @@ export async function createOperatingMaster(
     companyId,
   });
   if (body.momentId) {
+    await assertMomentBelongsToCompany(client, companyId, body.momentId);
     throwMasterCheck(marketingOwnMasterCheck(await momentSetupSubtype(client, body.momentId), body));
   }
   applyManufacturingPayloadCheck(body.kind, body);
@@ -863,6 +891,7 @@ export async function updateOperatingMaster(
     companyId,
   });
   if (body.momentId) {
+    await assertMomentBelongsToCompany(client, companyId, body.momentId);
     throwMasterCheck(marketingOwnMasterCheck(await momentSetupSubtype(client, body.momentId), body));
   }
   const needsKindLookup = Boolean(body.payload || body.gstin != null) && !body.kind;
@@ -1124,6 +1153,7 @@ export async function createPriceList(
     companyId,
   });
   if (body.momentId) {
+    await assertMomentBelongsToCompany(client, companyId, body.momentId);
     throwMasterCheck(marketingOwnRateCardCheck(await momentSetupSubtype(client, body.momentId), body.payload));
   }
   const saved = await client.query<{ price_list_id: string }>(

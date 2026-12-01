@@ -888,37 +888,57 @@ struct TypedOperatingQuickAddForm: View {
     private func createLovMaster(kind: String, name: String, unit: String?, conversion: String?) async {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
+        let subtype = (projection?.subtype ?? "").uppercased()
+        let distribution = subtype == "DISTRIBUTION_DEALERSHIP"
         let masterKind: String = {
             switch kind.uppercased() {
-            case "BUYER", "CUSTOMER": return "BUYER"
-            case "SUPPLIER": return "SUPPLIER"
+            case "BUYER", "CUSTOMER":
+                return distribution ? "DEALER" : "BUYER"
+            case "SUPPLIER":
+                return distribution ? "PRINCIPAL" : "SUPPLIER"
             case "UOM": return "UOM"
             default: return "PRODUCT"
             }
         }()
+        let partyKind = ["BUYER", "CUSTOMER", "SUPPLIER", "DEALER", "PRINCIPAL", "VENDOR"].contains(masterKind)
         do {
-            _ = try await APIClient.shared.recordOperatingEvent(
-                momentId: momentId,
-                eventType: "UPDATE",
-                title: trimmed,
-                amount: nil,
-                note: nil,
-                channelName: nil,
-                counterpartyName: (masterKind == "BUYER" || masterKind == "SUPPLIER") ? trimmed : nil,
-                paymentStatus: nil,
-                occurredAt: nil,
-                parentEventId: nil,
-                quantity: nil,
-                unit: unit,
-                itemName: masterKind == "PRODUCT" ? trimmed : nil,
-                masterKind: masterKind,
-                conversionToBase: conversion,
-                idempotencyKey: UUID().uuidString
-            )
+            var optionId = "local-\(trimmed)"
+            if partyKind, let companyId = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !companyId.isEmpty {
+                let created = try await APIClient.shared.createOperatingMaster(
+                    companyId: companyId,
+                    body: OperatingMasterCreateBody(
+                        kind: masterKind,
+                        name: trimmed,
+                        momentId: momentId
+                    ),
+                    idempotencyKey: UUID().uuidString
+                )
+                if !created.id.isEmpty { optionId = created.id }
+            } else {
+                _ = try await APIClient.shared.recordOperatingEvent(
+                    momentId: momentId,
+                    eventType: "UPDATE",
+                    title: trimmed,
+                    amount: nil,
+                    note: nil,
+                    channelName: nil,
+                    counterpartyName: partyKind ? trimmed : nil,
+                    paymentStatus: nil,
+                    occurredAt: nil,
+                    parentEventId: nil,
+                    quantity: nil,
+                    unit: unit,
+                    itemName: masterKind == "PRODUCT" ? trimmed : nil,
+                    masterKind: masterKind,
+                    conversionToBase: conversion,
+                    idempotencyKey: UUID().uuidString
+                )
+            }
             applyLovSelection(
                 kind: kind,
                 option: OperatingLovOption(
-                    id: "local-\(trimmed)",
+                    id: optionId,
                     name: trimmed,
                     kind: kind.uppercased(),
                     subtitle: unit.map { "Base unit: \($0)" },
@@ -1093,9 +1113,22 @@ struct TypedOperatingQuickAddForm: View {
                     gstRate: taxOn ? BusinessSetupAmountFormatting.plainAmount(draft.gstRate).nilIfBlank : nil
                 )]
             }()
+            let selectedCode = selected.uppercased()
+            let distribution = (projection?.subtype ?? "").uppercased() == "DISTRIBUTION_DEALERSHIP"
+            let relationshipMasterKind: String? = {
+                switch selectedCode {
+                case "SUPPLIER": return distribution ? "PRINCIPAL" : "SUPPLIER"
+                case "PARTNER":
+                    let choice = draft.paymentStatus.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if choice.caseInsensitiveCompare("Vendor") == .orderedSame { return "VENDOR" }
+                    return "SUPPLIER"
+                default: return nil
+                }
+            }()
+            let postType = (selectedCode == "SUPPLIER" || selectedCode == "PARTNER") ? "UPDATE" : selected
             _ = try await APIClient.shared.recordOperatingEvent(
                 momentId: momentId,
-                eventType: selected,
+                eventType: postType,
                 title: title,
                 amount: BusinessSetupAmountFormatting.plainAmount(draft.amount).nilIfBlank,
                 note: draft.note.nilIfBlank,
@@ -1105,6 +1138,7 @@ struct TypedOperatingQuickAddForm: View {
                 parentEventId: draft.parentEventId.nilIfBlank,
                 quantity: draft.quantity.nilIfBlank,
                 unit: draft.unit.nilIfBlank,
+                masterKind: relationshipMasterKind,
                 dueAt: draft.dueAt.nilIfBlank,
                 contract: contract,
                 lineItems: lines,

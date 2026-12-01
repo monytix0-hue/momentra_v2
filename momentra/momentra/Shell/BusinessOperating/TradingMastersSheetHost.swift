@@ -12,6 +12,16 @@ struct TradingMastersSheetHost: View {
     var onDismiss: () -> Void = {}
     var onSaved: () -> Void = {}
 
+    /// Prefer the moment's projection company — shell `companyId` can be the viewer's home
+    /// company (wrong) when invited into another firm's moment (Kaveri / Gate QA case).
+    private var resolvedCompanyId: String? {
+        let fromProjection = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let fromProjection, !fromProjection.isEmpty { return fromProjection }
+        let fromProp = companyId?.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let fromProp, !fromProp.isEmpty { return fromProp }
+        return nil
+    }
+
     @State private var tab: MasterTab = .catalogue
     @State private var remote: [OperatingMasterPayload] = []
     @State private var formOpen = false
@@ -305,7 +315,7 @@ struct TradingMastersSheetHost: View {
                 momentId: momentId,
                 projection: projection,
                 initialTab: initialTab,
-                companyId: companyId,
+                companyId: resolvedCompanyId,
                 onDismiss: onDismiss,
                 onSaved: onSaved,
                 variant: isOwnMarketing ? .own : .client
@@ -427,13 +437,13 @@ struct TradingMastersSheetHost: View {
                         momentId: momentId,
                         title: brand,
                         viewerRole: projection?.role,
-                        companyIdHint: companyId ?? projection?.companyId,
+                        companyIdHint: resolvedCompanyId,
                         accent: accent,
                         distribution: isDistribution,
                         showIntroHeader: true,
                         onError: { error = $0 }
                     )
-                } else if companyId == nil {
+                } else if resolvedCompanyId == nil {
                     Text("Masters need a company. This moment is not attached to one yet.")
                         .font(.system(size: 13))
                         .foregroundStyle(Color.white.opacity(0.6))
@@ -648,7 +658,7 @@ struct TradingMastersSheetHost: View {
                     if let error {
                         Text(error).font(.system(size: 12)).foregroundStyle(Color(red: 0.97, green: 0.44, blue: 0.44))
                     }
-                    if tableBacked, companyId != nil, editing?.version != nil {
+                    if tableBacked, resolvedCompanyId != nil, editing?.version != nil {
                         Button("Archive") { archiveConfirm = true }
                             .font(.system(size: 14, weight: .semibold))
                             .foregroundStyle(Color(red: 0.97, green: 0.44, blue: 0.44))
@@ -1071,7 +1081,7 @@ struct TradingMastersSheetHost: View {
                 .background(accent)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
 
-                if tableBacked, companyId != nil, editing?.version != nil {
+                if tableBacked, resolvedCompanyId != nil, editing?.version != nil {
                     Button("Archive") { archiveConfirm = true }
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(Color(red: 0.97, green: 0.44, blue: 0.44))
@@ -1364,7 +1374,7 @@ struct TradingMastersSheetHost: View {
     }
 
     private func reloadMasters() async {
-        guard let companyId, !companyId.isEmpty else { return }
+        guard let companyId = resolvedCompanyId, !companyId.isEmpty else { return }
         do {
             var payload = try await APIClient.shared.listOperatingMasters(
                 companyId: companyId,
@@ -1407,7 +1417,7 @@ struct TradingMastersSheetHost: View {
     private func saveMaster() async {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        guard let companyId else {
+        guard let companyId = resolvedCompanyId else {
             error = "Masters need a company."
             return
         }
@@ -1530,7 +1540,7 @@ struct TradingMastersSheetHost: View {
     }
 
     private func archiveMaster() async {
-        guard let existing = editing, let companyId, let version = existing.version else {
+        guard let existing = editing, let companyId = resolvedCompanyId, let version = existing.version else {
             error = "Company or version missing for archive."
             return
         }
@@ -1984,7 +1994,7 @@ struct TradingMastersSheetHost: View {
     private func savePriceList() async {
         let trimmed = plName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        guard let companyId else {
+        guard let companyId = resolvedCompanyId else {
             error = "Masters need a company."
             return
         }

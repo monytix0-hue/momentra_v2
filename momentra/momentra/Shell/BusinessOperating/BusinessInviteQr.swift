@@ -30,6 +30,8 @@ struct BusinessInviteQrView: View {
     @State private var shareItems: [Any] = []
     @State private var members: [APIClient.CompanyMemberPayload] = []
     @State private var membersLoading = false
+    @State private var busyMembershipId: String?
+    @State private var memberRoleError: String?
 
     private var roles: [(code: String, label: String)] {
         distribution
@@ -388,6 +390,11 @@ struct BusinessInviteQrView: View {
                     ForEach(active) { member in
                         businessInviteMemberRow(member)
                     }
+                    if let memberRoleError, !memberRoleError.isEmpty {
+                        Text(memberRoleError)
+                            .font(.system(size: 12))
+                            .foregroundStyle(Color(red: 0.97, green: 0.44, blue: 0.44))
+                    }
                 }
             }
         }
@@ -398,34 +405,63 @@ struct BusinessInviteQrView: View {
         let name = trimmedName.isEmpty
             ? (member.isSelf == true ? "You" : "Member")
             : trimmedName
+        let selectedRole = (member.operatingRole ?? "").trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let roleLabel: String = {
-            if let code = member.operatingRole?.trimmingCharacters(in: .whitespacesAndNewlines), !code.isEmpty {
-                return Self.viewerRoleLabel(code)
+            if !selectedRole.isEmpty {
+                if let match = roles.first(where: { $0.code.caseInsensitiveCompare(selectedRole) == .orderedSame }) {
+                    return match.label
+                }
+                return Self.viewerRoleLabel(selectedRole)
             }
             return member.membershipType.replacingOccurrences(of: "_", with: " ").capitalized
         }()
         let active = member.status.caseInsensitiveCompare("ACTIVE") == .orderedSame
-        return HStack(spacing: 10) {
-            initialsAvatar(name)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name)
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                Text(roleLabel)
-                    .font(.system(size: 11))
-                    .foregroundStyle(muted)
+        let canEditRole = canInvite && member.membershipType.caseInsensitiveCompare("OWNER") != .orderedSame
+        let busy = busyMembershipId == member.membershipId
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                initialsAvatar(name)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Text(roleLabel)
+                        .font(.system(size: 11))
+                        .foregroundStyle(muted)
+                }
+                Spacer(minLength: 0)
+                Text(active ? "Active" : member.status.capitalized)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(active ? accent : Color(red: 0.96, green: 0.72, blue: 0.24))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(
+                        (active ? accent : Color(red: 0.96, green: 0.72, blue: 0.24)).opacity(0.12),
+                        in: Capsule()
+                    )
             }
-            Spacer(minLength: 0)
-            Text(active ? "Active" : member.status.capitalized)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(active ? accent : Color(red: 0.96, green: 0.72, blue: 0.24))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 4)
-                .background(
-                    (active ? accent : Color(red: 0.96, green: 0.72, blue: 0.24)).opacity(0.12),
-                    in: Capsule()
-                )
+            if canEditRole {
+                HStack(spacing: 8) {
+                    ForEach(roles, id: \.code) { opt in
+                        let isSelected = selectedRole == opt.code.uppercased()
+                        Text(opt.label)
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(isSelected ? Color.white : muted)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(isSelected ? accent.opacity(0.25) : field)
+                            .overlay(
+                                Capsule().stroke(isSelected ? accent : chipStroke)
+                            )
+                            .clipShape(Capsule())
+                            .onTapGesture {
+                                guard !busy, !isSelected else { return }
+                                Task { await changeMemberRole(member, to: opt.code) }
+                            }
+                    }
+                }
+            }
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -510,6 +546,23 @@ struct BusinessInviteQrView: View {
             members = try await APIClient.shared.listCompanyMembers(companyId: companyId)
         } catch {
             // Keep prior roster on transient failure.
+        }
+    }
+
+    private func changeMemberRole(_ member: APIClient.CompanyMemberPayload, to operatingRole: String) async {
+        guard let companyId, !companyId.isEmpty else { return }
+        busyMembershipId = member.membershipId
+        memberRoleError = nil
+        defer { busyMembershipId = nil }
+        do {
+            _ = try await APIClient.shared.updateCompanyMemberRole(
+                companyId: companyId,
+                membershipId: member.membershipId,
+                operatingRole: operatingRole
+            )
+            await loadMembers()
+        } catch {
+            memberRoleError = error.localizedDescription
         }
     }
 

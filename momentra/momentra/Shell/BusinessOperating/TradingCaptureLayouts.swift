@@ -300,7 +300,23 @@ struct TradingCaptureForm: View {
         case "DELIVERY": return "SHIPMENT"
         case "CUSTOMER_ORDER", "PURCHASE_ORDER", "KOT_SEND": return "ORDER"
         case "STATUS", "KOT_FIRE": return "UPDATE"
+        // Relationship Quick Adds (APK SUPPLIER/PARTNER) → UPDATE + nested master.
+        case "SUPPLIER", "PARTNER": return "UPDATE"
         default: return mode.uppercased()
+        }
+    }
+
+    /// Nested `payload.master.kind` for relationship Quick Adds (APK `buildDraft` parity).
+    private var relationshipMasterKind: String? {
+        switch mode.uppercased() {
+        case "SUPPLIER":
+            return isDistribution ? "PRINCIPAL" : "SUPPLIER"
+        case "PARTNER":
+            let choice = draft.paymentChoice.trimmingCharacters(in: .whitespacesAndNewlines)
+            if choice.caseInsensitiveCompare("Vendor") == .orderedSame { return "VENDOR" }
+            return "SUPPLIER"
+        default:
+            return nil
         }
     }
 
@@ -1728,7 +1744,8 @@ struct TradingCaptureForm: View {
             productMrp: product?.mrp,
             onHandQty: nil,
             returnDirection: draft.returnDirection,
-            deliveryDirection: draft.shipmentDirection
+            deliveryDirection: draft.shipmentDirection,
+            tableMasters: tableMasters
         )
     }
 
@@ -2128,29 +2145,50 @@ struct TradingCaptureForm: View {
         guard !trimmed.isEmpty else { return }
         let masterKind: String = {
             switch kind.uppercased() {
-            case "BUYER", "CUSTOMER": return "BUYER"
-            case "SUPPLIER": return "SUPPLIER"
+            case "BUYER", "CUSTOMER":
+                return isDistribution ? "DEALER" : "BUYER"
+            case "SUPPLIER":
+                return isDistribution ? "PRINCIPAL" : "SUPPLIER"
             case "UOM": return "UOM"
             default: return "PRODUCT"
             }
         }()
+        let partyKind = ["BUYER", "CUSTOMER", "SUPPLIER", "DEALER", "PRINCIPAL", "VENDOR"].contains(masterKind)
         do {
-            _ = try await APIClient.shared.recordOperatingEvent(
-                momentId: momentId,
-                eventType: "UPDATE",
-                title: trimmed,
-                amount: nil,
-                counterpartyName: (masterKind == "BUYER" || masterKind == "SUPPLIER") ? trimmed : nil,
-                unit: unit,
-                itemName: masterKind == "PRODUCT" ? trimmed : nil,
-                masterKind: masterKind,
-                conversionToBase: conversion,
-                idempotencyKey: UUID().uuidString
-            )
+            var optionId = "local-\(trimmed)"
+            // Parties: company table master (Marketing createParty / Principals) so itemized LOVs
+            // and other users see them via listOperatingMasters — not EVENT-only UPDATE.
+            if partyKind, let companyId = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !companyId.isEmpty {
+                let created = try await APIClient.shared.createOperatingMaster(
+                    companyId: companyId,
+                    body: OperatingMasterCreateBody(
+                        kind: masterKind,
+                        name: trimmed,
+                        momentId: momentId
+                    ),
+                    idempotencyKey: UUID().uuidString
+                )
+                if !created.id.isEmpty { optionId = created.id }
+                await loadTableMasters()
+            } else {
+                _ = try await APIClient.shared.recordOperatingEvent(
+                    momentId: momentId,
+                    eventType: "UPDATE",
+                    title: trimmed,
+                    amount: nil,
+                    counterpartyName: partyKind ? trimmed : nil,
+                    unit: unit,
+                    itemName: masterKind == "PRODUCT" ? trimmed : nil,
+                    masterKind: masterKind,
+                    conversionToBase: conversion,
+                    idempotencyKey: UUID().uuidString
+                )
+            }
             applyLov(
                 kind: kind,
                 option: OperatingLovOption(
-                    id: "local-\(trimmed)",
+                    id: optionId,
                     name: trimmed,
                     kind: kind.uppercased(),
                     subtitle: unit.map { "Base unit: \($0)" },
@@ -2543,6 +2581,7 @@ struct TradingCaptureForm: View {
                 unit: draft.unit.nilIfBlank,
                 itemName: draft.itemName.nilIfBlank ?? draft.savedLines.first?.itemName,
                 unitPrice: BusinessSetupAmountFormatting.plainAmount(draft.unitPrice).nilIfBlank,
+                masterKind: relationshipMasterKind,
                 revisesEventId: revises,
                 dueAt: mode.uppercased() == "SPEND"
                     ? TradingQuickAddPolicy.normalizeExpensePayload(
