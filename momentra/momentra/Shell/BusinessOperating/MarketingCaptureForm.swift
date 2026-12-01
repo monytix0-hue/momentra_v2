@@ -390,7 +390,21 @@ struct MarketingCaptureForm: View {
             v.dependsOn = parent?.title ?? ""
             v.plannedStart = day
             v.ownerName = row.ownerName ?? ""
-            if let t = row.activityType, !t.isEmpty { v.activityType = t }
+            if let stage = row.lifecycleStage, !stage.isEmpty {
+                v.lifecycleStage = MarketingTaxonomy.stageLabel(stage)
+            }
+            if let scope = row.activityScope, !scope.isEmpty {
+                v.activityScope = MarketingTaxonomy.scopeCode(scope) == "CHANNEL" ? "Channel" : "Campaign"
+            } else if !(row.channelName ?? "").isEmpty {
+                v.activityScope = "Channel"
+            }
+            if let family = row.channelFamily, !family.isEmpty {
+                v.channelFamily = MarketingTaxonomy.familyLabel(family)
+            }
+            if let t = row.activityType, !t.isEmpty {
+                v.activityType = t.prefix(1).uppercased() + t.dropFirst().lowercased()
+            }
+            v.suggestionName = row.title
         case MarketingClientModes.progress:
             // Progress parent is the ACTIVITY being progressed — never the dependency chain.
             if row.eventType.uppercased() == "ACTIVITY" {
@@ -510,13 +524,37 @@ struct MarketingCaptureForm: View {
 
     @ViewBuilder
     private var activityFields: some View {
+        MkSectionLabel(text: MarketingClientQuickAddCopy.activityStageHeader)
+        MkChips(options: MarketingTaxonomy.lifecycleStages, selected: values.lifecycleStage, error: errors["lifecycleStage"]) {
+            applyLifecycleStage($0)
+        }
+        MkSectionLabel(text: MarketingClientQuickAddCopy.activityScopeHeader)
+        MkChips(options: MarketingTaxonomy.activityScopes, selected: values.activityScope, error: errors["activityScope"]) {
+            applyActivityScope($0)
+        }
+        if MarketingTaxonomy.scopeCode(values.activityScope) == "CHANNEL" {
+            MkSectionLabel(text: MarketingClientQuickAddCopy.activityFamilyHeader)
+            MkChips(options: MarketingTaxonomy.channelFamilies, selected: values.channelFamily, error: errors["channelFamily"]) {
+                applyChannelFamily($0)
+            }
+            MkSelectRow(label: "Channel", value: values.channel, placeholder: "Pick a configured channel", error: errors["channel"]) {
+                lovTarget = .channel
+            }
+        }
         MkSectionLabel(text: MarketingClientQuickAddCopy.activityDetailsHeader)
-        MkChips(options: MarketingClientQuickAddCopy.activityTypes, selected: values.activityType, error: errors["activityType"]) {
-            values.activityType = $0
+        let suggestions = MarketingTaxonomy.suggestionNames(
+            stage: values.lifecycleStage,
+            scope: values.activityScope,
+            family: values.channelFamily.isEmpty ? nil : values.channelFamily
+        )
+        MkChips(options: suggestions, selected: values.suggestionName.isEmpty ? suggestions[0] : values.suggestionName) {
+            applySuggestion($0)
         }
         MkTextField(label: "Title", text: $values.title, placeholder: "e.g. Diwali reel · cut 2", error: errors["title"])
+        MkChips(options: MarketingTaxonomy.operationalActions, selected: values.activityType, error: errors["activityType"]) {
+            values.activityType = $0
+        }
         MkTextField(label: "Milestone", text: $values.milestone, placeholder: "Optional")
-        MkSelectRow(label: "Channel", value: values.channel, placeholder: "Pick a channel", error: errors["channel"]) { lovTarget = .channel }
         MkTextField(label: "Creative version", text: $values.creativeVersion, placeholder: "e.g. v2")
         MkSectionLabel(text: MarketingClientQuickAddCopy.activityOwnershipHeader)
         MkSelectRow(label: "Owner", value: values.ownerName, placeholder: "Pick a team member") { lovTarget = .owner }
@@ -525,6 +563,65 @@ struct MarketingCaptureForm: View {
         MkSelectRow(label: "Depends on", value: values.dependsOn, placeholder: "Optional") { lovTarget = .dependsOn }
         Toggle("Proof required to mark done", isOn: $values.proofRequired)
             .font(.system(size: 13)).foregroundStyle(MkUi.theme.ink).tint(MkUi.theme.accent)
+    }
+
+    private func applyLifecycleStage(_ stage: String) {
+        values.lifecycleStage = stage
+        clearIncompatibleChannelIfNeeded()
+        refreshSuggestionPrefill()
+    }
+
+    private func applyActivityScope(_ scope: String) {
+        values.activityScope = scope
+        if MarketingTaxonomy.scopeCode(scope) == "CAMPAIGN" {
+            values.channel = ""
+            values.channelFamily = ""
+        }
+        clearIncompatibleChannelIfNeeded()
+        refreshSuggestionPrefill()
+    }
+
+    private func applyChannelFamily(_ family: String) {
+        values.channelFamily = family
+        clearIncompatibleChannelIfNeeded()
+        refreshSuggestionPrefill()
+    }
+
+    private func applySuggestion(_ name: String) {
+        values.suggestionName = name
+        if name != "Custom" {
+            let hit = MarketingTaxonomy.suggestion(
+                stage: values.lifecycleStage,
+                scope: values.activityScope,
+                family: values.channelFamily.isEmpty ? nil : values.channelFamily
+            )
+            values.title = hit.name
+            values.activityType = hit.action
+        }
+    }
+
+    private func refreshSuggestionPrefill() {
+        let hit = MarketingTaxonomy.suggestion(
+            stage: values.lifecycleStage,
+            scope: values.activityScope,
+            family: values.channelFamily.isEmpty ? nil : values.channelFamily
+        )
+        values.suggestionName = hit.name
+        if values.title.isEmpty || MarketingTaxonomy.suggestionNames(
+            stage: values.lifecycleStage,
+            scope: values.activityScope,
+            family: values.channelFamily.isEmpty ? nil : values.channelFamily
+        ).contains(values.title) {
+            values.title = hit.name
+        }
+        values.activityType = hit.action
+    }
+
+    private func clearIncompatibleChannelIfNeeded() {
+        // Channel cleared only when scope moves to campaign or family changes away from current channel hint.
+        if MarketingTaxonomy.scopeCode(values.activityScope) == "CAMPAIGN" {
+            values.channel = ""
+        }
     }
 
     @ViewBuilder

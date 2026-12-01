@@ -211,7 +211,8 @@ enum MarketingMasterCopy {
     /// Server `MARKETING_RATE_UNITS`.
     static let rateUnits = ["HOUR", "DAY", "DELIVERABLE", "MONTH", "RETAINER", "FIXED"]
     static let billingCycles = ["Monthly", "Quarterly", "One-time"]
-    static let channelGroups = ["Paid", "Owned", "Earned"]
+    /// v6: navigate 12 channel families → persist detailed channel IDs (family is roll-up only).
+    static let channelGroups = MarketingTaxonomy.channelFamilies
     static let teamTypes = ["Channel", "Team member"]
 
     static func tabForLabel(_ label: String?) -> Tab {
@@ -291,8 +292,10 @@ enum MarketingMasterCopy {
     }
 
     static func channelPayload(group: String?, platform: String?, primaryMetric: String?) -> [String: OperatingPayloadValue] {
-        clean([
-            "channelGroup": str(group?.uppercased()),
+        let family = group.map { MarketingTaxonomy.familyCode($0) }
+        return clean([
+            "channelGroup": str(family),
+            "channelFamily": str(family),
             "platform": str(platform),
             "primaryMetric": str(primaryMetric?.uppercased()),
             "defaultUnit": str(primaryMetric.map { MarketingClientQuickAddCopy.metricUnit($0) }),
@@ -1023,7 +1026,7 @@ private struct MarketingChannelTeamForm: View {
 
     @State private var type = "Channel"
     @State private var name = ""
-    @State private var group = "Paid"
+    @State private var group = MarketingTaxonomy.channelFamilies[0]
     @State private var platform = ""
     @State private var metric = "LEADS"
     @State private var errors: [String: String] = [:]
@@ -1040,6 +1043,7 @@ private struct MarketingChannelTeamForm: View {
             MkChips(options: MarketingMasterCopy.teamTypes, selected: type) { type = $0 }
             MkTextField(label: "Name", text: $name, placeholder: type == "Channel" ? "e.g. Instagram" : "e.g. Priya (Design)", error: errors["name"])
             if type == "Channel" {
+                Text("Channel family").font(.system(size: 12, weight: .medium)).foregroundStyle(MkUi.theme.body)
                 MkChips(options: MarketingMasterCopy.channelGroups, selected: group) { group = $0 }
                 MkTextField(label: "Platform", text: $platform, placeholder: "e.g. Meta, Google")
                 Text("Primary metric").font(.system(size: 12, weight: .medium)).foregroundStyle(MkUi.theme.body)

@@ -2,6 +2,7 @@ package com.example.momentra.ui.shell.business.shared
 
 import com.example.momentra.data.api.OperatingMasterDto
 import com.example.momentra.data.api.OperatingProjectionDto
+import com.example.momentra.ui.shell.business.marketing.MarketingTaxonomy
 import java.math.BigDecimal
 
 /** Table rows first, then projection rows that are not already present by id. */
@@ -422,7 +423,12 @@ fun buildMarketingClientLovOptions(kind: String, model: OperatingProjectionDto):
         OperatingLovKind.OPEN_ACTIVITIES -> openActivitySource.filter {
             it.eventType.equals("ACTIVITY", true) && !closed(it.status)
         }.map {
-            val typeLabel = it.activityType
+            val stage = it.lifecycleStage?.let { s -> MarketingTaxonomy.stageLabel(s) }
+            val scope = it.activityScope?.let { s ->
+                if (MarketingTaxonomy.scopeCode(s) == "CHANNEL") "Channel" else "Campaign"
+            }
+            val family = it.channelFamily?.let { f -> MarketingTaxonomy.familyLabel(f) }
+            val action = it.activityType
                 ?.replace('_', ' ')
                 ?.lowercase()
                 ?.split(' ')
@@ -431,9 +437,14 @@ fun buildMarketingClientLovOptions(kind: String, model: OperatingProjectionDto):
                 id = it.id,
                 name = it.title,
                 kind = k,
-                subtitle = listOfNotNull(typeLabel, it.channelName, it.status?.replace('_', ' ')?.lowercase())
-                    .joinToString(" · ")
-                    .ifBlank { null },
+                subtitle = listOfNotNull(
+                    stage,
+                    scope,
+                    family,
+                    it.channelName,
+                    action,
+                    it.status?.replace('_', ' ')?.lowercase(),
+                ).joinToString(" · ").ifBlank { null },
             )
         }
         OperatingLovKind.TEAM_MEMBER -> (model.participants + mastersOf("STAFF").map { it.name })

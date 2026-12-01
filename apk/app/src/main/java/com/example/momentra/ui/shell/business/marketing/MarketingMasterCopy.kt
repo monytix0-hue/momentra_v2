@@ -161,7 +161,8 @@ object MarketingMasterCopy {
     /** Server `MARKETING_RATE_UNITS`. */
     val RATE_UNITS = listOf("HOUR", "DAY", "DELIVERABLE", "MONTH", "RETAINER", "FIXED")
     val BILLING_CYCLES = listOf("Monthly", "Quarterly", "One-time")
-    val CHANNEL_GROUPS = listOf("Paid", "Owned", "Earned")
+    /** v6: twelve channel families (roll-up only — persist detailed channel IDs). */
+    val CHANNEL_GROUPS = MarketingTaxonomy.CHANNEL_FAMILIES
     val TEAM_TYPES = listOf("Channel", "Team member")
 
     fun tabForLabel(label: String?): Tab {
@@ -226,14 +227,18 @@ object MarketingMasterCopy {
         ),
     )
 
-    fun channelPayload(group: String?, platform: String?, primaryMetric: String?): Map<String, Any?> = clean(
-        mapOf(
-            "channelGroup" to group?.trim()?.uppercase(),
-            "platform" to platform?.trim(),
-            "primaryMetric" to primaryMetric?.trim()?.uppercase(),
-            "defaultUnit" to primaryMetric?.let { MarketingClientQuickAddCopy.metricUnit(it) },
-        ),
-    )
+    fun channelPayload(group: String?, platform: String?, primaryMetric: String?): Map<String, Any?> {
+        val family = group?.let { MarketingTaxonomy.familyCode(it) }
+        return clean(
+            mapOf(
+                "channelGroup" to family,
+                "channelFamily" to family,
+                "platform" to platform?.trim(),
+                "primaryMetric" to primaryMetric?.trim()?.uppercase(),
+                "defaultUnit" to primaryMetric?.let { MarketingClientQuickAddCopy.metricUnit(it) },
+            ),
+        )
+    }
 
     fun rateCardPayload(
         clientMasterId: String?, serviceMasterId: String?, rateUnit: String?, rate: String?,

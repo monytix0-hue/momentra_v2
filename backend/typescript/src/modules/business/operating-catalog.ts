@@ -64,9 +64,12 @@ import {
   marketingAttention,
   marketingCpl,
   marketingCurrentActivityStatus,
+  marketingFamilyRollups,
   marketingMetricTarget,
   marketingProgress,
   marketingRoas,
+  marketingStageReadiness,
+  marketingTaxonomyCatalog,
   rollMarketingLedger,
   MARKETING_METRICS,
   type MarketingEvent,
@@ -2158,8 +2161,12 @@ export interface OperatingProjection {
     unit: string | null;
     parentEventId: string | null;
     status: string | null;
-    /** Marketing ACTIVITY contract — picker subtitles (Creative, Publish, …). */
+    /** Marketing ACTIVITY contract — operational action (Creative, Publish, …). */
     activityType?: string | null;
+    lifecycleStage?: string | null;
+    activityScope?: string | null;
+    channelFamily?: string | null;
+    channelId?: string | null;
     ownerName?: string | null;
     orderSide: string | null;
     estimatedAmount: string | null;
@@ -2198,6 +2205,10 @@ export interface OperatingProjection {
     parentEventId: string | null;
     status: string | null;
     activityType?: string | null;
+    lifecycleStage?: string | null;
+    activityScope?: string | null;
+    channelFamily?: string | null;
+    channelId?: string | null;
     ownerName?: string | null;
     orderSide: string | null;
     estimatedAmount: string | null;
@@ -2246,6 +2257,12 @@ export interface MarketingInsight {
   orderAchievement: string | null;
   salesAchievement: string | null;
   roas: string | null;
+  /** v6 lifecycle stage readiness (Done / eligible / blocked / overdue). */
+  stageReadiness?: ReturnType<typeof marketingStageReadiness>;
+  /** v6 channel-family presentation roll-ups. */
+  familyRollups?: ReturnType<typeof marketingFamilyRollups>;
+  /** Shared ATY/CH catalog for clients (mirrored constants may still ship offline). */
+  taxonomy?: ReturnType<typeof marketingTaxonomyCatalog>;
 }
 
 export interface OperatingBoardRow {
@@ -3047,6 +3064,9 @@ export function projectOperatingMoment(args: {
           );
         })(),
         roas: visible ? marketingRoas(pulseEvents) : null,
+        stageReadiness: marketingStageReadiness(pulseEvents.map(toMarketingEventRow)),
+        familyRollups: marketingFamilyRollups(pulseEvents.map(toMarketingEventRow)),
+        taxonomy: marketingTaxonomyCatalog(),
       }
     : null;
   const quickAdds = (sub?.quickAdds ?? [])
@@ -3179,6 +3199,10 @@ export function projectOperatingMoment(args: {
       ...(args.familyCode === 'MARKETING_CAMPAIGNS' && row.eventType === 'ACTIVITY'
         ? {
             activityType: row.marketing?.activityType ?? null,
+            lifecycleStage: row.marketing?.lifecycleStage ?? null,
+            activityScope: row.marketing?.activityScope ?? null,
+            channelFamily: row.marketing?.channelFamily ?? null,
+            channelId: row.marketing?.channelId ?? null,
             ownerName: row.marketing?.ownerName ?? null,
           }
         : {}),
@@ -3215,6 +3239,10 @@ export function projectOperatingMoment(args: {
             parentEventId: row.parentEventId ?? null,
             status,
             activityType: row.marketing?.activityType ?? null,
+            lifecycleStage: row.marketing?.lifecycleStage ?? null,
+            activityScope: row.marketing?.activityScope ?? null,
+            channelFamily: row.marketing?.channelFamily ?? null,
+            channelId: row.marketing?.channelId ?? null,
             ownerName: row.marketing?.ownerName ?? null,
             orderSide: null,
             estimatedAmount: null,

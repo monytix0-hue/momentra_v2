@@ -701,7 +701,14 @@ export async function listOperatingMasters(
   client: PoolClient,
   ctx: RequestContext,
   companyId: string,
-  filters: { kind?: string; search?: string; momentId?: string; includeArchived?: boolean } = {}
+  filters: {
+    kind?: string;
+    search?: string;
+    momentId?: string;
+    /** When true with momentId, only rows tagged to that moment (excludes company-shared null). */
+    momentIdExact?: boolean;
+    includeArchived?: boolean;
+  } = {}
 ): Promise<{ items: OperatingMasterRecord[] }> {
   await assertGovernanceAllowed(client, ctx, {
     actionCode: 'OPERATING_MASTER_READ',
@@ -721,7 +728,11 @@ export async function listOperatingMasters(
   }
   if (filters.momentId) {
     values.push(filters.momentId);
-    conditions.push(`(moment_id IS NULL OR moment_id = $${values.length})`);
+    if (filters.momentIdExact) {
+      conditions.push(`moment_id = $${values.length}`);
+    } else {
+      conditions.push(`(moment_id IS NULL OR moment_id = $${values.length})`);
+    }
   }
   const rows = await client.query<MasterRow>(
     `SELECT ${MASTER_COLUMNS}

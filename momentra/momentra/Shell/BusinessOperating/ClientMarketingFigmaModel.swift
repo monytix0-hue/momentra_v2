@@ -426,15 +426,37 @@ enum ClientMarketingFigmaModel {
         if let records = metric(group, "records") { card.stats.append(.init(label: "Records", value: records)) }
         let todayCount = rows.filter { $0.occurredAt.prefix(10) == today }.count
         if !rows.isEmpty { card.stats.append(.init(label: "Events today", value: "\(todayCount)")) }
+        // v6 stage readiness drill-down (Done / eligible / blocked — no KPI from stage).
+        for stage in (p.marketing?.stageReadiness ?? []).prefix(4) {
+            let label = stage.label ?? stage.stage ?? "Stage"
+            let status = (stage.status ?? "NOT_PLANNED").replacingOccurrences(of: "_", with: " ").lowercased()
+            if status == "not planned" { continue }
+            let done = stage.done ?? 0
+            let eligible = stage.eligible ?? 0
+            card.stats.append(.init(label: label, value: "\(done)/\(eligible) · \(status)"))
+        }
         card.rows = rows.prefix(rowLimit).map { row in
             let chip = clean(row.badge) ?? titled(row.status)
+            let stage = row.lifecycleStage.map { MarketingTaxonomy.stageLabel($0) }
+            let family = row.channelFamily.map { MarketingTaxonomy.familyLabel($0) }
             return ClientMktRow(
                 title: row.title,
-                subtitle: clean(row.subtitle) ?? join([row.channelName ?? row.counterpartyName, dayMonth(row.occurredAt)]),
+                subtitle: clean(row.subtitle) ?? join([stage, family, row.channelName ?? row.counterpartyName, dayMonth(row.occurredAt)]),
                 chip: chip,
                 tone: barTone(chip),
                 activityId: row.eventType.uppercased() == "ACTIVITY" ? row.id : nil
             )
+        }
+        // Family roll-ups under activity (presentation only).
+        for fam in (p.marketing?.familyRollups ?? []).prefix(3) {
+            let label = fam.label ?? fam.family ?? "Family"
+            let acts = fam.activities ?? 0
+            card.rows.append(ClientMktRow(
+                title: label,
+                subtitle: "\(acts) activities",
+                trailing: fam.spend,
+                tone: .accent
+            ))
         }
         return card
     }

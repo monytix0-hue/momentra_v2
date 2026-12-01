@@ -142,9 +142,16 @@ extension MarketingClientQuickAddCopy {
         }
     }
 
-    static let activityTypes = ["Creative", "Publish", "Booking", "Event", "Hold"]
+    /// Legacy chip labels — prefer `MarketingTaxonomy.lifecycleStages` for QA-01.
+    static let activityTypes = MarketingTaxonomy.lifecycleStages
+    static let activityScopes = MarketingTaxonomy.activityScopes
+    static let channelFamilies = MarketingTaxonomy.channelFamilies
+    static let operationalActions = MarketingTaxonomy.operationalActions
     static let activityDetailsHeader = "Activity details"
     static let activityOwnershipHeader = "Ownership & timing"
+    static let activityStageHeader = "Lifecycle stage"
+    static let activityScopeHeader = "Scope"
+    static let activityFamilyHeader = "Channel family"
 
     static let progressModes = ["Incremental", "Cumulative"]
     static let progressStatuses = ["Not started", "In progress", "Blocked", "Done"]

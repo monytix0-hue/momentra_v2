@@ -264,8 +264,10 @@ fun AppShellScreen(
         prefs.getPendingCompanyJoinCode()?.let { PendingCompanyJoinInvite.hydrate(it) }
         PendingCompanyJoinInvite.code.collect { offered ->
             if (offered.isNullOrBlank()) return@collect
-            val code = PendingCompanyJoinInvite.consume(prefs) ?: return@collect
-            pendingCompanyJoinCode = code
+            // Peek only — consume after successful Join so dismiss can re-offer.
+            if (pendingCompanyJoinCode == null) {
+                pendingCompanyJoinCode = PendingCompanyJoinInvite.peek(prefs)
+            }
         }
     }
 
@@ -295,6 +297,10 @@ fun AppShellScreen(
             shellScope.launch {
                 accountRepository.listNotifications(limit = 1, unreadOnly = true)
                     .onSuccess { unreadNotificationCount = it.unreadCount }
+            }
+            if (pendingCompanyJoinCode == null) {
+                prefs.getPendingCompanyJoinCode()?.let { PendingCompanyJoinInvite.hydrate(it) }
+                pendingCompanyJoinCode = PendingCompanyJoinInvite.peek(prefs)
             }
         }
         if (state.selectedContext == AppContext.GROUP) {
@@ -1176,6 +1182,7 @@ fun AppShellScreen(
                     shellViewModel.redeemCompanyInvite(code) { result ->
                         result.fold(
                             onSuccess = {
+                                PendingCompanyJoinInvite.consume(prefs)
                                 pendingCompanyJoinCode = null
                                 val message = when {
                                     it.alreadyMember -> "Already a member"

@@ -382,6 +382,8 @@ struct ManageMomentFlowSheet: View {
                     ManageMomentDeleteSheet(
                         momentId: momentId,
                         momentTitle: momentTitle,
+                        isBusiness: isBusiness,
+                        companyId: companyId,
                         isPresented: Binding(
                             get: { subsheet != nil },
                             set: { if !$0 { subsheet = nil } }
@@ -392,7 +394,7 @@ struct ManageMomentFlowSheet: View {
                             onLifecycleChanged()
                         }
                     )
-                    .modifier(ManageMomentSubsheetChrome(isBusiness: isBusiness, detents: [.height(360)]))
+                    .modifier(ManageMomentSubsheetChrome(isBusiness: isBusiness, detents: [.height(isBusiness ? 460 : 360)]))
                 case .leaveTransfer:
                     LeaveTransferSheet(
                         leaveNoun: leaveNoun,
@@ -925,11 +927,14 @@ struct ManageMomentRenameSheet: View {
 struct ManageMomentDeleteSheet: View {
     let momentId: String
     let momentTitle: String
+    var isBusiness: Bool = false
+    var companyId: String? = nil
     @Binding var isPresented: Bool
     var onDeleted: () -> Void
 
     @State private var busy = false
     @State private var errorText: String?
+    @State private var taggedSkuCount: Int?
 
     var body: some View {
         VStack(spacing: 16) {
@@ -966,27 +971,48 @@ struct ManageMomentDeleteSheet: View {
                 .foregroundStyle(ManageMomentTokens.muted)
                 .multilineTextAlignment(.center)
 
+            if isBusiness {
+                Text(skuHelpCopy)
+                    .font(.system(size: 12))
+                    .foregroundStyle(ManageMomentTokens.muted)
+                    .multilineTextAlignment(.center)
+            }
+
             if let errorText {
                 Text(errorText)
                     .font(.system(size: 12))
                     .foregroundStyle(ManageMomentTokens.redText)
             }
 
-            Button {
-                Task { await delete() }
-            } label: {
-                if busy {
-                    ProgressView().tint(.white).frame(maxWidth: .infinity).padding(.vertical, 12)
-                } else {
-                    Text("Delete")
+            if isBusiness {
+                Button {
+                    Task { await delete(archiveMomentSkus: false) }
+                } label: {
+                    deleteButtonLabel(title: "Keep SKUs")
+                }
+                .background(ManageMomentTokens.red, in: RoundedRectangle(cornerRadius: 12))
+                .disabled(busy)
+
+                Button {
+                    Task { await delete(archiveMomentSkus: true) }
+                } label: {
+                    Text("Delete SKUs")
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 12)
                 }
+                .background(Color(hex: "#7F1D1D"), in: RoundedRectangle(cornerRadius: 12))
+                .disabled(busy)
+            } else {
+                Button {
+                    Task { await delete(archiveMomentSkus: false) }
+                } label: {
+                    deleteButtonLabel(title: "Delete")
+                }
+                .background(ManageMomentTokens.red, in: RoundedRectangle(cornerRadius: 12))
+                .disabled(busy)
             }
-            .background(ManageMomentTokens.red, in: RoundedRectangle(cornerRadius: 12))
-            .disabled(busy)
 
             Button("Cancel") { isPresented = false }
                 .font(.system(size: 15, weight: .semibold))
@@ -998,15 +1024,72 @@ struct ManageMomentDeleteSheet: View {
         }
         .padding(16)
         .modifier(ManageMomentGlassSurface())
+        .task(id: "\(companyId ?? "")-\(momentId)-\(isBusiness)") {
+            await loadTaggedSkuCount()
+        }
     }
 
-    private func delete() async {
+    private var skuHelpCopy: String {
+        switch taggedSkuCount {
+        case nil:
+            return "Checking SKUs created for this moment…"
+        case 0:
+            return "No SKUs are tagged only to this moment. Shared company catalogue stays either way."
+        case let .some(count):
+            let noun = count == 1 ? "SKU" : "SKUs"
+            return "\(count) \(noun) tagged to this moment. Delete SKUs archives those; shared company catalogue stays."
+        }
+    }
+
+    @ViewBuilder
+    private func deleteButtonLabel(title: String) -> some View {
+        if busy {
+            ProgressView().tint(.white).frame(maxWidth: .infinity).padding(.vertical, 12)
+        } else {
+            Text(title)
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12)
+        }
+    }
+
+    private func loadTaggedSkuCount() async {
+        guard isBusiness, let companyId, !companyId.isEmpty else {
+            taggedSkuCount = 0
+            return
+        }
+        do {
+            async let sku = APIClient.shared.listOperatingMasters(
+                companyId: companyId,
+                kind: "SKU",
+                momentId: momentId,
+                momentIdExact: true
+            )
+            async let product = APIClient.shared.listOperatingMasters(
+                companyId: companyId,
+                kind: "PRODUCT",
+                momentId: momentId,
+                momentIdExact: true
+            )
+            let ids = Set((try await sku).items.map(\.id) + (try await product).items.map(\.id))
+            taggedSkuCount = ids.count
+        } catch {
+            taggedSkuCount = 0
+        }
+    }
+
+    private func delete(archiveMomentSkus: Bool) async {
         busy = true
         errorText = nil
         defer { busy = false }
         do {
             let detail = try await APIClient.shared.getMomentDetail(momentId: momentId)
-            _ = try await APIClient.shared.deleteMoment(momentId: momentId, expectedVersion: detail.version)
+            _ = try await APIClient.shared.deleteMoment(
+                momentId: momentId,
+                expectedVersion: detail.version,
+                archiveMomentSkus: archiveMomentSkus
+            )
             onDeleted()
         } catch {
             let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription

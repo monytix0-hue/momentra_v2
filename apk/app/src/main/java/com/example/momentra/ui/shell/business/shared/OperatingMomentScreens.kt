@@ -647,6 +647,12 @@ fun OperatingMomentPage(
                                 palette = palette,
                                 onViewAllAttention = onViewAllAttention,
                                 onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
+                                projection = model,
+                                onEditActivity = { id ->
+                                    val row = model?.activity?.firstOrNull { it.id == id }
+                                        ?: model?.openActivities?.firstOrNull { it.id == id }
+                                    if (row != null) OperatingChromeState.reviseCapture = row
+                                },
                             )
                         isClientMarketing ->
                             ClientMarketingPulseGroups(

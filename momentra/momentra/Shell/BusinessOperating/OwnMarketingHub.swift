@@ -538,6 +538,9 @@ struct OwnMarketingPulseGroups: View {
     var onViewAllAttention: () -> Void
     /// Own: Pulse group → P01…P05 view-all.
     var onViewAllWidget: ((String) -> Void)? = nil
+    /// Figma-style activity rows for Pulse Edit (MKT-08 parity with Client).
+    var projection: OperatingProjectionPayload? = nil
+    var onEditActivity: ((String) -> Void)? = nil
 
     private func viewAll(_ code: String) -> (() -> Void)? {
         if let onViewAllWidget, let widget = ClientMarketingViewAll.widgetForPulseGroup(code) {
@@ -546,16 +549,33 @@ struct OwnMarketingPulseGroups: View {
         return code.uppercased() == "ATTENTION" ? onViewAllAttention : nil
     }
 
+    private func activityRows() -> [(title: String, badge: String, id: String?)] {
+        (projection?.activity ?? [])
+            .filter { $0.eventType.uppercased() == "ACTIVITY" }
+            .prefix(5)
+            .map { row in
+                let stage = row.lifecycleStage.map { MarketingTaxonomy.stageLabel($0) }
+                let family = row.channelFamily.map { MarketingTaxonomy.familyLabel($0) }
+                let scope = row.activityScope.map { MarketingTaxonomy.scopeCode($0) == "CHANNEL" ? "Channel" : "Campaign" }
+                let sub = [stage, scope, family, row.channelName].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
+                let title = sub.isEmpty ? row.title : "\(row.title) · \(sub)"
+                return (title, row.badge ?? row.status ?? "Open", row.id)
+            }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(groups) { group in
+                let isActivity = group.code.uppercased() == "ACTIVITY"
                 OwnSectionCard(
                     displayCode: OwnMarketingHub.pulseGroupDisplayCode(code: group.code, server: group.displayCode),
                     title: ownPulseGroupTitle(group.code),
                     metrics: (group.metrics ?? []).map { ($0.label.isEmpty ? $0.key : $0.label, $0.value) },
+                    editableRows: isActivity ? activityRows() : [],
                     why: group.why,
                     palette: palette,
-                    onViewAll: viewAll(group.code)
+                    onViewAll: viewAll(group.code),
+                    onEditActivity: onEditActivity
                 )
             }
         }
@@ -628,10 +648,13 @@ private struct OwnSectionCard: View {
     var detail: String? = nil
     var metrics: [(String, String)] = []
     var rows: [(String, String)] = []
+    /// Activity Pulse Edit rows — title, badge, optional operating event id.
+    var editableRows: [(title: String, badge: String, id: String?)] = []
     var why: String? = nil
     let palette: HubPalette
     var onViewAll: (() -> Void)? = nil
     var onClick: (() -> Void)? = nil
+    var onEditActivity: ((String) -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -685,6 +708,26 @@ private struct OwnSectionCard: View {
                     Text(row.1)
                         .font(.system(size: 11))
                         .foregroundStyle(palette.accent)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+                .background(BusinessTokens.Colors.marketingOwnInset)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+            ForEach(Array(editableRows.enumerated()), id: \.offset) { _, row in
+                HStack(spacing: 8) {
+                    Text(row.title)
+                        .font(.system(size: 13))
+                        .foregroundStyle(palette.text)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(row.badge)
+                        .font(.system(size: 11))
+                        .foregroundStyle(palette.accent)
+                    if let id = row.id, let onEditActivity {
+                        Button("Edit") { onEditActivity(id) }
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(BusinessTokens.Colors.marketingOwnAccentSoftLink)
+                    }
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)

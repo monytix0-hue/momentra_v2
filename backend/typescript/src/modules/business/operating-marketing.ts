@@ -5,6 +5,23 @@
  */
 
 import { stampPostedGst, type GstPostingContext, type GstPostingContract } from './operating-gst';
+import {
+  inferFamilyFromChannelName,
+  mapLegacyActivityType,
+  normalizeActivityScope,
+  normalizeChannelFamily,
+  normalizeLifecycleStage,
+  normalizeOperationalAction,
+  stageBucketStatus,
+  suggestionFor,
+  MARKETING_CHANNEL_FAMILIES,
+  MARKETING_LIFECYCLE_STAGES,
+  marketingTaxonomyCatalog,
+  type MarketingLifecycleCode,
+  type MarketingChannelFamilyCode,
+} from './marketing-taxonomy';
+
+export { marketingTaxonomyCatalog, mapLegacyActivityType, suggestionFor };
 
 /** Contract §3.1 channel names. Offline channels are included; impressions are never required. */
 export const MARKETING_CHANNEL_LOV = [
@@ -99,6 +116,19 @@ export interface MarketingFacts {
   severity?: string | null;
   assigneeName?: string | null;
   activityType?: string | null;
+  /** v6 lifecycle stage (PLAN…REVIEW). Independent of operational `activityType`. */
+  lifecycleStage?: string | null;
+  /** CAMPAIGN | CHANNEL */
+  activityScope?: string | null;
+  /** Configured channel id when scope is CHANNEL (family is never trusted from client). */
+  channelId?: string | null;
+  /** Derived server-side family roll-up (SOCIAL…OTHER). */
+  channelFamily?: string | null;
+  platformMethod?: string | null;
+  templateKey?: string | null;
+  templateVersion?: string | null;
+  /** True when stage could not be mapped from legacy activityType. */
+  legacyUnclassified?: boolean;
   milestone?: string | null;
   ownerName?: string | null;
   percentComplete?: number | null;
@@ -296,6 +326,13 @@ function parseClientContractFacts(rec: Record<string, unknown>): Partial<Marketi
     'severity',
     'assigneeName',
     'activityType',
+    'lifecycleStage',
+    'activityScope',
+    'channelId',
+    'channelFamily',
+    'platformMethod',
+    'templateKey',
+    'templateVersion',
     'milestone',
     'ownerName',
     'attributionWindow',
@@ -320,6 +357,7 @@ function parseClientContractFacts(rec: Record<string, unknown>): Partial<Marketi
     out.percentComplete = Number(rec.percentComplete);
   }
   if (rec.proofRequired === true) out.proofRequired = true;
+  if (rec.legacyUnclassified === true) out.legacyUnclassified = true;
   if (Array.isArray(rec.metricRows)) {
     out.metricRows = rec.metricRows
       .filter((row): row is Record<string, unknown> => Boolean(row) && typeof row === 'object')
@@ -854,6 +892,14 @@ export interface MarketingClientContract {
   severity?: string | null;
   assigneeName?: string | null;
   activityType?: string | null;
+  lifecycleStage?: string | null;
+  activityScope?: string | null;
+  channelId?: string | null;
+  /** Client may hint; server overwrites from configured channel / name. */
+  channelFamily?: string | null;
+  platformMethod?: string | null;
+  templateKey?: string | null;
+  templateVersion?: string | null;
   milestone?: string | null;
   ownerName?: string | null;
   percentComplete?: number | null;
@@ -1043,7 +1089,178 @@ function validateClientContract(
       }
     }
   }
+  if (input.eventType === 'ACTIVITY') {
+    const stage = normalizeLifecycleStage(c.lifecycleStage);
+    const scope = normalizeActivityScope(c.activityScope);
+    if (c.lifecycleStage && !stage) {
+      return { ok: false, message: 'Choose a lifecycle stage.' };
+    }
+    if (c.activityScope && !scope) {
+      return { ok: false, message: 'Choose campaign or channel scope.' };
+    }
+    if (scope === 'CHANNEL') {
+      const channel = (input.channelName ?? '').trim() || (c.channelId ?? '').trim();
+      if (!channel) {
+        return { ok: false, message: 'Pick a configured channel for channel-scoped work.' };
+      }
+      // Family label alone is not a channel id.
+      if (normalizeChannelFamily(channel) && !(input.channelName ?? '').trim()) {
+        return { ok: false, message: 'Pick a configured channel for channel-scoped work.' };
+      }
+    }
+    if (scope === 'CAMPAIGN' && (input.channelName ?? '').trim()) {
+      // Campaign-level activities must not carry a channel.
+      return { ok: false, message: 'Campaign-level activities do not use a channel.' };
+    }
+  }
   return { ok: true };
+}
+
+/**
+ * Normalize v6 lifecycle fields on ACTIVITY writes: map legacy chips, derive family,
+ * keep operational `activityType` independent of stage.
+ */
+export function normalizeMarketingActivityContract(args: {
+  eventType: string;
+  channelName?: string | null;
+  contract?: MarketingClientContract | null;
+}): MarketingClientContract {
+  const c: MarketingClientContract = { ...(args.contract ?? {}) };
+  if (args.eventType !== 'ACTIVITY') return c;
+
+  let stage = normalizeLifecycleStage(c.lifecycleStage);
+  let operational = normalizeOperationalAction(c.activityType);
+  let unclassified = false;
+
+  if (!stage || !operational) {
+    const mapped = mapLegacyActivityType(c.activityType);
+    if (!stage) stage = mapped.lifecycleStage;
+    if (!operational) operational = mapped.operationalAction;
+    unclassified = mapped.legacyUnclassified;
+  }
+
+  let scope = normalizeActivityScope(c.activityScope);
+  if (!scope) {
+    scope = (args.channelName ?? '').trim() || (c.channelId ?? '').trim() ? 'CHANNEL' : 'CAMPAIGN';
+  }
+
+  let family: MarketingChannelFamilyCode | null = null;
+  if (scope === 'CHANNEL') {
+    family =
+      normalizeChannelFamily(c.channelFamily) ??
+      inferFamilyFromChannelName(args.channelName) ??
+      inferFamilyFromChannelName(c.channelId) ??
+      null;
+  }
+
+  if (stage) c.lifecycleStage = stage;
+  c.activityScope = scope;
+  if (scope === 'CAMPAIGN') {
+    c.channelId = null;
+    c.channelFamily = null;
+  } else if (family) {
+    c.channelFamily = family;
+  }
+  if (operational) c.activityType = operational;
+  if (unclassified) (c as MarketingClientContract & { legacyUnclassified?: boolean }).legacyUnclassified = true;
+  return c;
+}
+
+/** Stage readiness roll-up for Pulse widgets (excludes draft/cancelled). */
+export function marketingStageReadiness(events: MarketingEvent[]): Array<{
+  stage: MarketingLifecycleCode;
+  label: string;
+  eligible: number;
+  done: number;
+  started: number;
+  blocked: number;
+  overdue: number;
+  status: ReturnType<typeof stageBucketStatus>;
+  legacy: number;
+}> {
+  const now = Date.now();
+  return MARKETING_LIFECYCLE_STAGES.map((stage) => {
+    const rows = events.filter((row) => {
+      if (row.eventType !== 'ACTIVITY' || !effective(row)) return false;
+      const f = factsOf(row);
+      const status = currentActivityStatus(row, events);
+      if (status === 'CANCELLED') return false;
+      const resolved =
+        normalizeLifecycleStage(f.lifecycleStage) ??
+        mapLegacyActivityType(f.activityType).lifecycleStage;
+      return resolved === stage.code;
+    });
+    const eligible = rows.length;
+    let done = 0;
+    let started = 0;
+    let blocked = 0;
+    let overdue = 0;
+    let legacy = 0;
+    for (const row of rows) {
+      const f = factsOf(row);
+      if (f.legacyUnclassified || (!f.lifecycleStage && mapLegacyActivityType(f.activityType).legacyUnclassified)) {
+        legacy += 1;
+      }
+      const status = currentActivityStatus(row, events);
+      if (activityClosed(status) && status !== 'CANCELLED') {
+        done += 1;
+        continue;
+      }
+      if (status === 'BLOCKED') blocked += 1;
+      else if (status === 'IN_PROGRESS' || status === 'POSTPONED') started += 1;
+      else if (row.dueAt && new Date(row.dueAt).getTime() < now) overdue += 1;
+      else if (status === 'OPEN' || !status) started += 1;
+    }
+    return {
+      stage: stage.code,
+      label: stage.label,
+      eligible,
+      done,
+      started,
+      blocked,
+      overdue,
+      status: stageBucketStatus({ eligible, done, started, blocked }),
+      legacy,
+    };
+  });
+}
+
+/** Channel-family spend / activity roll-up (presentation only — never a second cost). */
+export function marketingFamilyRollups(events: MarketingEvent[]): Array<{
+  family: MarketingChannelFamilyCode | 'LEGACY';
+  label: string;
+  activities: number;
+  spend: string;
+}> {
+  const buckets = new Map<string, { activities: number; spend: number }>();
+  for (const row of events) {
+    if (!effective(row)) continue;
+    const f = factsOf(row);
+    const family =
+      normalizeChannelFamily(f.channelFamily) ??
+      inferFamilyFromChannelName(row.channelName) ??
+      (row.eventType === 'ACTIVITY' && !f.lifecycleStage && mapLegacyActivityType(f.activityType).legacyUnclassified
+        ? 'LEGACY'
+        : null);
+    if (!family && row.eventType !== 'ACTIVITY' && row.eventType !== 'SPEND' && row.eventType !== 'VENDOR_COST') {
+      continue;
+    }
+    const key = family ?? (inferFamilyFromChannelName(row.channelName) ?? 'OTHER');
+    const cur = buckets.get(key) ?? { activities: 0, spend: 0 };
+    if (row.eventType === 'ACTIVITY') cur.activities += 1;
+    if (row.eventType === 'SPEND' || row.eventType === 'VENDOR_COST') cur.spend += num(row.amount);
+    buckets.set(key, cur);
+  }
+  const labels = new Map<string, string>([
+    ...MARKETING_CHANNEL_FAMILIES.map((f) => [f.code, f.label] as const),
+    ['LEGACY', 'Legacy / Unclassified'],
+  ]);
+  return [...buckets.entries()].map(([family, stats]) => ({
+    family: family as MarketingChannelFamilyCode | 'LEGACY',
+    label: labels.get(family) ?? family,
+    activities: stats.activities,
+    spend: stats.spend.toFixed(4),
+  }));
 }
 
 const MARKETING_FIELD_FOR_MESSAGE: Array<[RegExp, string]> = [
@@ -1080,6 +1297,10 @@ const MARKETING_FIELD_FOR_MESSAGE: Array<[RegExp, string]> = [
   [/^Use the party already on that record\./, 'counterparty'],
   [/^This campaign is (on hold|already on hold|not on hold)/, 'holdStatus'],
   [/^Activity is on hold — no spend while held/, 'holdStatus'],
+  [/^Choose a lifecycle stage\./, 'lifecycleStage'],
+  [/^Choose campaign or channel scope\./, 'activityScope'],
+  [/^Pick a configured channel for channel-scoped work\./, 'channel'],
+  [/^Campaign-level activities do not use a channel\./, 'channel'],
 ];
 
 /**

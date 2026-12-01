@@ -152,10 +152,16 @@ object MarketingClientQuickAddCopy {
 
     // region QA-01…QA-10 field specs (Figma `5:30680`…`5:31387`)
 
-    /** QA-01 Activity type chips. */
-    val ACTIVITY_TYPES: List<String> = listOf("Creative", "Publish", "Booking", "Event", "Hold")
+    /** QA-01 lifecycle stages (v6). Legacy Creative/Publish chips removed. */
+    val ACTIVITY_TYPES: List<String> = MarketingTaxonomy.LIFECYCLE_STAGES
+    val ACTIVITY_SCOPES: List<String> = MarketingTaxonomy.ACTIVITY_SCOPES
+    val CHANNEL_FAMILIES: List<String> = MarketingTaxonomy.CHANNEL_FAMILIES
+    val OPERATIONAL_ACTIONS: List<String> = MarketingTaxonomy.OPERATIONAL_ACTIONS
     const val ACTIVITY_DETAILS_HEADER = "Activity details"
     const val ACTIVITY_OWNERSHIP_HEADER = "Ownership & timing"
+    const val ACTIVITY_STAGE_HEADER = "Lifecycle stage"
+    const val ACTIVITY_SCOPE_HEADER = "Scope"
+    const val ACTIVITY_FAMILY_HEADER = "Channel family"
 
     /** QA-02 reporting mode chips. */
     val PROGRESS_MODES: List<String> = listOf("Incremental", "Cumulative")

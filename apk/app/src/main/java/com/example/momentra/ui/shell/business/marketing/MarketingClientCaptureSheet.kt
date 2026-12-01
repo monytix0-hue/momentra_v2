@@ -82,9 +82,19 @@ object MarketingClientFormDefaults {
                 dependsOn = parent?.title.orEmpty(),
                 plannedStart = day,
                 ownerName = row.ownerName.orEmpty(),
-                activityType = row.activityType?.takeIf { it.isNotBlank() }
-                    ?: MarketingClientQuickAddCopy.ACTIVITY_TYPES.firstOrNull { it.equals(row.title, ignoreCase = true) }
+                lifecycleStage = row.lifecycleStage?.takeIf { it.isNotBlank() }?.let { MarketingTaxonomy.stageLabel(it) }
+                    ?: v.lifecycleStage,
+                activityScope = when {
+                    !row.activityScope.isNullOrBlank() &&
+                        MarketingTaxonomy.scopeCode(row.activityScope) == "CHANNEL" -> "Channel"
+                    !row.channelName.isNullOrBlank() -> "Channel"
+                    else -> "Campaign"
+                },
+                channelFamily = row.channelFamily?.takeIf { it.isNotBlank() }?.let { MarketingTaxonomy.familyLabel(it) }
+                    ?: v.channelFamily,
+                activityType = row.activityType?.takeIf { it.isNotBlank() }?.lowercase()?.replaceFirstChar { c -> c.titlecase() }
                     ?: v.activityType,
+                suggestionName = row.title,
             )
             MarketingClientModes.PROGRESS -> {
                 // Progress parent is the ACTIVITY being progressed — never the dependency chain.
@@ -347,10 +357,80 @@ private fun ActivityFields(
     lov: (String) -> List<OperatingLovOption>,
     onChange: (MarketingClientFormValues) -> Unit,
 ) {
+    fun refreshSuggestion(next: MarketingClientFormValues): MarketingClientFormValues {
+        val hit = MarketingTaxonomy.suggestion(
+            next.lifecycleStage,
+            next.activityScope,
+            next.channelFamily.ifBlank { null },
+        )
+        val names = MarketingTaxonomy.suggestionNames(
+            next.lifecycleStage,
+            next.activityScope,
+            next.channelFamily.ifBlank { null },
+        )
+        val title = if (next.title.isBlank() || names.contains(next.title)) hit.first else next.title
+        return next.copy(suggestionName = hit.first, title = title, activityType = hit.second)
+    }
+
+    MkSection(MarketingClientQuickAddCopy.ACTIVITY_STAGE_HEADER, theme)
+    MkLabel("Lifecycle stage (M)", theme, err("lifecycleStage") != null)
+    MkChips(MarketingTaxonomy.LIFECYCLE_STAGES, v.lifecycleStage, theme) {
+        onChange(refreshSuggestion(v.copy(lifecycleStage = it)))
+    }
+    MkError(err("lifecycleStage"))
+
+    MkSection(MarketingClientQuickAddCopy.ACTIVITY_SCOPE_HEADER, theme)
+    MkLabel("Scope (M)", theme, err("activityScope") != null)
+    MkChips(MarketingTaxonomy.ACTIVITY_SCOPES, v.activityScope, theme) {
+        val scoped = if (MarketingTaxonomy.scopeCode(it) == "CAMPAIGN") {
+            v.copy(activityScope = it, channel = "", channelFamily = "")
+        } else {
+            v.copy(activityScope = it)
+        }
+        onChange(refreshSuggestion(scoped))
+    }
+    MkError(err("activityScope"))
+
+    if (MarketingTaxonomy.scopeCode(v.activityScope) == "CHANNEL") {
+        MkSection(MarketingClientQuickAddCopy.ACTIVITY_FAMILY_HEADER, theme)
+        MkLabel("Channel family (M)", theme, err("channelFamily") != null)
+        MkChips(MarketingTaxonomy.CHANNEL_FAMILIES, v.channelFamily, theme) {
+            onChange(refreshSuggestion(v.copy(channelFamily = it)))
+        }
+        MkError(err("channelFamily"))
+        MkSelect(
+            "Channel (M · configured)",
+            v.channel,
+            "Pick a configured channel",
+            lov(OperatingLovKind.CHANNEL),
+            theme,
+            err("channel"),
+        ) { onChange(v.copy(channel = it.name)) }
+    }
+
     MkSection(MarketingClientQuickAddCopy.ACTIVITY_DETAILS_HEADER, theme)
+    val suggestions = MarketingTaxonomy.suggestionNames(
+        v.lifecycleStage,
+        v.activityScope,
+        v.channelFamily.ifBlank { null },
+    )
+    val selectedSuggestion = v.suggestionName.ifBlank { suggestions.first() }
+    MkLabel("Suggested work", theme, false)
+    MkChips(suggestions, selectedSuggestion, theme) { name ->
+        if (name == "Custom") {
+            onChange(v.copy(suggestionName = name))
+        } else {
+            val hit = MarketingTaxonomy.suggestion(
+                v.lifecycleStage,
+                v.activityScope,
+                v.channelFamily.ifBlank { null },
+            )
+            onChange(v.copy(suggestionName = name, title = hit.first, activityType = hit.second))
+        }
+    }
     MkField("Activity name", v.title, "Paid social burst · W4", theme, err("title")) { onChange(v.copy(title = it)) }
-    MkLabel("Activity type (M)", theme, err("activityType") != null)
-    MkChips(MarketingClientQuickAddCopy.ACTIVITY_TYPES, v.activityType, theme) { onChange(v.copy(activityType = it)) }
+    MkLabel("Operational action (M)", theme, err("activityType") != null)
+    MkChips(MarketingTaxonomy.OPERATIONAL_ACTIONS, v.activityType, theme) { onChange(v.copy(activityType = it)) }
     MkError(err("activityType"))
     MkRow {
         MkField("Milestone (O)", v.milestone, "Creative lock", theme, modifier = Modifier.weight(1f)) { onChange(v.copy(milestone = it)) }
@@ -358,7 +438,6 @@ private fun ActivityFields(
     }
     MkSection(MarketingClientQuickAddCopy.ACTIVITY_OWNERSHIP_HEADER, theme)
     MkSelect("Owner (C · assigned work)", v.ownerName, "Pick a team member", lov(OperatingLovKind.TEAM_MEMBER), theme) { onChange(v.copy(ownerName = it.name)) }
-    MkSelect("Channel (C · media type)", v.channel, "Pick a channel", lov(OperatingLovKind.CHANNEL), theme, err("channel")) { onChange(v.copy(channel = it.name)) }
     DateField("Planned start (O)", v.plannedStart, theme, null) { onChange(v.copy(plannedStart = it)) }
     MkSelect(
         "Dependency / blocked by (O)",

@@ -13,6 +13,7 @@ import com.example.momentra.data.api.OperatingBoardSectionDto
 import com.example.momentra.data.api.OperatingProjectionDto
 import com.example.momentra.data.api.OperatingPulseMetricGroupDto
 import com.example.momentra.ui.shell.business.marketing.ClientMarketingViewAll
+import com.example.momentra.ui.shell.business.marketing.MarketingTaxonomy
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -411,15 +412,33 @@ object ClientMarketingFigmaModel {
         val stats = buildList {
             metric(group, "records")?.let { add(ClientMktStat("Records", it)) }
             if (rows.isNotEmpty()) add(ClientMktStat("Events today", rows.count { it.occurredAt.take(10) == today }.toString()))
+            p.marketing?.stageReadiness.orEmpty().take(4).forEach { stage ->
+                val label = stage.label ?: stage.stage ?: "Stage"
+                val status = (stage.status ?: "NOT_PLANNED").replace('_', ' ').lowercase()
+                if (status != "not planned") {
+                    add(ClientMktStat(label, "${stage.done ?: 0}/${stage.eligible ?: 0} · $status"))
+                }
+            }
         }
         val list = rows.take(ROW_LIMIT).map { row ->
             val chip = clean(row.badge) ?: titled(row.status)
+            val stage = row.lifecycleStage?.let { MarketingTaxonomy.stageLabel(it) }
+            val family = row.channelFamily?.let { MarketingTaxonomy.familyLabel(it) }
             ClientMktRow(
                 title = row.title,
-                subtitle = clean(row.subtitle) ?: join(listOf(row.channelName ?: row.counterpartyName, dayMonth(row.occurredAt))),
+                subtitle = clean(row.subtitle) ?: join(
+                    listOf(stage, family, row.channelName ?: row.counterpartyName, dayMonth(row.occurredAt)),
+                ),
                 chip = chip,
                 tone = barTone(chip),
                 activityId = row.id.takeIf { row.eventType.equals("ACTIVITY", true) },
+            )
+        } + p.marketing?.familyRollups.orEmpty().take(3).map { fam ->
+            ClientMktRow(
+                title = fam.label ?: fam.family ?: "Family",
+                subtitle = "${fam.activities ?: 0} activities",
+                trailing = fam.spend,
+                tone = ClientMktTone.ACCENT,
             )
         }
         return pulseShell(group, "Activity").copy(stats = stats, rows = list)

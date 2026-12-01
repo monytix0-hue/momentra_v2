@@ -69,8 +69,12 @@ data class MarketingClientFormValues(
     val title: String = "",
     val amount: String = "",
     val note: String = "",
-    // QA-01 Activity
-    val activityType: String = MarketingClientQuickAddCopy.ACTIVITY_TYPES.first(),
+    // QA-01 Activity (v6 lifecycle)
+    val lifecycleStage: String = MarketingTaxonomy.LIFECYCLE_STAGES.first(),
+    val activityScope: String = MarketingTaxonomy.ACTIVITY_SCOPES.first(),
+    val channelFamily: String = "",
+    val suggestionName: String = "",
+    val activityType: String = MarketingTaxonomy.OPERATIONAL_ACTIONS.first(),
     val milestone: String = "",
     val dueDate: String = "",
     val ownerName: String = "",
@@ -260,33 +264,47 @@ object MarketingClientDrafts {
             expectedVersion = v.expectedVersion,
         )
         return when (v.mode) {
-            MarketingClientModes.ACTIVITY -> MarketingClientSubmission.Record(
-                listOf(
-                    base.copy(
-                        title = v.title.trim().ifBlank { "${v.activityType} activity" },
-                        occurredAt = occurredAt(v.plannedStart, zone),
-                        dueAt = day(v.dueDate),
-                        activityStatus = "OPEN",
-                        creativeVersion = v.creativeVersion.trim().ifBlank { null },
-                        parentEventId = v.parentEventId,
-                        note = listOfNotNull(
-                            if (v.parentEventId.isNullOrBlank()) {
-                                v.dependsOn.trim().ifBlank { null }?.let { "Blocked by $it" }
-                            } else {
-                                null
+            MarketingClientModes.ACTIVITY -> {
+                val scope = MarketingTaxonomy.scopeCode(v.activityScope)
+                val channelName = if (scope == "CHANNEL") v.channel.trim().ifBlank { null } else null
+                MarketingClientSubmission.Record(
+                    listOf(
+                        base.copy(
+                            title = v.title.trim().ifBlank {
+                                v.suggestionName.trim().ifBlank { "${v.lifecycleStage} activity" }
                             },
-                            note,
-                        ).joinToString(" · ").ifBlank { null },
-                        contract = OperatingContractBody(
-                            activityType = v.activityType.uppercase(),
-                            milestone = v.milestone.trim().ifBlank { null },
-                            ownerName = v.ownerName.trim().ifBlank { null },
-                            assigneeName = v.ownerName.trim().ifBlank { null },
-                            proofRequired = v.proofRequired.takeIf { it },
+                            channelName = channelName,
+                            occurredAt = occurredAt(v.plannedStart, zone),
+                            dueAt = day(v.dueDate),
+                            activityStatus = "OPEN",
+                            creativeVersion = v.creativeVersion.trim().ifBlank { null },
+                            parentEventId = v.parentEventId,
+                            note = listOfNotNull(
+                                if (v.parentEventId.isNullOrBlank()) {
+                                    v.dependsOn.trim().ifBlank { null }?.let { "Blocked by $it" }
+                                } else {
+                                    null
+                                },
+                                note,
+                            ).joinToString(" · ").ifBlank { null },
+                            contract = OperatingContractBody(
+                                lifecycleStage = MarketingTaxonomy.stageCode(v.lifecycleStage),
+                                activityScope = scope,
+                                channelFamily = if (scope == "CHANNEL") {
+                                    MarketingTaxonomy.familyCode(v.channelFamily)
+                                } else {
+                                    null
+                                },
+                                activityType = v.activityType.uppercase(),
+                                milestone = v.milestone.trim().ifBlank { null },
+                                ownerName = v.ownerName.trim().ifBlank { null },
+                                assigneeName = v.ownerName.trim().ifBlank { null },
+                                proofRequired = v.proofRequired.takeIf { it },
+                            ),
                         ),
                     ),
-                ),
-            )
+                )
+            }
             MarketingClientModes.PROGRESS -> {
                 val pct = cleanAmount(v.percentComplete)
                 val after = progressAfter(v.reportingMode, v.priorPercent, v.percentComplete)
