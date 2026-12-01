@@ -214,6 +214,9 @@ struct TypedOperatingQuickAddForm: View {
     @State private var confirm: String?
     @State private var submitting = false
     @State private var lovKind: String? = nil
+    @State private var tableMasters: [OperatingMasterPayload] = []
+    @State private var hsnHits: [HsnLookupResultPayload] = []
+    @State private var hsnNote: String?
 
     private var accent: Color {
         accentOverride ?? Color(red: 0.20, green: 0.83, blue: 0.60)
@@ -379,6 +382,48 @@ struct TypedOperatingQuickAddForm: View {
         // Extracted to help the type checker (avoids "unable to type-check" + cascading "not in scope").
         // User: "Cannot find 'SearchableOperatingLovSheet' in scope"
         .sheet(item: lovSheetItem, content: lovSheet)
+        .task(id: "\(projection?.companyId ?? "")-\(momentId)") {
+            await loadTableMasters()
+        }
+    }
+
+    private var allMasters: [OperatingMasterPayload] {
+        var seen = Set<String>()
+        var rows: [OperatingMasterPayload] = []
+        for master in tableMasters + (projection?.masters ?? []) {
+            let key = master.id.isEmpty
+                ? "\(master.kind.uppercased())|\(master.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased())"
+                : master.id
+            if seen.insert(key).inserted { rows.append(master) }
+        }
+        return rows
+    }
+
+    private func loadTableMasters() async {
+        guard let companyId = projection?.companyId?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !companyId.isEmpty else { return }
+        do {
+            tableMasters = try await APIClient.shared.listOperatingMasters(companyId: companyId, momentId: momentId).items
+        } catch {
+            // Projection masters remain as fallback.
+        }
+    }
+
+    private func searchHsn(_ query: String) async {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else {
+            hsnHits = []
+            hsnNote = nil
+            return
+        }
+        do {
+            let payload = try await APIClient.shared.searchHsn(query: q, limit: 8)
+            hsnHits = payload.results ?? []
+            hsnNote = payload.note
+        } catch {
+            hsnHits = []
+            hsnNote = nil
+        }
     }
 
     private var lovSheetItem: Binding<CaptureSheetCode?> {
@@ -556,8 +601,43 @@ struct TypedOperatingQuickAddForm: View {
                 }
             }
             if spec.fields.contains(.unitPrice) { field("Unit price", text: $draft.unitPrice) }
-            // HSN + rate stay visible after product pick (APK GstPriceFields parity).
-            if spec.fields.contains(.hsn) { field("HSN code", text: $draft.hsn) }
+            // HSN typeahead (Create SKU parity) — pick fills HSN + suggested GST rate.
+            if spec.fields.contains(.hsn) {
+                field("HSN code", text: $draft.hsn)
+                    .onChange(of: draft.hsn) { _, value in
+                        Task { await searchHsn(value) }
+                    }
+                ForEach(hsnHits.prefix(6), id: \.code) { row in
+                    Button {
+                        draft.hsn = row.code
+                        if let rate = row.gstRate?.nilIfBlank {
+                            draft.gstRate = rate
+                            draft.highlightGstRate = false
+                        }
+                        hsnHits = []
+                        hsnNote = nil
+                    } label: {
+                        Text(
+                            [row.code, row.description, row.gstRate.map { "\($0)%" }]
+                                .compactMap { $0 }
+                                .filter { !$0.isEmpty }
+                                .joined(separator: " · ")
+                        )
+                        .font(.system(size: 12))
+                        .foregroundStyle(Color.white.opacity(0.9))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(10)
+                        .background(Color.white.opacity(0.06))
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    .buttonStyle(.plain)
+                }
+                if let hsnNote, !hsnNote.isEmpty {
+                    Text(hsnNote)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.white.opacity(0.55))
+                }
+            }
             if spec.fields.contains(.gstRate) { field("GST rate %", text: $draft.gstRate) }
             if spec.fields.contains(.taxMode) {
                 choice("Tax mode", ["NONE", "EXCLUSIVE", "INCLUSIVE"], draft.taxMode) {
@@ -736,10 +816,10 @@ struct TypedOperatingQuickAddForm: View {
             if draft.quantity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 draft.quantity = "1"
             }
-            // Prefer priced MASTER/SKU when id match is a priceless EVENT duplicate.
+            // Catalogue table + projection — HSN/GST on MASTER even when EVENT duplicate lacks them.
             let master = resolveProductMasterForPrefill(
                 option: option,
-                masters: projection?.masters ?? []
+                masters: allMasters
             )
             if let rate = (option.gstRate ?? master?.gstRate)?.nilIfBlank { draft.gstRate = rate }
             if let hsn = (option.hsn ?? master?.hsn)?.nilIfBlank { draft.hsn = hsn }

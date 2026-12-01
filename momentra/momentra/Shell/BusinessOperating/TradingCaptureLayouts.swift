@@ -163,6 +163,8 @@ struct TradingCaptureForm: View {
     @State private var tableMasters: [OperatingMasterPayload] = []
     @State private var typeInKind: String? = nil
     @State private var lastOrderCommitmentPrefill: String? = nil
+    @State private var hsnHits: [HsnLookupResultPayload] = []
+    @State private var hsnNote: String?
     @FocusState private var focusedLov: String?
 
     private var isDistribution: Bool {
@@ -440,6 +442,21 @@ struct TradingCaptureForm: View {
             if let u = item.unit { draft.unit = u }
             if let p = item.unitPrice { draft.unitPrice = p }
             if draft.quantity.isEmpty { draft.quantity = "1" }
+            let option = OperatingLovOption(
+                id: item.id,
+                name: item.name,
+                kind: "PRODUCT",
+                unit: item.unit,
+                sellPrice: item.unitPrice,
+                purchasePrice: item.unitPrice
+            )
+            let master = resolveProductMasterForPrefill(option: option, masters: allMasters)
+            applyProductMasterPrefill(master: master, option: option)
+            if let masterId = master?.id.nilIfBlank,
+               !masterId.hasPrefix("local-"),
+               !masterId.hasPrefix("seed-") {
+                draft.productMasterId = masterId
+            }
             syncAmountFromLines()
         }
     }
@@ -485,7 +502,7 @@ struct TradingCaptureForm: View {
         }
         openOrdersLink
         if draft.entryMode == "Itemized" {
-            itemizedEditor(addLabel: "+ Add item to sale", includeOpenOrdersLink: false)
+            itemizedEditor(addLabel: "+ Add item to sale", isTradingSale: true)
             fieldError("lines")
             amountHero(label: "Sale total", readOnly: true, value: linesTotalRaw ?? draft.amount)
         } else {
@@ -553,7 +570,7 @@ struct TradingCaptureForm: View {
                 value: draft.parentEventId.isEmpty ? "" : draft.title,
                 kind: OperatingLovKind.purchaseOrder
             )
-            itemizedEditor(addLabel: "+ Add item to purchase", includeOpenOrdersLink: false)
+            itemizedEditor(addLabel: "+ Add item to purchase", isTradingSale: true)
             amountHero(label: "Purchase total", readOnly: true, value: linesTotalRaw ?? draft.amount)
         } else {
             amountHero(label: "Purchase amount (M)", readOnly: false, value: draft.amount)
@@ -1150,10 +1167,10 @@ struct TradingCaptureForm: View {
     }
 
     @ViewBuilder
-    private func itemizedEditor(addLabel: String, includeOpenOrdersLink: Bool = true) -> some View {
+    private func itemizedEditor(addLabel: String, isTradingSale: Bool = false) -> some View {
         lovField("Item", value: draft.itemName, kind: "PRODUCT")
         HStack(spacing: 12) {
-            ForEach(TradingSaleSheetPolicy.linksBelowItem(isTradingSale: !includeOpenOrdersLink), id: \.self) { label in
+            ForEach(TradingSaleSheetPolicy.linksBelowItem(isTradingSale: isTradingSale), id: \.self) { label in
                 Button(label) {
                     switch label {
                     case "SKU browser": browserKind = .parts
@@ -1356,6 +1373,39 @@ struct TradingCaptureForm: View {
     private var gstSupplySection: some View {
         VStack(alignment: .leading, spacing: 10) {
             field("HSN code", text: $draft.hsn)
+                .onChange(of: draft.hsn) { _, value in
+                    Task { await searchHsn(value) }
+                }
+            ForEach(hsnHits.prefix(6), id: \.code) { row in
+                Button {
+                    draft.hsn = row.code
+                    if let rate = row.gstRate?.nilIfBlank {
+                        draft.gstRate = rate
+                        draft.highlightGstRate = false
+                    }
+                    hsnHits = []
+                    hsnNote = nil
+                } label: {
+                    Text(
+                        [row.code, row.description, row.gstRate.map { "\($0)%" }]
+                            .compactMap { $0 }
+                            .filter { !$0.isEmpty }
+                            .joined(separator: " · ")
+                    )
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.white.opacity(0.9))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(10)
+                    .background(Color.white.opacity(0.06))
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+            }
+            if let hsnNote, !hsnNote.isEmpty {
+                Text(hsnNote)
+                    .font(.system(size: 11))
+                    .foregroundStyle(Color.white.opacity(0.55))
+            }
             field("GST rate %", text: $draft.gstRate)
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
@@ -1469,6 +1519,23 @@ struct TradingCaptureForm: View {
             tableMasters = list.items
         } catch {
             // Keep any previously loaded table rows; product pickers still have the projection.
+        }
+    }
+
+    private func searchHsn(_ query: String) async {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty else {
+            hsnHits = []
+            hsnNote = nil
+            return
+        }
+        do {
+            let payload = try await APIClient.shared.searchHsn(query: q, limit: 8)
+            hsnHits = payload.results ?? []
+            hsnNote = payload.note
+        } catch {
+            hsnHits = []
+            hsnNote = nil
         }
     }
 
@@ -1707,7 +1774,7 @@ struct TradingCaptureForm: View {
     private func applyObligationPayment(_ p: OperatingPaymentPayload) {
         let priorParent = draft.parentEventId
         draft.parentEventId = p.id
-        let remaining = p.amount ?? ""
+        let remaining = p.amount
         if usesTradingSettlementLayout, !remaining.isEmpty {
             draft.amount = TradingQuickAddPolicy.settlementPrefill(
                 sourceChanged: priorParent != p.id,
@@ -1744,7 +1811,8 @@ struct TradingCaptureForm: View {
 
     @ViewBuilder
     private func settlementBalanceSummary(collection: Bool) -> some View {
-        if let row = selectedPaymentRow, let outstanding = row.amount, !outstanding.isEmpty {
+        if let row = selectedPaymentRow, !row.amount.isEmpty {
+            let outstanding = row.amount
             let original = row.total?.nilIfBlank ?? outstanding
             let title = collection ? "Sale balance" : "Payable balance"
             let originalLabel = collection ? "Original sale" : "Original"
@@ -1846,10 +1914,10 @@ struct TradingCaptureForm: View {
             if draft.quantity.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 draft.quantity = "1"
             }
-            // Prefer priced MASTER/SKU when id match is a priceless EVENT duplicate.
+            // Catalogue table + projection — HSN/GST live on MASTER even when EVENT duplicate lacks them.
             let master = resolveProductMasterForPrefill(
                 option: option,
-                masters: projection?.masters ?? []
+                masters: allMasters
             )
             applyProductMasterPrefill(master: master, option: option)
             if let masterId = master?.id.nilIfBlank,

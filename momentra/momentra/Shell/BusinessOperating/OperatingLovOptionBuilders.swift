@@ -11,9 +11,7 @@ func buildOperatingLovOptions(
     productSell: String? = nil,
     productBuy: String? = nil,
     productMrp: String? = nil,
-    onHandQty: String? = nil,
-    returnDirection: String = "",
-    deliveryDirection: String = ""
+    onHandQty: String? = nil
 ) -> [OperatingLovOption] {
     let picker = kind.uppercased()
     let masters = projection?.masters ?? []
@@ -28,9 +26,9 @@ func buildOperatingLovOptions(
     case OperatingLovKind.openOrders, OperatingLovKind.salesOrder, OperatingLovKind.purchaseOrder:
         rows = openOrderRows(projection, side: picker)
     case OperatingLovKind.pendingDeliveries:
-        rows = pendingDeliveryRows(projection, deliveryDirection: deliveryDirection)
+        rows = pendingDeliveryRows(projection)
     case OperatingLovKind.returnable:
-        rows = returnableRows(projection, returnDirection: returnDirection)
+        rows = returnableRows(projection)
     case OperatingLovKind.pendingRequests:
         rows = pendingRequestRows(projection)
     case OperatingLovKind.linkedSource:
@@ -51,8 +49,6 @@ func buildOperatingLovOptions(
         rows = OperatingLovSeeds.notes
     case OperatingLovKind.expenseType, OperatingLovKind.expenseCategory:
         rows = expenseTypeRows(masters) + OperatingLovSeeds.expenseTypes
-    case OperatingLovKind.expensePayee:
-        rows = expensePayeeRows(projection)
     case OperatingLovKind.amountNow, OperatingLovKind.documentAmount:
         rows = OperatingLovSeeds.amountPresets(kind: picker, fullAmount: openAmount)
     case OperatingLovKind.lineQty:
@@ -108,31 +104,6 @@ private func dayPrefix(_ value: String?) -> String? {
     return OperatingV12Date.short(value) ?? String(value.prefix(10))
 }
 
-func expensePayeeRows(_ projection: OperatingProjectionPayload?) -> [OperatingLovOption] {
-    let activity = projection?.activity ?? []
-    let spendIds = Set(activity.filter { $0.eventType.uppercased() == "SPEND" }.map(\.id))
-    var names: [String] = []
-    for row in activity where row.eventType.uppercased() == "SPEND" {
-        if row.approvalStatus?.uppercased() == "REJECTED" { continue }
-        if let name = blankNil(row.counterpartyName) { names.append(name) }
-    }
-    for row in projection?.paymentReadiness ?? [] where spendIds.contains(row.id) {
-        if let name = blankNil(row.counterpartyName) { names.append(name) }
-    }
-    var seen = Set<String>()
-    return names.compactMap { name in
-        let key = name.lowercased()
-        guard seen.insert(key).inserted else { return nil }
-        return OperatingLovOption(
-            id: "expense-payee-\(key)",
-            name: name,
-            kind: OperatingLovKind.expensePayee,
-            subtitle: "From a past expense",
-            category: "All"
-        )
-    }
-}
-
 private func obligationRows(_ projection: OperatingProjectionPayload?, receivable: Bool) -> [OperatingLovOption] {
     (projection?.paymentReadiness ?? []).compactMap { row in
         let wanted = receivable
@@ -178,21 +149,14 @@ private func obligationRowsForMode(_ mode: String, _ projection: OperatingProjec
     }
 }
 
-func openOrderMatchesPicker(rowOrderSide: String?, pickerKind: String) -> Bool {
-    switch pickerKind.uppercased() {
-    case OperatingLovKind.purchaseOrder:
-        return rowOrderSide == "PURCHASE"
-    default:
-        return rowOrderSide != "PURCHASE"
-    }
-}
-
 private func openOrderRows(_ projection: OperatingProjectionPayload?, side: String) -> [OperatingLovOption] {
+    let purchaseSide = side == OperatingLovKind.purchaseOrder
     return (projection?.activity ?? []).compactMap { row in
         guard row.eventType.uppercased() == "ORDER" else { return nil }
         let status = (row.status ?? "").uppercased()
         if status == "COMPLETED" || status == "CANCELLED" { return nil }
-        guard openOrderMatchesPicker(rowOrderSide: row.orderSide, pickerKind: side) else { return nil }
+        if purchaseSide && row.orderSide != "PURCHASE" { return nil }
+        if !purchaseSide && side != OperatingLovKind.openOrders && row.orderSide == "PURCHASE" { return nil }
         let subtitle = [blankNil(row.counterpartyName), blankNil(row.status) ?? "Open", dayPrefix(row.occurredAt)]
             .compactMap { $0 }
             .joined(separator: " · ")
@@ -207,21 +171,17 @@ private func openOrderRows(_ projection: OperatingProjectionPayload?, side: Stri
     }
 }
 
-private func pendingDeliveryRows(_ projection: OperatingProjectionPayload?, deliveryDirection: String = "") -> [OperatingLovOption] {
-    let incoming = deliveryDirection.localizedCaseInsensitiveContains("Incoming")
-    let outgoing = deliveryDirection.localizedCaseInsensitiveContains("Outgoing")
+private func pendingDeliveryRows(_ projection: OperatingProjectionPayload?) -> [OperatingLovOption] {
+    let allowed: Set<String> = ["SALE", "PURCHASE", "SHIPMENT", "DELIVERY", "ORDER"]
     return (projection?.activity ?? []).compactMap { row in
         let type = row.eventType.uppercased()
-        guard type == "SALE" || type == "PURCHASE" else { return nil }
-        if incoming && type != "PURCHASE" { return nil }
-        if outgoing && type != "SALE" { return nil }
+        guard allowed.contains(type) else { return nil }
         let status = (row.status ?? "").uppercased()
         if status == "COMPLETED" || status == "CANCELLED" { return nil }
-        if (row.orderStatus ?? "").uppercased() == "CANCELLED" { return nil }
-        let isOutgoing = type == "SALE"
+        let outgoing = ["SALE", "SHIPMENT", "DELIVERY"].contains(type) || row.orderSide != "PURCHASE"
         let qty = blankNil(row.quantity)
         let subtitle = [
-            isOutgoing ? "Outgoing" : "Incoming",
+            outgoing ? "Outgoing" : "Incoming",
             qty.map { "\($0) pending" },
             blankNil(row.counterpartyName),
         ]
@@ -238,28 +198,11 @@ private func pendingDeliveryRows(_ projection: OperatingProjectionPayload?, deli
     }
 }
 
-private func returnableRows(_ projection: OperatingProjectionPayload?, returnDirection: String = "") -> [OperatingLovOption] {
-    let directed = !returnDirection.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    let customerReturn = TradingReturnableSources.isCustomerReturn(returnDirection)
-    return (projection?.activity ?? []).compactMap { row in
-        if directed {
-            guard TradingReturnableSources.isEligible(
-                eventType: row.eventType,
-                orderSide: row.orderSide,
-                status: row.status,
-                orderStatus: row.orderStatus,
-                approvalStatus: row.approvalStatus,
-                quantity: row.quantity,
-                amount: row.amount,
-                estimatedAmount: row.estimatedAmount,
-                customerReturn: customerReturn
-            ) else { return nil }
-        } else {
-            let type = row.eventType.uppercased()
-            guard type == "SALE" || type == "PURCHASE" else { return nil }
-            if (row.status ?? "").uppercased() == "CANCELLED" { return nil }
-        }
+private func returnableRows(_ projection: OperatingProjectionPayload?) -> [OperatingLovOption] {
+    (projection?.activity ?? []).compactMap { row in
         let type = row.eventType.uppercased()
+        guard type == "SALE" || type == "PURCHASE" else { return nil }
+        if (row.status ?? "").uppercased() == "CANCELLED" { return nil }
         let subtitle = [
             blankNil(row.counterpartyName),
             blankNil(row.quantity).map { "\($0) returnable" },
@@ -272,7 +215,7 @@ private func returnableRows(_ projection: OperatingProjectionPayload?, returnDir
             name: row.title,
             kind: OperatingLovKind.returnable,
             subtitle: blankNil(subtitle),
-            detailAmount: row.estimatedAmount ?? row.amount,
+            detailAmount: row.amount,
             category: "All"
         )
     }
@@ -407,15 +350,9 @@ func buildMarketingClientLovOptions(kind: String, projection: OperatingProjectio
         }
     case OperatingLovKind.openActivities:
         rows = activity.filter { $0.eventType.uppercased() == "ACTIVITY" && !closed($0.status) }.map {
-            let typeLabel = $0.activityType?
-                .replacingOccurrences(of: "_", with: " ")
-                .lowercased()
-                .split(separator: " ")
-                .map { $0.prefix(1).uppercased() + $0.dropFirst() }
-                .joined(separator: " ")
-            return OperatingLovOption(
+            OperatingLovOption(
                 id: $0.id, name: $0.title, kind: k,
-                subtitle: joined([typeLabel, $0.channelName, $0.status?.replacingOccurrences(of: "_", with: " ").lowercased()])
+                subtitle: joined([$0.channelName, $0.status?.replacingOccurrences(of: "_", with: " ").lowercased()])
             )
         }
     case OperatingLovKind.teamMember:

@@ -167,7 +167,6 @@ struct MarketingClientFormValues: Equatable {
     var parentEventId: String? = nil
     var parentLabel: String = ""
     var parentOpenAmount: String? = nil
-    var parentInvoiceTotal: String? = nil
     var parentCounterparty: String? = nil
     var reportingMode: String = "INCREMENTAL"
     var activityStatus: String = "In progress"
@@ -178,7 +177,6 @@ struct MarketingClientFormValues: Equatable {
     var occurredOn: String = ""
     // QA-03
     var spendStatus: String = "Unpaid"
-    var paidAmount: String = ""
     var spendCategory: String = MarketingClientQuickAddCopy.spendCategories[0]
     var vendor: String = ""
     // QA-04 / QA-06
@@ -193,7 +191,6 @@ struct MarketingClientFormValues: Equatable {
     var invoiceNumber: String = ""
     var invoiceDate: String = ""
     var taxMode: String = "EXCLUSIVE"
-    var gstRate: String = "18"
     // QA-07
     var revisionKind: String = "BUDGET"
     var reason: String = ""
@@ -222,8 +219,6 @@ struct MarketingClientFormValues: Equatable {
     // Date-conflict card (QA-04 / QA-06 / QA-07)
     var conflictingDate: String? = nil
     var conflictConfirmed: Bool = false
-    var revisesEventId: String? = nil
-    var expectedVersion: Int? = nil
 }
 
 // MARK: - Drafts
@@ -262,15 +257,12 @@ struct MarketingEventDraft {
     var costBasis: String? = nil
     var creativeVersion: String? = nil
     var resultSource: String? = nil
-    var paymentState: String? = nil
     var idempotencyKey: String
     var effectiveFrom: String? = nil
     var periodStart: String? = nil
     var periodEnd: String? = nil
     var lines: [MarketingDraftLine]? = nil
     var evidenceUrl: String? = nil
-    var revisesEventId: String? = nil
-    var expectedVersion: Int? = nil
 }
 
 enum MarketingClientSubmission {
@@ -309,24 +301,12 @@ enum MarketingClientDrafts {
         return MarketingClientQuickAddCopy.updateTypes.first { $0.label.lowercased() == t }?.code ?? "NOTE"
     }
 
-    static func spendPaymentState(_ label: String) -> String? {
+    static func spendPaymentStatus(_ label: String) -> String {
         switch label.lowercased() {
         case "paid": return "PAID"
-        case "part paid": return "PART_PAID"
-        case "unpaid": return "PAY_LATER"
-        default: return nil
+        case "part paid": return "PARTIAL"
+        default: return "PENDING"
         }
-    }
-
-    static func invoiceGstSummary(taxable: Decimal, rate: Decimal, exclusive: Bool) -> (taxable: Decimal, gst: Decimal, total: Decimal) {
-        guard rate > 0 else { return (taxable, 0, taxable) }
-        if exclusive {
-            let gst = MarketingMoney.rounded(taxable * rate / 100, scale: 2)
-            return (taxable, gst, taxable + gst)
-        }
-        let divisor = 1 + rate / 100
-        let base = MarketingMoney.rounded(taxable / divisor, scale: 2)
-        return (base, taxable - base, taxable)
     }
 
     /// QA-02: incremental adds to the prior %, cumulative is the new total; clamped 0…100.
@@ -384,9 +364,7 @@ enum MarketingClientDrafts {
             title: v.title.trimmingCharacters(in: .whitespacesAndNewlines),
             note: note,
             channelName: blank(v.channel),
-            idempotencyKey: idempotencyKey,
-            revisesEventId: v.revisesEventId,
-            expectedVersion: v.expectedVersion
+            idempotencyKey: idempotencyKey
         )
         switch v.mode {
         case MarketingClientModes.activity:
@@ -396,11 +374,7 @@ enum MarketingClientDrafts {
             d.dueAt = day(v.dueDate)
             d.activityStatus = "OPEN"
             d.creativeVersion = blank(v.creativeVersion)
-            d.parentEventId = v.parentEventId
-            d.note = joinNote([
-                v.parentEventId == nil ? blank(v.dependsOn).map { "Blocked by \($0)" } : nil,
-                note,
-            ])
+            d.note = joinNote([blank(v.dependsOn).map { "Blocked by \($0)" }, note])
             var c = OperatingContractInput()
             c.activityType = v.activityType.uppercased()
             c.milestone = blank(v.milestone)
@@ -429,26 +403,15 @@ enum MarketingClientDrafts {
             return .record([d])
 
         case MarketingClientModes.spend:
-            let payState = spendPaymentState(v.spendStatus)
-            let received: String? = {
-                switch payState {
-                case "PAID": return MarketingMoney.clean(v.amount)
-                case "PART_PAID": return MarketingMoney.clean(v.paidAmount)
-                default: return "0"
-                }
-            }()
             var d = base
             d.title = blank(v.title) ?? blank(v.parentLabel) ?? "\(v.spendCategory) spend"
             d.amount = MarketingMoney.clean(v.amount)
             d.counterpartyName = blank(v.vendor)
             d.budgetCategory = blank(v.spendCategory)?.uppercased().replacingOccurrences(of: " ", with: "_")
-            d.paymentState = payState
+            d.paymentStatus = spendPaymentStatus(v.spendStatus)
             d.parentEventId = v.parentEventId
             d.occurredAt = day(v.occurredOn)
-            d.dueAt = payState == "PAID" ? nil : day(v.dueDate)
-            var c = OperatingContractInput()
-            c.receivedAmount = received
-            d.contract = c
+            d.dueAt = day(v.dueDate)
             return .record([d])
 
         case MarketingClientModes.payment, MarketingClientModes.collection:
@@ -497,9 +460,6 @@ enum MarketingClientDrafts {
             var c = OperatingContractInput()
             c.invoiceNumber = blank(v.invoiceNumber)
             c.invoiceDate = day(v.invoiceDate)
-            c.taxMode = blank(v.taxMode)?.uppercased()
-            c.gstRate = MarketingMoney.clean(v.gstRate)
-            c.taxJurisdiction = "INTRA"
             d.contract = c
             return .record([d])
 
@@ -579,7 +539,6 @@ enum MarketingClientDrafts {
                 let attributed = MarketingClientQuickAddCopy.needsAttribution(code)
                 var d = base
                 d.title = blank(v.title) ?? MarketingClientQuickAddCopy.metricLabel(code)
-                d.parentEventId = v.parentEventId
                 d.metricCode = code
                 d.quantity = value
                 d.unit = row.unit
@@ -715,7 +674,6 @@ func recordMarketingClientDraft(momentId: String, draft d: MarketingEventDraft) 
         unit: d.unit,
         dueAt: d.dueAt,
         contract: d.contract,
-        paymentState: d.paymentState,
         lineItems: d.lines?.map { ($0.itemName, $0.quantity, $0.unit, $0.unitPrice, $0.masterId, $0.taxMode, $0.gstRate) },
         reportingMode: d.reportingMode,
         metricCode: d.metricCode,
@@ -730,8 +688,6 @@ func recordMarketingClientDraft(momentId: String, draft d: MarketingEventDraft) 
         effectiveFrom: d.effectiveFrom,
         periodStart: d.periodStart,
         periodEnd: d.periodEnd,
-        evidenceUrl: d.evidenceUrl,
-        revisesEventId: d.revisesEventId,
-        expectedVersion: d.expectedVersion
+        evidenceUrl: d.evidenceUrl
     )
 }

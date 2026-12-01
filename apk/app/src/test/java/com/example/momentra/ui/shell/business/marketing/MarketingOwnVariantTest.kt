@@ -68,13 +68,7 @@ class MarketingOwnVariantTest {
 
     @Test
     fun ownSpendActivityOptionalVendorConditional() {
-        // Paid status avoids the unpaid due-date gate so this case only asserts vendor/activity rules.
-        val base = MarketingClientFormValues(
-            mode = MarketingClientModes.SPEND,
-            amount = "5000",
-            occurredOn = "2026-11-20",
-            spendStatus = "Paid",
-        )
+        val base = MarketingClientFormValues(mode = MarketingClientModes.SPEND, amount = "5000", occurredOn = "2026-11-20")
         val paid = MarketingClientValidation.validate(base.copy(spendCategory = "Paid advertising"), own)
         assertFalse(paid.containsKey("parentEventId"))
         assertEquals("Choose a saved vendor.", paid["counterparty"])

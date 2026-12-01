@@ -105,19 +105,12 @@ object DistributionQuickAddCopy {
         else -> null
     }
 
-    fun emptyBody(mode: String, party: String? = null, returnDirection: String? = null): String {
+    fun emptyBody(mode: String, party: String? = null): String {
         val who = party?.trim().orEmpty()
         return when (mode.uppercase()) {
             "COLLECTION" -> "${who.ifBlank { "This customer" }} has no unpaid or part-paid sales. Record a sale first, or pick another customer. Collection never creates a sale."
             "PAYMENT", "REIMBURSE" -> "${who.ifBlank { "This supplier" }} has no unpaid or part-paid purchases or expenses. Record a purchase first, or pick another supplier. Payment never creates a purchase."
-            "RETURN" -> {
-                val supplier = returnDirection?.contains("Supplier", ignoreCase = true) == true
-                if (supplier) {
-                    "${who.ifBlank { "This party" }} has no posted purchase with returnable qty or amount. A return needs an eligible source — no free-standing debit note."
-                } else {
-                    "${who.ifBlank { "This party" }} has no posted sale with returnable qty or amount. A return needs an eligible source — no free-standing credit note."
-                }
-            }
+            "RETURN" -> "${who.ifBlank { "This party" }} has no posted sale with returnable qty or amount. A return needs an eligible source — no free-standing credit note."
             "SHIPMENT", "DELIVERY" -> "${who.ifBlank { "This party" }} has no undelivered sale or unreceived purchase qty. Delivery never creates a sale or purchase."
             else -> "Nothing is open for this Quick Add."
         }

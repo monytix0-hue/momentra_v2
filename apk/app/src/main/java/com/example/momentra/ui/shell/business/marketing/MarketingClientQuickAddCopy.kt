@@ -165,14 +165,11 @@ object MarketingClientQuickAddCopy {
     val SPEND_CATEGORIES: List<String> = listOf(
         "Paid advertising", "Production", "Influencer", "Print", "Events", "Tools", "Other",
     )
-    val SPEND_STATUSES: List<String> = listOf("Unpaid", "Part paid", "Paid")
     const val VENDOR_SAVED_ONLY = "Select from saved vendors only."
     const val VENDOR_CREATE = "Vendor not listed? Create vendor"
     const val CLIENT_SAVED_ONLY = "Select from saved clients only."
     const val CLIENT_CREATE = "Client not listed? Create client"
 
-    val SETTLE_MODES: List<String> = listOf("Partial", "Full")
-    val GST_RATES: List<String> = listOf("18%", "12%", "5%", "0%")
     val PAYMENT_METHODS: List<String> = listOf("Bank transfer", "UPI", "Cheque", "Card", "Cash")
     const val PAYMENT_EMPTY = "Nothing to settle · no open AP"
     const val COLLECTION_EMPTY = "Nothing to collect · no open AR"

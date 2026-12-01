@@ -76,10 +76,7 @@ class DistributionQuickAddCopyTest {
             DistributionQuickAddCopy.emptyBody("COLLECTION", "Dealer B"),
         )
         assertTrue(DistributionQuickAddCopy.emptyBody("PAYMENT").contains("Payment never creates a purchase"))
-        assertTrue(DistributionQuickAddCopy.emptyBody("RETURN").contains("no posted sale with returnable"))
         assertTrue(DistributionQuickAddCopy.emptyBody("RETURN").contains("no free-standing credit note"))
-        assertTrue(DistributionQuickAddCopy.emptyBody("RETURN", returnDirection = "Supplier return").contains("no posted purchase with returnable"))
-        assertTrue(DistributionQuickAddCopy.emptyBody("RETURN", returnDirection = "Supplier return").contains("no free-standing debit note"))
         assertEquals("Nothing to allocate", DistributionQuickAddCopy.stickyEmpty("COLLECTION"))
         assertEquals("Nothing to record", DistributionQuickAddCopy.stickyEmpty("PAYMENT"))
     }

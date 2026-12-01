@@ -62,11 +62,9 @@ final class MarketingOwnVariantTests: XCTestCase {
     }
 
     func testOwnSpendActivityOptionalVendorConditional() {
-        // Paid status avoids the unpaid due-date gate so this case only asserts vendor/activity rules.
         var base = MarketingClientFormValues(mode: MarketingClientModes.spend)
         base.amount = "5000"
         base.occurredOn = "2026-11-20"
-        base.spendStatus = "Paid"
         var paid = base
         paid.spendCategory = "Paid advertising"
         let e1 = MarketingCaptureValidation.validate(paid, variant: own)
@@ -77,7 +75,6 @@ final class MarketingOwnVariantTests: XCTestCase {
         let e2 = MarketingCaptureValidation.validate(other, variant: own)
         XCTAssertNil(e2["parentEventId"])
         XCTAssertNil(e2["counterparty"])
-        XCTAssertTrue(e2.isEmpty)
         // Client is unchanged: activity + vendor stay mandatory.
         let e3 = MarketingCaptureValidation.validate(paid)
         XCTAssertNotNil(e3["parentEventId"])

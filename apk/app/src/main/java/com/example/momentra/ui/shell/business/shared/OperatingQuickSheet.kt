@@ -277,6 +277,8 @@ internal class CaptureForm(
     var lovKind by mutableStateOf<String?>(null)
     var typeInKind by mutableStateOf<String?>(null)
     var localMasters by mutableStateOf<List<OperatingLovOption>>(emptyList())
+    /** Live `listMasters` for product HSN/GST prefill (merged with projection at apply time). */
+    var catalogueMasters by mutableStateOf<List<OperatingMasterDto>>(emptyList())
     var taxMode by mutableStateOf("Not configured")
     var taxAmount by mutableStateOf("")
     var gstRate by mutableStateOf("")
@@ -415,8 +417,18 @@ internal class CaptureForm(
         if (mode in setOf("SERVICE", "APPOINTMENT") && amount.isBlank()) {
             selection.unitPrice?.takeIf { it.isNotBlank() }?.let { amount = it }
         }
-        val master = model.masters.orEmpty().firstOrNull { it.id == selection.id }
-            ?: model.masters.orEmpty().firstOrNull { it.name.equals(selection.name, ignoreCase = true) }
+        val masters = mergeOperatingMasters(catalogueMasters, model.masters.orEmpty())
+        val master = resolveProductMasterForPrefill(
+            OperatingLovOption(
+                id = selection.id,
+                name = selection.name,
+                kind = "PRODUCT",
+                unit = selection.unit,
+                sellPrice = selection.unitPrice,
+                purchasePrice = selection.unitPrice,
+            ),
+            masters,
+        )
         if (master != null) {
             applyProductMasterPrefill(master, mode, optionUnitPrice = selection.unitPrice)
         } else if (priceFieldEmpty(unitPrice)) {
@@ -466,8 +478,11 @@ internal class CaptureForm(
                 productMasterId = option.id.takeUnless { it.startsWith("local-") || it.startsWith("seed-") }
                 OperatingSeedUoms.canonical(option.unit).takeIf { it.isNotBlank() }?.let { unit = it }
                 if (quantity.isBlank()) quantity = "1"
-                // Prefer priced MASTER/SKU when id match is a priceless EVENT duplicate.
-                val master = resolveProductMasterForPrefill(option, model.masters.orEmpty())
+                // Catalogue table + projection — HSN/GST live on MASTER even when EVENT duplicate lacks them.
+                val master = resolveProductMasterForPrefill(
+                    option,
+                    mergeOperatingMasters(catalogueMasters, model.masters.orEmpty()),
+                )
                 if (master != null && master.id.isNotBlank() &&
                     !master.id.startsWith("local-") && !master.id.startsWith("seed-")
                 ) {
@@ -801,6 +816,14 @@ fun OperatingCaptureSheet(
         )
     }
     form.onValidationFailed = onValidationFailed
+    // Catalogue masters for itemized HSN/GST prefill (do not wait on projection refresh).
+    LaunchedEffect(model.companyId, OperatingChromeState.momentId, form) {
+        val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
+        BusinessSliceRepository().listMasters(companyId, momentId = OperatingChromeState.momentId).fold(
+            onSuccess = { form.catalogueMasters = it },
+            onFailure = { },
+        )
+    }
     if (onDirtyChange != null) {
         LaunchedEffect(form) {
             androidx.compose.runtime.snapshotFlow { opsQaHasInput(form) }.collect { onDirtyChange(it) }
@@ -1444,7 +1467,7 @@ private fun SaleServiceCapture(
         } else if (itemizedSale) {
             if (lovTrade) {
                 LovItemLine(form.itemName, form.quantity, form.unit, form.unitPrice, { form.lovKind = "PRODUCT" }, { form.lovKind = "UOM" }, { form.quantity = it }, { form.unitPrice = it }, form = form)
-                BrowserLaunchRow(showOrders = false)
+                BrowserLaunchRow(isTradingSale = true)
             } else {
                 ItemLine(
                     form.itemName, form.quantity, form.unit, form.unitPrice,
@@ -1455,7 +1478,11 @@ private fun SaleServiceCapture(
                         form.productMasterId = master.id.takeUnless { it.startsWith("local-") || it.startsWith("seed-") }
                         OperatingSeedUoms.canonical(master.unit).takeIf { it.isNotBlank() }?.let { form.unit = it }
                         if (form.quantity.isBlank()) form.quantity = "1"
-                        form.applyProductMasterPrefill(master, "SALE")
+                        val resolved = resolveProductMasterForPrefill(
+                            OperatingLovOption(id = master.id, name = master.name, kind = "PRODUCT", unit = master.unit, hsn = master.hsn, gstRate = master.gstRate),
+                            mergeOperatingMasters(form.catalogueMasters, model.masters.orEmpty()),
+                        ) ?: master
+                        form.applyProductMasterPrefill(resolved, "SALE")
                     },
                 )
             }
@@ -3186,7 +3213,7 @@ private fun StockCapture(
         if (!form.stockAction.equals("Transfer", true)) {
             LovField("Item / SKU (M)", form.purpose, "product") { form.lovKind = "PRODUCT" }
             OpsQaFieldError(form, "item")
-            if (lovTrade) BrowserLaunchRow(showOrders = false)
+            if (lovTrade) BrowserLaunchRow(isTradingSale = true)
             LovField("UOM (M)", form.unit, "Compatible LOV") { form.lovKind = "UOM" }
             AmountBlock("Quantity (M)", "Qty · ${form.unit.ifBlank { "pc" }}", form.quantity, "Shows prior → delta → result") { form.quantity = it }
             OpsQaFieldError(form, "quantity")
@@ -3600,7 +3627,7 @@ private fun MastersCapture(
                                 form.masterId = master.id
                                 form.itemName = master.name
                                 master.unit?.takeIf { it.isNotBlank() }?.let { form.unit = it }
-                                master.gstRate?.takeIf { it.isNotBlank() }?.let { form.gstRate = it }
+                                form.applyProductMasterPrefill(master, mode)
                             }
                         }
                         .padding(10.dp),
@@ -4835,6 +4862,8 @@ private fun CaptureLovHost(
                 onHandQty = form.quantity.takeIf { it.isNotBlank() },
                 returnDirection = form.returnDirection,
                 deliveryDirection = if (mode in setOf("SHIPMENT", "DELIVERY")) form.movementLabel else "",
+                // LOCATION (and other master-backed kinds) need live table rows after masters save.
+                tableMasters = tableMasters,
             )
         }.let { rows ->
             val listed = if (
@@ -4919,7 +4948,17 @@ private fun CaptureLovHost(
                     )
                     form.localMasters = form.localMasters + created
                     form.applyLov(kind, created, mode, model)
-                    onCreateMaster?.let { create -> scope.launch { create(createKind, name, unitArg, conversion) } }
+                    onCreateMaster?.let { create ->
+                        scope.launch {
+                            create(createKind, name, unitArg, conversion)
+                            // Refresh catalogue so a recreate with HSN/GST can prefill on next pick.
+                            val companyId = model.companyId?.takeIf { it.isNotBlank() } ?: return@launch
+                            BusinessSliceRepository().listMasters(companyId, momentId = OperatingChromeState.momentId).fold(
+                                onSuccess = { form.catalogueMasters = it },
+                                onFailure = { },
+                            )
+                        }
+                    }
                 }
             },
             onDismiss = { form.lovKind = null },
@@ -7286,12 +7325,19 @@ internal fun resolveProductMasterForPrefill(
     option: OperatingLovOption,
     masters: List<OperatingMasterDto>,
 ): OperatingMasterDto? {
+    fun hasTax(m: OperatingMasterDto) =
+        !m.hsn.isNullOrBlank() || !m.gstRate.isNullOrBlank()
     val byId = masters.firstOrNull { it.id == option.id }
+    if (byId != null && masterHasCommercialPrice(byId) && hasTax(byId)) return byId
     if (byId != null && masterHasCommercialPrice(byId)) return byId
     val byName = masters.filter { it.name.equals(option.name, ignoreCase = true) }
-    return byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && masterHasCommercialPrice(it) }
+    return byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && masterHasCommercialPrice(it) && hasTax(it) }
+        ?: byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && masterHasCommercialPrice(it) }
+        ?: byName.firstOrNull { masterHasCommercialPrice(it) && hasTax(it) }
         ?: byName.firstOrNull { masterHasCommercialPrice(it) }
+        ?: byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && hasTax(it) }
         ?: byId
+        ?: byName.firstOrNull { hasTax(it) }
         ?: byName.firstOrNull()
 }
 
@@ -7431,36 +7477,26 @@ private fun OpenOrdersLaunchLink() {
 }
 
 @Composable
-private fun BrowserLaunchRow(showOrders: Boolean = true) {
+private fun BrowserLaunchRow(isTradingSale: Boolean = false) {
     val accent = LocalOperatingCaptureChrome.current.accent
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            "SKU browser",
-            color = accent,
-            fontFamily = PlusJakartaSans,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 12.sp,
-            modifier = Modifier.clickable { OperatingChromeState.partsBrowserOpen = "parts" },
-        )
-        Text(
-            "Batch FEFO",
-            color = accent,
-            fontFamily = PlusJakartaSans,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 12.sp,
-            modifier = Modifier.clickable { OperatingChromeState.partsBrowserOpen = "batch" },
-        )
-        if (showOrders) {
+        TradingSaleSheetPolicy.linksBelowItem(isTradingSale = isTradingSale).forEach { label ->
             Text(
-                TradingSaleSheetPolicy.OPEN_ORDERS_LABEL,
+                label,
                 color = accent,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
-                modifier = Modifier.clickable { OperatingChromeState.partsBrowserOpen = "orders" },
+                modifier = Modifier.clickable {
+                    OperatingChromeState.partsBrowserOpen = when (label) {
+                        TradingSaleSheetPolicy.OPEN_ORDERS_LABEL -> "orders"
+                        "Batch FEFO" -> "batch"
+                        else -> "parts"
+                    }
+                },
             )
         }
     }
@@ -7742,12 +7778,12 @@ private fun GstPriceFields(form: CaptureForm, model: OperatingProjectionDto, pur
         else -> blank
     }
     val taxConfigured = form.taxMode == "Inclusive" || form.taxMode == "Exclusive"
-    // HSN + rate from the SKU should stay visible after product pick even before tax mode is chosen.
-    EditField("HSN code", form.hsn, "From the product") { form.hsn = it.filter { c -> c.isDigit() }.take(8) }
+    // HSN typeahead (same as Create SKU) — pick fills HSN + suggested GST rate.
+    HsnLookupField(form)
     EditField(
         "GST rate %",
         form.gstRate,
-        "From the product, or type a rate",
+        "From the product / HSN, or type a rate",
         onValue = {
             form.gstRate = it.filter { c -> c.isDigit() || c == '.' }
             if (form.gstRate.isNotBlank()) form.highlightGstRate = false
@@ -7938,7 +7974,10 @@ private fun HsnLookupField(form: CaptureForm) {
                 .border(1.dp, SheetBorder, RoundedCornerShape(10.dp))
                 .clickable {
                     form.hsn = row.code
-                    rate?.let { form.gstRate = displayGstRate(it) ?: it }
+                    rate?.let {
+                        form.gstRate = displayGstRate(it) ?: it
+                        form.highlightGstRate = false
+                    }
                     when (row.classification?.uppercase()) {
                         "EXEMPT" -> {
                             form.gstClassification = "Exempt"

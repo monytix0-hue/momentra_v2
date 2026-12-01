@@ -128,21 +128,28 @@ func preferPricedMastersByName(_ rows: [OperatingMasterPayload]) -> [OperatingMa
 }
 
 /// Resolve the product master used for Sale/Purchase prefill.
-/// If the id-matched row has no prices, fall through to a same-name priced MASTER.
+/// Prefer MASTER rows that carry price and HSN/GST; fall through to same-name priced rows.
 func resolveProductMasterForPrefill(
     option: OperatingLovOption,
     masters: [OperatingMasterPayload]
 ) -> OperatingMasterPayload? {
+    func hasTax(_ m: OperatingMasterPayload) -> Bool {
+        !(m.hsn ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            || !(m.gstRate ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+    func isMaster(_ m: OperatingMasterPayload) -> Bool {
+        (m.source ?? "").caseInsensitiveCompare("MASTER") == .orderedSame
+    }
     let byId = masters.first(where: { $0.id == option.id })
+    if let byId, masterHasCommercialPrice(byId), hasTax(byId) { return byId }
     if let byId, masterHasCommercialPrice(byId) { return byId }
     let byName = masters.filter { $0.name.caseInsensitiveCompare(option.name) == .orderedSame }
-    if let pricedMaster = byName.first(where: {
-        ($0.source ?? "").caseInsensitiveCompare("MASTER") == .orderedSame && masterHasCommercialPrice($0)
-    }) {
-        return pricedMaster
-    }
-    if let priced = byName.first(where: { masterHasCommercialPrice($0) }) { return priced }
-    return byId ?? byName.first
+    if let hit = byName.first(where: { isMaster($0) && masterHasCommercialPrice($0) && hasTax($0) }) { return hit }
+    if let hit = byName.first(where: { isMaster($0) && masterHasCommercialPrice($0) }) { return hit }
+    if let hit = byName.first(where: { masterHasCommercialPrice($0) && hasTax($0) }) { return hit }
+    if let hit = byName.first(where: { masterHasCommercialPrice($0) }) { return hit }
+    if let hit = byName.first(where: { isMaster($0) && hasTax($0) }) { return hit }
+    return byId ?? byName.first(where: hasTax) ?? byName.first
 }
 
 /// Overlay catalogue listMasters commercial fields onto PRODUCT LOV options by id, then name.
@@ -234,6 +241,76 @@ func mergeProductLovCommercial(
     return merged
 }
 
+/// Merge live `listOperatingMasters` into LOCATION LOV so a warehouse saved in Masters appears before projection refresh.
+func mergeLocationLovMasters(
+    options: [OperatingLovOption],
+    tableMasters: [OperatingMasterPayload]
+) -> [OperatingLovOption] {
+    let locations = tableMasters.filter {
+        OperatingLovKindMatch.masterMatches(pickerKind: "LOCATION", masterKind: $0.kind)
+    }
+    guard !locations.isEmpty else { return options }
+    var byId: [String: OperatingMasterPayload] = [:]
+    var byName: [String: OperatingMasterPayload] = [:]
+    for loc in locations {
+        if !loc.id.isEmpty { byId[loc.id] = loc }
+        let key = loc.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if !key.isEmpty { byName[key] = loc }
+    }
+    func locationSubtitle(_ master: OperatingMasterPayload, fallback: String?) -> String? {
+        let codePart = master.code.flatMap { raw -> String? in
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
+        }
+        let gstinPart = master.gstin.flatMap { raw -> String? in
+            let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : "GSTIN \(trimmed)"
+        }
+        let parts = [codePart, gstinPart].compactMap { $0 }
+        if parts.isEmpty { return fallback ?? "Stock location" }
+        return parts.joined(separator: " · ")
+    }
+    var merged = options.map { option -> OperatingLovOption in
+        let key = option.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard let table = byId[option.id] ?? byName[key] else { return option }
+        return OperatingLovOption(
+            id: table.id.isEmpty ? option.id : table.id,
+            name: option.name,
+            kind: option.kind,
+            subtitle: locationSubtitle(table, fallback: option.subtitle),
+            unit: option.unit,
+            detailAmount: option.detailAmount,
+            category: option.category,
+            sellPrice: option.sellPrice,
+            purchasePrice: option.purchasePrice,
+            mrp: option.mrp,
+            hsn: option.hsn,
+            gstRate: option.gstRate,
+            salePriceIncludesGst: option.salePriceIncludesGst,
+            purchasePriceIncludesGst: option.purchasePriceIncludesGst
+        )
+    }
+    var seenIds = Set(merged.map(\.id).filter { !$0.isEmpty })
+    var seenNames = Set(merged.map { $0.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }.filter { !$0.isEmpty })
+    for loc in locations {
+        let nameKey = loc.name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if loc.id.isEmpty || nameKey.isEmpty { continue }
+        if seenIds.contains(loc.id) || seenNames.contains(nameKey) { continue }
+        seenIds.insert(loc.id)
+        seenNames.insert(nameKey)
+        merged.append(
+            OperatingLovOption(
+                id: loc.id,
+                name: loc.name,
+                kind: "LOCATION",
+                subtitle: locationSubtitle(loc, fallback: nil),
+                category: "All"
+            )
+        )
+    }
+    return merged
+}
+
 func tradingLovOptions(
     kind: String,
     masters: [OperatingMasterPayload],
@@ -252,16 +329,30 @@ func tradingLovOptions(
             return raw.isEmpty ? nil : raw
         }()
         let subtitle: String? = {
-            guard pickerKind == "PRODUCT" else { return nil }
-            let codePart = master.code.flatMap { raw -> String? in
-                let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-                return trimmed.isEmpty ? nil : trimmed
+            if pickerKind == "PRODUCT" {
+                let codePart = master.code.flatMap { raw -> String? in
+                    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                    return trimmed.isEmpty ? nil : trimmed
+                }
+                let parts = [
+                    unitLabel.map { "Base unit: \($0)" },
+                    codePart,
+                ].compactMap { $0 }
+                return parts.isEmpty ? nil : parts.joined(separator: " · ")
             }
-            let parts = [
-                unitLabel.map { "Base unit: \($0)" },
-                codePart,
-            ].compactMap { $0 }
-            return parts.isEmpty ? nil : parts.joined(separator: " · ")
+            if pickerKind == "LOCATION" {
+                let codePart = master.code.flatMap { raw -> String? in
+                    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                    return trimmed.isEmpty ? nil : trimmed
+                }
+                let gstinPart = master.gstin.flatMap { raw -> String? in
+                    let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                    return trimmed.isEmpty ? nil : "GSTIN \(trimmed)"
+                }
+                let parts = [codePart, gstinPart].compactMap { $0 }
+                return parts.isEmpty ? "Stock location" : parts.joined(separator: " · ")
+            }
+            return nil
         }()
         return OperatingLovOption(
             id: master.id,
@@ -318,6 +409,8 @@ struct SearchableOperatingLovSheet: View {
     /// When set for PRODUCT, merge catalogue listMasters commercial fields onto LOV options.
     var companyId: String? = nil
     var momentId: String? = nil
+    /// Optional empty-state body when no rows match (marketing open-activity pickers).
+    var emptyHint: String? = nil
     let onSelect: (OperatingLovOption) -> Void
     /// Name, optional unit, optional conversion-to-base.
     let onAdd: ((String, String?, String?) -> Void)?
@@ -358,6 +451,9 @@ struct SearchableOperatingLovSheet: View {
     }
 
     private var productPicker: Bool { kind.uppercased() == "PRODUCT" }
+    private var locationPicker: Bool { kind.uppercased() == "LOCATION" }
+    /// PRODUCT + LOCATION hydrate from live `listOperatingMasters` (masters save must not wait on projection).
+    private var liveMasterPicker: Bool { productPicker || locationPicker }
     private var uomPicker: Bool { kind.uppercased() == "UOM" }
     private var needsUnit: Bool { productPicker || uomPicker }
 
@@ -418,7 +514,7 @@ struct SearchableOperatingLovSheet: View {
                         if canAdd {
                             addButton
                         } else {
-                            Text("Ask an admin to add this.")
+                            Text(emptyHint ?? Self.defaultEmptyHint(for: kind))
                                 .font(.system(size: 12))
                                 .foregroundStyle(muted)
                         }
@@ -494,7 +590,7 @@ struct SearchableOperatingLovSheet: View {
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .task(id: "\(kind)-\(companyId ?? "")-\(momentId ?? "")-\(options.count)") {
-            guard productPicker,
+            guard liveMasterPicker,
                   let companyId,
                   !companyId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             else {
@@ -506,7 +602,11 @@ struct SearchableOperatingLovSheet: View {
                     companyId: companyId,
                     momentId: momentId
                 )
-                mergedOptions = mergeProductLovCommercial(options: options, tableMasters: list.items)
+                if productPicker {
+                    mergedOptions = mergeProductLovCommercial(options: options, tableMasters: list.items)
+                } else {
+                    mergedOptions = mergeLocationLovMasters(options: options, tableMasters: list.items)
+                }
             } catch {
                 mergedOptions = nil
             }
@@ -538,6 +638,13 @@ struct SearchableOperatingLovSheet: View {
                 adding = true
             }
         }
+    }
+
+    private static func defaultEmptyHint(for kind: String) -> String {
+        if kind.uppercased() == OperatingLovKind.openActivities {
+            return "No eligible open activity in this campaign yet — add one first."
+        }
+        return "Ask an admin to add this."
     }
 
     private var addButton: some View {

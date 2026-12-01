@@ -77,29 +77,6 @@ final class MarketingCaptureValidationTests: XCTestCase {
         XCTAssertEqual(delegate["delegateTo"], "Choose who decides instead.")
     }
 
-    func testResultAllowsExplicitZeroAndOptionalParent() {
-        let ok = MarketingCaptureValidation.validate(values(MarketingClientModes.result) {
-            $0.channel = "Search Ads"
-            $0.periodStart = "2026-11-01"
-            $0.periodEnd = "2026-11-30"
-            $0.asOf = "2026-11-20"
-            $0.metricRows = [
-                MarketingMetricRow(metricCode: "LEADS", value: ""),
-                MarketingMetricRow(metricCode: "CTR", value: "0"),
-            ]
-            $0.parentEventId = "act-1"
-        })
-        XCTAssertTrue(ok.isEmpty)
-        let empty = MarketingCaptureValidation.validate(values(MarketingClientModes.result) {
-            $0.channel = "Search Ads"
-            $0.periodStart = "2026-11-01"
-            $0.periodEnd = "2026-11-30"
-            $0.asOf = "2026-11-20"
-            $0.metricRows = [MarketingMetricRow(metricCode: "LEADS", value: "")]
-        })
-        XCTAssertNotNil(empty["metricRows"])
-    }
-
     func testRiskNeedsSeverity() {
         let e = MarketingCaptureValidation.validate(values(MarketingClientModes.update) { $0.updateLabel = "Risk"; $0.title = "Creative late" })
         XCTAssertEqual(e["severity"], "Choose a severity for this issue or risk.")
@@ -182,15 +159,9 @@ final class MarketingCaptureValidationTests: XCTestCase {
 
     func testSpendStatusMapsToPaymentStatus() {
         let s = MarketingClientDrafts.build(values(MarketingClientModes.spend) {
-            $0.amount = "₹12,500"
-            $0.spendStatus = "Part paid"
-            $0.paidAmount = "4000"
-            $0.vendor = "PixelCraft"
-            $0.parentEventId = "act-1"
-            $0.occurredOn = "2026-11-26"
+            $0.amount = "₹12,500"; $0.spendStatus = "Part paid"; $0.vendor = "PixelCraft"
         }, idempotencyKey: "S")
-        XCTAssertEqual(s.drafts.first?.paymentState, "PART_PAID")
-        XCTAssertEqual(s.drafts.first?.contract?.receivedAmount, "4000")
+        XCTAssertEqual(s.drafts.first?.paymentStatus, "PARTIAL")
         XCTAssertEqual(s.drafts.first?.amount, "12500")
         XCTAssertEqual(s.drafts.first?.counterpartyName, "PixelCraft")
     }

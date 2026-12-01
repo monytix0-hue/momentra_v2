@@ -10,13 +10,6 @@ import org.junit.Test
 class MarketingClientValidationTest {
 
     @Test
-    fun marketingActivityMapsToCaptureMode() {
-        assertEquals(MarketingClientModes.ACTIVITY, MarketingClientModes.forCode("ACTIVITY"))
-        assertEquals(MarketingClientModes.RESULT, MarketingClientModes.forCode("RESULT"))
-        assertEquals(MarketingClientModes.PROGRESS, MarketingClientModes.forCode("PROGRESS"))
-    }
-
-    @Test
     fun activityNeedsDueDate() {
         val e = MarketingClientValidation.validate(MarketingClientFormValues(mode = MarketingClientModes.ACTIVITY))
         assertEquals("Due date is required.", e["dueDate"])

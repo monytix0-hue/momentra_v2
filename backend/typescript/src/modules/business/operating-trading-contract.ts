@@ -152,15 +152,8 @@ function applyPostedGst(
     if (input.gst) contract.taxStatus = 'NOT_CONFIGURED';
     return { ok: true, amount: entered };
   }
-  const pricedLines = lines.filter((line) => num(line.unitPrice) > 0 && num(line.quantity) > 0);
-  const lineHasTax = pricedLines.some(
-    (line) =>
-      line.taxMode === 'INCLUSIVE' ||
-      line.taxMode === 'EXCLUSIVE' ||
-      num(line.gstRate) > 0
-  );
   // Operator left tax optional on the sheet — do not require Supply or rate.
-  if ((contract.taxMode === 'NOT_CONFIGURED' || contract.taxMode == null) && !lineHasTax) {
+  if (contract.taxMode === 'NOT_CONFIGURED' || contract.taxMode == null) {
     contract.taxMode = 'NOT_CONFIGURED';
     contract.taxStatus = 'NOT_CONFIGURED';
     contract.taxJurisdiction = null;
@@ -185,6 +178,7 @@ function applyPostedGst(
   const canonicalSupply = supplyState || contract.placeOfSupply || businessState;
   contract.placeOfSupply = gstStateName(canonicalSupply) || canonicalSupply;
 
+  const pricedLines = lines.filter((line) => num(line.unitPrice) > 0 && num(line.quantity) > 0);
   const sources = pricedLines.length > 0
     ? pricedLines.map((line) => ({ line, master: masterRecord(line, existing, input.masterRefs) }))
     : [{ line: { itemName: input.title, quantity: '1', unitPrice: String(entered), unit: null }, master: null }];
@@ -369,30 +363,24 @@ const FIELD_FOR_MESSAGE: Array<[RegExp, TradingFieldKey]> = [
   [/^Payee is required/, 'party'],
   [/^Buyer or channel is required\./, 'party'],
   [/^Due date is required/, 'dueDate'],
-  [/^Receipt due date is required/, 'dueDate'],
   [/^Part paid must be more than zero/, 'received'],
   [/^Paid amount cannot exceed the total\./, 'received'],
   [/^Sales channel is required\./, 'channel'],
   [/^(Add at least one item|Each item needs)/, 'lines'],
   [/^(Credit amount|Amount) is required\./, 'amount'],
   [/^Allocations must add up to the amount\./, 'amount'],
-  [/^Return cannot exceed the remaining (open|returnable) amount\./, 'amount'],
+  [/^Return cannot exceed the remaining open amount\./, 'amount'],
   [/^Choose the open record this settles\./, 'source'],
   [/^Choose an open posted record\./, 'source'],
   [/^That is more than the amount still open\./, 'source'],
   [/^Choose the source sale or purchase\./, 'source'],
   [/^Choose a posted source on this moment\./, 'source'],
   [/^(Customer|Supplier) returns link to a/, 'source'],
-  [/^Nothing remains (open|returnable) on that source\./, 'source'],
+  [/^Nothing remains open on that source\./, 'source'],
   [/^Choose an item\./, 'item'],
   [/^Quantity (received )?is required/, 'quantity'],
   [/^(Choose a reason|Return reason is required)\./, 'reason'],
   [/^Expense category is required\./, 'category'],
-  [/^Outgoing delivery must link to a posted sale\./, 'source'],
-  [/^Incoming delivery must link to a posted purchase\./, 'source'],
-  [/^Nothing remains to deliver on that source\./, 'source'],
-  [/^That delivery exceeds what is still (undelivered|unreceived)\./, 'quantity'],
-  [/^Partial receipt applies to one line at a time/, 'quantity'],
 ];
 
 /**
@@ -523,23 +511,6 @@ function validateSale(
         const headroom = cap - used;
         if (commercial - headroom > 0.00005 && amount - headroom > 0.00005) return fail('That is more than the order still open.');
       }
-      const orderLines = parent.lines ?? [];
-      if (orderLines.length > 0 && lines.length > 0) {
-        for (const line of lines) {
-          if (!line.itemName.trim() || !(num(line.quantity) > 0)) continue;
-          const lineQty = lineBaseQuantity(line, productForLine(line, existing, input.masterRefs));
-          const remaining = tradingLineSaleRemaining(
-            parent,
-            existing,
-            line.itemName,
-            input.revisingId,
-            input.masterRefs
-          );
-          if (lineQty - remaining > 0.00005) {
-            return fail('That is more than the order still open for that item.');
-          }
-        }
-      }
     } else if (!['SHIPMENT', 'DELIVERY'].includes(parent.eventType)) {
       return fail('That record cannot be linked here.');
     }
@@ -585,31 +556,6 @@ function validatePurchase(
     return fail('Choose whether goods were received.');
   }
   if (contract.receiptState === 'PART_RECEIVED' && !(num(contract.quantityReceived) > 0)) return fail('Quantity received is required.');
-  if (contract.receiptState === 'PART_RECEIVED' && lines.length > 1) {
-    return fail('Partial receipt applies to one line at a time when several products are on the order.');
-  }
-  // Ordered qty for PART_RECEIVED caps stays in entered line units; RECEIVED stock qty uses base units.
-  const orderedEntered =
-    lines.length > 0 ? lines.reduce((total, line) => total + num(line.quantity), 0) : num(input.quantity ?? 0);
-  const orderedBase =
-    lines.length > 0
-      ? lines.reduce(
-          (total, line) => total + lineBaseQuantity(line, productForLine(line, existing, input.masterRefs)),
-          0
-        )
-      : num(input.quantity ?? 0);
-  if (
-    contract.receiptState === 'PART_RECEIVED' &&
-    orderedEntered > 0 &&
-    num(contract.quantityReceived) - orderedEntered > -0.00005
-  ) {
-    return fail('Quantity received must be less than the quantity ordered.');
-  }
-  if (contract.receiptState === 'RECEIVED' && orderedBase > 0) contract.quantityReceived = money(orderedBase);
-  const itemized = contract.entryMode === 'ITEMIZED' || lines.length > 0;
-  const goodsPending =
-    itemized && (contract.receiptState === 'AWAITING' || contract.receiptState === 'PART_RECEIVED');
-  if (goodsPending && !day(contract.promisedAt)) return fail('Receipt due date is required when goods are pending.');
   if (contract.ownership !== 'OWNED' && contract.ownership !== 'CONSIGNMENT') contract.ownership = 'OWNED';
   const state = contract.paymentState === 'PAID' || contract.paymentState === 'RECEIVED' ? 'PAID' : contract.paymentState;
   if (state !== 'PAID' && state !== 'PART_PAID' && state !== 'PAY_LATER') return fail('Choose paid, part paid, or pay later.');
@@ -833,23 +779,7 @@ function validateOrder(
     }
   }
   // Order amount is a commitment estimate — never revenue until billed as SALE or PURCHASE.
-  const orderLines = input.lines ?? [];
-  const orderLineAmount = orderLines.reduce(
-    (total, line) => total + num(line.quantity ?? 1) * num(line.unitPrice),
-    0
-  );
-  if (orderLineAmount > 0) contract.estimatedAmount = money(orderLineAmount);
-  else if (input.amount) contract.estimatedAmount = input.amount;
-  if (input.revisingId) {
-    const billTypes = contract.orderSide === 'PURCHASE' ? (['PURCHASE'] as const) : (['SALE'] as const);
-    const posted = postedAgainst(input.revisingId, [...billTypes], existing);
-    if (posted > 0) {
-      const estimate = num(contract.estimatedAmount ?? input.amount);
-      if (estimate + 0.00005 < posted) {
-        return fail('Order estimate cannot go below what is already billed.');
-      }
-    }
-  }
+  if (input.amount) contract.estimatedAmount = input.amount;
   if (input.gst?.enabled) {
     const savedGst = contract.gst ?? null;
     const savedTax = contract.taxAmount ?? null;
@@ -880,13 +810,11 @@ function validateShipment(
   existing: TradingEvent[],
   contract: OperatingContract
 ): RetailWriteResult | { ok: false; message: string } {
+  if (!(num(input.quantity) > 0)) return fail('Quantity is required.');
   if (!contract.shipmentStatus) {
     contract.shipmentStatus = input.eventType === 'DELIVERY' ? 'DELIVERED' : 'IN_TRANSIT';
   }
   if (!['PLACED', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED'].includes(contract.shipmentStatus)) {
-    return fail('Choose a shipment status.');
-  }
-  if (contract.shipmentStatus === 'CANCELLED') {
     return fail('Choose a shipment status.');
   }
   if (contract.holdStatus && !['NONE', 'HELD', 'RELEASED'].includes(contract.holdStatus)) {
@@ -896,104 +824,24 @@ function validateShipment(
     if (contract.shipmentStatus === 'DELIVERED') return fail('Release the hold before marking this delivered.');
     if (!String(contract.holdReason ?? '').trim()) return fail('Add a reason for the hold.');
   }
-  const incoming = contract.orderSide === 'PURCHASE';
-  const outgoing = contract.orderSide === 'SALES' || (!incoming && contract.orderSide !== 'PURCHASE');
-  const parentId = input.parentEventId;
-  if (!parentId) {
+  if (input.parentEventId) {
+    const parent = existing.find((row) => row.operatingEventId === input.parentEventId);
+    if (!parent || !effective(parent) || !['ORDER', 'SALE', 'PURCHASE'].includes(parent.eventType)) {
+      return fail('Link delivery to a posted sale, purchase, or order.');
+    }
+  } else if (input.eventType === 'DELIVERY') {
     return fail('Choose the posted sale or purchase.');
   }
-  const parent = existing.find((row) => row.operatingEventId === parentId);
-  if (!parent || !effective(parent)) return fail('Choose a posted source on this moment.');
-  if (parent.contract?.orderStatus === 'CANCELLED') {
-    return fail('Nothing remains to deliver on that source.');
-  }
-  if (outgoing) {
-    if (parent.eventType !== 'SALE') return fail('Outgoing delivery must link to a posted sale.');
-  } else if (incoming) {
-    if (parent.eventType !== 'PURCHASE') return fail('Incoming delivery must link to a posted purchase.');
-  } else if (parent.eventType === 'SALE') {
-    // Legacy writes without orderSide on the delivery row.
-  } else if (parent.eventType === 'PURCHASE') {
-    contract.orderSide = 'PURCHASE';
-  } else {
-    return fail(outgoing ? 'Outgoing delivery must link to a posted sale.' : 'Incoming delivery must link to a posted purchase.');
-  }
-  const excessMsg =
-    incoming || parent.eventType === 'PURCHASE'
-      ? 'That delivery exceeds what is still unreceived.'
-      : 'That delivery exceeds what is still undelivered.';
-  const parentLines = parent.lines ?? [];
-  const inputLines = input.lines ?? [];
-  let qty = num(input.quantity);
-
-  if (parentLines.length > 0 && inputLines.length > 0) {
-    let sumQty = 0;
-    let anyPositive = false;
-    for (const line of inputLines) {
-      if (!line.itemName.trim()) return fail('Each delivery line needs an item name.');
-      const lineQty = lineBaseQuantity(line, productForLine(line, existing, input.masterRefs));
-      if (!(lineQty > 0)) continue;
-      anyPositive = true;
-      const parentHasItem = parentLines.some((row) => itemKey(row.itemName) === itemKey(line.itemName));
-      if (!parentHasItem) return fail('That item is not on the source sale or purchase.');
-      const lineRemaining = tradingLineDeliveryRemaining(
-        parent,
-        existing,
-        line.itemName,
-        input.revisingId,
-        input.masterRefs
-      );
-      if (lineQty - lineRemaining > 0.00005) return fail(excessMsg);
-      sumQty += lineQty;
-    }
-    if (!anyPositive) return fail('Enter a quantity to deliver.');
-    const headerRemaining = tradingDeliveryRemaining(parent, existing, input.revisingId);
-    if (!(headerRemaining > 0)) return fail('Nothing remains to deliver on that source.');
-    if (sumQty - headerRemaining > 0.00005) return fail(excessMsg);
-    if (qty > 0 && Math.abs(qty - sumQty) > 0.00005) {
-      return fail('Delivery quantity must match the sum of line quantities.');
-    }
-    qty = sumQty;
-  } else {
-    if (!(qty > 0)) return fail('Quantity is required.');
-    const remaining = tradingDeliveryRemaining(parent, existing, input.revisingId);
-    if (!(remaining > 0)) return fail('Nothing remains to deliver on that source.');
-    if (qty - remaining > 0.00005) return fail(excessMsg);
-  }
-
-  if (!(qty > 0)) return fail('Quantity is required.');
   if (input.dueAt) contract.promisedAt = input.dueAt;
-  if (!contract.orderSide) {
-    contract.orderSide = parent.eventType === 'PURCHASE' ? 'PURCHASE' : 'SALES';
-  }
   return {
     ok: true,
     paymentStatus: 'NONE',
     amount: null,
-    parentEventId: parentId,
-    quantity: money(qty),
+    parentEventId: input.parentEventId ?? null,
+    quantity: money(num(input.quantity)),
     contract,
     settleChild: null,
   };
-}
-
-/** Posted source credit still available for RETURN (independent of collection/payment status). */
-export function returnCreditRemaining(
-  source: TradingEvent,
-  existing: TradingEvent[],
-  direction: 'CUSTOMER' | 'SUPPLIER',
-  excludeEventId?: string | null
-): number {
-  if (!effective(source)) return 0;
-  const credited = existing.reduce((total, child) => {
-    if (child.eventType !== 'RETURN' || !effective(child)) return total;
-    if (child.parentEventId !== source.operatingEventId) return total;
-    if (excludeEventId && child.operatingEventId === excludeEventId) return total;
-    if (child.contract?.returnDirection !== direction) return total;
-    if (child.contract?.refundDisposition) return total;
-    return total + num(child.amount);
-  }, 0);
-  return Math.max(0, num(source.amount) - credited);
 }
 
 function validateReturn(
@@ -1020,9 +868,11 @@ function validateReturn(
   if (direction === 'SUPPLIER' && source.eventType !== 'PURCHASE') return fail('Supplier returns link to a purchase.');
   const amount = num(input.amount);
   if (!(amount > 0)) return fail('Credit amount is required.');
-  const ceiling = returnCreditRemaining(source, existing, direction, input.revisingId);
-  if (!(ceiling > 0)) return fail('Nothing remains returnable on that source.');
-  if (amount - ceiling > 0.00005) return fail('Return cannot exceed the remaining returnable amount.');
+  const open = obligationRemaining(source, existing, direction === 'CUSTOMER' ? 'COLLECTION' : 'PAYMENT');
+  // Remaining open obligation (after collections/payments and prior returns).
+  const ceiling = Math.max(open, 0);
+  if (!(ceiling > 0)) return fail('Nothing remains open on that source.');
+  if (amount - ceiling > 0.00005) return fail('Return cannot exceed the remaining open amount.');
   if (source.contract?.gst) contract.gst = scaleGstSnapshot(source.contract.gst, amount);
   const qty = num(input.quantity);
   if (contract.goodsOutcome === 'TO_STOCK' && !(qty > 0) && !(input.lines?.length)) {
@@ -1114,30 +964,18 @@ export function tradingStockPositions(events: TradingEvent[]): StockPosition[] {
       row.contract?.shipmentStatus === 'DELIVERED'
     ) {
       const parent = events.find((item) => item.operatingEventId === row.parentEventId);
-      if (!parent) continue;
-      const incoming = parent.eventType === 'PURCHASE';
-      const deliveryQty = num(row.quantity);
-      if (!(deliveryQty > 0)) continue;
-      let stockQty = deliveryQty;
-      if (incoming) {
-        const ordered =
-          (parent.lines ?? []).length > 0
-            ? (parent.lines ?? []).reduce((total, line) => total + qtyOf(line), 0)
-            : num(parent.quantity);
-        const rs = parent.contract?.receiptState;
-        const receivedOnPurchase =
-          rs === 'RECEIVED' ? ordered : rs === 'PART_RECEIVED' ? num(parent.contract?.quantityReceived) : 0;
-        stockQty = Math.min(deliveryQty, Math.max(0, ordered - receivedOnPurchase));
-        if (!(stockQty > 0)) continue;
-      }
-      const sign = incoming ? 1 : -1;
-      const lines = row.lines ?? [];
-      if (lines.length > 0) {
-        for (const line of lines) {
-          touch(line.itemName, line.unit ?? null).onHand += sign * qtyOf(line);
+      const incoming = parent?.eventType === 'PURCHASE';
+      const alreadyReceived = incoming && parent?.contract?.receiptState && parent.contract.receiptState !== 'AWAITING';
+      if (!alreadyReceived) {
+        const sign = incoming ? 1 : -1;
+        const lines = row.lines ?? [];
+        if (lines.length > 0) {
+          for (const line of lines) {
+            touch(line.itemName, line.unit ?? null).onHand += sign * qtyOf(line);
+          }
+        } else if (row.title.trim() && num(row.quantity) > 0) {
+          touch(row.title, row.unit ?? null).onHand += sign * num(row.quantity);
         }
-      } else if (row.title.trim()) {
-        touch(row.title, row.unit ?? null).onHand += sign * stockQty;
       }
       continue;
     }
@@ -1290,145 +1128,6 @@ export function peopleNetworkDetail(events: TradingEvent[], network: string[]): 
   }
   const networkText = network.length > 0 ? ` · Listed ${network.join(', ')}` : '';
   return `Buyers ${buyers.size} · Suppliers ${suppliers.size}${networkText}`;
-}
-
-function sourceOrderedQuantity(parent: TradingEvent): number {
-  const lines = parent.lines ?? [];
-  if (lines.length > 0) {
-    return lines.reduce((total, line) => total + num(line.baseQuantity ?? line.quantity), 0);
-  }
-  return num(parent.quantity);
-}
-
-function childDeliveryQuantity(
-  parentId: string,
-  existing: TradingEvent[],
-  excludeEventId?: string | null
-): number {
-  return existing
-    .filter(
-      (row) =>
-        effective(row) &&
-        row.parentEventId === parentId &&
-        (row.eventType === 'SHIPMENT' || row.eventType === 'DELIVERY') &&
-        row.contract?.shipmentStatus !== 'CANCELLED' &&
-        (!excludeEventId || row.operatingEventId !== excludeEventId)
-    )
-    .reduce((total, row) => total + num(row.quantity), 0);
-}
-
-function childDeliveredQuantityByItem(
-  parentId: string,
-  existing: TradingEvent[],
-  excludeEventId?: string | null
-): Map<string, number> {
-  const map = new Map<string, number>();
-  for (const row of existing) {
-    if (!effective(row) || row.parentEventId !== parentId) continue;
-    if (row.eventType !== 'SHIPMENT' && row.eventType !== 'DELIVERY') continue;
-    if (row.contract?.shipmentStatus === 'CANCELLED') continue;
-    if (excludeEventId && row.operatingEventId === excludeEventId) continue;
-    const lines = row.lines ?? [];
-    if (lines.length > 0) {
-      for (const line of lines) {
-        const key = itemKey(line.itemName);
-        if (!key) continue;
-        const moved = lineBaseQuantity(line, productForLine(line, existing, undefined));
-        map.set(key, (map.get(key) ?? 0) + moved);
-      }
-    } else {
-      const key = itemKey(row.title);
-      if (!key) continue;
-      map.set(key, (map.get(key) ?? 0) + num(row.quantity));
-    }
-  }
-  return map;
-}
-
-function childSaleQuantityByItem(
-  parentId: string,
-  existing: TradingEvent[],
-  excludeEventId?: string | null
-): Map<string, number> {
-  const map = new Map<string, number>();
-  for (const row of existing) {
-    if (!effective(row) || row.parentEventId !== parentId || row.eventType !== 'SALE') continue;
-    if (excludeEventId && row.operatingEventId === excludeEventId) continue;
-    const lines = row.lines ?? [];
-    if (lines.length > 0) {
-      for (const line of lines) {
-        const key = itemKey(line.itemName);
-        if (!key) continue;
-        const moved = lineBaseQuantity(line, productForLine(line, existing, undefined));
-        map.set(key, (map.get(key) ?? 0) + moved);
-      }
-    } else if (num(row.quantity) > 0) {
-      const key = itemKey(row.title);
-      if (key) map.set(key, (map.get(key) ?? 0) + num(row.quantity));
-    }
-  }
-  return map;
-}
-
-/** Remaining qty on an open ORDER line still available to bill as SALE (by item name). */
-export function tradingLineSaleRemaining(
-  order: TradingEvent,
-  existing: TradingEvent[],
-  itemName: string,
-  excludeEventId?: string | null,
-  refs?: TradingMasterRefs
-): number {
-  const orderLines = order.lines ?? [];
-  if (orderLines.length === 0) return 0;
-  const key = itemKey(itemName);
-  const orderLine = orderLines.find((line) => itemKey(line.itemName) === key);
-  if (!orderLine) return 0;
-  const ordered = lineBaseQuantity(orderLine, productForLine(orderLine, existing, refs));
-  const sold = childSaleQuantityByItem(order.operatingEventId, existing, excludeEventId).get(key) ?? 0;
-  return Math.max(0, ordered - sold);
-}
-
-/** Remaining quantity for one item on a posted SALE / PURCHASE with line items. */
-export function tradingLineDeliveryRemaining(
-  parent: TradingEvent,
-  existing: TradingEvent[],
-  itemName: string,
-  excludeEventId?: string | null,
-  refs?: TradingMasterRefs
-): number {
-  const parentLines = parent.lines ?? [];
-  if (parentLines.length === 0) {
-    return tradingDeliveryRemaining(parent, existing, excludeEventId);
-  }
-  const key = itemKey(itemName);
-  const parentLine = parentLines.find((line) => itemKey(line.itemName) === key);
-  if (!parentLine) return 0;
-  const ordered = lineBaseQuantity(parentLine, productForLine(parentLine, existing, refs));
-  const delivered = childDeliveredQuantityByItem(parent.operatingEventId, existing, excludeEventId).get(key) ?? 0;
-  return Math.max(0, ordered - delivered);
-}
-
-/** Remaining qty still deliverable against a posted SALE or receivable on PURCHASE. */
-export function tradingDeliveryRemaining(
-  parent: TradingEvent,
-  existing: TradingEvent[],
-  excludeEventId?: string | null
-): number {
-  if (!effective(parent)) return 0;
-  if (parent.contract?.orderStatus === 'CANCELLED') return 0;
-  const ordered = sourceOrderedQuantity(parent);
-  if (!(ordered > 0)) return 0;
-  const moved = childDeliveryQuantity(parent.operatingEventId, existing, excludeEventId);
-  if (parent.eventType === 'SALE') {
-    return Math.max(0, ordered - moved);
-  }
-  if (parent.eventType === 'PURCHASE') {
-    const rs = parent.contract?.receiptState;
-    const receivedOnPurchase =
-      rs === 'RECEIVED' ? ordered : rs === 'PART_RECEIVED' ? num(parent.contract?.quantityReceived) : 0;
-    return Math.max(0, ordered - receivedOnPurchase - moved);
-  }
-  return 0;
 }
 
 function unfulfilledShipmentQty(order: TradingEvent, events: TradingEvent[]): number {

@@ -51,46 +51,4 @@ final class TradingMasterExtrasTests: XCTestCase {
         XCTAssertFalse(TradingMasterExtras.isTrading("DISTRIBUTION_DEALERSHIP"))
         XCTAssertFalse(TradingMasterExtras.isTrading(nil))
     }
-
-    func testPartySectionsSplitKindsAndCreateRole() {
-        XCTAssertEqual(PartyMasterSection.suppliers.kinds, Set(["SUPPLIER", "PRINCIPAL", "VENDOR"]))
-        XCTAssertEqual(PartyMasterSection.buyers.kinds, Set(["BUYER", "CUSTOMER", "DEALER"]))
-        XCTAssertTrue(PartyMasterSection.supplierKinds.isDisjoint(with: PartyMasterSection.buyerKinds))
-        XCTAssertEqual(PartyMasterSection.suppliers.createKind(distribution: false), "SUPPLIER")
-        XCTAssertEqual(PartyMasterSection.buyers.createKind(distribution: false), "BUYER")
-        XCTAssertEqual(PartyMasterSection.suppliers.createKind(distribution: true), "PRINCIPAL")
-        XCTAssertEqual(PartyMasterSection.buyers.createKind(distribution: true), "DEALER")
-        XCTAssertEqual(PartyMasterSection.buyers.newCta(distribution: false), "+ New buyer")
-        XCTAssertEqual(PartyMasterSection.suppliers.newCta(distribution: false), "+ New supplier")
-        XCTAssertEqual(PartyMasterSection.suppliers.formTitle(distribution: false, editingName: nil), "New supplier")
-        XCTAssertEqual(PartyMasterSection.buyers.formTitle(distribution: false, editingName: nil), "New buyer")
-        XCTAssertEqual(PartyMasterSection.suppliers.saveCta(distribution: false), "Save supplier")
-        XCTAssertEqual(PartyMasterSection.buyers.saveCta(distribution: false), "Save buyer")
-        XCTAssertEqual(PartyMasterSection.buyers.title(distribution: false), "Buyers")
-        XCTAssertEqual(PartyMasterSection.buyers.title(distribution: true), "Dealers")
-    }
-
-    func testFromKindMapsBuyerAndSupplierKindsWithoutUsingDisplayName() {
-        for kind in ["BUYER", "CUSTOMER", "DEALER", "buyer"] {
-            XCTAssertEqual(PartyMasterSection.section(forKind: kind), .buyers)
-        }
-        for kind in ["SUPPLIER", "PRINCIPAL", "VENDOR", "vendor"] {
-            XCTAssertEqual(PartyMasterSection.section(forKind: kind), .suppliers)
-        }
-        XCTAssertEqual(PartyMasterSection.section(forKind: "BUYER"), .buyers)
-        XCTAssertEqual(PartyMasterSection.section(forKind: "SUPPLIER"), .suppliers)
-    }
-
-    func testSalesPickersExcludeSuppliersAndPurchasePickersExcludeBuyers() {
-        XCTAssertTrue(OperatingLovKindMatch.masterMatches(pickerKind: "BUYER", masterKind: "BUYER"))
-        XCTAssertTrue(OperatingLovKindMatch.masterMatches(pickerKind: "BUYER", masterKind: "CUSTOMER"))
-        XCTAssertTrue(OperatingLovKindMatch.masterMatches(pickerKind: "BUYER", masterKind: "DEALER"))
-        XCTAssertFalse(OperatingLovKindMatch.masterMatches(pickerKind: "BUYER", masterKind: "SUPPLIER"))
-        XCTAssertFalse(OperatingLovKindMatch.masterMatches(pickerKind: "BUYER", masterKind: "PRINCIPAL"))
-        XCTAssertTrue(OperatingLovKindMatch.masterMatches(pickerKind: "SUPPLIER", masterKind: "SUPPLIER"))
-        XCTAssertTrue(OperatingLovKindMatch.masterMatches(pickerKind: "SUPPLIER", masterKind: "PRINCIPAL"))
-        XCTAssertFalse(OperatingLovKindMatch.masterMatches(pickerKind: "SUPPLIER", masterKind: "BUYER"))
-        XCTAssertFalse(OperatingLovKindMatch.masterMatches(pickerKind: "SUPPLIER", masterKind: "DEALER"))
-        XCTAssertFalse(OperatingLovKindMatch.masterMatches(pickerKind: "SUPPLIER", masterKind: "CUSTOMER"))
-    }
 }

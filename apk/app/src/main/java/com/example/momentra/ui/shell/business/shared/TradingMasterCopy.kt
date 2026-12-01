@@ -65,9 +65,9 @@ object TradingMasterCopy {
 
     fun saveFootnote(tab: OperatingMasterTab): String = when (tab) {
         OperatingMasterTab.Principals -> "Party saved · available in PO / SO"
-        OperatingMasterTab.Catalogue -> "Master saved · now in Products and the SKU browser"
+        OperatingMasterTab.Catalogue -> "Master saved · available in browser on next open"
         OperatingMasterTab.Locations -> "Saved · beat ready"
-        OperatingMasterTab.PriceLists -> "Master saved · now in Products and the SKU browser"
+        OperatingMasterTab.PriceLists -> "Master saved · available in browser on next open"
         OperatingMasterTab.Invite -> "Roles apply on join"
     }
 

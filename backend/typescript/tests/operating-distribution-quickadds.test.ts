@@ -215,13 +215,7 @@ describe('DST-QA-02 Record Purchase', () => {
           counterpartyName: 'Principal A',
           dueAt: '2026-11-15',
           lines: [{ itemName: 'Basmati Rice 25kg', quantity: '24', unit: 'bags', unitPrice: '2050' }],
-          contract: {
-            entryMode: 'ITEMIZED',
-            paymentState: 'PAY_LATER',
-            receiptState: 'PART_RECEIVED',
-            quantityReceived: '16',
-            promisedAt: '2026-11-20',
-          },
+          contract: { entryMode: 'ITEMIZED', paymentState: 'PAY_LATER', receiptState: 'PART_RECEIVED', quantityReceived: '16' },
         }),
         []
       )

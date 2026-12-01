@@ -683,7 +683,6 @@ fun OperatingMomentPage(
                                 palette = palette,
                                 onViewAllAttention = onViewAllAttention,
                                 onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
-                                projection = model,
                             )
                         isDistribution ->
                             DistributionPulseMetricCards(
@@ -715,9 +714,6 @@ fun OperatingMomentPage(
                         sections = sections,
                         heading = ClientMarketingHub.tabHeading(tab),
                         palette = palette,
-                        tab = tab,
-                        projection = model,
-                        onViewAllWidget = { id -> OperatingChromeState.marketingViewAll = id },
                     )
                 } else {
                     val sections = when (tab) {
@@ -743,7 +739,6 @@ fun OperatingMomentPage(
                                 OperatingProjectionCache.invalidate(momentId)
                                 tick += 1
                             },
-                            momentTitle = momentTitle,
                         )
                     }
                     isDistribution -> {
@@ -823,8 +818,8 @@ fun OperatingMomentPage(
             }
         }
         if (tab == OperatingTab.MEMORY && isClientMarketing) {
-            // Client Memory → `OperatingStoryConfigSheet` (TradingStoryV3Flow, noun "campaign"); Figma 5:30454 chrome.
-            ClientMarketingStoryButton {
+            // Client Memory → `OperatingStoryConfigSheet` (TradingStoryV3Flow, noun "campaign").
+            OwnGenerateBusinessStoryButton(palette) {
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.storyConfigOpen = true
             }
@@ -861,7 +856,7 @@ fun OperatingMomentPage(
             })
         }
 
-        if (tab != OperatingTab.QUICK_ADD && !isClientMarketing) {
+        if (tab != OperatingTab.QUICK_ADD) {
             AppStateSecondaryButton(label = "Quick Adds", onClick = onOpenQuickAdd)
         }
 
