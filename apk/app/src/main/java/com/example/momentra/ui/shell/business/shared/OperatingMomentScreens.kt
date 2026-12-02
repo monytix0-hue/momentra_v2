@@ -158,6 +158,7 @@ fun OperatingMomentPage(
             onFailure = { },
         )
         loading = false
+        OperatingChromeState.pullRefreshing = false
         val openId = drillWidgetId
         if (openId != null) {
             repo.getWidgetSources(momentId, openId).fold(
@@ -202,142 +203,150 @@ fun OperatingMomentPage(
                 OperatingChromeState.retailChrome = false
                 OperatingChromeState.restaurantChrome = false
                 OperatingChromeState.consumerChrome = false
-                TradingActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft ->
-                        recordTradingDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    TradingActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft ->
+                            recordTradingDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             model != null && isDistribution -> {
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.distributionChrome = true
                 OperatingChromeState.retailChrome = false
-                DistributionActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft ->
-                        recordDistributionDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    DistributionActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft ->
+                            recordDistributionDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             model != null && isStandardProduction -> {
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.distributionChrome = false
-                ManufacturingActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft: ManufacturingEventDraft ->
-                        recordTradingDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    ManufacturingActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft: ManufacturingEventDraft ->
+                            recordTradingDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             model != null && isMadeToOrder -> {
                 OperatingChromeState.momentId = momentId
                 OperatingChromeState.distributionChrome = false
-                MadeToOrderActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft: MadeToOrderEventDraft ->
-                        recordTradingDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    MadeToOrderActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft: MadeToOrderEventDraft ->
+                            recordTradingDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so the hub shows Validation / Permission instead of a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             model != null && isConsumerService -> {
@@ -346,36 +355,38 @@ fun OperatingMomentPage(
                 OperatingChromeState.retailChrome = false
                 OperatingChromeState.restaurantChrome = false
                 OperatingChromeState.consumerChrome = true
-                ConsumerServiceActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft: ConsumerServiceEventDraft ->
-                        recordTradingDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so ConsumerServiceQuickAddHub.submitDraft never shows a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    ConsumerServiceActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft: ConsumerServiceEventDraft ->
+                            recordTradingDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so ConsumerServiceQuickAddHub.submitDraft never shows a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             model != null && isRetailStore -> {
@@ -383,36 +394,38 @@ fun OperatingMomentPage(
                 OperatingChromeState.distributionChrome = false
                 OperatingChromeState.retailChrome = true
                 OperatingChromeState.consumerChrome = false
-                RetailStoreActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft: RetailStoreEventDraft ->
-                        recordTradingDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so RetailStoreActive.submitDraft never shows a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    RetailStoreActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft: RetailStoreEventDraft ->
+                            recordTradingDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so RetailStoreActive.submitDraft never shows a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             model != null -> { // isRestaurantFood
@@ -421,36 +434,38 @@ fun OperatingMomentPage(
                 OperatingChromeState.retailChrome = false
                 OperatingChromeState.restaurantChrome = true
                 OperatingChromeState.consumerChrome = false
-                RestaurantFoodActive(
-                    model = model,
-                    tab = tab,
-                    onOpenQuickAdd = onOpenQuickAdd,
-                    onRecord = { draft: RestaurantFoodEventDraft ->
-                        recordTradingDraft(repo, momentId, draft).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            // Rethrow so submitDraft never shows a false Saved toast.
-                            onFailure = {
-                                error = it.message
-                                throw it
-                            },
-                        )
-                    },
-                    onDecide = { eventId, decision ->
-                        repo.decideOperatingEvent(momentId, eventId, decision).fold(
-                            onSuccess = {
-                                OperatingProjectionCache.invalidate(momentId)
-                                tick += 1
-                            },
-                            onFailure = { error = it.message },
-                        )
-                    },
-                    companyId = companyId,
-                    momentId = momentId,
-                    modifier = modifier,
-                )
+                BusinessPullToRefreshBox(modifier = modifier) {
+                    RestaurantFoodActive(
+                        model = model,
+                        tab = tab,
+                        onOpenQuickAdd = onOpenQuickAdd,
+                        onRecord = { draft: RestaurantFoodEventDraft ->
+                            recordTradingDraft(repo, momentId, draft).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                // Rethrow so submitDraft never shows a false Saved toast.
+                                onFailure = {
+                                    error = it.message
+                                    throw it
+                                },
+                            )
+                        },
+                        onDecide = { eventId, decision ->
+                            repo.decideOperatingEvent(momentId, eventId, decision).fold(
+                                onSuccess = {
+                                    OperatingProjectionCache.invalidate(momentId)
+                                    tick += 1
+                                },
+                                onFailure = { error = it.message },
+                            )
+                        },
+                        companyId = companyId,
+                        momentId = momentId,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
                 return
             }
             loading -> {
@@ -490,8 +505,9 @@ fun OperatingMomentPage(
         }
     }
 
+    BusinessPullToRefreshBox(modifier = modifier) {
     Column(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxSize()
             .background(
                 when {
@@ -843,6 +859,7 @@ fun OperatingMomentPage(
                 )
             }
         }
+    }
     }
 }
 

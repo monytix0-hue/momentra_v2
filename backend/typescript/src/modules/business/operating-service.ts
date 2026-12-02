@@ -126,7 +126,10 @@ export const recordOperatingEventSchema = z
     channelName: z.string().max(120).optional(),
     paymentStatus: z.enum(['NONE', 'PENDING', 'READY', 'PAID', 'COLLECTED']).optional(),
     occurredAt: z.string().datetime({ offset: true }).nullish(),
-    parentEventId: z.string().uuid().nullish(),
+    parentEventId: z.preprocess(
+      (v) => (v === '' || v === null || v === undefined ? null : v),
+      z.string().uuid().nullish()
+    ),
     quantity: amountSchema.nullish(),
     unit: z.string().max(24).nullish(),
     dueAt: z.string().max(40).nullish(),
@@ -2332,7 +2335,13 @@ export async function reviseOperatingEvent(
   momentId: string,
   eventId: string,
   body: RecordOperatingEventInput
-): Promise<{ eventId: string; projection: OperatingProjection; correctionEventId?: string; reversalEventId?: string }> {
+): Promise<{
+  eventId: string;
+  approvalStatus: string;
+  projection: OperatingProjection;
+  correctionEventId?: string;
+  reversalEventId?: string;
+}> {
   const scope = await assertCompanyMomentAccess(client, ctx, momentId);
   const setup = await loadSetup(client, momentId);
   if (!setup || !isOperatingFamily(scope.businessFamily)) {
@@ -2391,10 +2400,12 @@ export async function reviseOperatingEvent(
         });
       }
       // A voided row can never move stock again (replay and bridge both read these fields).
-      payload.contract = clearManufacturingStockFields(current.contract);
+      payload.contract = {
+        ...clearManufacturingStockFields(current.contract),
+        ...(current.eventType === 'CUSTOMER_ORDER' ? { orderStatus: 'CANCELLED' as const } : {}),
+      };
       payload.lines = [];
-    }
-    if (consumerMoment) {
+    } else if (consumerMoment) {
       assertConsumerNoDependents(eventId, existing);
       if (current.eventType === 'APPOINTMENT') {
         // A voided booking is cancelled: it no longer blocks a slot or shows as booked / unbilled.
@@ -2404,6 +2415,22 @@ export async function reviseOperatingEvent(
           ...(current.contract?.holdStatus === 'HELD' ? { holdStatus: 'RELEASED' } : {}),
         };
       }
+    } else if (
+      current.eventType === 'ORDER' ||
+      current.eventType === 'CUSTOMER_ORDER' ||
+      current.eventType === 'SHIPMENT' ||
+      current.eventType === 'DELIVERY'
+    ) {
+      // Trading / restaurant commitments: cancel the contract status so Pulse/open lists drop the row.
+      payload.contract = {
+        ...(current.contract ?? {}),
+        ...(current.eventType === 'ORDER' || current.eventType === 'CUSTOMER_ORDER'
+          ? { orderStatus: 'CANCELLED' as const }
+          : {}),
+        ...(current.eventType === 'SHIPMENT' ? { shipmentStatus: 'CANCELLED' as const } : {}),
+        ...(current.eventType === 'DELIVERY' ? { deliveryStatus: 'CANCELLED' as const } : {}),
+      };
+      payload.lines = [];
     }
   } else if (manufacturingMoment) {
     // Corrections are rebuilt from payload, so carry the stored lines / unit unless replaced.
@@ -2674,6 +2701,7 @@ export async function reviseOperatingEvent(
     }
     return {
       eventId, // original id preserved for clients
+      approvalStatus: current.approvalStatus,
       correctionEventId,
       reversalEventId,
       projection: projection as OperatingProjection,
@@ -2820,7 +2848,7 @@ export async function reviseOperatingEvent(
   if ('retired' in projection && projection.retired) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Operating projection unavailable.', 400);
   }
-  return { eventId, projection: projection as OperatingProjection };
+  return { eventId, approvalStatus: current.approvalStatus, projection: projection as OperatingProjection };
 }
 
 

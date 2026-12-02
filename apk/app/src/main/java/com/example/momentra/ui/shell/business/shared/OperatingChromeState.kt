@@ -60,6 +60,9 @@ object OperatingChromeState {
     /** Bumped after a master write so the open projection reloads. */
     var refresh by mutableStateOf(0)
 
+    /** True while pull-to-refresh is in flight; cleared when [OperatingMomentPage] finishes reload. */
+    var pullRefreshing by mutableStateOf(false)
+
     /**
      * View-all sheet period chip → API `period` query (`this_month` / `last_month` / `custom`).
      * Null keeps the historic unscoped load until the operator taps a chip.

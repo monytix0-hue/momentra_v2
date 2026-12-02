@@ -60,6 +60,8 @@ function day(value: string | null | undefined): string {
 }
 
 function effective(row: TradingEvent): boolean {
+  if (String(row.ledgerStatus ?? '').toUpperCase() === 'SUPERSEDED') return false;
+  if (String(row.activityStatus ?? '').toUpperCase() === 'CANCELLED') return false;
   return row.approvalStatus !== 'PENDING' && row.approvalStatus !== 'REJECTED' && row.paymentStatus !== 'CANCELLED';
 }
 

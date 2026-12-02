@@ -581,6 +581,9 @@ struct OperatingMomentHubView: View {
             }
             .padding(20)
         }
+        .refreshable {
+            await reload()
+        }
         .background(palette.bg)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if tab == .memory && (isOwn || isClient) {
@@ -874,7 +877,7 @@ struct OperatingMomentHubView: View {
         case "COLLECTION": return "COLLECTION"
         case "PURCHASE", "VENDOR": return "PURCHASE"
         case "STOCK", "TRANSFER": return "STOCK"
-        case "ORDER": return "ORDER"
+        case "ORDER", "CUSTOMER_ORDER", "PURCHASE_ORDER": return "ORDER"
         case "SHIPMENT", "DELIVERY": return "SHIPMENT"
         case "RETURN": return "RETURN"
         case "ISSUE": return "ISSUE"
@@ -901,6 +904,15 @@ struct OperatingMomentHubView: View {
             return
         }
         do {
+            let type = row.eventType.uppercased()
+            var voidContract: OperatingContractInput? = nil
+            if type == "ORDER" || type == "CUSTOMER_ORDER" {
+                voidContract = OperatingContractInput(orderStatus: "CANCELLED")
+            } else if type == "SHIPMENT" {
+                voidContract = OperatingContractInput(shipmentStatus: "CANCELLED")
+            } else if type == "DELIVERY" {
+                voidContract = OperatingContractInput(deliveryStatus: "CANCELLED")
+            }
             _ = try await APIClient.shared.recordOperatingEvent(
                 momentId: momentId,
                 eventType: row.eventType.isEmpty ? "SALE" : row.eventType,
@@ -911,11 +923,13 @@ struct OperatingMomentHubView: View {
                 counterpartyName: row.counterpartyName,
                 paymentStatus: nil,
                 occurredAt: nil,
-                parentEventId: row.parentEventId,
+                parentEventId: row.parentEventId.flatMap { $0.isEmpty ? nil : $0 },
                 quantity: "0",
                 unit: row.unit,
                 revisesEventId: row.id,
                 activityStatus: "CANCELLED",
+                contract: voidContract,
+                expectedVersion: row.version,
                 idempotencyKey: UUID().uuidString
             )
             tick += 1

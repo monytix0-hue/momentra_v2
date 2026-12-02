@@ -2423,6 +2423,7 @@ function effective(row: OperatingEventRow): boolean {
   // P2/P3: SUPERSEDED + REVERSAL excluded from finance/analytics; retained in activity history.
   if (row.ledgerStatus === 'SUPERSEDED') return false;
   if (row.eventType === 'REVERSAL') return false;
+  if (String(row.activityStatus ?? '').toUpperCase() === 'CANCELLED') return false;
   // Parked / voided Retail POS drafts are activity-only until Charged. Manufacturing / marketing
   // UPDATE holds stay effective — this filter is SALE/SERVICE only.
   if (isParkedRetailSale(row)) return false;

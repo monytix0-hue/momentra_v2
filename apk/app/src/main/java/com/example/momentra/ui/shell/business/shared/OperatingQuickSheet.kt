@@ -376,6 +376,33 @@ internal class CaptureForm(
         quantity = row.quantity.orEmpty()
         unit = row.unit ?: unit
         parentId = row.parentEventId.orEmpty()
+        val type = row.eventType.uppercase()
+        val side = row.orderSide?.trim()?.uppercase().orEmpty()
+        orderSideLabel = when {
+            type == "PURCHASE_ORDER" || side == "PURCHASE" -> "Purchase order"
+            side == "SALES" || side == "SALE" -> "Sales order"
+            else -> orderSideLabel
+        }
+        when (row.entryMode?.trim()?.uppercase()) {
+            "ITEMIZED", "ITEMISED" -> entryMode = "Itemized"
+            "QUICK" -> entryMode =
+                if (type == "PURCHASE" || type == "VENDOR") "Quick cost" else "Quick amount"
+            else -> Unit
+        }
+        row.lines?.takeIf { it.isNotEmpty() }?.let { activityLines ->
+            savedLines = activityLines.map { line ->
+                com.example.momentra.data.api.OperatingLineBody(
+                    itemName = line.itemName,
+                    quantity = line.quantity,
+                    unit = line.unit,
+                    unitPrice = line.unitPrice,
+                    masterId = line.masterId,
+                )
+            }
+            if (!entryMode.contains("Item", ignoreCase = true)) {
+                entryMode = "Itemized"
+            }
+        }
     }
 
     fun applyBrowserSelection(selection: OperatingBrowserSelection, mode: String, model: OperatingProjectionDto) {
@@ -390,6 +417,7 @@ internal class CaptureForm(
                 return
             }
             OperatingBrowserKind.Batch -> {
+                commitPendingLineIfDifferentProduct(selection.name, selection.id)
                 itemName = selection.name
                 purpose = selection.name
                 productMasterId = selection.id.takeUnless { it.startsWith("local-") || it.startsWith("seed-") }
@@ -402,6 +430,7 @@ internal class CaptureForm(
             }
             else -> Unit
         }
+        commitPendingLineIfDifferentProduct(selection.name, selection.id)
         itemName = selection.name
         purpose = selection.name
         priorOnHand = selection.onHand?.takeIf { it.isNotBlank() }
@@ -426,11 +455,29 @@ internal class CaptureForm(
                 unit = selection.unit,
                 sellPrice = selection.unitPrice,
                 purchasePrice = selection.unitPrice,
+                hsn = null,
+                gstRate = null,
             ),
             masters,
         )
         if (master != null) {
-            applyProductMasterPrefill(master, mode, optionUnitPrice = selection.unitPrice)
+            applyProductMasterPrefill(
+                master = master,
+                mode = mode,
+                option = OperatingLovOption(
+                    id = master.id.ifBlank { selection.id },
+                    name = selection.name,
+                    kind = "PRODUCT",
+                    unit = selection.unit ?: master.unit,
+                    sellPrice = selection.unitPrice ?: master.sellPrice,
+                    purchasePrice = selection.unitPrice ?: master.purchasePrice,
+                    hsn = master.hsn,
+                    gstRate = master.gstRate,
+                    salePriceIncludesGst = master.salePriceIncludesGst,
+                    purchasePriceIncludesGst = master.purchasePriceIncludesGst,
+                ),
+                optionUnitPrice = selection.unitPrice,
+            )
         } else if (priceFieldEmpty(unitPrice)) {
             selection.unitPrice?.takeIf { it.isNotBlank() && !isZeroPrice(it) }?.let {
                 unitPrice = BusinessSetupAmountFormatting.formatIndianAmount(amountPlain(it.removePrefix("₹").trim()))
@@ -466,6 +513,54 @@ internal class CaptureForm(
         settlementAmountSuggestion = null
     }
 
+    /**
+     * Append the pending editor row to [savedLines] and clear the editor for the next SKU.
+     * Returns false when there is nothing to commit.
+     */
+    fun commitPendingLine(): Boolean {
+        val name = itemName.trim()
+        if (name.isBlank()) return false
+        val lineTax = when (taxMode) {
+            "Inclusive" -> "INCLUSIVE"
+            "Exclusive" -> "EXCLUSIVE"
+            else -> null
+        }
+        savedLines = savedLines + com.example.momentra.data.api.OperatingLineBody(
+            itemName = name,
+            quantity = amountPlain(quantity).ifBlank { null },
+            unit = unit.ifBlank { null },
+            unitPrice = amountPlain(unitPrice).ifBlank { null },
+            masterId = productMasterId,
+            taxMode = lineTax,
+            gstRate = if (lineTax == null) null
+            else gstRate.filter { it.isDigit() || it == '.' }.ifBlank { null },
+        )
+        itemName = ""
+        quantity = ""
+        unitPrice = ""
+        productMasterId = null
+        // Keep HSN / GST on the document for the next line unless the next SKU overwrites.
+        return true
+    }
+
+    /** True when [incomingName]/[incomingId] is the same product still in the pending editor. */
+    fun isSamePendingProduct(incomingName: String, incomingId: String?): Boolean {
+        if (itemName.isBlank()) return false
+        val cleanIncoming = incomingId?.takeUnless {
+            it.startsWith("local-") || it.startsWith("seed-") || it.startsWith("channel-")
+        }
+        val pendingId = productMasterId
+        if (pendingId != null && cleanIncoming != null) return pendingId == cleanIncoming
+        return itemName.equals(incomingName, ignoreCase = true)
+    }
+
+    /** Commit the pending row when picking a different product so multi-line carts keep prior SKUs. */
+    fun commitPendingLineIfDifferentProduct(incomingName: String, incomingId: String?): Boolean {
+        if (itemName.isBlank()) return false
+        if (isSamePendingProduct(incomingName, incomingId)) return false
+        return commitPendingLine()
+    }
+
     fun applyLov(kind: String, option: OperatingLovOption, mode: String, model: OperatingProjectionDto) {
         if (isCustomLovSentinel(option)) {
             typeInKind = kind
@@ -473,6 +568,7 @@ internal class CaptureForm(
         }
         when (kind.uppercase()) {
             "PRODUCT" -> {
+                commitPendingLineIfDifferentProduct(option.name, option.id)
                 itemName = option.name
                 if (mode == "STOCK") purpose = option.name
                 productMasterId = option.id.takeUnless { it.startsWith("local-") || it.startsWith("seed-") }
@@ -4816,7 +4912,11 @@ private fun CaptureLovHost(
         LaunchedEffect(companyId, momentId) {
             if (companyId.isNullOrBlank()) return@LaunchedEffect
             repo.listMasters(companyId, momentId = momentId).fold(
-                onSuccess = { tableMasters = it },
+                onSuccess = {
+                    tableMasters = it
+                    // Keep capture resolve on the same catalogue authority as LOV merge (HSN/GST).
+                    form.catalogueMasters = mergeOperatingMasters(it, form.catalogueMasters)
+                },
                 onFailure = { },
             )
         }
@@ -7331,7 +7431,8 @@ private fun preferPricedMastersByName(rows: List<OperatingMasterDto>): List<Oper
 
 /**
  * Resolve the product master used for Sale/Purchase prefill.
- * If the id-matched row has no prices, fall through to a same-name priced MASTER.
+ * Prefer same-name MASTER rows that carry HSN/GST — projection EVENT duplicates often have
+ * sell/MRP price but empty tax fields, which must not win over the catalogue row.
  */
 internal fun resolveProductMasterForPrefill(
     option: OperatingLovOption,
@@ -7339,17 +7440,19 @@ internal fun resolveProductMasterForPrefill(
 ): OperatingMasterDto? {
     fun hasTax(m: OperatingMasterDto) =
         !m.hsn.isNullOrBlank() || !m.gstRate.isNullOrBlank()
+    fun isMaster(m: OperatingMasterDto) =
+        m.source.equals("MASTER", ignoreCase = true)
     val byId = masters.firstOrNull { it.id == option.id }
     if (byId != null && masterHasCommercialPrice(byId) && hasTax(byId)) return byId
-    if (byId != null && masterHasCommercialPrice(byId)) return byId
     val byName = masters.filter { it.name.equals(option.name, ignoreCase = true) }
-    return byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && masterHasCommercialPrice(it) && hasTax(it) }
-        ?: byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && masterHasCommercialPrice(it) }
+    return byName.firstOrNull { isMaster(it) && masterHasCommercialPrice(it) && hasTax(it) }
+        ?: byName.firstOrNull { isMaster(it) && hasTax(it) }
         ?: byName.firstOrNull { masterHasCommercialPrice(it) && hasTax(it) }
-        ?: byName.firstOrNull { masterHasCommercialPrice(it) }
-        ?: byName.firstOrNull { it.source.equals("MASTER", ignoreCase = true) && hasTax(it) }
-        ?: byId
         ?: byName.firstOrNull { hasTax(it) }
+        ?: byId?.takeIf { masterHasCommercialPrice(it) }
+        ?: byName.firstOrNull { isMaster(it) && masterHasCommercialPrice(it) }
+        ?: byName.firstOrNull { masterHasCommercialPrice(it) }
+        ?: byId
         ?: byName.firstOrNull()
 }
 
@@ -7540,6 +7643,7 @@ internal fun LovItemLine(
         }
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Product field: change the pending row. Accent +: commit pending (if any) then pick the next SKU.
         LovField("Product", itemName, "product", Modifier.weight(1f), onPickProduct)
         Text(
             "+",
@@ -7553,7 +7657,10 @@ internal fun LovItemLine(
                 .shadow(10.dp, RoundedCornerShape(12.dp), ambientColor = SheetAccent.copy(alpha = 0.4f), spotColor = SheetAccent.copy(alpha = 0.4f))
                 .clip(RoundedCornerShape(12.dp))
                 .background(SheetAccent)
-                .clickable(onClick = onPickProduct)
+                .clickable {
+                    form?.commitPendingLine()
+                    onPickProduct()
+                }
                 .padding(top = 6.dp),
         )
     }
@@ -7591,29 +7698,7 @@ private fun BusinessAddLineButton(form: CaptureForm, label: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .clickable {
-                val lineTax = when (form.taxMode) {
-                    "Inclusive" -> "INCLUSIVE"
-                    "Exclusive" -> "EXCLUSIVE"
-                    else -> null
-                }
-                form.savedLines = form.savedLines + com.example.momentra.data.api.OperatingLineBody(
-                    itemName = form.itemName.trim(),
-                    quantity = amountPlain(form.quantity).ifBlank { null },
-                    unit = form.unit.ifBlank { null },
-                    // Backend amountSchema rejects Indian commas — always wire plain digits.
-                    unitPrice = amountPlain(form.unitPrice).ifBlank { null },
-                    masterId = form.productMasterId,
-                    taxMode = lineTax,
-                    gstRate = if (lineTax == null) null
-                    else form.gstRate.filter { it.isDigit() || it == '.' }.ifBlank { null },
-                )
-                form.itemName = ""
-                form.quantity = ""
-                form.unitPrice = ""
-                form.productMasterId = null
-                // Keep HSN / GST on the document for the next line unless the next SKU overwrites.
-            }
+            .clickable { form.commitPendingLine() }
             .padding(vertical = 10.dp),
     )
 }

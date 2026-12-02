@@ -348,6 +348,16 @@ fun OperatingChromeSheets(
                         val consumer = com.example.momentra.ui.shell.business.service.ConsumerCapture
                             .isConsumer(model.subtype)
                         scope.launch {
+                            val orderLike = row.eventType.equals("ORDER", ignoreCase = true) ||
+                                row.eventType.equals("CUSTOMER_ORDER", ignoreCase = true)
+                            val shipment = row.eventType.equals("SHIPMENT", ignoreCase = true)
+                            val delivery = row.eventType.equals("DELIVERY", ignoreCase = true)
+                            val voidContract = when {
+                                orderLike -> com.example.momentra.data.api.OperatingContractBody(orderStatus = "CANCELLED")
+                                shipment -> com.example.momentra.data.api.OperatingContractBody(shipmentStatus = "CANCELLED")
+                                delivery -> com.example.momentra.data.api.OperatingContractBody(deliveryStatus = "CANCELLED")
+                                else -> null
+                            }
                             repo.recordOperatingEvent(
                                 momentId = momentId,
                                 eventType = row.eventType.ifBlank { "SALE" },
@@ -358,11 +368,12 @@ fun OperatingChromeSheets(
                                 counterpartyName = row.counterpartyName,
                                 quantity = "0",
                                 unit = row.unit,
-                                parentEventId = row.parentEventId,
+                                parentEventId = row.parentEventId?.takeIf { it.isNotBlank() },
                                 revisesEventId = row.id,
                                 activityStatus = "CANCELLED",
-                                // Manufacturing / Consumer: stale rows 409 instead of voiding a newer version.
-                                expectedVersion = if (manufacturing || consumer) row.version else null,
+                                contract = voidContract,
+                                // Optimistic lock when the projection carried a version.
+                                expectedVersion = row.version,
                             ).fold(
                                 onSuccess = {
                                     OperatingProjectionCache.invalidate(momentId)
@@ -547,8 +558,9 @@ private fun isRevisableActivity(row: OperatingActivityDto): Boolean {
     }
     return type in setOf(
         "SALE", "PURCHASE", "SPEND", "PAYMENT", "COLLECTION", "STOCK",
-        "ORDER", "SHIPMENT", "DELIVERY", "RETURN", "UPDATE", "ISSUE",
+        "ORDER", "CUSTOMER_ORDER", "SHIPMENT", "DELIVERY", "RETURN", "UPDATE", "ISSUE",
         "SERVICE", "APPOINTMENT", "BUDGET", "TARGET",
+        "PRODUCTION",
     )
 }
 
@@ -587,7 +599,7 @@ private fun captureModeForActivity(row: OperatingActivityDto): String {
         "COLLECTION" -> "COLLECTION"
         "PURCHASE", "VENDOR" -> "PURCHASE"
         "STOCK", "TRANSFER" -> "STOCK"
-        "ORDER" -> "ORDER"
+        "ORDER", "CUSTOMER_ORDER", "PURCHASE_ORDER" -> "ORDER"
         "SHIPMENT", "DELIVERY" -> "SHIPMENT"
         "RETURN" -> "RETURN"
         "ISSUE" -> "ISSUE"
