@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier.Modifier
+import androidx.compose.ui.Modifier
 
 /**
  * Pull-to-refresh for Business Pulse / Moments / Life / Memory.

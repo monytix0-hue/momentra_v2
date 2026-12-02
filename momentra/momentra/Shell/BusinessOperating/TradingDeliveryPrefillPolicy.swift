@@ -67,7 +67,8 @@ enum TradingDeliveryPrefillPolicy {
                 quantity: NSDecimalNumber(decimal: rem).stringValue,
                 unit: line.unit ?? "pc",
                 unitPrice: line.unitPrice ?? "0",
-                masterId: line.masterId
+                masterId: line.masterId,
+                gstRate: line.gstRate
             )
         }
     }

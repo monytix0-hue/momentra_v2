@@ -567,6 +567,52 @@ describe('TRANSFER semantics', () => {
   });
 });
 
+describe('activity lines on projection', () => {
+  it('ORDER with lines exposes them on activity for open-order prefill', () => {
+    const view = projectOperatingMoment({
+      familyCode: 'TRADING_DISTRIBUTION',
+      prefs: prefs('TRADING_WHOLESALE'),
+      role: 'OWNER_ADMIN',
+      events: [
+        event('ord-1', 'ORDER', {
+          title: 'Godavari order',
+          amount: '26390.0000',
+          counterpartyName: 'Godavari grocery supply',
+          lines: [
+            {
+              itemName: 'Laundry detergent',
+              quantity: '10',
+              unit: 'pack',
+              unitPrice: '500',
+              masterId: 'm1',
+              gstRate: '18',
+            },
+            {
+              itemName: 'Premium rice',
+              quantity: '20',
+              unit: 'bag',
+              unitPrice: '1069.5',
+              masterId: 'm2',
+            },
+          ],
+          contract: { orderStatus: 'PLACED', orderSide: 'SALES', estimatedAmount: '26390.0000' },
+        }),
+      ],
+      asOf: AS_OF,
+    });
+    const order = view.activity.find((row) => row.id === 'ord-1');
+    assert.ok(order, 'ORDER should appear on activity');
+    assert.ok(Array.isArray(order.lines) && order.lines.length === 2, 'ORDER activity should carry lines');
+    assert.equal(order.lines?.[0]?.itemName, 'Laundry detergent');
+    assert.equal(order.lines?.[0]?.quantity, '10');
+    assert.equal(order.lines?.[0]?.unitPrice, '500');
+    assert.equal(order.lines?.[0]?.masterId, 'm1');
+    assert.equal(order.lines?.[0]?.gstRate, '18');
+    assert.equal(order.lines?.[1]?.itemName, 'Premium rice');
+    assert.equal(order.lines?.[1]?.masterId, 'm2');
+  });
+});
+
 describe('story profile wiring', () => {
   it('resolves TRADING_DISTRIBUTION from the family and from the moment type', () => {
     assert.equal(resolveStoryFamilyProfile({ businessFamily: 'TRADING_DISTRIBUTION' }), 'TRADING_DISTRIBUTION');

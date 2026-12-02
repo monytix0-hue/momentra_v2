@@ -58,6 +58,8 @@ struct OperatingActivityLinePayload: Decodable, Equatable {
     let unitPrice: String?
     let masterId: String?
     var tracked: Bool? = nil
+    var gstRate: String? = nil
+    var hsn: String? = nil
 }
 
 struct OperatingActivityPayload: Decodable, Identifiable {

@@ -2023,6 +2023,8 @@ export interface OperatingLine {
   unitPrice?: string | null;
   discount?: string | null;
   gstRate?: string | null;
+  /** Line-level inclusive/exclusive when written on itemized capture. */
+  taxMode?: 'INCLUSIVE' | 'EXCLUSIVE' | null;
   /** POS itemized: a tracked SKU posts one linked stock reduction on the sale. */
   tracked?: boolean | null;
   masterId?: string | null;
@@ -2184,6 +2186,17 @@ export interface OperatingProjection {
     orderStatus?: string;
     batchNumber?: string;
     autoOpened?: boolean;
+    /** Itemized commitment / fulfilment lines (ORDER, SALE, …) for open-order prefill. */
+    lines?: Array<{
+      itemName: string;
+      quantity?: string | null;
+      unit?: string | null;
+      unitPrice?: string | null;
+      masterId?: string | null;
+      gstRate?: string | null;
+      taxMode?: string | null;
+      tracked?: boolean | null;
+    }>;
   }>;
   /**
    * Marketing picker slice: open ACTIVITY rows for the whole Moment (not pulse-date-filtered).
@@ -3211,6 +3224,20 @@ export function projectOperatingMoment(args: {
       estimatedAmount: row.eventType === 'ORDER' ? row.contract?.estimatedAmount ?? null : null,
       ...(row.version != null ? { version: row.version } : {}),
       ...(manufacturingActivity ? manufacturingActivityFacts(row, manufacturingActivity, manufacturingQuoteClock) : {}),
+      ...(row.lines?.length
+        ? {
+            lines: row.lines.map((line) => ({
+              itemName: line.itemName,
+              quantity: line.quantity ?? null,
+              unit: line.unit ?? null,
+              unitPrice: line.unitPrice ?? null,
+              masterId: line.masterId ?? null,
+              ...(line.gstRate != null ? { gstRate: line.gstRate } : {}),
+              ...(line.taxMode != null ? { taxMode: line.taxMode } : {}),
+              ...(line.tracked != null ? { tracked: line.tracked } : {}),
+            })),
+          }
+        : {}),
     }));
     })(),
     openActivities: (() => {

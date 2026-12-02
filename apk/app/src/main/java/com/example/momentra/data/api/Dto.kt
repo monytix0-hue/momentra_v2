@@ -1307,6 +1307,9 @@ data class OperatingActivityLineDto(
     val unitPrice: String? = null,
     val masterId: String? = null,
     val tracked: Boolean? = null,
+    /** From projection activity.lines — prefills Record Sale HSN/GST. */
+    val gstRate: String? = null,
+    val hsn: String? = null,
 )
 
 data class OperatingActivityDto(
