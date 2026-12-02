@@ -590,7 +590,10 @@ async function loadEvents(
             masterId: rec.masterId == null ? null : String(rec.masterId),
             baseQuantity: rec.baseQuantity == null ? null : String(rec.baseQuantity),
             discount: rec.discount == null ? null : String(rec.discount),
-            taxMode: rec.taxMode === 'INCLUSIVE' || rec.taxMode === 'EXCLUSIVE' ? rec.taxMode : null,
+            taxMode:
+              rec.taxMode === 'INCLUSIVE' || rec.taxMode === 'EXCLUSIVE'
+                ? (rec.taxMode as 'INCLUSIVE' | 'EXCLUSIVE')
+                : null,
             gstRate: rec.gstRate == null ? null : String(rec.gstRate),
             ...(rec.batchNumber == null || String(rec.batchNumber).trim() === '' ? {} : { batchNumber: String(rec.batchNumber).trim() }),
             ...(rec.batchMasterId == null || String(rec.batchMasterId).trim() === '' ? {} : { batchMasterId: String(rec.batchMasterId).trim() }),
