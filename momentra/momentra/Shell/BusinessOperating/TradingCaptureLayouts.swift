@@ -1767,7 +1767,7 @@ struct TradingCaptureForm: View {
     private func isSamePendingProduct(incomingName: String, incomingId: String?) -> Bool {
         let pending = draft.itemName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !pending.isEmpty else { return false }
-        let cleanIncoming = incomingId.flatMap { id ->
+        let cleanIncoming = incomingId.flatMap { id -> String? in
             if id.hasPrefix("local-") || id.hasPrefix("seed-") || id.hasPrefix("channel-") { return nil }
             return id.nilIfBlank
         }

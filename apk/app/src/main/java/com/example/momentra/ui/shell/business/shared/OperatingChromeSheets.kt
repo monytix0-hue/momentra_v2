@@ -324,11 +324,11 @@ fun OperatingChromeSheets(
         AlertDialog(
             onDismissRequest = { OperatingChromeState.reverseConfirm = null },
             title = {
-                Text("Reverse this record?", fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold)
+                Text("Delete this record?", fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold)
             },
             text = {
                 Text(
-                    "“${reverseRow.title}” stays in the timeline as reversed. Money and stock effects are undone — this cannot hard-delete the original.",
+                    "“${reverseRow.title}” will be removed from active views. Money and stock effects are undone.",
                     fontFamily = PlusJakartaSans,
                     fontSize = 13.sp,
                 )
@@ -383,14 +383,14 @@ fun OperatingChromeSheets(
                                     actionError = if (manufacturing) {
                                         com.example.momentra.ui.shell.business.manufacturing.ManufacturingCapture.saveFailureMessage(it)
                                     } else {
-                                        it.message ?: "Could not reverse"
+                                        it.message ?: "Could not delete"
                                     }
                                 },
                             )
                         }
                     },
                 ) {
-                    Text("Reverse", color = theme.negative, fontFamily = PlusJakartaSans)
+                    Text("Delete", color = theme.negative, fontFamily = PlusJakartaSans)
                 }
             },
             dismissButton = {
