@@ -28,8 +28,8 @@ final class TradingDeliveryPrefillPolicyTests: XCTestCase {
             badge: nil,
             subtitle: nil,
             lines: [
-                OperatingActivityLinePayload(itemName: "Laundry detergent", quantity: "10", unit: "pack", unitPrice: "500", masterId: "m1"),
-                OperatingActivityLinePayload(itemName: "Premium rice", quantity: "20", unit: "bag", unitPrice: "1069.5", masterId: "m2"),
+                OperatingActivityLinePayload(itemName: "Laundry detergent", quantity: "10", unit: "pack", unitPrice: "500", masterId: "m1", tracked: nil, gstRate: "18", hsn: "3402"),
+                OperatingActivityLinePayload(itemName: "Premium rice", quantity: "20", unit: "bag", unitPrice: "1069.5", masterId: "m2", tracked: nil, gstRate: "5", hsn: "1006"),
             ]
         )
         let remaining = TradingDeliveryPrefillPolicy.remainingLines(
@@ -40,7 +40,9 @@ final class TradingDeliveryPrefillPolicyTests: XCTestCase {
         XCTAssertEqual(remaining.count, 2)
         XCTAssertEqual(remaining[0].itemName, "Laundry detergent")
         XCTAssertEqual(remaining[0].quantity, "10")
+        XCTAssertEqual(remaining[0].gstRate, "18")
         XCTAssertEqual(remaining[1].itemName, "Premium rice")
+        XCTAssertEqual(remaining[1].gstRate, "5")
     }
 
     func testSalePrefillSubtractsPriorSales() {

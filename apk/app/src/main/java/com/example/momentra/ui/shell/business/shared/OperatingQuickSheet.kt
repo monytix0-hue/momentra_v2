@@ -57,6 +57,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.layout.navigationBarsPadding
 import com.example.momentra.data.api.HsnLookupResultDto
 import com.example.momentra.data.api.OperatingActivityDto
+import com.example.momentra.data.api.OperatingLineBody
 import com.example.momentra.data.api.OperatingMasterDto
 import com.example.momentra.data.api.OperatingPaymentDto
 import com.example.momentra.data.api.ApiResultException
@@ -414,6 +415,9 @@ internal class CaptureForm(
                 selection.unitPrice?.takeIf { it.isNotBlank() }?.let { amount = it.removePrefix("₹").trim() }
                 selection.unit?.takeIf { it.isNotBlank() }?.let { unit = OperatingSeedUoms.canonical(it) }
                 selection.onHand?.takeIf { it.isNotBlank() && quantity.isBlank() }?.let { quantity = it }
+                model.activity.firstOrNull { it.id == selection.id }?.let { row ->
+                    applyOpenOrderLinePrefill(row, mode, model)
+                }
                 return
             }
             OperatingBrowserKind.Batch -> {
@@ -649,18 +653,29 @@ internal class CaptureForm(
                         row.quantity?.takeIf { it.isNotBlank() }?.let { quantity = it }
                         row.unit?.takeIf { it.isNotBlank() }?.let { unit = it }
                         if (itemName.isBlank()) itemName = row.title
+                        val kindUpper = kind.uppercase()
+                        val modeUpper = mode.uppercase()
                         if (
-                            kind.uppercase() == "PENDING_DELIVERIES" &&
-                            mode == "SHIPMENT" &&
+                            kindUpper == "PENDING_DELIVERIES" &&
+                            modeUpper == "SHIPMENT" &&
                             model.subtype in setOf("TRADING_WHOLESALE", "DISTRIBUTION_DEALERSHIP")
                         ) {
-                            val remaining = TradingDeliveryPrefillPolicy.remainingLines(row, model.activity)
+                            val remaining = TradingDeliveryPrefillPolicy.remainingLines(
+                                row,
+                                model.activity,
+                                TradingDeliveryPrefillPolicy.shipmentConsumingTypes,
+                            )
                             if (remaining.isNotEmpty()) {
                                 savedLines = remaining
                                 TradingDeliveryPrefillPolicy.sumLineQty(remaining).takeIf { it.isNotBlank() }?.let { quantity = it }
                             } else {
                                 savedLines = emptyList()
                             }
+                        } else if (
+                            kindUpper in setOf("OPEN_ORDERS", "SALES_ORDER", "PURCHASE_ORDER") &&
+                            modeUpper in setOf("SALE", "PURCHASE")
+                        ) {
+                            applyOpenOrderLinePrefill(row, mode, model)
                         }
                     }
                     model.paymentReadiness.firstOrNull { it.id == option.id }?.let { row ->
@@ -684,6 +699,80 @@ internal class CaptureForm(
                 itemName = option.name
                 parentId = option.id
             }
+        }
+    }
+
+    /**
+     * Prefill itemized cart from an open ORDER (sale / purchase) — iOS `applyOpenOrderLinePrefill` parity.
+     */
+    fun applyOpenOrderLinePrefill(row: OperatingActivityDto, mode: String, model: OperatingProjectionDto) {
+        if (party.isBlank()) row.counterpartyName?.takeIf { it.isNotBlank() }?.let { party = it }
+        if (channel.isBlank()) row.channelName?.takeIf { it.isNotBlank() }?.let { channel = it }
+        val consuming = TradingDeliveryPrefillPolicy.consumingTypes(mode)
+        val remaining = TradingDeliveryPrefillPolicy.remainingLines(
+            row,
+            model.activity,
+            consuming.ifEmpty { TradingDeliveryPrefillPolicy.saleConsumingTypes },
+        )
+        if (remaining.isNotEmpty()) {
+            applyOpenOrderLines(remaining, row.title, mode, model)
+        } else if (!row.lines.isNullOrEmpty()) {
+            // Fully consumed — keep amount from browser but leave cart empty.
+            savedLines = emptyList()
+        } else if (amount.isBlank()) {
+            (row.estimatedAmount ?: row.amount)?.takeIf { it.isNotBlank() }?.let { amount = it }
+        }
+    }
+
+    fun applyOpenOrderLines(
+        remaining: List<OperatingLineBody>,
+        parentTitle: String,
+        mode: String,
+        model: OperatingProjectionDto,
+    ) {
+        val masters = mergeOperatingMasters(catalogueMasters, model.masters.orEmpty())
+        val enriched = remaining.map { line -> enrichOpenOrderLineFromMaster(line, mode, masters) }
+        savedLines = enriched
+        if (mode.uppercase() in setOf("SALE", "PURCHASE")) {
+            entryMode = "Itemized"
+        }
+        TradingDeliveryPrefillPolicy.sumLineQty(enriched).takeIf { it.isNotBlank() }?.let { quantity = it }
+        enriched.firstOrNull()?.unit?.takeIf { it.isNotBlank() }?.let { unit = OperatingSeedUoms.canonical(it) }
+        // Clear the pending editor so the cart list is the source of truth.
+        itemName = ""
+        unitPrice = ""
+        productMasterId = null
+        masterId = null
+        // Document HSN + GST chips from the first enriched line (same as product LOV pick).
+        enriched.firstOrNull()?.let { first ->
+            val probe = OperatingLovOption(
+                id = first.masterId.orEmpty(),
+                name = first.itemName,
+                kind = "PRODUCT",
+                unit = first.unit,
+                sellPrice = first.unitPrice,
+                purchasePrice = first.unitPrice,
+                hsn = null,
+                gstRate = first.gstRate,
+            )
+            val master = resolveProductMasterForPrefill(probe, masters)
+            applyProductMasterPrefill(
+                master = master,
+                mode = mode,
+                option = OperatingLovOption(
+                    id = master?.id?.takeIf { it.isNotBlank() } ?: first.masterId.orEmpty(),
+                    name = first.itemName,
+                    kind = "PRODUCT",
+                    unit = first.unit ?: master?.unit,
+                    sellPrice = first.unitPrice ?: master?.sellPrice,
+                    purchasePrice = first.unitPrice ?: master?.purchasePrice,
+                    hsn = master?.hsn,
+                    gstRate = first.gstRate ?: master?.gstRate,
+                    salePriceIncludesGst = master?.salePriceIncludesGst,
+                    purchasePriceIncludesGst = master?.purchasePriceIncludesGst,
+                ),
+                optionUnitPrice = first.unitPrice,
+            )
         }
     }
 
@@ -7434,6 +7523,38 @@ private fun preferPricedMastersByName(rows: List<OperatingMasterDto>): List<Oper
  * Prefer same-name MASTER rows that carry HSN/GST — projection EVENT duplicates often have
  * sell/MRP price but empty tax fields, which must not win over the catalogue row.
  */
+/** Attach master HSN/GST/taxMode onto an open-order remaining line. */
+internal fun enrichOpenOrderLineFromMaster(
+    line: OperatingLineBody,
+    mode: String,
+    masters: List<OperatingMasterDto>,
+): OperatingLineBody {
+    val probe = OperatingLovOption(
+        id = line.masterId.orEmpty(),
+        name = line.itemName,
+        kind = "PRODUCT",
+        unit = line.unit,
+        sellPrice = line.unitPrice,
+        purchasePrice = line.unitPrice,
+        hsn = null,
+        gstRate = line.gstRate,
+    )
+    val master = resolveProductMasterForPrefill(probe, masters) ?: return line
+    val purchase = mode.equals("PURCHASE", ignoreCase = true)
+    val includes = (if (purchase) master.purchasePriceIncludesGst else master.salePriceIncludesGst)
+        ?.trim()?.uppercase()
+    val tax = when (includes) {
+        "YES" -> "INCLUSIVE"
+        "NO" -> "EXCLUSIVE"
+        else -> line.taxMode
+    }
+    return line.copy(
+        masterId = master.id.takeIf { it.isNotBlank() } ?: line.masterId,
+        gstRate = master.gstRate?.takeIf { it.isNotBlank() } ?: line.gstRate,
+        taxMode = tax,
+    )
+}
+
 internal fun resolveProductMasterForPrefill(
     option: OperatingLovOption,
     masters: List<OperatingMasterDto>,

@@ -1986,20 +1986,75 @@ struct TradingCaptureForm: View {
     }
 
     private func applyOpenOrderLines(_ remaining: [TradingCaptureLine], parentTitle: String) {
-        draft.savedLines = remaining
+        let enriched = remaining.map { enrichOpenOrderLineFromMaster($0) }
+        draft.savedLines = enriched
         if mode.uppercased() == "PURCHASE" {
             draft.entryMode = "Itemized"
         } else if mode.uppercased() == "SALE" {
             draft.entryMode = "Itemized"
         }
-        draft.quantity = TradingDeliveryPrefillPolicy.sumLineQty(remaining)
-        remaining.first.map { draft.unit = $0.unit }
+        draft.quantity = TradingDeliveryPrefillPolicy.sumLineQty(enriched)
+        enriched.first.map { draft.unit = $0.unit }
         draft.remainingHint = "\(draft.quantity) \(draft.unit.ifBlankDefault("pc")) · \(parentTitle)"
         // Clear the pending editor so the cart list is the source of truth.
         draft.itemName = ""
         draft.unitPrice = ""
         draft.productMasterId = nil
+        // Document HSN + GST chips from the first enriched line (same as product LOV pick).
+        if let first = enriched.first {
+            let probe = OperatingLovOption(
+                id: first.masterId ?? "",
+                name: first.itemName,
+                kind: "PRODUCT",
+                unit: first.unit,
+                sellPrice: first.unitPrice,
+                purchasePrice: first.unitPrice,
+                hsn: nil,
+                gstRate: first.gstRate
+            )
+            let master = resolveProductMasterForPrefill(option: probe, masters: allMasters)
+            let option = OperatingLovOption(
+                id: master?.id.nilIfBlank ?? first.masterId ?? "",
+                name: first.itemName,
+                kind: "PRODUCT",
+                unit: first.unit,
+                sellPrice: first.unitPrice,
+                purchasePrice: first.unitPrice,
+                hsn: master?.hsn,
+                gstRate: first.gstRate ?? master?.gstRate,
+                salePriceIncludesGst: master?.salePriceIncludesGst,
+                purchasePriceIncludesGst: master?.purchasePriceIncludesGst
+            )
+            applyProductMasterPrefill(master: master, option: option)
+        }
         syncAmountFromLines()
+    }
+
+    private func enrichOpenOrderLineFromMaster(_ line: TradingCaptureLine) -> TradingCaptureLine {
+        let probe = OperatingLovOption(
+            id: line.masterId ?? "",
+            name: line.itemName,
+            kind: "PRODUCT",
+            unit: line.unit,
+            sellPrice: line.unitPrice,
+            purchasePrice: line.unitPrice
+        )
+        guard let master = resolveProductMasterForPrefill(option: probe, masters: allMasters) else {
+            return line
+        }
+        var out = line
+        if let mid = master.id.nilIfBlank { out.masterId = mid }
+        if let rate = master.gstRate?.nilIfBlank { out.gstRate = rate }
+        let purchase = mode.uppercased() == "PURCHASE"
+        let includes = (purchase ? master.purchasePriceIncludesGst : master.salePriceIncludesGst)?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .uppercased()
+        switch includes {
+        case "YES": out.taxMode = "Inclusive"
+        case "NO": out.taxMode = "Exclusive"
+        default: break
+        }
+        return out
     }
 
     @ViewBuilder
