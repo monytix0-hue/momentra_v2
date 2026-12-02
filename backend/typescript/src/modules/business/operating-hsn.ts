@@ -5,10 +5,9 @@
  * Operators know their product, not necessarily its code, so the capture sheet offers a search
  * that returns the chapter description and the rate the chapter usually attracts.
  *
- * This is a curated chapter-level table, not the full CBIC schedule. It exists to help an
- * operator pick the right chapter and rate; it is not a legal classification. The returned
- * `gstRate` is a sensible default that the operator can override on the master, and the API
- * response says so in `note`.
+ * This is a curated helper table (common 8-digit lines + 2-digit chapters), not the full CBIC
+ * schedule. 2/4/6/8-digit HSN are all valid; 8 digits give the most precise GST rate. The returned
+ * `gstRate` is a sensible default the operator can override, and the API response says so in `note`.
  */
 
 export interface HsnEntry {
@@ -124,9 +123,10 @@ export const HSN_CHAPTERS: ReadonlyArray<HsnEntry> = [
 
 /**
  * A handful of codes the trading verticals actually sell, so a search for a product name finds a
- * code rather than only a chapter. Kept deliberately short — this is a helper, not a tariff.
+ * code rather than only a chapter. Stored as 8-digit lines (heading + 0000) so picks satisfy the
+ * precise-HSN rule; rate is still a helper default, not a legal tariff.
  */
-export const HSN_COMMON_CODES: ReadonlyArray<HsnEntry> = [
+const HSN_COMMON_HEADINGS: ReadonlyArray<HsnEntry> = [
   { code: '0401', description: 'Milk and cream, not concentrated', gstRate: '5', classification: 'TAXABLE' },
   { code: '0902', description: 'Tea, whether or not flavoured', gstRate: '5', classification: 'TAXABLE' },
   { code: '1006', description: 'Rice', gstRate: '5', classification: 'TAXABLE' },
@@ -169,9 +169,21 @@ export const HSN_COMMON_CODES: ReadonlyArray<HsnEntry> = [
   { code: '9983', description: 'Professional, technical and business services (SAC)', gstRate: '18', classification: 'TAXABLE' },
 ];
 
+/** Pad a shorter heading/chapter to 8 digits so catalogue picks meet the precise-HSN rule. */
+export function toEightDigitHsn(code: string): string {
+  const digits = String(code ?? '').replace(/\D/g, '');
+  if (!digits) return '';
+  return digits.slice(0, 8).padEnd(8, '0');
+}
+
+export const HSN_COMMON_CODES: ReadonlyArray<HsnEntry> = HSN_COMMON_HEADINGS.map((entry) => ({
+  ...entry,
+  code: toEightDigitHsn(entry.code),
+}));
+
 const ALL_HSN: ReadonlyArray<HsnEntry> = [...HSN_COMMON_CODES, ...HSN_CHAPTERS];
 
-/** HSN is 2, 4, 6 or 8 digits. An empty value is allowed (the operator may not know it yet). */
+/** HSN is 2, 4, 6 or 8 digits. Blank is allowed until known. Prefer 8 for a precise GST rate. */
 export function isValidHsnCode(raw: unknown): boolean {
   const text = String(raw ?? '').trim();
   if (!text) return true;
@@ -180,7 +192,7 @@ export function isValidHsnCode(raw: unknown): boolean {
 
 /** The message an operator sees when the format is wrong. */
 export const HSN_FORMAT_MESSAGE =
-  'An HSN code is 2, 4, 6 or 8 digits. Leave it blank if you do not know it yet.';
+  'An HSN code is 2, 4, 6 or 8 digits (8 for a precise GST rate). Leave it blank if you do not know it yet.';
 
 /**
  * Search chapters and common codes by code prefix or by description.
@@ -198,27 +210,30 @@ export function searchHsn(query: unknown, limit = 25): HsnEntry[] {
     if (digits && entry.code.startsWith(digits)) return true;
     return entry.description.toLowerCase().includes(q);
   });
-  // Exact code matches first, then the shortest (chapter before 8-digit detail), then code order.
+  // Exact match first, then longest (8-digit before chapter), then code order.
   return matches
     .sort((a, b) => {
       if (a.code === digits && b.code !== digits) return -1;
       if (b.code === digits && a.code !== digits) return 1;
-      if (a.code.length !== b.code.length) return a.code.length - b.code.length;
+      if (a.code.length !== b.code.length) return b.code.length - a.code.length;
       return a.code.localeCompare(b.code);
     })
     .slice(0, cap);
 }
 
-/** The rate a chapter implies, for prefilling a master when only an HSN is known. */
+/** The rate a code / heading / chapter implies, for prefilling a master when only an HSN is known. */
 export function hsnEntry(code: unknown): HsnEntry | null {
   const text = String(code ?? '').trim();
   if (!text) return null;
   return (
     ALL_HSN.find((entry) => entry.code === text) ??
+    ALL_HSN.find((entry) => entry.code === text.slice(0, 6)) ??
+    ALL_HSN.find((entry) => entry.code === text.slice(0, 4)) ??
+    ALL_HSN.find((entry) => entry.code === toEightDigitHsn(text.slice(0, 4))) ??
     ALL_HSN.find((entry) => entry.code === text.slice(0, 2)) ??
     null
   );
 }
 
 export const HSN_LOOKUP_NOTE =
-  'Chapter rates are a starting point, not a legal classification. Set the exact rate on the product.';
+  '8-digit HSN gives the most precise GST rate; 2/4/6-digit codes are chapter/heading estimates. Not a legal classification.';

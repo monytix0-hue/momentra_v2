@@ -603,13 +603,15 @@ struct TypedOperatingQuickAddForm: View {
             if spec.fields.contains(.unitPrice) { field("Unit price", text: $draft.unitPrice) }
             // HSN typeahead (Create SKU parity) — pick fills HSN + suggested GST rate.
             if spec.fields.contains(.hsn) {
-                field("HSN code", text: $draft.hsn)
+                field("HSN code (2/4/6/8)", text: $draft.hsn)
                     .onChange(of: draft.hsn) { _, value in
-                        Task { await searchHsn(value) }
+                        let digits = String(value.filter(\.isNumber).prefix(8))
+                        if digits != value { draft.hsn = digits }
+                        Task { await searchHsn(digits) }
                     }
                 ForEach(hsnHits.prefix(6), id: \.code) { row in
                     Button {
-                        draft.hsn = row.code
+                        draft.hsn = String(row.code.filter(\.isNumber).prefix(8))
                         if let rate = row.gstRate?.nilIfBlank {
                             draft.gstRate = rate
                             draft.highlightGstRate = false

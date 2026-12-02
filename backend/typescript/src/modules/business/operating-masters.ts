@@ -386,10 +386,10 @@ const stateSchema = z
   .string()
   .max(80)
   .transform((value) => gstStateName(value) || value.trim());
-/** HSN is 2, 4, 6 or 8 digits; blank is allowed until the operator knows it. */
+/** HSN is 2, 4, 6 or 8 digits; blank is allowed until the operator knows it. Prefer 8 for precise GST. */
 const hsnSchema = z
   .string()
-  .max(16)
+  .max(8)
   .refine((value) => isValidHsnCode(value), { message: HSN_FORMAT_MESSAGE });
 
 const masterFields = {

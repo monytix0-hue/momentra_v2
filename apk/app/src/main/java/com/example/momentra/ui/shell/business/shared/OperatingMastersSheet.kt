@@ -984,7 +984,7 @@ private fun OperatingMasterForm(
             hsnHits = hsnHits,
             hsnNote = hsnNote,
             onPickHsn = { row ->
-                hsn = row.code
+                hsn = row.code.filter { it.isDigit() }.take(8)
                 row.gstRate?.takeIf { it.isNotBlank() }?.let { gstRate = it }
                 hsnHits = emptyList()
             },
@@ -1135,7 +1135,7 @@ private fun OperatingMasterForm(
                     )
                 }
             }
-            MasterField("HSN (optional)", hsn, theme) { typed ->
+            MasterField("HSN (2/4/6/8)", hsn, theme) { typed ->
                 hsn = typed.filter { it.isDigit() }.take(8)
                 scope.launch {
                     repo.searchHsn(hsn.ifBlank { typed }, 8).onSuccess { payload ->
@@ -1155,7 +1155,7 @@ private fun OperatingMasterForm(
                         .clip(RoundedCornerShape(10.dp))
                         .border(1.dp, theme.border, RoundedCornerShape(10.dp))
                         .clickable {
-                            hsn = row.code
+                            hsn = row.code.filter { it.isDigit() }.take(8)
                             row.gstRate?.takeIf { it.isNotBlank() }?.let { gstRate = it }
                             hsnHits = emptyList()
                         }

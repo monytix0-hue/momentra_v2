@@ -838,15 +838,17 @@ struct TradingMastersSheetHost: View {
             }
             skuIncludesChips
             HStack(alignment: .top, spacing: 8) {
-                skuField("HSN", text: $hsn, placeholder: "Optional", keyboard: .numberPad)
+                skuField("HSN", text: $hsn, placeholder: "2/4/6/8 digits", keyboard: .numberPad)
                     .onChange(of: hsn) { _, value in
-                        Task { await searchHsn(value) }
+                        let digits = String(value.filter(\.isNumber).prefix(8))
+                        if digits != value { hsn = digits }
+                        Task { await searchHsn(digits) }
                     }
                 skuField("GST %", text: $gstRate, placeholder: "e.g. 18", keyboard: .decimalPad)
             }
             ForEach(hsnHits.prefix(6), id: \.code) { row in
                 Button {
-                    hsn = row.code
+                    hsn = String(row.code.filter(\.isNumber).prefix(8))
                     if let rate = row.gstRate, !rate.isEmpty { gstRate = rate }
                     hsnHits = []
                 } label: {
@@ -1176,7 +1178,7 @@ struct TradingMastersSheetHost: View {
                     purchaseIncludes = value
                 }
             ))
-            TextField("HSN (optional)", text: $hsn)
+            TextField("HSN (2/4/6/8)", text: $hsn)
                 .keyboardType(.numberPad)
                 .textFieldStyle(.plain)
                 .padding(12)
@@ -1184,11 +1186,13 @@ struct TradingMastersSheetHost: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .foregroundStyle(.white)
                 .onChange(of: hsn) { _, value in
-                    Task { await searchHsn(value) }
+                    let digits = String(value.filter(\.isNumber).prefix(8))
+                    if digits != value { hsn = digits }
+                    Task { await searchHsn(digits) }
                 }
             ForEach(hsnHits.prefix(6), id: \.code) { row in
                 Button {
-                    hsn = row.code
+                    hsn = String(row.code.filter(\.isNumber).prefix(8))
                     if let rate = row.gstRate, !rate.isEmpty { gstRate = rate }
                     hsnHits = []
                 } label: {

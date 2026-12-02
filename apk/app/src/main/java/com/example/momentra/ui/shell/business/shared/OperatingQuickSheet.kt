@@ -3890,7 +3890,7 @@ private fun MarketingClientServiceRateCapture(
             form.gstApplicable = if (it == "Exempt") "No" else "Yes"
             form.gstClassification = if (it == "Exempt") "Exempt" else "Taxable"
         }
-        EditField("HSN / SAC", form.hsn, "e.g. 998361") { form.hsn = it.take(16) }
+        EditField("HSN / SAC", form.hsn, "e.g. 99831100") { form.hsn = it.filter { ch -> ch.isDigit() }.take(8) }
         ChoiceBlock("Unit", listOf("month", "deliverable", "hour", "project"), form.unit.ifBlank { "month" }) { form.unit = it }
         EditField("Scope doc", form.purpose, "Optional · SOW ref") { form.purpose = it }
     } else {
@@ -8037,7 +8037,7 @@ private fun HsnLookupField(form: CaptureForm) {
     var results by remember { mutableStateOf<List<HsnLookupResultDto>>(emptyList()) }
     var note by remember { mutableStateOf<String?>(null) }
     var searching by remember { mutableStateOf(false) }
-    EditField("HSN Code (Optional)", form.hsn, "Search code or description") { raw ->
+    EditField("HSN Code (2/4/6/8)", form.hsn, "Search code or description") { raw ->
         form.hsn = raw.filter { it.isDigit() }.take(8)
         val q = form.hsn.ifBlank { raw.trim() }
         scope.launch {
@@ -8070,7 +8070,7 @@ private fun HsnLookupField(form: CaptureForm) {
                 .clip(RoundedCornerShape(10.dp))
                 .border(1.dp, SheetBorder, RoundedCornerShape(10.dp))
                 .clickable {
-                    form.hsn = row.code
+                    form.hsn = row.code.filter { it.isDigit() }.take(8)
                     rate?.let {
                         form.gstRate = displayGstRate(it) ?: it
                         form.highlightGstRate = false

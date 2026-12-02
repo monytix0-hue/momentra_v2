@@ -452,6 +452,9 @@ struct TradingCaptureForm: View {
             if let amt = item.unitPrice {
                 draft.amount = amt
             }
+            if let row = projection?.activity?.first(where: { $0.id == item.id }) {
+                applyOpenOrderLinePrefill(row)
+            }
         case .parts, .materials, .services:
             commitPendingLineIfDifferentProduct(incomingName: item.name, incomingId: item.id)
             priorOnHand = item.onHand
@@ -1402,13 +1405,15 @@ struct TradingCaptureForm: View {
     @ViewBuilder
     private var gstSupplySection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            field("HSN code", text: $draft.hsn)
+            field("HSN code (2/4/6/8)", text: $draft.hsn)
                 .onChange(of: draft.hsn) { _, value in
-                    Task { await searchHsn(value) }
+                    let digits = String(value.filter(\.isNumber).prefix(8))
+                    if digits != value { draft.hsn = digits }
+                    Task { await searchHsn(digits) }
                 }
             ForEach(hsnHits.prefix(6), id: \.code) { row in
                 Button {
-                    draft.hsn = row.code
+                    draft.hsn = String(row.code.filter(\.isNumber).prefix(8))
                     if let rate = row.gstRate?.nilIfBlank {
                         draft.gstRate = rate
                         draft.highlightGstRate = false
@@ -1930,13 +1935,17 @@ struct TradingCaptureForm: View {
         if draft.counterparty.isEmpty, let c = a.counterpartyName { draft.counterparty = c }
         if draft.title.isEmpty { draft.title = a.title }
         let activity = projection?.activity ?? []
-        if prefillShipment, usesTradingSettlementLayout {
-            let remaining = TradingDeliveryPrefillPolicy.remainingLines(parent: a, activity: activity)
+        let consuming = prefillShipment
+            ? TradingDeliveryPrefillPolicy.shipmentConsumingTypes
+            : TradingDeliveryPrefillPolicy.consumingTypes(forCaptureMode: mode)
+        if !consuming.isEmpty {
+            let remaining = TradingDeliveryPrefillPolicy.remainingLines(
+                parent: a,
+                activity: activity,
+                consumingEventTypes: consuming
+            )
             if !remaining.isEmpty {
-                draft.savedLines = remaining
-                draft.quantity = TradingDeliveryPrefillPolicy.sumLineQty(remaining)
-                remaining.first.map { draft.unit = $0.unit }
-                draft.remainingHint = "\(draft.quantity) \(draft.unit.ifBlankDefault("pc")) · \(a.title)"
+                applyOpenOrderLines(remaining, parentTitle: a.title)
             } else if let q = a.quantity {
                 if draft.quantity.isEmpty || prefillShipment { draft.quantity = q }
                 let unit = a.unit ?? draft.unit.ifBlankDefault("pc")
@@ -1953,6 +1962,44 @@ struct TradingCaptureForm: View {
         }
         if let u = a.unit { draft.unit = u }
         if draft.amount.isEmpty, let amt = a.amount { draft.amount = amt }
+    }
+
+    /// Prefill itemized cart from an open ORDER (sale / purchase / dispatch).
+    private func applyOpenOrderLinePrefill(_ row: OperatingActivityPayload) {
+        if draft.counterparty.isEmpty, let c = row.counterpartyName { draft.counterparty = c }
+        if draft.channel.isEmpty, let ch = row.channelName { draft.channel = ch }
+        let consuming = TradingDeliveryPrefillPolicy.consumingTypes(forCaptureMode: mode)
+        let remaining = TradingDeliveryPrefillPolicy.remainingLines(
+            parent: row,
+            activity: projection?.activity ?? [],
+            consumingEventTypes: consuming.isEmpty ? TradingDeliveryPrefillPolicy.saleConsumingTypes : consuming
+        )
+        if !remaining.isEmpty {
+            applyOpenOrderLines(remaining, parentTitle: row.title)
+        } else if let lines = row.lines, !lines.isEmpty {
+            // Fully consumed — keep amount from browser but leave cart empty.
+            draft.savedLines = []
+            draft.remainingHint = row.title
+        } else if let amt = row.estimatedAmount ?? row.amount, draft.amount.isEmpty {
+            draft.amount = amt
+        }
+    }
+
+    private func applyOpenOrderLines(_ remaining: [TradingCaptureLine], parentTitle: String) {
+        draft.savedLines = remaining
+        if mode.uppercased() == "PURCHASE" {
+            draft.entryMode = "Itemized"
+        } else if mode.uppercased() == "SALE" {
+            draft.entryMode = "Itemized"
+        }
+        draft.quantity = TradingDeliveryPrefillPolicy.sumLineQty(remaining)
+        remaining.first.map { draft.unit = $0.unit }
+        draft.remainingHint = "\(draft.quantity) \(draft.unit.ifBlankDefault("pc")) · \(parentTitle)"
+        // Clear the pending editor so the cart list is the source of truth.
+        draft.itemName = ""
+        draft.unitPrice = ""
+        draft.productMasterId = nil
+        syncAmountFromLines()
     }
 
     @ViewBuilder
