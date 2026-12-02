@@ -813,14 +813,14 @@ struct OperatingMomentHubView: View {
             }
         }
         .confirmationDialog(
-            "Reverse this record?",
+            "Delete this record?",
             isPresented: Binding(
                 get: { reverseConfirmRow != nil },
                 set: { if !$0 { reverseConfirmRow = nil } }
             ),
             titleVisibility: .visible
         ) {
-            Button("Reverse", role: .destructive) {
+            Button("Delete", role: .destructive) {
                 guard let row = reverseConfirmRow else { return }
                 reverseConfirmRow = nil
                 Task { await reverseActivity(row) }
@@ -829,7 +829,7 @@ struct OperatingMomentHubView: View {
                 reverseConfirmRow = nil
             }
         } message: {
-            Text("The original stays in the timeline as reversed. Money and stock effects are undone.")
+            Text("Money and stock effects are undone.")
         }
         .alert(
             "Couldn’t update",
@@ -927,10 +927,10 @@ struct OperatingMomentHubView: View {
                 quantity: "0",
                 unit: row.unit,
                 revisesEventId: row.id,
-                activityStatus: "CANCELLED",
                 contract: voidContract,
-                expectedVersion: row.version,
-                idempotencyKey: UUID().uuidString
+                activityStatus: "CANCELLED",
+                idempotencyKey: UUID().uuidString,
+                expectedVersion: row.version
             )
             tick += 1
         } catch {
