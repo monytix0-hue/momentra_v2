@@ -1,12 +1,33 @@
 import Foundation
 
-/// Per-line delivery remaining for Trading / Distribution SHIPMENT capture (R10).
+/// Per-line remaining qty when executing an ORDER (sale / purchase / dispatch).
 enum TradingDeliveryPrefillPolicy {
-    static func deliveredQtyByItem(parentId: String, activity: [OperatingActivityPayload]) -> [String: Decimal] {
+    /// Child rows that consume commitment lines for outward goods moves.
+    static let shipmentConsumingTypes: Set<String> = ["SHIPMENT", "DELIVERY"]
+    /// Child rows that consume commitment lines for a Record Sale.
+    static let saleConsumingTypes: Set<String> = ["SALE"]
+    /// Child rows that consume commitment lines for a Record Purchase.
+    static let purchaseConsumingTypes: Set<String> = ["PURCHASE", "VENDOR"]
+
+    static func consumingTypes(forCaptureMode mode: String) -> Set<String> {
+        switch mode.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+        case "SALE": return saleConsumingTypes
+        case "PURCHASE": return purchaseConsumingTypes
+        case "SHIPMENT", "DELIVERY": return shipmentConsumingTypes
+        default: return []
+        }
+    }
+
+    static func consumedQtyByItem(
+        parentId: String,
+        activity: [OperatingActivityPayload],
+        consumingEventTypes: Set<String>
+    ) -> [String: Decimal] {
         var map: [String: Decimal] = [:]
+        let types = Set(consumingEventTypes.map { $0.uppercased() })
         for row in activity where row.parentEventId == parentId {
             let type = row.eventType.uppercased()
-            guard type == "SHIPMENT" || type == "DELIVERY" else { continue }
+            guard types.contains(type) else { continue }
             if (row.status ?? "").uppercased() == "CANCELLED" { continue }
             if let lines = row.lines, !lines.isEmpty {
                 for line in lines {
@@ -23,13 +44,22 @@ enum TradingDeliveryPrefillPolicy {
         return map
     }
 
-    static func remainingLines(parent: OperatingActivityPayload, activity: [OperatingActivityPayload]) -> [TradingCaptureLine] {
+    /// Backward-compatible alias used by SHIPMENT capture.
+    static func deliveredQtyByItem(parentId: String, activity: [OperatingActivityPayload]) -> [String: Decimal] {
+        consumedQtyByItem(parentId: parentId, activity: activity, consumingEventTypes: shipmentConsumingTypes)
+    }
+
+    static func remainingLines(
+        parent: OperatingActivityPayload,
+        activity: [OperatingActivityPayload],
+        consumingEventTypes: Set<String> = shipmentConsumingTypes
+    ) -> [TradingCaptureLine] {
         guard let parentLines = parent.lines, !parentLines.isEmpty else { return [] }
-        let delivered = deliveredQtyByItem(parentId: parent.id, activity: activity)
+        let consumed = consumedQtyByItem(parentId: parent.id, activity: activity, consumingEventTypes: consumingEventTypes)
         return parentLines.compactMap { line in
             let key = line.itemName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
             guard let orderedRaw = line.quantity, let ordered = Decimal(string: BusinessSetupAmountFormatting.plainAmount(orderedRaw)), ordered > 0 else { return nil }
-            let moved = delivered[key] ?? 0
+            let moved = consumed[key] ?? 0
             let rem = max(0, ordered - moved)
             guard rem > 0 else { return nil }
             return TradingCaptureLine(

@@ -1,5 +1,12 @@
 import SwiftUI
 
+/// Pad chapter/heading HSN hits to 8 digits so catalogue / capture saves meet the precise-GST rule.
+func eightDigitHsn(_ code: String) -> String {
+    let digits = code.filter(\.isNumber)
+    guard !digits.isEmpty else { return "" }
+    return String(digits.prefix(8)).padding(toLength: 8, withPad: "0", startingAt: 0)
+}
+
 /// Searchable LOV option for Trading Quick Add (APK `OperatingLovOption` parity).
 struct OperatingLovOption: Identifiable, Equatable {
     let id: String

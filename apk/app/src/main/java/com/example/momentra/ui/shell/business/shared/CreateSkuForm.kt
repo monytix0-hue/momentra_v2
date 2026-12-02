@@ -325,7 +325,7 @@ internal fun CreateSkuForm(
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(Modifier.weight(1.2f)) {
-                        SkuField("HSN", hsn, theme, "Optional", KeyboardType.Number, onValueChange = onHsn)
+                        SkuField("HSN", hsn, theme, "2/4/6/8 digits", KeyboardType.Number, onValueChange = onHsn)
                     }
                     Box(Modifier.weight(1f)) {
                         SkuField("GST %", gstRate, theme, "e.g. 18", KeyboardType.Decimal, onValueChange = onGstRate)
