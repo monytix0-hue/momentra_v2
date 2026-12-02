@@ -3,7 +3,7 @@ title: Business invite codes redeem on company /c/ not group /j/
 author: Resolvingpoint-dot
 date: 2026-12-01
 branch: feat/business-v4-greenfield
-cost: { minutes: 237, tokens: 409582 }
+cost: { minutes: 265, tokens: 613694 }
 id: l-0650d3c2
 scope: repo
 status: active
@@ -33,6 +33,7 @@ In AppShellScreen, host BusinessShellInviteSheet outside the `selectedContext ==
 OWNER/ADMIN can PATCH `operating_role` (+ derived `membership_type`) on ACTIVE non-OWNER company memberships from Business invite Members chips. Route: `PATCH /v1/companies/:companyId/members/:membershipId`. FINANCE/APPROVER → ADMIN, else MEMBER — same mapping as invite mint.
 When creating operating masters (Suppliers & buyers / Principals) on a shared business moment, clients must POST to the **moment's** `projection.companyId`, never the invitee's home/shell company. Server rejects `momentId` that does not belong to the path `companyId` (`assertMomentBelongsToCompany` in operating-masters).
 Invitee SKU, godown (WAREHOUSE), channel, and LOV create/update/archive writes must use the moment projection companyId, for the same reason as Principals: shell companyId is the invitee's home firm and orphans masters away from peers. LOV create for PRODUCT/SKU/WAREHOUSE/LOCATION also calls createOperatingMaster (table) because EVENT-only UPDATE left listOperatingMasters empty for other members.
+On Customer/Supplier Order (and other itemized carts), picking a different PRODUCT must commit the pending editor row into savedLines first. Android Product "+" means commit-then-open-LOV, not reopen-only — otherwise the natural "product → + → next product" path overwrites the first SKU and only one line survives.
 
 ## Tried and ruled out
 - Sharing company invites on `/j/` or letting `GroupJoinLink` take the last path segment of a `/c/` URL: clients hit `GET /v1/group/invites/{code}` and return RESOURCE_NOT_FOUND ("Invite not found").
@@ -43,6 +44,7 @@ Leaving the company invite host inside the Group finance/invite sheet cluster �
 Leaving role as static text on the invite Members list; clients already had Group participant role chips as the UX model.
 Relying on shell `companyId` alone — Sandeep on Kaveri wrote 6 SUPPLIER/BUYER rows under Deccan Enterprises while tagging Kaveri's moment_id; Santosh (Gate QA) never saw them in projection.
 Relying on EVENT-derived companyMasters alone for SKU/godown LOV creates — itemized LOVs that load via listOperatingMasters still miss those rows for peers.
+Relying on the quiet "+ Add line" text alone — users tap the accent Product "+" expecting another cart line and lose the prior SKU.
 
 ## Watch out
 - Stale QRs minted before the `/c/` mint fix still look like group links; remint after deploy.
@@ -56,6 +58,7 @@ iOS GroupInvitePeopleSheet still has no selectedContext == .group guard; Android
 After promoting someone to FINANCE/APPROVER they become ADMIN and can themselves change roles. OWNER row stays label-only; use ownership transfer for that.
 Android: OperatingChromeSheets + OperatingMastersSheet prefer `model.companyId`. iOS: TradingMastersSheetHost `resolvedCompanyId` prefers projection. Repair orphaned rows by updating `operating_master.company_id` to the moment's company from `business_moment_context`.
 OperatingMastersSheet archive/update must prefer model.companyId; price-list form must receive context.copy(companyId = resolvedCompanyId). Repair mismatched operating_master.company_id to the moment's business_moment_context.company_id.
+Same-product re-picks must not double-commit (compare master id, else name). Keep HSN/GST on the document after clear; only clear itemName/qty/unitPrice/productMasterId.
 
 ## In the code
 - `backend/typescript/src/modules/business/company-invite-service.ts` builds `/c/` invitePath and inviteUrl.

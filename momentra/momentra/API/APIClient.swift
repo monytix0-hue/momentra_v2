@@ -574,7 +574,8 @@ struct GstPositionPayload: Decodable {
 
 struct RecordOperatingEventResult: Decodable {
     let eventId: String
-    let approvalStatus: String
+    /// Present on POST; PATCH revise/void may omit it — keep optional so reverse decode succeeds.
+    let approvalStatus: String?
 }
 
 /// Structured reprint payload — the server sends no PDF; the device renders it.

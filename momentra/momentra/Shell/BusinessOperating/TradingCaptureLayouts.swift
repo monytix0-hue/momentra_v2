@@ -438,6 +438,7 @@ struct TradingCaptureForm: View {
     private func applyBrowserItem(_ item: OperatingBrowserItem) {
         switch item.browserKind {
         case .batch:
+            commitPendingLineIfDifferentProduct(incomingName: item.name, incomingId: item.id)
             priorOnHand = item.onHand
             draft.itemName = item.name
             if let u = item.unit { draft.unit = u }
@@ -452,13 +453,14 @@ struct TradingCaptureForm: View {
                 draft.amount = amt
             }
         case .parts, .materials, .services:
+            commitPendingLineIfDifferentProduct(incomingName: item.name, incomingId: item.id)
             priorOnHand = item.onHand
             draft.itemName = item.name
             draft.productMasterId = item.id
             if let u = item.unit { draft.unit = u }
             if let p = item.unitPrice { draft.unitPrice = p }
             if draft.quantity.isEmpty { draft.quantity = "1" }
-            let option = OperatingLovOption(
+            let probe = OperatingLovOption(
                 id: item.id,
                 name: item.name,
                 kind: "PRODUCT",
@@ -466,7 +468,19 @@ struct TradingCaptureForm: View {
                 sellPrice: item.unitPrice,
                 purchasePrice: item.unitPrice
             )
-            let master = resolveProductMasterForPrefill(option: option, masters: allMasters)
+            let master = resolveProductMasterForPrefill(option: probe, masters: allMasters)
+            let option = OperatingLovOption(
+                id: master?.id.nilIfBlank ?? item.id,
+                name: item.name,
+                kind: "PRODUCT",
+                unit: item.unit ?? master?.unit,
+                sellPrice: item.unitPrice ?? master?.sellPrice,
+                purchasePrice: item.unitPrice ?? master?.purchasePrice,
+                hsn: master?.hsn,
+                gstRate: master?.gstRate,
+                salePriceIncludesGst: master?.salePriceIncludesGst,
+                purchasePriceIncludesGst: master?.purchasePriceIncludesGst
+            )
             applyProductMasterPrefill(master: master, option: option)
             if let masterId = master?.id.nilIfBlank,
                !masterId.hasPrefix("local-"),
@@ -1677,6 +1691,35 @@ struct TradingCaptureForm: View {
         draft.quantity = row.quantity ?? ""
         draft.unit = row.unit ?? draft.unit
         draft.parentEventId = row.parentEventId ?? ""
+        let type = row.eventType.uppercased()
+        let side = (row.orderSide ?? "").trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        if type == "PURCHASE_ORDER" || side == "PURCHASE" {
+            draft.orderSide = "Supplier order"
+        } else if side == "SALES" || side == "SALE" {
+            draft.orderSide = "Customer order"
+        }
+        switch (row.entryMode ?? "").trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+        case "ITEMIZED", "ITEMISED":
+            draft.entryMode = "Itemized"
+        case "QUICK":
+            draft.entryMode = (type == "PURCHASE" || type == "VENDOR") ? "Quick cost" : "Quick amount"
+        default:
+            break
+        }
+        if let lines = row.lines, !lines.isEmpty {
+            draft.savedLines = lines.map {
+                TradingCaptureLine(
+                    itemName: $0.itemName,
+                    quantity: $0.quantity ?? "1",
+                    unit: $0.unit ?? "pc",
+                    unitPrice: $0.unitPrice ?? "",
+                    masterId: $0.masterId
+                )
+            }
+            if !draft.entryMode.localizedCaseInsensitiveContains("Item") {
+                draft.entryMode = "Itemized"
+            }
+        }
         if let occurred = row.occurredAt.nilIfBlank {
             draft.occurredAt = String(occurred.prefix(10))
         }
@@ -1689,9 +1732,10 @@ struct TradingCaptureForm: View {
         }
     }
 
-    private func addPendingLine() {
+    @discardableResult
+    private func addPendingLine() -> Bool {
         let name = draft.itemName.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
+        guard !name.isEmpty else { return false }
         let qty = draft.quantity.trimmingCharacters(in: .whitespacesAndNewlines).ifBlankDefault("1")
         let lineTax: String? = {
             switch draft.taxMode {
@@ -1717,6 +1761,29 @@ struct TradingCaptureForm: View {
         draft.productMasterId = nil
         // Keep HSN / GST on the document for the next line unless the next SKU overwrites.
         syncAmountFromLines()
+        return true
+    }
+
+    private func isSamePendingProduct(incomingName: String, incomingId: String?) -> Bool {
+        let pending = draft.itemName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !pending.isEmpty else { return false }
+        let cleanIncoming = incomingId.flatMap { id ->
+            if id.hasPrefix("local-") || id.hasPrefix("seed-") || id.hasPrefix("channel-") { return nil }
+            return id.nilIfBlank
+        }
+        if let pendingId = draft.productMasterId, let cleanIncoming {
+            return pendingId == cleanIncoming
+        }
+        return pending.caseInsensitiveCompare(incomingName) == .orderedSame
+    }
+
+    /** Commit the pending editor row when picking a different SKU so multi-line carts keep prior lines. */
+    @discardableResult
+    private func commitPendingLineIfDifferentProduct(incomingName: String, incomingId: String?) -> Bool {
+        let pending = draft.itemName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !pending.isEmpty else { return false }
+        if isSamePendingProduct(incomingName: incomingName, incomingId: incomingId) { return false }
+        return addPendingLine()
     }
 
     private func syncAmountFromLines() {
@@ -1922,6 +1989,7 @@ struct TradingCaptureForm: View {
         }
         switch kind.uppercased() {
         case "PRODUCT":
+            commitPendingLineIfDifferentProduct(incomingName: option.name, incomingId: option.id)
             draft.itemName = option.name
             let id = option.id
             draft.productMasterId = (id.hasPrefix("local-") || id.hasPrefix("seed-") || id.hasPrefix("channel-"))

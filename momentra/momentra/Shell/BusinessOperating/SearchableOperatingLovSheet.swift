@@ -128,7 +128,8 @@ func preferPricedMastersByName(_ rows: [OperatingMasterPayload]) -> [OperatingMa
 }
 
 /// Resolve the product master used for Sale/Purchase prefill.
-/// Prefer MASTER rows that carry price and HSN/GST; fall through to same-name priced rows.
+/// Prefer same-name MASTER rows that carry HSN/GST — projection EVENT duplicates often have
+/// sell/MRP price but empty tax fields, which must not win over the catalogue row.
 func resolveProductMasterForPrefill(
     option: OperatingLovOption,
     masters: [OperatingMasterPayload]
@@ -142,14 +143,15 @@ func resolveProductMasterForPrefill(
     }
     let byId = masters.first(where: { $0.id == option.id })
     if let byId, masterHasCommercialPrice(byId), hasTax(byId) { return byId }
-    if let byId, masterHasCommercialPrice(byId) { return byId }
     let byName = masters.filter { $0.name.caseInsensitiveCompare(option.name) == .orderedSame }
     if let hit = byName.first(where: { isMaster($0) && masterHasCommercialPrice($0) && hasTax($0) }) { return hit }
-    if let hit = byName.first(where: { isMaster($0) && masterHasCommercialPrice($0) }) { return hit }
-    if let hit = byName.first(where: { masterHasCommercialPrice($0) && hasTax($0) }) { return hit }
-    if let hit = byName.first(where: { masterHasCommercialPrice($0) }) { return hit }
     if let hit = byName.first(where: { isMaster($0) && hasTax($0) }) { return hit }
-    return byId ?? byName.first(where: hasTax) ?? byName.first
+    if let hit = byName.first(where: { masterHasCommercialPrice($0) && hasTax($0) }) { return hit }
+    if let hit = byName.first(where: hasTax) { return hit }
+    if let byId, masterHasCommercialPrice(byId) { return byId }
+    if let hit = byName.first(where: { isMaster($0) && masterHasCommercialPrice($0) }) { return hit }
+    if let hit = byName.first(where: { masterHasCommercialPrice($0) }) { return hit }
+    return byId ?? byName.first
 }
 
 /// Overlay catalogue listMasters commercial fields onto PRODUCT LOV options by id, then name.

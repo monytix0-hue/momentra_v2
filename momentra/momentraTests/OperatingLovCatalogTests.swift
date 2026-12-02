@@ -48,7 +48,7 @@ struct OperatingLovCatalogTests {
             master("proj-1", kind: "PRODUCT", name: "Existing oil", sellPrice: "80"),
             master("new-1", kind: "SKU", name: "virgin coconut oils", sellPrice: "199"),
         ]
-        let merged = mergeProductLovCommercial(options: options, products: products)
+        let merged = mergeProductLovCommercial(options: options, tableMasters: products)
         #expect(merged.count == 2)
         #expect(merged[0].sellPrice == "80")
         #expect(merged.contains(where: { $0.id == "new-1" && $0.name == "virgin coconut oils" && $0.sellPrice == "199" }))
@@ -61,14 +61,53 @@ struct OperatingLovCatalogTests {
         let products = [
             master("table-1", kind: "SKU", name: "virgin coconut oils", sellPrice: "199"),
         ]
-        let merged = mergeProductLovCommercial(options: options, products: products)
+        let merged = mergeProductLovCommercial(options: options, tableMasters: products)
         #expect(merged.count == 1)
         #expect(merged[0].sellPrice == "199")
     }
 
-    private func master(_ id: String, kind: String, name: String, sellPrice: String? = nil) -> OperatingMasterPayload {
+    @Test func resolveProductMasterForPrefillPrefersCatalogueHsnOverPricedEventDuplicate() {
+        let option = OperatingLovOption(id: "event-1", name: "Coconut Oil", kind: "PRODUCT", sellPrice: "80")
+        let masters = [
+            master("event-1", kind: "PRODUCT", name: "Coconut Oil", sellPrice: "80", source: "EVENT", mrp: "99"),
+            master("table-1", kind: "SKU", name: "Coconut Oil", purchasePrice: "60", source: "MASTER", hsn: "1513", gstRate: "5"),
+        ]
+        let resolved = resolveProductMasterForPrefill(option: option, masters: masters)
+        #expect(resolved?.id == "table-1")
+        #expect(resolved?.hsn == "1513")
+        #expect(resolved?.gstRate == "5")
+    }
+
+    @Test func mergeProductLovCommercialOverlaysHsnFromTable() {
+        let options = [
+            OperatingLovOption(id: "proj-1", name: "Coconut Oil", kind: "PRODUCT", sellPrice: "80"),
+        ]
+        let products = [
+            master("proj-1", kind: "SKU", name: "Coconut Oil", sellPrice: "80", source: "MASTER", hsn: "1513", gstRate: "5"),
+        ]
+        let merged = mergeProductLovCommercial(options: options, tableMasters: products)
+        #expect(merged[0].hsn == "1513")
+        #expect(merged[0].gstRate == "5")
+    }
+
+    private func master(
+        _ id: String,
+        kind: String,
+        name: String,
+        sellPrice: String? = nil,
+        purchasePrice: String? = nil,
+        source: String? = nil,
+        mrp: String? = nil,
+        hsn: String? = nil,
+        gstRate: String? = nil
+    ) -> OperatingMasterPayload {
         var obj: [String: Any] = ["id": id, "kind": kind, "name": name, "unit": "jar"]
         if let sellPrice { obj["sellPrice"] = sellPrice }
+        if let purchasePrice { obj["purchasePrice"] = purchasePrice }
+        if let source { obj["source"] = source }
+        if let mrp { obj["mrp"] = mrp }
+        if let hsn { obj["hsn"] = hsn }
+        if let gstRate { obj["gstRate"] = gstRate }
         let data = try! JSONSerialization.data(withJSONObject: obj)
         return try! JSONDecoder().decode(OperatingMasterPayload.self, from: data)
     }

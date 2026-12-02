@@ -75,4 +75,53 @@ class OperatingLovCatalogTest {
         assertEquals(1, merged.size)
         assertEquals("199", merged[0].sellPrice)
     }
+
+    @Test
+    fun resolveProductMasterForPrefillPrefersCatalogueHsnOverPricedEventDuplicate() {
+        val option = OperatingLovOption(id = "event-1", name = "Coconut Oil", kind = "PRODUCT", sellPrice = "80")
+        val masters = listOf(
+            OperatingMasterDto(
+                id = "event-1",
+                source = "EVENT",
+                kind = "PRODUCT",
+                name = "Coconut Oil",
+                sellPrice = "80",
+                mrp = "99",
+            ),
+            OperatingMasterDto(
+                id = "table-1",
+                source = "MASTER",
+                kind = "SKU",
+                name = "Coconut Oil",
+                purchasePrice = "60",
+                hsn = "1513",
+                gstRate = "5",
+            ),
+        )
+        val resolved = resolveProductMasterForPrefill(option, masters)
+        assertEquals("table-1", resolved?.id)
+        assertEquals("1513", resolved?.hsn)
+        assertEquals("5", resolved?.gstRate)
+    }
+
+    @Test
+    fun mergeProductLovCommercialOverlaysHsnFromTable() {
+        val options = listOf(
+            OperatingLovOption(id = "proj-1", name = "Coconut Oil", kind = "PRODUCT", sellPrice = "80"),
+        )
+        val products = listOf(
+            OperatingMasterDto(
+                id = "proj-1",
+                source = "MASTER",
+                kind = "SKU",
+                name = "Coconut Oil",
+                sellPrice = "80",
+                hsn = "1513",
+                gstRate = "5",
+            ),
+        )
+        val merged = mergeProductLovCommercial(options, products)
+        assertEquals("1513", merged[0].hsn)
+        assertEquals("5", merged[0].gstRate)
+    }
 }

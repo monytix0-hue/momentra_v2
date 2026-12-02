@@ -2149,7 +2149,8 @@ data class MarketingInsightDto(
 
 data class RecordOperatingEventResultDto(
     val eventId: String,
-    val approvalStatus: String,
+    /** Present on POST; PATCH revise/void may omit it. */
+    val approvalStatus: String? = null,
 )
 
 data class DecideOperatingEventBody(
