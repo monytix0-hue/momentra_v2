@@ -14,8 +14,9 @@
   "freezeNamespace": "registries/p18-freeze",
   "generatedAt": "2026-12-09T15:30:00Z",
   "git": {
+    "architectureBaselineHead": "7063dff8671734c70dfd16009b26a46626e46e36",
     "branch": "business-v4-clean",
-    "head": "7063dff8671734c70dfd16009b26a46626e46e36",
+    "observedHeadAtGeneration": "e7b7c55fb66513e23d51575eb98523368a3416e9",
     "runtimeDirtyPaths": [],
     "runtimePathsClean": true
   },

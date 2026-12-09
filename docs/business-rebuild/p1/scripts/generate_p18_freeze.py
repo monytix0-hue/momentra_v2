@@ -1199,8 +1199,10 @@ def main() -> None:
         inventory["inventoryListSha256"] = sha256_bytes(("\n".join(inventory["paths"]) + "\n").encode("utf-8"))
         dump("snapshot-inventory.json", inventory)
 
+    # Pin currentVerifiedHead to the original runtime baseline (not post-freeze HEAD)
+    # so deterministic regeneration from the tagged snapshot remains stable.
     manifest_body_without_self = {
-        **header(currentVerifiedHead=head, branch=branch),
+        **header(currentVerifiedHead=BASELINE, branch=BRANCH),
         "freezeStatus": freeze_status,
         "checksumSerialization": "UTF-8 JSON sorted keys indent 2 trailing newline",
         "indexedRegistryChecksums": checksums,
@@ -1271,7 +1273,13 @@ def main() -> None:
             "passed": entry_ok,
             "evidence": "registries/p17af/_p17af_integrity.json",
         },
-        "git": {"head": head, "branch": branch, "runtimePathsClean": rt_clean, "runtimeDirtyPaths": rt_dirty},
+        "git": {
+            "observedHeadAtGeneration": head,
+            "architectureBaselineHead": BASELINE,
+            "branch": branch,
+            "runtimePathsClean": rt_clean,
+            "runtimeDirtyPaths": rt_dirty,
+        },
         "unrelatedUserChanges": unrelated,
         "migrationReadiness": build_migration_readiness_note(),
         "regressionBaseline": {
