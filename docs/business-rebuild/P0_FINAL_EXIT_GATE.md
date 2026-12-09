@@ -22,11 +22,19 @@
 
 ### PASS — CLEANUP COMMITTED
 
-*(filled after commit SHA + tag below)*
+| Field | Value |
+|---|---|
+| Cleanup commit | `7063dff8671734c70dfd16009b26a46626e46e36` |
+| Message | `refactor(business): isolate legacy domain for unified rebuild` |
+| Local tag | `business-rebuild-p0-complete` → `7063dff8671734c70dfd16009b26a46626e46e36` |
+| Branch | `business-v4-clean` |
+| Pushed | **No** |
 
 ## Deployment readiness
 
 ### HOLD — PRODUCTION BACKLOG VERIFICATION PENDING
+
+Production backlog verification was not completed in-environment (`PRODUCTION_BACKLOG_VERIFICATION_PENDING`). This remains a deployment blocker without invalidating the local cleanup commit.
 
 ## P1 authorization
 

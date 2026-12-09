@@ -1,0 +1,581 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "decisions": [
+    {
+      "id": "ENG-P13-01",
+      "topic": "Inventory valuation method",
+      "classification": "ENGINEERING_ACCOUNTING_REVIEW",
+      "question": "Which inventory valuation method is authoritative for Phase 1 COGS and stock carrying value: perpetual FIFO, weighted average, or another method?",
+      "affectedCommands": [
+        "RecordPurchase",
+        "ReceiveGoods",
+        "RecordSale",
+        "FastSellCheckout",
+        "CompleteHandover",
+        "RecordMaterialConsumption",
+        "RecordProductionOutputs",
+        "ReleaseAcceptedOutput",
+        "DispatchTransfer",
+        "ReceiveTransfer",
+        "ReturnGoods",
+        "AdjustStock",
+        "CorrectPhysicalMovement",
+        "AllocateEligibleProductionCost",
+        "RecordOpeningStock"
+      ],
+      "affectedEntities": [
+        "StockLedgerEntry",
+        "OpeningStock",
+        "ProductionCostAllocation",
+        "ManualOverheadAllocation",
+        "SaleInvoice",
+        "PurchaseInvoice"
+      ],
+      "alternatives": [
+        "A: Perpetual FIFO with explicit cost layers (recommended)",
+        "B: Moving weighted average",
+        "C: Periodic valuation only (no perpetual COGS)"
+      ],
+      "recommendedPolicy": "Perpetual FIFO with explicit cost layers",
+      "integrity": "Layer quantity conservation; COGS must reconcile to consumed layers; custody excluded from company valuation.",
+      "performance": "Layer consume requires ordered FOR UPDATE of open layers; index (company, product, location, received_at).",
+      "migration": "Create cost_layer + cost_consumption tables; valuation_method gated until approved.",
+      "acceptance": "DB-ATC-FIFO-* contracts remain PROPOSED until approved; physical movement tests independent.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "PRODUCT_OWNER_APPROVED",
+      "approvedDate": "2026-12-09",
+      "approver": "PRODUCT_OWNER",
+      "approvedPolicy": "Perpetual FIFO with explicit cost layers",
+      "approvedRequirements": [
+        "Explicit acquisition and production cost layers",
+        "Deterministic FIFO ordering with tie-break (received_at ASC, cost_layer_id ASC)",
+        "Preserve acquisition and valuation lineage",
+        "Separate physical batch selection from accounting valuation where required",
+        "Track original/consumed/remaining layer quantities",
+        "Preserve cost lineage on internal transfers",
+        "Eligible original cost references for returns",
+        "Exclude third-party custody from company-owned valuation",
+        "Unknown opening/acquisition cost marked incomplete (UNKNOWN_COST); never substitute zero",
+        "Prevent layer over-consumption under concurrency (FOR UPDATE + remaining check)",
+        "Reconcile inventory valuation and COGS to financial journal",
+        "Preserve historical valuation evidence during corrections",
+        "Phase 1: restrict backdated movements that alter closed cost periods; governed correction path instead of automatic recosting"
+      ],
+      "deferredItems": [
+        "Weighted-average valuation",
+        "Periodic-only valuation",
+        "Automatic full-history recosting"
+      ],
+      "productDecisionIds": [
+        "D-02",
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "id": "ENG-P13-02",
+      "topic": "Multi-output / by-product cost split",
+      "classification": "ENGINEERING_ACCOUNTING_REVIEW",
+      "question": "How are joint costs split across finished goods, by-products, and scrap when a production run yields multiple outputs?",
+      "affectedCommands": [
+        "RecordProductionOutputs",
+        "ReleaseAcceptedOutput",
+        "AllocateEligibleProductionCost",
+        "RecordRework"
+      ],
+      "affectedEntities": [
+        "ProductionRun",
+        "ProductionCostAllocation",
+        "QcLotDisposition"
+      ],
+      "alternatives": [
+        "A: Explicit operator allocation weights per output line (recommended Phase 1)",
+        "B: Fixed BOM ratio allocation",
+        "C: Scrap/by-product at NRV with residual to primary (deferred)"
+      ],
+      "recommendedPolicy": "Explicit allocation weights with reusable versioned templates",
+      "integrity": "Sum of allocated cost = eligible production cost pool; no double allocation.",
+      "performance": "Small write set; constraint on weight sum.",
+      "migration": "production_output_cost_allocation table with check sum weights.",
+      "acceptance": "Over-allocation and missing-policy rejection cases.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "PRODUCT_OWNER_APPROVED",
+      "approvedDate": "2026-12-09",
+      "approver": "PRODUCT_OWNER",
+      "approvedPolicy": "Explicit allocation weights with reusable versioned templates",
+      "approvedRequirements": [
+        "Versioned cost allocation templates bound to eligible BOM/recipe versions",
+        "Authorized batch-specific allocation overrides",
+        "Weights nonnegative and sum exactly to 1.0",
+        "Allocate only eligible production costs; prevent duplicate expense allocation",
+        "Preserve allocation basis, version, actor, effective date",
+        "Deterministic monetary rounding with residual to last eligible line; exact conservation",
+        "No silent equal-split; no inference from incompatible output quantities",
+        "Distinguish FG/SFG/recoverable scrap/by-products; respect ownership",
+        "Customer-owned output excluded from company-owned valuation",
+        "Operational production facts preserved when valuation incomplete; suppress unsupported cost/profit figures",
+        "Physical release of accepted output permitted with UNKNOWN_COST layers; COGS/profit suppressed until valued",
+        "Subsequent authorized valuation corrections create new layers/adjustments without fabricating history"
+      ],
+      "deferredItems": [
+        "Advanced NRV allocation",
+        "Automatic joint-cost allocation",
+        "Complex overhead absorption"
+      ],
+      "productDecisionIds": [
+        "D-05",
+        "D-06",
+        "D-24"
+      ]
+    },
+    {
+      "id": "ENG-P13-03",
+      "topic": "Cross-currency settlement and FX differences",
+      "classification": "PRODUCT_OR_ACCOUNTING_REQUIRED",
+      "question": "When may settlements occur in a currency different from the obligation, and how are realized/unrealized FX differences posted?",
+      "affectedCommands": [
+        "CollectMoney",
+        "PaySomeone",
+        "AllocateAdvance",
+        "RecordRefund",
+        "CaptureFxSnapshot"
+      ],
+      "affectedEntities": [
+        "CollectionAllocation",
+        "PaymentAllocation",
+        "FxRateSnapshot",
+        "SaleInvoice",
+        "PurchaseInvoice"
+      ],
+      "alternatives": [
+        "A: Hard-block cross-currency settlement (Phase 1) \u2014 recommended",
+        "B: Allow with realized FX difference accounts (needs chart + policy)",
+        "C: Store only; no journal FX difference (rejected \u2014 incomplete)"
+      ],
+      "recommendedPolicy": "Block cross-currency and unreconciled FX differences; retain D-10 multi-currency posting",
+      "integrity": "Obligation currency must equal settlement currency; journal base amounts use immutable FX snapshot.",
+      "performance": "Negligible.",
+      "migration": "CHECK / trigger reject mismatched currencies; fx_snapshot_id required when txn \u2260 base.",
+      "acceptance": "AT-18, AT-19 mapped; realized FX tests deferred.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "PRODUCT_OWNER_APPROVED",
+      "approvedDate": "2026-12-09",
+      "approver": "PRODUCT_OWNER",
+      "approvedPolicy": "Block cross-currency and unreconciled FX differences; retain D-10 multi-currency posting",
+      "approvedRequirements": [
+        "Preserve company base currency, transaction currency, original and base amounts",
+        "Immutable manual FX snapshots with rate direction and decimal precision",
+        "Reject cross-currency settlement",
+        "Same-currency settlement only when original-currency AND base-currency journal reconciliation supported",
+        "Detect base-currency differences from differing invoice vs settlement FX rates",
+        "Do not silently discard exchange differences or fabricate FX gain/loss entries",
+        "Do not permit unbalanced journals",
+        "Structured error; no partial obligation updates on rejected FX settlement",
+        "Example: USD 1000 @85 then settle USD 1000 @86 \u2192 reject until FX difference treatment approved"
+      ],
+      "deferredItems": [
+        "Automatic FX feeds",
+        "Advanced revaluation",
+        "Realized exchange-difference accounting"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "id": "ENG-P13-04",
+      "topic": "Certified India GST / filing claims",
+      "classification": "STATUTORY_REVIEW",
+      "question": "Which India GST treatments, ITC, and filing outputs may be claimed as statutory-ready versus operational tax snapshots?",
+      "affectedCommands": [
+        "RecordSale",
+        "RecordPurchase",
+        "RecordCredit",
+        "ResolveIncompleteTaxClassification",
+        "ConfigureTaxProfile"
+      ],
+      "affectedEntities": [
+        "TaxConfiguration",
+        "TaxClassificationState",
+        "TaxJurisdictionConfig",
+        "SaleInvoice",
+        "PurchaseInvoice"
+      ],
+      "alternatives": [
+        "A: Operational tax snapshots only; no filing/ITC claims (recommended Phase 1)",
+        "B: Certified GSTR-ready exports after statutory review"
+      ],
+      "recommendedPolicy": "Operational tax snapshots only; statutory review before release",
+      "integrity": "Immutable tax snapshots; incomplete \u2260 zero tax.",
+      "performance": "Snapshot JSONB + component lines.",
+      "migration": "tax_* tables in biz; no dependency on filing tables.",
+      "acceptance": "Incomplete tax and snapshot immutability tests; filing tests deferred.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "PRODUCT_OWNER_APPROVED",
+      "approvedDate": "2026-12-09",
+      "approver": "PRODUCT_OWNER",
+      "approvedPolicy": "Operational tax snapshots only; statutory review before release",
+      "approvedRequirements": [
+        "Country-aware tax architecture; India GST first adapter priority",
+        "Registration metadata, HSN/SAC, reviewed effective-dated rates",
+        "CGST/SGST/IGST via reviewed calculation rules; inclusive/exclusive",
+        "Immutable transaction tax snapshots; source-linked credit adjustments",
+        "Distinguish recorded input tax, output tax, incomplete tax (D-01)",
+        "Do not infer ITC eligibility, claim certified liability, GSTR readiness, or automated filing",
+        "Do not treat prototype tax values as statutory rules"
+      ],
+      "deferredItems": [
+        "Certified GSTR exports",
+        "ITC eligibility engine",
+        "Automated GST filing"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ],
+      "releaseGate": "Qualified statutory review before production tax claims"
+    },
+    {
+      "id": "ENG-P13-05",
+      "topic": "Transfer tax across registrations",
+      "classification": "STATUTORY_REVIEW",
+      "question": "What tax treatment applies when stock moves across GST registrations / locations within the same company?",
+      "affectedCommands": [
+        "InitiateTransfer",
+        "DispatchTransfer",
+        "ReceiveTransfer",
+        "ApproveStockRequest"
+      ],
+      "affectedEntities": [
+        "ConnectedTransfer",
+        "TaxJurisdictionConfig",
+        "Location"
+      ],
+      "alternatives": [
+        "A: Block transfers that cross mismatched tax registrations until policy approved (recommended)",
+        "B: Auto stock-transfer invoice (GST) \u2014 needs statutory review",
+        "C: Ignore tax on internal transfers (rejected when registrations differ)"
+      ],
+      "recommendedPolicy": "Block unsupported registration mismatches before physical dispatch",
+      "integrity": "No artificial sale/purchase; conservation of stock; tax path gated.",
+      "performance": "Registration compare on transfer validate.",
+      "migration": "location.tax_registration_id; transfer eligibility check.",
+      "acceptance": "AT-16, AT-28.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "PRODUCT_OWNER_APPROVED",
+      "approvedDate": "2026-12-09",
+      "approver": "PRODUCT_OWNER",
+      "approvedPolicy": "Block unsupported registration mismatches before physical dispatch",
+      "approvedRequirements": [
+        "Connected Moments same-company only (D-08)",
+        "Validate source/destination tax registration, jurisdiction, ownership, statutory conditions",
+        "Reject unsupported registration mismatches before physical dispatch",
+        "Reject unknown registration treatment where statutory classification required",
+        "Matching registration does not automatically make every transfer tax-exempt",
+        "Draft/stock-request may exist without posting",
+        "Structured errors; no artificial revenue/purchases/profit; preserve inventory and cost lineage"
+      ],
+      "deferredItems": [
+        "Automatic taxable stock-transfer invoices"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "id": "ENG-P13-06",
+      "topic": "Legacy Standard/MTO quote migration",
+      "classification": "DATA_MIGRATION_REQUIRED",
+      "question": "How are legacy Standard and MTO quotations mapped into new Quotation versions without inventing financial postings?",
+      "affectedCommands": [
+        "CreateQuotation",
+        "IssueQuotation",
+        "ConvertQuotation",
+        "RecoverLegacyRetailFulfilment"
+      ],
+      "affectedEntities": [
+        "Quotation",
+        "RetailSourceRecovery",
+        "CustomerOrder"
+      ],
+      "alternatives": [
+        "A: Read-only legacy bridge + explicit import job with lineage (recommended)",
+        "B: Big-bang rewrite into biz.quotation",
+        "C: Leave unmigrated indefinitely (ops risk)"
+      ],
+      "recommendedPolicy": "A \u2014 preserve legacy rows; optional controlled import into biz with source_legacy_id; no auto journal.",
+      "integrity": "No duplicate conversion; lineage required for retail recovery (D-17).",
+      "performance": "Batch import offline.",
+      "migration": "Stage after core biz tables; mapping table legacy_quote_map.",
+      "acceptance": "Import idempotency; AT-27 lineage.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "RESOLVED_ENGINEERING_BRIDGE_ONLY",
+      "note": "Legacy bridge + optional import job; automatic migration still requires separate approval"
+    },
+    {
+      "id": "ENG-P13-07",
+      "topic": "Commission / consignment settlement",
+      "classification": "DEFERRED_FEATURE",
+      "question": "When and how are commission and consignment settlements modeled relative to ownership and revenue?",
+      "affectedCommands": [],
+      "affectedEntities": [
+        "Party",
+        "PrincipalRelationship",
+        "StockOwnershipTag"
+      ],
+      "alternatives": [
+        "Defer until product pack approved",
+        "Partial ownership tags only without settlement"
+      ],
+      "recommendedPolicy": "Custody and ownership tracking; defer financial settlement (reinforces D-02)",
+      "integrity": "Prevents inventing revenue splits.",
+      "performance": "N/A",
+      "migration": "No tables required beyond ownership tags.",
+      "acceptance": "N/A deferred.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "PRODUCT_OWNER_APPROVED_OPERATIONAL_DEFER_SETTLEMENT",
+      "approvedDate": "2026-12-09",
+      "approver": "PRODUCT_OWNER",
+      "approvedPolicy": "Custody and ownership tracking; defer financial settlement (reinforces D-02)",
+      "approvedRequirements": [
+        "Preserve principal/agency relationships and ownership/custody tags",
+        "Authorized physical custody movements",
+        "Separate third-party stock from company-owned inventory",
+        "Do not auto-recognize company inventory value/COGS from third-party custody",
+        "Do not implement commission calculation, principal settlement, or automatic consignment revenue",
+        "No commission journal templates; reject unsupported consignment commercial posting paths",
+        "Do not remove approved consignment/agency operational capabilities"
+      ],
+      "deferredItems": [
+        "Commission calculation",
+        "Principal settlement",
+        "Automatic consignment revenue recognition"
+      ],
+      "productDecisionIds": [
+        "D-02"
+      ]
+    },
+    {
+      "id": "ENG-P12-01",
+      "topic": "ErrorCode expansion vs details.reasonCode",
+      "classification": "ENGINEERING",
+      "question": "Should P1.2 logical errors become first-class ErrorCode enum values or remain reasonCode under VALIDATION_FAILED/CONFLICT?",
+      "affectedCommands": [
+        "CreateCompany",
+        "UpdateCompanySettings",
+        "InviteCompanyMember",
+        "RedeemCompanyInvite",
+        "AssignMomentRole",
+        "ConfigureApprovalPolicy",
+        "RevokeAccess",
+        "CreateMomentSetupDraft",
+        "UpdateMomentSetup",
+        "ConfigureMomentCapabilities",
+        "ActivateMoment",
+        "UpdateAuthorizedMomentSettings",
+        "CloseMoment",
+        "ArchiveMoment",
+        "ReopenMoment",
+        "CreateProduct",
+        "UpdateProduct",
+        "CreateMaterial",
+        "CreateCategory",
+        "CreateSubcategory",
+        "CreateUnitConversion",
+        "CreateCustomer",
+        "CreateBuyer",
+        "CreateSupplier",
+        "CreatePrincipal",
+        "CreateJobWorker",
+        "CreateLocation",
+        "CreateChannel",
+        "CreateMachine",
+        "CreateBomRecipe",
+        "ReviseBomRecipe",
+        "RecordSale",
+        "RecordPurchase",
+        "RecordExpense",
+        "CollectMoney",
+        "PaySomeone",
+        "RecordCustomerAdvance",
+        "AllocateAdvance",
+        "RecordOpeningReceivable",
+        "RecordOpeningPayable",
+        "RecordCredit",
+        "RecordRefund",
+        "CorrectOrReversePostedRecord",
+        "ConfigureTaxProfile",
+        "ResolveIncompleteTaxClassification",
+        "CaptureFxSnapshot",
+        "RecordClientInvoice",
+        "RecordClientCollection",
+        "CreateQuotation",
+        "IssueQuotation",
+        "ReviseAndReissueQuotation",
+        "AcceptQuotation",
+        "ConvertQuotation",
+        "CreateCustomerOrder",
+        "CreateSupplierOrder",
+        "AmendCommitment",
+        "CancelCommitment",
+        "LinkInvoiceToSourceLines",
+        "RejectRetailOrderCreation",
+        "RecordOpeningStock",
+        "ReceiveGoods",
+        "DispatchGoods",
+        "CompleteHandover",
+        "ReserveStock",
+        "ReleaseReservation",
+        "AdjustStock",
+        "RequestStockTransfer",
+        "ApproveStockRequest",
+        "InitiateTransfer",
+        "DispatchTransfer",
+        "ReceiveTransfer",
+        "ReturnGoods",
+        "CorrectPhysicalMovement",
+        "ShareCatalogueItem",
+        "SetStockOwnershipTag",
+        "FastSellCheckout",
+        "ApplySplitTender",
+        "BuildRepeatSaleDraft",
+        "RecoverLegacyRetailFulfilment",
+        "CreateProductionPlan",
+        "ApproveOrReleaseProductionPlan",
+        "StartProduction",
+        "SaveProductionProgress",
+        "RecordMaterialConsumption",
+        "ReturnUnusedMaterials",
+        "RecordProductionOutputs",
+        "RecordQcDisposition",
+        "ReleaseAcceptedOutput",
+        "PackProducts",
+        "RecordRework",
+        "CreateJobWorkOrder",
+        "RecordJobWorkCustodyMovement",
+        "RecordCompletedBillableWork",
+        "RecordJobWorkServiceInvoice",
+        "AllocateProductionCost",
+        "CorrectProductionOrCustodyRecord",
+        "ConfigureCampaignObjectives",
+        "CreateCampaignActivity",
+        "UpdateCampaignProgress",
+        "RecordCampaignIssue",
+        "UploadCreativeAssetMetadata",
+        "CreateCreativeVersion",
+        "SubmitCreativeForApproval",
+        "DecideCreativeApproval",
+        "CreateContentCalendarActivity",
+        "ConfirmPublishing",
+        "RecordCampaignSpend",
+        "RecordMediaBooking",
+        "RecordClientFunding",
+        "RecordCampaignResult",
+        "CorrectCampaignResult",
+        "ReviseCampaignPlan",
+        "CloseCampaign",
+        "ReviseTarget",
+        "ReviseBudget",
+        "SubmitApprovalRequest",
+        "ApproveRequest",
+        "RejectRequest",
+        "WithdrawApprovalRequest",
+        "PostUpdate",
+        "ReportIssue",
+        "ResolveIssue",
+        "AttachEvidence",
+        "SaveDraft",
+        "ResumeDraft",
+        "DiscardDraft",
+        "GenerateStory",
+        "SaveStorySnapshot",
+        "RegenerateStoryVersion",
+        "RequestStoryExport",
+        "CancelStoryGenerationJob"
+      ],
+      "affectedEntities": [],
+      "alternatives": [
+        "A: Keep ErrorCode small; put business codes in details.reasonCode (recommended)",
+        "B: Expand ErrorCode enum for every logical code"
+      ],
+      "recommendedPolicy": "A \u2014 aligns with existing platform/errors.ts; reasonCode registry in P1.2 error-registry.json.",
+      "integrity": "Stable client contracts via reasonCode.",
+      "performance": "N/A",
+      "migration": "None.",
+      "acceptance": "Error envelope tests.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "RESOLVED_ENGINEERING"
+    },
+    {
+      "id": "ENG-P12-02",
+      "topic": "FastSellCheckout subcommand visibility",
+      "classification": "ENGINEERING",
+      "question": "Are FastSell internal steps separate public commands or private orchestration steps?",
+      "affectedCommands": [
+        "FastSellCheckout",
+        "RecordSale",
+        "CompleteHandover",
+        "ReserveStock"
+      ],
+      "affectedEntities": [
+        "SaleInvoice",
+        "StockReservation",
+        "PendingHandoverIssue"
+      ],
+      "alternatives": [
+        "A: Single orchestration command; shared services private (recommended)",
+        "B: Expose subcommands publicly"
+      ],
+      "recommendedPolicy": "A \u2014 matches P1.2 orchestration kind; UI maps to FastSellCheckout only.",
+      "integrity": "One idempotency key for atomic checkout.",
+      "performance": "Single TX.",
+      "migration": "No extra tables.",
+      "acceptance": "AT-3,4,6,7.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "RESOLVED_ENGINEERING"
+    },
+    {
+      "id": "ENG-P12-03",
+      "topic": "Media booking / client funding extended semantics",
+      "classification": "ENGINEERING",
+      "question": "What financial postings (if any) do media booking and client funding create before full product policy exists?",
+      "affectedCommands": [
+        "RecordCampaignSpend",
+        "RecordClientInvoice",
+        "RecordClientCollection"
+      ],
+      "affectedEntities": [
+        "MediaBooking",
+        "ClientFundingReceipt",
+        "ClientInvoice",
+        "CampaignSpend"
+      ],
+      "alternatives": [
+        "A: Persist operational records only; commercial posting via shared RecordExpense/RecordClientInvoice when explicitly invoked (recommended)",
+        "B: Auto-post from booking/funding (rejected \u2014 invents policy)"
+      ],
+      "recommendedPolicy": "A \u2014 media_booking and client_funding_receipt are operational; Own Campaign blocks client invoice/collection (D-01 marketing).",
+      "integrity": "No duplicate campaign ledger.",
+      "performance": "N/A",
+      "migration": "Tables without forced journal FKs.",
+      "acceptance": "AT-20,21; funding auto-post tests absent.",
+      "productApprovalRequired": false,
+      "architectureBlocked": false,
+      "status": "RESOLVED_WITH_GATED_SEMANTICS"
+    }
+  ],
+  "phase": "P1.3A",
+  "approvedDate": "2026-12-09",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "allTenReconciled": true
+}

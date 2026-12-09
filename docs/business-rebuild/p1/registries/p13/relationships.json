@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": "1.1.0-draft",
+  "relationships": [
+    {
+      "id": "fk_company_membership__company_id",
+      "fromTable": "biz.company_membership",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_company_invite__company_id",
+      "fromTable": "biz.company_invite",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_business_moment__company_id",
+      "fromTable": "biz.business_moment",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_moment_capability__company_id_moment_id",
+      "fromTable": "biz.moment_capability",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_moment_capability__company_id",
+      "fromTable": "biz.moment_capability",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_moment_grant__company_id",
+      "fromTable": "biz.moment_grant",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_moment_grant__company_id_moment_id",
+      "fromTable": "biz.moment_grant",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_approval_threshold_rule__company_id",
+      "fromTable": "biz.approval_threshold_rule",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_party__company_id",
+      "fromTable": "biz.party",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_party_relationship__company_id",
+      "fromTable": "biz.party_relationship",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_location__company_id",
+      "fromTable": "biz.location",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_channel__company_id",
+      "fromTable": "biz.channel",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_category__company_id",
+      "fromTable": "biz.category",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_unit_of_measure__company_id",
+      "fromTable": "biz.unit_of_measure",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_unit_conversion__company_id",
+      "fromTable": "biz.unit_conversion",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_product__company_id",
+      "fromTable": "biz.product",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_tax_jurisdiction__company_id",
+      "fromTable": "biz.tax_jurisdiction",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_tax_registration__company_id",
+      "fromTable": "biz.tax_registration",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_tax_classification__company_id",
+      "fromTable": "biz.tax_classification",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_tax_snapshot__company_id",
+      "fromTable": "biz.tax_snapshot",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_fx_snapshot__company_id",
+      "fromTable": "biz.fx_snapshot",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_company_account__company_id",
+      "fromTable": "biz.company_account",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_journal_entry__company_id",
+      "fromTable": "biz.journal_entry",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_journal_line__journal_entry_id",
+      "fromTable": "biz.journal_line",
+      "fromCols": [
+        "journal_entry_id"
+      ],
+      "to": "biz.journal_entry(journal_entry_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_journal_line__company_id",
+      "fromTable": "biz.journal_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_commercial_document__company_id",
+      "fromTable": "biz.commercial_document",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_commercial_document__company_id_moment_id",
+      "fromTable": "biz.commercial_document",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_commercial_document_line__document_id",
+      "fromTable": "biz.commercial_document_line",
+      "fromCols": [
+        "document_id"
+      ],
+      "to": "biz.commercial_document(document_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_commercial_document_line__company_id",
+      "fromTable": "biz.commercial_document_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_obligation__company_id",
+      "fromTable": "biz.obligation",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_obligation__company_id_moment_id",
+      "fromTable": "biz.obligation",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_settlement__company_id",
+      "fromTable": "biz.settlement",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_settlement__company_id_moment_id",
+      "fromTable": "biz.settlement",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_settlement_allocation__company_id",
+      "fromTable": "biz.settlement_allocation",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_advance__company_id",
+      "fromTable": "biz.advance",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_advance__company_id_moment_id",
+      "fromTable": "biz.advance",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_inventory_movement__company_id",
+      "fromTable": "biz.inventory_movement",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_inventory_movement__company_id_moment_id",
+      "fromTable": "biz.inventory_movement",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_inventory_balance__company_id",
+      "fromTable": "biz.inventory_balance",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_stock_reservation__company_id",
+      "fromTable": "biz.stock_reservation",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_stock_reservation__company_id_moment_id",
+      "fromTable": "biz.stock_reservation",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_pending_handover__company_id",
+      "fromTable": "biz.pending_handover",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_pending_handover__company_id_moment_id",
+      "fromTable": "biz.pending_handover",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_cost_layer__company_id",
+      "fromTable": "biz.cost_layer",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_cost_consumption__company_id",
+      "fromTable": "biz.cost_consumption",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_quotation__company_id",
+      "fromTable": "biz.quotation",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_quotation__company_id_moment_id",
+      "fromTable": "biz.quotation",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_quotation_version__company_id",
+      "fromTable": "biz.quotation_version",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_quotation_line__company_id",
+      "fromTable": "biz.quotation_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_commercial_order__company_id",
+      "fromTable": "biz.commercial_order",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_commercial_order__company_id_moment_id",
+      "fromTable": "biz.commercial_order",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_order_line__company_id",
+      "fromTable": "biz.order_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_catalogue_share_grant__company_id",
+      "fromTable": "biz.catalogue_share_grant",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_stock_request__company_id",
+      "fromTable": "biz.stock_request",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_transfer__company_id",
+      "fromTable": "biz.transfer",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_transfer_line__company_id",
+      "fromTable": "biz.transfer_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_bom_recipe__company_id",
+      "fromTable": "biz.bom_recipe",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_bom_recipe__company_id_moment_id",
+      "fromTable": "biz.bom_recipe",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_bom_line__company_id",
+      "fromTable": "biz.bom_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_plan__company_id",
+      "fromTable": "biz.production_plan",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_plan__company_id_moment_id",
+      "fromTable": "biz.production_plan",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_production_run__company_id",
+      "fromTable": "biz.production_run",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_run__company_id_moment_id",
+      "fromTable": "biz.production_run",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_production_consumption__company_id",
+      "fromTable": "biz.production_consumption",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_output__company_id",
+      "fromTable": "biz.production_output",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_cost_allocation__company_id",
+      "fromTable": "biz.production_cost_allocation",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_job_work_order__company_id",
+      "fromTable": "biz.job_work_order",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_job_work_order__company_id_moment_id",
+      "fromTable": "biz.job_work_order",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_job_work_line__company_id",
+      "fromTable": "biz.job_work_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_campaign__company_id",
+      "fromTable": "biz.campaign",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_campaign__company_id_moment_id",
+      "fromTable": "biz.campaign",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_campaign_activity__company_id",
+      "fromTable": "biz.campaign_activity",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_creative_asset__company_id",
+      "fromTable": "biz.creative_asset",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_creative_version__company_id",
+      "fromTable": "biz.creative_version",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_media_booking__company_id",
+      "fromTable": "biz.media_booking",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_client_funding_receipt__company_id",
+      "fromTable": "biz.client_funding_receipt",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_campaign_result_observation__company_id",
+      "fromTable": "biz.campaign_result_observation",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_metric_definition__company_id",
+      "fromTable": "biz.metric_definition",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_plan_target__company_id",
+      "fromTable": "biz.plan_target",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_plan_target__company_id_moment_id",
+      "fromTable": "biz.plan_target",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_budget__company_id",
+      "fromTable": "biz.budget",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_budget__company_id_moment_id",
+      "fromTable": "biz.budget",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_approval_request__company_id",
+      "fromTable": "biz.approval_request",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_draft__company_id",
+      "fromTable": "biz.draft",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_activity_update__company_id",
+      "fromTable": "biz.activity_update",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_activity_update__company_id_moment_id",
+      "fromTable": "biz.activity_update",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_evidence_attachment__company_id",
+      "fromTable": "biz.evidence_attachment",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_story_generation_job__company_id",
+      "fromTable": "biz.story_generation_job",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_story_generation_job__company_id_moment_id",
+      "fromTable": "biz.story_generation_job",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_story_snapshot__company_id",
+      "fromTable": "biz.story_snapshot",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_story_snapshot__company_id_moment_id",
+      "fromTable": "biz.story_snapshot",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_legacy_source_map__company_id",
+      "fromTable": "biz.legacy_source_map",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_command_idempotency_extension__company_id",
+      "fromTable": "biz.command_idempotency_extension",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_projection_watermark__company_id",
+      "fromTable": "biz.projection_watermark",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_cost_allocation_template__company_id",
+      "fromTable": "biz.cost_allocation_template",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_cost_allocation_template__company_id_moment_id",
+      "fromTable": "biz.cost_allocation_template",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    },
+    {
+      "id": "fk_cost_allocation_template_line__template_id",
+      "fromTable": "biz.cost_allocation_template_line",
+      "fromCols": [
+        "template_id"
+      ],
+      "to": "biz.cost_allocation_template(template_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_cost_allocation_template_line__company_id",
+      "fromTable": "biz.cost_allocation_template_line",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_allocation_override__company_id",
+      "fromTable": "biz.production_allocation_override",
+      "fromCols": [
+        "company_id"
+      ],
+      "to": "biz.company(company_id)",
+      "onDelete": "RESTRICT",
+      "note": ""
+    },
+    {
+      "id": "fk_production_allocation_override__company_id_moment_id",
+      "fromTable": "biz.production_allocation_override",
+      "fromCols": [
+        "company_id",
+        "moment_id"
+      ],
+      "to": "biz.business_moment(company_id, moment_id)",
+      "onDelete": "RESTRICT",
+      "note": "composite tenant FK"
+    }
+  ]
+}

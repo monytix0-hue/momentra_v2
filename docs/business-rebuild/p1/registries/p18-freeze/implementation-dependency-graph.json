@@ -1,0 +1,496 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "cycles": [],
+  "dependencyGraphChecksumInput": "registries/p17af/work-package-reconciliation.json edges+packages",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "edgeCount": 95,
+  "edges": [
+    {
+      "from": "WP-P2.1",
+      "to": "WP-P2.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.2",
+      "to": "WP-P2.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.3",
+      "to": "WP-P2.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.4",
+      "to": "WP-P2.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.5",
+      "to": "WP-P2.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.6",
+      "to": "WP-P2.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.7",
+      "to": "WP-P2.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.8",
+      "to": "WP-P2.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.9",
+      "to": "WP-P2.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P4.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P5-TRADING",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P5-TRADING",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P6-RETAIL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P6-RETAIL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P7-MFG",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P7-MFG",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P8-CAMPAIGN",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P8-CAMPAIGN",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P10-NOTIFY",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P10-NOTIFY",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.7",
+      "to": "WP-OFF-01",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-01",
+      "to": "WP-OFF-02",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-02",
+      "to": "WP-OFF-03",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-03",
+      "to": "WP-OFF-04",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-04",
+      "to": "WP-OFF-05",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-05",
+      "to": "WP-OFF-06",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-06",
+      "to": "WP-OFF-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-OFF-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-OFF-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-07",
+      "to": "WP-OFF-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-OFF-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-OFF-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-08",
+      "to": "WP-OFF-09",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-09",
+      "to": "WP-OFF-10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.8",
+      "to": "WP-EG-01",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-01",
+      "to": "WP-EG-02",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-02",
+      "to": "WP-EG-03",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-03",
+      "to": "WP-EG-04",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-04",
+      "to": "WP-EG-05",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-05",
+      "to": "WP-EG-06",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-06",
+      "to": "WP-EG-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-07",
+      "to": "WP-EG-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-08",
+      "to": "WP-EG-09",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-09",
+      "to": "WP-EG-10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-STORAGE-SPIKE",
+      "to": "WP-OFF-02",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-STORAGE-SPIKE",
+      "to": "WP-OFF-03",
+      "type": "depends_on"
+    }
+  ],
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

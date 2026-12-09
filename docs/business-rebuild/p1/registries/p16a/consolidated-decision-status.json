@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "summary": {
+    "p15aEngineeringDecisions": 8,
+    "approvedSecurityDecisions": 5,
+    "emergencyFailClosedSubDecisions": 8,
+    "totalRows": 21
+  },
+  "decisions": [
+    {
+      "id": "ENG-P14-01",
+      "classification": "ENGINEERING",
+      "status": "APPROVED_ACTIVE",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "ENG-P14-02",
+      "classification": "ENGINEERING_UX",
+      "status": "APPROVED_ACTIVE",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "REL-STAT-01",
+      "classification": "STATUTORY_RELEASE_GATE",
+      "status": "POLICY_APPROVED \u2014 STATUTORY_RELEASE_GATE_OPEN",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "ENG-P14-03",
+      "classification": "ENGINEERING",
+      "status": "APPROVED \u2014 IMPLEMENTATION PENDING",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "ENG-P14-04",
+      "classification": "ENGINEERING",
+      "status": "APPROVED \u2014 IMPLEMENTATION PENDING \u2014 PRODUCTION HOLD RETAINED",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "ENG-P15-01",
+      "classification": "ENGINEERING_ALIAS",
+      "status": "CONSOLIDATED_ALIAS \u2014 LOCKED",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "ENG-P15-02",
+      "classification": "ENGINEERING_ALIAS",
+      "status": "CONSOLIDATED_ALIAS \u2014 LOCKED",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "ENG-P15-03",
+      "classification": "ENGINEERING_INVARIANT",
+      "status": "EXISTING_INVARIANT_REAFFIRMED \u2014 LOCKED",
+      "lockedByPhase": "P1.5A"
+    },
+    {
+      "id": "SEC-P16-01",
+      "classification": "SECURITY",
+      "status": "APPROVED_ACTIVE",
+      "lockedByPhase": "P1.6A",
+      "approvedDisposition": "B \u2014 same-company canonical Owner/Admin restricted-Moment access-gate bypass with audit; does not bypass action/financial/approval/stock/tax/FX/cross-company controls."
+    },
+    {
+      "id": "SEC-P16-02",
+      "classification": "SECURITY",
+      "status": "APPROVED_ACTIVE",
+      "lockedByPhase": "P1.6A",
+      "approvedDisposition": "A \u2014 Finance OPERATIONAL visibility; scoped AR/AP + authorized posting; no PERM-FIN-PROFIT-READ in default role-permission-map."
+    },
+    {
+      "id": "SEC-P16-03",
+      "classification": "SECURITY",
+      "status": "APPROVED_IMPLEMENTATION_PENDING",
+      "lockedByPhase": "P1.6A",
+      "approvedDisposition": "Application-layer authorization first with database tenant integrity; PostgreSQL RLS deferred \u2014 not claimed present at initial release."
+    },
+    {
+      "id": "SEC-P16-04",
+      "classification": "SECURITY",
+      "status": "APPROVED_IMPLEMENTATION_PENDING",
+      "lockedByPhase": "P1.6A",
+      "approvedDisposition": "B \u2014 separate emergency grant; platform admin \u2260 company financial; read-only default when ACTIVE within approved scope; unresolved sub-policies fail-closed (SEC-P16A-EG-*)."
+    },
+    {
+      "id": "SEC-P16-05",
+      "classification": "SECURITY",
+      "status": "APPROVED_ACTIVE",
+      "lockedByPhase": "P1.6A",
+      "approvedDisposition": "Mandatory independent approver for all approval-required operations; no Owner/Admin/single-owner/break-glass self-approval; same user different sessions cannot satisfy independence."
+    },
+    {
+      "id": "SEC-P16A-EG-CONSENT",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-DURATION",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-FINCLASS",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-WRITE",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-EXPORT",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-NOTIFY",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-REVIEW",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    },
+    {
+      "id": "SEC-P16A-EG-RETENTION",
+      "classification": "EMERGENCY_SUB_POLICY",
+      "status": "NEW_DECISION_REQUIRED",
+      "productApprovalRequired": true
+    }
+  ]
+}

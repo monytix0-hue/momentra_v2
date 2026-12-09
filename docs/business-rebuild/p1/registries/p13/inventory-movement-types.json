@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "movementTypes": [
+    {
+      "code": "OPENING",
+      "sign": "+",
+      "commands": [
+        "RecordOpeningStock"
+      ]
+    },
+    {
+      "code": "PURCHASE_RECEIPT",
+      "sign": "+",
+      "commands": [
+        "ReceiveGoods",
+        "RecordPurchase"
+      ]
+    },
+    {
+      "code": "SALE_ISSUE",
+      "sign": "-",
+      "commands": [
+        "DispatchGoods",
+        "CompleteHandover",
+        "FastSellCheckout"
+      ]
+    },
+    {
+      "code": "PRODUCTION_CONSUME",
+      "sign": "-",
+      "commands": [
+        "RecordMaterialConsumption"
+      ]
+    },
+    {
+      "code": "PRODUCTION_OUTPUT",
+      "sign": "+",
+      "commands": [
+        "RecordProductionOutputs",
+        "ReleaseAcceptedOutput"
+      ]
+    },
+    {
+      "code": "PACK_CONVERSION_OUT",
+      "sign": "-",
+      "commands": [
+        "PackProducts"
+      ]
+    },
+    {
+      "code": "PACK_CONVERSION_IN",
+      "sign": "+",
+      "commands": [
+        "PackProducts"
+      ]
+    },
+    {
+      "code": "REWORK",
+      "sign": "\u00b1",
+      "commands": [
+        "RecordRework"
+      ]
+    },
+    {
+      "code": "RETURN_IN",
+      "sign": "+",
+      "commands": [
+        "ReturnGoods"
+      ]
+    },
+    {
+      "code": "RETURN_OUT",
+      "sign": "-",
+      "commands": [
+        "ReturnGoods"
+      ]
+    },
+    {
+      "code": "ADJUSTMENT",
+      "sign": "\u00b1",
+      "commands": [
+        "AdjustStock"
+      ]
+    },
+    {
+      "code": "TRANSFER_OUT",
+      "sign": "-",
+      "commands": [
+        "DispatchTransfer"
+      ]
+    },
+    {
+      "code": "TRANSFER_IN",
+      "sign": "+",
+      "commands": [
+        "ReceiveTransfer"
+      ]
+    },
+    {
+      "code": "IN_TRANSIT",
+      "sign": "\u00b1",
+      "commands": [
+        "DispatchTransfer",
+        "ReceiveTransfer"
+      ]
+    },
+    {
+      "code": "CUSTODY_DISPATCH",
+      "sign": "custodian\u00b1",
+      "commands": [
+        "RecordCustodyDispatch"
+      ]
+    },
+    {
+      "code": "CUSTODY_RECEIPT",
+      "sign": "custodian\u00b1",
+      "commands": [
+        "RecordCustodyReceipt"
+      ]
+    },
+    {
+      "code": "CORRECTION",
+      "sign": "\u00b1",
+      "commands": [
+        "CorrectPhysicalMovement"
+      ]
+    },
+    {
+      "code": "UNUSED_RETURN",
+      "sign": "+",
+      "commands": [
+        "ReturnUnusedMaterials"
+      ]
+    }
+  ]
+}

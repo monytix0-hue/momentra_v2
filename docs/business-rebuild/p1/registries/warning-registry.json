@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "p1.2-draft",
+  "warnings": [
+    {
+      "code": "MATERIAL_SHORTAGE",
+      "blocking": false,
+      "description": "Production plan exceeds available materials where known"
+    },
+    {
+      "code": "TAX_INCOMPLETE",
+      "blocking": false,
+      "description": "Tax NOT_RECORDED or incomplete classification (D-01)"
+    },
+    {
+      "code": "COST_INCOMPLETE",
+      "blocking": false,
+      "description": "Production cost/margin incomplete; suppress unsupported profit",
+      "engineeringDecisionIds": [
+        "ENG-P15-03",
+        "ENG-P13-01"
+      ]
+    },
+    {
+      "code": "MISSING_OPTIONAL_ATTRIBUTION",
+      "blocking": false,
+      "description": "Campaign result missing optional attribution fields"
+    },
+    {
+      "code": "CAPACITY_INFO_UNAVAILABLE",
+      "blocking": false,
+      "description": "Do not invent capacity evidence (D-24)"
+    },
+    {
+      "code": "UNKNOWN_COST_ACK_REQUIRED",
+      "blocking": true,
+      "description": "UNKNOWN_COST physical/inventory commit requires explicit unknownCostAck; cannot bypass with ignoreWarnings",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "pairedWarning": "COST_INCOMPLETE"
+    }
+  ],
+  "counts": {
+    "total": 6
+  },
+  "phase": "P1.5A"
+}

@@ -1,0 +1,500 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "surfaceId": "REQ-TD-PULSE-FINANCE",
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-ATTN",
+      "widgetId": "W-REQ-TD-PULSE-ATTN",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-PAY",
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-TARGET",
+      "widgetId": "W-REQ-TD-PULSE-TARGET",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-DIST",
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-ACT",
+      "widgetId": "W-REQ-TD-PULSE-ACT",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-GST",
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-ORDERS",
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-STOCK",
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE",
+      "widgetId": "W-REQ-TD-LIFE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM",
+      "widgetId": "W-REQ-TD-MEM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-QA-HUB",
+      "widgetId": "W-REQ-TD-QA-HUB",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-CM-HUB",
+      "widgetId": "W-REQ-TD-CM-HUB",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-WIM",
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM",
+      "widgetId": "W-REQ-MFG-MOM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-LIFE",
+      "widgetId": "W-REQ-MFG-LIFE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MEM",
+      "widgetId": "W-REQ-MFG-MEM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-RTL-PULSE",
+      "widgetId": "W-REQ-RTL-PULSE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-RTL-MEM",
+      "widgetId": "W-REQ-RTL-MEM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-RTL-MOM",
+      "widgetId": "W-REQ-RTL-MOM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-RTL-LIFE",
+      "widgetId": "W-REQ-RTL-LIFE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-PULSE",
+      "widgetId": "W-REQ-MKT-PULSE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-MOM",
+      "widgetId": "W-REQ-MKT-MOM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-LIFE",
+      "widgetId": "W-REQ-MKT-LIFE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-MEM",
+      "widgetId": "W-REQ-MKT-MEM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-LOADING",
+      "widgetId": "W-REQ-SHARED-STATE-LOADING",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-EMPTY",
+      "widgetId": "W-REQ-SHARED-STATE-EMPTY",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-ERROR",
+      "widgetId": "W-REQ-SHARED-STATE-ERROR",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-RESTRICTED",
+      "widgetId": "W-REQ-SHARED-STATE-RESTRICTED",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-OFFLINE",
+      "widgetId": "W-REQ-SHARED-STATE-OFFLINE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "widgetId": "W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M01",
+      "widgetId": "W-REQ-TD-MOM-AN-M01",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M04",
+      "widgetId": "W-REQ-TD-MOM-AN-M04",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M02",
+      "widgetId": "W-REQ-TD-MOM-AN-M02",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M03",
+      "widgetId": "W-REQ-TD-MOM-AN-M03",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-DEALER",
+      "widgetId": "W-REQ-TD-MOM-DEALER",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-WH",
+      "widgetId": "W-REQ-TD-MOM-WH",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-1",
+      "widgetId": "W-REQ-TD-LIFE-1",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-2",
+      "widgetId": "W-REQ-TD-LIFE-2",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-3",
+      "widgetId": "W-REQ-TD-LIFE-3",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-4",
+      "widgetId": "W-REQ-TD-LIFE-4",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-5",
+      "widgetId": "W-REQ-TD-LIFE-5",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-6",
+      "widgetId": "W-REQ-TD-LIFE-6",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-1",
+      "widgetId": "W-REQ-TD-MEM-1",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-2",
+      "widgetId": "W-REQ-TD-MEM-2",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-3",
+      "widgetId": "W-REQ-TD-MEM-3",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-4",
+      "widgetId": "W-REQ-TD-MEM-4",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-5",
+      "widgetId": "W-REQ-TD-MEM-5",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-6",
+      "widgetId": "W-REQ-TD-MEM-6",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-7",
+      "widgetId": "W-REQ-TD-MEM-7",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-8",
+      "widgetId": "W-REQ-TD-MEM-8",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-9",
+      "widgetId": "W-REQ-TD-MEM-9",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-10",
+      "widgetId": "W-REQ-TD-MEM-10",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-11",
+      "widgetId": "W-REQ-TD-MEM-11",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-12",
+      "widgetId": "W-REQ-TD-MEM-12",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-CM-HIST",
+      "widgetId": "W-REQ-TD-CM-HIST",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-TD-CM-STOCK",
+      "widgetId": "W-REQ-TD-CM-STOCK",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-ATTN",
+      "widgetId": "W-REQ-MFG-PULSE-ATTN",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-QUAL",
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-ORD",
+      "widgetId": "W-REQ-MFG-PULSE-ORD",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-MAT",
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-SALES",
+      "widgetId": "W-REQ-MFG-PULSE-SALES",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-COST",
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-COLLECT",
+      "widgetId": "W-REQ-MFG-PULSE-COLLECT",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-PAY",
+      "widgetId": "W-REQ-MFG-PULSE-PAY",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-STOCK",
+      "widgetId": "W-REQ-MFG-PULSE-STOCK",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-RHYTHM",
+      "widgetId": "W-REQ-MFG-PULSE-RHYTHM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-ACT",
+      "widgetId": "W-REQ-MFG-PULSE-ACT",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-GST",
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-PLANS",
+      "widgetId": "W-REQ-MFG-MOM-PLANS",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-CO",
+      "widgetId": "W-REQ-MFG-MOM-CO",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-PO",
+      "widgetId": "W-REQ-MFG-MOM-PO",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-PEOPLE",
+      "widgetId": "W-REQ-MFG-MOM-PEOPLE",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-MONEY",
+      "widgetId": "W-REQ-MFG-MOM-MONEY",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-RTL-CM",
+      "widgetId": "W-REQ-RTL-CM",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P01",
+      "widgetId": "W-REQ-MKT-AN-P01",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P02",
+      "widgetId": "W-REQ-MKT-AN-P02",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P03",
+      "widgetId": "W-REQ-MKT-AN-P03",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P04",
+      "widgetId": "W-REQ-MKT-AN-P04",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P05",
+      "widgetId": "W-REQ-MKT-AN-P05",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M01",
+      "widgetId": "W-REQ-MKT-AN-M01",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M02",
+      "widgetId": "W-REQ-MKT-AN-M02",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M03",
+      "widgetId": "W-REQ-MKT-AN-M03",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M04",
+      "widgetId": "W-REQ-MKT-AN-M04",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L01",
+      "widgetId": "W-REQ-MKT-AN-L01",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L02",
+      "widgetId": "W-REQ-MKT-AN-L02",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L03",
+      "widgetId": "W-REQ-MKT-AN-L03",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L04",
+      "widgetId": "W-REQ-MKT-AN-L04",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME01",
+      "widgetId": "W-REQ-MKT-AN-ME01",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME02",
+      "widgetId": "W-REQ-MKT-AN-ME02",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME03",
+      "widgetId": "W-REQ-MKT-AN-ME03",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME04",
+      "widgetId": "W-REQ-MKT-AN-ME04",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-SETTINGS",
+      "widgetId": "W-REQ-SHARED-SETTINGS",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-DRAFTS",
+      "widgetId": "W-REQ-SHARED-DRAFTS",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-EXPORT",
+      "widgetId": "W-REQ-SHARED-EXPORT",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-APPROVAL-SHEET",
+      "widgetId": "W-REQ-SHARED-APPROVAL-SHEET",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-SHARED-SOURCE-DRILL",
+      "widgetId": "W-REQ-SHARED-SOURCE-DRILL",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-P11A-D04-PENDING",
+      "widgetId": "W-REQ-P11A-D04-PENDING",
+      "classification": "read_only"
+    },
+    {
+      "surfaceId": "REQ-P11A-D15-METRICS",
+      "widgetId": "W-REQ-P11A-D15-METRICS",
+      "classification": "read_only"
+    }
+  ]
+}

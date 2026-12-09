@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "milestones": [
+    {
+      "milestoneId": "MIL-TARGET-HIT",
+      "eligibility": "target_progress>=100%",
+      "dedupe": "targetId+period"
+    },
+    {
+      "milestoneId": "MIL-PROD-COMPLETE",
+      "eligibility": "batch_completed",
+      "dedupe": "batchId"
+    },
+    {
+      "milestoneId": "MIL-CAMP-CLOSED",
+      "eligibility": "campaign_closed",
+      "dedupe": "campaignId"
+    }
+  ]
+}

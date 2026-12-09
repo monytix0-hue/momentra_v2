@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "levels": [
+    {
+      "level": "static_architecture",
+      "scope": "registry integrity, OpenAPI draft, generators",
+      "executed": "static_only"
+    },
+    {
+      "level": "unit",
+      "scope": "validation, monetary, FIFO, ownership, authz evaluation",
+      "executed": 0
+    },
+    {
+      "level": "database_integration",
+      "scope": "constraints, tenant, journal, stock, idempotency",
+      "executed": 0
+    },
+    {
+      "level": "api_integration",
+      "scope": "/v1/biz request/response/authz/idempotency",
+      "executed": 0
+    },
+    {
+      "level": "worker_integration",
+      "scope": "outbox, routing, dedupe, quarantine",
+      "executed": 0
+    },
+    {
+      "level": "e2e",
+      "scope": "industry journeys + company switching",
+      "executed": 0
+    },
+    {
+      "level": "client_contract",
+      "scope": "Android/iOS/Web parity",
+      "executed": 0
+    },
+    {
+      "level": "security",
+      "scope": "cross-company, escalation, EG, finance redaction",
+      "executed": 0
+    },
+    {
+      "level": "regression",
+      "scope": "Personal/Group/shared auth/outbox/legacy 501",
+      "executed": 0
+    }
+  ]
+}

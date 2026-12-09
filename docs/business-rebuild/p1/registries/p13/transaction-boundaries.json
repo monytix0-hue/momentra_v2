@@ -1,0 +1,2735 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "boundaries": [
+    {
+      "commandId": "CreateCompany",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RevokeAccess",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ActivateMoment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CloseMoment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReopenMoment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateProduct",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "UpdateProduct",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateMaterial",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateCategory",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateCustomer",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateBuyer",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateSupplier",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateLocation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateChannel",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateMachine",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordSale",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordPurchase",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordExpense",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CollectMoney",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "PaySomeone",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordCredit",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordRefund",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateQuotation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "IssueQuotation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AcceptQuotation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AmendCommitment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CancelCommitment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "DispatchGoods",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CompleteHandover",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReserveStock",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AdjustStock",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReturnGoods",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "StartProduction",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "PackProducts",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordRework",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CloseCampaign",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReviseTarget",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReviseBudget",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ApproveRequest",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RejectRequest",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "PostUpdate",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ReportIssue",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ResolveIssue",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "AttachEvidence",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "SaveDraft",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "ResumeDraft",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "DiscardDraft",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "GenerateStory",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "isolation": "READ COMMITTED",
+      "boundary": "single withTransaction/runCommand",
+      "includes": [
+        "domain writes",
+        "balance updates",
+        "idempotency complete",
+        "domain_event",
+        "outbox",
+        "audit"
+      ],
+      "lockOrder": [
+        "1 company/moment row",
+        "2 inventory_balance / obligation (id ascending)",
+        "3 cost_layer (received_at, id)",
+        "4 journal insert",
+        "5 outbox/audit"
+      ],
+      "redisAuthoritative": false
+    }
+  ]
+}

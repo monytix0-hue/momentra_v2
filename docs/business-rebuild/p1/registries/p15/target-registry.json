@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "targets": [
+    {
+      "targetId": "TGT-FIN-SALES",
+      "metricId": "FIN-TARGET-PROGRESS",
+      "targetKind": "financial",
+      "direction": "higher_better",
+      "overachievementAllowed": true
+    },
+    {
+      "targetId": "TGT-MFG-OUTPUT",
+      "metricId": "MFG-PROD-TARGET",
+      "targetKind": "production",
+      "direction": "higher_better"
+    },
+    {
+      "targetId": "TGT-MKT-RESULT",
+      "metricId": "MKT-TARGET-PROGRESS",
+      "targetKind": "campaign_result",
+      "direction": "higher_better"
+    },
+    {
+      "targetId": "TGT-MKT-BUDGET",
+      "metricId": "MKT-BUDGET-UTIL",
+      "targetKind": "expense_budget",
+      "direction": "lower_better_for_spend"
+    },
+    {
+      "targetId": "TGT-ORD-FULFIL",
+      "metricId": "ORD-COMPLETION",
+      "targetKind": "fulfilment",
+      "direction": "higher_better"
+    }
+  ]
+}

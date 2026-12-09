@@ -1,0 +1,854 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "evidenceRegistry": "registries/p17a-closure/canonical-invariant-registry.json",
+  "finalCount": 64,
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "invariants": [
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Balanced journals per posting template"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Atomic financial posting"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Exact monetary allocation conservation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-004",
+      "status": "DESIGN_LOCKED",
+      "title": "Deterministic largest-remainder allocation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-005",
+      "status": "DESIGN_LOCKED",
+      "title": "Obligation allocation limits"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-006",
+      "status": "DESIGN_LOCKED",
+      "title": "Immutable tax snapshots"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-007",
+      "status": "DESIGN_LOCKED",
+      "title": "Immutable FX snapshots"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-008",
+      "status": "DESIGN_LOCKED",
+      "title": "Unsupported FX settlement rejection"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-009",
+      "status": "DESIGN_LOCKED",
+      "title": "No fabricated profit"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-010",
+      "status": "DESIGN_LOCKED",
+      "title": "Unknown-cost acknowledgement binding"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-011",
+      "status": "DESIGN_LOCKED",
+      "title": "Incomplete valuation handling"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-012",
+      "status": "DESIGN_LOCKED",
+      "title": "No duplicate revenue posting"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "fin",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-FIN-013",
+      "status": "DESIGN_LOCKED",
+      "title": "No artificial transfer revenue"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-001",
+      "status": "DESIGN_LOCKED",
+      "title": "No negative available stock without correction path"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Physical stock conservation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Owned stock conservation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-004",
+      "status": "DESIGN_LOCKED",
+      "title": "Custody separation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-005",
+      "status": "DESIGN_LOCKED",
+      "title": "Explicit ownership tags"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-006",
+      "status": "DESIGN_LOCKED",
+      "title": "FIFO lineage preservation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-007",
+      "status": "DESIGN_LOCKED",
+      "title": "Reservation integrity"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-008",
+      "status": "DESIGN_LOCKED",
+      "title": "Transfer conservation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-009",
+      "status": "DESIGN_LOCKED",
+      "title": "QC disposition restrictions"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-010",
+      "status": "DESIGN_LOCKED",
+      "title": "Multi-output cost allocation integrity"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "inv",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-INV-011",
+      "status": "DESIGN_LOCKED",
+      "title": "No quantity inference from amount-only lines"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Tenant isolation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Same-company authorization"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Restricted-Moment access enforcement"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-004",
+      "status": "DESIGN_LOCKED",
+      "title": "Owner/Admin bypass audit"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-005",
+      "status": "DESIGN_LOCKED",
+      "title": "Finance field redaction"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-006",
+      "status": "DESIGN_LOCKED",
+      "title": "Independent approval separation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-007",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency consent enforcement"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-008",
+      "status": "DESIGN_LOCKED",
+      "title": "Independent platform authorization"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-009",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency read-only enforcement"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-010",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency grant expiry"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-011",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency export allowlist enforcement"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-012",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency financial redaction"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-013",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency Owner notification"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-014",
+      "status": "DESIGN_LOCKED",
+      "title": "Independent emergency review"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-SEC-015",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency audit retention"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Idempotency keys honored"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Optimistic concurrency on mutable entities"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Transactional atomicity via runCommand"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-004",
+      "status": "DESIGN_LOCKED",
+      "title": "Event/outbox consistency"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-005",
+      "status": "DESIGN_LOCKED",
+      "title": "Safe retry without duplicate posting"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-006",
+      "status": "DESIGN_LOCKED",
+      "title": "Safe correction commands only"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-007",
+      "status": "DESIGN_LOCKED",
+      "title": "Dependency integrity in offline graph"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-TXN-008",
+      "status": "DESIGN_LOCKED",
+      "title": "No silent duplicate commercial records"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Retail order creation prohibition"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Own Campaign client billing prohibition"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Independent order and fulfilment progress"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-004",
+      "status": "DESIGN_LOCKED",
+      "title": "Marketing attribution separation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-005",
+      "status": "DESIGN_LOCKED",
+      "title": "Capability enforcement per Moment"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-006",
+      "status": "DESIGN_LOCKED",
+      "title": "Manufacturing ownership integrity"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "prd",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-PRD-007",
+      "status": "DESIGN_LOCKED",
+      "title": "Consignment financial settlement deferral"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "ops",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-OPS-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Projection freshness labeling"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "ops",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-OPS-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Offline provisional vs committed separation"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "ops",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-OPS-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Queue state never masquerades as committed"
+    },
+    {
+      "acceptanceRefs": [
+        "OFF-ATC-005"
+      ],
+      "domain": "ops",
+      "enforcementRefs": [
+        "offline-conflict-registry.json",
+        "registries/p16/authorization-policy-registry.json"
+      ],
+      "invariantId": "INV-OPS-004",
+      "status": "DESIGN_LOCKED",
+      "title": "Cross-company queue partition isolation"
+    },
+    {
+      "acceptanceRefs": [
+        "AN-ATC-001"
+      ],
+      "domain": "ops",
+      "enforcementRefs": [
+        "registries/p17af/offline-authorization-evidence-schema.json"
+      ],
+      "introducedIn": "P1.7AF",
+      "invariantId": "INV-OFF-AUTHZ-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Bounded offline authorization per class TTL; shortest class wins"
+    },
+    {
+      "acceptanceRefs": [
+        "AN-ATC-001"
+      ],
+      "domain": "ops",
+      "enforcementRefs": [
+        "registries/p17af/offline-authorization-evidence-schema.json"
+      ],
+      "introducedIn": "P1.7AF",
+      "invariantId": "INV-OFF-AUTHZ-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Server expiresAt authoritative; no client clock extension"
+    },
+    {
+      "acceptanceRefs": [
+        "AN-ATC-001"
+      ],
+      "domain": "txn",
+      "enforcementRefs": [
+        "registries/p17af/offline-authorization-evidence-schema.json"
+      ],
+      "introducedIn": "P1.7AF",
+      "invariantId": "INV-OFF-AUTHZ-003",
+      "status": "DESIGN_LOCKED",
+      "title": "Reauthorization before commit when offline evidence stale"
+    },
+    {
+      "acceptanceRefs": [
+        "AN-ATC-001"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "registries/p17af/offline-authorization-evidence-schema.json"
+      ],
+      "introducedIn": "P1.7AF",
+      "invariantId": "INV-EG-NOTIFY-001",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency activation atomic with durable owner notify obligation persist"
+    },
+    {
+      "acceptanceRefs": [
+        "AN-ATC-001"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "registries/p17af/offline-authorization-evidence-schema.json"
+      ],
+      "introducedIn": "P1.7AF",
+      "invariantId": "INV-EG-NOTIFY-002",
+      "status": "DESIGN_LOCKED",
+      "title": "Emergency termination never delayed for notify delivery"
+    },
+    {
+      "acceptanceRefs": [
+        "AN-ATC-001"
+      ],
+      "domain": "sec",
+      "enforcementRefs": [
+        "registries/p17af/offline-authorization-evidence-schema.json"
+      ],
+      "introducedIn": "P1.7AF",
+      "invariantId": "INV-EG-EXPORT-001",
+      "status": "DESIGN_LOCKED",
+      "title": "No emergency export without explicit authorized dataset allowlist entry"
+    }
+  ],
+  "phase": "P1.8",
+  "priorCount": 58,
+  "priorPhase": "P1.7AF",
+  "reconciliationRef": "registries/p17af/invariant-reconciliation.json",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

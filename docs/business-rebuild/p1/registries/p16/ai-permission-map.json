@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "insightId": "AI-PERF-EXPLAIN",
+      "requiredPermissionIds": [
+        "PERM-AI-INSIGHT",
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "insightId": "AI-TARGET-EXPLAIN",
+      "requiredPermissionIds": [
+        "PERM-AI-INSIGHT",
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "insightId": "AI-ATTN-SUMMARY",
+      "requiredPermissionIds": [
+        "PERM-AI-INSIGHT",
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "insightId": "AI-STORY",
+      "requiredPermissionIds": [
+        "PERM-AI-INSIGHT",
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "insightId": "AI-CAMP-EXPLAIN",
+      "requiredPermissionIds": [
+        "PERM-AI-INSIGHT",
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ]
+    }
+  ]
+}

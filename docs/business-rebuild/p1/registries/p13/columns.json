@@ -1,0 +1,7881 @@
+{
+  "schemaVersion": "1.1.0-draft",
+  "phase": "P1.3A",
+  "columns": [
+    {
+      "table": "biz.company",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "base_currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": "'INR'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "settings_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "bounded non-monetary config",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company",
+      "name": "inventory_valuation_method",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'PERPETUAL_FIFO'",
+      "note": "ENG-P13-01 locked",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "table": "biz.company",
+      "name": "cost_period_closed_on",
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "note": "Phase 1 backdate restriction boundary",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "membership_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "user_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "core.user_profile",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "role_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_membership",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "invite_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "role_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "expires_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'OPEN'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_invite",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "may align with core.moment",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "moment_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "lifecycle_status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'DRAFT'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "activated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.business_moment",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "moment_capability_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "capability_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "enabled",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "default": "TRUE",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "config_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_capability",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "grant_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "user_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "permission_set",
+      "type": "TEXT[]",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "location_ids",
+      "type": "UUID[]",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.moment_grant",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "rule_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "action_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "threshold_amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "requires_approval",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "default": "FALSE",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "effective_from",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "effective_to",
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "party_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "tax_ids_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "relationship_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "from_party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "to_party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "relationship_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.party_relationship",
+      "name": "is_agency_or_consignment",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "default": "FALSE",
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-07"
+    },
+    {
+      "table": "biz.location",
+      "name": "location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "location_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "tax_registration_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.location",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "channel_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.channel",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "category_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "parent_category_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.category",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "null = system",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "decimal_scale",
+      "type": "INT",
+      "nullable": false,
+      "default": "6",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "conversion_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "from_uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "to_uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "factor",
+      "type": "NUMERIC(18,8)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "effective_from",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "effective_to",
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.unit_conversion",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "sku_code",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "product_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "category_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "base_uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "tax_classification_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "attributes_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.product",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "jurisdiction_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "adapter_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "e.g. IN_GST",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "config_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "tax_registration_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "jurisdiction_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "registration_number",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_registration",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "tax_classification_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "jurisdiction_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "e.g. HSN",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "components_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "CGST/SGST/IGST rates structure",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "effective_from",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "effective_to",
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_classification",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "tax_snapshot_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "source_document_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "source_document_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "completeness_status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "treatment",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "INCLUSIVE|EXCLUSIVE|UNKNOWN",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "jurisdiction_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "components_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "captured_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "fx_snapshot_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "from_currency",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "to_currency",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "rate",
+      "type": "NUMERIC(18,8)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "rate_direction",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "effective_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "source",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "MANUAL|SYSTEM",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "captured_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.system_account",
+      "name": "account_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.system_account",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.system_account",
+      "name": "account_class",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.system_account",
+      "name": "normal_balance",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "company_account_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "account_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "enabled",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "default": "TRUE",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.company_account",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "journal_entry_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "business_effective_on",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "base_currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "source_command_id",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "source_document_type",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "source_document_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "fx_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'POSTED'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "reversal_of_journal_entry_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "memo",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_entry",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "journal_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "journal_entry_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "account_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "debit_base",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "credit_base",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "txn_currency_code",
+      "type": "CHAR(3)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "debit_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "credit_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.journal_line",
+      "name": "line_memo",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "document_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "document_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "business_effective_on",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "txn_currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "fx_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "tax_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "gross_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "net_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "tax_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "gross_base",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "entry_mode",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "AMOUNT_ONLY|ITEMIZED",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "journal_entry_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "source_order_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "reversal_of_document_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "correction_reason",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "document_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "line_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "description",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "unit_price_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "line_gross_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "tax_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "source_order_line_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "name": "source_quotation_line_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "obligation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "obligation_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "source_document_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "original_amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "outstanding_amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'OPEN'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "due_on",
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.obligation",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "settlement_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "settlement_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "business_effective_on",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "fx_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "journal_entry_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "tender_json",
+      "type": "JSONB",
+      "nullable": true,
+      "default": null,
+      "note": "split tender details",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'POSTED'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement",
+      "name": "invoice_fx_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-03"
+    },
+    {
+      "table": "biz.settlement",
+      "name": "settlement_fx_snapshot_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-03"
+    },
+    {
+      "table": "biz.settlement",
+      "name": "fx_reconciliation_status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'NOT_APPLICABLE'",
+      "note": "NOT_APPLICABLE|RECONCILED|REJECTED_UNSUPPORTED",
+      "engineeringDecisionId": "ENG-P13-03"
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "allocation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "settlement_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "obligation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "allocated_amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "advance_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "advance_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "original_amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "unallocated_amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.advance",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "movement_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "movement_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "owner_party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "null = company-owned",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "owner_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'COMPANY'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "custodian_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'COMPANY'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "custodian_party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "lot_code",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "signed: +receipt -issue",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "conversion_snapshot_json",
+      "type": "JSONB",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "source_document_type",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "source_document_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "source_line_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "reservation_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "correction_of_movement_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "business_effective_on",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "occurred_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_movement",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "balance_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "owner_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "owner_party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "lot_code",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "on_hand_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "reserved_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "held_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "in_transit_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "available_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "derived maintained: on_hand - reserved - held (company-owned rules)",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.inventory_balance",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "reservation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "consumed_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "released_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "source_document_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "source_document_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "expires_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "default": null,
+      "note": "no auto-release of paid-sale reservations on generic timeout",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_reservation",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "pending_handover_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "sale_document_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "reservation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "quantity_pending",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.pending_handover",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "cost_layer_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "owner_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'COMPANY'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "original_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "remaining_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "unit_cost_base",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "cost_status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'KNOWN'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "source_movement_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "received_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "consumed_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "original - remaining; maintained",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "fifo_seq",
+      "type": "BIGINT",
+      "nullable": true,
+      "default": null,
+      "note": "optional dense seq; order = received_at, cost_layer_id",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "source_transfer_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "lineage when layer inherited from transfer",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "table": "biz.cost_layer",
+      "name": "return_of_cost_layer_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "eligible original cost ref for returns",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "cost_consumption_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "cost_layer_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "movement_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "cost_base",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_consumption",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "quotation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "current_version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": "1",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "txn_currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "quotation_version_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "quotation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "payload_hash",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "issued_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "totals_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_version",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "quotation_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "quotation_version_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "line_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "converted_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.quotation_line",
+      "name": "unit_price_txn",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "order_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "order_side",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "txn_currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "source_quotation_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.commercial_order",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "order_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "order_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "line_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "ordered_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "invoiced_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "received_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "dispatched_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "delivered_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "returned_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "cancelled_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.order_line",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "grant_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "source_moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "dest_moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "stock_request_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "source_moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "dest_moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.stock_request",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "transfer_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "source_moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "dest_moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "source_location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "dest_location_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer",
+      "name": "source_tax_registration_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-05"
+    },
+    {
+      "table": "biz.transfer",
+      "name": "dest_tax_registration_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-05"
+    },
+    {
+      "table": "biz.transfer",
+      "name": "tax_treatment_status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'PENDING_VALIDATION'",
+      "note": "ALLOWED|BLOCKED_MISMATCH|BLOCKED_UNKNOWN|NOT_REQUIRED",
+      "engineeringDecisionId": "ENG-P13-05"
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "transfer_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "transfer_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "requested_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "dispatched_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "received_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.transfer_line",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "bom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "output_product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_recipe",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "bom_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "bom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "line_role",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "expected_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.bom_line",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "plan_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_plan",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "run_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "plan_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "bom_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "target_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_run",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "consumption_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "run_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "movement_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "source_balance_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_consumption",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "output_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "run_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "uom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "disposition",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "movement_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_output",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "allocation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "run_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "source_expense_document_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "allocated_amount_base",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "allocation_basis",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "template_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-02"
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "name": "override_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": "ENG-P13-02"
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "job_work_order_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "direction",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "party_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_order",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "job_work_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "job_work_order_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "ownership_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "ordered_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "completed_billable_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "invoiced_qty",
+      "type": "NUMERIC(18,6)",
+      "nullable": false,
+      "default": "0",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.job_work_line",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "campaign_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "campaign_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "derived from moment_type",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "objectives_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "activity_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "campaign_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "assignee_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "progress_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_activity",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "creative_asset_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "campaign_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "media_object_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_asset",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "creative_version_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "creative_asset_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "approval_status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "payload_hash",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.creative_version",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "media_booking_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "campaign_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "vendor_party_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "details_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.media_booking",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "funding_receipt_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "campaign_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "linked_settlement_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "observation_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "campaign_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "metric_definition_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "period_start",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "period_end",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "observation_mode",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "value_numeric",
+      "type": "NUMERIC(24,6)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "attribution_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": "'{}'::jsonb",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "correction_of_observation_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "metric_definition_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "unit",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "display_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.metric_definition",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "plan_target_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "payload_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.plan_target",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "budget_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "currency_code",
+      "type": "CHAR(3)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "amount",
+      "type": "NUMERIC(19,4)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.budget",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "approval_request_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "action_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "payload_hash",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "payload_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "submitted_by_user_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "decided_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "target_command_id",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.approval_request",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "draft_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "owner_user_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "draft_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "payload_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "expires_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "optimistic concurrency",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.draft",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "activity_update_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "update_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "body",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.activity_update",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "attachment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "media_object_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "parent_type",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "parent_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "job_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "request_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "cancel_requested",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "default": "FALSE",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "server-derived actor",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_generation_job",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "story_snapshot_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "content_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "job_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.story_snapshot",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "map_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "legacy_schema",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'business'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "legacy_table",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "legacy_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "biz_table",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "biz_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "mapping_kind",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "operation_code",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "idempotency_key",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "request_hash",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "resource_type",
+      "type": "TEXT",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "resource_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "result_json",
+      "type": "JSONB",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.projection_watermark",
+      "name": "watermark_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.projection_watermark",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.projection_watermark",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.projection_watermark",
+      "name": "projection_name",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.projection_watermark",
+      "name": "last_event_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.projection_watermark",
+      "name": "last_applied_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "template_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "bom_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "version_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "status",
+      "type": "TEXT",
+      "nullable": false,
+      "default": "'ACTIVE'",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "effective_from",
+      "type": "DATE",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "effective_to",
+      "type": "DATE",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "version",
+      "type": "BIGINT",
+      "nullable": false,
+      "default": "1",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "updated_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "created_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "name": "updated_by_user_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "template_line_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "template_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "output_product_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "output_role",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "FINISHED|SEMI_FINISHED|BYPRODUCT|RECOVERABLE_SCRAP",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "weight",
+      "type": "NUMERIC(18,8)",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "name": "line_no",
+      "type": "INT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "override_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "company_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "moment_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "run_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "template_id",
+      "type": "UUID",
+      "nullable": true,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "weights_json",
+      "type": "JSONB",
+      "nullable": false,
+      "default": null,
+      "note": "explicit product_id->weight; must sum 1.0",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "authorized_by_user_id",
+      "type": "UUID",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "reason",
+      "type": "TEXT",
+      "nullable": false,
+      "default": null,
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "effective_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "name": "created_at",
+      "type": "TIMESTAMPTZ",
+      "nullable": false,
+      "default": "now()",
+      "note": "",
+      "engineeringDecisionId": null
+    }
+  ]
+}

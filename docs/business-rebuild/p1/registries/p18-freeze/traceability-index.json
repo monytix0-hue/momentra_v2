@@ -1,0 +1,26 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "authorizationMaps": {
+    "commands": "registries/p17af/command-authorization-class-map.json",
+    "metricsWidgetsDrilldowns": "registries/p17af/metric-widget-drilldown-authorization-class-map.json",
+    "queries": "registries/p17af/query-authorization-class-map.json"
+  },
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "edgeCount": 1098,
+  "edgeRegistry": "registries/p17/traceability-edge-registry.json",
+  "freezeNamespace": "registries/p18-freeze",
+  "freezeNote": "P1.8 freeze references P1.7 graph; expanded offline/authz acceptance linked via p17af inventory.",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "nodeCount": 1064,
+  "nodeRegistry": "registries/p17/traceability-node-registry.json",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

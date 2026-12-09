@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "events": [
+    {
+      "eventType": "biz.v1.company.CompanyCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.company.CompanySettingsUpdated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.company.MemberInvited",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.company.MemberJoined",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.company.RoleAssigned",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.company.AccessRevoked",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.company.ApprovalPolicyConfigured",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.SetupDraftCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.SetupUpdated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.MomentActivated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.MomentSettingsUpdated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.CapabilitiesConfigured",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.MomentClosed",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.MomentArchived",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.moment.MomentReopened",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.ProductUpserted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.MaterialUpserted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.PartyUpserted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.LocationUpserted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.CategoryUpserted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.ChannelUpserted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.UnitConversionConfigured",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.master.MasterArchived",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.SaleRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.PurchaseRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.ExpenseRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.CollectionPosted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.PaymentPosted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.AdvanceRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.AdvanceAllocated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.OpeningReceivableRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.OpeningPayableRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.CreditRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.RefundRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.FinancialCorrectionPosted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.TaxClassificationResolved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.FxSnapshotCaptured",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.ClientInvoiceRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.finance.ClientCollectionRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationIssued",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationRevised",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationAccepted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationConverted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.CustomerOrderCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.SupplierOrderCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.CommitmentAmended",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.orders.CommitmentCancelled",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.OpeningStockRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.GoodsReceived",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.GoodsDispatched",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.HandoverCompleted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.StockReserved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.ReservationReleased",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.StockAdjusted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.GoodsReturned",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.PhysicalMovementCorrected",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.inventory.OwnershipTagSet",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.StockRequested",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.StockRequestApproved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferInitiated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferDispatched",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferReceived",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferCancelled",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.transfer.CatalogueShared",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.BomCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.BomRevised",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionPlanCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionPlanApproved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionStarted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionProgressSaved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.MaterialConsumed",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.UnusedMaterialsReturned",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionOutputRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.QcDispositionRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.AcceptedOutputReleased",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductsPacked",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ReworkRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionCostAllocated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.jobwork.JobWorkOrderCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.jobwork.CustodyDispatched",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.jobwork.CustodyReceived",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.jobwork.BillableWorkRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.jobwork.ServiceInvoiceRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignConfigured",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignActivityCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignProgressUpdated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignIssueReported",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeAssetUploaded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeVersionCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeSubmitted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeApproved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeRevisionRequested",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CalendarActivityCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.PublishingConfirmed",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignSpendRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignResultRecorded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignResultCorrected",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignTargetsRevised",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignClosed",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.planning.TargetCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.planning.TargetRevised",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.planning.BudgetCreated",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.planning.BudgetRevised",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalSubmitted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalApproved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalRejected",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalWithdrawn",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.activity.UpdatePosted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.activity.IssueReported",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.activity.IssueResolved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.activity.EvidenceAttached",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.drafts.DraftSaved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.drafts.DraftDiscarded",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationRequested",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationCompleted",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationFailed",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationCancelled",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StorySnapshotSaved",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StoryExportRequested",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    },
+    {
+      "eventType": "biz.v1.stories.StoryExportReady",
+      "companyScopeRequired": true,
+      "namespace": "biz.v1",
+      "sensitiveFields": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "consumerAuth": "worker_service_identity"
+    }
+  ]
+}

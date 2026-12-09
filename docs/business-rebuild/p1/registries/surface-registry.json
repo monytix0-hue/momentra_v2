@@ -1,0 +1,4511 @@
+{
+  "schemaVersion": "p1.1a-draft",
+  "note": "P1.1A: approved product decisions reconciled; HTML provenance only; FORBIDDEN and deferred features preserved.",
+  "surfaces": [
+    {
+      "requirementId": "REQ-TD-PULSE-FINANCE",
+      "title": "Pulse Finance",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:1519",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryPulseFinance",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [
+        "finance.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "TD5-34",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-ATTN",
+      "title": "Pulse Needs attention",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:1637",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryNeedsAttention",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-PAY",
+      "title": "Pulse Payment readiness",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:1769",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryPaymentReadiness",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [
+        "finance.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-TARGET",
+      "title": "Pulse Target & budget",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:1839",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryTargets",
+      "capabilityRequirements": [
+        "WIDGET_PULSE",
+        "QA_PLAN"
+      ],
+      "permissionRequirements": [
+        "plan.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-DIST",
+      "title": "Pulse Distribution overview",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:1907",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryDistributionOverview",
+      "capabilityRequirements": [
+        "WIDGET_DISTRIBUTION"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "TD5-01",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-ACT",
+      "title": "Pulse Recent activity",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:2040",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryRecentActivity",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-GST",
+      "title": "Pulse GST position",
+      "surface": "Pulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "425:2178",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryGstPosition",
+      "capabilityRequirements": [
+        "WIDGET_GST"
+      ],
+      "permissionRequirements": [
+        "tax.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "TD5-02",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-ORDERS",
+      "title": "Moments Orders & commitments",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1749",
+      "domainModule": "orders_fulfilment",
+      "proposedCommandOrQuery": "QueryOrdersCommitments",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [
+        "orders.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-STOCK",
+      "title": "Moments Stock & products",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1821",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "QueryStockProducts",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [
+        "inventory.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE",
+      "title": "Life Business ecosystem",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:1660",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeEcosystem",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM",
+      "title": "Memory Business journey",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:1558",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryJourney",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [
+        "memory.read"
+      ],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-HUB",
+      "title": "Quick Adds hub",
+      "surface": "QuickAddsHub",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:1592",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "OpenQuickAddHub",
+      "capabilityRequirements": [],
+      "permissionRequirements": [
+        "moment.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-QSALE",
+      "title": "Quick Sale",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:1742",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "QuickSale",
+      "capabilityRequirements": [
+        "TAX_AMOUNT_ONLY_STATES",
+        "QA_QUICK_SALE"
+      ],
+      "permissionRequirements": [
+        "sale.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-05",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-QA-ISALE",
+      "title": "Itemized Sale",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:1810",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordItemizedSale",
+      "capabilityRequirements": [
+        "QA_ITEMIZED_SALE"
+      ],
+      "permissionRequirements": [
+        "sale.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-07",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-QPUR",
+      "title": "Quick Purchase",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:1928",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "QuickPurchase",
+      "capabilityRequirements": [
+        "QA_QUICK_PURCHASE"
+      ],
+      "permissionRequirements": [
+        "purchase.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-06",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-IPUR",
+      "title": "Itemized Purchase",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:1996",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordItemizedPurchase",
+      "capabilityRequirements": [
+        "QA_ITEMIZED_PURCHASE"
+      ],
+      "permissionRequirements": [
+        "purchase.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-COLLECT",
+      "title": "Collect money",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2114",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CollectMoney",
+      "capabilityRequirements": [
+        "QA_COLLECT"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-18",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-PAY",
+      "title": "Pay someone",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2180",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "PaySomeone",
+      "capabilityRequirements": [
+        "QA_PAY"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-20",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-EXP",
+      "title": "Record expense",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2246",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordExpense",
+      "capabilityRequirements": [
+        "QA_EXPENSE"
+      ],
+      "permissionRequirements": [
+        "expense.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-21",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-CORD",
+      "title": "Customer order",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2311",
+      "domainModule": "orders_fulfilment",
+      "proposedCommandOrQuery": "CreateCustomerOrder",
+      "capabilityRequirements": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "permissionRequirements": [
+        "orders.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-13",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-SORD",
+      "title": "Supplier order",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2399",
+      "domainModule": "orders_fulfilment",
+      "proposedCommandOrQuery": "CreateSupplierOrder",
+      "capabilityRequirements": [
+        "QA_SUPPLIER_ORDER"
+      ],
+      "permissionRequirements": [
+        "orders.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-13",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-DISP",
+      "title": "Dispatch goods",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2487",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "DispatchGoods",
+      "capabilityRequirements": [
+        "QA_DISPATCH"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-15",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-RECV",
+      "title": "Receive goods",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2559",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "ReceiveGoods",
+      "capabilityRequirements": [
+        "QA_RECEIVE"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-17",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-STK",
+      "title": "Update stock",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2631",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "UpdateStock",
+      "capabilityRequirements": [
+        "QA_STOCK_ADJUST"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-25",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-RET",
+      "title": "Return goods",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2706",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "ReturnGoods",
+      "capabilityRequirements": [
+        "QA_RETURN"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-23",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-PLAN",
+      "title": "Revise plan",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2778",
+      "domainModule": "plans_targets",
+      "proposedCommandOrQuery": "RevisePlan",
+      "capabilityRequirements": [
+        "QA_PLAN"
+      ],
+      "permissionRequirements": [
+        "plan.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-31",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-UPD",
+      "title": "Post update",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2817",
+      "domainModule": "activity_evidence",
+      "proposedCommandOrQuery": "PostUpdate",
+      "capabilityRequirements": [
+        "QA_UPDATE"
+      ],
+      "permissionRequirements": [
+        "activity.write"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-REV",
+      "title": "Review request",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "481:2858",
+      "domainModule": "approvals",
+      "proposedCommandOrQuery": "ReviewRequest",
+      "capabilityRequirements": [
+        "QA_APPROVAL"
+      ],
+      "permissionRequirements": [
+        "approve"
+      ],
+      "sourceSpec": "T&D \u00a73",
+      "acceptanceRefs": "TD5-32",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-01",
+      "title": "Setup Your business",
+      "surface": "Setup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "490:473",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "SaveSetupBusiness",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "TD5-01",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-02",
+      "title": "Setup Your people",
+      "surface": "Setup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "490:596",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "SaveSetupPeople",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-03",
+      "title": "Setup Your plan",
+      "surface": "Setup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "490:689",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "SaveSetupPlan",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "TD5-03",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-04",
+      "title": "Setup Activation review",
+      "surface": "Setup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "490:800",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "ReviewActivation",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-05",
+      "title": "Setup Activated",
+      "surface": "Setup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "490:884",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "ActivateMoment",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-HUB",
+      "title": "Connected Moments hub",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "cm-hub",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "OpenConnectedHub",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "TD5-26",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-WIM",
+      "title": "Pulse Work in motion",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "pulse-work-in-motion",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryWorkInMotion",
+      "capabilityRequirements": [
+        "WIDGET_PULSE",
+        "MFG_START_PRODUCTION"
+      ],
+      "permissionRequirements": [
+        "production.read"
+      ],
+      "sourceSpec": "Mfg \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PLAN",
+      "title": "Production Plan",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "sheet:production-plan",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "CreateProductionPlan",
+      "capabilityRequirements": [
+        "MFG_PRODUCTION_PLAN",
+        "MFG_PLAN_OVERCOMMIT_WARN"
+      ],
+      "permissionRequirements": [
+        "production.write"
+      ],
+      "sourceSpec": "Mfg \u00a74",
+      "acceptanceRefs": "MFG81",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-24"
+      ]
+    },
+    {
+      "requirementId": "REQ-MFG-QA-START",
+      "title": "Start Production",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "sheet:start-production",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "StartProduction",
+      "capabilityRequirements": [
+        "MFG_START_PRODUCTION"
+      ],
+      "permissionRequirements": [
+        "production.write"
+      ],
+      "sourceSpec": "Mfg \u00a74",
+      "acceptanceRefs": "MFG81",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PACK",
+      "title": "Pack Products",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "sheet:pack",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "PackProducts",
+      "capabilityRequirements": [
+        "MFG_PACK"
+      ],
+      "permissionRequirements": [
+        "production.write"
+      ],
+      "sourceSpec": "Mfg \u00a74",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-REWORK",
+      "title": "Rework",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "sheet:rework",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "ReworkLot",
+      "capabilityRequirements": [
+        "MFG_REWORK"
+      ],
+      "permissionRequirements": [
+        "qc.write"
+      ],
+      "sourceSpec": "Mfg \u00a74",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-JOB",
+      "title": "Job Work Order",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "sheet:job-work",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "CreateJobWorkOrder",
+      "capabilityRequirements": [
+        "MFG_JOB_WORK"
+      ],
+      "permissionRequirements": [
+        "production.write"
+      ],
+      "sourceSpec": "Mfg \u00a74",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-SETUP",
+      "title": "Manufacturing 5-step setup",
+      "surface": "Setup",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "setup72",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "ActivateManufacturingMoment",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "Mfg App B",
+      "acceptanceRefs": "B6",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM",
+      "title": "Moments production widgets",
+      "surface": "Moments",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "moments-hub",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryMomentsProduction",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [
+        "production.read"
+      ],
+      "sourceSpec": "Mfg \u00a77",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-LIFE",
+      "title": "Life entity profiles",
+      "surface": "Life",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "life-hub",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeManufacturing",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "Mfg \u00a77",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MEM",
+      "title": "Memory production story",
+      "surface": "Memory",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "memory-hub",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryManufacturing",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [
+        "memory.read"
+      ],
+      "sourceSpec": "Mfg \u00a77",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-PULSE",
+      "title": "Pulse retail",
+      "surface": "Pulse",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "pulse",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryRetailPulse",
+      "capabilityRequirements": [
+        "WIDGET_PULSE",
+        "QA_FAST_SELL"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "Retail \u00a73,\u00a77",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-FAST",
+      "title": "Fast Sell",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "fast/checkout",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordFastSell",
+      "capabilityRequirements": [
+        "QA_FAST_SELL",
+        "RTL_DEFERRED_HANDOVER"
+      ],
+      "permissionRequirements": [
+        "sale.write"
+      ],
+      "sourceSpec": "Retail \u00a74",
+      "acceptanceRefs": "RTL23-05",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [
+        "immediate handover default",
+        "deferred\u2192reserve+pending issue"
+      ],
+      "approvedDecisionIds": [
+        "D-04"
+      ]
+    },
+    {
+      "requirementId": "REQ-RTL-QA01",
+      "title": "Record sale quick/itemized",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "quick/detailed",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordSale",
+      "capabilityRequirements": [
+        "TAX_AMOUNT_ONLY_STATES",
+        "QA_QUICK_SALE",
+        "QA_ITEMIZED_SALE"
+      ],
+      "permissionRequirements": [
+        "sale.write"
+      ],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "RTL23-01",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ]
+    },
+    {
+      "requirementId": "REQ-RTL-QA02",
+      "title": "Record purchase",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "purchase",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordPurchase",
+      "capabilityRequirements": [
+        "QA_ITEMIZED_PURCHASE"
+      ],
+      "permissionRequirements": [
+        "purchase.write"
+      ],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "RTL23-10",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA06",
+      "title": "Unified stock",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "stock22",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "RecordStockEvent",
+      "capabilityRequirements": [
+        "QA_STOCK_ADJUST"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "Retail \u00a76",
+      "acceptanceRefs": "RTL23-21",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-FORBIDDEN-ORDERS",
+      "title": "Retired order routes (preserved; recovery via D-03 only)",
+      "surface": "Settings",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "obsolete23",
+      "domainModule": "orders_fulfilment",
+      "proposedCommandOrQuery": "\u2014FORBIDDEN\u2014",
+      "capabilityRequirements": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a71,\u00a73",
+      "acceptanceRefs": "RTL23-27",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ]
+    },
+    {
+      "requirementId": "REQ-RTL-SETUP",
+      "title": "Retail 4-step setup",
+      "surface": "Setup",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "setup",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "ActivateRetailMoment",
+      "capabilityRequirements": [
+        "SETUP_GUIDED"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "Retail \u00a72",
+      "acceptanceRefs": "RTL23-37",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-MEM",
+      "title": "Memory retail",
+      "surface": "Memory",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "memory22",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryRetailMemory",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [
+        "memory.read"
+      ],
+      "sourceSpec": "Retail \u00a77",
+      "acceptanceRefs": "RTL23-32",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-MOM",
+      "title": "Moments retail",
+      "surface": "Moments",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "moments",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryRetailMoments",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "Retail \u00a73",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-LIFE",
+      "title": "Life retail",
+      "surface": "Life",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "life",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryRetailLife",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "Retail \u00a73",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-PULSE",
+      "title": "Pulse campaign AN-P01\u2013P05",
+      "surface": "Pulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "pulse",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryCampaignPulse",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [
+        "campaign.read"
+      ],
+      "sourceSpec": "Mkt \u00a74D,\u00a712",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-MOM",
+      "title": "Moments AN-M01\u2013M04",
+      "surface": "Moments",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "moments",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryCampaignMoments",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [
+        "campaign.read"
+      ],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-LIFE",
+      "title": "Life AN-L01\u2013L04",
+      "surface": "Life",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "life",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryCampaignLife",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [
+        "campaign.read"
+      ],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-MEM",
+      "title": "Memory AN-ME*",
+      "surface": "Memory",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "memory",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryCampaignMemory",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [
+        "memory.read"
+      ],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA01",
+      "title": "Add Activity",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "qa-01",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "AddActivity",
+      "capabilityRequirements": [
+        "MKT_ACTIVITY"
+      ],
+      "permissionRequirements": [
+        "activity.write"
+      ],
+      "sourceSpec": "Mkt \u00a74B",
+      "acceptanceRefs": "AT-02",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA03",
+      "title": "Record Spend",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "qa-03",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordCampaignSpend",
+      "capabilityRequirements": [
+        "MKT_SPEND"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "Mkt \u00a74B",
+      "acceptanceRefs": "AT-04",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA05",
+      "title": "Record Invoice",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "qa-05",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordClientInvoice",
+      "capabilityRequirements": [
+        "MKT_CLIENT_INVOICE"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "Mkt \u00a74B",
+      "acceptanceRefs": "AT-06",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA05-OWN-FORBID",
+      "title": "Own: Invoice forbidden",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "qa-05",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "\u2014FORBIDDEN\u2014",
+      "capabilityRequirements": [
+        "MKT_CLIENT_INVOICE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a70",
+      "acceptanceRefs": "AT-11",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA06",
+      "title": "Record Collection",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "qa-06",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordClientCollection",
+      "capabilityRequirements": [
+        "MKT_CLIENT_COLLECTION"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "Mkt \u00a74B",
+      "acceptanceRefs": "AT-07",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA10",
+      "title": "Campaign Result",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "qa-10",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "RecordCampaignResult",
+      "capabilityRequirements": [
+        "MKT_RESULT"
+      ],
+      "permissionRequirements": [
+        "results.write"
+      ],
+      "sourceSpec": "Mkt \u00a74B",
+      "acceptanceRefs": "AT-08/10",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-SETUP",
+      "title": "Campaign 5-step setup",
+      "surface": "Setup",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "setup",
+      "domainModule": "guided_setup",
+      "proposedCommandOrQuery": "ActivateCampaignMoment",
+      "capabilityRequirements": [
+        "SETUP_GUIDED",
+        "SETUP_CAMPAIGN_MODE"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "Mkt \u00a74A",
+      "acceptanceRefs": "AT-01",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-CREATIVE",
+      "title": "Add creative version",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "ext-creative",
+      "domainModule": "media_attachments",
+      "proposedCommandOrQuery": "CreateCreativeVersion",
+      "capabilityRequirements": [
+        "MKT_CREATIVE"
+      ],
+      "permissionRequirements": [
+        "creative.write"
+      ],
+      "sourceSpec": "Mkt \u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-BOOKING",
+      "title": "Book media",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "ext-booking",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "CreateMediaBooking",
+      "capabilityRequirements": [
+        "MKT_BOOKING"
+      ],
+      "permissionRequirements": [
+        "booking.write"
+      ],
+      "sourceSpec": "Mkt \u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-LOADING",
+      "title": "App state loading",
+      "surface": "AppState",
+      "momentTypes": [
+        "ALL"
+      ],
+      "htmlRouteOrScreen": "loading",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "RenderAppState",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All prototypes / T&D cm-states",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-EMPTY",
+      "title": "App state empty",
+      "surface": "AppState",
+      "momentTypes": [
+        "ALL"
+      ],
+      "htmlRouteOrScreen": "empty",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "RenderAppState",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All prototypes / T&D cm-states",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-ERROR",
+      "title": "App state error",
+      "surface": "AppState",
+      "momentTypes": [
+        "ALL"
+      ],
+      "htmlRouteOrScreen": "error",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "RenderAppState",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All prototypes / T&D cm-states",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-RESTRICTED",
+      "title": "App state restricted",
+      "surface": "AppState",
+      "momentTypes": [
+        "ALL"
+      ],
+      "htmlRouteOrScreen": "restricted",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "RenderAppState",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All prototypes / T&D cm-states",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-OFFLINE",
+      "title": "App state offline",
+      "surface": "AppState",
+      "momentTypes": [
+        "ALL"
+      ],
+      "htmlRouteOrScreen": "offline",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "RenderAppState",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All prototypes / T&D cm-states",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "title": "App state approval-pending",
+      "surface": "AppState",
+      "momentTypes": [
+        "ALL"
+      ],
+      "htmlRouteOrScreen": "approval-pending",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "RenderAppState",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All prototypes / T&D cm-states",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M01",
+      "title": "AN-M01 Orders & Commitments",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1749",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM01",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76 / html-inventory",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M04",
+      "title": "AN-M04 Open Commitments",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1793",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM04",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76 / html-inventory",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M02",
+      "title": "AN-M02 Stock & Products",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1821",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM02",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76 / html-inventory",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M03",
+      "title": "AN-M03 People & Network",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1849",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM03",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76 / html-inventory",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-DEALER",
+      "title": "Dealer network",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1875",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryDEALER",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76 / html-inventory",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-WH",
+      "title": "Warehouse & logistics",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "439:1903",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryWH",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76 / html-inventory",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-1",
+      "title": "Life \u00b7 Current business",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:*",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeDetail",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-2",
+      "title": "Life \u00b7 Buyers & channels",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:*",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeDetail",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-3",
+      "title": "Life \u00b7 Money moving",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:*",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeDetail",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-4",
+      "title": "Life \u00b7 People & activity",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:*",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeDetail",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-5",
+      "title": "Life \u00b7 Territory performance",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:*",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeDetail",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-6",
+      "title": "Life \u00b7 Product & brand performance",
+      "surface": "Life",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "446:*",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryLifeDetail",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-1",
+      "title": "Memory \u00b7 Monthly Sales",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-2",
+      "title": "Memory \u00b7 Monthly Purchases",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-3",
+      "title": "Memory \u00b7 Money Collections",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-4",
+      "title": "Memory \u00b7 Money Payments",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-5",
+      "title": "Memory \u00b7 Fulfilment Dispatch",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-6",
+      "title": "Memory \u00b7 Fulfilment Receipt",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-7",
+      "title": "Memory \u00b7 People Customers",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-8",
+      "title": "Memory \u00b7 People Suppliers",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-9",
+      "title": "Memory \u00b7 Distribution Reorders",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-10",
+      "title": "Memory \u00b7 Distribution Delivery",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-11",
+      "title": "Memory \u00b7 Journal Money",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-12",
+      "title": "Memory \u00b7 Journal Operations",
+      "surface": "Memory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "447:*",
+      "domainModule": "memory_stories",
+      "proposedCommandOrQuery": "QueryMemoryDetail",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a76",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-PRODUCT",
+      "title": "Master product",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreateProduct",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-BUYER",
+      "title": "Master buyer",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreateBuyer",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-CUSTOMER",
+      "title": "Master customer",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreateCustomer",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-SUPPLIER",
+      "title": "Master supplier",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreateSupplier",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-LOCATION",
+      "title": "Master location",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreateLocation",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-PRINCIPAL",
+      "title": "Master principal",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreatePrincipal",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-CATEGORY",
+      "title": "Categories CRUD",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "master-*",
+      "domainModule": "catalogue_categories",
+      "proposedCommandOrQuery": "CreateCategory",
+      "capabilityRequirements": [
+        "MASTER_PRODUCT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a72",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [
+        "create",
+        "select into draft"
+      ],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-SHARE",
+      "title": "CM Share catalogue",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "req-td-cm-share",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "ShareCatalogueProduct",
+      "capabilityRequirements": [
+        "CM_SHARE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-CM-REQ",
+      "title": "CM Request stock",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "req-td-cm-req",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "RequestStockTransfer",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-CM-XFER",
+      "title": "CM Transfer",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "req-td-cm-xfer",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "ApproveTransferRequest",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-CM-WH",
+      "title": "CM Warehouse transfer",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "req-td-cm-wh",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "WarehouseTransfer",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-CM-HIST",
+      "title": "CM History",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "req-td-cm-hist",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "QueryTransferHistory",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-CM-STOCK",
+      "title": "CM Stock by location",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "req-td-cm-stock",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "QueryCmStock",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "T&D \u00a75",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-ATTN",
+      "title": "Needs attention",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-ATTN",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryMfgAttention",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-QUAL",
+      "title": "Quality",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-QUAL",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryQuality",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-ORD",
+      "title": "Orders",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-ORD",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryOpenOrders",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-MAT",
+      "title": "Materials",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-MAT",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryMaterials",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-SALES",
+      "title": "Sales",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-SALES",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QuerySales",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-COST",
+      "title": "Cost & profit",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-COST",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryCostProfit",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-COLLECT",
+      "title": "To collect",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-COLLECT",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryToCollect",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-PAY",
+      "title": "To pay",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-PAY",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryToPay",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-STOCK",
+      "title": "Stock",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-STOCK",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryStock",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-RHYTHM",
+      "title": "Production rhythm",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-RHYTHM",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryProductionRhythm",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-ACT",
+      "title": "Recent activity",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-ACT",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryRecentActivity",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-GST",
+      "title": "GST position P06",
+      "surface": "Pulse",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-PULSE-GST",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryGstPosition",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-PLANS",
+      "title": "Moments Production plans",
+      "surface": "Moments",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-MOM-PLANS",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryProductionPlans",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-CO",
+      "title": "Moments Customer orders",
+      "surface": "Moments",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-MOM-CO",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryCustomerOrders",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-PO",
+      "title": "Moments Purchase orders",
+      "surface": "Moments",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-MOM-PO",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryPurchaseOrders",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-PEOPLE",
+      "title": "Moments People & commitments",
+      "surface": "Moments",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-MOM-PEOPLE",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryPeopleCommitments",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-MONEY",
+      "title": "Moments Money commitments",
+      "surface": "Moments",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "REQ-MFG-MOM-MONEY",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "QueryMoneyCommitments",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a76-7",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-QSALE",
+      "title": "Quick Sale",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "QuickSale",
+      "capabilityRequirements": [
+        "TAX_AMOUNT_ONLY_STATES",
+        "QA_QUICK_SALE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ]
+    },
+    {
+      "requirementId": "REQ-MFG-QA-ISALE",
+      "title": "Itemized Sale",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordItemizedSale",
+      "capabilityRequirements": [
+        "QA_ITEMIZED_SALE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-QPUR",
+      "title": "Quick Purchase",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "QuickPurchase",
+      "capabilityRequirements": [
+        "QA_QUICK_PURCHASE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-IPUR",
+      "title": "Itemized Purchase",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordItemizedPurchase",
+      "capabilityRequirements": [
+        "QA_ITEMIZED_PURCHASE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-SO",
+      "title": "Sales Order",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CreateSalesOrder",
+      "capabilityRequirements": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PO",
+      "title": "Purchase Order",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CreatePurchaseOrder",
+      "capabilityRequirements": [
+        "QA_SUPPLIER_ORDER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-QUOTE",
+      "title": "Quotation",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CreateQuotation",
+      "capabilityRequirements": [
+        "QA_QUOTATION"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "requirementId": "REQ-MFG-QA-COLLECT",
+      "title": "Collect / Advance",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CollectMoney",
+      "capabilityRequirements": [
+        "QA_COLLECT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PAY",
+      "title": "Pay someone",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "PaySomeone",
+      "capabilityRequirements": [
+        "QA_PAY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-EXP",
+      "title": "Expense",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordExpense",
+      "capabilityRequirements": [
+        "QA_EXPENSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-DISP",
+      "title": "Dispatch",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "DispatchGoods",
+      "capabilityRequirements": [
+        "QA_DISPATCH"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-RECV",
+      "title": "Receive",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "ReceiveGoods",
+      "capabilityRequirements": [
+        "QA_RECEIVE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-ADJ",
+      "title": "Stock adjustment",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "UpdateStock",
+      "capabilityRequirements": [
+        "QA_STOCK_ADJUST"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-RET",
+      "title": "Return",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "ReturnGoods",
+      "capabilityRequirements": [
+        "QA_RETURN"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-COST",
+      "title": "Allocate production cost",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "481:* / mfg sheet",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "AllocateProductionCost",
+      "capabilityRequirements": [
+        "MFG_COST_ALLOC"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mfg \u00a73 / C1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "requirementId": "REQ-RTL-QA03",
+      "title": "Collection",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CollectMoney",
+      "capabilityRequirements": [
+        "QA_COLLECT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA04",
+      "title": "Payment",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "PaySomeone",
+      "capabilityRequirements": [
+        "QA_PAY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA05",
+      "title": "Expense",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RecordExpense",
+      "capabilityRequirements": [
+        "QA_EXPENSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-RETURN",
+      "title": "Return & credit",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "ReturnGoods",
+      "capabilityRequirements": [
+        "QA_RETURN"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA09",
+      "title": "Revise plan",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "RevisePlan",
+      "capabilityRequirements": [
+        "QA_PLAN"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA10",
+      "title": "Issue/update",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "PostUpdate",
+      "capabilityRequirements": [
+        "QA_UPDATE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-RTL-CM",
+      "title": "Connected Moments retail",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "retail hub",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "OpenConnectedHub",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Retail \u00a73.1",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P01",
+      "title": "AN-P01 Target & Budget",
+      "surface": "Pulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-P01",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryP01",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P02",
+      "title": "AN-P02 Needs Attention",
+      "surface": "Pulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-P02",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryP02",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P03",
+      "title": "AN-P03 Payment Readiness",
+      "surface": "Pulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-P03",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryP03",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P04",
+      "title": "AN-P04 Finance",
+      "surface": "Pulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-P04",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryP04",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P05",
+      "title": "AN-P05 Activity",
+      "surface": "Pulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-P05",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryP05",
+      "capabilityRequirements": [
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M01",
+      "title": "AN-M01 Campaign Moment",
+      "surface": "Moments",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-M01",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM01",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M02",
+      "title": "AN-M02 People",
+      "surface": "Moments",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-M02",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM02",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M03",
+      "title": "AN-M03 Channels & Network",
+      "surface": "Moments",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-M03",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM03",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M04",
+      "title": "AN-M04 Open Commitments",
+      "surface": "Moments",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-M04",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryM04",
+      "capabilityRequirements": [
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L01",
+      "title": "AN-L01 Life widget 1",
+      "surface": "Life",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-L01",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryL01",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L02",
+      "title": "AN-L02 Life widget 2",
+      "surface": "Life",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-L02",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryL02",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L03",
+      "title": "AN-L03 Life widget 3",
+      "surface": "Life",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-L03",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryL03",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L04",
+      "title": "AN-L04 Life widget 4",
+      "surface": "Life",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-L04",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryL04",
+      "capabilityRequirements": [
+        "WIDGET_LIFE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME01",
+      "title": "AN-ME01 Memory 1",
+      "surface": "Memory",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-ME01",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryME01",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME02",
+      "title": "AN-ME02 Memory 2",
+      "surface": "Memory",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-ME02",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryME02",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME03",
+      "title": "AN-ME03 Memory 3",
+      "surface": "Memory",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-ME03",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryME03",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME04",
+      "title": "AN-ME04 Patterns & Decisions",
+      "surface": "Memory",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-AN-ME04",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryME04",
+      "capabilityRequirements": [
+        "WIDGET_MEMORY"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74D",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA02",
+      "title": "Update Progress",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-QA02",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "UpdateProgress",
+      "capabilityRequirements": [
+        "MKT_PROGRESS"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA04",
+      "title": "Record Payment",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-QA04",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "RecordCampaignPayment",
+      "capabilityRequirements": [
+        "MKT_PAYMENT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA07",
+      "title": "Budget/Target revision",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-QA07",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "ReviseCampaignPlan",
+      "capabilityRequirements": [
+        "QA_PLAN"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA08",
+      "title": "Approval/Decision",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-QA08",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "RecordApproval",
+      "capabilityRequirements": [
+        "QA_APPROVAL"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA09",
+      "title": "Team Update/Issue",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-QA09",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "PostCampaignUpdate",
+      "capabilityRequirements": [
+        "QA_UPDATE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-DELIV",
+      "title": "Add deliverable",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-DELIV",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "CreateDeliverable",
+      "capabilityRequirements": [
+        "MKT_MILESTONE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-MS",
+      "title": "Add milestone",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-MS",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "CreateMilestone",
+      "capabilityRequirements": [
+        "MKT_MILESTONE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-CONTENT",
+      "title": "Plan content",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-CONTENT",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "CreateContentPlan",
+      "capabilityRequirements": [
+        "MKT_CONTENT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-PUB",
+      "title": "Confirm publishing",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-PUB",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "ConfirmPublish",
+      "capabilityRequirements": [
+        "MKT_CONTENT"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-FUND",
+      "title": "Client funding",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-FUND",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "RecordClientFunding",
+      "capabilityRequirements": [
+        "MKT_CLIENT_FUNDING"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-FUND-OWN-FORBID",
+      "title": "Own: funding forbidden",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-FUND-OWN-FORBID",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "\u2014FORBIDDEN\u2014",
+      "capabilityRequirements": [
+        "MKT_CLIENT_FUNDING"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-REFLECT",
+      "title": "Add reflection",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-MKT-EXT-REFLECT",
+      "domainModule": "marketing_campaigns",
+      "proposedCommandOrQuery": "AddReflection",
+      "capabilityRequirements": [
+        "QA_UPDATE"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "Mkt \u00a74B/\u00a711",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-SETTINGS",
+      "title": "Settings",
+      "surface": "Settings",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-SHARED-SETTINGS",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "OpenSETTINGS",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All specs / prototypes",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-DRAFTS",
+      "title": "Draft recovery",
+      "surface": "Drafts",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-SHARED-DRAFTS",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "OpenDRAFTS",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All specs / prototypes",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-EXPORT",
+      "title": "Export / CSV",
+      "surface": "Export",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-SHARED-EXPORT",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "OpenEXPORT",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All specs / prototypes",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-APPROVAL-SHEET",
+      "title": "Review and approval sheets",
+      "surface": "ApprovalSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-SHARED-APPROVAL-SHEET",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "OpenSHEET",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All specs / prototypes",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-SHARED-SOURCE-DRILL",
+      "title": "Source drilldowns",
+      "surface": "SourceDrilldown",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "REQ-SHARED-SOURCE-DRILL",
+      "domainModule": "moment_lifecycle",
+      "proposedCommandOrQuery": "OpenDRILL",
+      "capabilityRequirements": [],
+      "permissionRequirements": [],
+      "sourceSpec": "All specs / prototypes",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": []
+    },
+    {
+      "requirementId": "REQ-P11A-D01-TAX-STATE",
+      "title": "Amount-only tax classification",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "quick-amount",
+      "domainModule": "taxation",
+      "proposedCommandOrQuery": "ClassifyAmountOnlyTax",
+      "capabilityRequirements": [
+        "TAX_AMOUNT_ONLY_STATES",
+        "QA_QUICK_SALE"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "P1.1A D-01",
+      "acceptanceRefs": "TD5-05",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D02-OWNERSHIP",
+      "title": "Stock ownership/custody tags",
+      "surface": "NestedMasterSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "ownership",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "SetStockOwnershipTag",
+      "capabilityRequirements": [
+        "INV_OWNERSHIP_TAGS"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "P1.1A D-02",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-02"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D03-RECOVERY",
+      "title": "Retail source-linked recovery",
+      "surface": "SourceDrilldown",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "recovery",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "RecoverRetailFulfilment",
+      "capabilityRequirements": [
+        "RTL_SOURCE_RECOVERY"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "P1.1A D-03",
+      "acceptanceRefs": "RTL23-08",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D04-DEFER",
+      "title": "Deferred handover with reservation",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "fast/checkout",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "CompleteDeferredHandover",
+      "capabilityRequirements": [
+        "RTL_DEFERRED_HANDOVER",
+        "QA_FAST_SELL"
+      ],
+      "permissionRequirements": [
+        "sale.write",
+        "inventory.write"
+      ],
+      "sourceSpec": "P1.1A D-04",
+      "acceptanceRefs": "RTL23-08",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D04-PENDING",
+      "title": "Pending handover Needs Attention",
+      "surface": "Pulse",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "needs-attention",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryPendingHandover",
+      "capabilityRequirements": [
+        "RTL_DEFERRED_HANDOVER",
+        "WIDGET_PULSE"
+      ],
+      "permissionRequirements": [
+        "ops.read"
+      ],
+      "sourceSpec": "P1.1A D-04",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D05-OVERHEAD",
+      "title": "Manual overhead allocation",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "cost-alloc",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "AllocateManualOverhead",
+      "capabilityRequirements": [
+        "MFG_MANUAL_OVERHEAD",
+        "MFG_COST_ALLOC"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "P1.1A D-05",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D06-OWN-MATRIX",
+      "title": "Job work line ownership capture",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "job-work",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "CaptureJobWorkOwnership",
+      "capabilityRequirements": [
+        "MFG_OWNERSHIP_MATRIX",
+        "MFG_JOB_WORK"
+      ],
+      "permissionRequirements": [
+        "production.write"
+      ],
+      "sourceSpec": "P1.1A D-06",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D08-SAMECO",
+      "title": "Same-company Connected transfer gate",
+      "surface": "ConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "cm-transfer",
+      "domainModule": "connected_moments_transfers",
+      "proposedCommandOrQuery": "TransferStockSameCompany",
+      "capabilityRequirements": [
+        "CM_TRANSFER"
+      ],
+      "permissionRequirements": [
+        "inventory.write"
+      ],
+      "sourceSpec": "P1.1A D-08",
+      "acceptanceRefs": "TD5-26",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D09-BLOCK",
+      "title": "Negative stock hard block (system)",
+      "surface": "AppState",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "htmlRouteOrScreen": "stock-integrity",
+      "domainModule": "inventory",
+      "proposedCommandOrQuery": "EnforceNonNegativeAvailable",
+      "capabilityRequirements": [
+        "INV_NEGATIVE_HARD_BLOCK"
+      ],
+      "permissionRequirements": [],
+      "sourceSpec": "P1.1A D-09",
+      "acceptanceRefs": "TD5-30",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D10-FX",
+      "title": "Manual FX snapshot on foreign txn",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "fx",
+      "domainModule": "finance",
+      "proposedCommandOrQuery": "CaptureFxSnapshot",
+      "capabilityRequirements": [
+        "FX_MANUAL_SNAPSHOT"
+      ],
+      "permissionRequirements": [
+        "finance.write"
+      ],
+      "sourceSpec": "P1.1A D-10",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D12-THRESH",
+      "title": "Configure approval thresholds",
+      "surface": "Settings",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "approvals",
+      "domainModule": "approvals",
+      "proposedCommandOrQuery": "ConfigureApprovalThresholds",
+      "capabilityRequirements": [
+        "APPROVAL_CONFIG_THRESHOLDS"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "P1.1A D-12",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D15-METRICS",
+      "title": "Independent fulfilment metrics",
+      "surface": "Moments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "orders",
+      "domainModule": "analytics",
+      "proposedCommandOrQuery": "QueryIndependentFulfilment",
+      "capabilityRequirements": [
+        "METRICS_INDEPENDENT_FULFIL",
+        "WIDGET_MOMENTS"
+      ],
+      "permissionRequirements": [
+        "orders.read"
+      ],
+      "sourceSpec": "P1.1A D-15",
+      "acceptanceRefs": "TD5-14/15",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D17-CONVERT",
+      "title": "Quotation partial conversion",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "htmlRouteOrScreen": "quote-convert",
+      "domainModule": "orders_fulfilment",
+      "proposedCommandOrQuery": "ConvertQuotationPartial",
+      "capabilityRequirements": [
+        "QA_QUOTATION"
+      ],
+      "permissionRequirements": [
+        "orders.write"
+      ],
+      "sourceSpec": "P1.1A D-17",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D24-WARN",
+      "title": "Production plan shortage warning",
+      "surface": "QuickAddSheet",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "htmlRouteOrScreen": "production-plan",
+      "domainModule": "manufacturing_production",
+      "proposedCommandOrQuery": "CreateProductionPlanWithWarning",
+      "capabilityRequirements": [
+        "MFG_PLAN_OVERCOMMIT_WARN",
+        "MFG_PRODUCTION_PLAN"
+      ],
+      "permissionRequirements": [
+        "production.write"
+      ],
+      "sourceSpec": "P1.1A D-24",
+      "acceptanceRefs": "",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-24"
+      ]
+    },
+    {
+      "requirementId": "REQ-P11A-D25-TAXCFG",
+      "title": "Tax jurisdiction configuration",
+      "surface": "Settings",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "htmlRouteOrScreen": "tax-config",
+      "domainModule": "taxation",
+      "proposedCommandOrQuery": "ConfigureTaxJurisdiction",
+      "capabilityRequirements": [
+        "TAX_INDIA_FIRST_ENGINE",
+        "SETUP_GST"
+      ],
+      "permissionRequirements": [
+        "owner"
+      ],
+      "sourceSpec": "P1.1A D-25",
+      "acceptanceRefs": "TD5-02",
+      "requiredData": [],
+      "userActions": [],
+      "validationRequirements": [],
+      "expectedSideEffects": [],
+      "approvedDecisionIds": [
+        "D-25"
+      ]
+    }
+  ]
+}

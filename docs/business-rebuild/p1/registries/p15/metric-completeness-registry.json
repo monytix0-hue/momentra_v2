@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "rules": [
+    {
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "incomplete_production_allocation",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "FIN-COGS",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unknown_acquisition_cost",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "FIN-GROSS-PROFIT",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unknown_acquisition_cost",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        },
+        {
+          "when": "incomplete_cogs",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "FIN-GROSS-MARGIN",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unknown_acquisition_cost",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        },
+        {
+          "when": "incomplete_cogs",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "missing_tax_classification",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "INV-VALUATION",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unknown_acquisition_cost",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "INV-UNKNOWN-COST",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unknown_acquisition_cost",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "incomplete_production_allocation",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MFG-BATCH-COST",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "incomplete_production_allocation",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MFG-GROSS-CONTRIB",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "incomplete_cogs",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "RTL-GROSS-PROFIT",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unknown_acquisition_cost",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MKT-CPR",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "zero_denominator",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MKT-CPL",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "zero_denominator",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MKT-CPCONV",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "zero_denominator",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MKT-ROAS",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "zero_denominator",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        },
+        {
+          "when": "attribution_scope",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "MKT-CONTRIB",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "incomplete_cogs",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "SHARED-FX-MISSING",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "missing_fx_snapshot",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    },
+    {
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "states": [
+        "COMPLETE",
+        "PARTIAL",
+        "INCOMPLETE",
+        "NOT_APPLICABLE"
+      ],
+      "rules": [
+        {
+          "when": "unsupported_fx",
+          "state": "INCOMPLETE",
+          "nullNotZero": true
+        }
+      ]
+    }
+  ]
+}

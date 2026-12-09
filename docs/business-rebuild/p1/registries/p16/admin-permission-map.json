@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "mappings": [
+    {
+      "operationId": "adminListCompanies",
+      "auth": "x_admin_key",
+      "companyFinancialAuthority": false,
+      "impersonationAllowed": false,
+      "emergencyGrantRequiredForCompanyData": true,
+      "customerFinancialAuthority": false
+    },
+    {
+      "operationId": "adminGetHealth",
+      "auth": "x_admin_key",
+      "companyFinancialAuthority": false,
+      "impersonationAllowed": false,
+      "emergencyGrantRequiredForCompanyData": true,
+      "customerFinancialAuthority": false
+    },
+    {
+      "operationId": "adminGetJobStatus",
+      "auth": "x_admin_key",
+      "companyFinancialAuthority": false,
+      "impersonationAllowed": false,
+      "emergencyGrantRequiredForCompanyData": true,
+      "customerFinancialAuthority": false
+    },
+    {
+      "operationId": "adminGetProjectionConsistency",
+      "auth": "x_admin_key",
+      "companyFinancialAuthority": false,
+      "impersonationAllowed": false,
+      "emergencyGrantRequiredForCompanyData": true,
+      "customerFinancialAuthority": false
+    },
+    {
+      "operationId": "adminGetAudit",
+      "auth": "x_admin_key",
+      "companyFinancialAuthority": false,
+      "impersonationAllowed": false,
+      "emergencyGrantRequiredForCompanyData": true,
+      "customerFinancialAuthority": false
+    }
+  ],
+  "breakGlassNote": "SEC-P16-04 \u2014 separate EmergencyAccessGrant; fail-closed scopes per SEC-P16A-EG-*"
+}

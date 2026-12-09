@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "p1.1a-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.1A",
+  "approvedDate": "2026-12-09",
+  "approver": "product_owner",
+  "status": "PRODUCT_OWNER_APPROVED",
+  "decisions": [
+    {
+      "id": "D-01",
+      "title": "Quick amount tax treatment",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Explicit classification or incomplete tax",
+      "approvedBehaviorSummary": "Amount-only sale/purchase with tax states NOT_APPLICABLE|TAX_INCLUDED|TAX_EXTRA|NOT_RECORDED; never invent qty/stock; never fabricate GST heads or present unknown as zero",
+      "affectedModules": [
+        "Finance",
+        "Taxation",
+        "Analytics"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceSpecification": "Trading V5.1 \u00a73/\u00a74; Manufacturing V8.1 App F; Retail V6.0 \u00a75.1",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-02",
+      "title": "Consignment and agency ownership",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Custody tracking only in Phase 1",
+      "approvedBehaviorSummary": "Explicit owner/custodian/location; separate company-owned/consignment/agency/customer custody; no auto valuation/COGS/revenue; defer commission settlement",
+      "affectedModules": [
+        "Inventory",
+        "Finance",
+        "Trading ext"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "sourceSpecification": "Trading V5.1 \u00a71 consignment/agency",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-03",
+      "title": "Retail legacy fulfilment",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Source-linked recovery",
+      "approvedBehaviorSummary": "Preserve historic records; authorized physical recovery against verified sale/purchase source; no restored order/PO/fulfil navigation",
+      "affectedModules": [
+        "Orders",
+        "Inventory",
+        "Retail"
+      ],
+      "affectedMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "sourceSpecification": "Retail V6.0 \u00a71/\u00a73/\u00a79; RTL23-08/27",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-04",
+      "title": "Retail deferred handover",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Allow with stock reservation",
+      "approvedBehaviorSummary": "Fast Sell default immediate handover; deferred creates commercial post + atomic reserve + pending issue; complete against original sale; no new sale; no retail order module",
+      "affectedModules": [
+        "Retail",
+        "Inventory",
+        "Finance"
+      ],
+      "affectedMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "sourceSpecification": "Retail V6.0 \u00a74/\u00a79; RTL23-08",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-05",
+      "title": "Manufacturing costing",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Direct costs plus manual overhead allocation",
+      "approvedBehaviorSummary": "Material/labour/processing/packaging + manual overhead from eligible expenses; distinguish production/carrying/COGS/unallocated; suppress unsupported margins; defer advanced absorption",
+      "affectedModules": [
+        "Manufacturing",
+        "Finance",
+        "Analytics"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceSpecification": "Manufacturing V8.1 E1/App H/\u00a76",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-06",
+      "title": "Job work ownership",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Explicit per-line ownership matrix",
+      "approvedBehaviorSummary": "Capture ownership of inputs/outputs/scrap/by-products; Take customer-owned default custody; block ambiguous ownership-changing commands; billing independent of custody",
+      "affectedModules": [
+        "Manufacturing",
+        "Inventory",
+        "Finance"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceSpecification": "Manufacturing V8.1 \u00a74/D1/E1",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-08",
+      "title": "Cross-Moment inventory sharing",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Same-company only",
+      "approvedBehaviorSummary": "Allow CM share/request/transfer within same company; reject cross-company; no artificial revenue; tax-jurisdiction gate when statutory obligations apply",
+      "affectedModules": [
+        "Connected Moments",
+        "Tax",
+        "Inventory"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceSpecification": "Trading V5.1 \u00a75; Retail \u00a76; Manufacturing Connected",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-09",
+      "title": "Negative stock",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Hard block",
+      "approvedBehaviorSummary": "No negative-stock overrides; nonnegative available under concurrency for all decreasing commands; corrections via explicit adjustment with audit; approval cannot bypass",
+      "affectedModules": [
+        "Inventory",
+        "Governance"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceSpecification": "Trading V5.1 stock; Manufacturing essentials/App H",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-10",
+      "title": "Currency and FX",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Multi-currency with manual FX snapshots",
+      "approvedBehaviorSummary": "Base + transaction currency; ISO; precision; immutable FX snapshots; no silent conversion; defer auto feeds/revaluation; cross-currency settlement disabled until approved",
+      "affectedModules": [
+        "Finance"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceSpecification": "Trading V5.1 \u00a74 international; Manufacturing international; Retail currency",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-12",
+      "title": "Approval thresholds",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Configurable; no hardcoded amounts",
+      "approvedBehaviorSummary": "Company-configured rules by action/amount/currency/qty/role/Moment/location/risk; no INR HTML defaults; mandatory auth/QC still active; approval \u2260 integrity bypass",
+      "affectedModules": [
+        "Approvals",
+        "Governance"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceSpecification": "Trading purchase approval; Manufacturing \u00a78; Marketing \u00a76",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-15",
+      "title": "Fulfilment metrics",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Independent order, invoice and movement metrics",
+      "approvedBehaviorSummary": "Independent ordered/invoiced/received/dispatched/delivered/returned/cancelled/reserved; settlement independent; dual remaining calculations; no blended progress",
+      "affectedModules": [
+        "Orders",
+        "Analytics",
+        "Inventory"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "sourceSpecification": "Trading V5.1 \u00a73.1 / M14",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-17",
+      "title": "Quotation conversion",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Eligibility rules plus partial conversion",
+      "approvedBehaviorSummary": "Lifecycle Draft\u2192\u2026\u2192Superseded; convert only issued+accepted; partial conversion; creates commitment only; legacy Standard/MTO read-only until migration mapping approved",
+      "affectedModules": [
+        "Orders",
+        "Manufacturing"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "sourceSpecification": "Manufacturing V8.1 \u00a73/\u00a79/App H",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-24",
+      "title": "Production overcommit",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "Warn during planning; enforce during execution",
+      "approvedBehaviorSummary": "Plans may exceed materials with warnings; no auto consume/reserve; reservations only available qty; execution enforces D-09; defer MRP/capacity",
+      "affectedModules": [
+        "Manufacturing",
+        "Inventory",
+        "Approvals"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceSpecification": "Manufacturing V8.1 D1 / App H",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    },
+    {
+      "id": "D-25",
+      "title": "Country taxation",
+      "classification": "PRODUCT_OWNER_APPROVED",
+      "previousClassification": "PRODUCT_APPROVAL_REQUIRED",
+      "approvedPolicy": "India first plus extensible international engine",
+      "approvedBehaviorSummary": "Shared country-aware tax contract; India GST first priority subject to review; unsupported jurisdictions: non-tax ops + explicit manual tax; no certified filing claims; snapshots immutable",
+      "affectedModules": [
+        "Taxation",
+        "Finance",
+        "Analytics"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceSpecification": "Trading \u00a74; Manufacturing GST; Retail \u00a78; Marketing tax",
+      "approvedDate": "2026-12-09",
+      "supersedesPrototypeConflicts": true
+    }
+  ],
+  "downstreamOpenQuestions": [
+    {
+      "id": "ENG-P13-01",
+      "title": "Inventory valuation method (FIFO/weighted/etc.)",
+      "classification": "ENGINEERING_ACCOUNTING_REVIEW",
+      "note": "D-05 does not approve a valuation method; record for P1.3",
+      "decisionRefs": [
+        "D-05"
+      ]
+    },
+    {
+      "id": "ENG-P13-02",
+      "title": "Multi-output / by-product cost split formula",
+      "classification": "ENGINEERING_ACCOUNTING_REVIEW",
+      "note": "D-05/D-06 require explicit formula before implement",
+      "decisionRefs": [
+        "D-05",
+        "D-06"
+      ]
+    },
+    {
+      "id": "ENG-P13-03",
+      "title": "Cross-currency settlement and exchange-difference posting",
+      "classification": "PRODUCT_OR_ACCOUNTING_REQUIRED",
+      "note": "D-10 disables until contracts approved",
+      "decisionRefs": [
+        "D-10"
+      ]
+    },
+    {
+      "id": "ENG-P13-04",
+      "title": "Statutory India GST validation / filing readiness claims",
+      "classification": "STATUTORY_REVIEW",
+      "note": "D-25 allows recorded GST; certified liability/ITC/filing needs separate approval",
+      "decisionRefs": [
+        "D-25"
+      ]
+    },
+    {
+      "id": "ENG-P13-05",
+      "title": "Transfer tax treatment across different registrations/jurisdictions",
+      "classification": "STATUTORY_REVIEW",
+      "note": "D-08 requires approved tax treatment before posting affected transfers",
+      "decisionRefs": [
+        "D-08"
+      ]
+    },
+    {
+      "id": "ENG-P13-06",
+      "title": "Legacy Standard/MTO quotation migration mapping",
+      "classification": "DATA_MIGRATION_REQUIRED",
+      "note": "D-17 keeps legacy quotes read-only until mapping approved",
+      "decisionRefs": [
+        "D-17"
+      ]
+    },
+    {
+      "id": "ENG-P13-07",
+      "title": "Automated commission / principal consignment settlement",
+      "classification": "DEFERRED_FEATURE",
+      "note": "D-02 Phase 1 custody only",
+      "decisionRefs": [
+        "D-02"
+      ]
+    }
+  ],
+  "unchangedResolvedBySpec": [
+    "D-07",
+    "D-11",
+    "D-16",
+    "D-19",
+    "D-20",
+    "D-21"
+  ],
+  "unchangedEngineering": [
+    "D-13",
+    "D-18"
+  ],
+  "unchangedDeferred": [
+    "D-14",
+    "D-22",
+    "D-23"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "failures": [],
+  "checks": [
+    "eight_ids_preserved",
+    "six_dispositions_recorded",
+    "no_active_last_line_policy",
+    "no_active_warning_only_unknown_cost",
+    "gst_gate_open",
+    "openapi_merge_implementation_pending",
+    "shared_outbox_approved",
+    "acceptance_50_mapped"
+  ],
+  "verdict": "PASS \u2014 ENGINEERING DECISIONS LOCKED \u2014 READY FOR P1.6"
+}

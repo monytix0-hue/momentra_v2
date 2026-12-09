@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "phases": {
+    "P10": [
+      "WP-P10-AI"
+    ],
+    "P11": [
+      "WP-P11-RELEASE"
+    ],
+    "P2": [
+      "WP-P2-FOUNDATION"
+    ],
+    "P3": [
+      "WP-P3-FINANCE"
+    ],
+    "P4": [
+      "WP-P4-INVENTORY"
+    ],
+    "P5": [
+      "WP-P5-TRADING"
+    ],
+    "P6": [
+      "WP-P6-RETAIL"
+    ],
+    "P7": [
+      "WP-P7-MFG"
+    ],
+    "P8": [
+      "WP-P8-CAMPAIGN"
+    ],
+    "P9": [
+      "WP-P9-INTEL"
+    ]
+  },
+  "proposedSequence": [
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11"
+  ]
+}

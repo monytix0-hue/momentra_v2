@@ -1,0 +1,4923 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "total": 230,
+  "statusCounts": {
+    "COVERED": 204,
+    "CONTRACT_GAP": 20,
+    "PARTIALLY_COVERED": 5,
+    "NOT_APPLICABLE": 1
+  },
+  "covered": 204,
+  "partiallyCovered": 5,
+  "notApplicable": 1,
+  "contractGaps": 20,
+  "withCapabilityLinkage": 186,
+  "coverageRatioCoveredOnly": 0.887,
+  "coverageRatioIncludingPartial": 0.9087,
+  "denominatorIncludesUnresolved": true,
+  "requirements": [
+    {
+      "requirementId": "REQ-SRC-TD-POSTING",
+      "title": "Canonical posting separation",
+      "sourceDocument": "Trading V5.1 \u00a71.1",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "invariant",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-15",
+        "D-01"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-TD-QA",
+      "title": "Quick Add contracts",
+      "sourceDocument": "Trading V5.1 \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "command",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-TD-CM",
+      "title": "Connected Moments transfers",
+      "sourceDocument": "Trading V5.1 \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "workflow",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-TD-WIDGETS",
+      "title": "Pulse/Moments/Life/Memory",
+      "sourceDocument": "Trading V5.1 \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-TD-ACCEPT",
+      "title": "Acceptance TD5-01\u201336",
+      "sourceDocument": "Trading V5.1 \u00a7acceptance",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "acceptance",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-UNIFY",
+      "title": "Unified manufacturing moment",
+      "sourceDocument": "Manufacturing V8.1 \u00a71",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "architecture",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-PROD",
+      "title": "Production/job work sheets",
+      "sourceDocument": "Manufacturing V8.1 \u00a74",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "command",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-17",
+        "D-05",
+        "D-24",
+        "D-06"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-POST",
+      "title": "Posting permissions",
+      "sourceDocument": "Manufacturing V8.1 \u00a78",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "invariant",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-ACCEPT",
+      "title": "Acceptance MFG81-01\u201330",
+      "sourceDocument": "Manufacturing V8.1 App G",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "acceptance",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-INVAR",
+      "title": "Binding retail invariants",
+      "sourceDocument": "Retail V6.0 \u00a71.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "invariant",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-FAST",
+      "title": "Fast Sell",
+      "sourceDocument": "Retail V6.0 \u00a74",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "command",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-NOORD",
+      "title": "No new orders/PO; historic recovery via D-03",
+      "sourceDocument": "Retail V6.0 \u00a71/\u00a73",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "forbidden",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ],
+      "status": "NOT_APPLICABLE",
+      "statusReason": "Documented forbidden / superseded behavior; preserved as negative requirement",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-ACCEPT",
+      "title": "Acceptance RTL23-01\u201338",
+      "sourceDocument": "Retail V6.0 \u00a710",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "acceptance",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-TYPES",
+      "title": "Client vs Own campaign",
+      "sourceDocument": "Marketing V6.0 \u00a70",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "architecture",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-QA",
+      "title": "Marketing QA-01\u201310",
+      "sourceDocument": "Marketing V6.0 \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "command",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-WIDGETS",
+      "title": "17 AN-* widgets",
+      "sourceDocument": "Marketing V6.0 \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-PERMS",
+      "title": "Roles & privilege matrix",
+      "sourceDocument": "Marketing V6.0 \u00a76",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "permission",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-ACCEPT",
+      "title": "Acceptance AT-01\u201340 / ATT-01\u201312",
+      "sourceDocument": "Marketing V6.0 \u00a79/\u00a75",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "acceptance",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-FINANCE",
+      "title": "Pulse Finance",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-FINANCE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-ATTN",
+      "title": "Pulse Needs attention",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-ATTN"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-PAY",
+      "title": "Pulse Payment readiness",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-PAY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-TARGET",
+      "title": "Pulse Target & budget",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE",
+        "QA_PLAN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-TARGET"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-DIST",
+      "title": "Pulse Distribution overview",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_DISTRIBUTION"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-DIST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-ACT",
+      "title": "Pulse Recent activity",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-ACT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-PULSE-GST",
+      "title": "Pulse GST position",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_GST"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-PULSE-GST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-ORDERS",
+      "title": "Moments Orders & commitments",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-ORDERS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-STOCK",
+      "title": "Moments Stock & products",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-STOCK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE",
+      "title": "Life Business ecosystem",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM",
+      "title": "Memory Business journey",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-HUB",
+      "title": "Quick Adds hub",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-HUB"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-QSALE",
+      "title": "Quick Sale",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUICK_SALE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-QSALE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-ISALE",
+      "title": "Itemized Sale",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_ITEMIZED_SALE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-ISALE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-QPUR",
+      "title": "Quick Purchase",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUICK_PURCHASE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-QPUR"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-IPUR",
+      "title": "Itemized Purchase",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_ITEMIZED_PURCHASE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-IPUR"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-COLLECT",
+      "title": "Collect money",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_COLLECT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-COLLECT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-PAY",
+      "title": "Pay someone",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_PAY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-PAY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-EXP",
+      "title": "Record expense",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_EXPENSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-EXP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-CORD",
+      "title": "Customer order",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-CORD"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-SORD",
+      "title": "Supplier order",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_SUPPLIER_ORDER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-SORD"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-DISP",
+      "title": "Dispatch goods",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_DISPATCH"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-DISP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-RECV",
+      "title": "Receive goods",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_RECEIVE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-RECV"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-STK",
+      "title": "Update stock",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_STOCK_ADJUST"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-STK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-RET",
+      "title": "Return goods",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_RETURN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-RET"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-PLAN",
+      "title": "Revise plan",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_PLAN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-PLAN"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-UPD",
+      "title": "Post update",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_UPDATE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-UPD"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-REV",
+      "title": "Review request",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_APPROVAL"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-QA-REV"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-01",
+      "title": "Setup Your business",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-SETUP-01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-02",
+      "title": "Setup Your people",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-SETUP-02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-03",
+      "title": "Setup Your plan",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-SETUP-03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-04",
+      "title": "Setup Activation review",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-SETUP-04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-SETUP-05",
+      "title": "Setup Activated",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-SETUP-05"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-HUB",
+      "title": "Connected Moments hub",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-HUB"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-WIM",
+      "title": "Pulse Work in motion",
+      "sourceDocument": "Mfg \u00a76",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE",
+        "MFG_START_PRODUCTION"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-WIM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PLAN",
+      "title": "Production Plan",
+      "sourceDocument": "Mfg \u00a74",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_PRODUCTION_PLAN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-PLAN"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-24"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-START",
+      "title": "Start Production",
+      "sourceDocument": "Mfg \u00a74",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_START_PRODUCTION"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-START"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PACK",
+      "title": "Pack Products",
+      "sourceDocument": "Mfg \u00a74",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_PACK"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-PACK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-REWORK",
+      "title": "Rework",
+      "sourceDocument": "Mfg \u00a74",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_REWORK"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-REWORK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-JOB",
+      "title": "Job Work Order",
+      "sourceDocument": "Mfg \u00a74",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_JOB_WORK"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-JOB"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-SETUP",
+      "title": "Manufacturing 5-step setup",
+      "sourceDocument": "Mfg App B",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-SETUP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM",
+      "title": "Moments production widgets",
+      "sourceDocument": "Mfg \u00a77",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MOM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-LIFE",
+      "title": "Life entity profiles",
+      "sourceDocument": "Mfg \u00a77",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-LIFE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MEM",
+      "title": "Memory production story",
+      "sourceDocument": "Mfg \u00a77",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MEM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-PULSE",
+      "title": "Pulse retail",
+      "sourceDocument": "Retail \u00a73,\u00a77",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE",
+        "QA_FAST_SELL"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-PULSE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-FAST",
+      "title": "Fast Sell",
+      "sourceDocument": "Retail \u00a74",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_FAST_SELL"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-FAST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA01",
+      "title": "Record sale quick/itemized",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUICK_SALE",
+        "QA_ITEMIZED_SALE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA02",
+      "title": "Record purchase",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_ITEMIZED_PURCHASE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA06",
+      "title": "Unified stock",
+      "sourceDocument": "Retail \u00a76",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_STOCK_ADJUST"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA06"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-FORBIDDEN-ORDERS",
+      "title": "Retired order routes",
+      "sourceDocument": "Retail \u00a71,\u00a73",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-FORBIDDEN-ORDERS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-SETUP",
+      "title": "Retail 4-step setup",
+      "sourceDocument": "Retail \u00a72",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-SETUP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-MEM",
+      "title": "Memory retail",
+      "sourceDocument": "Retail \u00a77",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-MEM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-MOM",
+      "title": "Moments retail",
+      "sourceDocument": "Retail \u00a73",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-MOM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-LIFE",
+      "title": "Life retail",
+      "sourceDocument": "Retail \u00a73",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-LIFE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-PULSE",
+      "title": "Pulse campaign AN-P01\u2013P05",
+      "sourceDocument": "Mkt \u00a74D,\u00a712",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-PULSE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-MOM",
+      "title": "Moments AN-M01\u2013M04",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-MOM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-LIFE",
+      "title": "Life AN-L01\u2013L04",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-LIFE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-MEM",
+      "title": "Memory AN-ME*",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-MEM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA01",
+      "title": "Add Activity",
+      "sourceDocument": "Mkt \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_ACTIVITY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA03",
+      "title": "Record Spend",
+      "sourceDocument": "Mkt \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_SPEND"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA05",
+      "title": "Record Invoice",
+      "sourceDocument": "Mkt \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CLIENT_INVOICE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA05"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA05-OWN-FORBID",
+      "title": "Own: Invoice forbidden",
+      "sourceDocument": "Mkt \u00a70",
+      "momentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CLIENT_INVOICE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA05-OWN-FORBID"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA06",
+      "title": "Record Collection",
+      "sourceDocument": "Mkt \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CLIENT_COLLECTION"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA06"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA10",
+      "title": "Campaign Result",
+      "sourceDocument": "Mkt \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_RESULT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA10"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-SETUP",
+      "title": "Campaign 5-step setup",
+      "sourceDocument": "Mkt \u00a74A",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "SETUP_GUIDED",
+        "SETUP_CAMPAIGN_MODE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-SETUP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-CREATIVE",
+      "title": "Add creative version",
+      "sourceDocument": "Mkt \u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CREATIVE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-CREATIVE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-BOOKING",
+      "title": "Book media",
+      "sourceDocument": "Mkt \u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_BOOKING"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-BOOKING"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-LOADING",
+      "title": "App state loading",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-STATE-LOADING"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-EMPTY",
+      "title": "App state empty",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-STATE-EMPTY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-ERROR",
+      "title": "App state error",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-STATE-ERROR"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-RESTRICTED",
+      "title": "App state restricted",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-STATE-RESTRICTED"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-OFFLINE",
+      "title": "App state offline",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "title": "App state approval-pending",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-STATE-APPROVAL-PENDING"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M01",
+      "title": "AN-M01 Orders & Commitments",
+      "sourceDocument": "T&D \u00a76 / html-inventory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-AN-M01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M04",
+      "title": "AN-M04 Open Commitments",
+      "sourceDocument": "T&D \u00a76 / html-inventory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-AN-M04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M02",
+      "title": "AN-M02 Stock & Products",
+      "sourceDocument": "T&D \u00a76 / html-inventory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-AN-M02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-AN-M03",
+      "title": "AN-M03 People & Network",
+      "sourceDocument": "T&D \u00a76 / html-inventory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-AN-M03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-DEALER",
+      "title": "Dealer network",
+      "sourceDocument": "T&D \u00a76 / html-inventory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-DEALER"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MOM-WH",
+      "title": "Warehouse & logistics",
+      "sourceDocument": "T&D \u00a76 / html-inventory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MOM-WH"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-1",
+      "title": "Life \u00b7 Current business",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE-1"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-2",
+      "title": "Life \u00b7 Buyers & channels",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE-2"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-3",
+      "title": "Life \u00b7 Money moving",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE-3"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-4",
+      "title": "Life \u00b7 People & activity",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE-4"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-5",
+      "title": "Life \u00b7 Territory performance",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE-5"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-LIFE-6",
+      "title": "Life \u00b7 Product & brand performance",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-LIFE-6"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-1",
+      "title": "Memory \u00b7 Monthly Sales",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-1"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-2",
+      "title": "Memory \u00b7 Monthly Purchases",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-2"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-3",
+      "title": "Memory \u00b7 Money Collections",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-3"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-4",
+      "title": "Memory \u00b7 Money Payments",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-4"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-5",
+      "title": "Memory \u00b7 Fulfilment Dispatch",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-5"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-6",
+      "title": "Memory \u00b7 Fulfilment Receipt",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-6"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-7",
+      "title": "Memory \u00b7 People Customers",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-7"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-8",
+      "title": "Memory \u00b7 People Suppliers",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-8"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-9",
+      "title": "Memory \u00b7 Distribution Reorders",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-9"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-10",
+      "title": "Memory \u00b7 Distribution Delivery",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-10"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-11",
+      "title": "Memory \u00b7 Journal Money",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-11"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MEM-12",
+      "title": "Memory \u00b7 Journal Operations",
+      "sourceDocument": "T&D \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MEM-12"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-PRODUCT",
+      "title": "Master product",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-PRODUCT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-BUYER",
+      "title": "Master buyer",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-BUYER"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-CUSTOMER",
+      "title": "Master customer",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-CUSTOMER"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-SUPPLIER",
+      "title": "Master supplier",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-SUPPLIER"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-LOCATION",
+      "title": "Master location",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-LOCATION"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-PRINCIPAL",
+      "title": "Master principal",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-PRINCIPAL"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-MASTER-CATEGORY",
+      "title": "Categories CRUD",
+      "sourceDocument": "T&D \u00a72",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MASTER_PRODUCT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-MASTER-CATEGORY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-SHARE",
+      "title": "CM Share catalogue",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_SHARE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-SHARE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-REQ",
+      "title": "CM Request stock",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-REQ"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-XFER",
+      "title": "CM Transfer",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-XFER"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-WH",
+      "title": "CM Warehouse transfer",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-WH"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-HIST",
+      "title": "CM History",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-HIST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-TD-CM-STOCK",
+      "title": "CM Stock by location",
+      "sourceDocument": "T&D \u00a75",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-TD-CM-STOCK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-ATTN",
+      "title": "Needs attention",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-ATTN"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-QUAL",
+      "title": "Quality",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-QUAL"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-ORD",
+      "title": "Orders",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-ORD"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-MAT",
+      "title": "Materials",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-MAT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-SALES",
+      "title": "Sales",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-SALES"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-COST",
+      "title": "Cost & profit",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-COST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-COLLECT",
+      "title": "To collect",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-COLLECT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-PAY",
+      "title": "To pay",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-PAY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-STOCK",
+      "title": "Stock",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-STOCK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-RHYTHM",
+      "title": "Production rhythm",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-RHYTHM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-ACT",
+      "title": "Recent activity",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-ACT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-PULSE-GST",
+      "title": "GST position P06",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-PULSE-GST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-PLANS",
+      "title": "Moments Production plans",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MOM-PLANS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-CO",
+      "title": "Moments Customer orders",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MOM-CO"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-PO",
+      "title": "Moments Purchase orders",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MOM-PO"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-PEOPLE",
+      "title": "Moments People & commitments",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MOM-PEOPLE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-MOM-MONEY",
+      "title": "Moments Money commitments",
+      "sourceDocument": "Mfg \u00a76-7",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-MOM-MONEY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-QSALE",
+      "title": "Quick Sale",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUICK_SALE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-QSALE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-ISALE",
+      "title": "Itemized Sale",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_ITEMIZED_SALE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-ISALE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-QPUR",
+      "title": "Quick Purchase",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUICK_PURCHASE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-QPUR"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-IPUR",
+      "title": "Itemized Purchase",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_ITEMIZED_PURCHASE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-IPUR"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-SO",
+      "title": "Sales Order",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-SO"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PO",
+      "title": "Purchase Order",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_SUPPLIER_ORDER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-PO"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-QUOTE",
+      "title": "Quotation",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUOTATION"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-QUOTE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-COLLECT",
+      "title": "Collect / Advance",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_COLLECT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-COLLECT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-PAY",
+      "title": "Pay someone",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_PAY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-PAY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-EXP",
+      "title": "Expense",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_EXPENSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-EXP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-DISP",
+      "title": "Dispatch",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_DISPATCH"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-DISP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-RECV",
+      "title": "Receive",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_RECEIVE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-RECV"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-ADJ",
+      "title": "Stock adjustment",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_STOCK_ADJUST"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-ADJ"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-RET",
+      "title": "Return",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_RETURN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-RET"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MFG-QA-COST",
+      "title": "Allocate production cost",
+      "sourceDocument": "Mfg \u00a73 / C1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_COST_ALLOC"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MFG-QA-COST"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA03",
+      "title": "Collection",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_COLLECT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA04",
+      "title": "Payment",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_PAY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA05",
+      "title": "Expense",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_EXPENSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA05"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-RETURN",
+      "title": "Return & credit",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_RETURN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-RETURN"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA09",
+      "title": "Revise plan",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_PLAN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA09"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-QA10",
+      "title": "Issue/update",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_UPDATE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-QA10"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-RTL-CM",
+      "title": "Connected Moments retail",
+      "sourceDocument": "Retail \u00a73.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-RTL-CM"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P01",
+      "title": "AN-P01 Target & Budget",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-P01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P02",
+      "title": "AN-P02 Needs Attention",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-P02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P03",
+      "title": "AN-P03 Payment Readiness",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-P03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P04",
+      "title": "AN-P04 Finance",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-P04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-P05",
+      "title": "AN-P05 Activity",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-P05"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M01",
+      "title": "AN-M01 Campaign Moment",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-M01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M02",
+      "title": "AN-M02 People",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-M02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M03",
+      "title": "AN-M03 Channels & Network",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-M03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-M04",
+      "title": "AN-M04 Open Commitments",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-M04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L01",
+      "title": "AN-L01 Life widget 1",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-L01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L02",
+      "title": "AN-L02 Life widget 2",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-L02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L03",
+      "title": "AN-L03 Life widget 3",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-L03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-L04",
+      "title": "AN-L04 Life widget 4",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_LIFE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-L04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME01",
+      "title": "AN-ME01 Memory 1",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-ME01"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME02",
+      "title": "AN-ME02 Memory 2",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-ME02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME03",
+      "title": "AN-ME03 Memory 3",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-ME03"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-AN-ME04",
+      "title": "AN-ME04 Patterns & Decisions",
+      "sourceDocument": "Mkt \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "WIDGET_MEMORY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-AN-ME04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA02",
+      "title": "Update Progress",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_PROGRESS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA02"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA04",
+      "title": "Record Payment",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_PAYMENT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA04"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA07",
+      "title": "Budget/Target revision",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_PLAN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA07"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA08",
+      "title": "Approval/Decision",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_APPROVAL"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA08"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-QA09",
+      "title": "Team Update/Issue",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_UPDATE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-QA09"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-DELIV",
+      "title": "Add deliverable",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_MILESTONE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-DELIV"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-MS",
+      "title": "Add milestone",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_MILESTONE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-MS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-CONTENT",
+      "title": "Plan content",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CONTENT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-CONTENT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-PUB",
+      "title": "Confirm publishing",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CONTENT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-PUB"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-FUND",
+      "title": "Client funding",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CLIENT_FUNDING"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-FUND"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-FUND-OWN-FORBID",
+      "title": "Own: funding forbidden",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MKT_CLIENT_FUNDING"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-FUND-OWN-FORBID"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-MKT-EXT-REFLECT",
+      "title": "Add reflection",
+      "sourceDocument": "Mkt \u00a74B/\u00a711",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_UPDATE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-MKT-EXT-REFLECT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-SETTINGS",
+      "title": "Settings",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-SETTINGS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-DRAFTS",
+      "title": "Draft recovery",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-DRAFTS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-EXPORT",
+      "title": "Export / CSV",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-EXPORT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-APPROVAL-SHEET",
+      "title": "Review and approval sheets",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-APPROVAL-SHEET"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-SOURCE-DRILL",
+      "title": "Source drilldowns",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [
+        "REQ-SHARED-SOURCE-DRILL"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [],
+      "status": "CONTRACT_GAP",
+      "statusReason": "No capability or approved decision linkage in requirement registry",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-01",
+      "title": "Approved policy: Quick amount tax treatment",
+      "sourceDocument": "P1.1A / Trading V5.1 \u00a73/\u00a74; Manufacturing V8.1 App F; Retail V6.0 \u00a75.1",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-02",
+      "title": "Approved policy: Consignment and agency ownership",
+      "sourceDocument": "P1.1A / Trading V5.1 \u00a71 consignment/agency",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-02"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-03",
+      "title": "Approved policy: Retail legacy fulfilment",
+      "sourceDocument": "P1.1A / Retail V6.0 \u00a71/\u00a73/\u00a79; RTL23-08/27",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-04",
+      "title": "Approved policy: Retail deferred handover",
+      "sourceDocument": "P1.1A / Retail V6.0 \u00a74/\u00a79; RTL23-08",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-05",
+      "title": "Approved policy: Manufacturing costing",
+      "sourceDocument": "P1.1A / Manufacturing V8.1 E1/App H/\u00a76",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-06",
+      "title": "Approved policy: Job work ownership",
+      "sourceDocument": "P1.1A / Manufacturing V8.1 \u00a74/D1/E1",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-06"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-08",
+      "title": "Approved policy: Cross-Moment inventory sharing",
+      "sourceDocument": "P1.1A / Trading V5.1 \u00a75; Retail \u00a76; Manufacturing Connected",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-09",
+      "title": "Approved policy: Negative stock",
+      "sourceDocument": "P1.1A / Trading V5.1 stock; Manufacturing essentials/App H",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-09"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-10",
+      "title": "Approved policy: Currency and FX",
+      "sourceDocument": "P1.1A / Trading V5.1 \u00a74 international; Manufacturing international; Retail currency",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-10"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-12",
+      "title": "Approved policy: Approval thresholds",
+      "sourceDocument": "P1.1A / Trading purchase approval; Manufacturing \u00a78; Marketing \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-12"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-15",
+      "title": "Approved policy: Fulfilment metrics",
+      "sourceDocument": "P1.1A / Trading V5.1 \u00a73.1 / M14",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-15"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-17",
+      "title": "Approved policy: Quotation conversion",
+      "sourceDocument": "P1.1A / Manufacturing V8.1 \u00a73/\u00a79/App H",
+      "momentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-24",
+      "title": "Approved policy: Production overcommit",
+      "sourceDocument": "P1.1A / Manufacturing V8.1 D1 / App H",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-24"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D-25",
+      "title": "Approved policy: Country taxation",
+      "sourceDocument": "P1.1A / Trading \u00a74; Manufacturing GST; Retail \u00a78; Marketing tax",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "approved_policy",
+      "capabilityIds": [],
+      "surfaceRequirementIds": [],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-25"
+      ],
+      "status": "COVERED",
+      "statusReason": "Covered via approved decision linkage without capability pack",
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D01-TAX-STATE",
+      "title": "Amount-only tax classification",
+      "sourceDocument": "P1.1A D-01",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "TAX_AMOUNT_ONLY_STATES",
+        "QA_QUICK_SALE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D01-TAX-STATE"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D02-OWNERSHIP",
+      "title": "Stock ownership/custody tags",
+      "sourceDocument": "P1.1A D-02",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "INV_OWNERSHIP_TAGS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D02-OWNERSHIP"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-02"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D03-RECOVERY",
+      "title": "Retail source-linked recovery",
+      "sourceDocument": "P1.1A D-03",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "RTL_SOURCE_RECOVERY"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D03-RECOVERY"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D04-DEFER",
+      "title": "Deferred handover with reservation",
+      "sourceDocument": "P1.1A D-04",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "RTL_DEFERRED_HANDOVER",
+        "QA_FAST_SELL"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D04-DEFER"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D04-PENDING",
+      "title": "Pending handover Needs Attention",
+      "sourceDocument": "P1.1A D-04",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "RTL_DEFERRED_HANDOVER",
+        "WIDGET_PULSE"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D04-PENDING"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D05-OVERHEAD",
+      "title": "Manual overhead allocation",
+      "sourceDocument": "P1.1A D-05",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_MANUAL_OVERHEAD",
+        "MFG_COST_ALLOC"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D05-OVERHEAD"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D06-OWN-MATRIX",
+      "title": "Job work line ownership capture",
+      "sourceDocument": "P1.1A D-06",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_OWNERSHIP_MATRIX",
+        "MFG_JOB_WORK"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D06-OWN-MATRIX"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-06"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D08-SAMECO",
+      "title": "Same-company Connected transfer gate",
+      "sourceDocument": "P1.1A D-08",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "CM_TRANSFER"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D08-SAMECO"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D09-BLOCK",
+      "title": "Negative stock hard block (system)",
+      "sourceDocument": "P1.1A D-09",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "INV_NEGATIVE_HARD_BLOCK"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D09-BLOCK"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-09"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D10-FX",
+      "title": "Manual FX snapshot on foreign txn",
+      "sourceDocument": "P1.1A D-10",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "FX_MANUAL_SNAPSHOT"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D10-FX"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-10"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D12-THRESH",
+      "title": "Configure approval thresholds",
+      "sourceDocument": "P1.1A D-12",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "APPROVAL_CONFIG_THRESHOLDS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D12-THRESH"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-12"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D15-METRICS",
+      "title": "Independent fulfilment metrics",
+      "sourceDocument": "P1.1A D-15",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "METRICS_INDEPENDENT_FULFIL",
+        "WIDGET_MOMENTS"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D15-METRICS"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-15"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D17-CONVERT",
+      "title": "Quotation partial conversion",
+      "sourceDocument": "P1.1A D-17",
+      "momentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "QA_QUOTATION"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D17-CONVERT"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D24-WARN",
+      "title": "Production plan shortage warning",
+      "sourceDocument": "P1.1A D-24",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "MFG_PLAN_OVERCOMMIT_WARN",
+        "MFG_PRODUCTION_PLAN"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D24-WARN"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-24"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    },
+    {
+      "requirementId": "REQ-P11A-D25-TAXCFG",
+      "title": "Tax jurisdiction configuration",
+      "sourceDocument": "P1.1A D-25",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "capabilityIds": [
+        "TAX_INDIA_FIRST_ENGINE",
+        "SETUP_GST"
+      ],
+      "surfaceRequirementIds": [
+        "REQ-P11A-D25-TAXCFG"
+      ],
+      "entityIds": [],
+      "approvedDecisionIds": [
+        "D-25"
+      ],
+      "status": "COVERED",
+      "statusReason": null,
+      "implementationWorkPackage": null,
+      "acceptanceContractIds": []
+    }
+  ]
+}

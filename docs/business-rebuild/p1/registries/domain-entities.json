@@ -1,0 +1,1082 @@
+{
+  "schemaVersion": "p1.1a-draft",
+  "modules": [
+    "company_access",
+    "moment_lifecycle",
+    "guided_setup",
+    "catalogue_categories",
+    "units_conversions",
+    "parties_relationships",
+    "locations",
+    "finance",
+    "taxation",
+    "inventory",
+    "orders_fulfilment",
+    "connected_moments_transfers",
+    "plans_targets",
+    "approvals",
+    "activity_evidence",
+    "media_attachments",
+    "drafts",
+    "analytics",
+    "memory_stories",
+    "manufacturing_production",
+    "marketing_campaigns"
+  ],
+  "entities": [
+    {
+      "id": "Company",
+      "module": "company_access",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": [
+        "T&D L7"
+      ]
+    },
+    {
+      "id": "CompanyMembership",
+      "module": "company_access",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "BusinessMoment",
+      "module": "moment_lifecycle",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "DRAFT\u2192ACTIVE\u2192COMPLETED\u2192REOPENED",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "MomentConfiguration",
+      "module": "guided_setup",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ProductSku",
+      "module": "catalogue_categories",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Material",
+      "module": "catalogue_categories",
+      "ownership": "company",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Category",
+      "module": "catalogue_categories",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "BomRecipe",
+      "module": "catalogue_categories",
+      "ownership": "company",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "versioned",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "UnitConversion",
+      "module": "units_conversions",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Party",
+      "module": "parties_relationships",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "PrincipalRelationship",
+      "module": "parties_relationships",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "JobWorker",
+      "module": "parties_relationships",
+      "ownership": "company",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Location",
+      "module": "locations",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Channel",
+      "module": "catalogue_categories",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "TaxConfiguration",
+      "module": "taxation",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "enable/disable",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "SaleInvoice",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "posted; tax snapshot",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "PurchaseInvoice",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Expense",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CollectionAllocation",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "PaymentAllocation",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "OpeningReceivable",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "OpeningPayable",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CustomerOrder",
+      "module": "orders_fulfilment",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "lifecycle": "commitment",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "SupplierOrder",
+      "module": "orders_fulfilment",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "lifecycle": "commitment",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Quotation",
+      "module": "orders_fulfilment",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "lifecycle": "Draft|Issued|Accepted|PartiallyConverted|FullyConverted|Expired|Cancelled|Superseded",
+      "dependencies": [],
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "id": "OrderLine",
+      "module": "orders_fulfilment",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "lifecycle": "ordered/invoiced/fulfilled independent",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "DispatchMovement",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ReceiptMovement",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "StockAdjustment",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "StockLedgerEntry",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "OpeningStock",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ReturnCredit",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ConnectedTransfer",
+      "module": "connected_moments_transfers",
+      "ownership": "shared",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "Requested\u2192\u2026\u2192Received/Cancelled; same-company only (D-08)",
+      "dependencies": [],
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "id": "CatalogueShare",
+      "module": "connected_moments_transfers",
+      "ownership": "shared",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "PlanTargetVersion",
+      "module": "plans_targets",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "effective-dated",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ApprovalRequest",
+      "module": "approvals",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ActivityUpdate",
+      "module": "activity_evidence",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "MediaAttachment",
+      "module": "media_attachments",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "DraftSnapshot",
+      "module": "drafts",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "WidgetProjection",
+      "module": "analytics",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "MomentStorySnapshot",
+      "module": "memory_stories",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "immutable versioned",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ProductionPlan",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "draft\u2192planned\u2192released\u2192closed",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ProductionRun",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "draft\u2192in progress\u2192pending QC\u2192released",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "QcLotDisposition",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "pending\u2192accepted/held/rejected/rework",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "PackConversion",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ReworkRun",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "JobWorkOrder",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "Give/Take commitment",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "JobWorkCustodyMovement",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "JobWorkServiceInvoice",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CustodyStock",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "customer_owned custody separate from company-owned (D-02/D-06)",
+      "dependencies": [],
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-02",
+        "D-06"
+      ]
+    },
+    {
+      "id": "ProductionCostAllocation",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "id": "Machine",
+      "module": "catalogue_categories",
+      "ownership": "company",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CampaignMembership",
+      "module": "company_access",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CampaignClient",
+      "module": "parties_relationships",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CampaignActivity",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Milestone",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "Deliverable",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "CreativeVersion",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "immutable versions",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ContentPlan",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "PublishEvent",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "MediaBooking",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "commitment until incurred",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ClientInvoice",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ClientFundingReceipt",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "lifecycle": "not fee revenue",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "ResultObservation",
+      "module": "marketing_campaigns",
+      "ownership": "moment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "not accounting sale",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "MetricDefinition",
+      "module": "plans_targets",
+      "ownership": "company",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "",
+      "dependencies": [],
+      "sources": []
+    },
+    {
+      "id": "TaxClassificationState",
+      "module": "taxation",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "NOT_APPLICABLE|TAX_INCLUDED|TAX_EXTRA|NOT_RECORDED",
+      "dependencies": [],
+      "sources": [
+        "D-01"
+      ],
+      "approvedDecisionIds": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "StockOwnershipTag",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "company_owned|consignment|agency|customer_custody",
+      "dependencies": [],
+      "sources": [
+        "D-02"
+      ],
+      "approvedDecisionIds": [
+        "D-02"
+      ]
+    },
+    {
+      "id": "RetailSourceRecovery",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "authorized recovery against verified source",
+      "dependencies": [
+        "SaleInvoice",
+        "PurchaseInvoice"
+      ],
+      "sources": [
+        "D-03"
+      ],
+      "approvedDecisionIds": [
+        "D-03"
+      ]
+    },
+    {
+      "id": "PendingHandoverIssue",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "open\u2192partial\u2192complete/cancelled",
+      "dependencies": [
+        "SaleInvoice",
+        "StockReservation"
+      ],
+      "sources": [
+        "D-04"
+      ],
+      "approvedDecisionIds": [
+        "D-04"
+      ]
+    },
+    {
+      "id": "StockReservation",
+      "module": "inventory",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "lifecycle": "active\u2192released/consumed",
+      "dependencies": [
+        "StockLedgerEntry"
+      ],
+      "sources": [
+        "D-04",
+        "D-09"
+      ],
+      "approvedDecisionIds": [
+        "D-04"
+      ]
+    },
+    {
+      "id": "ManualOverheadAllocation",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "allocated from eligible Expense",
+      "dependencies": [
+        "Expense",
+        "ProductionRun"
+      ],
+      "sources": [
+        "D-05"
+      ],
+      "approvedDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "id": "JobWorkLineOwnership",
+      "module": "manufacturing_production",
+      "ownership": "moment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "lifecycle": "per-line ownership matrix",
+      "dependencies": [
+        "JobWorkOrder"
+      ],
+      "sources": [
+        "D-06"
+      ],
+      "approvedDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "id": "FxRateSnapshot",
+      "module": "finance",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "immutable per transaction",
+      "dependencies": [],
+      "sources": [
+        "D-10"
+      ],
+      "approvedDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "id": "ApprovalThresholdRule",
+      "module": "approvals",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "configurable effective-dated",
+      "dependencies": [],
+      "sources": [
+        "D-12"
+      ],
+      "approvedDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "id": "FulfilmentQuantitySet",
+      "module": "orders_fulfilment",
+      "ownership": "moment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "lifecycle": "ordered/invoiced/moved independent",
+      "dependencies": [
+        "OrderLine"
+      ],
+      "sources": [
+        "D-15"
+      ],
+      "approvedDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "id": "TaxJurisdictionConfig",
+      "module": "taxation",
+      "ownership": "company",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "lifecycle": "country-aware; India GST first",
+      "dependencies": [],
+      "sources": [
+        "D-25"
+      ],
+      "approvedDecisionIds": [
+        "D-25"
+      ]
+    }
+  ]
+}

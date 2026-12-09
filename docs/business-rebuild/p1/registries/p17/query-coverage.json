@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "total": 99,
+  "queries": [
+    {
+      "queryId": "Q-REQ-TD-PULSE-FINANCE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ATTN",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-PAY",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-TARGET",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-DIST",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ACT",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-GST",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-ORDERS",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-STOCK",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-QA-HUB",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HUB",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-WIM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-LIFE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MEM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-RTL-PULSE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-RTL-MEM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-RTL-MOM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-RTL-LIFE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-PULSE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-MOM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-LIFE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-MEM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-LOADING",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-EMPTY",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-ERROR",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-RESTRICTED",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-OFFLINE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M01",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M04",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M02",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M03",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-DEALER",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-WH",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-1",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-2",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-3",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-4",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-5",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-6",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-1",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-2",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-3",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-4",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-5",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-6",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-7",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-8",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-9",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-10",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-11",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-12",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HIST",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-STOCK",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ATTN",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-QUAL",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ORD",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-MAT",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-SALES",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COST",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COLLECT",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-PAY",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-STOCK",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-RHYTHM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ACT",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-GST",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PLANS",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-CO",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PO",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PEOPLE",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-MONEY",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-RTL-CM",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P01",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P02",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P03",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P04",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P05",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M01",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M02",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M03",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M04",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L01",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L02",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L03",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L04",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME01",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME02",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME03",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME04",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SETTINGS",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-DRAFTS",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-EXPORT",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-APPROVAL-SHEET",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SOURCE-DRILL",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-P11A-D04-PENDING",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    },
+    {
+      "queryId": "Q-REQ-P11A-D15-METRICS",
+      "description": "",
+      "companyScoped": true,
+      "financialVisibility": "policy_bound",
+      "status": "COVERED"
+    }
+  ]
+}

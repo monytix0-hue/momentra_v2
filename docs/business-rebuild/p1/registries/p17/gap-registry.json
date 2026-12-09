@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "gapCount": 15,
+  "gaps": [
+    {
+      "gapId": "GAP-SRC-ARCH-DIAGRAMS",
+      "category": "SOURCE_GAP",
+      "severity": "non_blocking",
+      "summary": "Architecture diagrams NOT_SUPPLIED in baseline import",
+      "blocksP18Freeze": false
+    },
+    {
+      "gapId": "GAP-SRC-EMPTY-STATES",
+      "category": "SOURCE_GAP",
+      "severity": "non_blocking",
+      "summary": "Shared empty-states HTML NOT_SUPPLIED",
+      "blocksP18Freeze": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-CONSENT",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-CONSENT requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-CONSENT",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-DURATION",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-DURATION requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-DURATION",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-FINCLASS",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-FINCLASS requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-FINCLASS",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-WRITE",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-WRITE requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-WRITE",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-EXPORT",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-EXPORT requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-EXPORT",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-NOTIFY",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-NOTIFY requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-NOTIFY",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-REVIEW",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-REVIEW requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-REVIEW",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-SEC-P16A-EG-RETENTION",
+      "category": "PRODUCT_DECISION_REQUIRED",
+      "severity": "fail_closed",
+      "summary": "Emergency governance decision SEC-P16A-EG-RETENTION requires product approval",
+      "relatedDecisionId": "SEC-P16A-EG-RETENTION",
+      "blocksEmergencyRuntime": true,
+      "blocksBackendVerification": false
+    },
+    {
+      "gapId": "GAP-REL-GST-STATUTORY",
+      "category": "RELEASE_GATE",
+      "severity": "production",
+      "summary": "REL-STAT-01 GST statutory checklist unsigned \u2014 blocks production tax claims",
+      "relatedDecisionId": "REL-STAT-01",
+      "blocksProductionTaxClaims": true
+    },
+    {
+      "gapId": "GAP-ENG-OUTBOX-HOLD",
+      "category": "RELEASE_GATE",
+      "severity": "production",
+      "summary": "ENG-P14-04 shared outbox production activation HOLD retained",
+      "relatedDecisionId": "ENG-P14-04",
+      "blocksSharedOutboxProduction": true
+    },
+    {
+      "gapId": "GAP-ENG-OPENAPI-MERGE",
+      "category": "IMPLEMENTATION_PENDING",
+      "severity": "engineering",
+      "summary": "ENG-P14-03 OpenAPI merge into canonical momentra-v1.yaml not executed in design phases",
+      "relatedDecisionId": "ENG-P14-03",
+      "draftPath": "docs/business-rebuild/p1/registries/p14/openapi.biz.v1.draft.json"
+    },
+    {
+      "gapId": "GAP-SEC-RLS",
+      "category": "IMPLEMENTATION_PENDING",
+      "severity": "engineering",
+      "summary": "SEC-P16-03 PostgreSQL RLS evaluation deferred \u2014 app-layer authz canonical at P1.6A",
+      "relatedDecisionId": "SEC-P16-03"
+    },
+    {
+      "gapId": "GAP-SEC-EMERGENCY-RUNTIME",
+      "category": "IMPLEMENTATION_PENDING",
+      "severity": "engineering",
+      "summary": "Emergency access runtime routes and break-glass middleware not registered",
+      "relatedDecisionId": "SEC-P16-04"
+    }
+  ]
+}

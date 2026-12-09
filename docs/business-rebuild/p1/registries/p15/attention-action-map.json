@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "actions": [
+    {
+      "ruleId": "ATTN-OVERDUE-AR",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-OVERDUE-AP",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-LOW-STOCK",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-OOS",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-PENDING-HANDOVER",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-PENDING-DISPATCH",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-PENDING-RECEIPT",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-TRANSFER-DELAY",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-MAT-SHORT",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-PROD-DELAY",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-PROD-OVERCOMMIT",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-QC-HOLD",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-REWORK",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-JW-DELAY",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-CAMP-DELAY",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-CREATIVE-APPROVAL",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-APPROVAL",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-BUDGET",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-TARGET-RISK",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-INCOMPLETE-COST",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-INCOMPLETE-TAX",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-FX-MISSING",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-FX-UNSUPPORTED",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    },
+    {
+      "ruleId": "ATTN-UNSUPPORTED-RECON",
+      "eligibleActions": [
+        "view_drilldown",
+        "open_source_record"
+      ],
+      "notificationEligible": true
+    }
+  ]
+}

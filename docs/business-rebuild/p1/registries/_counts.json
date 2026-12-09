@@ -1,0 +1,21 @@
+{
+  "before_p11a": {
+    "momentTypes": 5,
+    "capabilities": 64,
+    "entities": 65,
+    "surfaces": 183,
+    "requirements": 201
+  },
+  "after_p11a": {
+    "momentTypes": 5,
+    "capabilities": 76,
+    "entities": 76,
+    "surfaces": 198,
+    "requirements": 230,
+    "productDecisionsApproved": 14,
+    "downstreamOpenQuestions": 7,
+    "widgetLikeSurfaces": 83,
+    "quickAddSurfaces": 75,
+    "forbiddenSurfaces": 3
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "gateCount": 3,
+  "gates": [
+    {
+      "gateId": "REL-STAT-01",
+      "jurisdiction": "IN_GST",
+      "status": "POLICY_APPROVED \u2014 STATUTORY_RELEASE_GATE_OPEN",
+      "blocksProductionTaxClaims": true,
+      "operationalAllowed": true,
+      "checklistRequiredBeforeProductionClaims": true,
+      "metricsAffected": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX"
+      ],
+      "acceptanceRefs": [
+        "INT-P15-ATC-014"
+      ]
+    },
+    {
+      "gateId": "REL-PROD-HOLD-01",
+      "title": "Shared outbox production HOLD (ENG-P14-04)",
+      "status": "OPEN",
+      "blocksProduction": true,
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ]
+    },
+    {
+      "gateId": "REL-BIZ-ROUTES-01",
+      "title": "No runtime Business routes until P2 implementation authorization",
+      "status": "OPEN",
+      "acceptanceRefs": [
+        "SEC-P16A-ATC-062"
+      ]
+    }
+  ],
+  "productionHold": true
+}

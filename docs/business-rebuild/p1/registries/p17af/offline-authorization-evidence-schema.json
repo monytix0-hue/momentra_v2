@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL",
+  "serverIssued": true,
+  "notAlternateAuthCredential": true,
+  "shortestClassWins": true,
+  "fields": [
+    {
+      "name": "evidenceId",
+      "required": true,
+      "type": "uuid"
+    },
+    {
+      "name": "issuedAt",
+      "required": true,
+      "type": "datetime"
+    },
+    {
+      "name": "expiresAt",
+      "required": true,
+      "type": "datetime"
+    },
+    {
+      "name": "authorizationClasses",
+      "required": true,
+      "type": "string[]"
+    },
+    {
+      "name": "companyId",
+      "required": true
+    },
+    {
+      "name": "userId",
+      "required": true
+    },
+    {
+      "name": "deviceInstallationId",
+      "required": true
+    },
+    {
+      "name": "permissionSnapshotVersion",
+      "required": true
+    },
+    {
+      "name": "momentScope",
+      "required": false,
+      "type": "object"
+    },
+    {
+      "name": "serverSignature",
+      "required": true
+    },
+    {
+      "name": "maxTtlHoursByClass",
+      "required": true,
+      "type": "object"
+    }
+  ],
+  "validationRules": [
+    "reject_client_issued_evidence",
+    "reject_expired_evidence_at_commit",
+    "reject_clock_extension_beyond_server_expiresAt",
+    "revalidate_online_before_commit_when_stale"
+  ]
+}

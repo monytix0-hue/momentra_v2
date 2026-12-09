@@ -1,0 +1,134 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "authorization": "PASS permits REQUESTING P2 auth \u2014 does NOT authorize implementation",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "blockedPackages": [
+    {
+      "blocksOfflinePersistenceOnly": true,
+      "id": "WP-OFF-02",
+      "reason": "Blocked by ENG-P17A-LOCAL-STORAGE-TECH deferred spike"
+    },
+    {
+      "blocksOfflinePersistenceOnly": true,
+      "id": "WP-OFF-03",
+      "reason": "Blocked by ENG-P17A-LOCAL-STORAGE-TECH deferred spike"
+    }
+  ],
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "foundationAliases": [
+    {
+      "canonicalWorkPackageId": "WP-P2.1",
+      "dependsOn": [],
+      "phase": "P2",
+      "proposedFoundationId": "P2.1",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Module and namespace isolation"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.2",
+      "dependsOn": [
+        "WP-P2.1"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.2",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Additive database foundation"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.3",
+      "dependsOn": [
+        "WP-P2.2"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.3",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Company Workspace and membership"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.4",
+      "dependsOn": [
+        "WP-P2.3"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.4",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Roles and authorization"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.5",
+      "dependsOn": [
+        "WP-P2.4"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.5",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Moment lifecycle and capabilities"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.6",
+      "dependsOn": [
+        "WP-P2.5"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.6",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Shared master data"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.7",
+      "dependsOn": [
+        "WP-P2.6"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.7",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Command infrastructure"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.8",
+      "dependsOn": [
+        "WP-P2.7"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.8",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Approval and audit"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.9",
+      "dependsOn": [
+        "WP-P2.8"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.9",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Event and outbox integration"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.10",
+      "dependsOn": [
+        "WP-P2.9"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.10",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Foundation verification"
+    }
+  ],
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "p2EntryPackage": "WP-P2.1",
+  "p2ExitGatePackage": "WP-P2.10",
+  "p2FoundationPackagesReady": 10,
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "spikeRef": "registries/p17af/local-storage-engineering-spike.json",
+  "spikeWorkPackageId": "WP-OFF-STORAGE-SPIKE",
+  "unauthorizedRuntimeChanges": 0
+}

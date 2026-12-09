@@ -1,0 +1,1840 @@
+{
+  "schemaVersion": "p1.2-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "tests": [
+    {
+      "testId": "AT-P12-01",
+      "title": "Sale 59000 collect 20k then 10k AR 29000",
+      "kind": "positive",
+      "commands": [
+        "RecordSale",
+        "CollectMoney"
+      ],
+      "productDecisionIds": [],
+      "expectation": "AR remaining 29000; no duplicate revenue"
+    },
+    {
+      "testId": "AT-P12-02",
+      "title": "Amount-only incomplete tax no stock",
+      "kind": "positive",
+      "commands": [
+        "RecordSale"
+      ],
+      "productDecisionIds": [
+        "D-01"
+      ],
+      "expectation": "NOT_RECORDED tax; no stock; no fabricated GST heads"
+    },
+    {
+      "testId": "AT-P12-03",
+      "title": "Retail deferred handover reservation",
+      "kind": "positive",
+      "commands": [
+        "FastSellCheckout"
+      ],
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ],
+      "expectation": "physical on-hand unchanged; available reduced; pending issue"
+    },
+    {
+      "testId": "AT-P12-04",
+      "title": "Later retail handover once",
+      "kind": "positive",
+      "commands": [
+        "CompleteHandover"
+      ],
+      "productDecisionIds": [
+        "D-04"
+      ],
+      "expectation": "reservation released; physical issue once; no second sale"
+    },
+    {
+      "testId": "AT-P12-05",
+      "title": "Retail customer-order rejected",
+      "kind": "negative",
+      "commands": [
+        "CreateCustomerOrder"
+      ],
+      "productDecisionIds": [
+        "D-03"
+      ],
+      "expectation": "CAPABILITY_NOT_AVAILABLE"
+    },
+    {
+      "testId": "AT-P12-06",
+      "title": "Concurrent checkout cannot oversell",
+      "kind": "concurrency",
+      "commands": [
+        "FastSellCheckout"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "one succeeds; other INSUFFICIENT_AVAILABLE_QUANTITY"
+    },
+    {
+      "testId": "AT-P12-07",
+      "title": "Split tender reconciles",
+      "kind": "positive",
+      "commands": [
+        "ApplySplitTender",
+        "FastSellCheckout"
+      ],
+      "productDecisionIds": [],
+      "expectation": "parts >0 sum to received"
+    },
+    {
+      "testId": "AT-P12-08",
+      "title": "Purchase 100 receive 60 consume 40",
+      "kind": "positive",
+      "commands": [
+        "RecordPurchase",
+        "ReceiveGoods",
+        "RecordMaterialConsumption"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "on-hand 20; pending receipt 40"
+    },
+    {
+      "testId": "AT-P12-09",
+      "title": "Production 100 accepted 75",
+      "kind": "positive",
+      "commands": [
+        "StartProduction",
+        "RecordProductionOutputs",
+        "RecordQcDisposition",
+        "ReleaseAcceptedOutput"
+      ],
+      "productDecisionIds": [],
+      "expectation": "75 sellable; rejected not sellable"
+    },
+    {
+      "testId": "AT-P12-10",
+      "title": "Plan overcommit warn; neg consume reject",
+      "kind": "positive",
+      "commands": [
+        "CreateProductionPlan",
+        "RecordMaterialConsumption"
+      ],
+      "productDecisionIds": [
+        "D-24",
+        "D-09"
+      ],
+      "expectation": "warn on plan; execution INSUFFICIENT_STOCK"
+    },
+    {
+      "testId": "AT-P12-11",
+      "title": "Customer-owned custody excluded",
+      "kind": "positive",
+      "commands": [
+        "CreateJobWorkOrder",
+        "RecordJobWorkCustodyMovement"
+      ],
+      "productDecisionIds": [
+        "D-06",
+        "D-02"
+      ],
+      "expectation": "custody not company-owned stock"
+    },
+    {
+      "testId": "AT-P12-12",
+      "title": "Job-work overbilling rejected",
+      "kind": "negative",
+      "commands": [
+        "RecordJobWorkServiceInvoice"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "expectation": "OVER_FULFILMENT"
+    },
+    {
+      "testId": "AT-P12-13",
+      "title": "Manual overhead cannot exceed/duplicate",
+      "kind": "negative",
+      "commands": [
+        "AllocateProductionCost"
+      ],
+      "productDecisionIds": [
+        "D-05"
+      ],
+      "expectation": "OVER_ALLOCATION or duplicate reject"
+    },
+    {
+      "testId": "AT-P12-14",
+      "title": "Partial quotation conversion limit",
+      "kind": "positive",
+      "commands": [
+        "ConvertQuotation"
+      ],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "expectation": "cannot exceed remaining; commitment only"
+    },
+    {
+      "testId": "AT-P12-15",
+      "title": "Order invoice vs dispatch independent",
+      "kind": "positive",
+      "commands": [
+        "CreateCustomerOrder",
+        "RecordSale",
+        "DispatchGoods"
+      ],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "expectation": "independent remainings"
+    },
+    {
+      "testId": "AT-P12-16",
+      "title": "Same-company transfer no revenue",
+      "kind": "positive",
+      "commands": [
+        "InitiateTransfer",
+        "DispatchTransfer",
+        "ReceiveTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "expectation": "no artificial revenue/purchase"
+    },
+    {
+      "testId": "AT-P12-17",
+      "title": "Cross-company transfer rejected",
+      "kind": "negative",
+      "commands": [
+        "InitiateTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "expectation": "CAPABILITY_NOT_AVAILABLE or FORBIDDEN"
+    },
+    {
+      "testId": "AT-P12-18",
+      "title": "FX snapshot required",
+      "kind": "negative",
+      "commands": [
+        "RecordSale"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "FX_SNAPSHOT_REQUIRED",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ]
+    },
+    {
+      "testId": "AT-P12-19",
+      "title": "Cross-currency settlement rejected",
+      "kind": "negative",
+      "commands": [
+        "CollectMoney"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "CROSS_CURRENCY_SETTLEMENT_UNSUPPORTED",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ]
+    },
+    {
+      "testId": "AT-P12-20",
+      "title": "Own Campaign client invoice/collection rejected",
+      "kind": "negative",
+      "commands": [
+        "RecordClientInvoice",
+        "RecordClientCollection"
+      ],
+      "productDecisionIds": [],
+      "expectation": "CAPABILITY_NOT_AVAILABLE"
+    },
+    {
+      "testId": "AT-P12-21",
+      "title": "Attributed sales observational",
+      "kind": "positive",
+      "commands": [
+        "RecordCampaignResult"
+      ],
+      "productDecisionIds": [],
+      "expectation": "no accounting sale"
+    },
+    {
+      "testId": "AT-P12-22",
+      "title": "Duplicate retry one posting",
+      "kind": "idempotency",
+      "commands": [
+        "RecordSale"
+      ],
+      "productDecisionIds": [],
+      "expectation": "identical Idempotency-Key replays result"
+    },
+    {
+      "testId": "AT-P12-23",
+      "title": "Stale source version conflict",
+      "kind": "concurrency",
+      "commands": [
+        "CollectMoney"
+      ],
+      "productDecisionIds": [],
+      "expectation": "SOURCE_VERSION_CONFLICT / VERSION_CONFLICT"
+    },
+    {
+      "testId": "AT-P12-24",
+      "title": "Unauthorized financial masked",
+      "kind": "authorization",
+      "commands": [
+        "CollectMoney"
+      ],
+      "productDecisionIds": [],
+      "expectation": "GOVERNANCE_DENIED; no restricted values in error"
+    },
+    {
+      "testId": "AT-P12-25",
+      "title": "Approval cannot bypass stock",
+      "kind": "authorization",
+      "commands": [
+        "ApproveRequest",
+        "DispatchGoods"
+      ],
+      "productDecisionIds": [
+        "D-12",
+        "D-09"
+      ],
+      "expectation": "INSUFFICIENT_STOCK after revalidation"
+    },
+    {
+      "testId": "AT-P12-26",
+      "title": "Tax config change preserves snapshots",
+      "kind": "positive",
+      "commands": [
+        "ConfigureTaxProfile",
+        "RecordSale"
+      ],
+      "productDecisionIds": [
+        "D-25"
+      ],
+      "expectation": "historic snapshots unchanged"
+    },
+    {
+      "testId": "AT-P12-27",
+      "title": "Legacy retail recovery no finance dup",
+      "kind": "positive",
+      "commands": [
+        "RecoverLegacyRetailFulfilment"
+      ],
+      "productDecisionIds": [
+        "D-03"
+      ],
+      "expectation": "inventory only; no duplicate invoice"
+    },
+    {
+      "testId": "AT-P12-28",
+      "title": "Unsupported statutory transfer blocked",
+      "kind": "negative",
+      "commands": [
+        "InitiateTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "expectation": "TAX_TREATMENT_UNSUPPORTED"
+    },
+    {
+      "testId": "AT-P12-29",
+      "title": "Correction preserves lineage",
+      "kind": "positive",
+      "commands": [
+        "CorrectOrReversePostedRecord"
+      ],
+      "productDecisionIds": [],
+      "expectation": "original retained; audit chain"
+    },
+    {
+      "testId": "AT-P12-30",
+      "title": "Failed TX no partial writes/outbox",
+      "kind": "concurrency",
+      "commands": [
+        "RecordSale"
+      ],
+      "productDecisionIds": [],
+      "expectation": "rollback; no outbox events"
+    },
+    {
+      "testId": "AT-CMD-CreateCompany",
+      "title": "Command contract smoke: CreateCompany",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateCompany"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-UpdateCompanySettings",
+      "title": "Command contract smoke: UpdateCompanySettings",
+      "kind": "contract_smoke",
+      "commands": [
+        "UpdateCompanySettings"
+      ],
+      "productDecisionIds": [
+        "D-10",
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-InviteCompanyMember",
+      "title": "Command contract smoke: InviteCompanyMember",
+      "kind": "contract_smoke",
+      "commands": [
+        "InviteCompanyMember"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RedeemCompanyInvite",
+      "title": "Command contract smoke: RedeemCompanyInvite",
+      "kind": "contract_smoke",
+      "commands": [
+        "RedeemCompanyInvite"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AssignMomentRole",
+      "title": "Command contract smoke: AssignMomentRole",
+      "kind": "contract_smoke",
+      "commands": [
+        "AssignMomentRole"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ConfigureApprovalPolicy",
+      "title": "Command contract smoke: ConfigureApprovalPolicy",
+      "kind": "contract_smoke",
+      "commands": [
+        "ConfigureApprovalPolicy"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RevokeAccess",
+      "title": "Command contract smoke: RevokeAccess",
+      "kind": "contract_smoke",
+      "commands": [
+        "RevokeAccess"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateMomentSetupDraft",
+      "title": "Command contract smoke: CreateMomentSetupDraft",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateMomentSetupDraft"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-UpdateMomentSetup",
+      "title": "Command contract smoke: UpdateMomentSetup",
+      "kind": "contract_smoke",
+      "commands": [
+        "UpdateMomentSetup"
+      ],
+      "productDecisionIds": [
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ConfigureMomentCapabilities",
+      "title": "Command contract smoke: ConfigureMomentCapabilities",
+      "kind": "contract_smoke",
+      "commands": [
+        "ConfigureMomentCapabilities"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ActivateMoment",
+      "title": "Command contract smoke: ActivateMoment",
+      "kind": "contract_smoke",
+      "commands": [
+        "ActivateMoment"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-UpdateAuthorizedMomentSettings",
+      "title": "Command contract smoke: UpdateAuthorizedMomentSettings",
+      "kind": "contract_smoke",
+      "commands": [
+        "UpdateAuthorizedMomentSettings"
+      ],
+      "productDecisionIds": [
+        "D-12",
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CloseMoment",
+      "title": "Command contract smoke: CloseMoment",
+      "kind": "contract_smoke",
+      "commands": [
+        "CloseMoment"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ArchiveMoment",
+      "title": "Command contract smoke: ArchiveMoment",
+      "kind": "contract_smoke",
+      "commands": [
+        "ArchiveMoment"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReopenMoment",
+      "title": "Command contract smoke: ReopenMoment",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReopenMoment"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateProduct",
+      "title": "Command contract smoke: CreateProduct",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateProduct"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-UpdateProduct",
+      "title": "Command contract smoke: UpdateProduct",
+      "kind": "contract_smoke",
+      "commands": [
+        "UpdateProduct"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateMaterial",
+      "title": "Command contract smoke: CreateMaterial",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateMaterial"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateCategory",
+      "title": "Command contract smoke: CreateCategory",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateCategory"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateSubcategory",
+      "title": "Command contract smoke: CreateSubcategory",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateSubcategory"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateUnitConversion",
+      "title": "Command contract smoke: CreateUnitConversion",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateUnitConversion"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateCustomer",
+      "title": "Command contract smoke: CreateCustomer",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateCustomer"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateBuyer",
+      "title": "Command contract smoke: CreateBuyer",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateBuyer"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateSupplier",
+      "title": "Command contract smoke: CreateSupplier",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateSupplier"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreatePrincipal",
+      "title": "Command contract smoke: CreatePrincipal",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreatePrincipal"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateJobWorker",
+      "title": "Command contract smoke: CreateJobWorker",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateJobWorker"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateLocation",
+      "title": "Command contract smoke: CreateLocation",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateLocation"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateChannel",
+      "title": "Command contract smoke: CreateChannel",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateChannel"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateMachine",
+      "title": "Command contract smoke: CreateMachine",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateMachine"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateBomRecipe",
+      "title": "Command contract smoke: CreateBomRecipe",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateBomRecipe"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReviseBomRecipe",
+      "title": "Command contract smoke: ReviseBomRecipe",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReviseBomRecipe"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordSale",
+      "title": "Command contract smoke: RecordSale",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordSale"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-10",
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordPurchase",
+      "title": "Command contract smoke: RecordPurchase",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordPurchase"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-10",
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordExpense",
+      "title": "Command contract smoke: RecordExpense",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordExpense"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CollectMoney",
+      "title": "Command contract smoke: CollectMoney",
+      "kind": "contract_smoke",
+      "commands": [
+        "CollectMoney"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-PaySomeone",
+      "title": "Command contract smoke: PaySomeone",
+      "kind": "contract_smoke",
+      "commands": [
+        "PaySomeone"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordCustomerAdvance",
+      "title": "Command contract smoke: RecordCustomerAdvance",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordCustomerAdvance"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AllocateAdvance",
+      "title": "Command contract smoke: AllocateAdvance",
+      "kind": "contract_smoke",
+      "commands": [
+        "AllocateAdvance"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordOpeningReceivable",
+      "title": "Command contract smoke: RecordOpeningReceivable",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordOpeningReceivable"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordOpeningPayable",
+      "title": "Command contract smoke: RecordOpeningPayable",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordOpeningPayable"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordCredit",
+      "title": "Command contract smoke: RecordCredit",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordCredit"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordRefund",
+      "title": "Command contract smoke: RecordRefund",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordRefund"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CorrectOrReversePostedRecord",
+      "title": "Command contract smoke: CorrectOrReversePostedRecord",
+      "kind": "contract_smoke",
+      "commands": [
+        "CorrectOrReversePostedRecord"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ConfigureTaxProfile",
+      "title": "Command contract smoke: ConfigureTaxProfile",
+      "kind": "contract_smoke",
+      "commands": [
+        "ConfigureTaxProfile"
+      ],
+      "productDecisionIds": [
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ResolveIncompleteTaxClassification",
+      "title": "Command contract smoke: ResolveIncompleteTaxClassification",
+      "kind": "contract_smoke",
+      "commands": [
+        "ResolveIncompleteTaxClassification"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CaptureFxSnapshot",
+      "title": "Command contract smoke: CaptureFxSnapshot",
+      "kind": "contract_smoke",
+      "commands": [
+        "CaptureFxSnapshot"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ]
+    },
+    {
+      "testId": "AT-CMD-RecordClientInvoice",
+      "title": "Command contract smoke: RecordClientInvoice",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordClientInvoice"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordClientCollection",
+      "title": "Command contract smoke: RecordClientCollection",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordClientCollection"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateQuotation",
+      "title": "Command contract smoke: CreateQuotation",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateQuotation"
+      ],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-IssueQuotation",
+      "title": "Command contract smoke: IssueQuotation",
+      "kind": "contract_smoke",
+      "commands": [
+        "IssueQuotation"
+      ],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReviseAndReissueQuotation",
+      "title": "Command contract smoke: ReviseAndReissueQuotation",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReviseAndReissueQuotation"
+      ],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AcceptQuotation",
+      "title": "Command contract smoke: AcceptQuotation",
+      "kind": "contract_smoke",
+      "commands": [
+        "AcceptQuotation"
+      ],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ConvertQuotation",
+      "title": "Command contract smoke: ConvertQuotation",
+      "kind": "contract_smoke",
+      "commands": [
+        "ConvertQuotation"
+      ],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateCustomerOrder",
+      "title": "Command contract smoke: CreateCustomerOrder",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateCustomerOrder"
+      ],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateSupplierOrder",
+      "title": "Command contract smoke: CreateSupplierOrder",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateSupplierOrder"
+      ],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AmendCommitment",
+      "title": "Command contract smoke: AmendCommitment",
+      "kind": "contract_smoke",
+      "commands": [
+        "AmendCommitment"
+      ],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CancelCommitment",
+      "title": "Command contract smoke: CancelCommitment",
+      "kind": "contract_smoke",
+      "commands": [
+        "CancelCommitment"
+      ],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-LinkInvoiceToSourceLines",
+      "title": "Command contract smoke: LinkInvoiceToSourceLines",
+      "kind": "contract_smoke",
+      "commands": [
+        "LinkInvoiceToSourceLines"
+      ],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordOpeningStock",
+      "title": "Command contract smoke: RecordOpeningStock",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordOpeningStock"
+      ],
+      "productDecisionIds": [
+        "D-02",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReceiveGoods",
+      "title": "Command contract smoke: ReceiveGoods",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReceiveGoods"
+      ],
+      "productDecisionIds": [
+        "D-09",
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-DispatchGoods",
+      "title": "Command contract smoke: DispatchGoods",
+      "kind": "contract_smoke",
+      "commands": [
+        "DispatchGoods"
+      ],
+      "productDecisionIds": [
+        "D-09",
+        "D-15"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CompleteHandover",
+      "title": "Command contract smoke: CompleteHandover",
+      "kind": "contract_smoke",
+      "commands": [
+        "CompleteHandover"
+      ],
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReserveStock",
+      "title": "Command contract smoke: ReserveStock",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReserveStock"
+      ],
+      "productDecisionIds": [
+        "D-09",
+        "D-04"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReleaseReservation",
+      "title": "Command contract smoke: ReleaseReservation",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReleaseReservation"
+      ],
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AdjustStock",
+      "title": "Command contract smoke: AdjustStock",
+      "kind": "contract_smoke",
+      "commands": [
+        "AdjustStock"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RequestStockTransfer",
+      "title": "Command contract smoke: RequestStockTransfer",
+      "kind": "contract_smoke",
+      "commands": [
+        "RequestStockTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ApproveStockRequest",
+      "title": "Command contract smoke: ApproveStockRequest",
+      "kind": "contract_smoke",
+      "commands": [
+        "ApproveStockRequest"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-InitiateTransfer",
+      "title": "Command contract smoke: InitiateTransfer",
+      "kind": "contract_smoke",
+      "commands": [
+        "InitiateTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-DispatchTransfer",
+      "title": "Command contract smoke: DispatchTransfer",
+      "kind": "contract_smoke",
+      "commands": [
+        "DispatchTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReceiveTransfer",
+      "title": "Command contract smoke: ReceiveTransfer",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReceiveTransfer"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReturnGoods",
+      "title": "Command contract smoke: ReturnGoods",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReturnGoods"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CorrectPhysicalMovement",
+      "title": "Command contract smoke: CorrectPhysicalMovement",
+      "kind": "contract_smoke",
+      "commands": [
+        "CorrectPhysicalMovement"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ShareCatalogueItem",
+      "title": "Command contract smoke: ShareCatalogueItem",
+      "kind": "contract_smoke",
+      "commands": [
+        "ShareCatalogueItem"
+      ],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-SetStockOwnershipTag",
+      "title": "Command contract smoke: SetStockOwnershipTag",
+      "kind": "contract_smoke",
+      "commands": [
+        "SetStockOwnershipTag"
+      ],
+      "productDecisionIds": [
+        "D-02",
+        "D-06"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-FastSellCheckout",
+      "title": "Command contract smoke: FastSellCheckout",
+      "kind": "contract_smoke",
+      "commands": [
+        "FastSellCheckout"
+      ],
+      "productDecisionIds": [
+        "D-04",
+        "D-01",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ApplySplitTender",
+      "title": "Command contract smoke: ApplySplitTender",
+      "kind": "contract_smoke",
+      "commands": [
+        "ApplySplitTender"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-BuildRepeatSaleDraft",
+      "title": "Command contract smoke: BuildRepeatSaleDraft",
+      "kind": "contract_smoke",
+      "commands": [
+        "BuildRepeatSaleDraft"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecoverLegacyRetailFulfilment",
+      "title": "Command contract smoke: RecoverLegacyRetailFulfilment",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecoverLegacyRetailFulfilment"
+      ],
+      "productDecisionIds": [
+        "D-03",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateProductionPlan",
+      "title": "Command contract smoke: CreateProductionPlan",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateProductionPlan"
+      ],
+      "productDecisionIds": [
+        "D-24"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ApproveOrReleaseProductionPlan",
+      "title": "Command contract smoke: ApproveOrReleaseProductionPlan",
+      "kind": "contract_smoke",
+      "commands": [
+        "ApproveOrReleaseProductionPlan"
+      ],
+      "productDecisionIds": [
+        "D-24",
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-StartProduction",
+      "title": "Command contract smoke: StartProduction",
+      "kind": "contract_smoke",
+      "commands": [
+        "StartProduction"
+      ],
+      "productDecisionIds": [
+        "D-09",
+        "D-24"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-SaveProductionProgress",
+      "title": "Command contract smoke: SaveProductionProgress",
+      "kind": "contract_smoke",
+      "commands": [
+        "SaveProductionProgress"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordMaterialConsumption",
+      "title": "Command contract smoke: RecordMaterialConsumption",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordMaterialConsumption"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReturnUnusedMaterials",
+      "title": "Command contract smoke: ReturnUnusedMaterials",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReturnUnusedMaterials"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordProductionOutputs",
+      "title": "Command contract smoke: RecordProductionOutputs",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordProductionOutputs"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordQcDisposition",
+      "title": "Command contract smoke: RecordQcDisposition",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordQcDisposition"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReleaseAcceptedOutput",
+      "title": "Command contract smoke: ReleaseAcceptedOutput",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReleaseAcceptedOutput"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-PackProducts",
+      "title": "Command contract smoke: PackProducts",
+      "kind": "contract_smoke",
+      "commands": [
+        "PackProducts"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordRework",
+      "title": "Command contract smoke: RecordRework",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordRework"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateJobWorkOrder",
+      "title": "Command contract smoke: CreateJobWorkOrder",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateJobWorkOrder"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordJobWorkCustodyMovement",
+      "title": "Command contract smoke: RecordJobWorkCustodyMovement",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordJobWorkCustodyMovement"
+      ],
+      "productDecisionIds": [
+        "D-06",
+        "D-09",
+        "D-02"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordCompletedBillableWork",
+      "title": "Command contract smoke: RecordCompletedBillableWork",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordCompletedBillableWork"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordJobWorkServiceInvoice",
+      "title": "Command contract smoke: RecordJobWorkServiceInvoice",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordJobWorkServiceInvoice"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AllocateProductionCost",
+      "title": "Command contract smoke: AllocateProductionCost",
+      "kind": "contract_smoke",
+      "commands": [
+        "AllocateProductionCost"
+      ],
+      "productDecisionIds": [
+        "D-05"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CorrectProductionOrCustodyRecord",
+      "title": "Command contract smoke: CorrectProductionOrCustodyRecord",
+      "kind": "contract_smoke",
+      "commands": [
+        "CorrectProductionOrCustodyRecord"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ConfigureCampaignObjectives",
+      "title": "Command contract smoke: ConfigureCampaignObjectives",
+      "kind": "contract_smoke",
+      "commands": [
+        "ConfigureCampaignObjectives"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateCampaignActivity",
+      "title": "Command contract smoke: CreateCampaignActivity",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateCampaignActivity"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-UpdateCampaignProgress",
+      "title": "Command contract smoke: UpdateCampaignProgress",
+      "kind": "contract_smoke",
+      "commands": [
+        "UpdateCampaignProgress"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordCampaignIssue",
+      "title": "Command contract smoke: RecordCampaignIssue",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordCampaignIssue"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-UploadCreativeAssetMetadata",
+      "title": "Command contract smoke: UploadCreativeAssetMetadata",
+      "kind": "contract_smoke",
+      "commands": [
+        "UploadCreativeAssetMetadata"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateCreativeVersion",
+      "title": "Command contract smoke: CreateCreativeVersion",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateCreativeVersion"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-SubmitCreativeForApproval",
+      "title": "Command contract smoke: SubmitCreativeForApproval",
+      "kind": "contract_smoke",
+      "commands": [
+        "SubmitCreativeForApproval"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-DecideCreativeApproval",
+      "title": "Command contract smoke: DecideCreativeApproval",
+      "kind": "contract_smoke",
+      "commands": [
+        "DecideCreativeApproval"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CreateContentCalendarActivity",
+      "title": "Command contract smoke: CreateContentCalendarActivity",
+      "kind": "contract_smoke",
+      "commands": [
+        "CreateContentCalendarActivity"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ConfirmPublishing",
+      "title": "Command contract smoke: ConfirmPublishing",
+      "kind": "contract_smoke",
+      "commands": [
+        "ConfirmPublishing"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordCampaignSpend",
+      "title": "Command contract smoke: RecordCampaignSpend",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordCampaignSpend"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordMediaBooking",
+      "title": "Command contract smoke: RecordMediaBooking",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordMediaBooking"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordClientFunding",
+      "title": "Command contract smoke: RecordClientFunding",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordClientFunding"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RecordCampaignResult",
+      "title": "Command contract smoke: RecordCampaignResult",
+      "kind": "contract_smoke",
+      "commands": [
+        "RecordCampaignResult"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CorrectCampaignResult",
+      "title": "Command contract smoke: CorrectCampaignResult",
+      "kind": "contract_smoke",
+      "commands": [
+        "CorrectCampaignResult"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReviseCampaignPlan",
+      "title": "Command contract smoke: ReviseCampaignPlan",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReviseCampaignPlan"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CloseCampaign",
+      "title": "Command contract smoke: CloseCampaign",
+      "kind": "contract_smoke",
+      "commands": [
+        "CloseCampaign"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReviseTarget",
+      "title": "Command contract smoke: ReviseTarget",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReviseTarget"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReviseBudget",
+      "title": "Command contract smoke: ReviseBudget",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReviseBudget"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-SubmitApprovalRequest",
+      "title": "Command contract smoke: SubmitApprovalRequest",
+      "kind": "contract_smoke",
+      "commands": [
+        "SubmitApprovalRequest"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ApproveRequest",
+      "title": "Command contract smoke: ApproveRequest",
+      "kind": "contract_smoke",
+      "commands": [
+        "ApproveRequest"
+      ],
+      "productDecisionIds": [
+        "D-12",
+        "D-09"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RejectRequest",
+      "title": "Command contract smoke: RejectRequest",
+      "kind": "contract_smoke",
+      "commands": [
+        "RejectRequest"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-WithdrawApprovalRequest",
+      "title": "Command contract smoke: WithdrawApprovalRequest",
+      "kind": "contract_smoke",
+      "commands": [
+        "WithdrawApprovalRequest"
+      ],
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-PostUpdate",
+      "title": "Command contract smoke: PostUpdate",
+      "kind": "contract_smoke",
+      "commands": [
+        "PostUpdate"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ReportIssue",
+      "title": "Command contract smoke: ReportIssue",
+      "kind": "contract_smoke",
+      "commands": [
+        "ReportIssue"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ResolveIssue",
+      "title": "Command contract smoke: ResolveIssue",
+      "kind": "contract_smoke",
+      "commands": [
+        "ResolveIssue"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-AttachEvidence",
+      "title": "Command contract smoke: AttachEvidence",
+      "kind": "contract_smoke",
+      "commands": [
+        "AttachEvidence"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-SaveDraft",
+      "title": "Command contract smoke: SaveDraft",
+      "kind": "contract_smoke",
+      "commands": [
+        "SaveDraft"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-ResumeDraft",
+      "title": "Command contract smoke: ResumeDraft",
+      "kind": "contract_smoke",
+      "commands": [
+        "ResumeDraft"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-DiscardDraft",
+      "title": "Command contract smoke: DiscardDraft",
+      "kind": "contract_smoke",
+      "commands": [
+        "DiscardDraft"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-GenerateStory",
+      "title": "Command contract smoke: GenerateStory",
+      "kind": "contract_smoke",
+      "commands": [
+        "GenerateStory"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-SaveStorySnapshot",
+      "title": "Command contract smoke: SaveStorySnapshot",
+      "kind": "contract_smoke",
+      "commands": [
+        "SaveStorySnapshot"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RegenerateStoryVersion",
+      "title": "Command contract smoke: RegenerateStoryVersion",
+      "kind": "contract_smoke",
+      "commands": [
+        "RegenerateStoryVersion"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-RequestStoryExport",
+      "title": "Command contract smoke: RequestStoryExport",
+      "kind": "contract_smoke",
+      "commands": [
+        "RequestStoryExport"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    },
+    {
+      "testId": "AT-CMD-CancelStoryGenerationJob",
+      "title": "Command contract smoke: CancelStoryGenerationJob",
+      "kind": "contract_smoke",
+      "commands": [
+        "CancelStoryGenerationJob"
+      ],
+      "productDecisionIds": [],
+      "expectation": "schema/authz/posting/state contract validated in suite"
+    }
+  ],
+  "counts": {
+    "total": 160,
+    "mandatorySuite": 30,
+    "commandSmoke": 130
+  },
+  "phase": "P1.3A"
+}

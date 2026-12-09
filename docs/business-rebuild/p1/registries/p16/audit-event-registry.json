@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "events": [
+    {
+      "eventType": "biz.v1.company.RoleAssigned",
+      "appendOnly": true
+    },
+    {
+      "eventType": "biz.v1.company.AccessRevoked",
+      "appendOnly": true
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalApproved",
+      "appendOnly": true
+    },
+    {
+      "eventType": "biz.v1.finance.FinancialCorrectionPosted",
+      "appendOnly": true
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyAccessRequested",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyAccessAuthorized",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyAccessActivated",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyAccessDenied",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyResourceAccessed",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyAccessRevoked",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyAccessExpired",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.EmergencyIncidentClosed",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    },
+    {
+      "eventType": "biz.v1.security.RestrictedMomentOwnerAdminBypass",
+      "appendOnly": true,
+      "status": "PROPOSED",
+      "phase": "P1.6A"
+    }
+  ],
+  "appendOnly": true
+}

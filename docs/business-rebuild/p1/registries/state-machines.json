@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "p1.2-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "principle": "Commercial, physical, and settlement states remain independent enums",
+  "stateMachines": [
+    {
+      "stateMachineId": "SetupDraft",
+      "entity": "MomentSetup",
+      "states": [
+        "DRAFT",
+        "READY_FOR_REVIEW",
+        "ACTIVATING",
+        "ACTIVATED",
+        "DISCARDED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "UpdateMomentSetup",
+          "to": "DRAFT",
+          "permission": "owner"
+        },
+        {
+          "from": "DRAFT",
+          "command": "ActivateMoment",
+          "to": "ACTIVATED",
+          "permission": "owner",
+          "preconditions": [
+            "validated",
+            "idempotent"
+          ],
+          "posting": "none"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "MomentLifecycle",
+      "entity": "BusinessMoment",
+      "states": [
+        "DRAFT",
+        "ACTIVE",
+        "CLOSED",
+        "ARCHIVED",
+        "REOPENED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "ActivateMoment",
+          "to": "ACTIVE"
+        },
+        {
+          "from": "ACTIVE",
+          "command": "CloseMoment",
+          "to": "CLOSED"
+        },
+        {
+          "from": "CLOSED",
+          "command": "ReopenMoment",
+          "to": "REOPENED"
+        },
+        {
+          "from": "ACTIVE",
+          "command": "ArchiveMoment",
+          "to": "ARCHIVED"
+        },
+        {
+          "from": "CLOSED",
+          "command": "ArchiveMoment",
+          "to": "ARCHIVED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "Quotation",
+      "entity": "Quotation",
+      "states": [
+        "DRAFT",
+        "ISSUED",
+        "ACCEPTED",
+        "PARTIALLY_CONVERTED",
+        "FULLY_CONVERTED",
+        "EXPIRED",
+        "CANCELLED",
+        "SUPERSEDED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "IssueQuotation",
+          "to": "ISSUED"
+        },
+        {
+          "from": "ISSUED",
+          "command": "AcceptQuotation",
+          "to": "ACCEPTED"
+        },
+        {
+          "from": "ACCEPTED",
+          "command": "ConvertQuotation",
+          "to": "PARTIALLY_CONVERTED",
+          "preconditions": [
+            "remaining>0"
+          ]
+        },
+        {
+          "from": "PARTIALLY_CONVERTED",
+          "command": "ConvertQuotation",
+          "to": "FULLY_CONVERTED",
+          "preconditions": [
+            "remaining==0"
+          ]
+        },
+        {
+          "from": "ISSUED",
+          "command": "ReviseAndReissueQuotation",
+          "to": "SUPERSEDED"
+        },
+        {
+          "from": "EXPIRED",
+          "command": "ReviseAndReissueQuotation",
+          "to": "ISSUED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "CustomerOrder",
+      "entity": "CustomerOrder",
+      "states": [
+        "OPEN",
+        "PARTIALLY_INVOICED",
+        "PARTIALLY_FULFILLED",
+        "CLOSED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "OPEN",
+          "command": "RecordSale",
+          "to": "PARTIALLY_INVOICED",
+          "note": "invoice independent of dispatch"
+        },
+        {
+          "from": "OPEN",
+          "command": "DispatchGoods",
+          "to": "PARTIALLY_FULFILLED"
+        },
+        {
+          "from": "OPEN",
+          "command": "CancelCommitment",
+          "to": "CANCELLED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "SupplierOrder",
+      "entity": "SupplierOrder",
+      "states": [
+        "OPEN",
+        "PARTIALLY_INVOICED",
+        "PARTIALLY_RECEIVED",
+        "CLOSED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "OPEN",
+          "command": "RecordPurchase",
+          "to": "PARTIALLY_INVOICED"
+        },
+        {
+          "from": "OPEN",
+          "command": "ReceiveGoods",
+          "to": "PARTIALLY_RECEIVED"
+        },
+        {
+          "from": "OPEN",
+          "command": "CancelCommitment",
+          "to": "CANCELLED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "Invoice",
+      "entity": "SaleOrPurchaseInvoice",
+      "states": [
+        "POSTED",
+        "PARTIALLY_SETTLED",
+        "SETTLED",
+        "CREDITED",
+        "REVERSED"
+      ],
+      "transitions": [
+        {
+          "from": "POSTED",
+          "command": "CollectMoney",
+          "to": "PARTIALLY_SETTLED"
+        },
+        {
+          "from": "PARTIALLY_SETTLED",
+          "command": "CollectMoney",
+          "to": "SETTLED"
+        },
+        {
+          "from": "POSTED",
+          "command": "RecordCredit",
+          "to": "CREDITED"
+        },
+        {
+          "from": "POSTED",
+          "command": "CorrectOrReversePostedRecord",
+          "to": "REVERSED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "Settlement",
+      "entity": "SettlementAllocation",
+      "states": [
+        "ALLOCATED",
+        "REVERSED"
+      ],
+      "transitions": [
+        {
+          "from": "ALLOCATED",
+          "command": "CorrectOrReversePostedRecord",
+          "to": "REVERSED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "Reservation",
+      "entity": "StockReservation",
+      "states": [
+        "ACTIVE",
+        "CONSUMED",
+        "RELEASED"
+      ],
+      "transitions": [
+        {
+          "from": "ACTIVE",
+          "command": "CompleteHandover",
+          "to": "CONSUMED"
+        },
+        {
+          "from": "ACTIVE",
+          "command": "DispatchGoods",
+          "to": "CONSUMED"
+        },
+        {
+          "from": "ACTIVE",
+          "command": "ReleaseReservation",
+          "to": "RELEASED"
+        },
+        {
+          "from": "ACTIVE",
+          "command": "DispatchTransfer",
+          "to": "CONSUMED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "PendingHandover",
+      "entity": "PendingHandoverIssue",
+      "states": [
+        "OPEN",
+        "PARTIAL",
+        "COMPLETE",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "OPEN",
+          "command": "CompleteHandover",
+          "to": "PARTIAL",
+          "preconditions": [
+            "partial qty"
+          ]
+        },
+        {
+          "from": "PARTIAL",
+          "command": "CompleteHandover",
+          "to": "COMPLETE"
+        },
+        {
+          "from": "OPEN",
+          "command": "CompleteHandover",
+          "to": "COMPLETE"
+        },
+        {
+          "from": "OPEN",
+          "command": "ReleaseReservation",
+          "to": "CANCELLED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ReceiptDispatch",
+      "entity": "GoodsMovement",
+      "states": [
+        "POSTED",
+        "CORRECTED"
+      ],
+      "transitions": [
+        {
+          "from": "POSTED",
+          "command": "CorrectPhysicalMovement",
+          "to": "CORRECTED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ConnectedTransfer",
+      "entity": "ConnectedTransfer",
+      "states": [
+        "REQUESTED",
+        "APPROVED",
+        "DISPATCHED",
+        "PART_RECEIVED",
+        "RECEIVED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "REQUESTED",
+          "command": "ApproveStockRequest",
+          "to": "APPROVED"
+        },
+        {
+          "from": "APPROVED",
+          "command": "DispatchTransfer",
+          "to": "DISPATCHED"
+        },
+        {
+          "from": "DISPATCHED",
+          "command": "ReceiveTransfer",
+          "to": "PART_RECEIVED"
+        },
+        {
+          "from": "PART_RECEIVED",
+          "command": "ReceiveTransfer",
+          "to": "RECEIVED"
+        },
+        {
+          "from": "REQUESTED",
+          "command": "ReleaseReservation",
+          "to": "CANCELLED"
+        },
+        {
+          "from": "APPROVED",
+          "command": "ReleaseReservation",
+          "to": "CANCELLED",
+          "preconditions": [
+            "pre-dispatch"
+          ]
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ReturnCredit",
+      "entity": "ReturnCredit",
+      "states": [
+        "POSTED",
+        "REFUNDED",
+        "REVERSED"
+      ],
+      "transitions": [
+        {
+          "from": "POSTED",
+          "command": "RecordRefund",
+          "to": "REFUNDED"
+        },
+        {
+          "from": "POSTED",
+          "command": "CorrectOrReversePostedRecord",
+          "to": "REVERSED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ProductionPlan",
+      "entity": "ProductionPlan",
+      "states": [
+        "DRAFT",
+        "PLANNED",
+        "RELEASED",
+        "CLOSED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "CreateProductionPlan",
+          "to": "PLANNED"
+        },
+        {
+          "from": "PLANNED",
+          "command": "ApproveOrReleaseProductionPlan",
+          "to": "RELEASED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ProductionRun",
+      "entity": "ProductionRun",
+      "states": [
+        "DRAFT",
+        "IN_PROGRESS",
+        "PENDING_QC",
+        "RELEASED",
+        "CLOSED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "StartProduction",
+          "to": "IN_PROGRESS"
+        },
+        {
+          "from": "IN_PROGRESS",
+          "command": "RecordProductionOutputs",
+          "to": "PENDING_QC"
+        },
+        {
+          "from": "PENDING_QC",
+          "command": "ReleaseAcceptedOutput",
+          "to": "RELEASED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "QcDisposition",
+      "entity": "QcLot",
+      "states": [
+        "PENDING",
+        "ACCEPTED",
+        "HELD",
+        "REJECTED",
+        "REWORK"
+      ],
+      "transitions": [
+        {
+          "from": "PENDING",
+          "command": "RecordQcDisposition",
+          "to": "ACCEPTED"
+        },
+        {
+          "from": "PENDING",
+          "command": "RecordQcDisposition",
+          "to": "HELD"
+        },
+        {
+          "from": "PENDING",
+          "command": "RecordQcDisposition",
+          "to": "REJECTED"
+        },
+        {
+          "from": "REJECTED",
+          "command": "RecordRework",
+          "to": "REWORK"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "JobWork",
+      "entity": "JobWorkOrder",
+      "states": [
+        "DRAFT",
+        "COMMITTED",
+        "IN_CUSTODY",
+        "PARTIALLY_BILLABLE",
+        "BILLED",
+        "CLOSED",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "CreateJobWorkOrder",
+          "to": "COMMITTED"
+        },
+        {
+          "from": "COMMITTED",
+          "command": "RecordJobWorkCustodyMovement",
+          "to": "IN_CUSTODY"
+        },
+        {
+          "from": "IN_CUSTODY",
+          "command": "RecordCompletedBillableWork",
+          "to": "PARTIALLY_BILLABLE"
+        },
+        {
+          "from": "PARTIALLY_BILLABLE",
+          "command": "RecordJobWorkServiceInvoice",
+          "to": "BILLED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "CreativeVersion",
+      "entity": "CreativeVersion",
+      "states": [
+        "DRAFT",
+        "IN_REVIEW",
+        "APPROVED",
+        "CHANGES_REQUESTED",
+        "REJECTED"
+      ],
+      "transitions": [
+        {
+          "from": "DRAFT",
+          "command": "SubmitCreativeForApproval",
+          "to": "IN_REVIEW"
+        },
+        {
+          "from": "IN_REVIEW",
+          "command": "DecideCreativeApproval",
+          "to": "APPROVED"
+        },
+        {
+          "from": "IN_REVIEW",
+          "command": "DecideCreativeApproval",
+          "to": "CHANGES_REQUESTED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "CampaignActivity",
+      "entity": "CampaignActivity",
+      "states": [
+        "PLANNED",
+        "IN_PROGRESS",
+        "BLOCKED",
+        "DONE",
+        "CANCELLED"
+      ],
+      "transitions": [
+        {
+          "from": "PLANNED",
+          "command": "UpdateCampaignProgress",
+          "to": "IN_PROGRESS"
+        },
+        {
+          "from": "IN_PROGRESS",
+          "command": "UpdateCampaignProgress",
+          "to": "DONE"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "CampaignResult",
+      "entity": "ResultObservation",
+      "states": [
+        "RECORDED",
+        "SUPERSEDED"
+      ],
+      "transitions": [
+        {
+          "from": "RECORDED",
+          "command": "CorrectCampaignResult",
+          "to": "SUPERSEDED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ApprovalRequest",
+      "entity": "ApprovalRequest",
+      "states": [
+        "PENDING",
+        "APPROVED",
+        "REJECTED",
+        "WITHDRAWN"
+      ],
+      "transitions": [
+        {
+          "from": "PENDING",
+          "command": "ApproveRequest",
+          "to": "APPROVED"
+        },
+        {
+          "from": "PENDING",
+          "command": "RejectRequest",
+          "to": "REJECTED"
+        },
+        {
+          "from": "PENDING",
+          "command": "WithdrawApprovalRequest",
+          "to": "WITHDRAWN"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "Draft",
+      "entity": "DraftSnapshot",
+      "states": [
+        "ACTIVE",
+        "RESUMED",
+        "DISCARDED",
+        "CONSUMED"
+      ],
+      "transitions": [
+        {
+          "from": "ACTIVE",
+          "command": "ResumeDraft",
+          "to": "RESUMED"
+        },
+        {
+          "from": "ACTIVE",
+          "command": "DiscardDraft",
+          "to": "DISCARDED"
+        },
+        {
+          "from": "RESUMED",
+          "command": "FastSellCheckout",
+          "to": "CONSUMED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "StoryGeneration",
+      "entity": "StoryJob",
+      "states": [
+        "QUEUED",
+        "RUNNING",
+        "READY",
+        "FAILED",
+        "CANCELLED",
+        "SAVED"
+      ],
+      "transitions": [
+        {
+          "from": "QUEUED",
+          "command": "GenerateStory",
+          "to": "RUNNING"
+        },
+        {
+          "from": "RUNNING",
+          "command": "SaveStorySnapshot",
+          "to": "SAVED"
+        },
+        {
+          "from": "RUNNING",
+          "command": "CancelStoryGenerationJob",
+          "to": "CANCELLED"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "Expense",
+      "entity": "Expense",
+      "states": [
+        "POSTED",
+        "PARTIALLY_PAID",
+        "PAID",
+        "REVERSED"
+      ],
+      "transitions": [
+        {
+          "from": "POSTED",
+          "command": "PaySomeone",
+          "to": "PARTIALLY_PAID"
+        },
+        {
+          "from": "PARTIALLY_PAID",
+          "command": "PaySomeone",
+          "to": "PAID"
+        }
+      ]
+    },
+    {
+      "stateMachineId": "ApprovalPolicy",
+      "entity": "ApprovalThresholdRule",
+      "states": [
+        "ACTIVE",
+        "SUPERSEDED"
+      ],
+      "transitions": [
+        {
+          "from": "ACTIVE",
+          "command": "ConfigureApprovalPolicy",
+          "to": "SUPERSEDED"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "machines": 24,
+    "transitions": 72
+  }
+}

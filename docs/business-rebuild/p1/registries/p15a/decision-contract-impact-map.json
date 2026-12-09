@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "impacts": [
+    {
+      "decisionId": "ENG-P14-01",
+      "affectedCommands": [
+        "AllocateProductionCost"
+      ],
+      "affectedDatabaseContracts": [
+        "cost_allocation_templates",
+        "journal_posting_templates",
+        "cost_layers"
+      ],
+      "affectedApiContracts": [
+        "POST /v1/biz/commands AllocateProductionCost"
+      ],
+      "affectedEventContracts": [
+        "biz.v1.production.cost_allocated"
+      ],
+      "affectedWorkerContracts": [
+        "momentra-outbox",
+        "projection"
+      ],
+      "affectedMetrics": [
+        "MFG-BATCH-COST",
+        "MFG-UNIT-COST",
+        "FIN-COGS",
+        "FIN-GROSS-PROFIT"
+      ],
+      "affectedWidgets": [
+        "Pulse manufacturing cost widgets"
+      ],
+      "affectedProjections": [
+        "production_cost",
+        "profitability"
+      ]
+    },
+    {
+      "decisionId": "ENG-P14-02",
+      "affectedCommands": [
+        "ReleaseAcceptedOutput",
+        "AdjustStock",
+        "DispatchGoods",
+        "InitiateTransfer",
+        "DispatchTransfer",
+        "ReceiveTransfer",
+        "ApproveOrReleaseProductionPlan"
+      ],
+      "affectedDatabaseContracts": [
+        "cost_layers",
+        "inventory_movements",
+        "audit"
+      ],
+      "affectedApiContracts": [
+        "POST /v1/biz/commands (eligible families)"
+      ],
+      "affectedEventContracts": [
+        "biz.v1.inventory.*",
+        "biz.v1.production.*"
+      ],
+      "affectedWorkerContracts": [
+        "momentra-outbox",
+        "projection",
+        "notification"
+      ],
+      "affectedMetrics": [
+        "INV-VALUATION",
+        "FIN-COGS",
+        "FIN-GROSS-PROFIT",
+        "FIN-GROSS-MARGIN"
+      ],
+      "affectedWidgets": [
+        "Pulse inventory/finance completeness"
+      ],
+      "affectedProjections": [
+        "inventory_valuation",
+        "profitability"
+      ]
+    },
+    {
+      "decisionId": "ENG-P15-03",
+      "affectedCommands": [],
+      "affectedDatabaseContracts": [],
+      "affectedApiContracts": [
+        "widget batch",
+        "drilldowns"
+      ],
+      "affectedEventContracts": [],
+      "affectedWorkerContracts": [
+        "analytics"
+      ],
+      "affectedMetrics": [
+        "FIN-COGS",
+        "FIN-GROSS-PROFIT",
+        "FIN-GROSS-MARGIN",
+        "INV-VALUATION",
+        "MFG-UNIT-COST",
+        "FIN-OVERHEAD-ALLOC"
+      ],
+      "affectedWidgets": [
+        "all completeness-dependent widgets"
+      ],
+      "affectedProjections": [
+        "profitability",
+        "inventory_valuation"
+      ]
+    },
+    {
+      "decisionId": "REL-STAT-01",
+      "affectedCommands": [],
+      "affectedDatabaseContracts": [
+        "tax_snapshots"
+      ],
+      "affectedApiContracts": [
+        "tax summary queries"
+      ],
+      "affectedEventContracts": [],
+      "affectedWorkerContracts": [],
+      "affectedMetrics": [
+        "FIN-TAX-OUTPUT",
+        "FIN-TAX-INPUT",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "affectedWidgets": [
+        "Pulse GST widgets"
+      ],
+      "affectedProjections": [
+        "tax_operational"
+      ]
+    },
+    {
+      "decisionId": "ENG-P14-03",
+      "affectedCommands": [],
+      "affectedDatabaseContracts": [],
+      "affectedApiContracts": [
+        "all /v1/biz operations (implementation merge)"
+      ],
+      "affectedEventContracts": [],
+      "affectedWorkerContracts": [],
+      "affectedMetrics": [],
+      "affectedWidgets": [],
+      "affectedProjections": []
+    },
+    {
+      "decisionId": "ENG-P14-04",
+      "affectedCommands": [],
+      "affectedDatabaseContracts": [
+        "outbox",
+        "domain_events"
+      ],
+      "affectedApiContracts": [],
+      "affectedEventContracts": [
+        "biz.v1.*"
+      ],
+      "affectedWorkerContracts": [
+        "momentra-outbox",
+        "outbox-dispatcher"
+      ],
+      "affectedMetrics": [],
+      "affectedWidgets": [],
+      "affectedProjections": [
+        "all biz projections via outbox"
+      ]
+    }
+  ]
+}

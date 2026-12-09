@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "jobs": [
+    {
+      "jobType": "OUTBOX_DISPATCH",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "PROJECTION_APPLY",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "ANALYTICS_RECALC",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "ATTENTION_EVAL",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "NOTIFICATION_SEND",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "MEMORY_SUMMARY",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "STORY_GENERATE",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "STORY_EXPORT",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "AI_INSIGHT",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "MEDIA_SCAN",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_DUE_DATES",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_LOW_STOCK",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_PENDING_HANDOVER",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_TRANSFER_DELAY",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_PRODUCTION",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_CAMPAIGN",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_APPROVAL_REMINDER",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_PROJECTION_RECONCILE",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_DRAFT_EXPIRE",
+      "companyScopeRequired": true,
+      "idempotent": true
+    },
+    {
+      "jobType": "SCHED_JOB_CLEANUP",
+      "companyScopeRequired": true,
+      "idempotent": true
+    }
+  ],
+  "workers": []
+}

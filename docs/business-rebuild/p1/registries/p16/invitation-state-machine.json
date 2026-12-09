@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "states": [
+    "draft",
+    "sent",
+    "accepted",
+    "expired",
+    "cancelled"
+  ],
+  "delivery": {
+    "urlPattern": "https://momentra.tech/c/{code}",
+    "tokenSingleUse": true,
+    "binding": "intended_email_or_phone"
+  },
+  "transitions": [
+    {
+      "from": "draft",
+      "to": "sent",
+      "event": "invite_dispatched"
+    },
+    {
+      "from": "sent",
+      "to": "accepted",
+      "event": "invite_accepted",
+      "idempotent": true
+    },
+    {
+      "from": "sent",
+      "to": "expired",
+      "event": "ttl_elapsed"
+    },
+    {
+      "from": "sent",
+      "to": "cancelled",
+      "event": "invite_cancelled"
+    }
+  ]
+}

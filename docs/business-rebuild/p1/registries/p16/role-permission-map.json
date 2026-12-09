@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "roleId": "ROLE-TPL-OWNER",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-ANALYTICS-READ",
+        "PERM-APPR-ACT",
+        "PERM-APPR-SUBMIT",
+        "PERM-ATTN-READ",
+        "PERM-AUDIT-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-EXPENSE-WRITE",
+        "PERM-COMM-PURCHASE-WRITE",
+        "PERM-COMM-SALE-WRITE",
+        "PERM-DRAFT-WRITE",
+        "PERM-FIN-CORRECT",
+        "PERM-FIN-POST",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-FIN-TX-LOCAL",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-GOV-MEMBER-READ",
+        "PERM-GOV-MEMBER-WRITE",
+        "PERM-GOV-OWNER",
+        "PERM-GOV-SETTINGS-WRITE",
+        "PERM-INV-CORRECT",
+        "PERM-INV-MOVE",
+        "PERM-INV-READ",
+        "PERM-LOC-READ",
+        "PERM-LOC-WRITE",
+        "PERM-MASTER-WRITE",
+        "PERM-MEDIA-READ",
+        "PERM-MEM-READ",
+        "PERM-MEM-WRITE",
+        "PERM-MFG-CORRECT",
+        "PERM-MFG-QC",
+        "PERM-MFG-WRITE",
+        "PERM-MKT-BOOKING",
+        "PERM-MKT-CAMPAIGN",
+        "PERM-MKT-CREATIVE",
+        "PERM-MKT-RESULTS",
+        "PERM-MOMENT-READ",
+        "PERM-MOMENT-RESTRICTED",
+        "PERM-MOMENT-WRITE",
+        "PERM-ORD-WRITE",
+        "PERM-PLAN-WRITE",
+        "PERM-STORY-READ"
+      ],
+      "financialVisibility": "GOVERNANCE",
+      "explicitDeny": []
+    },
+    {
+      "roleId": "ROLE-TPL-ADMIN",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-ANALYTICS-READ",
+        "PERM-APPR-ACT",
+        "PERM-APPR-SUBMIT",
+        "PERM-ATTN-READ",
+        "PERM-AUDIT-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-EXPENSE-WRITE",
+        "PERM-COMM-PURCHASE-WRITE",
+        "PERM-COMM-SALE-WRITE",
+        "PERM-DRAFT-WRITE",
+        "PERM-FIN-CORRECT",
+        "PERM-FIN-POST",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-FIN-TX-LOCAL",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-GOV-MEMBER-READ",
+        "PERM-GOV-MEMBER-WRITE",
+        "PERM-GOV-SETTINGS-WRITE",
+        "PERM-INV-CORRECT",
+        "PERM-INV-MOVE",
+        "PERM-INV-READ",
+        "PERM-LOC-READ",
+        "PERM-LOC-WRITE",
+        "PERM-MASTER-WRITE",
+        "PERM-MEDIA-READ",
+        "PERM-MEM-READ",
+        "PERM-MEM-WRITE",
+        "PERM-MFG-CORRECT",
+        "PERM-MFG-QC",
+        "PERM-MFG-WRITE",
+        "PERM-MKT-BOOKING",
+        "PERM-MKT-CAMPAIGN",
+        "PERM-MKT-CREATIVE",
+        "PERM-MKT-RESULTS",
+        "PERM-MOMENT-READ",
+        "PERM-MOMENT-RESTRICTED",
+        "PERM-MOMENT-WRITE",
+        "PERM-ORD-WRITE",
+        "PERM-PLAN-WRITE",
+        "PERM-STORY-READ"
+      ],
+      "financialVisibility": "COMPANY_FINANCIAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-MANAGER",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-ANALYTICS-READ",
+        "PERM-APPR-ACT",
+        "PERM-APPR-SUBMIT",
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-EXPENSE-WRITE",
+        "PERM-COMM-PURCHASE-WRITE",
+        "PERM-COMM-SALE-WRITE",
+        "PERM-DRAFT-WRITE",
+        "PERM-FIN-POST",
+        "PERM-FIN-READ",
+        "PERM-GOV-MEMBER-WRITE",
+        "PERM-GOV-SETTINGS-WRITE",
+        "PERM-INV-CORRECT",
+        "PERM-INV-MOVE",
+        "PERM-INV-READ",
+        "PERM-LOC-WRITE",
+        "PERM-MASTER-WRITE",
+        "PERM-MEM-WRITE",
+        "PERM-MFG-CORRECT",
+        "PERM-MFG-QC",
+        "PERM-MFG-WRITE",
+        "PERM-MKT-BOOKING",
+        "PERM-MKT-CAMPAIGN",
+        "PERM-MKT-CREATIVE",
+        "PERM-MKT-RESULTS",
+        "PERM-MOMENT-READ",
+        "PERM-MOMENT-WRITE",
+        "PERM-ORD-WRITE",
+        "PERM-PLAN-WRITE"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-FINANCE",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-APPR-ACT",
+        "PERM-APPR-SUBMIT",
+        "PERM-AUDIT-READ",
+        "PERM-COMM-EXPENSE-WRITE",
+        "PERM-COMM-PURCHASE-WRITE",
+        "PERM-FIN-CORRECT",
+        "PERM-FIN-POST",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ",
+        "PERM-ORD-WRITE"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-SALES",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-COMM-SALE-WRITE",
+        "PERM-DRAFT-WRITE",
+        "PERM-FIN-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ",
+        "PERM-ORD-WRITE"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-PURCHASE",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-COMM-PURCHASE-WRITE",
+        "PERM-FIN-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ",
+        "PERM-ORD-WRITE"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-INVENTORY",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-INV-CORRECT",
+        "PERM-INV-MOVE",
+        "PERM-INV-READ",
+        "PERM-LOC-DEST",
+        "PERM-LOC-SOURCE",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-PRODUCTION",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MFG-CORRECT",
+        "PERM-MFG-QC",
+        "PERM-MFG-WRITE",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-MARKETING",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MKT-BOOKING",
+        "PERM-MKT-CAMPAIGN",
+        "PERM-MKT-CREATIVE",
+        "PERM-MKT-RESULTS",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-CASHIER",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-COMM-SALE-WRITE",
+        "PERM-FIN-TX-LOCAL",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibility": "TRANSACTION_LOCAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    },
+    {
+      "roleId": "ROLE-TPL-VIEWER",
+      "status": "PROPOSED_TEMPLATE",
+      "permissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-ATTN-READ",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-INV-READ",
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ",
+        "PERM-STORY-READ"
+      ],
+      "financialVisibility": "OPERATIONAL",
+      "explicitDeny": [
+        "PERM-GOV-OWNER"
+      ]
+    }
+  ]
+}

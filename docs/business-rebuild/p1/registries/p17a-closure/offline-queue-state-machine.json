@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "states": [
+    "DRAFT",
+    "QUEUED",
+    "WAITING_FOR_DEPENDENCY",
+    "READY_TO_SYNC",
+    "SYNCING",
+    "RETRY_WAIT",
+    "AUTHORIZATION_REQUIRED",
+    "APPROVAL_PENDING",
+    "CONFLICT",
+    "REJECTED",
+    "COMMITTED",
+    "CANCELLED"
+  ],
+  "transitions": [
+    {
+      "from": "DRAFT",
+      "to": "QUEUED",
+      "trigger": "user_submit",
+      "terminal": false
+    },
+    {
+      "from": "QUEUED",
+      "to": "WAITING_FOR_DEPENDENCY",
+      "trigger": "unresolved_dependency",
+      "terminal": false
+    },
+    {
+      "from": "WAITING_FOR_DEPENDENCY",
+      "to": "READY_TO_SYNC",
+      "trigger": "dependencies_committed",
+      "terminal": false
+    },
+    {
+      "from": "READY_TO_SYNC",
+      "to": "SYNCING",
+      "trigger": "sync_start",
+      "terminal": false
+    },
+    {
+      "from": "SYNCING",
+      "to": "COMMITTED",
+      "trigger": "server_ack_commit",
+      "terminal": true
+    },
+    {
+      "from": "SYNCING",
+      "to": "APPROVAL_PENDING",
+      "trigger": "approval_required",
+      "terminal": false
+    },
+    {
+      "from": "SYNCING",
+      "to": "AUTHORIZATION_REQUIRED",
+      "trigger": "auth_revalidation",
+      "terminal": false
+    },
+    {
+      "from": "SYNCING",
+      "to": "CONFLICT",
+      "trigger": "server_conflict",
+      "terminal": false
+    },
+    {
+      "from": "SYNCING",
+      "to": "REJECTED",
+      "trigger": "server_reject",
+      "terminal": true
+    },
+    {
+      "from": "SYNCING",
+      "to": "RETRY_WAIT",
+      "trigger": "transient_failure",
+      "terminal": false
+    },
+    {
+      "from": "RETRY_WAIT",
+      "to": "READY_TO_SYNC",
+      "trigger": "backoff_elapsed",
+      "terminal": false
+    },
+    {
+      "from": "*",
+      "to": "CANCELLED",
+      "trigger": "user_cancel_before_commit",
+      "terminal": true
+    }
+  ],
+  "invariants": [
+    "never_display_committed_before_server_ack",
+    "cancelled_local_does_not_reverse_server_commit"
+  ]
+}

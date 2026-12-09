@@ -1,0 +1,1669 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "commandId": "CreateCompany",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "company_access",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "company_access",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-10",
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "company_access",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "company_access",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "company_access",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "approvals",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "RevokeAccess",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "company_access",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "guided_setup",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "guided_setup",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "guided_setup",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ActivateMoment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "guided_setup",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "guided_setup",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12",
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "CloseMoment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "moment_lifecycle",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "moment_lifecycle",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ReopenMoment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "moment_lifecycle",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateProduct",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "UpdateProduct",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateMaterial",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateCategory",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "units_conversions",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateCustomer",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "parties_relationships",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateBuyer",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "parties_relationships",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateSupplier",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "parties_relationships",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "parties_relationships",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "parties_relationships",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateLocation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "locations",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateChannel",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateMachine",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [
+        "ENG-P13-02"
+      ],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "catalogue_categories",
+      "engineeringDecisionIds": [
+        "ENG-P13-02"
+      ],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordSale",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-03",
+        "ENG-P13-04"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-10",
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "RecordPurchase",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-01",
+        "ENG-P13-03",
+        "ENG-P13-04"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-10",
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "RecordExpense",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "commandId": "CollectMoney",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "commandId": "PaySomeone",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordCredit",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-04"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "RecordRefund",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "kind": "correction",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "taxation",
+      "engineeringDecisionIds": [
+        "ENG-P13-04"
+      ],
+      "productDecisionIds": [
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "taxation",
+      "engineeringDecisionIds": [
+        "ENG-P13-04"
+      ],
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ]
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ],
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-03"
+      ],
+      "productDecisionIds": [],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "commandId": "CreateQuotation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "commandId": "IssueQuotation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "commandId": "AcceptQuotation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-15",
+        "D-17"
+      ],
+      "forbiddenMomentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "commandId": "AmendCommitment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "commandId": "CancelCommitment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "orders_fulfilment",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-02",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-09",
+        "D-15"
+      ]
+    },
+    {
+      "commandId": "DispatchGoods",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-09",
+        "D-15"
+      ]
+    },
+    {
+      "commandId": "CompleteHandover",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "ReserveStock",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-09",
+        "D-04"
+      ]
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "AdjustStock",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "connected_moments_transfers",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "connected_moments_transfers",
+      "engineeringDecisionIds": [
+        "ENG-P13-05"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "connected_moments_transfers",
+      "engineeringDecisionIds": [
+        "ENG-P13-05"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "connected_moments_transfers",
+      "engineeringDecisionIds": [
+        "ENG-P13-05"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "connected_moments_transfers",
+      "engineeringDecisionIds": [
+        "ENG-P13-05"
+      ],
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "ReturnGoods",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "kind": "correction",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "connected_moments_transfers",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [
+        "ENG-P13-07"
+      ],
+      "productDecisionIds": [
+        "D-02",
+        "D-06"
+      ]
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "kind": "orchestration",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-04",
+        "D-01",
+        "D-09"
+      ],
+      "orchestration": true,
+      "notes": "ENG-P12-02 shared posting services"
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "inventory",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-03",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-24"
+      ]
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-24",
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "StartProduction",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-09",
+        "D-24"
+      ]
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [
+        "ENG-P13-02"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [
+        "ENG-P13-01"
+      ],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "PackProducts",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "RecordRework",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [
+        "ENG-P13-07"
+      ],
+      "productDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-06",
+        "D-09",
+        "D-02"
+      ]
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "kind": "correction",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "manufacturing_production",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "media_attachments",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "finance",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "kind": "correction",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "plans_targets",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "CloseCampaign",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "marketing_campaigns",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ReviseTarget",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "plans_targets",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "ReviseBudget",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "plans_targets",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "approvals",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "ApproveRequest",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "approvals",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12",
+        "D-09"
+      ]
+    },
+    {
+      "commandId": "RejectRequest",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "approvals",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "kind": "approval",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "approvals",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "commandId": "PostUpdate",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "activity_evidence",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ReportIssue",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "activity_evidence",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ResolveIssue",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "activity_evidence",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "AttachEvidence",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "media_attachments",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "SaveDraft",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "drafts",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "ResumeDraft",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "drafts",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "DiscardDraft",
+      "kind": "draft",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "drafts",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "GenerateStory",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "memory_stories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "memory_stories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "memory_stories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "memory_stories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "kind": "canonical",
+      "primaryEntryPoint": "executeBizCommand",
+      "path": "/v1/biz/commands",
+      "method": "POST",
+      "public": true,
+      "owningModule": "memory_stories",
+      "engineeringDecisionIds": [],
+      "productDecisionIds": []
+    }
+  ],
+  "unmappedCommands": [
+    "RejectRetailOrderCreation"
+  ],
+  "unmappedPersistentCommands": []
+}

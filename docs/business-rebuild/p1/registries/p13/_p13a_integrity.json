@@ -1,0 +1,84 @@
+{
+  "tenant": [
+    {
+      "check": "company_id on child tables",
+      "pass": true
+    },
+    {
+      "check": "no FK to business.* from biz design",
+      "pass": true
+    },
+    {
+      "check": "legacy business preserved policy documented",
+      "pass": true
+    }
+  ],
+  "financial": [
+    {
+      "check": "journal balance invariant transactional",
+      "pass": true
+    },
+    {
+      "check": "FX reject path template present",
+      "pass": true
+    },
+    {
+      "check": "tax_snapshot immutable flag",
+      "pass": true
+    },
+    {
+      "check": "fx_snapshot immutable flag",
+      "pass": true
+    },
+    {
+      "check": "no commission journal template with lines",
+      "pass": true
+    }
+  ],
+  "inventory": [
+    {
+      "check": "FIFO order index present",
+      "pass": true
+    },
+    {
+      "check": "cost_layer UNKNOWN_COST supported",
+      "pass": true
+    },
+    {
+      "check": "allocation template tables present",
+      "pass": true
+    },
+    {
+      "check": "custody exclusion invariant",
+      "pass": true
+    }
+  ],
+  "structural": [
+    {
+      "check": "all write commands mapped",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "orphan entities",
+      "pass": true
+    },
+    {
+      "check": "draft DDL table count matches registry",
+      "pass": true
+    },
+    {
+      "check": "no DROP/TRUNCATE in draft DDL",
+      "pass": true
+    },
+    {
+      "check": "draft DDL outside frds",
+      "pass": true
+    },
+    {
+      "check": "V103 teardown not embodied in draft",
+      "pass": true
+    }
+  ],
+  "failures": []
+}

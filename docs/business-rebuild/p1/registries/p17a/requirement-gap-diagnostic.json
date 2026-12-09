@@ -1,0 +1,919 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "requirementStatusReconciliation": {
+    "total": 230,
+    "mutuallyExclusiveStatuses": {
+      "COVERED": 204,
+      "CONTRACT_GAP": 20,
+      "PARTIALLY_COVERED": 5,
+      "NOT_APPLICABLE": 1
+    },
+    "sum": 230,
+    "unclassifiedInExitTable": {
+      "requirementId": "REQ-SRC-RTL-NOORD",
+      "title": "No new orders/PO; historic recovery via D-03",
+      "status": "NOT_APPLICABLE",
+      "explanation": "P1.7 exit metrics table listed COVERED+PARTIAL+CONTRACT_GAP (229) and omitted NOT_APPLICABLE; registry already classified all 230."
+    }
+  },
+  "contractGaps": [
+    {
+      "requirementId": "REQ-SRC-TD-QA",
+      "title": "Quick Add contracts",
+      "description": "Quick Add contracts",
+      "sourceDocument": "Trading V5.1 \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "command",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192capability/command links for Trading Quick Adds",
+      "existingRelated": [
+        "QA_QUICK_SALE",
+        "QA_ITEMIZED_SALE",
+        "QA_COLLECT",
+        "QA_DISPATCH",
+        "surface Quick Add rows",
+        "command-registry Quick Add commands"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Link REQ-SRC-TD-QA to existing QA_* capabilities and TD Quick Add surfaces/commands; no new product behavior",
+      "registryChanges": [
+        "requirement-registry.capabilityIds",
+        "surface-command-map if gaps"
+      ],
+      "acceptanceContracts": [
+        "Existing AT-P12 / industry journey JNY-TRD-FULL steps"
+      ],
+      "implementationPhases": [
+        "P5"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-TD-WIDGETS",
+      "title": "Pulse/Moments/Life/Memory",
+      "description": "Pulse/Moments/Life/Memory",
+      "sourceDocument": "Trading V5.1 \u00a76",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192WIDGET_* / metric / surface links for Trading Pulse/Moments/Life/Memory",
+      "existingRelated": [
+        "WIDGET_PULSE",
+        "WIDGET_MOMENTS",
+        "WIDGET_LIFE",
+        "WIDGET_MEMORY",
+        "p15 metric/widget registries"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "D-15"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Attach D-15 / METRICS_INDEPENDENT_FULFIL and WIDGET_* capabilities to this requirement",
+      "registryChanges": [
+        "requirement-registry.capabilityIds",
+        "approvedDecisionIds"
+      ],
+      "acceptanceContracts": [
+        "INT-P15 ATC set"
+      ],
+      "implementationPhases": [
+        "P9"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-TD-ACCEPT",
+      "title": "Acceptance TD5-01\u201336",
+      "description": "Acceptance TD5-01\u201336",
+      "sourceDocument": "Trading V5.1 \u00a7acceptance",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "acceptance",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192unified acceptance alias map for TD5-01\u201336 source acceptance suite",
+      "existingRelated": [
+        "acceptance-test-registry / unified UNI-ATC rows covering trading journeys"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Map TD5-* source acceptance IDs into acceptance-alias-map or requirement acceptanceContractIds; do not invent new scenarios if already covered",
+      "registryChanges": [
+        "requirement-coverage.acceptanceContractIds",
+        "optional source-acceptance alias"
+      ],
+      "acceptanceContracts": [
+        "Preserve TD5 suite IDs as aliases where scenarios exist"
+      ],
+      "implementationPhases": [
+        "P5",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-ACCEPT",
+      "title": "Acceptance MFG81-01\u201330",
+      "description": "Acceptance MFG81-01\u201330",
+      "sourceDocument": "Manufacturing V8.1 App G",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "acceptance",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192acceptance alias for MFG81-01\u201330",
+      "existingRelated": [
+        "Manufacturing commands/capabilities",
+        "JNY-MFG-FULL"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Alias MFG81 suite into unified acceptance where scenarios exist",
+      "registryChanges": [
+        "acceptance alias map",
+        "requirement acceptanceContractIds"
+      ],
+      "acceptanceContracts": [
+        "MFG81 aliases"
+      ],
+      "implementationPhases": [
+        "P7",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-ACCEPT",
+      "title": "Acceptance RTL23-01\u201338",
+      "description": "Acceptance RTL23-01\u201338",
+      "sourceDocument": "Retail V6.0 \u00a710",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "acceptance",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192acceptance alias for RTL23-01\u201338",
+      "existingRelated": [
+        "Retail commands",
+        "JNY-RTL-FULL",
+        "D-03",
+        "D-04"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "D-03",
+        "D-04"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Alias RTL23 suite; bind D-03/D-04",
+      "registryChanges": [
+        "acceptance alias map",
+        "approvedDecisionIds"
+      ],
+      "acceptanceContracts": [
+        "RTL23 aliases"
+      ],
+      "implementationPhases": [
+        "P6",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-QA",
+      "title": "Marketing QA-01\u201310",
+      "description": "Marketing QA-01\u201310",
+      "sourceDocument": "Marketing V6.0 \u00a74B",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "command",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192MKT_* QA capabilities/commands",
+      "existingRelated": [
+        "MKT_ACTIVITY",
+        "MKT_SPEND",
+        "MKT_CREATIVE",
+        "QA marketing surfaces"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Link to existing MKT_* capabilities and campaign commands",
+      "registryChanges": [
+        "requirement-registry.capabilityIds"
+      ],
+      "acceptanceContracts": [
+        "JNY-CLIENT-CAMP",
+        "JNY-OWN-CAMP"
+      ],
+      "implementationPhases": [
+        "P8"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-WIDGETS",
+      "title": "17 AN-* widgets",
+      "description": "17 AN-* widgets",
+      "sourceDocument": "Marketing V6.0 \u00a74D",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192AN-* / marketing widget metric links",
+      "existingRelated": [
+        "p15 marketingMetrics=22",
+        "widget-registry"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "D-15"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link marketing widgets/metrics; verify AN-* naming vs registry IDs",
+      "registryChanges": [
+        "requirement capability/metric refs"
+      ],
+      "acceptanceContracts": [
+        "INT-P15 ATC"
+      ],
+      "implementationPhases": [
+        "P9"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-ACCEPT",
+      "title": "Acceptance AT-01\u201340 / ATT-01\u201312",
+      "description": "Acceptance AT-01\u201340 / ATT-01\u201312",
+      "sourceDocument": "Marketing V6.0 \u00a79/\u00a75",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "acceptance",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192AT-01\u201340 / ATT-01\u201312 acceptance aliases",
+      "existingRelated": [
+        "attention-rule-registry 24",
+        "intelligence acceptance"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Alias marketing AT/ATT suites into unified acceptance",
+      "registryChanges": [
+        "acceptance-alias-map"
+      ],
+      "acceptanceContracts": [
+        "AT/ATT aliases"
+      ],
+      "implementationPhases": [
+        "P8",
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-TD-QA-HUB",
+      "title": "Quick Adds hub",
+      "description": "Quick Adds hub",
+      "sourceDocument": "T&D \u00a73",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing UI contract",
+      "missingContract": "Dedicated Quick Adds hub surface ID linkage (UI navigation contract)",
+      "existingRelated": [
+        "Quick Add surfaces (~75)",
+        "surface-registry"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Ensure hub surface exists in surface-registry and links child QA surfaces; UI-only if no backend command",
+      "registryChanges": [
+        "surface-registry",
+        "surface-command-map"
+      ],
+      "acceptanceContracts": [
+        "UI state + navigation acceptance"
+      ],
+      "implementationPhases": [
+        "P5",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-LOADING",
+      "title": "App state loading",
+      "description": "App state loading",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing UI contract",
+      "missingContract": "Shared loading-state surface/behavior contract across Moment types",
+      "existingRelated": [
+        "Prototype cm-states references",
+        "P1.7 surface list mentions loading states"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Add shared UI-state surface contracts; no new backend commands",
+      "registryChanges": [
+        "surface-registry shared state rows",
+        "client parity matrix"
+      ],
+      "acceptanceContracts": [
+        "Client parity loading"
+      ],
+      "implementationPhases": [
+        "P11"
+      ],
+      "dependsOnMissingSource": false
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-EMPTY",
+      "title": "App state empty",
+      "description": "App state empty",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing source artifact",
+      "missingContract": "Shared empty-states HTML (NOT_SUPPLIED) + surface contract",
+      "existingRelated": [
+        "Baseline manifest Empty states HTML NOT_SUPPLIED"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Import approved empty-states HTML when available; until then keep SOURCE_GAP; backend verification not blocked",
+      "registryChanges": [
+        "source-registry when imported",
+        "surface empty-state contracts"
+      ],
+      "acceptanceContracts": [
+        "UI empty-state acceptance after asset import"
+      ],
+      "implementationPhases": [
+        "P11"
+      ],
+      "dependsOnMissingSource": true
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-ERROR",
+      "title": "App state error",
+      "description": "App state error",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing UI contract",
+      "missingContract": "Shared error-state surface/behavior contract",
+      "existingRelated": [
+        "security-error-registry",
+        "API error codes"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Bind client error-state UX to existing error-code registry; UI contract only",
+      "registryChanges": [
+        "surface-registry",
+        "client error mapping"
+      ],
+      "acceptanceContracts": [
+        "Client error-state parity"
+      ],
+      "implementationPhases": [
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-RESTRICTED",
+      "title": "App state restricted",
+      "description": "App state restricted",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192SEC-P16-01 restricted Moment / privilege UI state",
+      "existingRelated": [
+        "SEC-P16-01",
+        "privileged-moment-access-policy",
+        "SEC-P16A-ATC-001+"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-01"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link requirement to SEC-P16-01 and restricted UI state surfaces",
+      "registryChanges": [
+        "approvedDecisionIds",
+        "surface security state"
+      ],
+      "acceptanceContracts": [
+        "SEC-P16A-ATC restricted set"
+      ],
+      "implementationPhases": [
+        "P2",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-OFFLINE",
+      "title": "App state offline",
+      "description": "App state offline",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Approved deferred feature",
+      "missingContract": "Offline/connectivity failure UX \u2014 scope not fully specified in approved product decisions",
+      "existingRelated": [
+        "Prototype mentions",
+        "P1.7 surface list"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": true,
+      "proposedResolution": "Product decision: V1 offline behavior (fail-soft read cache vs hard block writes). Until then mark APPROVED_DEFERRED or PRODUCT_DECISION_REQUIRED",
+      "registryChanges": [
+        "product-decisions if approved",
+        "requirement status"
+      ],
+      "acceptanceContracts": [
+        "Offline journey acceptance after decision"
+      ],
+      "implementationPhases": [
+        "P11"
+      ],
+      "decisionOptions": [
+        {
+          "option": "A",
+          "summary": "Online-only V1: show connectivity error; block writes",
+          "impact": "Simplest; matches many mobile backends"
+        },
+        {
+          "option": "B",
+          "summary": "Allow cached read-only Pulse/Moments offline; block commands",
+          "impact": "Better UX; needs cache contract"
+        },
+        {
+          "option": "C",
+          "summary": "Full offline command queue",
+          "impact": "Out of scope for V1; high complexity"
+        }
+      ],
+      "recommendation": "B for read surfaces if feasible; otherwise A. Do not do C in V1."
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "title": "App state approval-pending",
+      "description": "App state approval-pending",
+      "sourceDocument": "All prototypes / T&D cm-states",
+      "momentTypes": [
+        "ALL"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192approval sheet/pending state surfaces",
+      "existingRelated": [
+        "approval-state-machine",
+        "ApproveCommand",
+        "SEC-P16-05"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-05",
+        "D-12"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link to approval UI surfaces and independent-approval policy",
+      "registryChanges": [
+        "capability/surface links",
+        "approvedDecisionIds"
+      ],
+      "acceptanceContracts": [
+        "SEC-P16A independent approval ATCs"
+      ],
+      "implementationPhases": [
+        "P2",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-SETTINGS",
+      "title": "Settings",
+      "description": "Settings",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing UI contract",
+      "missingContract": "Company Settings surface\u2192governance/command map completeness",
+      "existingRelated": [
+        "Company governance permissions",
+        "role-registry",
+        "SETUP_*"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Enumerate Settings sub-surfaces and bind to existing governance commands/queries",
+      "registryChanges": [
+        "surface-registry Settings tree",
+        "command/query maps"
+      ],
+      "acceptanceContracts": [
+        "Governance settings acceptance"
+      ],
+      "implementationPhases": [
+        "P2",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-DRAFTS",
+      "title": "Draft recovery",
+      "description": "Draft recovery",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing command contract",
+      "missingContract": "Draft recovery persistence/command contract beyond draft command kind",
+      "existingRelated": [
+        "command kind=draft",
+        "SCHED_DRAFT_EXPIRE"
+      ],
+      "resolvedByExistingDecision": false,
+      "productApprovalRequired": false,
+      "proposedResolution": "Engineering: define draft store lifecycle + recovery query; product only if UX differs by industry",
+      "registryChanges": [
+        "command/query/table for drafts if missing"
+      ],
+      "acceptanceContracts": [
+        "Draft save/recover/expire"
+      ],
+      "implementationPhases": [
+        "P2",
+        "P5-P8"
+      ],
+      "engineeringDecisionRequired": true
+    },
+    {
+      "requirementId": "REQ-SHARED-EXPORT",
+      "title": "Export / CSV",
+      "description": "Export / CSV",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing security contract",
+      "missingContract": "Export/CSV authorization + audit binding on EXPORT_REPORT / story export",
+      "existingRelated": [
+        "EXPORT_REPORT",
+        "STORY_EXPORT job",
+        "SEC financial visibility",
+        "media policies"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-02",
+        "SEC-P16A-EG-EXPORT fail-closed"
+      ],
+      "productApprovalRequired": false,
+      "note": "EG-EXPORT remains fail-closed for emergency export; ordinary EXPORT_REPORT still needs explicit authz mapping verification",
+      "proposedResolution": "Link EXPORT_REPORT to permission + audit events; preserve EG-EXPORT pending product approval",
+      "registryChanges": [
+        "requirement\u2192permission/audit",
+        "command-permission-map verify"
+      ],
+      "acceptanceContracts": [
+        "Export authz + finance redaction ATCs"
+      ],
+      "implementationPhases": [
+        "P2",
+        "P9",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-APPROVAL-SHEET",
+      "title": "Review and approval sheets",
+      "description": "Review and approval sheets",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing UI contract",
+      "missingContract": "Approval sheet surface IDs fully enumerated vs approval engine",
+      "existingRelated": [
+        "approval policies",
+        "SEC-P16-05",
+        "Need Attention"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-05",
+        "D-12"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Bind approval sheet surfaces to ApproveCommand/RejectApproval; UI-only chrome separate from commands",
+      "registryChanges": [
+        "surface-command-map"
+      ],
+      "acceptanceContracts": [
+        "Independent approval ATCs"
+      ],
+      "implementationPhases": [
+        "P2",
+        "P11"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-SOURCE-DRILL",
+      "title": "Source drilldowns",
+      "description": "Source drilldowns",
+      "sourceDocument": "All specs / prototypes",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "surface",
+      "status": "CONTRACT_GAP",
+      "capabilityIds": [],
+      "approvedDecisionIds": [],
+      "gapClass": "Missing traceability link",
+      "missingContract": "Requirement\u2192211 source-drilldown contracts + drilldown permission map",
+      "existingRelated": [
+        "source-drilldown-registry 211",
+        "drilldown-permission-map",
+        "SEC finance visibility"
+      ],
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-02",
+        "D-15"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link requirement to drilldown registry + permission map; no new product behavior",
+      "registryChanges": [
+        "requirement refs"
+      ],
+      "acceptanceContracts": [
+        "Drilldown authz ATCs"
+      ],
+      "implementationPhases": [
+        "P9",
+        "P11"
+      ]
+    }
+  ],
+  "partiallyCovered": [
+    {
+      "requirementId": "REQ-SRC-MFG-UNIFY",
+      "title": "Unified manufacturing moment",
+      "sourceDocument": "Manufacturing V8.1 \u00a71",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "architecture",
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "exists": [
+        "Five Moment types include MANUFACTURING",
+        "MFG_* capabilities",
+        "unified manufacturing in P1.1A"
+      ],
+      "missing": [
+        "Explicit capabilityIds/approvedDecisionIds on this requirement row"
+      ],
+      "gapClass": "Missing traceability link",
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "P1.1 five Moment types"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Mark COVERED by linking MANUFACTURING pack capabilities; do not reintroduce split Moment types"
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-POST",
+      "title": "Posting permissions",
+      "sourceDocument": "Manufacturing V8.1 \u00a78",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "kind": "invariant",
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "exists": [
+        "command-permission-map",
+        "posting-effects",
+        "SEC finance visibility",
+        "MFG capabilities"
+      ],
+      "missing": [
+        "Requirement\u2192permission/posting invariant links"
+      ],
+      "gapClass": "Missing traceability link",
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-02",
+        "ENG-P13 posting"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link to permission + posting templates"
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-INVAR",
+      "title": "Binding retail invariants",
+      "sourceDocument": "Retail V6.0 \u00a71.1",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "kind": "invariant",
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "exists": [
+        "D-03 retail order prohibition",
+        "D-04 deferred handover",
+        "INV_NEGATIVE_HARD_BLOCK",
+        "RTL_* capabilities"
+      ],
+      "missing": [
+        "Requirement row capability/decision links"
+      ],
+      "gapClass": "Missing traceability link",
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "D-03",
+        "D-04"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Attach D-03/D-04 and retail invariant caps; keep REQ-SRC-RTL-NOORD as NOT_APPLICABLE forbidden twin"
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-TYPES",
+      "title": "Client vs Own campaign",
+      "sourceDocument": "Marketing V6.0 \u00a70",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "architecture",
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "exists": [
+        "CLIENT_CAMPAIGN vs OWN_BUSINESS_CAMPAIGN Moment types",
+        "D-06 ownership matrix",
+        "MKT_* command splits"
+      ],
+      "missing": [
+        "Requirement linkage"
+      ],
+      "gapClass": "Missing traceability link",
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "D-06"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link D-06 + campaign Moment types; preserve Own Campaign billing prohibitions"
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-PERMS",
+      "title": "Roles & privilege matrix",
+      "sourceDocument": "Marketing V6.0 \u00a76",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "kind": "permission",
+      "status": "PARTIALLY_COVERED",
+      "statusReason": "Architecture/policy requirement awaiting explicit capability linkage",
+      "exists": [
+        "permission-registry",
+        "role-permission-map",
+        "MKT industry security matrix docs"
+      ],
+      "missing": [
+        "Requirement\u2192permission matrix link"
+      ],
+      "gapClass": "Missing security contract",
+      "note": "Security contracts exist; requirement lacks link \u2014 not a lost control",
+      "resolvedByExistingDecision": true,
+      "relatedDecisions": [
+        "SEC-P16-01",
+        "SEC-P16-02"
+      ],
+      "productApprovalRequired": false,
+      "proposedResolution": "Link marketing privilege matrix requirement to role/permission maps"
+    }
+  ],
+  "notApplicable": [
+    {
+      "requirementId": "REQ-SRC-RTL-NOORD",
+      "title": "No new orders/PO; historic recovery via D-03",
+      "sourceDocument": "Retail V6.0 \u00a71/\u00a73",
+      "reason": "Documented forbidden / superseded behavior; preserved as negative requirement",
+      "relatedDecisions": [
+        "D-03"
+      ],
+      "note": "Forbidden retail order/PO creation; historic recovery via D-03 \u2014 negative requirement preserved"
+    }
+  ]
+}

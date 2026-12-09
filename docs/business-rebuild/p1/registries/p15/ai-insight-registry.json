@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "insights": [
+    {
+      "insightId": "AI-PERF-EXPLAIN",
+      "kind": "performance_explanation",
+      "input": "verified_metric_snapshot"
+    },
+    {
+      "insightId": "AI-TARGET-EXPLAIN",
+      "kind": "target_progress_explanation",
+      "input": "verified_metric_snapshot"
+    },
+    {
+      "insightId": "AI-ATTN-SUMMARY",
+      "kind": "attention_summarization",
+      "input": "attention_signals"
+    },
+    {
+      "insightId": "AI-STORY",
+      "kind": "moment_story_generation",
+      "input": "story_snapshot_schema"
+    },
+    {
+      "insightId": "AI-CAMP-EXPLAIN",
+      "kind": "campaign_performance",
+      "input": "verified_metric_snapshot"
+    }
+  ]
+}

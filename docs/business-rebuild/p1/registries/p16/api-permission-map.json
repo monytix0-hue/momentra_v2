@@ -1,0 +1,946 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "operationId": "listCompanies",
+      "method": "GET",
+      "path": "/v1/biz/companies",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "createCompany",
+      "method": "POST",
+      "path": "/v1/biz/companies",
+      "kind": "command",
+      "commandId": "CreateCompany",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getCompany",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "updateCompanySettings",
+      "method": "PATCH",
+      "path": "/v1/biz/companies/{companyId}/settings",
+      "kind": "command",
+      "commandId": "UpdateCompanySettings",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/settings",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listMemberships",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}/memberships",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/memberships",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "inviteMember",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/invites",
+      "kind": "command",
+      "commandId": "InviteMember",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/invites",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "acceptInvite",
+      "method": "POST",
+      "path": "/v1/biz/company-invites/{code}/accept",
+      "kind": "command",
+      "commandId": "AcceptInvite",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/company-invites/{code}/accept",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "assignRole",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/roles",
+      "kind": "command",
+      "commandId": "AssignRole",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/roles",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "revokeAccess",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/access/revoke",
+      "kind": "command",
+      "commandId": "RevokeAccess",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/access/revoke",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "configureApprovalPolicy",
+      "method": "PUT",
+      "path": "/v1/biz/companies/{companyId}/approval-policies",
+      "kind": "command",
+      "commandId": "ConfigureApprovalPolicy",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/approval-policies",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listMomentTypes",
+      "method": "GET",
+      "path": "/v1/biz/moment-types",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moment-types",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listCompanyMoments",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}/moments",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/moments",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "createSetupDraft",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/setup-drafts",
+      "kind": "command",
+      "commandId": "CreateSetupDraft",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/setup-drafts",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "updateSetup",
+      "method": "PATCH",
+      "path": "/v1/biz/moments/{momentId}/setup",
+      "kind": "command",
+      "commandId": "UpdateSetup",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/setup",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "validateSetup",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/setup/validate",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/setup/validate",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "activateMoment",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/activate",
+      "kind": "command",
+      "commandId": "ReviewAndActivateMoment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/activate",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "updateMomentSettings",
+      "method": "PATCH",
+      "path": "/v1/biz/moments/{momentId}/settings",
+      "kind": "command",
+      "commandId": "UpdateAuthorizedSettings",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/settings",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "configureCapabilities",
+      "method": "PUT",
+      "path": "/v1/biz/moments/{momentId}/capabilities",
+      "kind": "command",
+      "commandId": "ConfigureOperatingCapabilities",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/capabilities",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "transitionMomentLifecycle",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/lifecycle",
+      "kind": "command",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/lifecycle",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getCapabilities",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/capabilities",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/capabilities",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getAvailableActions",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/available-actions",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/available-actions",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "searchProducts",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/products",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/products",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "searchCategories",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/categories",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/categories",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "searchParties",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/parties",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/parties",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "searchLocations",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/locations",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/locations",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listUoms",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}/uoms",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/companies/{companyId}/uoms",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listChannels",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/channels",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/channels",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "executeBizCommand",
+      "method": "POST",
+      "path": "/v1/biz/commands",
+      "kind": "command_envelope",
+      "commandId": "*",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/commands",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getPulse",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/pulse",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/pulse",
+      "filterBeforeAggregate": true
+    },
+    {
+      "operationId": "getMomentsSurface",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/moments-surface",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/moments-surface",
+      "filterBeforeAggregate": true
+    },
+    {
+      "operationId": "getLife",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/life",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/life",
+      "filterBeforeAggregate": true
+    },
+    {
+      "operationId": "getMemory",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/memory",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/memory",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getQuickAdds",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/quick-adds",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/quick-adds",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listEligibleSources",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/eligible-sources",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/eligible-sources",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getActivityTimeline",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/activity",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/activity",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getFinanceBalances",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/finance/balances",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/finance/balances",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getInventoryBalances",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/inventory/balances",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/inventory/balances",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listOrders",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/orders",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/orders",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listQuotations",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/quotations",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/quotations",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getProductionProgress",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/production/progress",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/production/progress",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getJobWorkProgress",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/job-work/progress",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/job-work/progress",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getCampaignProgress",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/campaigns/progress",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/campaigns/progress",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listApprovals",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/approvals",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/approvals",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listConnectedMoments",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/connected-moments",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/connected-moments",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "listPendingHandovers",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/pending-handovers",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/pending-handovers",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "widgetDrilldown",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/widgets/{widgetId}/drilldown",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/widgets/{widgetId}/drilldown",
+      "filterBeforeAggregate": true
+    },
+    {
+      "operationId": "entityHistory",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/entities/{entityType}/{entityId}/history",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/entities/{entityType}/{entityId}/history",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "batchWidgets",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/widgets:batch",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/widgets:batch",
+      "filterBeforeAggregate": true
+    },
+    {
+      "operationId": "createMediaUploadIntent",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/media/upload-intents",
+      "kind": "command",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/media/upload-intents",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "completeMediaUpload",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/media/{mediaId}/complete",
+      "kind": "command",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/media/{mediaId}/complete",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getMediaDownload",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/media/{mediaId}/download",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/media/{mediaId}/download",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "associateAttachment",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/attachments",
+      "kind": "command",
+      "commandId": "AttachEvidence",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/attachments",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "generateStory",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/stories:generate",
+      "kind": "command",
+      "commandId": "GenerateStory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/stories:generate",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getStoryJob",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/story-jobs/{jobId}",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/story-jobs/{jobId}",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "cancelStoryJob",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/story-jobs/{jobId}:cancel",
+      "kind": "command",
+      "commandId": "CancelStoryGeneration",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/story-jobs/{jobId}:cancel",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getStorySnapshot",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/stories/{snapshotId}",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/stories/{snapshotId}",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "regenerateStory",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/stories:regenerate",
+      "kind": "command",
+      "commandId": "RegenerateStoryVersion",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/stories:regenerate",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "requestStoryExport",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/stories/{snapshotId}/exports",
+      "kind": "command",
+      "commandId": "RequestStoryExport",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/stories/{snapshotId}/exports",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "getStoryExport",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/story-exports/{exportId}",
+      "kind": "query",
+      "commandId": null,
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-COMPANY-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "decision": "Allow",
+      "compatAlias": "/api/v1/biz/moments/{momentId}/story-exports/{exportId}",
+      "filterBeforeAggregate": false
+    },
+    {
+      "operationId": "adminListCompanies",
+      "path": "/admin/api/biz/companies",
+      "decision": "Allow",
+      "requiredPermissionIds": [
+        "PERM-ADMIN-PLATFORM"
+      ],
+      "financialAuthority": false,
+      "impersonation": false
+    },
+    {
+      "operationId": "adminGetHealth",
+      "path": "/admin/api/biz/health",
+      "decision": "Allow",
+      "requiredPermissionIds": [
+        "PERM-ADMIN-PLATFORM"
+      ],
+      "financialAuthority": false,
+      "impersonation": false
+    },
+    {
+      "operationId": "adminGetJobStatus",
+      "path": "/admin/api/biz/jobs/{{jobId}}",
+      "decision": "Allow",
+      "requiredPermissionIds": [
+        "PERM-ADMIN-PLATFORM"
+      ],
+      "financialAuthority": false,
+      "impersonation": false
+    },
+    {
+      "operationId": "adminGetProjectionConsistency",
+      "path": "/admin/api/biz/projections/consistency",
+      "decision": "Allow",
+      "requiredPermissionIds": [
+        "PERM-ADMIN-PLATFORM"
+      ],
+      "financialAuthority": false,
+      "impersonation": false
+    },
+    {
+      "operationId": "adminGetAudit",
+      "path": "/admin/api/biz/audit",
+      "decision": "Allow",
+      "requiredPermissionIds": [
+        "PERM-ADMIN-PLATFORM"
+      ],
+      "financialAuthority": false,
+      "impersonation": false
+    },
+    {
+      "operationId": "legacyBusinessUnavailable",
+      "method": "ANY",
+      "path": "/v1/business/*",
+      "decision": "Deny",
+      "httpStatus": 501,
+      "errorCode": "BUSINESS_UNAVAILABLE",
+      "notes": "Legacy /v1/business quarantine \u2014 not authorization bypass"
+    }
+  ]
+}

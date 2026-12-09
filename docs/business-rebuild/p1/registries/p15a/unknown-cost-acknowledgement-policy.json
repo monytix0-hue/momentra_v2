@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "policyId": "UNKNOWN-COST-ACK",
+  "engineeringDecisionIds": [
+    "ENG-P14-02",
+    "ENG-P15-02"
+  ],
+  "eligibleCommandFamilies": [
+    "ReleaseAcceptedOutput",
+    "AdjustStock",
+    "DispatchGoods",
+    "InitiateTransfer",
+    "DispatchTransfer",
+    "ReceiveTransfer",
+    "ApproveOrReleaseProductionPlan"
+  ],
+  "excludedExamples": [
+    "ReceiveGoods",
+    "ReserveStock",
+    "RecordOpeningStock",
+    "CompleteHandover"
+  ],
+  "excludedNote": "Not every inventory command \u2014 e.g. ReceiveGoods, ReserveStock, RecordOpeningStock remain governed by ENG-P13-01 without mandatory UNKNOWN_COST ack unless policy extended.",
+  "acknowledgement": {
+    "type": "UnknownCostAcknowledgement",
+    "requiredWhen": "command would commit physical/inventory effect with UNKNOWN_COST layers implicated",
+    "payloadFields": {
+      "unknownCostAck": {
+        "type": "object",
+        "required": [
+          "ackId",
+          "warningCode",
+          "commandId",
+          "acknowledgedAt",
+          "actorId"
+        ],
+        "properties": {
+          "ackId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "warningCode": {
+            "const": "UNKNOWN_COST_ACK_REQUIRED"
+          },
+          "commandId": {
+            "type": "string"
+          },
+          "acknowledgedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actorId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  },
+  "forbiddenBypasses": [
+    "ignoreWarnings=true",
+    "silent_warning_only_without_ack",
+    "stock_ownership_FIFO_tax_FX_approval_bypass",
+    "unbalanced_journal_posting"
+  ],
+  "postingIntegrity": {
+    "cogsProfit": "suppressed_when_UNKNOWN_COST",
+    "zeroFabrication": "forbidden",
+    "completeness": "INCOMPLETE_not_ZERO"
+  },
+  "warnings": [
+    "UNKNOWN_COST_ACK_REQUIRED",
+    "COST_INCOMPLETE"
+  ],
+  "errors": [
+    "ACKNOWLEDGEMENT_REQUIRED"
+  ],
+  "supersedes": "warning_only_release (ENG-P14-02 interim)"
+}

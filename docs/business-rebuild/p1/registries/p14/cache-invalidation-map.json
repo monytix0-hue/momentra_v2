@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "rules": [
+    {
+      "trigger": "executeBizCommand success",
+      "invalidate": [
+        "selected_tab_widgets",
+        "eligible_sources",
+        "balances_touched"
+      ],
+      "scope": "company+moment"
+    },
+    {
+      "trigger": "membership/role change",
+      "invalidate": [
+        "all_company_caches",
+        "capabilities"
+      ],
+      "scope": "company+user"
+    },
+    {
+      "trigger": "access revocation",
+      "invalidate": [
+        "all_user_company_caches"
+      ],
+      "reauthorize": true,
+      "scope": "company+user"
+    },
+    {
+      "trigger": "MomentActivated",
+      "invalidate": [
+        "moment_list",
+        "capabilities",
+        "quick_adds"
+      ],
+      "scope": "company"
+    }
+  ]
+}

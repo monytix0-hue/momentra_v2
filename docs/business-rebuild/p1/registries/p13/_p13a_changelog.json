@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "entries": [
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-01",
+      "previousContract": "PRODUCT_OWNER_APPROVED",
+      "approvedContract": "PRODUCT_OWNER_APPROVED",
+      "productDecisionIds": [
+        "D-02",
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-02",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-02",
+      "previousContract": "PRODUCT_OWNER_APPROVED",
+      "approvedContract": "PRODUCT_OWNER_APPROVED",
+      "productDecisionIds": [
+        "D-05",
+        "D-06",
+        "D-24"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-03",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-03",
+      "previousContract": "PRODUCT_OWNER_APPROVED",
+      "approvedContract": "PRODUCT_OWNER_APPROVED",
+      "productDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-04",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-04",
+      "previousContract": "PRODUCT_OWNER_APPROVED",
+      "approvedContract": "PRODUCT_OWNER_APPROVED",
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-05",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-05",
+      "previousContract": "PRODUCT_OWNER_APPROVED",
+      "approvedContract": "PRODUCT_OWNER_APPROVED",
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-07",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-07",
+      "previousContract": "PRODUCT_OWNER_APPROVED_OPERATIONAL_DEFER_SETTLEMENT",
+      "approvedContract": "PRODUCT_OWNER_APPROVED_OPERATIONAL_DEFER_SETTLEMENT",
+      "productDecisionIds": [
+        "D-02"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-06",
+      "changeKind": "STATUS",
+      "item": "engineering-decision/ENG-P13-06",
+      "previousContract": "RECOMMENDED_ENGINEERING",
+      "approvedContract": "RESOLVED_ENGINEERING_BRIDGE_ONLY"
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "JOURNAL_TEMPLATE",
+      "item": "JT_COGS_FIFO",
+      "previousContract": {
+        "gatedBy": "ENG-P13-01"
+      },
+      "approvedContract": {
+        "status": "APPROVED_ACTIVE"
+      },
+      "productDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-03",
+      "changeKind": "JOURNAL_TEMPLATE",
+      "item": "JT_FX_DIFFERENCE_BLOCKED",
+      "previousContract": null,
+      "approvedContract": {
+        "status": "REJECT_PATH"
+      }
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-07",
+      "changeKind": "JOURNAL_TEMPLATE",
+      "item": "JT_COMMISSION_BLOCKED",
+      "previousContract": null,
+      "approvedContract": {
+        "status": "REJECT_PATH"
+      }
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "POSTING_EFFECT",
+      "item": "DispatchGoods",
+      "previousContract": {
+        "inventoryValuation": null
+      },
+      "approvedContract": {
+        "inventoryValuation": "FIFO_COGS_WHEN_KNOWN"
+      }
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "POSTING_EFFECT",
+      "item": "CompleteHandover",
+      "previousContract": {
+        "inventoryValuation": null
+      },
+      "approvedContract": {
+        "inventoryValuation": "FIFO_COGS_WHEN_KNOWN"
+      }
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "POSTING_EFFECT",
+      "item": "FastSellCheckout",
+      "previousContract": {
+        "inventoryValuation": null
+      },
+      "approvedContract": {
+        "inventoryValuation": "FIFO_COGS_WHEN_KNOWN"
+      }
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "POSTING_EFFECT",
+      "item": "RecordMaterialConsumption",
+      "previousContract": {
+        "inventoryValuation": null
+      },
+      "approvedContract": {
+        "inventoryValuation": "FIFO_COGS_WHEN_KNOWN"
+      }
+    },
+    {
+      "engineeringDecisionId": "ENG-P13-01",
+      "changeKind": "POSTING_EFFECT",
+      "item": "ReleaseAcceptedOutput",
+      "previousContract": {
+        "inventoryValuation": null
+      },
+      "approvedContract": {
+        "inventoryValuation": "FIFO_COGS_WHEN_KNOWN"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1109 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "priorPackageCount": 63,
+  "priorEdgeCount": 93,
+  "finalPackageCount": 64,
+  "finalEdgeCount": 95,
+  "finalCycles": 0,
+  "packages": [
+    {
+      "id": "WP-P2.1",
+      "phase": "P2",
+      "title": "Business module isolation",
+      "dependsOn": [],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.2",
+      "phase": "P2",
+      "title": "Additive database foundation",
+      "dependsOn": [
+        "WP-P2.1"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.3",
+      "phase": "P2",
+      "title": "Company workspace and membership",
+      "dependsOn": [
+        "WP-P2.2"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.4",
+      "phase": "P2",
+      "title": "Roles and authorization",
+      "dependsOn": [
+        "WP-P2.3"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.5",
+      "phase": "P2",
+      "title": "Moment lifecycle and capabilities",
+      "dependsOn": [
+        "WP-P2.4"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.6",
+      "phase": "P2",
+      "title": "Shared master data",
+      "dependsOn": [
+        "WP-P2.5"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.7",
+      "phase": "P2",
+      "title": "Command infrastructure",
+      "dependsOn": [
+        "WP-P2.6"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.8",
+      "phase": "P2",
+      "title": "Approval and audit",
+      "dependsOn": [
+        "WP-P2.7"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.9",
+      "phase": "P2",
+      "title": "Event and outbox integration",
+      "dependsOn": [
+        "WP-P2.8"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P2.10",
+      "phase": "P2",
+      "title": "Foundation integration gate",
+      "dependsOn": [
+        "WP-P2.9"
+      ],
+      "workstream": "P2"
+    },
+    {
+      "id": "WP-P3.1",
+      "phase": "P3",
+      "title": "Journal infrastructure",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.2",
+      "phase": "P3",
+      "title": "Money accounts and opening balances",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.3",
+      "phase": "P3",
+      "title": "Receivables and payables",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.4",
+      "phase": "P3",
+      "title": "Collections, payments and allocations",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.5",
+      "phase": "P3",
+      "title": "Operational taxation",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.6",
+      "phase": "P3",
+      "title": "Multi-currency and FX",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.7",
+      "phase": "P3",
+      "title": "Corrections and reversals",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P3.8",
+      "phase": "P3",
+      "title": "Finance integrity gate",
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "workstream": "P3"
+    },
+    {
+      "id": "WP-P4.1",
+      "phase": "P4",
+      "title": "Products, units and locations",
+      "dependsOn": [
+        "WP-P2.10",
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.2",
+      "phase": "P4",
+      "title": "Inventory movement ledger",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.3",
+      "phase": "P4",
+      "title": "FIFO valuation",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.4",
+      "phase": "P4",
+      "title": "Reservations",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.5",
+      "phase": "P4",
+      "title": "Orders and quotations",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.6",
+      "phase": "P4",
+      "title": "Receipt, dispatch and delivery",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.7",
+      "phase": "P4",
+      "title": "Transfers and Connected Moments",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.8",
+      "phase": "P4",
+      "title": "Returns and corrections",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P4.9",
+      "phase": "P4",
+      "title": "Inventory integrity gate",
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "workstream": "P4"
+    },
+    {
+      "id": "WP-P5-TRADING",
+      "phase": "P5",
+      "title": "Trading and Distribution pack",
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "workstream": "industry"
+    },
+    {
+      "id": "WP-P6-RETAIL",
+      "phase": "P6",
+      "title": "Retail pack",
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "workstream": "industry"
+    },
+    {
+      "id": "WP-P7-MFG",
+      "phase": "P7",
+      "title": "Manufacturing pack",
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "workstream": "industry"
+    },
+    {
+      "id": "WP-P8-CAMPAIGN",
+      "phase": "P8",
+      "title": "Marketing campaigns pack",
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "workstream": "industry"
+    },
+    {
+      "id": "WP-P9-INTEL",
+      "phase": "P9",
+      "title": "Analytics and projections",
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "workstream": "industry"
+    },
+    {
+      "id": "WP-P10-NOTIFY",
+      "phase": "P10",
+      "title": "Notifications",
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "workstream": "industry"
+    },
+    {
+      "id": "WP-OFF-01",
+      "phase": "OFF",
+      "title": "Shared offline command contract",
+      "dependsOn": [
+        "WP-P2.7"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-02",
+      "phase": "OFF",
+      "title": "Local storage and encryption",
+      "dependsOn": [
+        "WP-OFF-STORAGE-SPIKE",
+        "WP-OFF-01"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-03",
+      "phase": "OFF",
+      "title": "Durable queue persistence",
+      "dependsOn": [
+        "WP-OFF-STORAGE-SPIKE",
+        "WP-OFF-02"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-04",
+      "phase": "OFF",
+      "title": "Dependency resolution",
+      "dependsOn": [
+        "WP-OFF-03"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-05",
+      "phase": "OFF",
+      "title": "Synchronization transport",
+      "dependsOn": [
+        "WP-OFF-04"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-06",
+      "phase": "OFF",
+      "title": "Conflict handling",
+      "dependsOn": [
+        "WP-OFF-05"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-07",
+      "phase": "OFF",
+      "title": "Offline financial integration",
+      "dependsOn": [
+        "WP-OFF-06",
+        "WP-P3.8",
+        "WP-P4.9"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-08",
+      "phase": "OFF",
+      "title": "Offline inventory integration",
+      "dependsOn": [
+        "WP-OFF-07",
+        "WP-P3.8",
+        "WP-P4.9"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-09",
+      "phase": "OFF",
+      "title": "Offline approval integration",
+      "dependsOn": [
+        "WP-OFF-08"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-OFF-10",
+      "phase": "OFF",
+      "title": "Client integration gate",
+      "dependsOn": [
+        "WP-OFF-09"
+      ],
+      "workstream": "OFF"
+    },
+    {
+      "id": "WP-EG-01",
+      "phase": "EG",
+      "title": "Emergency grant persistence",
+      "dependsOn": [
+        "WP-P2.8"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-02",
+      "phase": "EG",
+      "title": "Consent and independent authorization",
+      "dependsOn": [
+        "WP-EG-01"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-03",
+      "phase": "EG",
+      "title": "Expiry and revocation",
+      "dependsOn": [
+        "WP-EG-02"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-04",
+      "phase": "EG",
+      "title": "Scoped read-only access",
+      "dependsOn": [
+        "WP-EG-03"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-05",
+      "phase": "EG",
+      "title": "Financial redaction",
+      "dependsOn": [
+        "WP-EG-04"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-06",
+      "phase": "EG",
+      "title": "Authorized export",
+      "dependsOn": [
+        "WP-EG-05"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-07",
+      "phase": "EG",
+      "title": "Notification",
+      "dependsOn": [
+        "WP-EG-06"
+      ],
+      "workstream": "EG",
+      "gatedBy": [
+        "DEC-P17A-EG-NOTIFY-GATING",
+        "REL-EG-ACTIVATION-01"
+      ],
+      "activationEnabled": false
+    },
+    {
+      "id": "WP-EG-08",
+      "phase": "EG",
+      "title": "Independent review",
+      "dependsOn": [
+        "WP-EG-07"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-09",
+      "phase": "EG",
+      "title": "Audit retention",
+      "dependsOn": [
+        "WP-EG-08"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-EG-10",
+      "phase": "EG",
+      "title": "Security verification gate",
+      "dependsOn": [
+        "WP-EG-09"
+      ],
+      "workstream": "EG"
+    },
+    {
+      "id": "WP-P11.1",
+      "phase": "P11",
+      "title": "Cross-platform integration",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.2",
+      "phase": "P11",
+      "title": "End-to-end functional verification",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.3",
+      "phase": "P11",
+      "title": "Security verification",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.4",
+      "phase": "P11",
+      "title": "Offline synchronization verification",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.5",
+      "phase": "P11",
+      "title": "Multi-device conflict verification",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.6",
+      "phase": "P11",
+      "title": "Performance verification",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.7",
+      "phase": "P11",
+      "title": "Personal and Group regression",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.8",
+      "phase": "P11",
+      "title": "Migration rehearsal",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.9",
+      "phase": "P11",
+      "title": "Statutory and operational readiness",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-P11.10",
+      "phase": "P11",
+      "title": "Controlled release and recovery",
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "workstream": "P11"
+    },
+    {
+      "id": "WP-OFF-STORAGE-SPIKE",
+      "phase": "OFF",
+      "title": "Local storage engineering spike (candidates only)",
+      "dependsOn": [],
+      "workstream": "OFF",
+      "decisionId": "ENG-P17A-LOCAL-STORAGE-TECH"
+    }
+  ],
+  "edges": [
+    {
+      "from": "WP-P2.1",
+      "to": "WP-P2.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.2",
+      "to": "WP-P2.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.3",
+      "to": "WP-P2.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.4",
+      "to": "WP-P2.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.5",
+      "to": "WP-P2.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.6",
+      "to": "WP-P2.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.7",
+      "to": "WP-P2.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.8",
+      "to": "WP-P2.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.9",
+      "to": "WP-P2.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P3.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.10",
+      "to": "WP-P4.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P4.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P5-TRADING",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P5-TRADING",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P6-RETAIL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P6-RETAIL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P7-MFG",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P7-MFG",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P8-CAMPAIGN",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P8-CAMPAIGN",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-P10-NOTIFY",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-P10-NOTIFY",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.7",
+      "to": "WP-OFF-01",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-01",
+      "to": "WP-OFF-02",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-02",
+      "to": "WP-OFF-03",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-03",
+      "to": "WP-OFF-04",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-04",
+      "to": "WP-OFF-05",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-05",
+      "to": "WP-OFF-06",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-06",
+      "to": "WP-OFF-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-OFF-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-OFF-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-07",
+      "to": "WP-OFF-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3.8",
+      "to": "WP-OFF-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4.9",
+      "to": "WP-OFF-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-08",
+      "to": "WP-OFF-09",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-09",
+      "to": "WP-OFF-10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2.8",
+      "to": "WP-EG-01",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-01",
+      "to": "WP-EG-02",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-02",
+      "to": "WP-EG-03",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-03",
+      "to": "WP-EG-04",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-04",
+      "to": "WP-EG-05",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-05",
+      "to": "WP-EG-06",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-06",
+      "to": "WP-EG-07",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-07",
+      "to": "WP-EG-08",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-08",
+      "to": "WP-EG-09",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-09",
+      "to": "WP-EG-10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.1",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.2",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.3",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.4",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.5",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.6",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.7",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.8",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.9",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P11.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-10",
+      "to": "WP-P11.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-EG-10",
+      "to": "WP-P11.10",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-STORAGE-SPIKE",
+      "to": "WP-OFF-02",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-OFF-STORAGE-SPIKE",
+      "to": "WP-OFF-03",
+      "type": "depends_on"
+    }
+  ],
+  "cycles": []
+}

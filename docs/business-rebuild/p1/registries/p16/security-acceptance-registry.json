@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "contracts": [
+    {
+      "id": "SEC-P16-ATC-001",
+      "title": "Unauthenticated Business request",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-002",
+      "title": "Expired Firebase token",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-003",
+      "title": "Disabled user",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-004",
+      "title": "Company membership missing",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-005",
+      "title": "Suspended membership",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-006",
+      "title": "Cross-company source reference",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-007",
+      "title": "Two-company user record isolation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-008",
+      "title": "Company switching clears unauthorized context",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-009",
+      "title": "Restricted Moment without grant",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-010",
+      "title": "Restricted Moment grant revoked",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-011",
+      "title": "Unauthorized location stock access",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-012",
+      "title": "Transfer without destination authority",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-013",
+      "title": "Unauthorized role assignment",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-014",
+      "title": "Privilege escalation through custom role",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-015",
+      "title": "Removal of last eligible owner",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-016",
+      "title": "Expired invitation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-017",
+      "title": "Duplicate invitation acceptance",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-018",
+      "title": "Unauthorized command via generic endpoint only",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-019",
+      "title": "Retail forbidden order command",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-020",
+      "title": "Own Campaign forbidden invoice command",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-021",
+      "title": "Cashier company-wide profit access",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-022",
+      "title": "Unauthorized financial drilldown",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-023",
+      "title": "Restricted aggregate leakage",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-024",
+      "title": "Restricted comparison leakage",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-025",
+      "title": "Restricted source pagination leakage",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-026",
+      "title": "Approval threshold match",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-027",
+      "title": "Approval rule conflict",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-028",
+      "title": "Unauthorized approver",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-029",
+      "title": "Self-approval policy",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-030",
+      "title": "Approval payload modification",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-031",
+      "title": "Source changes after approval",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-032",
+      "title": "Stock unavailable after approval",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-033",
+      "title": "Duplicate approval execution",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-034",
+      "title": "Membership revoked before execution",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-035",
+      "title": "Unauthorized financial correction",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-036",
+      "title": "Unauthorized stock adjustment",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-037",
+      "title": "Unauthorized cost allocation override",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-038",
+      "title": "Notification to unauthorized recipient",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-039",
+      "title": "Restricted financial notification content",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-040",
+      "title": "Story access after membership revocation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-041",
+      "title": "Unauthorized Story regeneration",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-042",
+      "title": "Unauthorized export",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-043",
+      "title": "Cross-company media attachment",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-044",
+      "title": "Expired signed URL",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-045",
+      "title": "Unauthorized AI insight request",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-046",
+      "title": "Prompt injection through uploaded content",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-047",
+      "title": "AI narrative leakage",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-048",
+      "title": "Worker incorrect company scope",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-049",
+      "title": "Unsupported event namespace",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-050",
+      "title": "Legacy Business event quarantine",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-051",
+      "title": "Authorization cache invalidation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-052",
+      "title": "Stale permission on sensitive write",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-053",
+      "title": "Audit record completeness",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-054",
+      "title": "Sensitive data excluded from logs",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-055",
+      "title": "Platform admin without company financial authority",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-056",
+      "title": "Personal authorization compatibility",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-057",
+      "title": "Group authorization compatibility",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-ATC-058",
+      "title": "No legacy schema mutation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-activity_evidence",
+      "title": "Module family authorization coverage: activity_evidence",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-approvals",
+      "title": "Module family authorization coverage: approvals",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-catalogue_categories",
+      "title": "Module family authorization coverage: catalogue_categories",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-company_access",
+      "title": "Module family authorization coverage: company_access",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-connected_moments_transfers",
+      "title": "Module family authorization coverage: connected_moments_transfers",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-drafts",
+      "title": "Module family authorization coverage: drafts",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-finance",
+      "title": "Module family authorization coverage: finance",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-guided_setup",
+      "title": "Module family authorization coverage: guided_setup",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-inventory",
+      "title": "Module family authorization coverage: inventory",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-locations",
+      "title": "Module family authorization coverage: locations",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-manufacturing_production",
+      "title": "Module family authorization coverage: manufacturing_production",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-marketing_campaigns",
+      "title": "Module family authorization coverage: marketing_campaigns",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-media_attachments",
+      "title": "Module family authorization coverage: media_attachments",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-memory_stories",
+      "title": "Module family authorization coverage: memory_stories",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-moment_lifecycle",
+      "title": "Module family authorization coverage: moment_lifecycle",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-orders_fulfilment",
+      "title": "Module family authorization coverage: orders_fulfilment",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-parties_relationships",
+      "title": "Module family authorization coverage: parties_relationships",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-plans_targets",
+      "title": "Module family authorization coverage: plans_targets",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-taxation",
+      "title": "Module family authorization coverage: taxation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "SEC-P16-FAM-units_conversions",
+      "title": "Module family authorization coverage: units_conversions",
+      "status": "PROPOSED",
+      "executed": false
+    }
+  ]
+}

@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "mandatoryCount": 50,
+  "mappings": [
+    {
+      "id": "ENG-P15A-ATC-001",
+      "acceptanceContractId": "ENG-P15A-ATC-001",
+      "title": "Exact conservation of allocated minor units",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-002",
+      "acceptanceContractId": "ENG-P15A-ATC-002",
+      "title": "Equal-remainder deterministic tie-breaking",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-003",
+      "acceptanceContractId": "ENG-P15A-ATC-003",
+      "title": "Input-order independence for allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-004",
+      "acceptanceContractId": "ENG-P15A-ATC-004",
+      "title": "Zero-weight line behavior",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-005",
+      "acceptanceContractId": "ENG-P15A-ATC-005",
+      "title": "Invalid allocation weights rejected",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-006",
+      "acceptanceContractId": "ENG-P15A-ATC-006",
+      "title": "Single-output allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-007",
+      "acceptanceContractId": "ENG-P15A-ATC-007",
+      "title": "Currency with zero decimal places",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-008",
+      "acceptanceContractId": "ENG-P15A-ATC-008",
+      "title": "Currency with three decimal places",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-009",
+      "acceptanceContractId": "ENG-P15A-ATC-009",
+      "title": "Allocation smaller than number of eligible outputs",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-010",
+      "acceptanceContractId": "ENG-P15A-ATC-010",
+      "title": "Exact reversal of persisted allocations",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-011",
+      "acceptanceContractId": "ENG-P15A-ATC-011",
+      "title": "Reusable versioned allocation template",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-012",
+      "acceptanceContractId": "ENG-P15A-ATC-012",
+      "title": "Idempotent allocation retry",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-013",
+      "acceptanceContractId": "ENG-P15A-ATC-013",
+      "title": "Eligible operation without acknowledgement rejected",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-014",
+      "acceptanceContractId": "ENG-P15A-ATC-014",
+      "title": "Eligible operation with valid acknowledgement",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-015",
+      "acceptanceContractId": "ENG-P15A-ATC-015",
+      "title": "Invalid acknowledgement rejected",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-016",
+      "acceptanceContractId": "ENG-P15A-ATC-016",
+      "title": "Stale acknowledgement rejected or reevaluated",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-017",
+      "acceptanceContractId": "ENG-P15A-ATC-017",
+      "title": "Changed source version triggers reevaluation",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-018",
+      "acceptanceContractId": "ENG-P15A-ATC-018",
+      "title": "Negative-stock prevention cannot be bypassed",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-019",
+      "acceptanceContractId": "ENG-P15A-ATC-019",
+      "title": "Ownership validation cannot be bypassed",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-020",
+      "acceptanceContractId": "ENG-P15A-ATC-020",
+      "title": "Approval requirements cannot be bypassed",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-021",
+      "acceptanceContractId": "ENG-P15A-ATC-021",
+      "title": "Unbalanced posting cannot be authorized",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-022",
+      "acceptanceContractId": "ENG-P15A-ATC-022",
+      "title": "Unknown cost is not converted to zero",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-023",
+      "acceptanceContractId": "ENG-P15A-ATC-023",
+      "title": "Idempotent committed retry does not duplicate acknowledgement or posting",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-024",
+      "acceptanceContractId": "ENG-P15A-ATC-024",
+      "title": "Acknowledgement audit evidence is complete",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-025",
+      "acceptanceContractId": "ENG-P15A-ATC-025",
+      "title": "Authorized cost completion invalidates affected projections",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-026",
+      "acceptanceContractId": "ENG-P15A-ATC-026",
+      "title": "Incomplete COGS suppresses complete gross profit",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-027",
+      "acceptanceContractId": "ENG-P15A-ATC-027",
+      "title": "Incomplete COGS suppresses complete gross margin",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-028",
+      "acceptanceContractId": "ENG-P15A-ATC-028",
+      "title": "Unknown inventory cost suppresses unsupported complete valuation",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-029",
+      "acceptanceContractId": "ENG-P15A-ATC-029",
+      "title": "Incomplete production allocation suppresses unsupported unit cost",
+      "engineeringDecisionIds": [
+        "ENG-P15-03",
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-030",
+      "acceptanceContractId": "ENG-P15A-ATC-030",
+      "title": "Missing FX suppresses unsupported base-currency metrics",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-031",
+      "acceptanceContractId": "ENG-P15A-ATC-031",
+      "title": "Widget and drilldown completeness agree",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-032",
+      "acceptanceContractId": "ENG-P15A-ATC-032",
+      "title": "Memory preserves historical completeness evidence",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-033",
+      "acceptanceContractId": "ENG-P15A-ATC-033",
+      "title": "Moment Story cannot invent missing profit",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-034",
+      "acceptanceContractId": "ENG-P15A-ATC-034",
+      "title": "AI insight cannot invent missing costs",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-035",
+      "acceptanceContractId": "ENG-P15A-ATC-035",
+      "title": "Company aggregation preserves completeness restrictions",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-036",
+      "acceptanceContractId": "ENG-P15A-ATC-036",
+      "title": "Operational GST recording remains supported",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-037",
+      "acceptanceContractId": "ENG-P15A-ATC-037",
+      "title": "Recorded input tax is not represented as verified ITC",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-038",
+      "acceptanceContractId": "ENG-P15A-ATC-038",
+      "title": "Operational tax summaries do not claim statutory filing readiness",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-039",
+      "acceptanceContractId": "ENG-P15A-ATC-039",
+      "title": "Unsupported registration mismatch is blocked",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-040",
+      "acceptanceContractId": "ENG-P15A-ATC-040",
+      "title": "Statutory release gate remains open",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-041",
+      "acceptanceContractId": "ENG-P15A-ATC-041",
+      "title": "Business OpenAPI draft remains valid",
+      "engineeringDecisionIds": [
+        "ENG-P14-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-042",
+      "acceptanceContractId": "ENG-P15A-ATC-042",
+      "title": "Active OpenAPI remains unchanged during P1.5A",
+      "engineeringDecisionIds": [
+        "ENG-P14-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-043",
+      "acceptanceContractId": "ENG-P15A-ATC-043",
+      "title": "Canonical merge is documented as implementation pending",
+      "engineeringDecisionIds": [
+        "ENG-P14-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-044",
+      "acceptanceContractId": "ENG-P15A-ATC-044",
+      "title": "Business events use biz.v1.*",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-045",
+      "acceptanceContractId": "ENG-P15A-ATC-045",
+      "title": "Shared dispatcher design preserves namespace routing",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-046",
+      "acceptanceContractId": "ENG-P15A-ATC-046",
+      "title": "Duplicate event processing remains idempotent",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-047",
+      "acceptanceContractId": "ENG-P15A-ATC-047",
+      "title": "Legacy Business events remain quarantined",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-048",
+      "acceptanceContractId": "ENG-P15A-ATC-048",
+      "title": "Personal and Group workload compatibility preserved by contract",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-049",
+      "acceptanceContractId": "ENG-P15A-ATC-049",
+      "title": "No dedicated Business queue is provisioned",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-050",
+      "acceptanceContractId": "ENG-P15A-ATC-050",
+      "title": "Production backlog HOLD remains active",
+      "engineeringDecisionIds": [
+        "ENG-P14-04",
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "ENG-P15A-ATC-001",
+      "acceptanceContractId": "ENG-P15A-ATC-001",
+      "title": "Exact conservation of allocated minor units",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-002",
+      "acceptanceContractId": "ENG-P15A-ATC-002",
+      "title": "Equal-remainder deterministic tie-breaking",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-003",
+      "acceptanceContractId": "ENG-P15A-ATC-003",
+      "title": "Input-order independence for allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-004",
+      "acceptanceContractId": "ENG-P15A-ATC-004",
+      "title": "Zero-weight line behavior",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-005",
+      "acceptanceContractId": "ENG-P15A-ATC-005",
+      "title": "Invalid allocation weights rejected",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-006",
+      "acceptanceContractId": "ENG-P15A-ATC-006",
+      "title": "Single-output allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-007",
+      "acceptanceContractId": "ENG-P15A-ATC-007",
+      "title": "Currency with zero decimal places",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-008",
+      "acceptanceContractId": "ENG-P15A-ATC-008",
+      "title": "Currency with three decimal places",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-009",
+      "acceptanceContractId": "ENG-P15A-ATC-009",
+      "title": "Allocation smaller than number of eligible outputs",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-010",
+      "acceptanceContractId": "ENG-P15A-ATC-010",
+      "title": "Exact reversal of persisted allocations",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-011",
+      "acceptanceContractId": "ENG-P15A-ATC-011",
+      "title": "Reusable versioned allocation template",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-012",
+      "acceptanceContractId": "ENG-P15A-ATC-012",
+      "title": "Idempotent allocation retry",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-013",
+      "acceptanceContractId": "ENG-P15A-ATC-013",
+      "title": "Eligible operation without acknowledgement rejected",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-014",
+      "acceptanceContractId": "ENG-P15A-ATC-014",
+      "title": "Eligible operation with valid acknowledgement",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-015",
+      "acceptanceContractId": "ENG-P15A-ATC-015",
+      "title": "Invalid acknowledgement rejected",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-016",
+      "acceptanceContractId": "ENG-P15A-ATC-016",
+      "title": "Stale acknowledgement rejected or reevaluated",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-017",
+      "acceptanceContractId": "ENG-P15A-ATC-017",
+      "title": "Changed source version triggers reevaluation",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-018",
+      "acceptanceContractId": "ENG-P15A-ATC-018",
+      "title": "Negative-stock prevention cannot be bypassed",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-019",
+      "acceptanceContractId": "ENG-P15A-ATC-019",
+      "title": "Ownership validation cannot be bypassed",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-020",
+      "acceptanceContractId": "ENG-P15A-ATC-020",
+      "title": "Approval requirements cannot be bypassed",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-021",
+      "acceptanceContractId": "ENG-P15A-ATC-021",
+      "title": "Unbalanced posting cannot be authorized",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-022",
+      "acceptanceContractId": "ENG-P15A-ATC-022",
+      "title": "Unknown cost is not converted to zero",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-023",
+      "acceptanceContractId": "ENG-P15A-ATC-023",
+      "title": "Idempotent committed retry does not duplicate acknowledgement or posting",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-024",
+      "acceptanceContractId": "ENG-P15A-ATC-024",
+      "title": "Acknowledgement audit evidence is complete",
+      "engineeringDecisionIds": [
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-025",
+      "acceptanceContractId": "ENG-P15A-ATC-025",
+      "title": "Authorized cost completion invalidates affected projections",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-026",
+      "acceptanceContractId": "ENG-P15A-ATC-026",
+      "title": "Incomplete COGS suppresses complete gross profit",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-027",
+      "acceptanceContractId": "ENG-P15A-ATC-027",
+      "title": "Incomplete COGS suppresses complete gross margin",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-028",
+      "acceptanceContractId": "ENG-P15A-ATC-028",
+      "title": "Unknown inventory cost suppresses unsupported complete valuation",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-029",
+      "acceptanceContractId": "ENG-P15A-ATC-029",
+      "title": "Incomplete production allocation suppresses unsupported unit cost",
+      "engineeringDecisionIds": [
+        "ENG-P15-03",
+        "ENG-P14-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-030",
+      "acceptanceContractId": "ENG-P15A-ATC-030",
+      "title": "Missing FX suppresses unsupported base-currency metrics",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-031",
+      "acceptanceContractId": "ENG-P15A-ATC-031",
+      "title": "Widget and drilldown completeness agree",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-032",
+      "acceptanceContractId": "ENG-P15A-ATC-032",
+      "title": "Memory preserves historical completeness evidence",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-033",
+      "acceptanceContractId": "ENG-P15A-ATC-033",
+      "title": "Moment Story cannot invent missing profit",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-034",
+      "acceptanceContractId": "ENG-P15A-ATC-034",
+      "title": "AI insight cannot invent missing costs",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-035",
+      "acceptanceContractId": "ENG-P15A-ATC-035",
+      "title": "Company aggregation preserves completeness restrictions",
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-036",
+      "acceptanceContractId": "ENG-P15A-ATC-036",
+      "title": "Operational GST recording remains supported",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-037",
+      "acceptanceContractId": "ENG-P15A-ATC-037",
+      "title": "Recorded input tax is not represented as verified ITC",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-038",
+      "acceptanceContractId": "ENG-P15A-ATC-038",
+      "title": "Operational tax summaries do not claim statutory filing readiness",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-039",
+      "acceptanceContractId": "ENG-P15A-ATC-039",
+      "title": "Unsupported registration mismatch is blocked",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-040",
+      "acceptanceContractId": "ENG-P15A-ATC-040",
+      "title": "Statutory release gate remains open",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-041",
+      "acceptanceContractId": "ENG-P15A-ATC-041",
+      "title": "Business OpenAPI draft remains valid",
+      "engineeringDecisionIds": [
+        "ENG-P14-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-042",
+      "acceptanceContractId": "ENG-P15A-ATC-042",
+      "title": "Active OpenAPI remains unchanged during P1.5A",
+      "engineeringDecisionIds": [
+        "ENG-P14-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-043",
+      "acceptanceContractId": "ENG-P15A-ATC-043",
+      "title": "Canonical merge is documented as implementation pending",
+      "engineeringDecisionIds": [
+        "ENG-P14-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-044",
+      "acceptanceContractId": "ENG-P15A-ATC-044",
+      "title": "Business events use biz.v1.*",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-045",
+      "acceptanceContractId": "ENG-P15A-ATC-045",
+      "title": "Shared dispatcher design preserves namespace routing",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-046",
+      "acceptanceContractId": "ENG-P15A-ATC-046",
+      "title": "Duplicate event processing remains idempotent",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-047",
+      "acceptanceContractId": "ENG-P15A-ATC-047",
+      "title": "Legacy Business events remain quarantined",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-048",
+      "acceptanceContractId": "ENG-P15A-ATC-048",
+      "title": "Personal and Group workload compatibility preserved by contract",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-049",
+      "acceptanceContractId": "ENG-P15A-ATC-049",
+      "title": "No dedicated Business queue is provisioned",
+      "engineeringDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    },
+    {
+      "id": "ENG-P15A-ATC-050",
+      "acceptanceContractId": "ENG-P15A-ATC-050",
+      "title": "Production backlog HOLD remains active",
+      "engineeringDecisionIds": [
+        "ENG-P14-04",
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance remains NOT_EXECUTED; design locked in P1.5A"
+    }
+  ]
+}

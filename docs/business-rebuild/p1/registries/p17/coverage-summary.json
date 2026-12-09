@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "canonicalCounts": {
+    "commands": 131,
+    "commandsPersistent": 130,
+    "commandsUiOnly": 1,
+    "queries": 99,
+    "apiRoutes": 65,
+    "events": 121,
+    "metrics": 154,
+    "widgets": 99,
+    "surfaces": 198,
+    "tables": 76,
+    "requirements": 230,
+    "capabilities": 76,
+    "productDecisions": 14
+  },
+  "verifiedCounts": {
+    "commands": 131,
+    "commandsPersistent": 130,
+    "commandsUiOnly": 1,
+    "queries": 99,
+    "apiRoutes": 65,
+    "events": 121,
+    "metrics": 154,
+    "widgets": 99,
+    "surfaces": 198,
+    "tables": 76,
+    "requirements": 230,
+    "capabilities": 76,
+    "productDecisions": 14
+  },
+  "coverageRegistries": [
+    "requirement-coverage",
+    "capability-coverage",
+    "surface-coverage",
+    "command-coverage",
+    "query-coverage",
+    "database-coverage",
+    "api-coverage",
+    "event-worker-coverage",
+    "metric-widget-coverage",
+    "security-coverage"
+  ],
+  "unifiedAcceptanceDedupeRatio": 0.9939,
+  "remainingProductDecisions": [
+    "SEC-P16A-EG-CONSENT",
+    "SEC-P16A-EG-DURATION",
+    "SEC-P16A-EG-FINCLASS",
+    "SEC-P16A-EG-WRITE",
+    "SEC-P16A-EG-EXPORT",
+    "SEC-P16A-EG-NOTIFY",
+    "SEC-P16A-EG-REVIEW",
+    "SEC-P16A-EG-RETENTION"
+  ],
+  "sourceGaps": [
+    "architecture_diagrams",
+    "empty_states_html"
+  ],
+  "releaseGatesOpen": [
+    "REL-STAT-01",
+    "ENG-P14-04",
+    "REL-PROD-HOLD-01"
+  ]
+}

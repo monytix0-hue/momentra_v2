@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "p17CanonicalInvariantCount": 6,
+  "classification": "HIGH_LEVEL_FAMILIES_NOT_COMPLETE_REGISTRY",
+  "p15aFinancialCompletenessInvariants": 4,
+  "checklist": [
+    {
+      "invariant": "Company tenant isolation",
+      "canonicalRefs": "SEC-P16-03 / tenant-isolation-policy",
+      "evidenceClass": "policy+ATC",
+      "p17SixCoverage": "PARTIALLY_IN_P17_INVARIANT_REGISTRY"
+    },
+    {
+      "invariant": "Restricted Moment access",
+      "canonicalRefs": "SEC-P16-01",
+      "evidenceClass": "policy+ATC",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Owner/Admin bypass audit",
+      "canonicalRefs": "RestrictedMomentOwnerAdminBypass audit event + SEC-P16A-ATC",
+      "evidenceClass": "audit+ATC",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Finance redaction",
+      "canonicalRefs": "SEC-P16-02 / finance-visibility-policy",
+      "evidenceClass": "policy+ATC",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Independent approval",
+      "canonicalRefs": "INV-SEC-001 / SEC-P16-05",
+      "evidenceClass": "in p17 six",
+      "p17SixCoverage": "COVERED"
+    },
+    {
+      "invariant": "Emergency-access restrictions",
+      "canonicalRefs": "SEC-P16-04 + EG-* fail-closed",
+      "evidenceClass": "policy",
+      "p17SixCoverage": "COVERED_FAIL_CLOSED"
+    },
+    {
+      "invariant": "Financial journal balance",
+      "canonicalRefs": "INV-FIN-001",
+      "evidenceClass": "in p17 six",
+      "p17SixCoverage": "COVERED"
+    },
+    {
+      "invariant": "Transaction atomicity",
+      "canonicalRefs": "P1.3 transaction boundaries 130",
+      "evidenceClass": "db contracts",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Idempotency",
+      "canonicalRefs": "command contracts / P1.4",
+      "evidenceClass": "command+ATC",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Negative-stock prevention",
+      "canonicalRefs": "INV-INV-001",
+      "evidenceClass": "in p17 six",
+      "p17SixCoverage": "COVERED"
+    },
+    {
+      "invariant": "Inventory conservation",
+      "canonicalRefs": "inventory movement types + journeys",
+      "evidenceClass": "acceptance",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "FIFO lineage",
+      "canonicalRefs": "ENG-P13-01 / JT_COGS_FIFO",
+      "evidenceClass": "eng+ATC",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Explicit ownership",
+      "canonicalRefs": "D-02 / INV_OWNERSHIP_TAGS",
+      "evidenceClass": "decision+cap",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Custody separation",
+      "canonicalRefs": "MFG_JOB_CUSTODY / D-02",
+      "evidenceClass": "decision+cap",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Unknown-cost acknowledgement",
+      "canonicalRefs": "INV-INV-002 / ENG-P14-02",
+      "evidenceClass": "in p17 six",
+      "p17SixCoverage": "COVERED"
+    },
+    {
+      "invariant": "Incomplete profit suppression",
+      "canonicalRefs": "INV-INCOMPLETE-COGS-NO-PROFIT (p15a)",
+      "evidenceClass": "p15a fin inv",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Largest-remainder allocation",
+      "canonicalRefs": "INV-FIN-002",
+      "evidenceClass": "in p17 six",
+      "p17SixCoverage": "COVERED"
+    },
+    {
+      "invariant": "Multi-output cost allocation",
+      "canonicalRefs": "ENG-P13-02 tables + INV-FIN-002",
+      "evidenceClass": "eng",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Tax snapshot immutability",
+      "canonicalRefs": "D-01 / D-25 / ENG tax",
+      "evidenceClass": "decision",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "FX snapshot immutability",
+      "canonicalRefs": "D-10 / FX_MANUAL_SNAPSHOT",
+      "evidenceClass": "decision",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Unsupported settlement rejection",
+      "canonicalRefs": "JT_FX_DIFFERENCE_BLOCKED",
+      "evidenceClass": "eng",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "No artificial transfer revenue",
+      "canonicalRefs": "D-08 / D-09",
+      "evidenceClass": "decision",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Independent order and fulfilment progress",
+      "canonicalRefs": "D-15 / METRICS_INDEPENDENT_FULFIL",
+      "evidenceClass": "decision",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Retail order prohibition",
+      "canonicalRefs": "D-03 / REQ-SRC-RTL-NOORD",
+      "evidenceClass": "decision+NA req",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Own Campaign client billing prohibition",
+      "canonicalRefs": "D-06",
+      "evidenceClass": "decision",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Campaign attribution separation",
+      "canonicalRefs": "D-15 marketing metrics rules",
+      "evidenceClass": "decision+intel",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Legacy schema preservation",
+      "canonicalRefs": "P0 / migration QA / no V103",
+      "evidenceClass": "release",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Transactional outbox integrity",
+      "canonicalRefs": "ENG-P14-04 HOLD + outbox design",
+      "evidenceClass": "eng+gate",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Projection deduplication",
+      "canonicalRefs": "P1.4/P1.5 projection contracts",
+      "evidenceClass": "intel",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    },
+    {
+      "invariant": "Source-level financial visibility",
+      "canonicalRefs": "drilldown-permission-map + SEC-P16-02",
+      "evidenceClass": "sec+intel",
+      "p17SixCoverage": "COVERED_OUTSIDE_P17_SIX"
+    }
+  ],
+  "missingFromP17SixButCoveredElsewhere": 23,
+  "conclusion": "The six P1.7 invariants are exemplar families for finance/inventory/security, not the complete invariant set. Broader invariants exist across decisions, p13/p15a/p16 registries. Expand invariant-registry before P1.8 freeze if freeze requires invariant-complete claim."
+}

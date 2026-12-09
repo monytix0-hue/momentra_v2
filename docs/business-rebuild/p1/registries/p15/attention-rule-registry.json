@@ -1,0 +1,537 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "rules": [
+    {
+      "ruleId": "ATTN-OVERDUE-AR",
+      "title": "Overdue collection",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "FIN-OVERDUE-AR"
+      ],
+      "severity": "high",
+      "deduplicationIdentity": "ATTN-OVERDUE-AR:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-FIN-OVERDUE-AR"
+    },
+    {
+      "ruleId": "ATTN-OVERDUE-AP",
+      "title": "Overdue payment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "FIN-OVERDUE-AP"
+      ],
+      "severity": "high",
+      "deduplicationIdentity": "ATTN-OVERDUE-AP:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-FIN-OVERDUE-AP"
+    },
+    {
+      "ruleId": "ATTN-LOW-STOCK",
+      "title": "Low stock",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "INV-LOW-STOCK"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-LOW-STOCK:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-INV-LOW-STOCK"
+    },
+    {
+      "ruleId": "ATTN-OOS",
+      "title": "Out of stock",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "INV-OUT-OF-STOCK"
+      ],
+      "severity": "high",
+      "deduplicationIdentity": "ATTN-OOS:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-INV-OUT-OF-STOCK"
+    },
+    {
+      "ruleId": "ATTN-PENDING-HANDOVER",
+      "title": "Pending handover",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "INV-PENDING-HANDOVER",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-PENDING-HANDOVER:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-INV-PENDING-HANDOVER"
+    },
+    {
+      "ruleId": "ATTN-PENDING-DISPATCH",
+      "title": "Pending dispatch",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "INV-PENDING-DISPATCH"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-PENDING-DISPATCH:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-INV-PENDING-DISPATCH"
+    },
+    {
+      "ruleId": "ATTN-PENDING-RECEIPT",
+      "title": "Pending receipt",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "INV-PENDING-RECEIPT"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-PENDING-RECEIPT:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-INV-PENDING-RECEIPT"
+    },
+    {
+      "ruleId": "ATTN-TRANSFER-DELAY",
+      "title": "Transfer delay",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "CM-TRANSFER-PROG"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-TRANSFER-DELAY:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-CM-TRANSFER-PROG"
+    },
+    {
+      "ruleId": "ATTN-MAT-SHORT",
+      "title": "Material shortage",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceMetrics": [
+        "MFG-MAT-SHORT"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-MAT-SHORT:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-MAT-SHORT"
+    },
+    {
+      "ruleId": "ATTN-PROD-DELAY",
+      "title": "Production delay",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceMetrics": [
+        "MFG-DELAYED-BATCHES"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-PROD-DELAY:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-DELAYED-BATCHES"
+    },
+    {
+      "ruleId": "ATTN-PROD-OVERCOMMIT",
+      "title": "Production overcommit",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceMetrics": [
+        "MFG-PROD-COMPLETION"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-PROD-OVERCOMMIT:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-PROD-COMPLETION"
+    },
+    {
+      "ruleId": "ATTN-QC-HOLD",
+      "title": "QC hold",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceMetrics": [
+        "MFG-QC-HOLD"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-QC-HOLD:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-QC-HOLD"
+    },
+    {
+      "ruleId": "ATTN-REWORK",
+      "title": "Rework pending",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceMetrics": [
+        "MFG-REWORK"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-REWORK:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-REWORK"
+    },
+    {
+      "ruleId": "ATTN-JW-DELAY",
+      "title": "Job-work delay",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "sourceMetrics": [
+        "MFG-JW-DELAY"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-JW-DELAY:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-JW-DELAY"
+    },
+    {
+      "ruleId": "ATTN-CAMP-DELAY",
+      "title": "Campaign activity delay",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "MKT-DELAYED-ACT"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-CAMP-DELAY:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MKT-DELAYED-ACT"
+    },
+    {
+      "ruleId": "ATTN-CREATIVE-APPROVAL",
+      "title": "Creative approval pending",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "MKT-CREATIVE-APPROVAL"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-CREATIVE-APPROVAL:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MKT-CREATIVE-APPROVAL"
+    },
+    {
+      "ruleId": "ATTN-APPROVAL",
+      "title": "Approval request pending",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "SHARED-APPROVAL-PENDING"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-APPROVAL:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-SHARED-APPROVAL-PENDING"
+    },
+    {
+      "ruleId": "ATTN-BUDGET",
+      "title": "Budget threshold",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "MKT-BUDGET-UTIL",
+        "FIN-BUDGET-UTIL"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-BUDGET:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MKT-BUDGET-UTIL"
+    },
+    {
+      "ruleId": "ATTN-TARGET-RISK",
+      "title": "Target risk",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "FIN-TARGET-PROGRESS",
+        "MKT-TARGET-PROGRESS"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-TARGET-RISK:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-FIN-TARGET-PROGRESS"
+    },
+    {
+      "ruleId": "ATTN-INCOMPLETE-COST",
+      "title": "Incomplete cost",
+      "momentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "MFG-COST-COMPLETE",
+        "FIN-COGS"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-INCOMPLETE-COST:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-MFG-COST-COMPLETE"
+    },
+    {
+      "ruleId": "ATTN-INCOMPLETE-TAX",
+      "title": "Incomplete tax",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "sourceMetrics": [
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-INCOMPLETE-TAX:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-FIN-TAX-INCOMPLETE"
+    },
+    {
+      "ruleId": "ATTN-FX-MISSING",
+      "title": "Missing FX snapshot",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "SHARED-FX-MISSING"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-FX-MISSING:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-SHARED-FX-MISSING"
+    },
+    {
+      "ruleId": "ATTN-FX-UNSUPPORTED",
+      "title": "Unsupported FX settlement",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "SHARED-FX-UNSUPPORTED"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-FX-UNSUPPORTED:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-SHARED-FX-UNSUPPORTED"
+    },
+    {
+      "ruleId": "ATTN-UNSUPPORTED-RECON",
+      "title": "Unsupported reconciliation",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "sourceMetrics": [
+        "SHARED-FX-UNSUPPORTED"
+      ],
+      "severity": "medium",
+      "deduplicationIdentity": "ATTN-UNSUPPORTED-RECON:{sourceId}",
+      "lifecycle": [
+        "Open",
+        "Updated",
+        "Resolved",
+        "Reopened"
+      ],
+      "missingDataIsNotFailure": true,
+      "drilldownId": "DRILL-METRIC-SHARED-FX-UNSUPPORTED"
+    }
+  ]
+}

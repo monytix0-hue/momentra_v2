@@ -1,0 +1,46 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "canonicalChecksumProcedure": {
+    "encoding": "UTF-8",
+    "excludeFromSelfChecksum": [
+      "manifestSelfChecksumSha256"
+    ],
+    "json": "sorted keys, indent 2, trailing newline"
+  },
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "discrepancies": [
+    {
+      "fix": "Finalize freezeStatus before computing manifestSelfChecksumSha256; never mutate hashed fields after",
+      "id": "A_MANIFEST_CHECKSUM",
+      "previousFrozenBodyChecksum": "26934193a735882528bdc0684f2f197f8bd950f09d424d0402b60511bb120c4d",
+      "previousStoredSelfChecksum": "a8062bf6a352f7c2f038c2acab2978ab5442e7d669719cf658ea5d6a38a26a14",
+      "rootCause": "generate_p18_freeze.py hashed PENDING_VALIDATION then mutated freezeStatus to FROZEN"
+    },
+    {
+      "fix": "Explicitly authorized inclusion of the eight verified source artifacts",
+      "id": "B_SOURCE_SCOPE",
+      "rootCause": "Eight authoritative sources under reference/business/baseline-2026-12-09/ were outside prior commit scope"
+    },
+    {
+      "fix": "Build inventory after all deliverables exist; include docs/business-rebuild/** + eight sources",
+      "id": "C_INCOMPLETE_INVENTORY",
+      "previousObsoletePathCount": 595,
+      "rootCause": "proposedPaths captured before P1_8 markdown render; omitted helpers and sources"
+    }
+  ],
+  "finalSelfChecksumLocation": "registries/p18-freeze/architecture-manifest.json#manifestSelfChecksumSha256",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "note": "Final checksum is derived at generation time and must be verified by independent reload; not hardcoded here.",
+  "phase": "P1.8-FR",
+  "priorPhase": "P1.7AF",
+  "repairAuthorization": "P1.8-FR \u2014 Architecture Freeze Repair, Reconciliation and Snapshot Completion",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

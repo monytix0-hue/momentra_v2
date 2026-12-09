@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "reopenApprovedDecisions": false,
+  "pendingProductDecisions": [
+    {
+      "id": "SEC-P16A-EG-CONSENT",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-DURATION",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-FINCLASS",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-WRITE",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-EXPORT",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-NOTIFY",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-REVIEW",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    },
+    {
+      "id": "SEC-P16A-EG-RETENTION",
+      "status": "NEW_DECISION_REQUIRED",
+      "area": "emergency_governance",
+      "activation": "fail_closed"
+    }
+  ],
+  "newFromThisDiagnostic": [
+    {
+      "id": "DEC-P17A-OFFLINE-V1",
+      "title": "V1 offline / connectivity failure behavior",
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "options": [
+        {
+          "option": "A",
+          "summary": "Online-only V1: show connectivity error; block writes",
+          "impact": "Simplest; matches many mobile backends"
+        },
+        {
+          "option": "B",
+          "summary": "Allow cached read-only Pulse/Moments offline; block commands",
+          "impact": "Better UX; needs cache contract"
+        },
+        {
+          "option": "C",
+          "summary": "Full offline command queue",
+          "impact": "Out of scope for V1; high complexity"
+        }
+      ],
+      "recommendation": "B for read surfaces if feasible; otherwise A. Do not do C in V1.",
+      "impact": "Client parity + error UX; not backend ledger"
+    }
+  ],
+  "engineeringDecisionsRecommended": [
+    {
+      "id": "ENG-P17A-DRAFT-LIFECYCLE",
+      "title": "Draft persistence and recovery contract",
+      "requirementIds": [
+        "REQ-SHARED-DRAFTS"
+      ],
+      "note": "Engineering bridge unless product wants industry-specific draft UX"
+    },
+    {
+      "id": "ENG-P17A-EXPAND-INVARIANT-REGISTRY",
+      "title": "Expand P1.7 invariant-registry beyond 6 families before architecture freeze claim",
+      "note": "Trace existing decisions/ATC \u2014 do not invent new product rules"
+    },
+    {
+      "id": "ENG-P17A-REQUIREMENT-LINKAGE-PASS",
+      "title": "Traceability linkage pass for 20 CONTRACT_GAP + 5 PARTIAL requirements",
+      "note": "Mostly registry links; not new product behavior"
+    }
+  ],
+  "releaseGatesPreserved": [
+    "REL-STAT-01",
+    "REL-PROD-HOLD-01",
+    "ENG-P14-04",
+    "REL-BIZ-ROUTES-01",
+    "emergency-access activation restrictions"
+  ]
+}

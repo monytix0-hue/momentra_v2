@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "rules": [
+    {
+      "trigger": "access_revoked",
+      "invalidate": [
+        "membership_cache",
+        "permission_cache",
+        "moment_grant_cache",
+        "signed_media_urls"
+      ]
+    },
+    {
+      "trigger": "role_changed",
+      "invalidate": [
+        "permission_cache",
+        "widget_cache"
+      ]
+    },
+    {
+      "trigger": "firebase_token_revoked",
+      "invalidate": [
+        "session_context"
+      ],
+      "clientRefreshInsufficientAlone": true
+    }
+  ]
+}

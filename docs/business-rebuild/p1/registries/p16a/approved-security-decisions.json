@@ -1,0 +1,210 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "decisions": [
+    {
+      "productApprovalRequired": false,
+      "lockedByPhase": "P1.6A",
+      "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+      "id": "SEC-P16-01",
+      "topic": "Owner/Admin restricted Moment bypass",
+      "classification": "SECURITY",
+      "question": "May Owner/Admin access RESTRICTED Moments without explicit grant?",
+      "options": [
+        "A: Deny unless granted",
+        "B: Owner/Admin bypass with audit (APPROVED)"
+      ],
+      "recommendation": "A \u2014 align with deny-by-default and explicit grants",
+      "approvedDisposition": "B \u2014 same-company canonical Owner/Admin restricted-Moment access-gate bypass with audit; does not bypass action/financial/approval/stock/tax/FX/cross-company controls.",
+      "supersededInterimRecommendation": "A (P1.6 interim recommendation)",
+      "status": "APPROVED_ACTIVE",
+      "canonicalPolicyRef": "registries/p16a/privileged-moment-access-policy.json",
+      "securityImpact": "high"
+    },
+    {
+      "productApprovalRequired": false,
+      "lockedByPhase": "P1.6A",
+      "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+      "id": "SEC-P16-02",
+      "topic": "Finance role company-wide profit visibility",
+      "classification": "SECURITY",
+      "question": "Does Finance template include PERM-FIN-PROFIT-READ by default?",
+      "options": [
+        "A: AR/AP + posting only (APPROVED)",
+        "B: Full COMPANY_FINANCIAL including profit/margins"
+      ],
+      "recommendation": "A unless product expands beyond approved Owner/Admin policy",
+      "approvedDisposition": "A \u2014 Finance OPERATIONAL visibility; scoped AR/AP + authorized posting; no PERM-FIN-PROFIT-READ in default role-permission-map.",
+      "status": "APPROVED_ACTIVE",
+      "canonicalPolicyRef": "registries/p16a/finance-visibility-policy.json",
+      "securityImpact": "medium"
+    },
+    {
+      "productApprovalRequired": false,
+      "lockedByPhase": "P1.6A",
+      "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+      "id": "SEC-P16-03",
+      "topic": "Postgres RLS for biz schema",
+      "classification": "SECURITY",
+      "question": "Introduce RLS policies on biz tables at implementation?",
+      "options": [
+        "A: App-layer authz first; RLS deferred (APPROVED)",
+        "B: App-layer only (no future RLS plan)"
+      ],
+      "recommendation": "A \u2014 not existing today",
+      "approvedDisposition": "Application-layer authorization first with database tenant integrity; PostgreSQL RLS deferred \u2014 not claimed present at initial release.",
+      "status": "APPROVED_IMPLEMENTATION_PENDING",
+      "canonicalPolicyRef": "registries/p16a/tenant-isolation-policy.json",
+      "securityImpact": "high"
+    },
+    {
+      "productApprovalRequired": false,
+      "lockedByPhase": "P1.6A",
+      "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+      "id": "SEC-P16-04",
+      "topic": "Break-glass / impersonation",
+      "classification": "SECURITY",
+      "question": "Platform admin impersonation for support?",
+      "options": [
+        "A: Forbidden",
+        "B: Time-boxed audited break-glass (APPROVED)"
+      ],
+      "recommendation": "A (P1.6 interim)",
+      "approvedDisposition": "B \u2014 separate emergency grant; platform admin \u2260 company financial; read-only default when ACTIVE within approved scope; unresolved sub-policies fail-closed (SEC-P16A-EG-*).",
+      "supersededInterimRecommendation": "A (P1.6 interim recommendation)",
+      "status": "APPROVED_IMPLEMENTATION_PENDING",
+      "canonicalPolicyRef": "registries/p16a/emergency-access-policy.json",
+      "securityImpact": "critical"
+    },
+    {
+      "productApprovalRequired": false,
+      "lockedByPhase": "P1.6A",
+      "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+      "id": "SEC-P16-05",
+      "topic": "Self-approval defaults",
+      "classification": "SECURITY",
+      "question": "Default separation-of-duties for single-owner companies?",
+      "options": [
+        "A: Configurable exception with audit",
+        "B: Mandatory independent approval (APPROVED)"
+      ],
+      "recommendation": "A with prominent audit \u2014 superseded by P1.6A",
+      "approvedDisposition": "Mandatory independent approver for all approval-required operations; no Owner/Admin/single-owner/break-glass self-approval; same user different sessions cannot satisfy independence.",
+      "supersededInterimRecommendation": "A \u2014 configurable exception (P1.6 interim)",
+      "status": "APPROVED_ACTIVE",
+      "canonicalPolicyRef": "registries/p16a/independent-approval-policy.json",
+      "securityImpact": "medium"
+    }
+  ],
+  "emergencySubDecisions": [
+    {
+      "id": "SEC-P16A-EG-CONSENT",
+      "topic": "Customer Owner/Admin consent for emergency access",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_activation_without_defined_consent_policy",
+      "options": [
+        "A: Customer Owner consent required before ACTIVE",
+        "B: Customer Admin consent sufficient",
+        "C: Platform-only authorization without customer consent (exceptional path)"
+      ],
+      "recommendation": "Present explicit governance choice \u2014 do not enable ambiguous consent bypass",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_grant_activation_beyond_design_skeleton"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-DURATION",
+      "topic": "Maximum approved emergency access duration",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_grant_expiry_without_approved_max_duration",
+      "options": [
+        "A: Per-incident cap (numeric TBD)",
+        "B: Role-based cap (numeric TBD)"
+      ],
+      "recommendation": "Do not invent a numeric duration in design artifacts",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "default_automatic_expiry_policy"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-FINCLASS",
+      "topic": "Confidential financial field access under emergency grant",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_read_of_profit_and_governance_classified_fields",
+      "options": [
+        "A: Operational balances only",
+        "B: Include profit/governance classifications with extra authorization"
+      ],
+      "recommendation": "Fail closed \u2014 no profit/governance fields until explicitly approved",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_financial_profit_read",
+        "emergency_governance_financial_read"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-WRITE",
+      "topic": "Write operations under emergency grant",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_write_commands",
+      "options": [
+        "A: Read-only emergency access only",
+        "B: Limited write allowlist per incident"
+      ],
+      "recommendation": "Fail closed \u2014 writes denied until explicit product policy",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_inventory_write",
+        "emergency_finance_write",
+        "emergency_approval_authority"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-EXPORT",
+      "topic": "Downloads and exports under emergency grant",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_export_and_download",
+      "options": [
+        "A: Forbidden under emergency",
+        "B: Redacted export allowlist"
+      ],
+      "recommendation": "Fail closed \u2014 exports denied by default",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_story_export",
+        "emergency_media_bulk_download",
+        "emergency_financial_export"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-NOTIFY",
+      "topic": "Customer notification on emergency access",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_customer_notification",
+      "productApprovalRequired": true,
+      "blocksCapability": []
+    },
+    {
+      "id": "SEC-P16A-EG-REVIEW",
+      "topic": "Post-incident review requirements",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_post_review_governance",
+      "productApprovalRequired": true,
+      "blocksCapability": []
+    },
+    {
+      "id": "SEC-P16A-EG-RETENTION",
+      "topic": "Emergency audit retention period",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_audit_retention_policy",
+      "productApprovalRequired": true,
+      "blocksCapability": []
+    }
+  ]
+}

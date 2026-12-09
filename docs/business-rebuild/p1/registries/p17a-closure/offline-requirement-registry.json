@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "requirements": [
+    {
+      "requirementId": "REQ-OFF-QUEUE",
+      "title": "Durable offline command queue across Android, iOS, Web",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-SYNC",
+      "title": "Synchronization engine with dependency ordering and safe retry",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-CONFLICT",
+      "title": "Canonical offline conflict resolution without last-write-wins",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-DEPS",
+      "title": "Temporary identifiers and dependency graph integrity",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-FIN",
+      "title": "Offline financial integrity and provisional previews",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-INV",
+      "title": "Offline inventory integrity including stock version checks",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-APPR",
+      "title": "Offline approval preparation without offline approval authority",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-SEC",
+      "title": "Encrypted local storage, TTL, tamper and replay resistance",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-UX",
+      "title": "Shared synchronization UX across five Moment types",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-METRICS",
+      "title": "Provisional metrics distinguishable from committed totals",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-DRAFT",
+      "title": "Draft vs queued command lifecycle separation",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-MULTIDEVICE",
+      "title": "Multi-device conflict detection and recovery",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-REAUTH",
+      "title": "Reauthorization of pending commands on reconnect",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-RETAIL",
+      "title": "Retail FastSell and handover offline without new orders",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-MFG",
+      "title": "Manufacturing offline with ownership and QC controls",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-CONSENT",
+      "title": "Emergency consent and independent platform authorization",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-CONSENT"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-DURATION",
+      "title": "120-minute grant maximum without auto-renew",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-DURATION"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-FIN",
+      "title": "Operational balance scope without profit/margin",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-FINCLASS"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-READONLY",
+      "title": "Read-only emergency operations",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-WRITE"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-EXPORT",
+      "title": "Explicit redacted export authorization",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-EXPORT"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-NOTIFY",
+      "title": "Owner notification at activation and termination",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-NOTIFY"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-REVIEW",
+      "title": "Independent post-incident review within 24h",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-REVIEW"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-RETENTION",
+      "title": "24-month audit retention with legal review gate",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-RETENTION"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-OFFLINE-BLOCK",
+      "title": "Emergency sessions cannot operate offline",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-WRITE"
+      ],
+      "closurePhase": "P1.7A"
+    }
+  ]
+}

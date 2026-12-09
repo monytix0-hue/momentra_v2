@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "baselineAuditEventTypes": 13,
+  "baselineThreatControls": 5,
+  "finalThreatControls": 10,
+  "finalScenarioCount": 10,
+  "note": "Baseline 13 audit / 5 threats preserved; expansions are subtypes/scenarios without fabricating historical 18-count claims",
+  "auditEventsPreserved": 13,
+  "threats": [
+    {
+      "controlId": "THR-INJECT-01",
+      "area": "ai_upload",
+      "mitigation": "Sanitize + schema-bound prompts; no tool execution from uploads"
+    },
+    {
+      "controlId": "THR-AGG-01",
+      "area": "analytics",
+      "mitigation": "Filter authorized rows before aggregation"
+    },
+    {
+      "controlId": "THR-XCOMP-01",
+      "area": "multi_tenant",
+      "mitigation": "Deny cross-company IDs even when user belongs to both"
+    },
+    {
+      "controlId": "THR-EG-01",
+      "area": "emergency_access",
+      "mitigation": "Fail-closed for FINCLASS/WRITE/EXPORT until SEC-P16A-EG-* approved; platform admin \u2260 financial authority"
+    },
+    {
+      "controlId": "THR-EG-02",
+      "area": "break_glass",
+      "mitigation": "No customer token issuance; support actor attribution; mandatory audit before protected access"
+    },
+    {
+      "controlId": "THR-OFF-AUTHZ-01",
+      "area": "offline_authorization",
+      "mitigation": "Stale revoked permission honored offline beyond class TTL",
+      "introducedIn": "P1.7AF",
+      "subtype": true
+    },
+    {
+      "controlId": "THR-OFF-QUEUE-01",
+      "area": "offline_queue",
+      "mitigation": "Tampered local queue replay or privilege escalation at sync",
+      "introducedIn": "P1.7AF",
+      "subtype": true
+    },
+    {
+      "controlId": "THR-OFF-CACHE-01",
+      "area": "offline_cache",
+      "mitigation": "Sensitive balance or profit cache served after evidence expiry",
+      "introducedIn": "P1.7AF",
+      "subtype": true
+    },
+    {
+      "controlId": "THR-EG-NOTIFY-01",
+      "area": "emergency_notify",
+      "mitigation": "Activation without durable owner notification obligation record",
+      "introducedIn": "P1.7AF",
+      "subtype": true
+    },
+    {
+      "controlId": "THR-EG-NOTIFY-02",
+      "area": "emergency_notify",
+      "mitigation": "Termination delayed pending external delivery",
+      "introducedIn": "P1.7AF",
+      "subtype": true
+    }
+  ],
+  "scenarios": [
+    {
+      "scenarioId": "SCE-THR-INJECT-01",
+      "threatControlId": "THR-INJECT-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Sanitize + schema-bound prompts; no tool execution from uploads"
+    },
+    {
+      "scenarioId": "SCE-THR-AGG-01",
+      "threatControlId": "THR-AGG-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Filter authorized rows before aggregation"
+    },
+    {
+      "scenarioId": "SCE-THR-XCOMP-01",
+      "threatControlId": "THR-XCOMP-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Deny cross-company IDs even when user belongs to both"
+    },
+    {
+      "scenarioId": "SCE-THR-EG-01",
+      "threatControlId": "THR-EG-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Fail-closed for FINCLASS/WRITE/EXPORT until SEC-P16A-EG-* approved; platform admin \u2260 financial authority"
+    },
+    {
+      "scenarioId": "SCE-THR-EG-02",
+      "threatControlId": "THR-EG-02",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "No customer token issuance; support actor attribution; mandatory audit before protected access"
+    },
+    {
+      "scenarioId": "SCE-THR-OFF-AUTHZ-01",
+      "threatControlId": "THR-OFF-AUTHZ-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Stale revoked permission honored offline beyond class TTL"
+    },
+    {
+      "scenarioId": "SCE-THR-OFF-QUEUE-01",
+      "threatControlId": "THR-OFF-QUEUE-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Tampered local queue replay or privilege escalation at sync"
+    },
+    {
+      "scenarioId": "SCE-THR-OFF-CACHE-01",
+      "threatControlId": "THR-OFF-CACHE-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Sensitive balance or profit cache served after evidence expiry"
+    },
+    {
+      "scenarioId": "SCE-THR-EG-NOTIFY-01",
+      "threatControlId": "THR-EG-NOTIFY-01",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Activation without durable owner notification obligation record"
+    },
+    {
+      "scenarioId": "SCE-THR-EG-NOTIFY-02",
+      "threatControlId": "THR-EG-NOTIFY-02",
+      "status": "NOT_EXECUTED",
+      "designMitigation": "Termination delayed pending external delivery"
+    }
+  ]
+}

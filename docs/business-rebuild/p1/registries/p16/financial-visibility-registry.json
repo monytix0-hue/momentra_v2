@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "levels": [
+    "NONE",
+    "TRANSACTION_LOCAL",
+    "OPERATIONAL",
+    "COMPANY_FINANCIAL",
+    "GOVERNANCE"
+  ],
+  "roles": [
+    {
+      "roleId": "ROLE-TPL-OWNER",
+      "level": "GOVERNANCE",
+      "mayViewCompanyProfit": true,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-ADMIN",
+      "level": "COMPANY_FINANCIAL",
+      "mayViewCompanyProfit": true,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-MANAGER",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-FINANCE",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": false,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-SALES",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-PURCHASE",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-INVENTORY",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": false,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-PRODUCTION",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": false,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-MARKETING",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": false,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-CASHIER",
+      "level": "TRANSACTION_LOCAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    },
+    {
+      "roleId": "ROLE-TPL-VIEWER",
+      "level": "OPERATIONAL",
+      "mayViewCompanyProfit": false,
+      "financeProfitDefault": null,
+      "mayViewTransactionLocalPrices": true,
+      "recordTxVsHistorical": "Recording requires execute permissions; historical aggregates require FIN-READ/PROFIT-READ"
+    }
+  ],
+  "clientHideBalances": "UX only \u2014 never substitutes server permission"
+}

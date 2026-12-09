@@ -1,0 +1,23 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "canonicalSource": "registries/p17/source-registry.json",
+  "closureNamespace": "registries/p17a-closure",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "phase": "P1.7A",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0,
+  "visualSourceGaps": [
+    "GAP-SRC-ARCH-DIAGRAMS",
+    "GAP-SRC-EMPTY-STATES"
+  ]
+}

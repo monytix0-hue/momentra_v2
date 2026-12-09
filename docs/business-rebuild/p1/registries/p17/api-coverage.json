@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "routesTotal": 65,
+  "bizRoutes": 64,
+  "legacyQuarantine": 1,
+  "openapiDraftExists": true,
+  "routes": [
+    {
+      "operationId": "listCompanies",
+      "method": "GET",
+      "path": "/v1/biz/companies",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "createCompany",
+      "method": "POST",
+      "path": "/v1/biz/companies",
+      "commandId": "CreateCompany",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getCompany",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "updateCompanySettings",
+      "method": "PATCH",
+      "path": "/v1/biz/companies/{companyId}/settings",
+      "commandId": "UpdateCompanySettings",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listMemberships",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}/memberships",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "inviteMember",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/invites",
+      "commandId": "InviteMember",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "acceptInvite",
+      "method": "POST",
+      "path": "/v1/biz/company-invites/{code}/accept",
+      "commandId": "AcceptInvite",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "assignRole",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/roles",
+      "commandId": "AssignRole",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "revokeAccess",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/access/revoke",
+      "commandId": "RevokeAccess",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "configureApprovalPolicy",
+      "method": "PUT",
+      "path": "/v1/biz/companies/{companyId}/approval-policies",
+      "commandId": "ConfigureApprovalPolicy",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listMomentTypes",
+      "method": "GET",
+      "path": "/v1/biz/moment-types",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listCompanyMoments",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}/moments",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "createSetupDraft",
+      "method": "POST",
+      "path": "/v1/biz/companies/{companyId}/setup-drafts",
+      "commandId": "CreateSetupDraft",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "updateSetup",
+      "method": "PATCH",
+      "path": "/v1/biz/moments/{momentId}/setup",
+      "commandId": "UpdateSetup",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "validateSetup",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/setup/validate",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "activateMoment",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/activate",
+      "commandId": "ReviewAndActivateMoment",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "updateMomentSettings",
+      "method": "PATCH",
+      "path": "/v1/biz/moments/{momentId}/settings",
+      "commandId": "UpdateAuthorizedSettings",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "configureCapabilities",
+      "method": "PUT",
+      "path": "/v1/biz/moments/{momentId}/capabilities",
+      "commandId": "ConfigureOperatingCapabilities",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "transitionMomentLifecycle",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/lifecycle",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getCapabilities",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/capabilities",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getAvailableActions",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/available-actions",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "searchProducts",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/products",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "searchCategories",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/categories",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "searchParties",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/parties",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "searchLocations",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/locations",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listUoms",
+      "method": "GET",
+      "path": "/v1/biz/companies/{companyId}/uoms",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listChannels",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/channels",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "executeBizCommand",
+      "method": "POST",
+      "path": "/v1/biz/commands",
+      "commandId": "*",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getPulse",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/pulse",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getMomentsSurface",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/moments-surface",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getLife",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/life",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getMemory",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/memory",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getQuickAdds",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/quick-adds",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listEligibleSources",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/eligible-sources",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getActivityTimeline",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/activity",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getFinanceBalances",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/finance/balances",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getInventoryBalances",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/inventory/balances",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listOrders",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/orders",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listQuotations",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/quotations",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getProductionProgress",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/production/progress",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getJobWorkProgress",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/job-work/progress",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getCampaignProgress",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/campaigns/progress",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listApprovals",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/approvals",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listConnectedMoments",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/connected-moments",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "listPendingHandovers",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/pending-handovers",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "widgetDrilldown",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/widgets/{widgetId}/drilldown",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "entityHistory",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/entities/{entityType}/{entityId}/history",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "batchWidgets",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/widgets:batch",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "createMediaUploadIntent",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/media/upload-intents",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "completeMediaUpload",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/media/{mediaId}/complete",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getMediaDownload",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/media/{mediaId}/download",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "associateAttachment",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/attachments",
+      "commandId": "AttachEvidence",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "generateStory",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/stories:generate",
+      "commandId": "GenerateStory",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getStoryJob",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/story-jobs/{jobId}",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "cancelStoryJob",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/story-jobs/{jobId}:cancel",
+      "commandId": "CancelStoryGeneration",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getStorySnapshot",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/stories/{snapshotId}",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "regenerateStory",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/stories:regenerate",
+      "commandId": "RegenerateStoryVersion",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "requestStoryExport",
+      "method": "POST",
+      "path": "/v1/biz/moments/{momentId}/stories/{snapshotId}/exports",
+      "commandId": "RequestStoryExport",
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "getStoryExport",
+      "method": "GET",
+      "path": "/v1/biz/moments/{momentId}/story-exports/{exportId}",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "adminListCompanies",
+      "method": "GET",
+      "path": "/admin/api/biz/companies",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "adminGetHealth",
+      "method": "GET",
+      "path": "/admin/api/biz/health",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "adminGetJobStatus",
+      "method": "GET",
+      "path": "/admin/api/biz/jobs/{{jobId}}",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "adminGetProjectionConsistency",
+      "method": "GET",
+      "path": "/admin/api/biz/projections/consistency",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "adminGetAudit",
+      "method": "GET",
+      "path": "/admin/api/biz/audit",
+      "commandId": null,
+      "auth": "firebase+authz"
+    },
+    {
+      "operationId": "legacyBusinessUnavailable",
+      "method": "ANY",
+      "path": "/v1/business/*",
+      "commandId": null,
+      "auth": "firebase+authz"
+    }
+  ]
+}

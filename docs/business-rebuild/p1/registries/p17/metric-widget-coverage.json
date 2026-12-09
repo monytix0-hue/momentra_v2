@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "metrics": 154,
+  "widgets": 99,
+  "sourceDrilldowns": 211,
+  "projections": 24,
+  "attentionRules": 24,
+  "memoryMappings": 0,
+  "storyContracts": 0,
+  "aiInsightContracts": 5,
+  "surfaceWidgetMappings": 99
+}

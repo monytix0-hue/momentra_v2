@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL",
+  "behaviors": [
+    {
+      "phase": "CACHE_READ",
+      "rule": "Serve cached payload only when authorization evidence covers artifact class and not expired"
+    },
+    {
+      "phase": "QUEUE_SUBMIT",
+      "rule": "Allow local enqueue only for queueable eligibility with valid evidence for TRANSACTION class"
+    },
+    {
+      "phase": "PRE_SYNC",
+      "rule": "Revalidate or refresh server evidence; block commit when expired"
+    },
+    {
+      "phase": "POST_EXPIRY",
+      "rule": "Fail-closed: hide sensitive classes online-only; purge or quarantine stale cache"
+    }
+  ],
+  "clockSkewPolicy": "server_expiresAt_authoritative",
+  "multiClassPolicy": "shortest_ttl_wins"
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "policies": [
+    {
+      "policyId": "AUTHZ-EVAL-01",
+      "name": "Deterministic effective authorization",
+      "inputs": [
+        "serverActor",
+        "companyId",
+        "membershipState",
+        "roles",
+        "grants",
+        "resource",
+        "momentId",
+        "locationIds",
+        "capability",
+        "action",
+        "resourceState",
+        "financialSensitivity",
+        "policyVersion"
+      ],
+      "outputs": [
+        "decision",
+        "fieldVisibility",
+        "userSafeReason",
+        "auditReason"
+      ],
+      "decisions": [
+        "Allow",
+        "Deny",
+        "ApprovalRequired"
+      ],
+      "precedence": [
+        "1 Deny if unauthenticated or token revoked/disabled",
+        "2 Deny if no active company membership",
+        "3 Deny cross-company scope mismatch",
+        "4 Deny if capability unavailable for Moment",
+        "5 Deny restricted Moment without PERM-MOMENT-RESTRICTED or eligible Owner/Admin audited bypass (SEC-P16-01)",
+        "6 Deny location scope failures (source+destination for transfers)",
+        "7 Deny explicit restrictions and resource state guards",
+        "8 ApprovalRequired if company policy triggers (D-12) without bypassing integrity",
+        "9 Allow only if all required permissionIds satisfied server-side"
+      ],
+      "noAiDecision": true,
+      "clientClaimsUntrusted": true
+    }
+  ],
+  "runtimeRefs": {
+    "firebaseVerify": "backend/typescript/src/platform/auth/index.ts::verifyFirebaseToken(checkRevoked=true)",
+    "authMiddleware": "backend/typescript/src/api/middleware/auth.ts::authMiddleware",
+    "optionalAuthMiddleware": "backend/typescript/src/api/middleware/auth.ts::optionalAuthMiddleware",
+    "adminAuth": "backend/typescript/src/api/middleware/admin-auth.ts::adminAuthMiddleware(X-Admin-Key)",
+    "runCommand": "backend/typescript/src/platform/transaction/run-command.ts",
+    "appLockLocal": "momentra/momentra/Account/AppLockGateView.swift (PIN/biometric \u2014 device-local only)",
+    "companyInviteOrigin": "https://momentra.tech/c/{code}"
+  }
+}

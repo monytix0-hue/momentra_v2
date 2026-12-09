@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisionCount": 9,
+  "decisions": [
+    {
+      "id": "DEC-P17A-OFFLINE-V1",
+      "title": "V1 offline connectivity \u2014 full durable command queue",
+      "approvedOption": "C",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)",
+      "supersedes": [
+        "interim draft-only offline posture",
+        "cached-read-only-only offline interim policies"
+      ],
+      "doesNotSupersede": [
+        "finance invariants",
+        "inventory invariants",
+        "approval separation",
+        "security/tenant isolation",
+        "emergency fail-closed activation"
+      ],
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-CONSENT",
+      "title": "Emergency access consent",
+      "approvedDisposition": "Company Admin consent plus independent platform authorization",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-DURATION",
+      "title": "Emergency access duration",
+      "approvedDisposition": "Maximum 120 minutes per grant; no automatic renewal",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-FINCLASS",
+      "title": "Emergency financial visibility",
+      "approvedDisposition": "Scoped operational balances only; profit/margin forbidden",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-WRITE",
+      "title": "Emergency write scope",
+      "approvedDisposition": "Read-only; no business mutations",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-EXPORT",
+      "title": "Emergency export",
+      "approvedDisposition": "Explicit redacted allowlist per export authorization",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-NOTIFY",
+      "title": "Emergency customer notification",
+      "approvedDisposition": "Company Owner notified at activation and termination",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-REVIEW",
+      "title": "Post-incident review",
+      "approvedDisposition": "Independent review within 24 hours of incident closure",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    },
+    {
+      "id": "SEC-P16A-EG-RETENTION",
+      "title": "Emergency audit retention",
+      "approvedDisposition": "24 months minimum subject to legal/privacy review gate",
+      "status": "APPROVED_LOCKED",
+      "approvalSession": "Product owner (2026-12-09)"
+    }
+  ]
+}

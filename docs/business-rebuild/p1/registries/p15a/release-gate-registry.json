@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "gates": [
+    {
+      "gateId": "REL-STAT-01",
+      "jurisdiction": "IN_GST",
+      "status": "POLICY_APPROVED \u2014 STATUTORY_RELEASE_GATE_OPEN",
+      "blocksProductionTaxClaims": true,
+      "operationalAllowed": true,
+      "checklistRequiredBeforeProductionClaims": true,
+      "metricsAffected": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX"
+      ],
+      "acceptanceRefs": [
+        "INT-P15-ATC-014"
+      ]
+    }
+  ],
+  "productionHold": true,
+  "note": "Operational tax snapshots permitted; statutory ITC/output claims blocked until checklist signed."
+}

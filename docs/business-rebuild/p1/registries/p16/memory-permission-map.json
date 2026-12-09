@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "mappingId": "MEM-0",
+      "eventFamily": "activity",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-1",
+      "eventFamily": "approvals",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-2",
+      "eventFamily": "company",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-3",
+      "eventFamily": "drafts",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-4",
+      "eventFamily": "finance",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-5",
+      "eventFamily": "inventory",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-6",
+      "eventFamily": "jobwork",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-7",
+      "eventFamily": "marketing",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-8",
+      "eventFamily": "master",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-9",
+      "eventFamily": "mfg",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-10",
+      "eventFamily": "moment",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-11",
+      "eventFamily": "orders",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-12",
+      "eventFamily": "planning",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-13",
+      "eventFamily": "stories",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    },
+    {
+      "mappingId": "MEM-14",
+      "eventFamily": "transfer",
+      "requiredPermissionIds": [
+        "PERM-MEM-READ",
+        "PERM-MOMENT-READ"
+      ]
+    }
+  ]
+}

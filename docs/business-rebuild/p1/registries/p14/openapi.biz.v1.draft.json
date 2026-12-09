@@ -1,0 +1,6972 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Momentra Business Rebuild API (P1.4 Design Draft)",
+    "version": "0.4.0-draft",
+    "description": "DESIGN ONLY \u2014 not runtime-registered. Canonical /v1 (+ /api/v1). New Business under /v1/biz. Legacy /v1/business stays 501."
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    },
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "adminKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Admin-Key"
+      }
+    },
+    "schemas": {
+      "DecimalString": {
+        "type": "string",
+        "pattern": "^-?\\d+(\\.\\d+)?$",
+        "description": "Decimal as string; never JSON number for money"
+      },
+      "CurrencyCode": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "correlationId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fieldErrors": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "details": {
+            "type": "object",
+            "properties": {
+              "reasonCode": {
+                "type": "string"
+              }
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          }
+        }
+      },
+      "Warning": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          }
+        }
+      },
+      "CommandResult": {
+        "type": "object",
+        "required": [
+          "commandId",
+          "status",
+          "correlationId"
+        ],
+        "properties": {
+          "commandId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "POSTED",
+              "DRAFT_SAVED",
+              "APPROVAL_SUBMITTED",
+              "PENDING_APPROVAL",
+              "ACCEPTED_ASYNC",
+              "REJECTED"
+            ]
+          },
+          "committedIds": {
+            "type": "object"
+          },
+          "authoritativeTotals": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecimalString"
+            }
+          },
+          "remainingBalances": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecimalString"
+            }
+          },
+          "resultingQuantities": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/DecimalString"
+            }
+          },
+          "approvalStatus": {
+            "type": "string"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            }
+          },
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "consistencyWatermark": {
+            "type": "string"
+          },
+          "projectionHints": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "BizCommandRequest": {
+        "type": "object",
+        "required": [
+          "commandType",
+          "schemaVersion",
+          "companyId",
+          "payload"
+        ],
+        "additionalProperties": false,
+        "description": "Actor/role/membership MUST NOT be client-trusted",
+        "properties": {
+          "commandType": {
+            "type": "string"
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "companyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "momentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "businessEffectiveOn": {
+            "type": "string",
+            "format": "date"
+          },
+          "expectedSourceVersion": {
+            "type": "integer"
+          },
+          "payload": {
+            "type": "object"
+          }
+        }
+      },
+      "CapabilityResponse": {
+        "type": "object",
+        "required": [
+          "momentType",
+          "enabledCapabilities",
+          "availableActions",
+          "permittedActions"
+        ],
+        "properties": {
+          "momentType": {
+            "type": "string"
+          },
+          "enabledCapabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availableActions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "permittedActions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conditionalRequirements": {
+            "type": "object"
+          },
+          "supportedCommandModes": {
+            "type": "object"
+          },
+          "featureAvailability": {
+            "type": "object"
+          },
+          "configurationRequirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disabledActionReasons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "BatchWidgetsRequest": {
+        "type": "object",
+        "required": [
+          "widgetIds"
+        ],
+        "properties": {
+          "widgetIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "period": {
+            "type": "string"
+          }
+        }
+      },
+      "BatchWidgetsResponse": {
+        "type": "object",
+        "required": [
+          "widgets",
+          "freshness"
+        ],
+        "properties": {
+          "widgets": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "freshness": {
+            "type": "object",
+            "properties": {
+              "watermark": {
+                "type": "string"
+              },
+              "isComplete": {
+                "type": "boolean"
+              }
+            }
+          },
+          "incomplete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Cmd_CreateCompany": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateCompany"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_UpdateCompanySettings": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "UpdateCompanySettings"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_InviteCompanyMember": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "InviteCompanyMember"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RedeemCompanyInvite": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RedeemCompanyInvite"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AssignMomentRole": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AssignMomentRole"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ConfigureApprovalPolicy": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ConfigureApprovalPolicy"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RevokeAccess": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RevokeAccess"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateMomentSetupDraft": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateMomentSetupDraft"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_UpdateMomentSetup": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "UpdateMomentSetup"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ConfigureMomentCapabilities": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ConfigureMomentCapabilities"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ActivateMoment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ActivateMoment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_UpdateAuthorizedMomentSettings": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "UpdateAuthorizedMomentSettings"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CloseMoment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CloseMoment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ArchiveMoment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ArchiveMoment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReopenMoment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReopenMoment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateProduct": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateProduct"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_UpdateProduct": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "UpdateProduct"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateMaterial": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateMaterial"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateCategory": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateCategory"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateSubcategory": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateSubcategory"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateUnitConversion": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateUnitConversion"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateCustomer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateCustomer"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateBuyer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateBuyer"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateSupplier": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateSupplier"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreatePrincipal": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreatePrincipal"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateJobWorker": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateJobWorker"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateLocation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateLocation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateChannel": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateChannel"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateMachine": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateMachine"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateBomRecipe": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateBomRecipe"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReviseBomRecipe": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReviseBomRecipe"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordSale": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordSale"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordPurchase": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordPurchase"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordExpense": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordExpense"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CollectMoney": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CollectMoney"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_PaySomeone": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "PaySomeone"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordCustomerAdvance": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordCustomerAdvance"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AllocateAdvance": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AllocateAdvance"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordOpeningReceivable": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordOpeningReceivable"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordOpeningPayable": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordOpeningPayable"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordCredit": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordCredit"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordRefund": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordRefund"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CorrectOrReversePostedRecord": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CorrectOrReversePostedRecord"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ConfigureTaxProfile": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ConfigureTaxProfile"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ResolveIncompleteTaxClassification": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ResolveIncompleteTaxClassification"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CaptureFxSnapshot": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CaptureFxSnapshot"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordClientInvoice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordClientInvoice"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordClientCollection": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordClientCollection"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateQuotation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateQuotation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_IssueQuotation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "IssueQuotation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReviseAndReissueQuotation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReviseAndReissueQuotation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AcceptQuotation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AcceptQuotation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ConvertQuotation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ConvertQuotation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateCustomerOrder": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateCustomerOrder"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateSupplierOrder": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateSupplierOrder"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AmendCommitment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AmendCommitment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CancelCommitment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CancelCommitment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_LinkInvoiceToSourceLines": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "LinkInvoiceToSourceLines"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordOpeningStock": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordOpeningStock"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReceiveGoods": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReceiveGoods"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_DispatchGoods": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "DispatchGoods"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CompleteHandover": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CompleteHandover"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReserveStock": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReserveStock"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReleaseReservation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReleaseReservation"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AdjustStock": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AdjustStock"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RequestStockTransfer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RequestStockTransfer"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ApproveStockRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ApproveStockRequest"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_InitiateTransfer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "InitiateTransfer"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_DispatchTransfer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "DispatchTransfer"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReceiveTransfer": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReceiveTransfer"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReturnGoods": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReturnGoods"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CorrectPhysicalMovement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CorrectPhysicalMovement"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ShareCatalogueItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ShareCatalogueItem"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_SetStockOwnershipTag": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "SetStockOwnershipTag"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_FastSellCheckout": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "FastSellCheckout"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ApplySplitTender": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ApplySplitTender"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_BuildRepeatSaleDraft": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "BuildRepeatSaleDraft"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecoverLegacyRetailFulfilment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecoverLegacyRetailFulfilment"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateProductionPlan": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateProductionPlan"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ApproveOrReleaseProductionPlan": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ApproveOrReleaseProductionPlan"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_StartProduction": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "StartProduction"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_SaveProductionProgress": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "SaveProductionProgress"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordMaterialConsumption": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordMaterialConsumption"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReturnUnusedMaterials": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReturnUnusedMaterials"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordProductionOutputs": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordProductionOutputs"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordQcDisposition": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordQcDisposition"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReleaseAcceptedOutput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReleaseAcceptedOutput"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_PackProducts": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "PackProducts"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordRework": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordRework"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateJobWorkOrder": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateJobWorkOrder"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordJobWorkCustodyMovement": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordJobWorkCustodyMovement"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordCompletedBillableWork": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordCompletedBillableWork"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordJobWorkServiceInvoice": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordJobWorkServiceInvoice"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AllocateProductionCost": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AllocateProductionCost"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CorrectProductionOrCustodyRecord": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CorrectProductionOrCustodyRecord"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ConfigureCampaignObjectives": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ConfigureCampaignObjectives"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateCampaignActivity": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateCampaignActivity"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_UpdateCampaignProgress": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "UpdateCampaignProgress"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordCampaignIssue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordCampaignIssue"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_UploadCreativeAssetMetadata": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "UploadCreativeAssetMetadata"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateCreativeVersion": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateCreativeVersion"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_SubmitCreativeForApproval": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "SubmitCreativeForApproval"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_DecideCreativeApproval": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "DecideCreativeApproval"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CreateContentCalendarActivity": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CreateContentCalendarActivity"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ConfirmPublishing": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ConfirmPublishing"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordCampaignSpend": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordCampaignSpend"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordMediaBooking": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordMediaBooking"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordClientFunding": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordClientFunding"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RecordCampaignResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RecordCampaignResult"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CorrectCampaignResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CorrectCampaignResult"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReviseCampaignPlan": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReviseCampaignPlan"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CloseCampaign": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CloseCampaign"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReviseTarget": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReviseTarget"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReviseBudget": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReviseBudget"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_SubmitApprovalRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "SubmitApprovalRequest"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ApproveRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ApproveRequest"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RejectRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RejectRequest"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_WithdrawApprovalRequest": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "WithdrawApprovalRequest"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_PostUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "PostUpdate"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ReportIssue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ReportIssue"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ResolveIssue": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ResolveIssue"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_AttachEvidence": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "AttachEvidence"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_SaveDraft": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "SaveDraft"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_ResumeDraft": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "ResumeDraft"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_DiscardDraft": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "DiscardDraft"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_GenerateStory": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "GenerateStory"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_SaveStorySnapshot": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "SaveStorySnapshot"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RegenerateStoryVersion": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RegenerateStoryVersion"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_RequestStoryExport": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "RequestStoryExport"
+              }
+            }
+          }
+        ]
+      },
+      "Cmd_CancelStoryGenerationJob": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BizCommandRequest"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "commandType": {
+                "const": "CancelStoryGenerationJob"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/v1/biz/commands": {
+      "post": {
+        "operationId": "executeBizCommand",
+        "summary": "Execute Business command",
+        "tags": [
+          "Commands"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                },
+                "examples": {
+                  "postedSale": {
+                    "value": {
+                      "commandId": "RecordSale",
+                      "status": "POSTED",
+                      "correlationId": "00000000-0000-4000-8000-000000000001",
+                      "committedIds": {
+                        "documentId": "00000000-0000-4000-8000-000000000002"
+                      },
+                      "authoritativeTotals": {
+                        "grossTxn": "59000.00",
+                        "collected": "20000.00",
+                        "remainingAr": "39000.00"
+                      },
+                      "projectionHints": [
+                        {
+                          "projection": "business.finance",
+                          "action": "invalidate"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "summary": "Capability discovery",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilityResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/widgets:batch": {
+      "post": {
+        "operationId": "batchWidgets",
+        "summary": "Batch widgets",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchWidgetsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchWidgetsRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies": {
+      "get": {
+        "operationId": "listCompanies",
+        "summary": "List companies",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies/{companyId}": {
+      "get": {
+        "operationId": "getCompany",
+        "summary": "Get company",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies/{companyId}/settings": {
+      "patch": {
+        "operationId": "updateCompanySettings",
+        "summary": "Update settings",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/companies/{companyId}/memberships": {
+      "get": {
+        "operationId": "listMemberships",
+        "summary": "Memberships",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies/{companyId}/invites": {
+      "post": {
+        "operationId": "inviteMember",
+        "summary": "Invite (/c/)",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/company-invites/{code}/accept": {
+      "post": {
+        "operationId": "acceptInvite",
+        "summary": "Accept invite",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/companies/{companyId}/roles": {
+      "post": {
+        "operationId": "assignRole",
+        "summary": "Assign role",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/companies/{companyId}/access/revoke": {
+      "post": {
+        "operationId": "revokeAccess",
+        "summary": "Revoke",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/companies/{companyId}/approval-policies": {
+      "put": {
+        "operationId": "configureApprovalPolicy",
+        "summary": "Approval policy",
+        "tags": [
+          "Company"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moment-types": {
+      "get": {
+        "operationId": "listMomentTypes",
+        "summary": "Moment types",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies/{companyId}/moments": {
+      "get": {
+        "operationId": "listCompanyMoments",
+        "summary": "List moments",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies/{companyId}/setup-drafts": {
+      "post": {
+        "operationId": "createSetupDraft",
+        "summary": "Setup draft",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/setup": {
+      "patch": {
+        "operationId": "updateSetup",
+        "summary": "Update setup",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/setup/validate": {
+      "post": {
+        "operationId": "validateSetup",
+        "summary": "Validate setup",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/activate": {
+      "post": {
+        "operationId": "activateMoment",
+        "summary": "Activate",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/settings": {
+      "patch": {
+        "operationId": "updateMomentSettings",
+        "summary": "Settings",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/lifecycle": {
+      "post": {
+        "operationId": "transitionMomentLifecycle",
+        "summary": "Lifecycle",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/available-actions": {
+      "get": {
+        "operationId": "getAvailableActions",
+        "summary": "Permitted actions",
+        "tags": [
+          "Moments"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/products": {
+      "get": {
+        "operationId": "searchProducts",
+        "summary": "Products",
+        "tags": [
+          "Masters"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/categories": {
+      "get": {
+        "operationId": "searchCategories",
+        "summary": "Categories",
+        "tags": [
+          "Masters"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/parties": {
+      "get": {
+        "operationId": "searchParties",
+        "summary": "Parties",
+        "tags": [
+          "Masters"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/locations": {
+      "get": {
+        "operationId": "searchLocations",
+        "summary": "Locations",
+        "tags": [
+          "Masters"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/companies/{companyId}/uoms": {
+      "get": {
+        "operationId": "listUoms",
+        "summary": "UOMs",
+        "tags": [
+          "Masters"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/channels": {
+      "get": {
+        "operationId": "listChannels",
+        "summary": "Channels",
+        "tags": [
+          "Masters"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/pulse": {
+      "get": {
+        "operationId": "getPulse",
+        "summary": "Pulse",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/moments-surface": {
+      "get": {
+        "operationId": "getMomentsSurface",
+        "summary": "Moments surface",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/life": {
+      "get": {
+        "operationId": "getLife",
+        "summary": "Life",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/memory": {
+      "get": {
+        "operationId": "getMemory",
+        "summary": "Memory",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/quick-adds": {
+      "get": {
+        "operationId": "getQuickAdds",
+        "summary": "Quick Adds",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/eligible-sources": {
+      "get": {
+        "operationId": "listEligibleSources",
+        "summary": "Eligible sources",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/activity": {
+      "get": {
+        "operationId": "getActivityTimeline",
+        "summary": "Activity",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/finance/balances": {
+      "get": {
+        "operationId": "getFinanceBalances",
+        "summary": "Finance balances",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/inventory/balances": {
+      "get": {
+        "operationId": "getInventoryBalances",
+        "summary": "Inventory balances",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/orders": {
+      "get": {
+        "operationId": "listOrders",
+        "summary": "Orders",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/quotations": {
+      "get": {
+        "operationId": "listQuotations",
+        "summary": "Quotations",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/production/progress": {
+      "get": {
+        "operationId": "getProductionProgress",
+        "summary": "Production",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/job-work/progress": {
+      "get": {
+        "operationId": "getJobWorkProgress",
+        "summary": "Job work",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/campaigns/progress": {
+      "get": {
+        "operationId": "getCampaignProgress",
+        "summary": "Campaign",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/approvals": {
+      "get": {
+        "operationId": "listApprovals",
+        "summary": "Approvals",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/connected-moments": {
+      "get": {
+        "operationId": "listConnectedMoments",
+        "summary": "Connected Moments",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/pending-handovers": {
+      "get": {
+        "operationId": "listPendingHandovers",
+        "summary": "Pending handovers",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/widgets/{widgetId}/drilldown": {
+      "get": {
+        "operationId": "widgetDrilldown",
+        "summary": "Drilldown",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/entities/{entityType}/{entityId}/history": {
+      "get": {
+        "operationId": "entityHistory",
+        "summary": "Entity history",
+        "tags": [
+          "Reads"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/media/upload-intents": {
+      "post": {
+        "operationId": "createMediaUploadIntent",
+        "summary": "Upload intent",
+        "tags": [
+          "Media"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/media/{mediaId}/complete": {
+      "post": {
+        "operationId": "completeMediaUpload",
+        "summary": "Upload complete",
+        "tags": [
+          "Media"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/media/{mediaId}/download": {
+      "get": {
+        "operationId": "getMediaDownload",
+        "summary": "Download",
+        "tags": [
+          "Media"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/attachments": {
+      "post": {
+        "operationId": "associateAttachment",
+        "summary": "Attach",
+        "tags": [
+          "Media"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/stories:generate": {
+      "post": {
+        "operationId": "generateStory",
+        "summary": "generateStory",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/story-jobs/{jobId}": {
+      "get": {
+        "operationId": "getStoryJob",
+        "summary": "getStoryJob",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/story-jobs/{jobId}:cancel": {
+      "post": {
+        "operationId": "cancelStoryJob",
+        "summary": "cancelStoryJob",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/stories/{snapshotId}": {
+      "get": {
+        "operationId": "getStorySnapshot",
+        "summary": "getStorySnapshot",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/biz/moments/{momentId}/stories:regenerate": {
+      "post": {
+        "operationId": "regenerateStory",
+        "summary": "regenerateStory",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/stories/{snapshotId}/exports": {
+      "post": {
+        "operationId": "requestStoryExport",
+        "summary": "requestStoryExport",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BizCommandRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Expected-Version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/biz/moments/{momentId}/story-exports/{exportId}": {
+      "get": {
+        "operationId": "getStoryExport",
+        "summary": "getStoryExport",
+        "tags": [
+          "Stories"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/biz/companies": {
+      "get": {
+        "operationId": "adminListCompanies",
+        "summary": "Inspect companies",
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "adminKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/biz/health": {
+      "get": {
+        "operationId": "adminGetHealth",
+        "summary": "Health",
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "adminKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/biz/jobs/{{jobId}}": {
+      "get": {
+        "operationId": "adminGetJobStatus",
+        "summary": "Job status",
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "adminKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/biz/projections/consistency": {
+      "get": {
+        "operationId": "adminGetProjectionConsistency",
+        "summary": "Projection consistency",
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "adminKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/api/biz/audit": {
+      "get": {
+        "operationId": "adminGetAudit",
+        "summary": "Audit",
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "adminKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Company"
+    },
+    {
+      "name": "Moments"
+    },
+    {
+      "name": "Masters"
+    },
+    {
+      "name": "Commands"
+    },
+    {
+      "name": "Reads"
+    },
+    {
+      "name": "Media"
+    },
+    {
+      "name": "Stories"
+    },
+    {
+      "name": "Admin"
+    },
+    {
+      "name": "Legacy"
+    },
+    {
+      "name": "Biz"
+    }
+  ]
+}

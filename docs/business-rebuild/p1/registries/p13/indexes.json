@@ -1,0 +1,1560 @@
+{
+  "schemaVersion": "1.1.0-draft",
+  "indexes": [
+    {
+      "id": "ix_company__status",
+      "table": "biz.company",
+      "columns": [
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company__company",
+      "table": "biz.company",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company__company_status",
+      "table": "biz.company",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_membership__user",
+      "table": "biz.company_membership",
+      "columns": [
+        "user_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company_membership__company",
+      "table": "biz.company_membership",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company_membership__company_status",
+      "table": "biz.company_membership",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company_invite__company",
+      "table": "biz.company_invite",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company_invite__company_status",
+      "table": "biz.company_invite",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_biz_moment__company_type",
+      "table": "biz.business_moment",
+      "columns": [
+        "company_id",
+        "moment_type",
+        "lifecycle_status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_business_moment__company",
+      "table": "biz.business_moment",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_business_moment__moment_created",
+      "table": "biz.business_moment",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_moment_capability__company",
+      "table": "biz.moment_capability",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_moment_capability__moment_created",
+      "table": "biz.moment_capability",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_moment_grant__company",
+      "table": "biz.moment_grant",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_moment_grant__moment_created",
+      "table": "biz.moment_grant",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_moment_grant__company_status",
+      "table": "biz.moment_grant",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_approval_threshold_rule__company",
+      "table": "biz.approval_threshold_rule",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_approval_threshold_rule__moment_created",
+      "table": "biz.approval_threshold_rule",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_party__company_kind",
+      "table": "biz.party",
+      "columns": [
+        "company_id",
+        "party_kind",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_party__company",
+      "table": "biz.party",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_party__company_status",
+      "table": "biz.party",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_party_relationship__company",
+      "table": "biz.party_relationship",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_party_relationship__company_status",
+      "table": "biz.party_relationship",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_location__company",
+      "table": "biz.location",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_location__moment_created",
+      "table": "biz.location",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_location__company_status",
+      "table": "biz.location",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_channel__company",
+      "table": "biz.channel",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_channel__moment_created",
+      "table": "biz.channel",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_channel__company_status",
+      "table": "biz.channel",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_category__company",
+      "table": "biz.category",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_category__company_status",
+      "table": "biz.category",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_unit_of_measure__company",
+      "table": "biz.unit_of_measure",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_unit_conversion__company",
+      "table": "biz.unit_conversion",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_product__company_name",
+      "table": "biz.product",
+      "columns": [
+        "company_id",
+        "display_name"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_product__sku",
+      "table": "biz.product",
+      "columns": [
+        "company_id",
+        "sku_code"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_product__company",
+      "table": "biz.product",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_product__company_status",
+      "table": "biz.product",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_tax_jurisdiction__company",
+      "table": "biz.tax_jurisdiction",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_tax_registration__company",
+      "table": "biz.tax_registration",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_tax_registration__company_status",
+      "table": "biz.tax_registration",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_tax_classification__company",
+      "table": "biz.tax_classification",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_tax_snapshot__company",
+      "table": "biz.tax_snapshot",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_fx_snapshot__company",
+      "table": "biz.fx_snapshot",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_company_account__company",
+      "table": "biz.company_account",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_journal_entry__company",
+      "table": "biz.journal_entry",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_journal_entry__moment_created",
+      "table": "biz.journal_entry",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_journal_entry__company_status",
+      "table": "biz.journal_entry",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_journal_line__entry",
+      "table": "biz.journal_line",
+      "columns": [
+        "journal_entry_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_journal_line__company",
+      "table": "biz.journal_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_doc__moment_type",
+      "table": "biz.commercial_document",
+      "columns": [
+        "moment_id",
+        "document_type",
+        "business_effective_on"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_doc__party",
+      "table": "biz.commercial_document",
+      "columns": [
+        "company_id",
+        "party_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_document__company",
+      "table": "biz.commercial_document",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_document__moment_created",
+      "table": "biz.commercial_document",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_document__company_status",
+      "table": "biz.commercial_document",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_document_line__company",
+      "table": "biz.commercial_document_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_obligation__party_status",
+      "table": "biz.obligation",
+      "columns": [
+        "company_id",
+        "party_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_obligation__company",
+      "table": "biz.obligation",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_obligation__moment_created",
+      "table": "biz.obligation",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_obligation__company_status",
+      "table": "biz.obligation",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_settlement__company",
+      "table": "biz.settlement",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_settlement__moment_created",
+      "table": "biz.settlement",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_settlement__company_status",
+      "table": "biz.settlement",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_alloc__obligation",
+      "table": "biz.settlement_allocation",
+      "columns": [
+        "obligation_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_settlement_allocation__company",
+      "table": "biz.settlement_allocation",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_advance__company",
+      "table": "biz.advance",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_advance__moment_created",
+      "table": "biz.advance",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_advance__company_status",
+      "table": "biz.advance",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_inv_move__balance",
+      "table": "biz.inventory_movement",
+      "columns": [
+        "company_id",
+        "product_id",
+        "location_id",
+        "owner_kind"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_inv_move__source",
+      "table": "biz.inventory_movement",
+      "columns": [
+        "source_document_type",
+        "source_document_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_inventory_movement__company",
+      "table": "biz.inventory_movement",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_inventory_movement__moment_created",
+      "table": "biz.inventory_movement",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_inv_bal__avail",
+      "table": "biz.inventory_balance",
+      "columns": [
+        "company_id",
+        "product_id",
+        "location_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_inventory_balance__company",
+      "table": "biz.inventory_balance",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_stock_reservation__company",
+      "table": "biz.stock_reservation",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_stock_reservation__moment_created",
+      "table": "biz.stock_reservation",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_stock_reservation__company_status",
+      "table": "biz.stock_reservation",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_pending_handover__company",
+      "table": "biz.pending_handover",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_pending_handover__moment_created",
+      "table": "biz.pending_handover",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_pending_handover__company_status",
+      "table": "biz.pending_handover",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_layer__fifo",
+      "table": "biz.cost_layer",
+      "columns": [
+        "company_id",
+        "product_id",
+        "location_id",
+        "received_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_layer__company",
+      "table": "biz.cost_layer",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_layer__fifo_order",
+      "table": "biz.cost_layer",
+      "columns": [
+        "company_id",
+        "product_id",
+        "location_id",
+        "received_at",
+        "cost_layer_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_consumption__company",
+      "table": "biz.cost_consumption",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_quotation__company",
+      "table": "biz.quotation",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_quotation__moment_created",
+      "table": "biz.quotation",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_quotation__company_status",
+      "table": "biz.quotation",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_quotation_version__company",
+      "table": "biz.quotation_version",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_quotation_line__company",
+      "table": "biz.quotation_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_order__company",
+      "table": "biz.commercial_order",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_order__moment_created",
+      "table": "biz.commercial_order",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_commercial_order__company_status",
+      "table": "biz.commercial_order",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_order_line__order",
+      "table": "biz.order_line",
+      "columns": [
+        "order_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_order_line__company",
+      "table": "biz.order_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_catalogue_share_grant__company",
+      "table": "biz.catalogue_share_grant",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_catalogue_share_grant__company_status",
+      "table": "biz.catalogue_share_grant",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_stock_request__company",
+      "table": "biz.stock_request",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_stock_request__company_status",
+      "table": "biz.stock_request",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_transfer__company",
+      "table": "biz.transfer",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_transfer__company_status",
+      "table": "biz.transfer",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_transfer_line__company",
+      "table": "biz.transfer_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_bom_recipe__company",
+      "table": "biz.bom_recipe",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_bom_recipe__moment_created",
+      "table": "biz.bom_recipe",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_bom_recipe__company_status",
+      "table": "biz.bom_recipe",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_bom_line__company",
+      "table": "biz.bom_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_plan__company",
+      "table": "biz.production_plan",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_plan__moment_created",
+      "table": "biz.production_plan",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_plan__company_status",
+      "table": "biz.production_plan",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_run__company",
+      "table": "biz.production_run",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_run__moment_created",
+      "table": "biz.production_run",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_run__company_status",
+      "table": "biz.production_run",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_consumption__company",
+      "table": "biz.production_consumption",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_output__company",
+      "table": "biz.production_output",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_cost_allocation__company",
+      "table": "biz.production_cost_allocation",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_cost_allocation__company_status",
+      "table": "biz.production_cost_allocation",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_job_work_order__company",
+      "table": "biz.job_work_order",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_job_work_order__moment_created",
+      "table": "biz.job_work_order",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_job_work_order__company_status",
+      "table": "biz.job_work_order",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_job_work_line__company",
+      "table": "biz.job_work_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_campaign__company",
+      "table": "biz.campaign",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_campaign__moment_created",
+      "table": "biz.campaign",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_campaign__company_status",
+      "table": "biz.campaign",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_campaign_activity__company",
+      "table": "biz.campaign_activity",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_campaign_activity__company_status",
+      "table": "biz.campaign_activity",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_creative_asset__company",
+      "table": "biz.creative_asset",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_creative_asset__company_status",
+      "table": "biz.creative_asset",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_creative_version__company",
+      "table": "biz.creative_version",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_media_booking__company",
+      "table": "biz.media_booking",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_media_booking__company_status",
+      "table": "biz.media_booking",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_client_funding_receipt__company",
+      "table": "biz.client_funding_receipt",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_client_funding_receipt__company_status",
+      "table": "biz.client_funding_receipt",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_campaign_result_observation__company",
+      "table": "biz.campaign_result_observation",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_metric_definition__company",
+      "table": "biz.metric_definition",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_plan_target__company",
+      "table": "biz.plan_target",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_plan_target__moment_created",
+      "table": "biz.plan_target",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_plan_target__company_status",
+      "table": "biz.plan_target",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_budget__company",
+      "table": "biz.budget",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_budget__moment_created",
+      "table": "biz.budget",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_budget__company_status",
+      "table": "biz.budget",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_approval_request__company",
+      "table": "biz.approval_request",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_approval_request__moment_created",
+      "table": "biz.approval_request",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_approval_request__company_status",
+      "table": "biz.approval_request",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_draft__company",
+      "table": "biz.draft",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_draft__moment_created",
+      "table": "biz.draft",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_draft__company_status",
+      "table": "biz.draft",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_activity_update__company",
+      "table": "biz.activity_update",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_activity_update__moment_created",
+      "table": "biz.activity_update",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_activity_update__company_status",
+      "table": "biz.activity_update",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_evidence_attachment__company",
+      "table": "biz.evidence_attachment",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_evidence_attachment__moment_created",
+      "table": "biz.evidence_attachment",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_story_generation_job__company",
+      "table": "biz.story_generation_job",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_story_generation_job__moment_created",
+      "table": "biz.story_generation_job",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_story_generation_job__company_status",
+      "table": "biz.story_generation_job",
+      "columns": [
+        "company_id",
+        "status"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_story_snapshot__company",
+      "table": "biz.story_snapshot",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_story_snapshot__moment_created",
+      "table": "biz.story_snapshot",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_legacy_source_map__company",
+      "table": "biz.legacy_source_map",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_command_idempotency_extension__company",
+      "table": "biz.command_idempotency_extension",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_command_idempotency_extension__moment_created",
+      "table": "biz.command_idempotency_extension",
+      "columns": [
+        "moment_id",
+        "created_at"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_projection_watermark__company",
+      "table": "biz.projection_watermark",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_allocation_template__company",
+      "table": "biz.cost_allocation_template",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_alloc_tmpl__bom",
+      "table": "biz.cost_allocation_template",
+      "columns": [
+        "bom_id",
+        "version_no"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_cost_allocation_template_line__company",
+      "table": "biz.cost_allocation_template_line",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    },
+    {
+      "id": "ix_production_allocation_override__company",
+      "table": "biz.production_allocation_override",
+      "columns": [
+        "company_id"
+      ],
+      "unique": false,
+      "justification": "query_or_constraint_support"
+    }
+  ]
+}

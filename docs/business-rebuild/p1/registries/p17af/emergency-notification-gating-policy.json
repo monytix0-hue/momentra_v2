@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisionId": "DEC-P17A-EG-NOTIFY-GATING",
+  "approvedOption": "B",
+  "activationEnabled": false,
+  "rules": [
+    "Admin consent and independent platform authorization required before activation",
+    "Owner notification obligation MUST be persisted atomically in same transaction as grant ACTIVE transition",
+    "External delivery MUST NOT gate ACTIVE state",
+    "Failed obligation persist MUST block activation (fail-closed)",
+    "Retry dedupe monitor escalate delivery after activation",
+    "Termination MUST NOT wait for delivery; create durable termination notify obligation",
+    "Access fail-closed if obligation record missing or corrupt"
+  ],
+  "exportDatasets": 0
+}

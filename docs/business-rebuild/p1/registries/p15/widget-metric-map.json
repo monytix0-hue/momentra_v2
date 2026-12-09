@@ -1,0 +1,509 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "metricId": "FIN-GROSS-PROFIT"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "metricId": "FIN-OUTSTANDING-AR"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "metricId": "FIN-OUTSTANDING-AP"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-ATTN",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "metricId": "FIN-OVERDUE-AR"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "metricId": "FIN-OVERDUE-AP"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "metricId": "FIN-UNALLOC-PAY"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-TARGET",
+      "metricId": "FIN-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-TARGET",
+      "metricId": "SHARED-TARGET-REMAIN"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "metricId": "ORD-ORDER-VALUE"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "metricId": "ORD-PENDING-FULFIL"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "metricId": "INV-AVAILABLE"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "metricId": "FIN-OUTPUT-TAX"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "metricId": "FIN-INPUT-TAX"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "metricId": "FIN-TAX-INCOMPLETE"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "metricId": "ORD-ORDER-COUNT"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "metricId": "ORD-ORDER-VALUE"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "metricId": "ORD-PENDING-FULFIL"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "metricId": "INV-ONHAND-OWNED"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "metricId": "INV-AVAILABLE"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "metricId": "INV-PENDING-HANDOVER"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-HUB",
+      "metricId": "CM-TRANSFER-COMMIT"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-HUB",
+      "metricId": "CM-TRANSFER-PROG"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "metricId": "MFG-PROD-COMPLETION"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "metricId": "MFG-MAT-SHORT"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "metricId": "MFG-DELAYED-BATCHES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-RTL-PULSE",
+      "metricId": "RTL-DAILY-SALES"
+    },
+    {
+      "widgetId": "W-REQ-RTL-PULSE",
+      "metricId": "RTL-TXN-COUNT"
+    },
+    {
+      "widgetId": "W-REQ-RTL-PULSE",
+      "metricId": "RTL-PENDING-HANDOVER"
+    },
+    {
+      "widgetId": "W-REQ-MKT-PULSE",
+      "metricId": "MKT-BUDGET-UTIL"
+    },
+    {
+      "widgetId": "W-REQ-MKT-PULSE",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-PULSE",
+      "metricId": "MKT-DELAYED-ACT"
+    },
+    {
+      "widgetId": "W-REQ-MKT-MOM",
+      "metricId": "MKT-OBJ-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-MOM",
+      "metricId": "MKT-PLANNED-ACT"
+    },
+    {
+      "widgetId": "W-REQ-MKT-MOM",
+      "metricId": "MKT-COMPLETE-ACT"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M01",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M01",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M04",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M04",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M02",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M02",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M03",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M03",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-DEALER",
+      "metricId": "ORD-ORDER-VALUE"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-DEALER",
+      "metricId": "INV-AVAILABLE"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-WH",
+      "metricId": "ORD-ORDER-VALUE"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-WH",
+      "metricId": "INV-AVAILABLE"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-STOCK",
+      "metricId": "CM-TRANSFER-PROG"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-STOCK",
+      "metricId": "INV-IN-TRANSIT"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ATTN",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "metricId": "MFG-QC-HOLD"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "metricId": "MFG-QC-REJECT"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "metricId": "MFG-REWORK"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ORD",
+      "metricId": "ORD-ORDER-COUNT"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ORD",
+      "metricId": "ORD-OVERDUE-FULFIL"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "metricId": "MFG-MAT-AVAIL"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "metricId": "MFG-MAT-SHORT"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "metricId": "MFG-MAT-CONSUMED"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-SALES",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-SALES",
+      "metricId": "FIN-COLLECTIONS"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "metricId": "MFG-BATCH-COST"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "metricId": "MFG-COST-COMPLETE"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "metricId": "FIN-COGS"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COLLECT",
+      "metricId": "FIN-COLLECTIONS"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COLLECT",
+      "metricId": "FIN-OUTSTANDING-AR"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-PAY",
+      "metricId": "FIN-PAYMENTS"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-PAY",
+      "metricId": "FIN-OUTSTANDING-AP"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-STOCK",
+      "metricId": "INV-ONHAND-OWNED"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-STOCK",
+      "metricId": "MFG-FG-AVAIL"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-RHYTHM",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-RHYTHM",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "metricId": "FIN-OUTPUT-TAX"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "metricId": "FIN-INPUT-TAX"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "metricId": "FIN-TAX-INCOMPLETE"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PLANS",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PLANS",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-CO",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-CO",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PO",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PO",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PEOPLE",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PEOPLE",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-MONEY",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-MONEY",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P01",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P01",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P02",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P02",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P03",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P03",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P04",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P04",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P05",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P05",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M01",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M01",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M02",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M02",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M03",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M03",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M04",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M04",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L01",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L01",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L02",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L02",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L03",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L03",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L04",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L04",
+      "metricId": "SHARED-ATTN-OPEN"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME01",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME01",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME02",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME02",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME03",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME03",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME04",
+      "metricId": "MKT-TARGET-PROGRESS"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME04",
+      "metricId": "MKT-SPEND"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-SOURCE-DRILL",
+      "metricId": "FIN-NET-SALES"
+    },
+    {
+      "widgetId": "W-REQ-P11A-D04-PENDING",
+      "metricId": "INV-PENDING-HANDOVER"
+    },
+    {
+      "widgetId": "W-REQ-P11A-D04-PENDING",
+      "metricId": "RTL-PENDING-HANDOVER"
+    },
+    {
+      "widgetId": "W-REQ-P11A-D15-METRICS",
+      "metricId": "ORD-LEGACY-RECOVERY"
+    },
+    {
+      "widgetId": "W-REQ-P11A-D15-METRICS",
+      "metricId": "ORD-PARTIAL-CONV"
+    }
+  ]
+}

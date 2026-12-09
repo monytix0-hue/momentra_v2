@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "fixtureCount": 19,
+  "fixtures": [
+    {
+      "fixtureId": "FIX-COMPANY-ALPHA",
+      "description": "Company A with Owner + Admin",
+      "scope": "governance"
+    },
+    {
+      "fixtureId": "FIX-COMPANY-BETA",
+      "description": "Company B for cross-tenant denial",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-ROLE-FINANCE",
+      "description": "Finance OPERATIONAL without profit permission",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-ROLE-CASHIER",
+      "description": "Cashier limited retail/trading sell",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-ROLE-OPS",
+      "description": "Operational staff without finance visibility",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-MOMENT-TRADING",
+      "description": "TRADING_DISTRIBUTION with catalogue + parties",
+      "scope": "moment"
+    },
+    {
+      "fixtureId": "FIX-MOMENT-MFG",
+      "description": "MANUFACTURING with BOM and unknown-cost layers",
+      "scope": "moment"
+    },
+    {
+      "fixtureId": "FIX-MOMENT-RETAIL",
+      "description": "RETAIL_STORE with on-hand + reservations",
+      "scope": "moment"
+    },
+    {
+      "fixtureId": "FIX-MOMENT-CLIENT-CAMP",
+      "description": "CLIENT_CAMPAIGN with client + budget",
+      "scope": "moment"
+    },
+    {
+      "fixtureId": "FIX-MOMENT-OWN-CAMP",
+      "description": "OWN_BUSINESS_CAMPAIGN no client AR",
+      "scope": "moment"
+    },
+    {
+      "fixtureId": "FIX-RESTRICTED-MOMENT",
+      "description": "Restricted moment + Owner/Admin bypass audit path",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-STOCK-OWNED",
+      "description": "Owned FIFO layers known cost",
+      "scope": "inventory"
+    },
+    {
+      "fixtureId": "FIX-STOCK-CUSTODY",
+      "description": "Customer/supplier custody stock",
+      "scope": "inventory"
+    },
+    {
+      "fixtureId": "FIX-STOCK-UNKNOWN-COST",
+      "description": "Unknown-cost layers requiring ack",
+      "scope": "inventory"
+    },
+    {
+      "fixtureId": "FIX-APPROVAL-INDEP",
+      "description": "Pending approvals with independent approvers",
+      "scope": "governance"
+    },
+    {
+      "fixtureId": "FIX-EG-EXPIRED",
+      "description": "Expired emergency grant (fail-closed)",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-MULTI-CURRENCY",
+      "description": "Multi-currency + tax registrations",
+      "scope": "finance"
+    },
+    {
+      "fixtureId": "FIX-REVOKED-MEMBER",
+      "description": "Revoked membership still holding tokens",
+      "scope": "security"
+    },
+    {
+      "fixtureId": "FIX-LEGACY-LINK",
+      "description": "Legacy source-linked record quarantine",
+      "scope": "migration"
+    }
+  ],
+  "productionDataForbidden": true
+}

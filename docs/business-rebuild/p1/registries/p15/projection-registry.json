@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "projections": [
+    {
+      "projectionId": "biz.activity_summary",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "activity"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.approval_queue",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "approvals"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.ar_ap",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.budgets",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "planning"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.campaign_progress",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "marketing"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.capabilities",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "moment"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.cash",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.catalogue",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "master"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.company_workspace",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "company"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.drafts",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "drafts"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.inventory_availability",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "inventory",
+        "mfg",
+        "transfer"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.jobwork_progress",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "jobwork"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.locations",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "master"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.order_progress",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "orders"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.parties",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "master"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.pending_handover",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "inventory"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.plans",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "planning"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.production_progress",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "mfg"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.qc_status",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "mfg"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "biz.transfer_progress",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "transfer"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "business.finance",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "business.memory",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "activity",
+        "stories"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "business.moments",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "moment",
+        "orders"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    },
+    {
+      "projectionId": "business.pulse",
+      "scope": "company_moment",
+      "sourceEventFamilies": [
+        "approvals",
+        "finance",
+        "inventory",
+        "marketing",
+        "moment"
+      ],
+      "incremental": true,
+      "rebuildStrategy": "authoritative_fact_replay",
+      "watermarkField": "last_event_id",
+      "authoritativeForWrites": false,
+      "permissionBoundary": "moment_scoped"
+    }
+  ]
+}

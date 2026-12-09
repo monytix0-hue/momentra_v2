@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "tables": 76,
+  "columns": 875,
+  "constraints": 256,
+  "indexes": 162,
+  "relationships": 100,
+  "entityTableMappings": 76,
+  "commandTableMappings": 131,
+  "acceptanceContracts": 205,
+  "tableRows": [
+    {
+      "table": "biz.company",
+      "domain": null,
+      "purpose": "Authoritative company tenant (rebuild); legacy business.company preserved separa",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.company_membership",
+      "domain": null,
+      "purpose": "User membership in company",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.company_invite",
+      "domain": null,
+      "purpose": "Company invite codes (/c/{code}) \u2014 rebuild; distinct from Group /j/",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.business_moment",
+      "domain": null,
+      "purpose": "Business Moment bound to company + type",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.moment_capability",
+      "domain": null,
+      "purpose": "Enabled operating capabilities per Moment",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.moment_grant",
+      "domain": null,
+      "purpose": "Moment-scoped access grants",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.approval_threshold_rule",
+      "domain": null,
+      "purpose": "Configurable approval thresholds (no hardcoded INR fixtures)",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.party",
+      "domain": null,
+      "purpose": "Customers, suppliers, principals, dealers, job-workers",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.party_relationship",
+      "domain": null,
+      "purpose": "Principal/dealer and related links",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.location",
+      "domain": null,
+      "purpose": "Warehouses, stores, plants",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.channel",
+      "domain": null,
+      "purpose": "Sales/distribution channels",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.category",
+      "domain": null,
+      "purpose": "Product/material categories",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.unit_of_measure",
+      "domain": null,
+      "purpose": "UOM definitions",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.unit_conversion",
+      "domain": null,
+      "purpose": "Conversion factors with snapshotability",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.product",
+      "domain": null,
+      "purpose": "Products, materials, SKUs \u2014 master only; no implicit stock/cash",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.tax_jurisdiction",
+      "domain": null,
+      "purpose": "Tax jurisdiction configuration",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.tax_registration",
+      "domain": null,
+      "purpose": "Company tax registrations",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.tax_classification",
+      "domain": null,
+      "purpose": "Effective-dated classifications/rates",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.tax_snapshot",
+      "domain": null,
+      "purpose": "Immutable tax snapshot bound to a posted document",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.fx_snapshot",
+      "domain": null,
+      "purpose": "Immutable FX snapshot for foreign-currency postings",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.system_account",
+      "domain": null,
+      "purpose": "Chart of system accounts (not full ERP UI Phase 1)",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.company_account",
+      "domain": null,
+      "purpose": "Company-enabled accounts / mappings",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.journal_entry",
+      "domain": null,
+      "purpose": "Balanced double-entry journal header",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.journal_line",
+      "domain": null,
+      "purpose": "Journal debit/credit lines \u2014 must balance per entry",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.commercial_document",
+      "domain": null,
+      "purpose": "Sale/purchase/credit/expense/client invoice header",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.commercial_document_line",
+      "domain": null,
+      "purpose": "Itemized commercial lines with source lineage",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.obligation",
+      "domain": null,
+      "purpose": "Receivable/payable obligations with outstanding",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.settlement",
+      "domain": null,
+      "purpose": "Cash/bank collection or payment header",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.settlement_allocation",
+      "domain": null,
+      "purpose": "Immutable allocation of settlement to obligation",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.advance",
+      "domain": null,
+      "purpose": "Customer/supplier advances",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.inventory_movement",
+      "domain": null,
+      "purpose": "Authoritative physical movement ledger",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.inventory_balance",
+      "domain": null,
+      "purpose": "Transactionally maintained on-hand balances (not authorization by projection alo",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.stock_reservation",
+      "domain": null,
+      "purpose": "Reservations for deferred handover and transfers",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.pending_handover",
+      "domain": null,
+      "purpose": "Retail deferred physical issue",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.cost_layer",
+      "domain": null,
+      "purpose": "Acquisition/production cost layers (FIFO candidate) \u2014 valuation gated by ENG-P13",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.cost_consumption",
+      "domain": null,
+      "purpose": "Layer consumption for issues/COGS",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.quotation",
+      "domain": null,
+      "purpose": "Quotation header (commitment only)",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.quotation_version",
+      "domain": null,
+      "purpose": "Immutable issued quotation versions",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.quotation_line",
+      "domain": null,
+      "purpose": "Quotation lines with remaining convertible qty",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.commercial_order",
+      "domain": null,
+      "purpose": "Customer/supplier orders \u2014 not retail create; commitment only",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.order_line",
+      "domain": null,
+      "purpose": "Independent ordered/invoiced/moved quantities (D-15)",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.catalogue_share_grant",
+      "domain": null,
+      "purpose": "Eligible catalogue sharing between Connected Moments",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.stock_request",
+      "domain": null,
+      "purpose": "Stock request between Moments",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.transfer",
+      "domain": null,
+      "purpose": "Internal transfer header \u2014 same company only",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.transfer_line",
+      "domain": null,
+      "purpose": "Transfer lines with dispatch/receipt qty",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.bom_recipe",
+      "domain": null,
+      "purpose": "BOM/recipe versions \u2014 expected qty only",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.bom_line",
+      "domain": null,
+      "purpose": "BOM input/output expected lines",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.production_plan",
+      "domain": null,
+      "purpose": "Production plan header",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.production_run",
+      "domain": null,
+      "purpose": "Production execution run",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.production_consumption",
+      "domain": null,
+      "purpose": "Actual material consumption with source lineage",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.production_output",
+      "domain": null,
+      "purpose": "Outputs with QC disposition",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.production_cost_allocation",
+      "domain": null,
+      "purpose": "Eligible expense/overhead allocation to production \u2014 no duplicate expense",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.job_work_order",
+      "domain": null,
+      "purpose": "Give/Take job-work orders",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.job_work_line",
+      "domain": null,
+      "purpose": "Job-work lines with ownership and billable qty",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.campaign",
+      "domain": null,
+      "purpose": "Campaign header for Client or Own Business Moment",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.campaign_activity",
+      "domain": null,
+      "purpose": "Activities, progress, issues",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.creative_asset",
+      "domain": null,
+      "purpose": "Creative asset metadata",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.creative_version",
+      "domain": null,
+      "purpose": "Versioned creatives with approval state",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.media_booking",
+      "domain": null,
+      "purpose": "Operational media booking \u2014 financial post via shared commands only when explici",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.client_funding_receipt",
+      "domain": null,
+      "purpose": "Operational funding record \u2014 no invented posting; Own Campaign forbidden for cli",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.campaign_result_observation",
+      "domain": null,
+      "purpose": "Observational results \u2014 not accounting sales",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.metric_definition",
+      "domain": null,
+      "purpose": "Campaign metric definitions",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.plan_target",
+      "domain": null,
+      "purpose": "Versioned targets",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.budget",
+      "domain": null,
+      "purpose": "Versioned budgets",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.approval_request",
+      "domain": null,
+      "purpose": "Approval request bound to immutable payload version",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.draft",
+      "domain": null,
+      "purpose": "Save/resume drafts \u2014 no posting",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.activity_update",
+      "domain": null,
+      "purpose": "Operational activity updates and issues",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.evidence_attachment",
+      "domain": null,
+      "purpose": "Evidence/media metadata references",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.story_generation_job",
+      "domain": null,
+      "purpose": "Async story generation job \u2014 not financial",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.story_snapshot",
+      "domain": null,
+      "purpose": "Immutable saved story snapshot",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.legacy_source_map",
+      "domain": null,
+      "purpose": "Bridge from preserved legacy business.* rows to rebuild records",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.command_idempotency_extension",
+      "domain": null,
+      "purpose": "Optional biz-scoped fingerprint mirror; authoritative store remains platform.ide",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.projection_watermark",
+      "domain": null,
+      "purpose": "Projection freshness watermarks for biz rebuild read models",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.cost_allocation_template",
+      "domain": null,
+      "purpose": "Versioned multi-output cost allocation weights bound to BOM/recipe (ENG-P13-02)",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.cost_allocation_template_line",
+      "domain": null,
+      "purpose": "Template weight lines; weights >=0 and sum to 1.0 per template version",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    },
+    {
+      "table": "biz.production_allocation_override",
+      "domain": null,
+      "purpose": "Authorized batch-specific allocation override for a production run",
+      "tenantBoundary": "company_id",
+      "status": "PROPOSED"
+    }
+  ]
+}

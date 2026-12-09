@@ -1,0 +1,1756 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "metricId": "FIN-GROSS-SALES",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-NET-SALES",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-SALES-RETURNS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-DISCOUNTS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-PURCHASES",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-PURCHASE-RETURNS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OPERATING-EXPENSE",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-DIRECT-COST",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-COLLECTIONS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-PAYMENTS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AR",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AP",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OVERDUE-AR",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OVERDUE-AP",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-ADVANCES",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-UNALLOC-PAY",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-CASH-IN",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-CASH-OUT",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-COGS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "COMPANY_FINANCIAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-GROSS-PROFIT",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "COMPANY_FINANCIAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-GROSS-MARGIN",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "COMPANY_FINANCIAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OPERATING-CONTRIB",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-BUDGET-UTIL",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-TARGET-PROGRESS",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-OUTPUT-TAX",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-INPUT-TAX",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-CLIENT-INVOICE",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-CLIENT-COLLECT",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "FIN-CLIENT-DUE",
+      "category": "finance",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "COMPANY_FINANCIAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-ONHAND-OWNED",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-AVAILABLE",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-RESERVED",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-IN-TRANSIT",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-CUSTODY-3P",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-CUSTODY-CUSTOMER",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-CUSTODY-SUPPLIER",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-PENDING-RECEIPT",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-PENDING-DISPATCH",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-PENDING-HANDOVER",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-LOW-STOCK",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-OUT-OF-STOCK",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-VALUATION",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-KNOWN-COST",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-UNKNOWN-COST",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-MOVEMENT-SUM",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-ADJUST-SUM",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-TURNOVER",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "INV-AGEING-DAYS",
+      "category": "inventory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-QUOTE-COUNT",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-QUOTE-VALUE",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-QUOTE-CONV-ELIG",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-ORDER-COUNT",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-ORDER-VALUE",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-CONFIRMED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-INVOICED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-INVOICED-VAL",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-DISPATCHED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-DELIVERED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-RECEIVED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-PENDING-FULFIL",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-CANCELLED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-RETURNED-QTY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-OVERDUE-FULFIL",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-COMPLETION",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-PARTIAL-CONV",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "ORD-LEGACY-RECOVERY",
+      "category": "orders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-PROD-TARGET",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-PLANNED-OUTPUT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-ACTUAL-OUTPUT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-PROD-COMPLETION",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-ACTIVE-BATCHES",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-COMPLETE-BATCHES",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-DELAYED-BATCHES",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-MAT-AVAIL",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-MAT-REQ",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-MAT-CONSUMED",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-MAT-SHORT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-YIELD",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-SCRAP-RECOVER",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-BYPRODUCT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-QC-PASS",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-QC-REJECT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-QC-HOLD",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-REWORK",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-PACK-PROGRESS",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-FG-AVAIL",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-DIRECT-MAT-COST",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-DIRECT-PROD-COST",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-BATCH-COST",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-UNIT-COST",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-COST-COMPLETE",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-GROSS-CONTRIB",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-JW-COMMIT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-JW-DISPATCH",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-JW-RECEIPT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-JW-DELAY",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-CUST-OWNED-MAT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MFG-CO-OWNED-MAT",
+      "category": "manufacturing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-DAILY-SALES",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-TXN-COUNT",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-ATV",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-SALES-CATEGORY",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-SALES-SUBCAT",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-SALES-PRODUCT",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-SALES-PAYMETHOD",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-CUSTOMER-DUES",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-PENDING-HANDOVER",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-RESERVED-QTY",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-CUST-RETURNS",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-SUP-RETURNS",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-REPLENISH",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-STOCK-AVAIL",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-EXPENSES",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "RTL-GROSS-PROFIT",
+      "category": "retail",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-BUDGET",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-SPEND",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-BUDGET-UTIL",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-OBJ-PROGRESS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-TARGET-PROGRESS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-PLANNED-ACT",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-COMPLETE-ACT",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-DELAYED-ACT",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CREATIVE-SUB",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CREATIVE-APPROVAL",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CALENDAR-PROG",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-IMPRESSIONS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-REACH",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CLICKS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-LEADS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CONVERSIONS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CPR",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CPL",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CPCONV",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-ATTR-REV",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-ROAS",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "MKT-CONTRIB",
+      "category": "marketing",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-TRANSFER-COMMIT",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-TRANSFER-PROG",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-SHARED-PRODUCTS",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-SHARED-PARTIES",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-RTL",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-TD",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-ATTR-LINK",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "CM-COMPANY-SUMMARY",
+      "category": "connected",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-ATTN-OPEN",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-APPROVAL-PENDING",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-FX-MISSING",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-ACTIVITY-RECENT",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-TARGET-REMAIN",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    },
+    {
+      "metricId": "SHARED-PERIOD-COMPARE",
+      "category": "shared",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "capabilityGate": []
+    }
+  ]
+}

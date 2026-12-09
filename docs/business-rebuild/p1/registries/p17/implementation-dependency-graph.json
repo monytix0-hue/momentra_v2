@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "edgeCount": 17,
+  "edges": [
+    {
+      "from": "WP-P2-FOUNDATION",
+      "to": "WP-P3-FINANCE",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2-FOUNDATION",
+      "to": "WP-P4-INVENTORY",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3-FINANCE",
+      "to": "WP-P4-INVENTORY",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3-FINANCE",
+      "to": "WP-P5-TRADING",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4-INVENTORY",
+      "to": "WP-P5-TRADING",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3-FINANCE",
+      "to": "WP-P6-RETAIL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4-INVENTORY",
+      "to": "WP-P6-RETAIL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3-FINANCE",
+      "to": "WP-P7-MFG",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P4-INVENTORY",
+      "to": "WP-P7-MFG",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P3-FINANCE",
+      "to": "WP-P8-CAMPAIGN",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P5-TRADING",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P6-RETAIL",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P7-MFG",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P8-CAMPAIGN",
+      "to": "WP-P9-INTEL",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P9-INTEL",
+      "to": "WP-P10-AI",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P10-AI",
+      "to": "WP-P11-RELEASE",
+      "type": "depends_on"
+    },
+    {
+      "from": "WP-P2-FOUNDATION",
+      "to": "WP-P11-RELEASE",
+      "type": "depends_on"
+    }
+  ],
+  "acyclic": true,
+  "cycles": []
+}

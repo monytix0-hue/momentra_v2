@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "policyId": "PRIV-MOMENT-ACCESS-01",
+  "decisionId": "SEC-P16-01",
+  "status": "APPROVED_ACTIVE",
+  "accessModes": [
+    "COMPANY",
+    "RESTRICTED"
+  ],
+  "companyVisibleRule": "All active members with PERM-MOMENT-READ may discover; actions still require command permissions",
+  "restrictedRule": "Requires explicit Moment membership or grant (PERM-MOMENT-RESTRICTED)",
+  "ownerAdminBypass": {
+    "supported": true,
+    "decisionId": "SEC-P16-01",
+    "eligibleRoles": [
+      "ROLE-TPL-OWNER",
+      "ROLE-TPL-ADMIN"
+    ],
+    "sameCompanyOnly": true,
+    "canonicalRoleIdsOnly": true,
+    "auditRequired": true,
+    "auditReasonCode": "RESTRICTED_MOMENT_OWNER_ADMIN_BYPASS",
+    "doesNotBypass": [
+      "cross_company_isolation",
+      "suspended_or_revoked_membership",
+      "capability_restrictions",
+      "forbidden_industry_operations",
+      "mandatory_action_permissions",
+      "mandatory_independent_approval",
+      "location_restrictions",
+      "stock_availability",
+      "ownership_restrictions",
+      "tax_restrictions",
+      "fx_restrictions",
+      "accounting_integrity"
+    ],
+    "note": "Access-gate exception only \u2014 not unrestricted authorization"
+  },
+  "archival": "Archived Moments read-only for authorized readers; writes denied",
+  "revocation": "Revocation invalidates caches \u2014 see revocation-invalidation-map.json",
+  "auditEvidenceFields": [
+    "actorUserId",
+    "companyId",
+    "momentId",
+    "effectiveRoleId",
+    "requestedAction",
+    "bypassReasonCode",
+    "authorizationPolicyVersion",
+    "correlationId",
+    "timestamp",
+    "outcome"
+  ],
+  "aggregation": {
+    "ownerAdminIncludesRestrictedInCompanyAggregates": true,
+    "applyFinancialVisibilityPredicatesFirst": true,
+    "nonPrivilegedExcludesUnauthorizedRestrictedRows": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisionId": "DEC-P17A-EG-NOTIFY-GATING",
+  "states": [
+    "PENDING",
+    "PROCESSING",
+    "DELIVERED",
+    "RETRY_WAIT",
+    "DELIVERY_FAILED",
+    "ESCALATION_REQUIRED"
+  ],
+  "transitions": [
+    {
+      "from": "PENDING",
+      "to": "PROCESSING",
+      "trigger": "dispatch_start"
+    },
+    {
+      "from": "PROCESSING",
+      "to": "DELIVERED",
+      "trigger": "provider_ack"
+    },
+    {
+      "from": "PROCESSING",
+      "to": "RETRY_WAIT",
+      "trigger": "transient_failure"
+    },
+    {
+      "from": "RETRY_WAIT",
+      "to": "PROCESSING",
+      "trigger": "backoff_elapsed"
+    },
+    {
+      "from": "PROCESSING",
+      "to": "DELIVERY_FAILED",
+      "trigger": "hard_failure"
+    },
+    {
+      "from": "DELIVERY_FAILED",
+      "to": "ESCALATION_REQUIRED",
+      "trigger": "escalation_policy"
+    },
+    {
+      "from": "DELIVERY_FAILED",
+      "to": "RETRY_WAIT",
+      "trigger": "retry_allowed"
+    }
+  ],
+  "activationBlockingStates": [],
+  "note": "Delivery state never delays grant termination or revocation"
+}

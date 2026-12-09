@@ -1,6 +1,9 @@
 # P0-C Commit Manifest
 
 **Suggested message:** `refactor(business): isolate legacy domain for unified rebuild`  
+**Resulting commit SHA:** `7063dff8671734c70dfd16009b26a46626e46e36`  
+**Local tag:** `business-rebuild-p0-complete`  
+**Files in commit:** 152 (8502 insertions, 64144 deletions)  
 **Excluded:** all `apk/**`, `momentra/**` iOS, unrelated `.trail` noise, secrets, `.env`
 
 ## Include (explicit paths)

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "states": [
+    "invited",
+    "active",
+    "suspended",
+    "removed"
+  ],
+  "transitions": [
+    {
+      "from": "invited",
+      "to": "active",
+      "event": "invite_accepted"
+    },
+    {
+      "from": "active",
+      "to": "suspended",
+      "event": "membership_suspended"
+    },
+    {
+      "from": "suspended",
+      "to": "active",
+      "event": "membership_reactivated"
+    },
+    {
+      "from": "active",
+      "to": "removed",
+      "event": "access_revoked"
+    },
+    {
+      "from": "suspended",
+      "to": "removed",
+      "event": "access_revoked"
+    }
+  ],
+  "suspendedEffect": "Deny all sensitive writes; allow read per residual grants policy"
+}

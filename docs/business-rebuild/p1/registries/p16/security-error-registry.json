@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "errors": [
+    {
+      "code": "UNAUTHORIZED",
+      "scenario": "authentication_failure",
+      "http": 401
+    },
+    {
+      "code": "FORBIDDEN",
+      "scenario": "action_forbidden",
+      "http": 403
+    },
+    {
+      "code": "GOVERNANCE_DENIED",
+      "scenario": "membership_or_scope",
+      "http": 403,
+      "reasonCodes": [
+        "COMPANY_ACCESS_DENIED",
+        "MOMENT_ACCESS_DENIED",
+        "LOCATION_ACCESS_DENIED",
+        "CAPABILITY_NOT_AVAILABLE",
+        "APPROVAL_REQUIRED",
+        "FINANCIAL_FIELD_RESTRICTED",
+        "MEDIA_ACCESS_DENIED"
+      ]
+    },
+    {
+      "code": "NOT_FOUND",
+      "scenario": "prefer_when_existence_disclosure_risk",
+      "http": 404
+    }
+  ],
+  "reconciles": "registries/error-registry.json"
+}

@@ -1,0 +1,138 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "risks": [
+    {
+      "description": "IN_GST statutory review open",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": "REL-STAT-01",
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-GST-STAT",
+      "severity": "high",
+      "workPackage": "P11"
+    },
+    {
+      "description": "Production outbox backlog gate ENG-P14-04",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": "REL-PROD-HOLD-01",
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-OUTBOX-HOLD",
+      "severity": "high",
+      "workPackage": "P2.9"
+    },
+    {
+      "description": "Legacy business schema preserved until authorized cutover",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-LEGACY-SCHEMA",
+      "severity": "medium",
+      "workPackage": "P2.2"
+    },
+    {
+      "description": "Additive migration rehearsal required",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-MIGRATION-SAFETY",
+      "severity": "medium",
+      "workPackage": "P2.2"
+    },
+    {
+      "description": "Multi-device inventory conflicts",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": "REL-OFF-INV-01",
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-OFFLINE-CONFLICT",
+      "severity": "medium",
+      "workPackage": "WP-OFF"
+    },
+    {
+      "description": "Browser durability unknown until spike",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": "ENG-P17A-LOCAL-STORAGE-TECH",
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-BROWSER-STORAGE",
+      "severity": "medium",
+      "workPackage": "WP-OFF-STORAGE-SPIKE"
+    },
+    {
+      "description": "Revoked membership vs TTL cache window",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": "REL-OFF-AUTHZ-01",
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-OFFLINE-REVOKE",
+      "severity": "medium",
+      "workPackage": "WP-OFF"
+    },
+    {
+      "description": "Emergency export allowlist empty",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-EG-EXPORT",
+      "severity": "low",
+      "workPackage": "WP-EG"
+    },
+    {
+      "description": "24-month audit retention legal/privacy review",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-EG-RETENTION",
+      "severity": "medium",
+      "workPackage": "WP-EG"
+    },
+    {
+      "description": "Missing architecture diagrams / empty-state HTML",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-VISUAL-GAP",
+      "severity": "low",
+      "workPackage": "client"
+    },
+    {
+      "description": "708 acceptance contracts NOT_EXECUTED",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-ACCEPTANCE-NOT-RUN",
+      "severity": "high",
+      "workPackage": "P11"
+    },
+    {
+      "description": "Historical 3 Personal test failures on shared DB",
+      "mitigation": "Tracked in release gates and implementation packages; no silent waiver at freeze",
+      "ownerRole": "implementation_lead",
+      "releaseGate": null,
+      "residualRisk": "accepted_until_executed",
+      "riskId": "RISK-PERSONAL-REGRESSION",
+      "severity": "medium",
+      "workPackage": "P2.10"
+    }
+  ],
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

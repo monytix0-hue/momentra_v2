@@ -1,0 +1,745 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "authoritativeRef": "registries/p17af/work-package-reconciliation.json",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "finalCycles": 0,
+  "finalEdgeCount": 95,
+  "finalPackageCount": 64,
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "implementationPhases": [
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P10",
+    "P11"
+  ],
+  "p2FoundationAliases": [
+    {
+      "canonicalWorkPackageId": "WP-P2.1",
+      "dependsOn": [],
+      "phase": "P2",
+      "proposedFoundationId": "P2.1",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Module and namespace isolation"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.2",
+      "dependsOn": [
+        "WP-P2.1"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.2",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Additive database foundation"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.3",
+      "dependsOn": [
+        "WP-P2.2"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.3",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Company Workspace and membership"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.4",
+      "dependsOn": [
+        "WP-P2.3"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.4",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Roles and authorization"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.5",
+      "dependsOn": [
+        "WP-P2.4"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.5",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Moment lifecycle and capabilities"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.6",
+      "dependsOn": [
+        "WP-P2.5"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.6",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Shared master data"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.7",
+      "dependsOn": [
+        "WP-P2.6"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.7",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Command infrastructure"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.8",
+      "dependsOn": [
+        "WP-P2.7"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.8",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Approval and audit"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.9",
+      "dependsOn": [
+        "WP-P2.8"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.9",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Event and outbox integration"
+    },
+    {
+      "canonicalWorkPackageId": "WP-P2.10",
+      "dependsOn": [
+        "WP-P2.9"
+      ],
+      "phase": "P2",
+      "proposedFoundationId": "P2.10",
+      "readiness": "P2_ENTRY_READY",
+      "title": "Foundation verification"
+    }
+  ],
+  "packages": [
+    {
+      "dependsOn": [],
+      "id": "WP-P2.1",
+      "phase": "P2",
+      "title": "Business module isolation",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.1"
+      ],
+      "id": "WP-P2.2",
+      "phase": "P2",
+      "title": "Additive database foundation",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.2"
+      ],
+      "id": "WP-P2.3",
+      "phase": "P2",
+      "title": "Company workspace and membership",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.3"
+      ],
+      "id": "WP-P2.4",
+      "phase": "P2",
+      "title": "Roles and authorization",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.4"
+      ],
+      "id": "WP-P2.5",
+      "phase": "P2",
+      "title": "Moment lifecycle and capabilities",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.5"
+      ],
+      "id": "WP-P2.6",
+      "phase": "P2",
+      "title": "Shared master data",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.6"
+      ],
+      "id": "WP-P2.7",
+      "phase": "P2",
+      "title": "Command infrastructure",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.7"
+      ],
+      "id": "WP-P2.8",
+      "phase": "P2",
+      "title": "Approval and audit",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.8"
+      ],
+      "id": "WP-P2.9",
+      "phase": "P2",
+      "title": "Event and outbox integration",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.9"
+      ],
+      "id": "WP-P2.10",
+      "phase": "P2",
+      "title": "Foundation integration gate",
+      "workstream": "P2"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.1",
+      "phase": "P3",
+      "title": "Journal infrastructure",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.2",
+      "phase": "P3",
+      "title": "Money accounts and opening balances",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.3",
+      "phase": "P3",
+      "title": "Receivables and payables",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.4",
+      "phase": "P3",
+      "title": "Collections, payments and allocations",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.5",
+      "phase": "P3",
+      "title": "Operational taxation",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.6",
+      "phase": "P3",
+      "title": "Multi-currency and FX",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.7",
+      "phase": "P3",
+      "title": "Corrections and reversals",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10"
+      ],
+      "id": "WP-P3.8",
+      "phase": "P3",
+      "title": "Finance integrity gate",
+      "workstream": "P3"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.10",
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.1",
+      "phase": "P4",
+      "title": "Products, units and locations",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.2",
+      "phase": "P4",
+      "title": "Inventory movement ledger",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.3",
+      "phase": "P4",
+      "title": "FIFO valuation",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.4",
+      "phase": "P4",
+      "title": "Reservations",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.5",
+      "phase": "P4",
+      "title": "Orders and quotations",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.6",
+      "phase": "P4",
+      "title": "Receipt, dispatch and delivery",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.7",
+      "phase": "P4",
+      "title": "Transfers and Connected Moments",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.8",
+      "phase": "P4",
+      "title": "Returns and corrections",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P3.8"
+      ],
+      "id": "WP-P4.9",
+      "phase": "P4",
+      "title": "Inventory integrity gate",
+      "workstream": "P4"
+    },
+    {
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "id": "WP-P5-TRADING",
+      "phase": "P5",
+      "title": "Trading and Distribution pack",
+      "workstream": "industry"
+    },
+    {
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "id": "WP-P6-RETAIL",
+      "phase": "P6",
+      "title": "Retail pack",
+      "workstream": "industry"
+    },
+    {
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "id": "WP-P7-MFG",
+      "phase": "P7",
+      "title": "Manufacturing pack",
+      "workstream": "industry"
+    },
+    {
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "id": "WP-P8-CAMPAIGN",
+      "phase": "P8",
+      "title": "Marketing campaigns pack",
+      "workstream": "industry"
+    },
+    {
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "id": "WP-P9-INTEL",
+      "phase": "P9",
+      "title": "Analytics and projections",
+      "workstream": "industry"
+    },
+    {
+      "dependsOn": [
+        "WP-P4.9",
+        "WP-P3.8"
+      ],
+      "id": "WP-P10-NOTIFY",
+      "phase": "P10",
+      "title": "Notifications",
+      "workstream": "industry"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.7"
+      ],
+      "id": "WP-OFF-01",
+      "phase": "OFF",
+      "title": "Shared offline command contract",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-STORAGE-SPIKE",
+        "WP-OFF-01"
+      ],
+      "id": "WP-OFF-02",
+      "phase": "OFF",
+      "title": "Local storage and encryption",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-STORAGE-SPIKE",
+        "WP-OFF-02"
+      ],
+      "id": "WP-OFF-03",
+      "phase": "OFF",
+      "title": "Durable queue persistence",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-03"
+      ],
+      "id": "WP-OFF-04",
+      "phase": "OFF",
+      "title": "Dependency resolution",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-04"
+      ],
+      "id": "WP-OFF-05",
+      "phase": "OFF",
+      "title": "Synchronization transport",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-05"
+      ],
+      "id": "WP-OFF-06",
+      "phase": "OFF",
+      "title": "Conflict handling",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-06",
+        "WP-P3.8",
+        "WP-P4.9"
+      ],
+      "id": "WP-OFF-07",
+      "phase": "OFF",
+      "title": "Offline financial integration",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-07",
+        "WP-P3.8",
+        "WP-P4.9"
+      ],
+      "id": "WP-OFF-08",
+      "phase": "OFF",
+      "title": "Offline inventory integration",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-08"
+      ],
+      "id": "WP-OFF-09",
+      "phase": "OFF",
+      "title": "Offline approval integration",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-OFF-09"
+      ],
+      "id": "WP-OFF-10",
+      "phase": "OFF",
+      "title": "Client integration gate",
+      "workstream": "OFF"
+    },
+    {
+      "dependsOn": [
+        "WP-P2.8"
+      ],
+      "id": "WP-EG-01",
+      "phase": "EG",
+      "title": "Emergency grant persistence",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-01"
+      ],
+      "id": "WP-EG-02",
+      "phase": "EG",
+      "title": "Consent and independent authorization",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-02"
+      ],
+      "id": "WP-EG-03",
+      "phase": "EG",
+      "title": "Expiry and revocation",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-03"
+      ],
+      "id": "WP-EG-04",
+      "phase": "EG",
+      "title": "Scoped read-only access",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-04"
+      ],
+      "id": "WP-EG-05",
+      "phase": "EG",
+      "title": "Financial redaction",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-05"
+      ],
+      "id": "WP-EG-06",
+      "phase": "EG",
+      "title": "Authorized export",
+      "workstream": "EG"
+    },
+    {
+      "activationEnabled": false,
+      "dependsOn": [
+        "WP-EG-06"
+      ],
+      "gatedBy": [
+        "DEC-P17A-EG-NOTIFY-GATING",
+        "REL-EG-ACTIVATION-01"
+      ],
+      "id": "WP-EG-07",
+      "phase": "EG",
+      "title": "Notification",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-07"
+      ],
+      "id": "WP-EG-08",
+      "phase": "EG",
+      "title": "Independent review",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-08"
+      ],
+      "id": "WP-EG-09",
+      "phase": "EG",
+      "title": "Audit retention",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-EG-09"
+      ],
+      "id": "WP-EG-10",
+      "phase": "EG",
+      "title": "Security verification gate",
+      "workstream": "EG"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.1",
+      "phase": "P11",
+      "title": "Cross-platform integration",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.2",
+      "phase": "P11",
+      "title": "End-to-end functional verification",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.3",
+      "phase": "P11",
+      "title": "Security verification",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.4",
+      "phase": "P11",
+      "title": "Offline synchronization verification",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.5",
+      "phase": "P11",
+      "title": "Multi-device conflict verification",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.6",
+      "phase": "P11",
+      "title": "Performance verification",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.7",
+      "phase": "P11",
+      "title": "Personal and Group regression",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.8",
+      "phase": "P11",
+      "title": "Migration rehearsal",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.9",
+      "phase": "P11",
+      "title": "Statutory and operational readiness",
+      "workstream": "P11"
+    },
+    {
+      "dependsOn": [
+        "WP-P9-INTEL",
+        "WP-OFF-10",
+        "WP-EG-10"
+      ],
+      "id": "WP-P11.10",
+      "phase": "P11",
+      "title": "Controlled release and recovery",
+      "workstream": "P11"
+    },
+    {
+      "decisionId": "ENG-P17A-LOCAL-STORAGE-TECH",
+      "dependsOn": [],
+      "id": "WP-OFF-STORAGE-SPIKE",
+      "phase": "OFF",
+      "title": "Local storage engineering spike (candidates only)",
+      "workstream": "OFF"
+    }
+  ],
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

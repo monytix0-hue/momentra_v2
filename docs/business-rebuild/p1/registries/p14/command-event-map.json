@@ -1,0 +1,1318 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "commandId": "CreateCompany",
+      "events": [
+        "biz.v1.company.CompanyCreated",
+        "biz.v1.company.CompanySettingsUpdated",
+        "biz.v1.company.MemberInvited",
+        "biz.v1.company.MemberJoined"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "events": [
+        "biz.v1.company.CompanyCreated",
+        "biz.v1.company.CompanySettingsUpdated",
+        "biz.v1.company.MemberInvited",
+        "biz.v1.company.MemberJoined"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "events": [
+        "biz.v1.company.CompanyCreated",
+        "biz.v1.company.CompanySettingsUpdated",
+        "biz.v1.company.MemberInvited",
+        "biz.v1.company.MemberJoined"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "events": [
+        "biz.v1.company.CompanyCreated",
+        "biz.v1.company.CompanySettingsUpdated",
+        "biz.v1.company.MemberInvited",
+        "biz.v1.company.MemberJoined"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "events": [
+        "biz.v1.company.RoleAssigned"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "events": [
+        "biz.v1.approvals.ApprovalSubmitted",
+        "biz.v1.approvals.ApprovalApproved",
+        "biz.v1.approvals.ApprovalRejected",
+        "biz.v1.approvals.ApprovalWithdrawn"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RevokeAccess",
+      "events": [
+        "biz.v1.company.AccessRevoked"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "events": [
+        "biz.v1.drafts.DraftSaved",
+        "biz.v1.drafts.DraftDiscarded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "events": [
+        "biz.v1.drafts.DraftSaved",
+        "biz.v1.drafts.DraftDiscarded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "events": [
+        "biz.v1.moment.SetupDraftCreated",
+        "biz.v1.moment.SetupUpdated",
+        "biz.v1.moment.MomentActivated",
+        "biz.v1.moment.MomentSettingsUpdated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ActivateMoment",
+      "events": [
+        "biz.v1.moment.SetupDraftCreated",
+        "biz.v1.moment.SetupUpdated",
+        "biz.v1.moment.MomentActivated",
+        "biz.v1.moment.MomentSettingsUpdated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "events": [
+        "biz.v1.moment.SetupDraftCreated",
+        "biz.v1.moment.SetupUpdated",
+        "biz.v1.moment.MomentActivated",
+        "biz.v1.moment.MomentSettingsUpdated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CloseMoment",
+      "events": [
+        "biz.v1.moment.SetupDraftCreated",
+        "biz.v1.moment.SetupUpdated",
+        "biz.v1.moment.MomentActivated",
+        "biz.v1.moment.MomentSettingsUpdated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "events": [
+        "biz.v1.moment.SetupDraftCreated",
+        "biz.v1.moment.SetupUpdated",
+        "biz.v1.moment.MomentActivated",
+        "biz.v1.moment.MomentSettingsUpdated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReopenMoment",
+      "events": [
+        "biz.v1.moment.SetupDraftCreated",
+        "biz.v1.moment.SetupUpdated",
+        "biz.v1.moment.MomentActivated",
+        "biz.v1.moment.MomentSettingsUpdated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateProduct",
+      "events": [
+        "biz.v1.master.ProductUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "UpdateProduct",
+      "events": [
+        "biz.v1.master.ProductUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateMaterial",
+      "events": [
+        "biz.v1.master.MaterialUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateCategory",
+      "events": [
+        "biz.v1.master.CategoryUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "events": [
+        "biz.v1.master.UnitConversionConfigured"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateCustomer",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateBuyer",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateSupplier",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateLocation",
+      "events": [
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateChannel",
+      "events": [
+        "biz.v1.master.ChannelUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateMachine",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "events": [
+        "biz.v1.master.ProductUpserted",
+        "biz.v1.master.MaterialUpserted",
+        "biz.v1.master.PartyUpserted",
+        "biz.v1.master.LocationUpserted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordSale",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordPurchase",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordExpense",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CollectMoney",
+      "events": [
+        "biz.v1.finance.CollectionPosted",
+        "biz.v1.finance.ClientCollectionRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "PaySomeone",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.CollectionPosted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "events": [
+        "biz.v1.finance.AdvanceRecorded",
+        "biz.v1.finance.AdvanceAllocated"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordCredit",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordRefund",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.CollectionPosted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.CollectionPosted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "events": [
+        "biz.v1.finance.TaxClassificationResolved"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "events": [
+        "biz.v1.finance.FxSnapshotCaptured"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.CollectionPosted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateQuotation",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "IssueQuotation",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AcceptQuotation",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AmendCommitment",
+      "events": [
+        "biz.v1.orders.CommitmentAmended",
+        "biz.v1.orders.CommitmentCancelled"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CancelCommitment",
+      "events": [
+        "biz.v1.orders.CommitmentAmended",
+        "biz.v1.orders.CommitmentCancelled"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "events": [
+        "biz.v1.orders.QuotationCreated",
+        "biz.v1.orders.QuotationIssued",
+        "biz.v1.orders.QuotationRevised",
+        "biz.v1.orders.QuotationAccepted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "events": [
+        "biz.v1.inventory.OpeningStockRecorded",
+        "biz.v1.inventory.StockReserved",
+        "biz.v1.inventory.StockAdjusted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "events": [
+        "biz.v1.inventory.GoodsReceived",
+        "biz.v1.inventory.GoodsDispatched",
+        "biz.v1.inventory.GoodsReturned"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "DispatchGoods",
+      "events": [
+        "biz.v1.inventory.GoodsReceived",
+        "biz.v1.inventory.GoodsDispatched",
+        "biz.v1.inventory.GoodsReturned"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "CompleteHandover",
+      "events": [
+        "biz.v1.inventory.HandoverCompleted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ReserveStock",
+      "events": [
+        "biz.v1.inventory.OpeningStockRecorded",
+        "biz.v1.inventory.StockReserved",
+        "biz.v1.inventory.StockAdjusted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "events": [
+        "biz.v1.inventory.ReservationReleased"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AdjustStock",
+      "events": [
+        "biz.v1.inventory.OpeningStockRecorded",
+        "biz.v1.inventory.StockReserved",
+        "biz.v1.inventory.StockAdjusted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "events": [
+        "biz.v1.transfer.StockRequested",
+        "biz.v1.transfer.StockRequestApproved",
+        "biz.v1.transfer.TransferInitiated",
+        "biz.v1.transfer.TransferDispatched"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "events": [
+        "biz.v1.approvals.ApprovalApproved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "events": [
+        "biz.v1.transfer.StockRequested",
+        "biz.v1.transfer.StockRequestApproved",
+        "biz.v1.transfer.TransferInitiated",
+        "biz.v1.transfer.TransferDispatched"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "events": [
+        "biz.v1.transfer.StockRequested",
+        "biz.v1.transfer.StockRequestApproved",
+        "biz.v1.transfer.TransferInitiated",
+        "biz.v1.transfer.TransferDispatched"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "events": [
+        "biz.v1.transfer.StockRequested",
+        "biz.v1.transfer.StockRequestApproved",
+        "biz.v1.transfer.TransferInitiated",
+        "biz.v1.transfer.TransferDispatched"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ReturnGoods",
+      "events": [
+        "biz.v1.inventory.GoodsReceived",
+        "biz.v1.inventory.GoodsDispatched",
+        "biz.v1.inventory.GoodsReturned"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "events": [
+        "biz.v1.inventory.PhysicalMovementCorrected"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "events": [
+        "biz.v1.transfer.CatalogueShared"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "events": [
+        "biz.v1.inventory.OpeningStockRecorded",
+        "biz.v1.inventory.StockReserved",
+        "biz.v1.inventory.StockAdjusted",
+        "biz.v1.inventory.OwnershipTagSet"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.CollectionPosted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.CollectionPosted"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "events": [
+        "biz.v1.drafts.DraftSaved",
+        "biz.v1.drafts.DraftDiscarded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "events": [
+        "biz.v1.inventory.OpeningStockRecorded",
+        "biz.v1.inventory.GoodsReceived",
+        "biz.v1.inventory.GoodsDispatched",
+        "biz.v1.inventory.HandoverCompleted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "events": [
+        "biz.v1.mfg.BomCreated",
+        "biz.v1.mfg.ProductionPlanCreated",
+        "biz.v1.mfg.ProductionPlanApproved",
+        "biz.v1.mfg.ProductionStarted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "events": [
+        "biz.v1.approvals.ApprovalApproved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "StartProduction",
+      "events": [
+        "biz.v1.mfg.ProductionPlanCreated",
+        "biz.v1.mfg.ProductionPlanApproved",
+        "biz.v1.mfg.ProductionStarted",
+        "biz.v1.mfg.ProductionProgressSaved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "events": [
+        "biz.v1.drafts.DraftSaved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "events": [
+        "biz.v1.mfg.MaterialConsumed",
+        "biz.v1.mfg.UnusedMaterialsReturned",
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.QcDispositionRecorded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "events": [
+        "biz.v1.mfg.UnusedMaterialsReturned"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "events": [
+        "biz.v1.mfg.ProductionPlanCreated",
+        "biz.v1.mfg.ProductionPlanApproved",
+        "biz.v1.mfg.ProductionStarted",
+        "biz.v1.mfg.ProductionProgressSaved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "events": [
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.QcDispositionRecorded",
+        "biz.v1.mfg.ReworkRecorded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "events": [
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.AcceptedOutputReleased"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "PackProducts",
+      "events": [
+        "biz.v1.mfg.ProductsPacked"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordRework",
+      "events": [
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.QcDispositionRecorded",
+        "biz.v1.mfg.ReworkRecorded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "events": [
+        "biz.v1.mfg.BomCreated",
+        "biz.v1.mfg.ProductionPlanCreated",
+        "biz.v1.mfg.ReworkRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "events": [
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.QcDispositionRecorded",
+        "biz.v1.mfg.ReworkRecorded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "events": [
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.QcDispositionRecorded",
+        "biz.v1.mfg.ReworkRecorded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "events": [
+        "biz.v1.mfg.ProductionOutputRecorded",
+        "biz.v1.mfg.QcDispositionRecorded",
+        "biz.v1.mfg.ReworkRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "events": [
+        "biz.v1.mfg.ProductionPlanCreated",
+        "biz.v1.mfg.ProductionPlanApproved",
+        "biz.v1.mfg.ProductionStarted",
+        "biz.v1.mfg.ProductionProgressSaved"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "events": [
+        "biz.v1.mfg.ProductionPlanCreated",
+        "biz.v1.mfg.ProductionPlanApproved",
+        "biz.v1.mfg.ProductionStarted",
+        "biz.v1.mfg.ProductionProgressSaved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": true
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "events": [
+        "biz.v1.activity.UpdatePosted",
+        "biz.v1.activity.IssueReported",
+        "biz.v1.activity.IssueResolved",
+        "biz.v1.activity.EvidenceAttached"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "events": [
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CreativeAssetUploaded",
+        "biz.v1.marketing.CreativeVersionCreated",
+        "biz.v1.marketing.CreativeSubmitted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "events": [
+        "biz.v1.approvals.ApprovalSubmitted",
+        "biz.v1.approvals.ApprovalApproved",
+        "biz.v1.approvals.ApprovalRejected",
+        "biz.v1.approvals.ApprovalWithdrawn"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "events": [
+        "biz.v1.approvals.ApprovalSubmitted",
+        "biz.v1.approvals.ApprovalApproved",
+        "biz.v1.approvals.ApprovalRejected",
+        "biz.v1.approvals.ApprovalWithdrawn"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "events": [
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CreativeVersionCreated",
+        "biz.v1.marketing.CalendarActivityCreated"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "events": [
+        "biz.v1.marketing.PublishingConfirmed"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "events": [
+        "biz.v1.marketing.CampaignSpendRecorded",
+        "biz.v1.marketing.CampaignResultRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "events": [
+        "biz.v1.finance.SaleRecorded",
+        "biz.v1.finance.PurchaseRecorded",
+        "biz.v1.finance.ExpenseRecorded",
+        "biz.v1.finance.AdvanceRecorded"
+      ],
+      "postsFinancial": true,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "events": [
+        "biz.v1.planning.TargetCreated",
+        "biz.v1.planning.TargetRevised",
+        "biz.v1.planning.BudgetCreated",
+        "biz.v1.planning.BudgetRevised"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CloseCampaign",
+      "events": [
+        "biz.v1.marketing.CampaignConfigured",
+        "biz.v1.marketing.CampaignActivityCreated",
+        "biz.v1.marketing.CampaignProgressUpdated",
+        "biz.v1.marketing.CampaignIssueReported"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReviseTarget",
+      "events": [
+        "biz.v1.planning.TargetCreated",
+        "biz.v1.planning.TargetRevised",
+        "biz.v1.planning.BudgetRevised"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReviseBudget",
+      "events": [
+        "biz.v1.planning.TargetRevised",
+        "biz.v1.planning.BudgetCreated",
+        "biz.v1.planning.BudgetRevised"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "events": [
+        "biz.v1.approvals.ApprovalSubmitted",
+        "biz.v1.approvals.ApprovalApproved",
+        "biz.v1.approvals.ApprovalRejected",
+        "biz.v1.approvals.ApprovalWithdrawn"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ApproveRequest",
+      "events": [
+        "biz.v1.approvals.ApprovalApproved"
+      ],
+      "postsFinancial": true,
+      "postsInventory": true
+    },
+    {
+      "commandId": "RejectRequest",
+      "events": [
+        "biz.v1.approvals.ApprovalRejected"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "events": [
+        "biz.v1.approvals.ApprovalSubmitted",
+        "biz.v1.approvals.ApprovalApproved",
+        "biz.v1.approvals.ApprovalRejected",
+        "biz.v1.approvals.ApprovalWithdrawn"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "PostUpdate",
+      "events": [
+        "biz.v1.activity.UpdatePosted"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ReportIssue",
+      "events": [
+        "biz.v1.activity.IssueReported",
+        "biz.v1.activity.IssueResolved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ResolveIssue",
+      "events": [
+        "biz.v1.activity.IssueReported",
+        "biz.v1.activity.IssueResolved"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "AttachEvidence",
+      "events": [
+        "biz.v1.activity.EvidenceAttached"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "SaveDraft",
+      "events": [
+        "biz.v1.drafts.DraftSaved",
+        "biz.v1.drafts.DraftDiscarded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "ResumeDraft",
+      "events": [
+        "biz.v1.drafts.DraftSaved",
+        "biz.v1.drafts.DraftDiscarded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "DiscardDraft",
+      "events": [
+        "biz.v1.drafts.DraftSaved",
+        "biz.v1.drafts.DraftDiscarded"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "GenerateStory",
+      "events": [
+        "biz.v1.stories.StoryGenerationRequested",
+        "biz.v1.stories.StoryGenerationCompleted",
+        "biz.v1.stories.StoryGenerationFailed",
+        "biz.v1.stories.StoryGenerationCancelled"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "events": [
+        "biz.v1.stories.StoryGenerationRequested",
+        "biz.v1.stories.StoryGenerationCompleted",
+        "biz.v1.stories.StoryGenerationFailed",
+        "biz.v1.stories.StoryGenerationCancelled"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "events": [
+        "biz.v1.stories.StoryGenerationRequested",
+        "biz.v1.stories.StoryGenerationCompleted",
+        "biz.v1.stories.StoryGenerationFailed",
+        "biz.v1.stories.StoryGenerationCancelled"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "events": [
+        "biz.v1.stories.StoryGenerationRequested",
+        "biz.v1.stories.StoryGenerationCompleted",
+        "biz.v1.stories.StoryGenerationFailed",
+        "biz.v1.stories.StoryGenerationCancelled"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "events": [
+        "biz.v1.stories.StoryGenerationRequested",
+        "biz.v1.stories.StoryGenerationCompleted",
+        "biz.v1.stories.StoryGenerationFailed",
+        "biz.v1.stories.StoryGenerationCancelled"
+      ],
+      "postsFinancial": false,
+      "postsInventory": false
+    }
+  ],
+  "commandsWithoutEvents": []
+}

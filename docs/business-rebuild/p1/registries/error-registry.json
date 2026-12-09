@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "p1.2-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "envelope": "errorEnvelope(code,message,correlationId,details)",
+  "existingEnumPath": "backend/typescript/src/platform/errors/errors.ts",
+  "errors": [
+    {
+      "code": "VALIDATION_FAILED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false
+    },
+    {
+      "code": "CAPABILITY_NOT_AVAILABLE",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "CAPABILITY_NOT_AVAILABLE",
+      "http": 403,
+      "retryable": false
+    },
+    {
+      "code": "FORBIDDEN",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "http": 403,
+      "retryable": false
+    },
+    {
+      "code": "SOURCE_NOT_ELIGIBLE",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "SOURCE_NOT_ELIGIBLE",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "SOURCE_VERSION_CONFLICT",
+      "mapsToExisting": "VERSION_CONFLICT",
+      "http": 409,
+      "retryable": true
+    },
+    {
+      "code": "INSUFFICIENT_STOCK",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "INSUFFICIENT_STOCK",
+      "http": 409,
+      "retryable": true
+    },
+    {
+      "code": "INSUFFICIENT_AVAILABLE_QUANTITY",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "INSUFFICIENT_AVAILABLE_QUANTITY",
+      "http": 409,
+      "retryable": true
+    },
+    {
+      "code": "OVER_ALLOCATION",
+      "mapsToExisting": "SETTLEMENT_EXCEEDS_OUTSTANDING",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "OVER_FULFILMENT",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "OVER_FULFILMENT",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "DUPLICATE_CONVERSION",
+      "mapsToExisting": "IDEMPOTENCY_CONFLICT",
+      "reasonCode": "DUPLICATE_CONVERSION",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "TAX_CONFIGURATION_REQUIRED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "reasonCode": "TAX_CONFIGURATION_REQUIRED",
+      "http": 400,
+      "retryable": false
+    },
+    {
+      "code": "TAX_TREATMENT_UNSUPPORTED",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "TAX_TREATMENT_UNSUPPORTED",
+      "http": 422,
+      "retryable": false
+    },
+    {
+      "code": "FX_SNAPSHOT_REQUIRED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "reasonCode": "FX_SNAPSHOT_REQUIRED",
+      "http": 400,
+      "retryable": false
+    },
+    {
+      "code": "CROSS_CURRENCY_SETTLEMENT_UNSUPPORTED",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "CROSS_CURRENCY_SETTLEMENT_UNSUPPORTED",
+      "http": 422,
+      "retryable": false
+    },
+    {
+      "code": "OWNERSHIP_UNRESOLVED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "reasonCode": "OWNERSHIP_UNRESOLVED",
+      "http": 400,
+      "retryable": false
+    },
+    {
+      "code": "APPROVAL_REQUIRED",
+      "mapsToExisting": "APPROVAL_REQUIRED",
+      "http": 403,
+      "retryable": false
+    },
+    {
+      "code": "INVALID_STATE_TRANSITION",
+      "mapsToExisting": "GOVERNANCE_DENIED",
+      "reasonCode": "INVALID_STATE_TRANSITION",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "IDEMPOTENCY_CONFLICT",
+      "mapsToExisting": "IDEMPOTENCY_CONFLICT",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "LEGACY_SOURCE_RECONCILIATION_REQUIRED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "reasonCode": "LEGACY_SOURCE_RECONCILIATION_REQUIRED",
+      "http": 409,
+      "retryable": false
+    },
+    {
+      "code": "UNAUTHORIZED",
+      "mapsToExisting": "UNAUTHORIZED",
+      "http": 401,
+      "retryable": false
+    },
+    {
+      "code": "RESOURCE_NOT_FOUND",
+      "mapsToExisting": "RESOURCE_NOT_FOUND",
+      "http": 404,
+      "retryable": false
+    },
+    {
+      "code": "FX_BASE_DIFFERENCE_UNSUPPORTED",
+      "mapsToExisting": "CONFLICT",
+      "http": 409,
+      "retryable": false,
+      "reason": "ENG-P13-03 unreconciled base FX difference",
+      "engineeringDecisionId": "ENG-P13-03"
+    },
+    {
+      "code": "COST_LAYER_OVER_CONSUMPTION",
+      "mapsToExisting": "CONFLICT",
+      "http": 409,
+      "retryable": true,
+      "reason": "ENG-P13-01 FIFO concurrency",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "code": "UNKNOWN_COST_COGS_SUPPRESSED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false,
+      "reason": "warning-capable; blocks profit claims",
+      "engineeringDecisionId": "ENG-P13-01",
+      "severity": "may_be_warning"
+    },
+    {
+      "code": "ALLOCATION_WEIGHTS_INVALID",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false,
+      "engineeringDecisionId": "ENG-P13-02"
+    },
+    {
+      "code": "UNAUTHORIZED_ALLOCATION_OVERRIDE",
+      "mapsToExisting": "FORBIDDEN",
+      "http": 403,
+      "retryable": false,
+      "engineeringDecisionId": "ENG-P13-02"
+    },
+    {
+      "code": "DUPLICATE_OVERHEAD_ALLOCATION",
+      "mapsToExisting": "CONFLICT",
+      "http": 409,
+      "retryable": false,
+      "engineeringDecisionId": "ENG-P13-02"
+    },
+    {
+      "code": "TRANSFER_TAX_TREATMENT_UNSUPPORTED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false,
+      "engineeringDecisionId": "ENG-P13-05"
+    },
+    {
+      "code": "CONSIGNMENT_SETTLEMENT_UNSUPPORTED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false,
+      "engineeringDecisionId": "ENG-P13-07"
+    },
+    {
+      "code": "BACKDATED_COST_PERIOD_CLOSED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false,
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "code": "ACKNOWLEDGEMENT_REQUIRED",
+      "mapsToExisting": "VALIDATION_FAILED",
+      "http": 400,
+      "retryable": false,
+      "reasonCode": "ACKNOWLEDGEMENT_REQUIRED",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "detail": "Returned when UNKNOWN_COST_ACK_REQUIRED warning present without valid unknownCostAck payload"
+    }
+  ],
+  "counts": {
+    "errors": 31
+  },
+  "note": "Logical codes use details.reasonCode when mapped onto existing ErrorCode enum until OpenAPI expansion (P1.5A: ACKNOWLEDGEMENT_REQUIRED)",
+  "phase": "P1.5A"
+}

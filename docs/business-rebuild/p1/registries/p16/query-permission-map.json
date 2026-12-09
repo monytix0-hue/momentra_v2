@@ -1,0 +1,1538 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "queryId": "Q-REQ-TD-PULSE-FINANCE",
+      "surfaceId": "REQ-TD-PULSE-FINANCE",
+      "operationId": "getPulse",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ATTN",
+      "surfaceId": "REQ-TD-PULSE-ATTN",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-PAY",
+      "surfaceId": "REQ-TD-PULSE-PAY",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-TARGET",
+      "surfaceId": "REQ-TD-PULSE-TARGET",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-DIST",
+      "surfaceId": "REQ-TD-PULSE-DIST",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ACT",
+      "surfaceId": "REQ-TD-PULSE-ACT",
+      "operationId": "getActivityTimeline",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-GST",
+      "surfaceId": "REQ-TD-PULSE-GST",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-ORDERS",
+      "surfaceId": "REQ-TD-MOM-ORDERS",
+      "operationId": "listOrders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-STOCK",
+      "surfaceId": "REQ-TD-MOM-STOCK",
+      "operationId": "getInventoryBalances",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE",
+      "surfaceId": "REQ-TD-LIFE",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM",
+      "surfaceId": "REQ-TD-MEM",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-QA-HUB",
+      "surfaceId": "REQ-TD-QA-HUB",
+      "operationId": "getQuickAdds",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HUB",
+      "surfaceId": "REQ-TD-CM-HUB",
+      "operationId": "listConnectedMoments",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-WIM",
+      "surfaceId": "REQ-MFG-PULSE-WIM",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM",
+      "surfaceId": "REQ-MFG-MOM",
+      "operationId": "getProductionProgress",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-LIFE",
+      "surfaceId": "REQ-MFG-LIFE",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MEM",
+      "surfaceId": "REQ-MFG-MEM",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-RTL-PULSE",
+      "surfaceId": "REQ-RTL-PULSE",
+      "operationId": "getPulse",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-RTL-MEM",
+      "surfaceId": "REQ-RTL-MEM",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-RTL-MOM",
+      "surfaceId": "REQ-RTL-MOM",
+      "operationId": "getMomentsSurface",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-RTL-LIFE",
+      "surfaceId": "REQ-RTL-LIFE",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-PULSE",
+      "surfaceId": "REQ-MKT-PULSE",
+      "operationId": "getPulse",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-MOM",
+      "surfaceId": "REQ-MKT-MOM",
+      "operationId": "getCampaignProgress",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-LIFE",
+      "surfaceId": "REQ-MKT-LIFE",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-MEM",
+      "surfaceId": "REQ-MKT-MEM",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-LOADING",
+      "surfaceId": "REQ-SHARED-STATE-LOADING",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "ALL"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-EMPTY",
+      "surfaceId": "REQ-SHARED-STATE-EMPTY",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "ALL"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-ERROR",
+      "surfaceId": "REQ-SHARED-STATE-ERROR",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "ALL"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-RESTRICTED",
+      "surfaceId": "REQ-SHARED-STATE-RESTRICTED",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "ALL"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-OFFLINE",
+      "surfaceId": "REQ-SHARED-STATE-OFFLINE",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "ALL"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "surfaceId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "ALL"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M01",
+      "surfaceId": "REQ-TD-MOM-AN-M01",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M04",
+      "surfaceId": "REQ-TD-MOM-AN-M04",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M02",
+      "surfaceId": "REQ-TD-MOM-AN-M02",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M03",
+      "surfaceId": "REQ-TD-MOM-AN-M03",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-DEALER",
+      "surfaceId": "REQ-TD-MOM-DEALER",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-WH",
+      "surfaceId": "REQ-TD-MOM-WH",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-1",
+      "surfaceId": "REQ-TD-LIFE-1",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-2",
+      "surfaceId": "REQ-TD-LIFE-2",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-3",
+      "surfaceId": "REQ-TD-LIFE-3",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-4",
+      "surfaceId": "REQ-TD-LIFE-4",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-5",
+      "surfaceId": "REQ-TD-LIFE-5",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-6",
+      "surfaceId": "REQ-TD-LIFE-6",
+      "operationId": "getLife",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-1",
+      "surfaceId": "REQ-TD-MEM-1",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-2",
+      "surfaceId": "REQ-TD-MEM-2",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-3",
+      "surfaceId": "REQ-TD-MEM-3",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-4",
+      "surfaceId": "REQ-TD-MEM-4",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-5",
+      "surfaceId": "REQ-TD-MEM-5",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-6",
+      "surfaceId": "REQ-TD-MEM-6",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-7",
+      "surfaceId": "REQ-TD-MEM-7",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-8",
+      "surfaceId": "REQ-TD-MEM-8",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-9",
+      "surfaceId": "REQ-TD-MEM-9",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-10",
+      "surfaceId": "REQ-TD-MEM-10",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-11",
+      "surfaceId": "REQ-TD-MEM-11",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-12",
+      "surfaceId": "REQ-TD-MEM-12",
+      "operationId": "getMemory",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HIST",
+      "surfaceId": "REQ-TD-CM-HIST",
+      "operationId": "listConnectedMoments",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-STOCK",
+      "surfaceId": "REQ-TD-CM-STOCK",
+      "operationId": "getInventoryBalances",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ATTN",
+      "surfaceId": "REQ-MFG-PULSE-ATTN",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-QUAL",
+      "surfaceId": "REQ-MFG-PULSE-QUAL",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ORD",
+      "surfaceId": "REQ-MFG-PULSE-ORD",
+      "operationId": "listOrders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-MAT",
+      "surfaceId": "REQ-MFG-PULSE-MAT",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-SALES",
+      "surfaceId": "REQ-MFG-PULSE-SALES",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COST",
+      "surfaceId": "REQ-MFG-PULSE-COST",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COLLECT",
+      "surfaceId": "REQ-MFG-PULSE-COLLECT",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-PAY",
+      "surfaceId": "REQ-MFG-PULSE-PAY",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-STOCK",
+      "surfaceId": "REQ-MFG-PULSE-STOCK",
+      "operationId": "getInventoryBalances",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-RHYTHM",
+      "surfaceId": "REQ-MFG-PULSE-RHYTHM",
+      "operationId": "getProductionProgress",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ACT",
+      "surfaceId": "REQ-MFG-PULSE-ACT",
+      "operationId": "getActivityTimeline",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-GST",
+      "surfaceId": "REQ-MFG-PULSE-GST",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PLANS",
+      "surfaceId": "REQ-MFG-MOM-PLANS",
+      "operationId": "getProductionProgress",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-CO",
+      "surfaceId": "REQ-MFG-MOM-CO",
+      "operationId": "listOrders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PO",
+      "surfaceId": "REQ-MFG-MOM-PO",
+      "operationId": "listOrders",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PEOPLE",
+      "surfaceId": "REQ-MFG-MOM-PEOPLE",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-MONEY",
+      "surfaceId": "REQ-MFG-MOM-MONEY",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "MANUFACTURING"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-RTL-CM",
+      "surfaceId": "REQ-RTL-CM",
+      "operationId": "listConnectedMoments",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P01",
+      "surfaceId": "REQ-MKT-AN-P01",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P02",
+      "surfaceId": "REQ-MKT-AN-P02",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P03",
+      "surfaceId": "REQ-MKT-AN-P03",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P04",
+      "surfaceId": "REQ-MKT-AN-P04",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P05",
+      "surfaceId": "REQ-MKT-AN-P05",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M01",
+      "surfaceId": "REQ-MKT-AN-M01",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M02",
+      "surfaceId": "REQ-MKT-AN-M02",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M03",
+      "surfaceId": "REQ-MKT-AN-M03",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M04",
+      "surfaceId": "REQ-MKT-AN-M04",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L01",
+      "surfaceId": "REQ-MKT-AN-L01",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L02",
+      "surfaceId": "REQ-MKT-AN-L02",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L03",
+      "surfaceId": "REQ-MKT-AN-L03",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L04",
+      "surfaceId": "REQ-MKT-AN-L04",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME01",
+      "surfaceId": "REQ-MKT-AN-ME01",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME02",
+      "surfaceId": "REQ-MKT-AN-ME02",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME03",
+      "surfaceId": "REQ-MKT-AN-ME03",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME04",
+      "surfaceId": "REQ-MKT-AN-ME04",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SETTINGS",
+      "surfaceId": "REQ-SHARED-SETTINGS",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-DRAFTS",
+      "surfaceId": "REQ-SHARED-DRAFTS",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-EXPORT",
+      "surfaceId": "REQ-SHARED-EXPORT",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-APPROVAL-SHEET",
+      "surfaceId": "REQ-SHARED-APPROVAL-SHEET",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SOURCE-DRILL",
+      "surfaceId": "REQ-SHARED-SOURCE-DRILL",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-P11A-D04-PENDING",
+      "surfaceId": "REQ-P11A-D04-PENDING",
+      "operationId": "listPendingHandovers",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ]
+    },
+    {
+      "queryId": "Q-REQ-P11A-D15-METRICS",
+      "surfaceId": "REQ-P11A-D15-METRICS",
+      "operationId": "batchWidgets",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-AUTH-SESSION",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "filterBeforeAggregate": true,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ]
+    }
+  ]
+}

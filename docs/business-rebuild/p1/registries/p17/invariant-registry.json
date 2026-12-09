@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "invariantCount": 6,
+  "invariants": [
+    {
+      "invariantId": "INV-FIN-001",
+      "domain": "financial",
+      "title": "Journal lines balance per posting template",
+      "engineeringDecisionIds": [
+        "ENG-P15-03",
+        "ENG-P13-01"
+      ],
+      "commandRefs": [
+        "CollectMoney",
+        "CorrectOrReversePostedRecord",
+        "CorrectProductionOrCustodyRecord",
+        "PostUpdate",
+        "RecordCampaignIssue",
+        "RecordCampaignResult",
+        "RecordCampaignSpend",
+        "RecordClientCollection",
+        "RecordClientFunding",
+        "RecordClientInvoice",
+        "RecordCompletedBillableWork",
+        "RecordCredit"
+      ],
+      "acceptanceRefs": [
+        "INT-P15-ATC-039",
+        "INT-P15-ATC-040",
+        "ENG-P15-ATC-006"
+      ],
+      "testLevel": "integration"
+    },
+    {
+      "invariantId": "INV-FIN-002",
+      "domain": "financial",
+      "title": "Monetary allocation conservation (largest remainder)",
+      "engineeringDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P15-01"
+      ],
+      "commandRefs": [
+        "AllocateProductionCost",
+        "ReleaseAcceptedOutput"
+      ],
+      "acceptanceRefs": [
+        "INT-P15-ATC-008",
+        "INT-P15-ATC-009",
+        "ENG-P15-ATC-008"
+      ]
+    },
+    {
+      "invariantId": "INV-FIN-003",
+      "domain": "financial",
+      "title": "GST statutory claims gated (REL-STAT-01)",
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "commandRefs": [],
+      "acceptanceRefs": [
+        "INT-P15-ATC-014",
+        "SEC-P16A-ATC-060"
+      ],
+      "releaseGate": "REL-STAT-01"
+    },
+    {
+      "invariantId": "INV-INV-001",
+      "domain": "inventory",
+      "title": "No negative available quantity without explicit correction path",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "commandRefs": [
+        "AdjustStock",
+        "DispatchGoods",
+        "FastSellCheckout",
+        "ReceiveGoods"
+      ],
+      "acceptanceRefs": [
+        "SEC-P16A-ATC-057",
+        "AT-P12-06"
+      ]
+    },
+    {
+      "invariantId": "INV-INV-002",
+      "domain": "inventory",
+      "title": "Unknown-cost acknowledgement required before physical commit",
+      "engineeringDecisionIds": [
+        "ENG-P14-02",
+        "ENG-P15-02"
+      ],
+      "commandRefs": [
+        "ReleaseAcceptedOutput",
+        "ReceiveGoods",
+        "AdjustStock"
+      ],
+      "acceptanceRefs": [
+        "ENG-P15-ATC-001",
+        "ENG-P15-ATC-002"
+      ]
+    },
+    {
+      "invariantId": "INV-SEC-001",
+      "domain": "security",
+      "title": "Independent approval cannot be self-satisfied",
+      "engineeringDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "commandRefs": [
+        "ApproveCommand",
+        "RejectApproval"
+      ],
+      "acceptanceRefs": [
+        "SEC-P16A-ATC-045",
+        "SEC-P16A-ATC-046"
+      ]
+    }
+  ]
+}

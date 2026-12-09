@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "required": [
+    "companyId",
+    "momentId",
+    "period",
+    "asOf",
+    "sourceWatermark",
+    "metricRegistryVersion",
+    "metrics",
+    "completeness",
+    "permissions",
+    "locale",
+    "currencyContext"
+  ],
+  "aiRules": [
+    "no_fabricated_facts",
+    "narrative_distinct_from_facts",
+    "regenerate_new_version"
+  ]
+}

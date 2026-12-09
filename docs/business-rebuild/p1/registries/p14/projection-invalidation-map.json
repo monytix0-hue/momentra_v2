@@ -1,0 +1,293 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "rules": [
+    {
+      "projection": "business.pulse",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.finance",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.ar_ap",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.cash",
+      "sourceEventFamilies": [
+        "finance"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.pulse",
+      "sourceEventFamilies": [
+        "inventory"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.inventory_availability",
+      "sourceEventFamilies": [
+        "inventory"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.pending_handover",
+      "sourceEventFamilies": [
+        "inventory"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.order_progress",
+      "sourceEventFamilies": [
+        "orders"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.moments",
+      "sourceEventFamilies": [
+        "orders"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.transfer_progress",
+      "sourceEventFamilies": [
+        "transfer"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.inventory_availability",
+      "sourceEventFamilies": [
+        "transfer"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.production_progress",
+      "sourceEventFamilies": [
+        "mfg"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.qc_status",
+      "sourceEventFamilies": [
+        "mfg"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.inventory_availability",
+      "sourceEventFamilies": [
+        "mfg"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.jobwork_progress",
+      "sourceEventFamilies": [
+        "jobwork"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.campaign_progress",
+      "sourceEventFamilies": [
+        "marketing"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.pulse",
+      "sourceEventFamilies": [
+        "marketing"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.approval_queue",
+      "sourceEventFamilies": [
+        "approvals"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.pulse",
+      "sourceEventFamilies": [
+        "approvals"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.moments",
+      "sourceEventFamilies": [
+        "moment"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.pulse",
+      "sourceEventFamilies": [
+        "moment"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.capabilities",
+      "sourceEventFamilies": [
+        "moment"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.company_workspace",
+      "sourceEventFamilies": [
+        "company"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.activity_summary",
+      "sourceEventFamilies": [
+        "activity"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.memory",
+      "sourceEventFamilies": [
+        "activity"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "business.memory",
+      "sourceEventFamilies": [
+        "stories"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.drafts",
+      "sourceEventFamilies": [
+        "drafts"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.catalogue",
+      "sourceEventFamilies": [
+        "master"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.parties",
+      "sourceEventFamilies": [
+        "master"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.locations",
+      "sourceEventFamilies": [
+        "master"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.plans",
+      "sourceEventFamilies": [
+        "planning"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    },
+    {
+      "projection": "biz.budgets",
+      "sourceEventFamilies": [
+        "planning"
+      ],
+      "incremental": true,
+      "authoritativeForWrites": false,
+      "watermarkField": "last_event_id"
+    }
+  ]
+}

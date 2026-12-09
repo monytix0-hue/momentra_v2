@@ -1,0 +1,2645 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisionId": "DEC-P17A-OFFLINE-V1",
+  "commandCount": 131,
+  "countsByEligibility": {
+    "ONLINE_REQUIRED": 37,
+    "LOCAL_DRAFT_ONLY": 7,
+    "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES": 10,
+    "OFFLINE_QUEUEABLE": 76,
+    "NOT_APPLICABLE": 1
+  },
+  "commands": [
+    {
+      "commandId": "AcceptQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ActivateMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "AdjustStock",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "AmendCommitment",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ApproveRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "AttachEvidence",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CancelCommitment",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CloseCampaign",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CloseMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CollectMoney",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CompleteHandover",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateBuyer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateCategory",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateChannel",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateCompany",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateCustomer",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateLocation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateMachine",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateMaterial",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateProduct",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateSupplier",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "DiscardDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "DispatchGoods",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "GenerateStory",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "IssueQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "PackProducts",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "PaySomeone",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "PostUpdate",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "justification": "CLIENT_CAMPAIGN billing only when moment scoped",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "justification": "CLIENT_CAMPAIGN billing only when moment scoped",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordCredit",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordExpense",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordPurchase",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordRefund",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordRework",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecordSale",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RejectRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RejectRetailOrderCreation",
+      "eligibility": "NOT_APPLICABLE",
+      "applicableMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "ui_only forbidden Retail order creation",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReopenMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReportIssue",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReserveStock",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ResolveIssue",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ResumeDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReturnGoods",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReviseBudget",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ReviseTarget",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "RevokeAccess",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "SaveDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "StartProduction",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "applicableMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "parent in offline dependency graph",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "UpdateProduct",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "applicableMomentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "meaningful offline operational command under DEC-P17A-OFFLINE-V1",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "applicableMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "forbiddenMomentTypes": [],
+      "justification": "governance, approval, correction, story, or settings",
+      "offlineDecisionId": "DEC-P17A-OFFLINE-V1",
+      "conflictPolicyRef": "offline-conflict-registry.json",
+      "retryPolicy": "bounded_exponential_backoff",
+      "serverAuthority": [
+        "authorization",
+        "approvals",
+        "idempotency",
+        "posting"
+      ]
+    }
+  ]
+}

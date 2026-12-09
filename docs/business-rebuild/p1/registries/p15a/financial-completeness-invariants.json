@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "invariantSetId": "FIN-COMPLETENESS-P15A",
+  "engineeringDecisionId": "ENG-P15-03",
+  "status": "REAFFIRMED_LOCKED",
+  "invariants": [
+    {
+      "id": "INV-MISSING-NOT-ZERO",
+      "rule": "Missing cost evidence yields INCOMPLETE/typed-null, never numeric zero substitution.",
+      "metrics": [
+        "FIN-COGS",
+        "FIN-GROSS-PROFIT",
+        "INV-VALUATION-OWNED"
+      ]
+    },
+    {
+      "id": "INV-INCOMPLETE-COGS-NO-PROFIT",
+      "rule": "When COGS completeness is INCOMPLETE, gross profit and margin cannot be COMPLETE.",
+      "metrics": [
+        "FIN-GROSS-PROFIT",
+        "FIN-GROSS-MARGIN"
+      ]
+    },
+    {
+      "id": "INV-NO-UNBALANCED-JOURNAL",
+      "rule": "Journal templates must not post fabricated cost lines to force profit balance.",
+      "templates": [
+        "JT_COGS_FIFO",
+        "production allocation templates"
+      ]
+    },
+    {
+      "id": "INV-WIDGET-CONSISTENCY",
+      "rule": "Widget EMPTY/INCOMPLETE states must align with ledger completeness keys.",
+      "acceptanceRefs": [
+        "INT-P15-ATC-039",
+        "INT-P15-ATC-040"
+      ]
+    }
+  ]
+}

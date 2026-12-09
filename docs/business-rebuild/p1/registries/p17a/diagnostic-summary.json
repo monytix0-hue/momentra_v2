@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "verdict": "DIAGNOSTIC COMPLETE \u2014 NO POLICY CHANGES",
+  "unclassifiedRequirement": "REQ-SRC-RTL-NOORD",
+  "contractGapCount": 20,
+  "partialCount": 5,
+  "gapsResolvableWithExistingDecisions": 13,
+  "gapsNeedingProductApproval": 9,
+  "gapsNeedingEngineering": 3,
+  "lostSecurityControls": 0,
+  "lostMandatoryAcceptance": 0,
+  "countDiscrepanciesExplained": [
+    "requirements",
+    "capabilities",
+    "surfaces",
+    "tables",
+    "api_operations",
+    "job_types_vs_scheduler"
+  ],
+  "countDiscrepanciesUnresolved": [
+    "audit_event_types_18",
+    "threat_scenarios_18"
+  ]
+}

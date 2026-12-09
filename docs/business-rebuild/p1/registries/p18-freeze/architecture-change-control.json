@@ -1,0 +1,50 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "categories": [
+    {
+      "approval": "architecture_editor",
+      "category": "editorial_correction",
+      "manifestBump": "patch",
+      "semanticChange": false
+    },
+    {
+      "approval": "product_owner + architecture_editor",
+      "category": "contract_clarification",
+      "manifestBump": "minor",
+      "semanticChange": false
+    },
+    {
+      "approval": "engineering_lead within approved policy",
+      "category": "engineering_change",
+      "manifestBump": "minor",
+      "semanticChange": false
+    },
+    {
+      "approval": "product_owner explicit",
+      "category": "product_change",
+      "manifestBump": "major",
+      "semanticChange": true
+    },
+    {
+      "approval": "product_owner + security_review",
+      "category": "security_accounting_change",
+      "manifestBump": "major",
+      "semanticChange": true
+    }
+  ],
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "deviationRecordTemplate": "docs/business-rebuild/p1/templates/ARCHITECTURE_DEVIATION_RECORD.md",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "rule": "No implementation agent may silently change approved product, financial, or security policies post-freeze.",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

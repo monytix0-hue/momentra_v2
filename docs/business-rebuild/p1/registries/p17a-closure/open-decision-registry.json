@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "decisions": [
+    {
+      "id": "DEC-P17A-OFFLINE-AUTHZ-TTL",
+      "title": "Maximum offline authorization lifetime and sensitive cache TTL",
+      "options": [
+        {
+          "option": "A",
+          "summary": "Short TTL (e.g. 4h) with hard stop on sync"
+        },
+        {
+          "option": "B",
+          "summary": "Role-weighted TTL with finance stricter"
+        },
+        {
+          "option": "C",
+          "summary": "Per-command-class TTL matrix"
+        }
+      ],
+      "impact": "Residual revoked-permission risk on disconnected devices",
+      "recommendation": "Present product choice; default fail-closed reauth on reconnect",
+      "blocksArchitectureFreeze": true,
+      "blocksImplementation": false,
+      "blocksProduction": true
+    },
+    {
+      "id": "DEC-P17A-EG-NOTIFY-GATING",
+      "title": "Emergency notification delivery gating when Owner unreachable",
+      "options": [
+        {
+          "option": "A",
+          "summary": "Block activation until Owner notified"
+        },
+        {
+          "option": "B",
+          "summary": "Allow activation with escalated audit + delayed proof"
+        }
+      ],
+      "impact": "Incident response latency vs consent guarantees",
+      "recommendation": "Document tradeoff; do not invent approval",
+      "blocksArchitectureFreeze": true,
+      "blocksImplementation": true,
+      "blocksProduction": true
+    },
+    {
+      "id": "ENG-P17A-LOCAL-STORAGE-TECH",
+      "title": "Client durable storage technology selection",
+      "options": [
+        {
+          "option": "Android",
+          "summary": "Room or existing equivalent"
+        },
+        {
+          "option": "iOS",
+          "summary": "SQLite/SwiftData or existing equivalent"
+        },
+        {
+          "option": "Web",
+          "summary": "IndexedDB with encryption wrapper"
+        }
+      ],
+      "impact": "Implementation approach only",
+      "recommendation": "Engineering spike during P2 \u2014 not product approval",
+      "blocksArchitectureFreeze": false,
+      "blocksImplementation": true,
+      "blocksProduction": false
+    }
+  ]
+}

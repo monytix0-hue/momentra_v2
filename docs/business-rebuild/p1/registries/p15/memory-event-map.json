@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "eventFamily": "activity",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "approvals",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "company",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "drafts",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "finance",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": true
+    },
+    {
+      "eventFamily": "inventory",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "jobwork",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "marketing",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": true
+    },
+    {
+      "eventFamily": "master",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "mfg",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": true
+    },
+    {
+      "eventFamily": "moment",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": true
+    },
+    {
+      "eventFamily": "orders",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "planning",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "stories",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    },
+    {
+      "eventFamily": "transfer",
+      "memoryViews": [
+        "timeline",
+        "period_summary"
+      ],
+      "milestoneEligible": false
+    }
+  ]
+}

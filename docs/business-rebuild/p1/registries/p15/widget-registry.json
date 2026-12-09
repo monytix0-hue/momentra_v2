@@ -1,0 +1,3032 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "widgets": [
+    {
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "surfaceId": "REQ-TD-PULSE-FINANCE",
+      "queryId": "Q-REQ-TD-PULSE-FINANCE",
+      "operationId": "getPulse",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "FIN-GROSS-PROFIT",
+        "FIN-OUTSTANDING-AR",
+        "FIN-OUTSTANDING-AP"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.ar_ap",
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-FINANCE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-ATTN",
+      "surfaceId": "REQ-TD-PULSE-ATTN",
+      "queryId": "Q-REQ-TD-PULSE-ATTN",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-ATTN",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "surfaceId": "REQ-TD-PULSE-PAY",
+      "queryId": "Q-REQ-TD-PULSE-PAY",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-OVERDUE-AR",
+        "FIN-OVERDUE-AP",
+        "FIN-UNALLOC-PAY"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.ar_ap",
+        "biz.cash"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-PAY",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-TARGET",
+      "surfaceId": "REQ-TD-PULSE-TARGET",
+      "queryId": "Q-REQ-TD-PULSE-TARGET",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-TARGET-PROGRESS",
+        "SHARED-TARGET-REMAIN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-TARGET",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "surfaceId": "REQ-TD-PULSE-DIST",
+      "queryId": "Q-REQ-TD-PULSE-DIST",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "ORD-ORDER-VALUE",
+        "ORD-PENDING-FULFIL",
+        "INV-AVAILABLE"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.order_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-DIST",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-ACT",
+      "surfaceId": "REQ-TD-PULSE-ACT",
+      "queryId": "Q-REQ-TD-PULSE-ACT",
+      "operationId": "getActivityTimeline",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-ACT",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "surfaceId": "REQ-TD-PULSE-GST",
+      "queryId": "Q-REQ-TD-PULSE-GST",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-PULSE-GST",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "surfaceId": "REQ-TD-MOM-ORDERS",
+      "queryId": "Q-REQ-TD-MOM-ORDERS",
+      "operationId": "listOrders",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "ORD-ORDER-COUNT",
+        "ORD-ORDER-VALUE",
+        "ORD-PENDING-FULFIL"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-ORDERS",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "surfaceId": "REQ-TD-MOM-STOCK",
+      "queryId": "Q-REQ-TD-MOM-STOCK",
+      "operationId": "getInventoryBalances",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "INV-ONHAND-OWNED",
+        "INV-AVAILABLE",
+        "INV-PENDING-HANDOVER"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.pending_handover"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-STOCK",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE",
+      "surfaceId": "REQ-TD-LIFE",
+      "queryId": "Q-REQ-TD-LIFE",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM",
+      "surfaceId": "REQ-TD-MEM",
+      "queryId": "Q-REQ-TD-MEM",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-QA-HUB",
+      "surfaceId": "REQ-TD-QA-HUB",
+      "queryId": "Q-REQ-TD-QA-HUB",
+      "operationId": "getQuickAdds",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-QA-HUB",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-HUB",
+      "surfaceId": "REQ-TD-CM-HUB",
+      "queryId": "Q-REQ-TD-CM-HUB",
+      "operationId": "listConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "ConnectedMoments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "CM-TRANSFER-COMMIT",
+        "CM-TRANSFER-PROG"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.transfer_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-CM-HUB",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "surfaceId": "REQ-MFG-PULSE-WIM",
+      "queryId": "Q-REQ-MFG-PULSE-WIM",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MFG-PROD-COMPLETION",
+        "MFG-MAT-SHORT",
+        "MFG-DELAYED-BATCHES"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.jobwork_progress",
+        "biz.production_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-WIM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM",
+      "surfaceId": "REQ-MFG-MOM",
+      "queryId": "Q-REQ-MFG-MOM",
+      "operationId": "getProductionProgress",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MOM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-LIFE",
+      "surfaceId": "REQ-MFG-LIFE",
+      "queryId": "Q-REQ-MFG-LIFE",
+      "operationId": "getLife",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-LIFE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MEM",
+      "surfaceId": "REQ-MFG-MEM",
+      "queryId": "Q-REQ-MFG-MEM",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MEM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-RTL-PULSE",
+      "surfaceId": "REQ-RTL-PULSE",
+      "queryId": "Q-REQ-RTL-PULSE",
+      "operationId": "getPulse",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "RTL-DAILY-SALES",
+        "RTL-TXN-COUNT",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-RTL-PULSE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-RTL-MEM",
+      "surfaceId": "REQ-RTL-MEM",
+      "queryId": "Q-REQ-RTL-MEM",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-RTL-MEM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-RTL-MOM",
+      "surfaceId": "REQ-RTL-MOM",
+      "queryId": "Q-REQ-RTL-MOM",
+      "operationId": "getMomentsSurface",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-RTL-MOM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-RTL-LIFE",
+      "surfaceId": "REQ-RTL-LIFE",
+      "queryId": "Q-REQ-RTL-LIFE",
+      "operationId": "getLife",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-RTL-LIFE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-PULSE",
+      "surfaceId": "REQ-MKT-PULSE",
+      "queryId": "Q-REQ-MKT-PULSE",
+      "operationId": "getPulse",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-BUDGET-UTIL",
+        "MKT-TARGET-PROGRESS",
+        "MKT-DELAYED-ACT"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-PULSE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-MOM",
+      "surfaceId": "REQ-MKT-MOM",
+      "queryId": "Q-REQ-MKT-MOM",
+      "operationId": "getCampaignProgress",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-OBJ-PROGRESS",
+        "MKT-PLANNED-ACT",
+        "MKT-COMPLETE-ACT"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-MOM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-LIFE",
+      "surfaceId": "REQ-MKT-LIFE",
+      "queryId": "Q-REQ-MKT-LIFE",
+      "operationId": "getLife",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-LIFE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-MEM",
+      "surfaceId": "REQ-MKT-MEM",
+      "queryId": "Q-REQ-MKT-MEM",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-MEM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-LOADING",
+      "surfaceId": "REQ-SHARED-STATE-LOADING",
+      "queryId": "Q-REQ-SHARED-STATE-LOADING",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "ALL"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-STATE-LOADING",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-EMPTY",
+      "surfaceId": "REQ-SHARED-STATE-EMPTY",
+      "queryId": "Q-REQ-SHARED-STATE-EMPTY",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "ALL"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-STATE-EMPTY",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-ERROR",
+      "surfaceId": "REQ-SHARED-STATE-ERROR",
+      "queryId": "Q-REQ-SHARED-STATE-ERROR",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "ALL"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-STATE-ERROR",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-RESTRICTED",
+      "surfaceId": "REQ-SHARED-STATE-RESTRICTED",
+      "queryId": "Q-REQ-SHARED-STATE-RESTRICTED",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "ALL"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-STATE-RESTRICTED",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-OFFLINE",
+      "surfaceId": "REQ-SHARED-STATE-OFFLINE",
+      "queryId": "Q-REQ-SHARED-STATE-OFFLINE",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "ALL"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-STATE-OFFLINE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "surfaceId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "queryId": "Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "ALL"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M01",
+      "surfaceId": "REQ-TD-MOM-AN-M01",
+      "queryId": "Q-REQ-TD-MOM-AN-M01",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-AN-M01",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M04",
+      "surfaceId": "REQ-TD-MOM-AN-M04",
+      "queryId": "Q-REQ-TD-MOM-AN-M04",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-AN-M04",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M02",
+      "surfaceId": "REQ-TD-MOM-AN-M02",
+      "queryId": "Q-REQ-TD-MOM-AN-M02",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-AN-M02",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M03",
+      "surfaceId": "REQ-TD-MOM-AN-M03",
+      "queryId": "Q-REQ-TD-MOM-AN-M03",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-AN-M03",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-DEALER",
+      "surfaceId": "REQ-TD-MOM-DEALER",
+      "queryId": "Q-REQ-TD-MOM-DEALER",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "ORD-ORDER-VALUE",
+        "INV-AVAILABLE"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.order_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-DEALER",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-WH",
+      "surfaceId": "REQ-TD-MOM-WH",
+      "queryId": "Q-REQ-TD-MOM-WH",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "ORD-ORDER-VALUE",
+        "INV-AVAILABLE"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.order_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MOM-WH",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-1",
+      "surfaceId": "REQ-TD-LIFE-1",
+      "queryId": "Q-REQ-TD-LIFE-1",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE-1",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-2",
+      "surfaceId": "REQ-TD-LIFE-2",
+      "queryId": "Q-REQ-TD-LIFE-2",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE-2",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-3",
+      "surfaceId": "REQ-TD-LIFE-3",
+      "queryId": "Q-REQ-TD-LIFE-3",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE-3",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-4",
+      "surfaceId": "REQ-TD-LIFE-4",
+      "queryId": "Q-REQ-TD-LIFE-4",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE-4",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-5",
+      "surfaceId": "REQ-TD-LIFE-5",
+      "queryId": "Q-REQ-TD-LIFE-5",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE-5",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-6",
+      "surfaceId": "REQ-TD-LIFE-6",
+      "queryId": "Q-REQ-TD-LIFE-6",
+      "operationId": "getLife",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-LIFE-6",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-1",
+      "surfaceId": "REQ-TD-MEM-1",
+      "queryId": "Q-REQ-TD-MEM-1",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-1",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-2",
+      "surfaceId": "REQ-TD-MEM-2",
+      "queryId": "Q-REQ-TD-MEM-2",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-2",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-3",
+      "surfaceId": "REQ-TD-MEM-3",
+      "queryId": "Q-REQ-TD-MEM-3",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-3",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-4",
+      "surfaceId": "REQ-TD-MEM-4",
+      "queryId": "Q-REQ-TD-MEM-4",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-4",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-5",
+      "surfaceId": "REQ-TD-MEM-5",
+      "queryId": "Q-REQ-TD-MEM-5",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-5",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-6",
+      "surfaceId": "REQ-TD-MEM-6",
+      "queryId": "Q-REQ-TD-MEM-6",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-6",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-7",
+      "surfaceId": "REQ-TD-MEM-7",
+      "queryId": "Q-REQ-TD-MEM-7",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-7",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-8",
+      "surfaceId": "REQ-TD-MEM-8",
+      "queryId": "Q-REQ-TD-MEM-8",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-8",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-9",
+      "surfaceId": "REQ-TD-MEM-9",
+      "queryId": "Q-REQ-TD-MEM-9",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-9",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-10",
+      "surfaceId": "REQ-TD-MEM-10",
+      "queryId": "Q-REQ-TD-MEM-10",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-10",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-11",
+      "surfaceId": "REQ-TD-MEM-11",
+      "queryId": "Q-REQ-TD-MEM-11",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-11",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-12",
+      "surfaceId": "REQ-TD-MEM-12",
+      "queryId": "Q-REQ-TD-MEM-12",
+      "operationId": "getMemory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-MEM-12",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-HIST",
+      "surfaceId": "REQ-TD-CM-HIST",
+      "queryId": "Q-REQ-TD-CM-HIST",
+      "operationId": "listConnectedMoments",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "ConnectedMoments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-CM-HIST",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-STOCK",
+      "surfaceId": "REQ-TD-CM-STOCK",
+      "queryId": "Q-REQ-TD-CM-STOCK",
+      "operationId": "getInventoryBalances",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "navigationTab": "ConnectedMoments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "CM-TRANSFER-PROG",
+        "INV-IN-TRANSIT"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.transfer_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-TD-CM-STOCK",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ATTN",
+      "surfaceId": "REQ-MFG-PULSE-ATTN",
+      "queryId": "Q-REQ-MFG-PULSE-ATTN",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-ATTN",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "surfaceId": "REQ-MFG-PULSE-QUAL",
+      "queryId": "Q-REQ-MFG-PULSE-QUAL",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MFG-QC-HOLD",
+        "MFG-QC-REJECT",
+        "MFG-REWORK"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.jobwork_progress",
+        "biz.production_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-QUAL",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ORD",
+      "surfaceId": "REQ-MFG-PULSE-ORD",
+      "queryId": "Q-REQ-MFG-PULSE-ORD",
+      "operationId": "listOrders",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "ORD-ORDER-COUNT",
+        "ORD-OVERDUE-FULFIL"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-ORD",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "surfaceId": "REQ-MFG-PULSE-MAT",
+      "queryId": "Q-REQ-MFG-PULSE-MAT",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MFG-MAT-AVAIL",
+        "MFG-MAT-SHORT",
+        "MFG-MAT-CONSUMED"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.jobwork_progress",
+        "biz.production_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-MAT",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-SALES",
+      "surfaceId": "REQ-MFG-PULSE-SALES",
+      "queryId": "Q-REQ-MFG-PULSE-SALES",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "FIN-COLLECTIONS"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.ar_ap",
+        "biz.cash",
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-SALES",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "surfaceId": "REQ-MFG-PULSE-COST",
+      "queryId": "Q-REQ-MFG-PULSE-COST",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MFG-BATCH-COST",
+        "MFG-COST-COMPLETE",
+        "FIN-COGS"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.jobwork_progress",
+        "biz.production_progress",
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-COST",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COLLECT",
+      "surfaceId": "REQ-MFG-PULSE-COLLECT",
+      "queryId": "Q-REQ-MFG-PULSE-COLLECT",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-COLLECTIONS",
+        "FIN-OUTSTANDING-AR"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.ar_ap",
+        "biz.cash"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-COLLECT",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-PAY",
+      "surfaceId": "REQ-MFG-PULSE-PAY",
+      "queryId": "Q-REQ-MFG-PULSE-PAY",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-PAYMENTS",
+        "FIN-OUTSTANDING-AP"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.ar_ap",
+        "biz.cash"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-PAY",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-STOCK",
+      "surfaceId": "REQ-MFG-PULSE-STOCK",
+      "queryId": "Q-REQ-MFG-PULSE-STOCK",
+      "operationId": "getInventoryBalances",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "INV-ONHAND-OWNED",
+        "MFG-FG-AVAIL"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.jobwork_progress",
+        "biz.production_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-STOCK",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-RHYTHM",
+      "surfaceId": "REQ-MFG-PULSE-RHYTHM",
+      "queryId": "Q-REQ-MFG-PULSE-RHYTHM",
+      "operationId": "getProductionProgress",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-RHYTHM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ACT",
+      "surfaceId": "REQ-MFG-PULSE-ACT",
+      "queryId": "Q-REQ-MFG-PULSE-ACT",
+      "operationId": "getActivityTimeline",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-ACT",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "surfaceId": "REQ-MFG-PULSE-GST",
+      "queryId": "Q-REQ-MFG-PULSE-GST",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Pulse",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-PULSE-GST",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PLANS",
+      "surfaceId": "REQ-MFG-MOM-PLANS",
+      "queryId": "Q-REQ-MFG-MOM-PLANS",
+      "operationId": "getProductionProgress",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MOM-PLANS",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-CO",
+      "surfaceId": "REQ-MFG-MOM-CO",
+      "queryId": "Q-REQ-MFG-MOM-CO",
+      "operationId": "listOrders",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MOM-CO",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PO",
+      "surfaceId": "REQ-MFG-MOM-PO",
+      "queryId": "Q-REQ-MFG-MOM-PO",
+      "operationId": "listOrders",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MOM-PO",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PEOPLE",
+      "surfaceId": "REQ-MFG-MOM-PEOPLE",
+      "queryId": "Q-REQ-MFG-MOM-PEOPLE",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MOM-PEOPLE",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-MONEY",
+      "surfaceId": "REQ-MFG-MOM-MONEY",
+      "queryId": "Q-REQ-MFG-MOM-MONEY",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Moments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MFG-MOM-MONEY",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-RTL-CM",
+      "surfaceId": "REQ-RTL-CM",
+      "queryId": "Q-REQ-RTL-CM",
+      "operationId": "listConnectedMoments",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "navigationTab": "ConnectedMoments",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-RTL-CM",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P01",
+      "surfaceId": "REQ-MKT-AN-P01",
+      "queryId": "Q-REQ-MKT-AN-P01",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-P01",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P02",
+      "surfaceId": "REQ-MKT-AN-P02",
+      "queryId": "Q-REQ-MKT-AN-P02",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-P02",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P03",
+      "surfaceId": "REQ-MKT-AN-P03",
+      "queryId": "Q-REQ-MKT-AN-P03",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-P03",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P04",
+      "surfaceId": "REQ-MKT-AN-P04",
+      "queryId": "Q-REQ-MKT-AN-P04",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-P04",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P05",
+      "surfaceId": "REQ-MKT-AN-P05",
+      "queryId": "Q-REQ-MKT-AN-P05",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-P05",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M01",
+      "surfaceId": "REQ-MKT-AN-M01",
+      "queryId": "Q-REQ-MKT-AN-M01",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-M01",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M02",
+      "surfaceId": "REQ-MKT-AN-M02",
+      "queryId": "Q-REQ-MKT-AN-M02",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-M02",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M03",
+      "surfaceId": "REQ-MKT-AN-M03",
+      "queryId": "Q-REQ-MKT-AN-M03",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-M03",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M04",
+      "surfaceId": "REQ-MKT-AN-M04",
+      "queryId": "Q-REQ-MKT-AN-M04",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-M04",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L01",
+      "surfaceId": "REQ-MKT-AN-L01",
+      "queryId": "Q-REQ-MKT-AN-L01",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-L01",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L02",
+      "surfaceId": "REQ-MKT-AN-L02",
+      "queryId": "Q-REQ-MKT-AN-L02",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-L02",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L03",
+      "surfaceId": "REQ-MKT-AN-L03",
+      "queryId": "Q-REQ-MKT-AN-L03",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-L03",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L04",
+      "surfaceId": "REQ-MKT-AN-L04",
+      "queryId": "Q-REQ-MKT-AN-L04",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Life",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-L04",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME01",
+      "surfaceId": "REQ-MKT-AN-ME01",
+      "queryId": "Q-REQ-MKT-AN-ME01",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-ME01",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME02",
+      "surfaceId": "REQ-MKT-AN-ME02",
+      "queryId": "Q-REQ-MKT-AN-ME02",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-ME02",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME03",
+      "surfaceId": "REQ-MKT-AN-ME03",
+      "queryId": "Q-REQ-MKT-AN-ME03",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-ME03",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME04",
+      "surfaceId": "REQ-MKT-AN-ME04",
+      "queryId": "Q-REQ-MKT-AN-ME04",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Memory",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-MKT-AN-ME04",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-SETTINGS",
+      "surfaceId": "REQ-SHARED-SETTINGS",
+      "queryId": "Q-REQ-SHARED-SETTINGS",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-SETTINGS",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-DRAFTS",
+      "surfaceId": "REQ-SHARED-DRAFTS",
+      "queryId": "Q-REQ-SHARED-DRAFTS",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-DRAFTS",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-EXPORT",
+      "surfaceId": "REQ-SHARED-EXPORT",
+      "queryId": "Q-REQ-SHARED-EXPORT",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-EXPORT",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-APPROVAL-SHEET",
+      "surfaceId": "REQ-SHARED-APPROVAL-SHEET",
+      "queryId": "Q-REQ-SHARED-APPROVAL-SHEET",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [],
+      "nonMetricPayload": true,
+      "projectionDependencies": [],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-APPROVAL-SHEET",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-SHARED-SOURCE-DRILL",
+      "surfaceId": "REQ-SHARED-SOURCE-DRILL",
+      "queryId": "Q-REQ-SHARED-SOURCE-DRILL",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "navigationTab": "Shared",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "FIN-NET-SALES"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-SHARED-SOURCE-DRILL",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-P11A-D04-PENDING",
+      "surfaceId": "REQ-P11A-D04-PENDING",
+      "queryId": "Q-REQ-P11A-D04-PENDING",
+      "operationId": "listPendingHandovers",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "INV-PENDING-HANDOVER",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.pending_handover",
+        "business.pulse"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-P11A-D04-PENDING",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    },
+    {
+      "widgetId": "W-REQ-P11A-D15-METRICS",
+      "surfaceId": "REQ-P11A-D15-METRICS",
+      "queryId": "Q-REQ-P11A-D15-METRICS",
+      "operationId": "batchWidgets",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "navigationTab": "Surface",
+      "layoutReference": "NOT_SUPPLIED",
+      "metricDependencies": [
+        "ORD-LEGACY-RECOVERY",
+        "ORD-PARTIAL-CONV"
+      ],
+      "nonMetricPayload": false,
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "sourceDrilldownContractId": "DRILL-W-REQ-P11A-D15-METRICS",
+      "states": [
+        "READY",
+        "EMPTY",
+        "INCOMPLETE",
+        "NOT_APPLICABLE",
+        "RESTRICTED",
+        "STALE",
+        "PROCESSING",
+        "ERROR"
+      ],
+      "capabilityFilter": "server_side",
+      "permissionRequirement": "moment_read"
+    }
+  ]
+}

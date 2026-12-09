@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:33Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "layers": [
+    {
+      "layer": "product",
+      "artifacts": [
+        "product-decisions.json",
+        "requirement-registry.json",
+        "capabilities.json"
+      ]
+    },
+    {
+      "layer": "domain",
+      "artifacts": [
+        "command-registry.json",
+        "state-machines.json",
+        "posting-effects.json"
+      ]
+    },
+    {
+      "layer": "persistence",
+      "bundle": "registries/p13",
+      "artifacts": [
+        "tables.json",
+        "entity-table-map.json"
+      ]
+    },
+    {
+      "layer": "api_events",
+      "bundle": "registries/p14",
+      "artifacts": [
+        "api-route-registry.json",
+        "event-registry.json"
+      ]
+    },
+    {
+      "layer": "intelligence",
+      "bundle": "registries/p15",
+      "artifacts": [
+        "metric-registry.json",
+        "widget-registry.json"
+      ]
+    },
+    {
+      "layer": "engineering",
+      "bundle": "registries/p15a",
+      "artifacts": [
+        "approved-engineering-decisions.json"
+      ]
+    },
+    {
+      "layer": "security",
+      "bundle": "registries/p16a",
+      "artifacts": [
+        "approved-security-decisions.json"
+      ]
+    },
+    {
+      "layer": "traceability",
+      "bundle": "registries/p17",
+      "note": "derived cross-layer indexes (this phase)"
+    }
+  ],
+  "architectureDiagrams": "NOT_SUPPLIED",
+  "emptyStatesHtml": "NOT_SUPPLIED",
+  "surfaceDoctrine": "docs/implementation/MOMENTRA_SURFACE_DOCTRINE.md",
+  "businessArchitecture": "docs/architecture/BUSINESS_BACKEND.md"
+}

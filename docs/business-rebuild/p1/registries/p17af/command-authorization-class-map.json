@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "entryCount": 131,
+  "source": "registries/p17a-closure/offline-command-eligibility.json",
+  "entries": [
+    {
+      "commandId": "AcceptQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ActivateMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "AdjustStock",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "AmendCommitment",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ApproveRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "AttachEvidence",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CancelCommitment",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-SENSITIVE-EXPORT-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CloseCampaign",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CloseMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CollectMoney",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CompleteHandover",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateBuyer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateCategory",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateChannel",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateCompany",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateCustomer",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateLocation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateMachine",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateMaterial",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateProduct",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateSupplier",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "DiscardDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "DispatchGoods",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "GenerateStory",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-SENSITIVE-EXPORT-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "IssueQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "PackProducts",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "PaySomeone",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "PostUpdate",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordCredit",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordExpense",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordPurchase",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordRefund",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordRework",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecordSale",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-SENSITIVE-EXPORT-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RejectRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RejectRetailOrderCreation",
+      "eligibility": "NOT_APPLICABLE",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReopenMoment",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReportIssue",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-SENSITIVE-EXPORT-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReserveStock",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ResolveIssue",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ResumeDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReturnGoods",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReviseBudget",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ReviseTarget",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "RevokeAccess",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "SaveDraft",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-SENSITIVE-EXPORT-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "StartProduction",
+      "eligibility": "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H",
+        "AUTHZ-PRODUCT-STOCK-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-GOVERNANCE-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-GOVERNANCE-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "eligibility": "LOCAL_DRAFT_ONLY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "contributingClasses": [
+        "AUTHZ-OPS-24H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "UpdateProduct",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "eligibility": "OFFLINE_QUEUEABLE",
+      "authorizationClass": "AUTHZ-TXN-12H",
+      "contributingClasses": [
+        "AUTHZ-TXN-12H"
+      ],
+      "queueable": true,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "eligibility": "ONLINE_REQUIRED",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "contributingClasses": [
+        "AUTHZ-APPROVAL-ONLINE"
+      ],
+      "queueable": false,
+      "ttlMustNotWidenEligibility": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    }
+  ]
+}

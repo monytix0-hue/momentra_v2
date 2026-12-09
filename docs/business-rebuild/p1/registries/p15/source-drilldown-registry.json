@@ -1,0 +1,2435 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "drilldowns": [
+    {
+      "drilldownId": "DRILL-METRIC-CM-ATTR-LINK",
+      "metricId": "CM-ATTR-LINK",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-COMPANY-SUMMARY",
+      "metricId": "CM-COMPANY-SUMMARY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-SHARED-PARTIES",
+      "metricId": "CM-SHARED-PARTIES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-SHARED-PRODUCTS",
+      "metricId": "CM-SHARED-PRODUCTS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-SUPPLY-MFG-RTL",
+      "metricId": "CM-SUPPLY-MFG-RTL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-SUPPLY-MFG-TD",
+      "metricId": "CM-SUPPLY-MFG-TD",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-TRANSFER-COMMIT",
+      "metricId": "CM-TRANSFER-COMMIT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-CM-TRANSFER-PROG",
+      "metricId": "CM-TRANSFER-PROG",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "connected",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-ADVANCES",
+      "metricId": "FIN-ADVANCES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-BUDGET-UTIL",
+      "metricId": "FIN-BUDGET-UTIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-CASH-IN",
+      "metricId": "FIN-CASH-IN",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-CASH-OUT",
+      "metricId": "FIN-CASH-OUT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-CLIENT-COLLECT",
+      "metricId": "FIN-CLIENT-COLLECT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-CLIENT-DUE",
+      "metricId": "FIN-CLIENT-DUE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-CLIENT-INVOICE",
+      "metricId": "FIN-CLIENT-INVOICE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-COGS",
+      "metricId": "FIN-COGS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-COLLECTIONS",
+      "metricId": "FIN-COLLECTIONS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-DIRECT-COST",
+      "metricId": "FIN-DIRECT-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-DISCOUNTS",
+      "metricId": "FIN-DISCOUNTS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-GROSS-MARGIN",
+      "metricId": "FIN-GROSS-MARGIN",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-GROSS-PROFIT",
+      "metricId": "FIN-GROSS-PROFIT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-GROSS-SALES",
+      "metricId": "FIN-GROSS-SALES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-INPUT-TAX",
+      "metricId": "FIN-INPUT-TAX",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-NET-SALES",
+      "metricId": "FIN-NET-SALES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OPERATING-CONTRIB",
+      "metricId": "FIN-OPERATING-CONTRIB",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OPERATING-EXPENSE",
+      "metricId": "FIN-OPERATING-EXPENSE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OUTPUT-TAX",
+      "metricId": "FIN-OUTPUT-TAX",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OUTSTANDING-AP",
+      "metricId": "FIN-OUTSTANDING-AP",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OUTSTANDING-AR",
+      "metricId": "FIN-OUTSTANDING-AR",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OVERDUE-AP",
+      "metricId": "FIN-OVERDUE-AP",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OVERDUE-AR",
+      "metricId": "FIN-OVERDUE-AR",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-OVERHEAD-ALLOC",
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-PAYMENTS",
+      "metricId": "FIN-PAYMENTS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-PURCHASE-RETURNS",
+      "metricId": "FIN-PURCHASE-RETURNS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-PURCHASES",
+      "metricId": "FIN-PURCHASES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-SALES-RETURNS",
+      "metricId": "FIN-SALES-RETURNS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-TARGET-PROGRESS",
+      "metricId": "FIN-TARGET-PROGRESS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-TAX-INCOMPLETE",
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-FIN-UNALLOC-PAY",
+      "metricId": "FIN-UNALLOC-PAY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "finance",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-ADJUST-SUM",
+      "metricId": "INV-ADJUST-SUM",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-AGEING-DAYS",
+      "metricId": "INV-AGEING-DAYS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-AVAILABLE",
+      "metricId": "INV-AVAILABLE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-CUSTODY-3P",
+      "metricId": "INV-CUSTODY-3P",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-CUSTODY-CUSTOMER",
+      "metricId": "INV-CUSTODY-CUSTOMER",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-CUSTODY-SUPPLIER",
+      "metricId": "INV-CUSTODY-SUPPLIER",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-IN-TRANSIT",
+      "metricId": "INV-IN-TRANSIT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-KNOWN-COST",
+      "metricId": "INV-KNOWN-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-LOW-STOCK",
+      "metricId": "INV-LOW-STOCK",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-MOVEMENT-SUM",
+      "metricId": "INV-MOVEMENT-SUM",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-ONHAND-OWNED",
+      "metricId": "INV-ONHAND-OWNED",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-OUT-OF-STOCK",
+      "metricId": "INV-OUT-OF-STOCK",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-PENDING-DISPATCH",
+      "metricId": "INV-PENDING-DISPATCH",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-PENDING-HANDOVER",
+      "metricId": "INV-PENDING-HANDOVER",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-PENDING-RECEIPT",
+      "metricId": "INV-PENDING-RECEIPT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-RESERVED",
+      "metricId": "INV-RESERVED",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-TURNOVER",
+      "metricId": "INV-TURNOVER",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-UNKNOWN-COST",
+      "metricId": "INV-UNKNOWN-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-INV-VALUATION",
+      "metricId": "INV-VALUATION",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "inventory",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-ACTIVE-BATCHES",
+      "metricId": "MFG-ACTIVE-BATCHES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-ACTUAL-OUTPUT",
+      "metricId": "MFG-ACTUAL-OUTPUT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-BATCH-COST",
+      "metricId": "MFG-BATCH-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-BYPRODUCT",
+      "metricId": "MFG-BYPRODUCT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-CO-OWNED-MAT",
+      "metricId": "MFG-CO-OWNED-MAT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-COMPLETE-BATCHES",
+      "metricId": "MFG-COMPLETE-BATCHES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-COST-COMPLETE",
+      "metricId": "MFG-COST-COMPLETE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-CUST-OWNED-MAT",
+      "metricId": "MFG-CUST-OWNED-MAT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-DELAYED-BATCHES",
+      "metricId": "MFG-DELAYED-BATCHES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-DIRECT-MAT-COST",
+      "metricId": "MFG-DIRECT-MAT-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-DIRECT-PROD-COST",
+      "metricId": "MFG-DIRECT-PROD-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-FG-AVAIL",
+      "metricId": "MFG-FG-AVAIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-GROSS-CONTRIB",
+      "metricId": "MFG-GROSS-CONTRIB",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-JW-COMMIT",
+      "metricId": "MFG-JW-COMMIT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-JW-DELAY",
+      "metricId": "MFG-JW-DELAY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-JW-DISPATCH",
+      "metricId": "MFG-JW-DISPATCH",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-JW-RECEIPT",
+      "metricId": "MFG-JW-RECEIPT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-MAT-AVAIL",
+      "metricId": "MFG-MAT-AVAIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-MAT-CONSUMED",
+      "metricId": "MFG-MAT-CONSUMED",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-MAT-REQ",
+      "metricId": "MFG-MAT-REQ",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-MAT-SHORT",
+      "metricId": "MFG-MAT-SHORT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-OVERHEAD-ALLOC",
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-PACK-PROGRESS",
+      "metricId": "MFG-PACK-PROGRESS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-PLANNED-OUTPUT",
+      "metricId": "MFG-PLANNED-OUTPUT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-PROD-COMPLETION",
+      "metricId": "MFG-PROD-COMPLETION",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-PROD-TARGET",
+      "metricId": "MFG-PROD-TARGET",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-QC-HOLD",
+      "metricId": "MFG-QC-HOLD",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-QC-PASS",
+      "metricId": "MFG-QC-PASS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-QC-REJECT",
+      "metricId": "MFG-QC-REJECT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-REWORK",
+      "metricId": "MFG-REWORK",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-SCRAP-RECOVER",
+      "metricId": "MFG-SCRAP-RECOVER",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-UNIT-COST",
+      "metricId": "MFG-UNIT-COST",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MFG-YIELD",
+      "metricId": "MFG-YIELD",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "manufacturing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-ATTR-REV",
+      "metricId": "MKT-ATTR-REV",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-BUDGET",
+      "metricId": "MKT-BUDGET",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-BUDGET-UTIL",
+      "metricId": "MKT-BUDGET-UTIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CALENDAR-PROG",
+      "metricId": "MKT-CALENDAR-PROG",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CLICKS",
+      "metricId": "MKT-CLICKS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-COMPLETE-ACT",
+      "metricId": "MKT-COMPLETE-ACT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CONTRIB",
+      "metricId": "MKT-CONTRIB",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CONVERSIONS",
+      "metricId": "MKT-CONVERSIONS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CPCONV",
+      "metricId": "MKT-CPCONV",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CPL",
+      "metricId": "MKT-CPL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CPR",
+      "metricId": "MKT-CPR",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CREATIVE-APPROVAL",
+      "metricId": "MKT-CREATIVE-APPROVAL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-CREATIVE-SUB",
+      "metricId": "MKT-CREATIVE-SUB",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-DELAYED-ACT",
+      "metricId": "MKT-DELAYED-ACT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-IMPRESSIONS",
+      "metricId": "MKT-IMPRESSIONS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-LEADS",
+      "metricId": "MKT-LEADS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-OBJ-PROGRESS",
+      "metricId": "MKT-OBJ-PROGRESS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-PLANNED-ACT",
+      "metricId": "MKT-PLANNED-ACT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-REACH",
+      "metricId": "MKT-REACH",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-ROAS",
+      "metricId": "MKT-ROAS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-SPEND",
+      "metricId": "MKT-SPEND",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-MKT-TARGET-PROGRESS",
+      "metricId": "MKT-TARGET-PROGRESS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "marketing",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-CANCELLED-QTY",
+      "metricId": "ORD-CANCELLED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-COMPLETION",
+      "metricId": "ORD-COMPLETION",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-CONFIRMED-QTY",
+      "metricId": "ORD-CONFIRMED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-DELIVERED-QTY",
+      "metricId": "ORD-DELIVERED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-DISPATCHED-QTY",
+      "metricId": "ORD-DISPATCHED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-INVOICED-QTY",
+      "metricId": "ORD-INVOICED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-INVOICED-VAL",
+      "metricId": "ORD-INVOICED-VAL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-LEGACY-RECOVERY",
+      "metricId": "ORD-LEGACY-RECOVERY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-ORDER-COUNT",
+      "metricId": "ORD-ORDER-COUNT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-ORDER-VALUE",
+      "metricId": "ORD-ORDER-VALUE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-OVERDUE-FULFIL",
+      "metricId": "ORD-OVERDUE-FULFIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-PARTIAL-CONV",
+      "metricId": "ORD-PARTIAL-CONV",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-PENDING-FULFIL",
+      "metricId": "ORD-PENDING-FULFIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-QUOTE-CONV-ELIG",
+      "metricId": "ORD-QUOTE-CONV-ELIG",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-QUOTE-COUNT",
+      "metricId": "ORD-QUOTE-COUNT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-QUOTE-VALUE",
+      "metricId": "ORD-QUOTE-VALUE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-RECEIVED-QTY",
+      "metricId": "ORD-RECEIVED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-ORD-RETURNED-QTY",
+      "metricId": "ORD-RETURNED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "orders",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-ATV",
+      "metricId": "RTL-ATV",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-CUST-RETURNS",
+      "metricId": "RTL-CUST-RETURNS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-CUSTOMER-DUES",
+      "metricId": "RTL-CUSTOMER-DUES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-DAILY-SALES",
+      "metricId": "RTL-DAILY-SALES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-EXPENSES",
+      "metricId": "RTL-EXPENSES",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-GROSS-PROFIT",
+      "metricId": "RTL-GROSS-PROFIT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-PENDING-HANDOVER",
+      "metricId": "RTL-PENDING-HANDOVER",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-REPLENISH",
+      "metricId": "RTL-REPLENISH",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-RESERVED-QTY",
+      "metricId": "RTL-RESERVED-QTY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-SALES-CATEGORY",
+      "metricId": "RTL-SALES-CATEGORY",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-SALES-PAYMETHOD",
+      "metricId": "RTL-SALES-PAYMETHOD",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-SALES-PRODUCT",
+      "metricId": "RTL-SALES-PRODUCT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-SALES-SUBCAT",
+      "metricId": "RTL-SALES-SUBCAT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-STOCK-AVAIL",
+      "metricId": "RTL-STOCK-AVAIL",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-SUP-RETURNS",
+      "metricId": "RTL-SUP-RETURNS",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-RTL-TXN-COUNT",
+      "metricId": "RTL-TXN-COUNT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "retail",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-ACTIVITY-RECENT",
+      "metricId": "SHARED-ACTIVITY-RECENT",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-APPROVAL-PENDING",
+      "metricId": "SHARED-APPROVAL-PENDING",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-ATTN-OPEN",
+      "metricId": "SHARED-ATTN-OPEN",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-FX-MISSING",
+      "metricId": "SHARED-FX-MISSING",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-FX-UNSUPPORTED",
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-PERIOD-COMPARE",
+      "metricId": "SHARED-PERIOD-COMPARE",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-METRIC-SHARED-TARGET-REMAIN",
+      "metricId": "SHARED-TARGET-REMAIN",
+      "metricDefinitionVersion": "1.0.0-draft",
+      "sourceType": "shared",
+      "pagination": "keyset",
+      "permissionFiltering": true,
+      "reconciliationPolicy": "largest_remainder_line_allocation",
+      "engineeringDecisionIds": [
+        "ENG-P14-01"
+      ]
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-PULSE-FINANCE",
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "FIN-GROSS-PROFIT",
+        "FIN-OUTSTANDING-AR",
+        "FIN-OUTSTANDING-AP"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-PULSE-ATTN",
+      "widgetId": "W-REQ-TD-PULSE-ATTN",
+      "metricIds": [
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-PULSE-PAY",
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "metricIds": [
+        "FIN-OVERDUE-AR",
+        "FIN-OVERDUE-AP",
+        "FIN-UNALLOC-PAY"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-PULSE-TARGET",
+      "widgetId": "W-REQ-TD-PULSE-TARGET",
+      "metricIds": [
+        "FIN-TARGET-PROGRESS",
+        "SHARED-TARGET-REMAIN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-PULSE-DIST",
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "metricIds": [
+        "ORD-ORDER-VALUE",
+        "ORD-PENDING-FULFIL",
+        "INV-AVAILABLE"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-PULSE-GST",
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "metricIds": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-ORDERS",
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "metricIds": [
+        "ORD-ORDER-COUNT",
+        "ORD-ORDER-VALUE",
+        "ORD-PENDING-FULFIL"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-STOCK",
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "metricIds": [
+        "INV-ONHAND-OWNED",
+        "INV-AVAILABLE",
+        "INV-PENDING-HANDOVER"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-CM-HUB",
+      "widgetId": "W-REQ-TD-CM-HUB",
+      "metricIds": [
+        "CM-TRANSFER-COMMIT",
+        "CM-TRANSFER-PROG"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-WIM",
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "metricIds": [
+        "MFG-PROD-COMPLETION",
+        "MFG-MAT-SHORT",
+        "MFG-DELAYED-BATCHES"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-MOM",
+      "widgetId": "W-REQ-MFG-MOM",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-RTL-PULSE",
+      "widgetId": "W-REQ-RTL-PULSE",
+      "metricIds": [
+        "RTL-DAILY-SALES",
+        "RTL-TXN-COUNT",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-PULSE",
+      "widgetId": "W-REQ-MKT-PULSE",
+      "metricIds": [
+        "MKT-BUDGET-UTIL",
+        "MKT-TARGET-PROGRESS",
+        "MKT-DELAYED-ACT"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-MOM",
+      "widgetId": "W-REQ-MKT-MOM",
+      "metricIds": [
+        "MKT-OBJ-PROGRESS",
+        "MKT-PLANNED-ACT",
+        "MKT-COMPLETE-ACT"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-AN-M01",
+      "widgetId": "W-REQ-TD-MOM-AN-M01",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-AN-M04",
+      "widgetId": "W-REQ-TD-MOM-AN-M04",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-AN-M02",
+      "widgetId": "W-REQ-TD-MOM-AN-M02",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-AN-M03",
+      "widgetId": "W-REQ-TD-MOM-AN-M03",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-DEALER",
+      "widgetId": "W-REQ-TD-MOM-DEALER",
+      "metricIds": [
+        "ORD-ORDER-VALUE",
+        "INV-AVAILABLE"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-MOM-WH",
+      "widgetId": "W-REQ-TD-MOM-WH",
+      "metricIds": [
+        "ORD-ORDER-VALUE",
+        "INV-AVAILABLE"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-TD-CM-STOCK",
+      "widgetId": "W-REQ-TD-CM-STOCK",
+      "metricIds": [
+        "CM-TRANSFER-PROG",
+        "INV-IN-TRANSIT"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-ATTN",
+      "widgetId": "W-REQ-MFG-PULSE-ATTN",
+      "metricIds": [
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-QUAL",
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "metricIds": [
+        "MFG-QC-HOLD",
+        "MFG-QC-REJECT",
+        "MFG-REWORK"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-ORD",
+      "widgetId": "W-REQ-MFG-PULSE-ORD",
+      "metricIds": [
+        "ORD-ORDER-COUNT",
+        "ORD-OVERDUE-FULFIL"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-MAT",
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "metricIds": [
+        "MFG-MAT-AVAIL",
+        "MFG-MAT-SHORT",
+        "MFG-MAT-CONSUMED"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-SALES",
+      "widgetId": "W-REQ-MFG-PULSE-SALES",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "FIN-COLLECTIONS"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-COST",
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "metricIds": [
+        "MFG-BATCH-COST",
+        "MFG-COST-COMPLETE",
+        "FIN-COGS"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-COLLECT",
+      "widgetId": "W-REQ-MFG-PULSE-COLLECT",
+      "metricIds": [
+        "FIN-COLLECTIONS",
+        "FIN-OUTSTANDING-AR"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-PAY",
+      "widgetId": "W-REQ-MFG-PULSE-PAY",
+      "metricIds": [
+        "FIN-PAYMENTS",
+        "FIN-OUTSTANDING-AP"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-STOCK",
+      "widgetId": "W-REQ-MFG-PULSE-STOCK",
+      "metricIds": [
+        "INV-ONHAND-OWNED",
+        "MFG-FG-AVAIL"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-RHYTHM",
+      "widgetId": "W-REQ-MFG-PULSE-RHYTHM",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-PULSE-GST",
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "metricIds": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-MOM-PLANS",
+      "widgetId": "W-REQ-MFG-MOM-PLANS",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-MOM-CO",
+      "widgetId": "W-REQ-MFG-MOM-CO",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-MOM-PO",
+      "widgetId": "W-REQ-MFG-MOM-PO",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-MOM-PEOPLE",
+      "widgetId": "W-REQ-MFG-MOM-PEOPLE",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MFG-MOM-MONEY",
+      "widgetId": "W-REQ-MFG-MOM-MONEY",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-P01",
+      "widgetId": "W-REQ-MKT-AN-P01",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-P02",
+      "widgetId": "W-REQ-MKT-AN-P02",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-P03",
+      "widgetId": "W-REQ-MKT-AN-P03",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-P04",
+      "widgetId": "W-REQ-MKT-AN-P04",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-P05",
+      "widgetId": "W-REQ-MKT-AN-P05",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-M01",
+      "widgetId": "W-REQ-MKT-AN-M01",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-M02",
+      "widgetId": "W-REQ-MKT-AN-M02",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-M03",
+      "widgetId": "W-REQ-MKT-AN-M03",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-M04",
+      "widgetId": "W-REQ-MKT-AN-M04",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-L01",
+      "widgetId": "W-REQ-MKT-AN-L01",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-L02",
+      "widgetId": "W-REQ-MKT-AN-L02",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-L03",
+      "widgetId": "W-REQ-MKT-AN-L03",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-L04",
+      "widgetId": "W-REQ-MKT-AN-L04",
+      "metricIds": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-ME01",
+      "widgetId": "W-REQ-MKT-AN-ME01",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-ME02",
+      "widgetId": "W-REQ-MKT-AN-ME02",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-ME03",
+      "widgetId": "W-REQ-MKT-AN-ME03",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-MKT-AN-ME04",
+      "widgetId": "W-REQ-MKT-AN-ME04",
+      "metricIds": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-SHARED-SOURCE-DRILL",
+      "widgetId": "W-REQ-SHARED-SOURCE-DRILL",
+      "metricIds": [
+        "FIN-NET-SALES"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-P11A-D04-PENDING",
+      "widgetId": "W-REQ-P11A-D04-PENDING",
+      "metricIds": [
+        "INV-PENDING-HANDOVER",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    },
+    {
+      "drilldownId": "DRILL-W-REQ-P11A-D15-METRICS",
+      "widgetId": "W-REQ-P11A-D15-METRICS",
+      "metricIds": [
+        "ORD-LEGACY-RECOVERY",
+        "ORD-PARTIAL-CONV"
+      ],
+      "pagination": "keyset",
+      "permissionFiltering": true
+    }
+  ]
+}

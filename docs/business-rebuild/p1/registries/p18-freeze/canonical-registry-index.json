@@ -1,0 +1,191 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "families": [
+    {
+      "authoritativePath": "registries/requirement-registry.json",
+      "evidencePaths": [
+        "registries/p17/requirement-coverage.json",
+        "registries/p17af/requirement-reconciliation.json"
+      ],
+      "familyId": "requirements",
+      "generator": "generate_p13.py",
+      "layer": "product",
+      "schemaVersion": "p1.1-draft",
+      "sha256": "205e6e23ed04c6fdc99f9c0b713e7c608afd11cd4fb9e337ede6a00ababe5596",
+      "supersededBy": null
+    },
+    {
+      "authoritativePath": "registries/capabilities.json",
+      "evidencePaths": [
+        "registries/p17/capability-coverage.json"
+      ],
+      "familyId": "capabilities",
+      "generator": "generate_p11.py",
+      "layer": "product",
+      "sha256": "7ed3c376dbb94b3f73bb04759202017a0e6d4c01f95b1c548e2fad4beb46cbc6"
+    },
+    {
+      "authoritativePath": "registries/surface-registry.json",
+      "evidencePaths": [
+        "registries/p17/surface-coverage.json"
+      ],
+      "familyId": "surfaces",
+      "generator": "generate_p11.py",
+      "layer": "product",
+      "sha256": "f4baf95c896ef1730f1ae6fc86792af7a58a64ef3f0acb390ad3d5ebfd47cb6f"
+    },
+    {
+      "authoritativePath": "registries/command-registry.json",
+      "evidencePaths": [
+        "registries/p17/command-coverage.json",
+        "registries/p17af/command-eligibility-reconciliation.json"
+      ],
+      "familyId": "commands",
+      "generator": "generate_p12.py",
+      "layer": "command",
+      "sha256": "8195ce579dad3c4d9f26f5ef9313ae71764de53244a01f3515399954aa4097d0"
+    },
+    {
+      "authoritativePath": "registries/p17a-closure/offline-command-eligibility.json",
+      "evidencePaths": [
+        "registries/p17af/command-eligibility-reconciliation.json"
+      ],
+      "familyId": "offline_eligibility",
+      "generator": "generate_p17a_closure.py",
+      "layer": "offline",
+      "sha256": "f166764d8fa68467569e780e30e89011c00f3975e7279075df43c56ba4b356ce"
+    },
+    {
+      "authoritativePath": "registries/p17af/command-authorization-class-map.json",
+      "entryCount": 131,
+      "evidencePaths": [
+        "registries/p17af/query-authorization-class-map.json",
+        "registries/p17af/metric-widget-drilldown-authorization-class-map.json"
+      ],
+      "familyId": "offline_authz",
+      "generator": "generate_p17af.py",
+      "layer": "offline",
+      "sha256": "578675b43e7110fbe272e9fe11894d18e682f9de5dacdb0a5f10caa80c7f9393"
+    },
+    {
+      "authoritativePath": "registries/p14/api-route-registry.json",
+      "evidencePaths": [
+        "registries/p17/api-coverage.json"
+      ],
+      "familyId": "api_routes",
+      "generator": "generate_p14.py",
+      "layer": "api",
+      "sha256": "917efa25415426dacb3d3ee6f9c4a96e595873b1c4e1ef8915577cd1ded22989"
+    },
+    {
+      "authoritativePath": "registries/p14/event-registry.json",
+      "evidencePaths": [
+        "registries/p17/event-worker-coverage.json"
+      ],
+      "familyId": "events",
+      "generator": "generate_p14.py",
+      "layer": "events",
+      "sha256": "a630dd8e5c5b34da951614f7c7472f458b50ef79de7bd7293df12792b17f788c"
+    },
+    {
+      "authoritativePath": "registries/p14/job-schemas.json",
+      "familyId": "jobs",
+      "generator": "generate_p14.py",
+      "layer": "events",
+      "sha256": "8405c8796e5643d23ae0aa96d3daeba2aec586d56ec280f21de771ad9719a1a4"
+    },
+    {
+      "authoritativePath": "registries/p17af/invariant-reconciliation.json",
+      "entryCount": 64,
+      "familyId": "invariants",
+      "generator": "generate_p17af.py",
+      "layer": "verification",
+      "sha256": "757e6dc127d4cf248df91d5954defdb5bceebb51cb449a7dbaceaf4f6035354a",
+      "supersedes": [
+        "registries/p17a-closure/canonical-invariant-registry.json",
+        "registries/p17/invariant-registry.json"
+      ]
+    },
+    {
+      "authoritativePath": "registries/p17af/unified-acceptance-inventory.json",
+      "entryCount": 61,
+      "evidencePaths": [
+        "registries/p17/unified-acceptance-registry.json",
+        "registries/p17a-closure/unified-acceptance-registry.json"
+      ],
+      "familyId": "acceptance",
+      "generator": "generate_p17af.py",
+      "layer": "verification",
+      "sha256": "724cac5d58d03da4a46a626f242e301c3d007268142666bc209fafd036685c2f"
+    },
+    {
+      "authoritativePath": "registries/p17af/work-package-reconciliation.json",
+      "entryCount": 64,
+      "familyId": "work_packages",
+      "generator": "generate_p17af.py",
+      "layer": "implementation",
+      "sha256": "69d6677d5f002b43f0dad103e77ee5e68232dd763384e5f9b0afd40235c5b3fc",
+      "supersedes": [
+        "registries/p17/implementation-work-package-registry.json",
+        "registries/p17a-closure/implementation-work-package-registry.json"
+      ]
+    },
+    {
+      "authoritativePath": "registries/p17af/release-gate-reconciliation.json",
+      "entryCount": 9,
+      "evidencePaths": [
+        "registries/p17/release-gate-registry.json",
+        "registries/p17a-closure/release-gate-registry.json"
+      ],
+      "familyId": "release_gates",
+      "generator": "generate_p17af.py",
+      "layer": "release",
+      "sha256": "f039329250f3455ae84b93482fe8487bdff60d4c0d91790ac746b9fc2518ba7d"
+    },
+    {
+      "authoritativePath": "registries/p17af/approved-final-decisions.json",
+      "entryCount": 12,
+      "evidencePaths": [
+        "registries/product-decisions.json",
+        "registries/p15a/approved-engineering-decisions.json",
+        "registries/p16a/approved-security-decisions.json",
+        "registries/p17a-closure/approved-decisions.json"
+      ],
+      "familyId": "approved_decisions_closure",
+      "generator": "generate_p17af.py",
+      "layer": "governance",
+      "sha256": "08a5348f175daad5a694138b5f468350d66b73437ae457bc0cb53dbfd2aad212"
+    },
+    {
+      "authoritativePath": "registries/p17/traceability-node-registry.json",
+      "evidencePaths": [
+        "registries/p17/traceability-edge-registry.json"
+      ],
+      "familyId": "traceability",
+      "generator": "generate_p17.py",
+      "layer": "traceability",
+      "sha256": "07cabe2a9b603865575a3a13ac1e6681538492c44de3334da2f074073c1a4bfb"
+    },
+    {
+      "authoritativePath": "registries/p17/source-registry.json",
+      "familyId": "sources",
+      "generator": "generate_p17.py",
+      "layer": "product",
+      "sha256": "d1b43aa16724c13cad4aca7c2951d8579d62dfe9f3899865a567f740868be7f3"
+    }
+  ],
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "serialization": "UTF-8 JSON sorted keys indent 2 trailing newline",
+  "unauthorizedRuntimeChanges": 0
+}

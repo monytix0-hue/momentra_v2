@@ -1,0 +1,158 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "contractGaps": 0,
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "derivedFrom": [
+    "registries/p17/_p17_counts.json",
+    "registries/p17af/_p17af_counts.json",
+    "registries/p14/_p14_counts.json"
+  ],
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "notApplicableRequirements": [
+    {
+      "disposition": "NOT_APPLICABLE_WITH_ACCEPTANCE",
+      "id": "REQ-SRC-RTL-NOORD"
+    }
+  ],
+  "partialRequirements": [
+    {
+      "disposition": "PARTIAL",
+      "id": "REQ-SHARED-STATE-EMPTY"
+    }
+  ],
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "rows": [
+    {
+      "added": 28,
+      "baseline": 230,
+      "final": 258,
+      "metric": "requirements",
+      "note": "230 + 24 P1.7A + 4 P1.7AF",
+      "superseded": 0
+    },
+    {
+      "added": 0,
+      "baseline": 76,
+      "final": 76,
+      "metric": "capabilities"
+    },
+    {
+      "added": 0,
+      "baseline": 198,
+      "final": 198,
+      "metric": "surfaces"
+    },
+    {
+      "added": 0,
+      "baseline": 131,
+      "final": 131,
+      "metric": "commands_total"
+    },
+    {
+      "baseline": 130,
+      "final": 130,
+      "metric": "commands_persistent"
+    },
+    {
+      "baseline": 1,
+      "final": 1,
+      "metric": "commands_ui_only"
+    },
+    {
+      "baseline": 99,
+      "final": 99,
+      "metric": "queries"
+    },
+    {
+      "baseline": 76,
+      "final": 76,
+      "metric": "tables"
+    },
+    {
+      "baseline": 65,
+      "final": 65,
+      "metric": "api_routes"
+    },
+    {
+      "baseline": 121,
+      "final": 121,
+      "metric": "events"
+    },
+    {
+      "baseline": 20,
+      "final": 20,
+      "metric": "job_types"
+    },
+    {
+      "baseline": 10,
+      "final": 10,
+      "metric": "scheduler_jobs"
+    },
+    {
+      "baseline": 154,
+      "final": 154,
+      "metric": "metrics"
+    },
+    {
+      "baseline": 99,
+      "final": 99,
+      "metric": "widgets"
+    },
+    {
+      "baseline": 211,
+      "final": 211,
+      "metric": "source_drilldowns"
+    },
+    {
+      "baseline": 48,
+      "final": 48,
+      "metric": "permissions"
+    },
+    {
+      "added": 6,
+      "baseline": 58,
+      "final": 64,
+      "metric": "canonical_invariants"
+    },
+    {
+      "added": 1,
+      "baseline": 63,
+      "final": 64,
+      "metric": "work_packages"
+    },
+    {
+      "added": 2,
+      "baseline": 93,
+      "final": 95,
+      "metric": "dependency_edges"
+    },
+    {
+      "added": 60,
+      "baseline": 648,
+      "final": 708,
+      "metric": "acceptance_unique"
+    },
+    {
+      "added": 6,
+      "baseline": 3,
+      "final": 9,
+      "metric": "release_gates_active"
+    },
+    {
+      "added": 5,
+      "baseline": 5,
+      "final": 10,
+      "metric": "threat_controls"
+    }
+  ],
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "policyId": "TENANT-ISO-01",
+  "decisionId": "SEC-P16-03",
+  "status": "APPROVED_IMPLEMENTATION_PENDING",
+  "applicationLayerFirst": true,
+  "postgresRls": {
+    "status": "DEFERRED",
+    "claimedAtInitialRelease": false
+  },
+  "requiredApplicationControls": [
+    "server_derived_actor_identity",
+    "verified_company_membership",
+    "company_scoped_repositories",
+    "object_moment_location_source_authorization",
+    "central_permission_evaluation",
+    "transaction_level_revalidation",
+    "scope_aware_caching",
+    "worker_service_authorization"
+  ],
+  "requiredDatabaseControls": [
+    "company_aware_foreign_keys",
+    "company_scoped_uniqueness",
+    "cross_company_reference_prevention",
+    "scoped_service_role_privileges",
+    "explicit_company_predicates"
+  ],
+  "bizTablesReferenced": 76,
+  "rlsFutureEvaluationTopics": [
+    "connection_pooling",
+    "transaction_local_tenant_context",
+    "background_workers",
+    "service_identities",
+    "administrative_maintenance",
+    "rls_bypass_roles",
+    "migration_compatibility",
+    "performance"
+  ],
+  "releaseEvidence": "Cross-company adversarial tests required before production"
+}

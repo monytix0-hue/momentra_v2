@@ -1,0 +1,3296 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "metricCount": 154,
+  "widgetCount": 99,
+  "drilldownCount": 211,
+  "entryCount": 464,
+  "entries": [
+    {
+      "kind": "metric",
+      "artifactId": "FIN-GROSS-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-NET-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-SALES-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-DISCOUNTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-PURCHASES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-PURCHASE-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OPERATING-EXPENSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-DIRECT-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OVERHEAD-ALLOC",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-COLLECTIONS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-PAYMENTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OUTSTANDING-AR",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OUTSTANDING-AP",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OVERDUE-AR",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OVERDUE-AP",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-ADVANCES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-UNALLOC-PAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-CASH-IN",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-CASH-OUT",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-COGS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-GROSS-PROFIT",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-GROSS-MARGIN",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OPERATING-CONTRIB",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-BUDGET-UTIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-TARGET-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-OUTPUT-TAX",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-INPUT-TAX",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-TAX-INCOMPLETE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-CLIENT-INVOICE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-CLIENT-COLLECT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "FIN-CLIENT-DUE",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-ONHAND-OWNED",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-AVAILABLE",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-RESERVED",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-IN-TRANSIT",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-CUSTODY-3P",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-CUSTODY-CUSTOMER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-CUSTODY-SUPPLIER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-PENDING-RECEIPT",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-PENDING-DISPATCH",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-PENDING-HANDOVER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-LOW-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-OUT-OF-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-VALUATION",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-KNOWN-COST",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-UNKNOWN-COST",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-MOVEMENT-SUM",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-ADJUST-SUM",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-TURNOVER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "INV-AGEING-DAYS",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-QUOTE-COUNT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-QUOTE-VALUE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-QUOTE-CONV-ELIG",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-ORDER-COUNT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-ORDER-VALUE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-CONFIRMED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-INVOICED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-INVOICED-VAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-DISPATCHED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-DELIVERED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-RECEIVED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-PENDING-FULFIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-CANCELLED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-RETURNED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-OVERDUE-FULFIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-COMPLETION",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-PARTIAL-CONV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "ORD-LEGACY-RECOVERY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-PROD-TARGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-PLANNED-OUTPUT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-ACTUAL-OUTPUT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-PROD-COMPLETION",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-ACTIVE-BATCHES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-COMPLETE-BATCHES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-DELAYED-BATCHES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-MAT-AVAIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-MAT-REQ",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-MAT-CONSUMED",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-MAT-SHORT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-YIELD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-SCRAP-RECOVER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-BYPRODUCT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-QC-PASS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-QC-REJECT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-QC-HOLD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-REWORK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-PACK-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-FG-AVAIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-DIRECT-MAT-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-DIRECT-PROD-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-OVERHEAD-ALLOC",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-BATCH-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-UNIT-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-COST-COMPLETE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-GROSS-CONTRIB",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-JW-COMMIT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-JW-DISPATCH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-JW-RECEIPT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-JW-DELAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-CUST-OWNED-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MFG-CO-OWNED-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-DAILY-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-TXN-COUNT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-ATV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-SALES-CATEGORY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-SALES-SUBCAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-SALES-PRODUCT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-SALES-PAYMETHOD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-CUSTOMER-DUES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-PENDING-HANDOVER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-RESERVED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-CUST-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-SUP-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-REPLENISH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-STOCK-AVAIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-EXPENSES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "RTL-GROSS-PROFIT",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-BUDGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-SPEND",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-BUDGET-UTIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-OBJ-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-TARGET-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-PLANNED-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-COMPLETE-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-DELAYED-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CREATIVE-SUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CREATIVE-APPROVAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CALENDAR-PROG",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-IMPRESSIONS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-REACH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CLICKS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-LEADS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CONVERSIONS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CPR",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CPL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CPCONV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-ATTR-REV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-ROAS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "MKT-CONTRIB",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-TRANSFER-COMMIT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-TRANSFER-PROG",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-SHARED-PRODUCTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-SHARED-PARTIES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-SUPPLY-MFG-RTL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-SUPPLY-MFG-TD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-ATTR-LINK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "CM-COMPANY-SUMMARY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-ATTN-OPEN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-APPROVAL-PENDING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-FX-MISSING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-FX-UNSUPPORTED",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-ACTIVITY-RECENT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-TARGET-REMAIN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "metric",
+      "artifactId": "SHARED-PERIOD-COMPARE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-FINANCE",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "FIN-GROSS-PROFIT",
+        "FIN-OUTSTANDING-AR",
+        "FIN-OUTSTANDING-AP"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-ATTN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-PAY",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricDependencies": [
+        "FIN-OVERDUE-AR",
+        "FIN-OVERDUE-AP",
+        "FIN-UNALLOC-PAY"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-TARGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-TARGET-PROGRESS",
+        "SHARED-TARGET-REMAIN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-DIST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "ORD-ORDER-VALUE",
+        "ORD-PENDING-FULFIL",
+        "INV-AVAILABLE"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-PULSE-GST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-ORDERS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "ORD-ORDER-COUNT",
+        "ORD-ORDER-VALUE",
+        "ORD-PENDING-FULFIL"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricDependencies": [
+        "INV-ONHAND-OWNED",
+        "INV-AVAILABLE",
+        "INV-PENDING-HANDOVER"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-QA-HUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-CM-HUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "CM-TRANSFER-COMMIT",
+        "CM-TRANSFER-PROG"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-WIM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MFG-PROD-COMPLETION",
+        "MFG-MAT-SHORT",
+        "MFG-DELAYED-BATCHES"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-RTL-PULSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "RTL-DAILY-SALES",
+        "RTL-TXN-COUNT",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-RTL-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-RTL-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-RTL-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-PULSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-BUDGET-UTIL",
+        "MKT-TARGET-PROGRESS",
+        "MKT-DELAYED-ACT"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-OBJ-PROGRESS",
+        "MKT-PLANNED-ACT",
+        "MKT-COMPLETE-ACT"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-STATE-LOADING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-STATE-EMPTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-STATE-ERROR",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-STATE-RESTRICTED",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-STATE-OFFLINE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-AN-M01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-AN-M04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-AN-M02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-AN-M03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-DEALER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "ORD-ORDER-VALUE",
+        "INV-AVAILABLE"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MOM-WH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "ORD-ORDER-VALUE",
+        "INV-AVAILABLE"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE-1",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE-2",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE-3",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE-4",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE-5",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-LIFE-6",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-1",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-2",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-3",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-4",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-5",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-6",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-7",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-8",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-9",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-10",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-11",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-MEM-12",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-CM-HIST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-TD-CM-STOCK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "CM-TRANSFER-PROG",
+        "INV-IN-TRANSIT"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-ATTN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-QUAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MFG-QC-HOLD",
+        "MFG-QC-REJECT",
+        "MFG-REWORK"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-ORD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "ORD-ORDER-COUNT",
+        "ORD-OVERDUE-FULFIL"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MFG-MAT-AVAIL",
+        "MFG-MAT-SHORT",
+        "MFG-MAT-CONSUMED"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "FIN-COLLECTIONS"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MFG-BATCH-COST",
+        "MFG-COST-COMPLETE",
+        "FIN-COGS"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-COLLECT",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricDependencies": [
+        "FIN-COLLECTIONS",
+        "FIN-OUTSTANDING-AR"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-PAY",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricDependencies": [
+        "FIN-PAYMENTS",
+        "FIN-OUTSTANDING-AP"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-STOCK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "INV-ONHAND-OWNED",
+        "MFG-FG-AVAIL"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-RHYTHM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-PULSE-GST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-OUTPUT-TAX",
+        "FIN-INPUT-TAX",
+        "FIN-TAX-INCOMPLETE"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MOM-PLANS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MOM-CO",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MOM-PO",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MOM-PEOPLE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MFG-MOM-MONEY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-RTL-CM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-P01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-P02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-P03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-P04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-P05",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-M01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-M02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-M03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-M04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-L01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-L02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-L03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-L04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES",
+        "SHARED-ATTN-OPEN"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-ME01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-ME02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-ME03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-MKT-AN-ME04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "MKT-TARGET-PROGRESS",
+        "MKT-SPEND"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-SETTINGS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-DRAFTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-EXPORT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-APPROVAL-SHEET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-SHARED-SOURCE-DRILL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "FIN-NET-SALES"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-P11A-D04-PENDING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "INV-PENDING-HANDOVER",
+        "RTL-PENDING-HANDOVER"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "widget",
+      "artifactId": "W-REQ-P11A-D15-METRICS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricDependencies": [
+        "ORD-LEGACY-RECOVERY",
+        "ORD-PARTIAL-CONV"
+      ],
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-ATTR-LINK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-ATTR-LINK",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-COMPANY-SUMMARY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-COMPANY-SUMMARY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-SHARED-PARTIES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-SHARED-PARTIES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-SHARED-PRODUCTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-SHARED-PRODUCTS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-SUPPLY-MFG-RTL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-SUPPLY-MFG-RTL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-SUPPLY-MFG-TD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-SUPPLY-MFG-TD",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-TRANSFER-COMMIT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-TRANSFER-COMMIT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-CM-TRANSFER-PROG",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "CM-TRANSFER-PROG",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-ADVANCES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-ADVANCES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-BUDGET-UTIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-BUDGET-UTIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-CASH-IN",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-CASH-IN",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-CASH-OUT",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-CASH-OUT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-CLIENT-COLLECT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-CLIENT-COLLECT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-CLIENT-DUE",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-CLIENT-DUE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-CLIENT-INVOICE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-CLIENT-INVOICE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-COGS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-COGS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-COLLECTIONS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-COLLECTIONS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-DIRECT-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-DIRECT-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-DISCOUNTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-DISCOUNTS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-GROSS-MARGIN",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricId": "FIN-GROSS-MARGIN",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-GROSS-PROFIT",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricId": "FIN-GROSS-PROFIT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-GROSS-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-GROSS-SALES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-INPUT-TAX",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-INPUT-TAX",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-NET-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-NET-SALES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OPERATING-CONTRIB",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricId": "FIN-OPERATING-CONTRIB",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OPERATING-EXPENSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-OPERATING-EXPENSE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OUTPUT-TAX",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-OUTPUT-TAX",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OUTSTANDING-AP",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-OUTSTANDING-AP",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OUTSTANDING-AR",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-OUTSTANDING-AR",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OVERDUE-AP",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-OVERDUE-AP",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OVERDUE-AR",
+      "authorizationClass": "AUTHZ-SENSITIVE-BAL-4H",
+      "metricId": "FIN-OVERDUE-AR",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-OVERHEAD-ALLOC",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-PAYMENTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-PAYMENTS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-PURCHASE-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-PURCHASE-RETURNS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-PURCHASES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-PURCHASES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-SALES-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-SALES-RETURNS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-TARGET-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-TARGET-PROGRESS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-TAX-INCOMPLETE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-FIN-UNALLOC-PAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "FIN-UNALLOC-PAY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-ADJUST-SUM",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-ADJUST-SUM",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-AGEING-DAYS",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-AGEING-DAYS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-AVAILABLE",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-AVAILABLE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-CUSTODY-3P",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-CUSTODY-3P",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-CUSTODY-CUSTOMER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-CUSTODY-CUSTOMER",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-CUSTODY-SUPPLIER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-CUSTODY-SUPPLIER",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-IN-TRANSIT",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-IN-TRANSIT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-KNOWN-COST",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-KNOWN-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-LOW-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-LOW-STOCK",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-MOVEMENT-SUM",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-MOVEMENT-SUM",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-ONHAND-OWNED",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-ONHAND-OWNED",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-OUT-OF-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-OUT-OF-STOCK",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-PENDING-DISPATCH",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-PENDING-DISPATCH",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-PENDING-HANDOVER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-PENDING-HANDOVER",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-PENDING-RECEIPT",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-PENDING-RECEIPT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-RESERVED",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-RESERVED",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-TURNOVER",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-TURNOVER",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-UNKNOWN-COST",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-UNKNOWN-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-INV-VALUATION",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "metricId": "INV-VALUATION",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-ACTIVE-BATCHES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-ACTIVE-BATCHES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-ACTUAL-OUTPUT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-ACTUAL-OUTPUT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-BATCH-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-BATCH-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-BYPRODUCT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-BYPRODUCT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-CO-OWNED-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-CO-OWNED-MAT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-COMPLETE-BATCHES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-COMPLETE-BATCHES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-COST-COMPLETE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-COST-COMPLETE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-CUST-OWNED-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-CUST-OWNED-MAT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-DELAYED-BATCHES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-DELAYED-BATCHES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-DIRECT-MAT-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-DIRECT-MAT-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-DIRECT-PROD-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-DIRECT-PROD-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-FG-AVAIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-FG-AVAIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-GROSS-CONTRIB",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricId": "MFG-GROSS-CONTRIB",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-JW-COMMIT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-JW-COMMIT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-JW-DELAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-JW-DELAY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-JW-DISPATCH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-JW-DISPATCH",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-JW-RECEIPT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-JW-RECEIPT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-MAT-AVAIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-MAT-AVAIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-MAT-CONSUMED",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-MAT-CONSUMED",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-MAT-REQ",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-MAT-REQ",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-MAT-SHORT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-MAT-SHORT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-OVERHEAD-ALLOC",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-PACK-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-PACK-PROGRESS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-PLANNED-OUTPUT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-PLANNED-OUTPUT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-PROD-COMPLETION",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-PROD-COMPLETION",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-PROD-TARGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-PROD-TARGET",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-QC-HOLD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-QC-HOLD",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-QC-PASS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-QC-PASS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-QC-REJECT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-QC-REJECT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-REWORK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-REWORK",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-SCRAP-RECOVER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-SCRAP-RECOVER",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-UNIT-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-UNIT-COST",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MFG-YIELD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MFG-YIELD",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-ATTR-REV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-ATTR-REV",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-BUDGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-BUDGET",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-BUDGET-UTIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-BUDGET-UTIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CALENDAR-PROG",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CALENDAR-PROG",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CLICKS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CLICKS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-COMPLETE-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-COMPLETE-ACT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CONTRIB",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricId": "MKT-CONTRIB",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CONVERSIONS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CONVERSIONS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CPCONV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CPCONV",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CPL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CPL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CPR",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CPR",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CREATIVE-APPROVAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CREATIVE-APPROVAL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-CREATIVE-SUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-CREATIVE-SUB",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-DELAYED-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-DELAYED-ACT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-IMPRESSIONS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-IMPRESSIONS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-LEADS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-LEADS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-OBJ-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-OBJ-PROGRESS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-PLANNED-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-PLANNED-ACT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-REACH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-REACH",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-ROAS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-ROAS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-SPEND",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-SPEND",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-MKT-TARGET-PROGRESS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "MKT-TARGET-PROGRESS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-CANCELLED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-CANCELLED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-COMPLETION",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-COMPLETION",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-CONFIRMED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-CONFIRMED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-DELIVERED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-DELIVERED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-DISPATCHED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-DISPATCHED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-INVOICED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-INVOICED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-INVOICED-VAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-INVOICED-VAL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-LEGACY-RECOVERY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-LEGACY-RECOVERY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-ORDER-COUNT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-ORDER-COUNT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-ORDER-VALUE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-ORDER-VALUE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-OVERDUE-FULFIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-OVERDUE-FULFIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-PARTIAL-CONV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-PARTIAL-CONV",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-PENDING-FULFIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-PENDING-FULFIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-QUOTE-CONV-ELIG",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-QUOTE-CONV-ELIG",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-QUOTE-COUNT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-QUOTE-COUNT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-QUOTE-VALUE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-QUOTE-VALUE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-RECEIVED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-RECEIVED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-ORD-RETURNED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "ORD-RETURNED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-ATV",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-ATV",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-CUST-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-CUST-RETURNS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-CUSTOMER-DUES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-CUSTOMER-DUES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-DAILY-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-DAILY-SALES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-EXPENSES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-EXPENSES",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-GROSS-PROFIT",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "metricId": "RTL-GROSS-PROFIT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-PENDING-HANDOVER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-PENDING-HANDOVER",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-REPLENISH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-REPLENISH",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-RESERVED-QTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-RESERVED-QTY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-SALES-CATEGORY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-SALES-CATEGORY",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-SALES-PAYMETHOD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-SALES-PAYMETHOD",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-SALES-PRODUCT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-SALES-PRODUCT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-SALES-SUBCAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-SALES-SUBCAT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-STOCK-AVAIL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-STOCK-AVAIL",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-SUP-RETURNS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-SUP-RETURNS",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-RTL-TXN-COUNT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "RTL-TXN-COUNT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-ACTIVITY-RECENT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-ACTIVITY-RECENT",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-APPROVAL-PENDING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-APPROVAL-PENDING",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-ATTN-OPEN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-ATTN-OPEN",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-FX-MISSING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-FX-MISSING",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-FX-UNSUPPORTED",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-PERIOD-COMPARE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-PERIOD-COMPARE",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-METRIC-SHARED-TARGET-REMAIN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": "SHARED-TARGET-REMAIN",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-PULSE-FINANCE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-PULSE-ATTN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-PULSE-PAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-PULSE-TARGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-PULSE-DIST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-PULSE-GST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-ORDERS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-STOCK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-CM-HUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-WIM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-RTL-PULSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-PULSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-AN-M01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-AN-M04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-AN-M02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-AN-M03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-DEALER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-MOM-WH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-TD-CM-STOCK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-ATTN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-QUAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-ORD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-COST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-COLLECT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-PAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-STOCK",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-RHYTHM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-PULSE-GST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-MOM-PLANS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-MOM-CO",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-MOM-PO",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-MOM-PEOPLE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MFG-MOM-MONEY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-P01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-P02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-P03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-P04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-P05",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-M01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-M02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-M03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-M04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-L01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-L02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-L03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-L04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-ME01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-ME02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-ME03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-MKT-AN-ME04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-SHARED-SOURCE-DRILL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-P11A-D04-PENDING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "kind": "drilldown",
+      "artifactId": "DRILL-W-REQ-P11A-D15-METRICS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "metricId": null,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "jobs": [
+    {
+      "jobType": "OUTBOX_DISPATCH",
+      "producer": "outbox-dispatcher",
+      "trigger": "outbox_row_eligible",
+      "dedupeKey": "outboxEventId",
+      "queue": "momentra-outbox"
+    },
+    {
+      "jobType": "PROJECTION_APPLY",
+      "producer": "projection-worker",
+      "trigger": "biz.v1.*",
+      "dedupeKey": "domainEventId+projectionName",
+      "queue": "momentra-outbox"
+    },
+    {
+      "jobType": "ANALYTICS_RECALC",
+      "producer": "analytics-worker",
+      "trigger": "finance|inventory|mfg|marketing|orders",
+      "dedupeKey": "companyId+momentId+period+metricSet+eventId"
+    },
+    {
+      "jobType": "ATTENTION_EVAL",
+      "producer": "notification-worker|scheduler",
+      "trigger": "events+schedule",
+      "dedupeKey": "signalType+sourceId+scope"
+    },
+    {
+      "jobType": "NOTIFICATION_SEND",
+      "producer": "notification-worker",
+      "trigger": "attention|approval",
+      "dedupeKey": "notificationDecisionId",
+      "note": "failure must not rollback command"
+    },
+    {
+      "jobType": "MEMORY_SUMMARY",
+      "producer": "memory-worker",
+      "trigger": "activity|activation",
+      "dedupeKey": "momentId+watermark"
+    },
+    {
+      "jobType": "STORY_GENERATE",
+      "producer": "memory-worker",
+      "trigger": "GenerateStory",
+      "dedupeKey": "jobId",
+      "cancelable": true
+    },
+    {
+      "jobType": "STORY_EXPORT",
+      "producer": "memory-worker",
+      "trigger": "RequestStoryExport",
+      "dedupeKey": "exportId"
+    },
+    {
+      "jobType": "AI_INSIGHT",
+      "producer": "analytics-worker|memory-worker",
+      "trigger": "insight_request",
+      "dedupeKey": "requestId",
+      "external": "fastapi-ai"
+    },
+    {
+      "jobType": "MEDIA_SCAN",
+      "producer": "media-pipeline",
+      "trigger": "upload_complete",
+      "dedupeKey": "mediaId",
+      "optional": true
+    },
+    {
+      "jobType": "SCHED_DUE_DATES",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_LOW_STOCK",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_PENDING_HANDOVER",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": "remind only \u2014 never auto-release paid-sale reservations",
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_TRANSFER_DELAY",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_PRODUCTION",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_CAMPAIGN",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_APPROVAL_REMINDER",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_PROJECTION_RECONCILE",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_DRAFT_EXPIRE",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_JOB_CLEANUP",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    }
+  ]
+}

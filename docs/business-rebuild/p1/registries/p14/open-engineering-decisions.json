@@ -1,0 +1,67 @@
+{
+  "decisions": [
+    {
+      "id": "ENG-P14-01",
+      "topic": "Allocation residual rounding",
+      "classification": "ENGINEERING",
+      "question": "Last-line vs largest-remainder for ENG-P13-02 residual pennies?",
+      "options": [
+        "A: Last eligible line (recommended)",
+        "B: Largest-remainder"
+      ],
+      "recommendation": "A \u2014 lock in implementation tests",
+      "productApprovalRequired": false,
+      "source": "P1.3A"
+    },
+    {
+      "id": "ENG-P14-02",
+      "topic": "UNKNOWN_COST release UX",
+      "classification": "ENGINEERING_UX",
+      "question": "Hard acknowledge vs warning-only on UNKNOWN_COST release?",
+      "options": [
+        "A: Warning in response; release allowed (recommended)",
+        "B: Explicit acknowledge flag"
+      ],
+      "recommendation": "A \u2014 COGS/profit suppressed",
+      "productApprovalRequired": false,
+      "source": "P1.3A"
+    },
+    {
+      "id": "REL-STAT-01",
+      "topic": "India GST statutory release gate",
+      "classification": "STATUTORY_RELEASE_GATE",
+      "question": "Statutory reviewer checklist before production GST claims?",
+      "options": [
+        "Keep operational snapshots only until review"
+      ],
+      "recommendation": "Block production tax claims until signed checklist",
+      "productApprovalRequired": false,
+      "blocksProductionTaxClaims": true,
+      "source": "ENG-P13-04"
+    },
+    {
+      "id": "ENG-P14-03",
+      "topic": "OpenAPI merge strategy",
+      "classification": "ENGINEERING",
+      "question": "Merge /v1/biz into momentra-v1.yaml at implementation?",
+      "options": [
+        "A: Merge with biz tags (recommended at impl)",
+        "B: Sidecar indefinitely"
+      ],
+      "recommendation": "A at implementation; P1.4 draft stays outside runtime",
+      "productApprovalRequired": false
+    },
+    {
+      "id": "ENG-P14-04",
+      "topic": "Optional biz-* queues",
+      "classification": "ENGINEERING",
+      "question": "Shared momentra-outbox first vs provision optional queues day one?",
+      "options": [
+        "A: Shared first (recommended)",
+        "B: Provision optional queues immediately"
+      ],
+      "recommendation": "A",
+      "productApprovalRequired": false
+    }
+  ]
+}

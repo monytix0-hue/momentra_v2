@@ -1,0 +1,611 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "entryCount": 99,
+  "source": "registries/p14/query-registry.json",
+  "entries": [
+    {
+      "queryId": "Q-REQ-TD-PULSE-FINANCE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ATTN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-PAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-TARGET",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-DIST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-GST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-ORDERS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-QA-HUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HUB",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-WIM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-RTL-PULSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-RTL-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-RTL-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-RTL-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-PULSE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-MOM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-LIFE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-MEM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-LOADING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-EMPTY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-ERROR",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-RESTRICTED",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-OFFLINE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-DEALER",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-WH",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-1",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-2",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-3",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-4",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-5",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-6",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-1",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-2",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-3",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-4",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-5",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-6",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-7",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-8",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-9",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-10",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-11",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-12",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HIST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ATTN",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-QUAL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ORD",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-MAT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-SALES",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COST",
+      "authorizationClass": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COLLECT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-PAY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-STOCK",
+      "authorizationClass": "AUTHZ-PRODUCT-STOCK-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-RHYTHM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ACT",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-GST",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PLANS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-CO",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PO",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PEOPLE",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-MONEY",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-RTL-CM",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P05",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME01",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME02",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME03",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME04",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SETTINGS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-DRAFTS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-EXPORT",
+      "authorizationClass": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-APPROVAL-SHEET",
+      "authorizationClass": "AUTHZ-APPROVAL-ONLINE",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SOURCE-DRILL",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-P11A-D04-PENDING",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "queryId": "Q-REQ-P11A-D15-METRICS",
+      "authorizationClass": "AUTHZ-OPS-24H",
+      "classification": "read_only",
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    }
+  ]
+}

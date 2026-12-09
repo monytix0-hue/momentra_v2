@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "missingArtifacts": [
+    {
+      "artifactId": "ARCH-DIAGRAMS",
+      "expectedIdentity": "Architecture diagrams (shared visual assets for Business rebuild)",
+      "expectedFilename": "NOT enumerated \u2014 baseline manifest lists Architecture diagrams as NOT_SUPPLIED without filename",
+      "expectedOwner": "Product/design (architecture visuals)",
+      "dependentRequirements": [
+        "Cross-cutting understanding; not a single REQ ID"
+      ],
+      "backendVerifiableWithout": true,
+      "uiImplementationDepends": false,
+      "derivedDiagramPossible": true,
+      "derivedNote": "Traceability graph + registries can generate structural diagrams; these are not approved product visuals.",
+      "originalApprovedVisualsRequired": false
+    },
+    {
+      "artifactId": "EMPTY-STATES-HTML",
+      "expectedIdentity": "Shared Empty states HTML V1",
+      "expectedFilename": "Not supplied in baseline-2026-12-09 (manifest row: Shared | Empty states HTML | V1)",
+      "expectedOwner": "Product/design",
+      "dependentRequirements": [
+        "REQ-SHARED-STATE-EMPTY"
+      ],
+      "backendVerifiableWithout": true,
+      "uiImplementationDepends": true,
+      "derivedDiagramPossible": false,
+      "originalApprovedVisualsRequired": true,
+      "note": "Do not fabricate empty-state UI from scratch as approved design."
+    }
+  ]
+}

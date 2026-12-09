@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "policyId": "MONETARY-ALLOC-LARGEST-REMAINDER",
+  "engineeringDecisionIds": [
+    "ENG-P14-01",
+    "ENG-P15-01"
+  ],
+  "algorithm": {
+    "name": "largest_remainder",
+    "currencySafe": true,
+    "unit": "minor_currency_integer",
+    "rounding": "allocate_in_minor_units_then_format_display",
+    "tieBreak": "stable_ascending_allocation_line_id",
+    "reversal": "negate_persisted_minor_unit_amounts",
+    "conservation": "sum_allocated_minor_units_equals_total_minor_units"
+  },
+  "steps": [
+    "Convert total and weights to integer minor units (INR: paise).",
+    "Compute exact shares; floor each line to integer minor units.",
+    "Distribute remaining minor units one at a time to lines with largest fractional remainder.",
+    "On remainder tie, prefer lexicographically smallest stable lineId.",
+    "Persist and reverse using signed minor-unit integers; display with scale 2."
+  ],
+  "examples": [
+    {
+      "label": "INR 100.00 equal three-way split",
+      "totalMinor": 10000,
+      "weights": [
+        {
+          "lineId": "A",
+          "weight": 1
+        },
+        {
+          "lineId": "B",
+          "weight": 1
+        },
+        {
+          "lineId": "C",
+          "weight": 1
+        }
+      ],
+      "allocatedDisplay": {
+        "A": "33.34",
+        "B": "33.33",
+        "C": "33.33"
+      },
+      "allocatedMinor": {
+        "A": 3334,
+        "B": 3333,
+        "C": 3333
+      }
+    }
+  ],
+  "commands": [
+    "AllocateProductionCost"
+  ],
+  "supersedes": "last_eligible_line_residual (ENG-P14-01 interim)"
+}

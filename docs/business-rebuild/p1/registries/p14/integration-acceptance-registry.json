@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contracts": [
+    {
+      "id": "INT-ATC-001",
+      "title": "Unauthorized company access",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-002",
+      "title": "Cross-company source reference",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-003",
+      "title": "Forbidden Retail order command",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-004",
+      "title": "Forbidden Own Campaign invoice",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-005",
+      "title": "Duplicate command retry",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-006",
+      "title": "Same idempotency key with different payload",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-007",
+      "title": "Network timeout after successful commit",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-008",
+      "title": "Transaction rollback without outbox publication",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-009",
+      "title": "Dispatcher crash after queue publication",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-010",
+      "title": "Duplicate event delivery",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-011",
+      "title": "Out-of-order aggregate events",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-012",
+      "title": "Unsupported event schema version",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-013",
+      "title": "Projection worker retry",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-014",
+      "title": "Projection rebuild",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-015",
+      "title": "Projection watermark handling",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-016",
+      "title": "Stale client source version",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-017",
+      "title": "Financial permission masking",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-018",
+      "title": "Access revocation and cache invalidation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-019",
+      "title": "Notification failure without command rollback",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-020",
+      "title": "AI unavailability without operational failure",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-021",
+      "title": "Story generation retry",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-022",
+      "title": "Unauthorized story export",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-023",
+      "title": "Expired media upload authorization",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-024",
+      "title": "Duplicate creative upload completion",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-025",
+      "title": "Legacy Business event quarantine",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-026",
+      "title": "Personal and Group event coexistence",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-027",
+      "title": "Unsupported FX settlement error",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-028",
+      "title": "Unsupported transfer tax treatment error",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-029",
+      "title": "Retail deferred handover refresh behavior",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-ATC-030",
+      "title": "Batch widget response with incomplete data",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-COV-ROUTES",
+      "title": "Every P1.4 route has auth + error contract",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-COV-EVENTS",
+      "title": "Every write command maps to >=1 domain event",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-COV-WORKERS",
+      "title": "Every event family has consumers",
+      "status": "PROPOSED",
+      "executed": false
+    }
+  ],
+  "note": "PROPOSED only"
+}

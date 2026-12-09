@@ -1,0 +1,2931 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "sources": [
+    {
+      "metricId": "FIN-GROSS-SALES",
+      "authoritativeEntities": [
+        "biz.sale_line"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [
+        "sale_posted"
+      ],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-NET-SALES",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-SALES-RETURNS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-DISCOUNTS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-PURCHASES",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-PURCHASE-RETURNS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OPERATING-EXPENSE",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-DIRECT-COST",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-COLLECTIONS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-PAYMENTS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AR",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AP",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OVERDUE-AR",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OVERDUE-AP",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-ADVANCES",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-UNALLOC-PAY",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-CASH-IN",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-CASH-OUT",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-COGS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-GROSS-PROFIT",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-GROSS-MARGIN",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OPERATING-CONTRIB",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-BUDGET-UTIL",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-TARGET-PROGRESS",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-OUTPUT-TAX",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-INPUT-TAX",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-CLIENT-INVOICE",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-CLIENT-COLLECT",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "FIN-CLIENT-DUE",
+      "authoritativeEntities": [
+        "biz.fact.finance"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-ONHAND-OWNED",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "third_party_custody"
+      ]
+    },
+    {
+      "metricId": "INV-AVAILABLE",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-RESERVED",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-IN-TRANSIT",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-CUSTODY-3P",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-CUSTODY-CUSTOMER",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-CUSTODY-SUPPLIER",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-PENDING-RECEIPT",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-PENDING-DISPATCH",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-PENDING-HANDOVER",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-LOW-STOCK",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-OUT-OF-STOCK",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-VALUATION",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "third_party_custody"
+      ]
+    },
+    {
+      "metricId": "INV-KNOWN-COST",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-UNKNOWN-COST",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-MOVEMENT-SUM",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-ADJUST-SUM",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-TURNOVER",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "INV-AGEING-DAYS",
+      "authoritativeEntities": [
+        "biz.fact.inventory"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-QUOTE-COUNT",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-QUOTE-VALUE",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-QUOTE-CONV-ELIG",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-ORDER-COUNT",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-ORDER-VALUE",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-CONFIRMED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-INVOICED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-INVOICED-VAL",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-DISPATCHED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-DELIVERED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-RECEIVED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-PENDING-FULFIL",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-CANCELLED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-RETURNED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-OVERDUE-FULFIL",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-COMPLETION",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-PARTIAL-CONV",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "ORD-LEGACY-RECOVERY",
+      "authoritativeEntities": [
+        "biz.fact.orders"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-PROD-TARGET",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-PLANNED-OUTPUT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-ACTUAL-OUTPUT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-PROD-COMPLETION",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-ACTIVE-BATCHES",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-COMPLETE-BATCHES",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-DELAYED-BATCHES",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-MAT-AVAIL",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-MAT-REQ",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-MAT-CONSUMED",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-MAT-SHORT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-YIELD",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-SCRAP-RECOVER",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-BYPRODUCT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-QC-PASS",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-QC-REJECT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-QC-HOLD",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-REWORK",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-PACK-PROGRESS",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-FG-AVAIL",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-DIRECT-MAT-COST",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-DIRECT-PROD-COST",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-BATCH-COST",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-UNIT-COST",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-COST-COMPLETE",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-GROSS-CONTRIB",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-JW-COMMIT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-JW-DISPATCH",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-JW-RECEIPT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-JW-DELAY",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-CUST-OWNED-MAT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MFG-CO-OWNED-MAT",
+      "authoritativeEntities": [
+        "biz.fact.manufacturing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-DAILY-SALES",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-TXN-COUNT",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-ATV",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-SALES-CATEGORY",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-SALES-SUBCAT",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-SALES-PRODUCT",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-SALES-PAYMETHOD",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-CUSTOMER-DUES",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-PENDING-HANDOVER",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-RESERVED-QTY",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-CUST-RETURNS",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-SUP-RETURNS",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-REPLENISH",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-STOCK-AVAIL",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-EXPENSES",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "RTL-GROSS-PROFIT",
+      "authoritativeEntities": [
+        "biz.fact.retail"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-BUDGET",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-SPEND",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-BUDGET-UTIL",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-OBJ-PROGRESS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-TARGET-PROGRESS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-PLANNED-ACT",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-COMPLETE-ACT",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-DELAYED-ACT",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CREATIVE-SUB",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CREATIVE-APPROVAL",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CALENDAR-PROG",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-IMPRESSIONS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-REACH",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CLICKS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-LEADS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CONVERSIONS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CPR",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CPL",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CPCONV",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-ATTR-REV",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-ROAS",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "MKT-CONTRIB",
+      "authoritativeEntities": [
+        "biz.fact.marketing"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-TRANSFER-COMMIT",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-TRANSFER-PROG",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-SHARED-PRODUCTS",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-SHARED-PARTIES",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-RTL",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-TD",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-ATTR-LINK",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "CM-COMPANY-SUMMARY",
+      "authoritativeEntities": [
+        "biz.fact.connected"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-ATTN-OPEN",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-APPROVAL-PENDING",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-FX-MISSING",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-ACTIVITY-RECENT",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-TARGET-REMAIN",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    },
+    {
+      "metricId": "SHARED-PERIOD-COMPARE",
+      "authoritativeEntities": [
+        "biz.fact.shared"
+      ],
+      "sourceFields": [
+        "amount_txn",
+        "quantity_base",
+        "status",
+        "currency_code",
+        "moment_id"
+      ],
+      "lineage": "committed_event \u2192 projection \u2192 metric",
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ]
+    }
+  ]
+}

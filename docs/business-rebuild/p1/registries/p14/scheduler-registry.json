@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "jobs": [
+    {
+      "jobType": "SCHED_DUE_DATES",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_LOW_STOCK",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_PENDING_HANDOVER",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": "remind only \u2014 never auto-release paid-sale reservations",
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_TRANSFER_DELAY",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_PRODUCTION",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_CAMPAIGN",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_APPROVAL_REMINDER",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_PROJECTION_RECONCILE",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_DRAFT_EXPIRE",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    },
+    {
+      "jobType": "SCHED_JOB_CLEANUP",
+      "producer": "scheduler",
+      "trigger": "cron",
+      "dedupeKey": "companyId+date+jobType",
+      "note": null,
+      "activatedInP14": false
+    }
+  ],
+  "activatedInP14": false
+}

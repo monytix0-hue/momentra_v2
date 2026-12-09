@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "templates": [
+    {
+      "templateId": "JT_SALE_ACCRUAL",
+      "commands": [
+        "RecordSale",
+        "FastSellCheckout"
+      ],
+      "lines": [
+        {
+          "account": "AR",
+          "side": "DEBIT",
+          "amountFrom": "gross_base"
+        },
+        {
+          "account": "REVENUE",
+          "side": "CREDIT",
+          "amountFrom": "net_base",
+          "if": "tax_complete"
+        },
+        {
+          "account": "TAX_PAYABLE",
+          "side": "CREDIT",
+          "amountFrom": "tax_base",
+          "if": "tax_complete"
+        },
+        {
+          "account": "SUSPENSE_TAX_CLASSIFICATION",
+          "side": "CREDIT",
+          "amountFrom": "gross_base",
+          "if": "tax_incomplete",
+          "note": "preserves amount; does not invent taxable revenue"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_PURCHASE_ACCRUAL",
+      "commands": [
+        "RecordPurchase"
+      ],
+      "lines": [
+        {
+          "account": "EXPENSE_OR_INVENTORY",
+          "side": "DEBIT",
+          "amountFrom": "net_base"
+        },
+        {
+          "account": "TAX_RECEIVABLE_OR_SUSPENSE",
+          "side": "DEBIT",
+          "amountFrom": "tax_base",
+          "optional": true
+        },
+        {
+          "account": "AP",
+          "side": "CREDIT",
+          "amountFrom": "gross_base"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_EXPENSE",
+      "commands": [
+        "RecordExpense"
+      ],
+      "lines": [
+        {
+          "account": "EXPENSE",
+          "side": "DEBIT",
+          "amountFrom": "gross_base"
+        },
+        {
+          "account": "AP_OR_CASH",
+          "side": "CREDIT",
+          "amountFrom": "gross_base"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_COLLECTION",
+      "commands": [
+        "CollectMoney",
+        "RecordClientCollection",
+        "FastSellCheckout"
+      ],
+      "lines": [
+        {
+          "account": "CASH_OR_BANK",
+          "side": "DEBIT",
+          "amountFrom": "settlement_amount"
+        },
+        {
+          "account": "AR",
+          "side": "CREDIT",
+          "amountFrom": "allocated_amount"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_PAYMENT",
+      "commands": [
+        "PaySomeone"
+      ],
+      "lines": [
+        {
+          "account": "AP",
+          "side": "DEBIT",
+          "amountFrom": "allocated_amount"
+        },
+        {
+          "account": "CASH_OR_BANK",
+          "side": "CREDIT",
+          "amountFrom": "settlement_amount"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_ADVANCE_IN",
+      "commands": [
+        "RecordCustomerAdvance"
+      ],
+      "lines": [
+        {
+          "account": "CASH_OR_BANK",
+          "side": "DEBIT",
+          "amountFrom": "amount"
+        },
+        {
+          "account": "CUSTOMER_ADVANCE",
+          "side": "CREDIT",
+          "amountFrom": "amount"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_CREDIT_NOTE",
+      "commands": [
+        "RecordCredit"
+      ],
+      "lines": [
+        {
+          "account": "REVENUE_OR_RETURNS",
+          "side": "DEBIT",
+          "amountFrom": "net_base"
+        },
+        {
+          "account": "TAX_PAYABLE",
+          "side": "DEBIT",
+          "amountFrom": "tax_base",
+          "optional": true
+        },
+        {
+          "account": "AR",
+          "side": "CREDIT",
+          "amountFrom": "gross_base"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_COGS_FIFO",
+      "commands": [
+        "CompleteHandover",
+        "DispatchGoods",
+        "FastSellCheckout"
+      ],
+      "lines": [
+        {
+          "account": "COGS",
+          "side": "DEBIT",
+          "amountFrom": "consumed_layer_cost"
+        },
+        {
+          "account": "INVENTORY",
+          "side": "CREDIT",
+          "amountFrom": "consumed_layer_cost"
+        }
+      ],
+      "note": "ENG-P13-01 approved; post only when cost_status=KNOWN; UNKNOWN_COST suppresses COGS",
+      "gatedBy": null,
+      "status": "APPROVED_ACTIVE",
+      "engineeringDecisionId": "ENG-P13-01"
+    },
+    {
+      "templateId": "JT_CLIENT_INVOICE",
+      "commands": [
+        "RecordClientInvoice"
+      ],
+      "lines": [
+        {
+          "account": "AR",
+          "side": "DEBIT",
+          "amountFrom": "gross_base"
+        },
+        {
+          "account": "REVENUE",
+          "side": "CREDIT",
+          "amountFrom": "gross_base"
+        }
+      ],
+      "guards": [
+        "moment_type != OWN_BUSINESS_CAMPAIGN"
+      ]
+    },
+    {
+      "templateId": "JT_PRODUCTION_COST",
+      "commands": [
+        "AllocateEligibleProductionCost"
+      ],
+      "lines": [
+        {
+          "account": "WIP_OR_INVENTORY",
+          "side": "DEBIT",
+          "amountFrom": "allocated_amount_base"
+        },
+        {
+          "account": "EXPENSE_CLEARING",
+          "side": "CREDIT",
+          "amountFrom": "allocated_amount_base"
+        }
+      ],
+      "note": "Does not re-post original expense; uses cost_allocation_template/override; conservation required; uses cost_allocation_template/override; conservation required",
+      "engineeringDecisionId": "ENG-P13-02"
+    },
+    {
+      "templateId": "JT_NONE",
+      "commands": [
+        "CreateQuotation",
+        "CreateCustomerOrder",
+        "CreateSupplierOrder",
+        "CreateProductionPlan",
+        "SaveDraft",
+        "SubmitApprovalRequest",
+        "RecordCampaignResults"
+      ],
+      "lines": [],
+      "note": "No journal \u2014 commitment/observation/draft only"
+    },
+    {
+      "templateId": "JT_FX_DIFFERENCE_BLOCKED",
+      "commands": [
+        "CollectMoney",
+        "PaySomeone",
+        "RecordClientCollection",
+        "AllocateAdvance"
+      ],
+      "lines": [],
+      "status": "REJECT_PATH",
+      "note": "ENG-P13-03: when same-currency settlement produces unreconciled base difference, reject entire posting \u2014 no partial obligation update, no fabricated FX gain/loss",
+      "engineeringDecisionId": "ENG-P13-03",
+      "errorCode": "FX_BASE_DIFFERENCE_UNSUPPORTED"
+    },
+    {
+      "templateId": "JT_COMMISSION_BLOCKED",
+      "commands": [],
+      "lines": [],
+      "status": "REJECT_PATH",
+      "note": "ENG-P13-07: no commission/consignment revenue journal templates",
+      "engineeringDecisionId": "ENG-P13-07",
+      "errorCode": "CONSIGNMENT_SETTLEMENT_UNSUPPORTED"
+    }
+  ],
+  "balancingRule": "sum(debit_base)=sum(credit_base) per journal_entry in same TX; reject unbalanced",
+  "phase": "P1.3A"
+}

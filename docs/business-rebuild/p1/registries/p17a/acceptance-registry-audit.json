@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "sourceAcceptanceContracts": 652,
+  "canonicalAcceptanceContracts": 648,
+  "consolidatedAcceptanceAliases": 652,
+  "meaning": {
+    "sourceAcceptanceContracts": "Count of acceptance rows ingested from P1.2\u2013P1.6A registries (652).",
+    "canonicalAcceptanceContracts": "Deduped unified scenarios by normalized title (648).",
+    "consolidatedAcceptanceAliases": "1:1 alias rows mapping every source ID \u2192 unified ID (652), including primary source_of links \u2014 NOT only duplicate merges.",
+    "genuineDuplicateConsolidations": 4
+  },
+  "fourDuplicateConsolidations": [
+    {
+      "unifiedAcceptanceId": "UNI-ATC-0133",
+      "title": "Retail deferred handover reservation",
+      "sourcePhases": [
+        "P1.2",
+        "P1.5"
+      ],
+      "aliases": [
+        {
+          "aliasId": "AT-P12-03",
+          "unifiedAcceptanceId": "UNI-ATC-0133",
+          "sourcePhase": "P1.2",
+          "sourceRegistry": "acceptance-test-registry.json",
+          "relationship": "source_of"
+        },
+        {
+          "aliasId": "INT-P15-ATC-018",
+          "unifiedAcceptanceId": "UNI-ATC-0133",
+          "sourcePhase": "P1.5",
+          "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+          "relationship": "duplicate_scenario"
+        }
+      ]
+    },
+    {
+      "unifiedAcceptanceId": "UNI-ATC-0415",
+      "title": "Production backlog HOLD remains active",
+      "sourcePhases": [
+        "P1.5A",
+        "P1.6A"
+      ],
+      "aliases": [
+        {
+          "aliasId": "ENG-P15A-ATC-050",
+          "unifiedAcceptanceId": "UNI-ATC-0415",
+          "sourcePhase": "P1.5A",
+          "sourceRegistry": "p15a/decision-acceptance-map.json",
+          "relationship": "source_of"
+        },
+        {
+          "aliasId": "SEC-P16A-ATC-061",
+          "unifiedAcceptanceId": "UNI-ATC-0415",
+          "sourcePhase": "P1.6A",
+          "sourceRegistry": "p16a/security-acceptance-map.json",
+          "relationship": "duplicate_scenario"
+        }
+      ]
+    },
+    {
+      "unifiedAcceptanceId": "UNI-ATC-0417",
+      "title": "Cross-company source reference",
+      "sourcePhases": [
+        "P1.4",
+        "P1.6"
+      ],
+      "aliases": [
+        {
+          "aliasId": "INT-ATC-002",
+          "unifiedAcceptanceId": "UNI-ATC-0417",
+          "sourcePhase": "P1.4",
+          "sourceRegistry": "p14/integration-acceptance-registry.json",
+          "relationship": "source_of"
+        },
+        {
+          "aliasId": "SEC-P16-ATC-006",
+          "unifiedAcceptanceId": "UNI-ATC-0417",
+          "sourcePhase": "P1.6",
+          "sourceRegistry": "p16/security-acceptance-registry.json",
+          "relationship": "duplicate_scenario"
+        }
+      ]
+    },
+    {
+      "unifiedAcceptanceId": "UNI-ATC-0440",
+      "title": "Legacy Business event quarantine",
+      "sourcePhases": [
+        "P1.4",
+        "P1.6"
+      ],
+      "aliases": [
+        {
+          "aliasId": "INT-ATC-025",
+          "unifiedAcceptanceId": "UNI-ATC-0440",
+          "sourcePhase": "P1.4",
+          "sourceRegistry": "p14/integration-acceptance-registry.json",
+          "relationship": "source_of"
+        },
+        {
+          "aliasId": "SEC-P16-ATC-050",
+          "unifiedAcceptanceId": "UNI-ATC-0440",
+          "sourcePhase": "P1.6",
+          "sourceRegistry": "p16/security-acceptance-registry.json",
+          "relationship": "duplicate_scenario"
+        }
+      ]
+    }
+  ],
+  "zeroGapsVsIncompleteRequirements": {
+    "explanation": "Design acceptance coverage gaps=0 means every ingested ATC ID is present in the unified alias map. It does NOT mean every requirement has linked acceptance or is COVERED. 20 CONTRACT_GAP + 5 PARTIAL requirements lack requirement\u2192contract linkage; their underlying capabilities/ATCs often exist independently."
+  },
+  "runtimeExecution": "NOT_EXECUTED",
+  "mandatoryP16StillTraceable": true
+}

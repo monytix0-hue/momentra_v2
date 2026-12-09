@@ -1,0 +1,6411 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "metrics": [
+    {
+      "metricId": "FIN-GROSS-SALES",
+      "name": "Gross sales",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Committed sale invoice gross before returns/discounts",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [
+        "sale_posted"
+      ],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [
+        "biz.sale_line"
+      ],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-NET-SALES",
+      "name": "Net sales",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Gross sales minus recorded returns and discounts",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-SALES-RETURNS",
+      "name": "Recorded sales returns",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Recorded sales returns",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-DISCOUNTS",
+      "name": "Discounts",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Discounts",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-PURCHASES",
+      "name": "Purchases",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Committed purchase obligation; not payment",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-PURCHASE-RETURNS",
+      "name": "Purchase returns",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Purchase returns",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OPERATING-EXPENSE",
+      "name": "Operating expenses",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Operating expenses",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-DIRECT-COST",
+      "name": "Direct costs",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Direct costs",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-05"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "mfg"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "name": "Allocated overhead",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Allocated overhead",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "mfg"
+      ],
+      "completenessKeys": [
+        "incomplete_production_allocation"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-COLLECTIONS",
+      "name": "Collections",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Cash/collected against AR; not revenue",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash",
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-PAYMENTS",
+      "name": "Payments",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Cash paid against AP; not purchase recognition",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash",
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AR",
+      "name": "Outstanding receivables",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Outstanding receivables",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AP",
+      "name": "Outstanding payables",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Outstanding payables",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OVERDUE-AR",
+      "name": "Overdue receivables",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Overdue receivables",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OVERDUE-AP",
+      "name": "Overdue payables",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Overdue payables",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-ADVANCES",
+      "name": "Advances",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Advances",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-UNALLOC-PAY",
+      "name": "Unallocated payments",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Unallocated payments",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-CASH-IN",
+      "name": "Recorded cash inflows",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Recorded cash inflows",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-CASH-OUT",
+      "name": "Recorded cash outflows",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Recorded cash outflows",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-COGS",
+      "name": "Cost of goods sold",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Cost of goods sold",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-05"
+      ],
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [
+        "unknown_acquisition_cost"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-GROSS-PROFIT",
+      "name": "Gross profit",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Net sales minus complete COGS only",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "unknown_acquisition_cost",
+        "incomplete_cogs"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-GROSS-MARGIN",
+      "name": "Gross margin",
+      "category": "finance",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Gross margin",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "unknown_acquisition_cost",
+        "incomplete_cogs"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OPERATING-CONTRIB",
+      "name": "Operating contribution",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Operating view; not statutory net profit",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-BUDGET-UTIL",
+      "name": "Budget utilization",
+      "category": "finance",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Budget utilization",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "planning"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-TARGET-PROGRESS",
+      "name": "Financial target progress",
+      "category": "finance",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Financial target progress",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "planning"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-OUTPUT-TAX",
+      "name": "Recorded output tax",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Recorded output tax",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-INPUT-TAX",
+      "name": "Recorded input tax",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Recorded input tax",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "name": "Incomplete tax coverage",
+      "category": "finance",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Incomplete tax coverage",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.finance"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "missing_tax_classification"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-CLIENT-INVOICE",
+      "name": "Client invoice value",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "businessDefinition": "Client invoice value",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-CLIENT-COLLECT",
+      "name": "Client collections",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "businessDefinition": "Client collections",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.cash"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "FIN-CLIENT-DUE",
+      "name": "Outstanding client dues",
+      "category": "finance",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "businessDefinition": "Outstanding client dues",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "finance_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.ar_ap"
+      ],
+      "eventInvalidationFamilies": [
+        "finance"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-ONHAND-OWNED",
+      "name": "Owned on-hand stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Company-owned quantity on hand",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "third_party_custody"
+      ],
+      "projectionDependencies": [
+        "biz.inventory_availability"
+      ],
+      "eventInvalidationFamilies": [
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-AVAILABLE",
+      "name": "Available stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Available stock",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.inventory_availability"
+      ],
+      "eventInvalidationFamilies": [
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-RESERVED",
+      "name": "Reserved stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Reserved stock",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-04"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.inventory_availability"
+      ],
+      "eventInvalidationFamilies": [
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-IN-TRANSIT",
+      "name": "In-transit stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "In-transit stock",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.inventory_availability",
+        "biz.transfer_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "inventory",
+        "transfer"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-CUSTODY-3P",
+      "name": "Third-party custody stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Custody only; excluded from owned valuation",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-02"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.inventory_availability"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-CUSTODY-CUSTOMER",
+      "name": "Customer-owned stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Customer-owned stock",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-02"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-CUSTODY-SUPPLIER",
+      "name": "Supplier-owned stock",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Supplier-owned stock",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-02"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-PENDING-RECEIPT",
+      "name": "Pending receipt",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Pending receipt",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-PENDING-DISPATCH",
+      "name": "Pending dispatch",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Pending dispatch",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-PENDING-HANDOVER",
+      "name": "Pending handover",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Pending handover",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-04"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.pending_handover"
+      ],
+      "eventInvalidationFamilies": [
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-LOW-STOCK",
+      "name": "Low-stock products",
+      "category": "inventory",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Low-stock products",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.inventory_availability"
+      ],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-OUT-OF-STOCK",
+      "name": "Out-of-stock products",
+      "category": "inventory",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Out-of-stock products",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-VALUATION",
+      "name": "Inventory valuation",
+      "category": "inventory",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Inventory valuation",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "third_party_custody"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "unknown_acquisition_cost"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-KNOWN-COST",
+      "name": "Known-cost inventory value",
+      "category": "inventory",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Known-cost inventory value",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-UNKNOWN-COST",
+      "name": "Unknown-cost inventory",
+      "category": "inventory",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Explicit unknown; never coerced to zero",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [
+        "ENG-P15-02"
+      ],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "unknown_acquisition_cost"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-MOVEMENT-SUM",
+      "name": "Stock movement summary",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Stock movement summary",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-ADJUST-SUM",
+      "name": "Stock adjustment summary",
+      "category": "inventory",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Stock adjustment summary",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-TURNOVER",
+      "name": "Stock turnover",
+      "category": "inventory",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Stock turnover",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "INV-AGEING-DAYS",
+      "name": "Inventory ageing",
+      "category": "inventory",
+      "valueType": "integer",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Inventory ageing",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-QUOTE-COUNT",
+      "name": "Quotation count",
+      "category": "orders",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Quotation count",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-QUOTE-VALUE",
+      "name": "Quotation value",
+      "category": "orders",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Quotation value",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-QUOTE-CONV-ELIG",
+      "name": "Eligible quotation conversion",
+      "category": "orders",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Eligible quotation conversion",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-ORDER-COUNT",
+      "name": "Order count",
+      "category": "orders",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Order count",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-ORDER-VALUE",
+      "name": "Order value",
+      "category": "orders",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Order value",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-CONFIRMED-QTY",
+      "name": "Confirmed order quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Confirmed order quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-INVOICED-QTY",
+      "name": "Invoiced quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Invoiced quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-INVOICED-VAL",
+      "name": "Invoiced value",
+      "category": "orders",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Invoiced value",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-DISPATCHED-QTY",
+      "name": "Dispatched quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Dispatched quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-DELIVERED-QTY",
+      "name": "Delivered quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Delivered quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-RECEIVED-QTY",
+      "name": "Received quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Received quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-PENDING-FULFIL",
+      "name": "Pending fulfilment",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Pending fulfilment",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-CANCELLED-QTY",
+      "name": "Cancelled quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Cancelled quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-RETURNED-QTY",
+      "name": "Returned quantity",
+      "category": "orders",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Returned quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-OVERDUE-FULFIL",
+      "name": "Overdue fulfilment",
+      "category": "orders",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Overdue fulfilment",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-COMPLETION",
+      "name": "Order completion",
+      "category": "orders",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Order completion",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-PARTIAL-CONV",
+      "name": "Partial quotation conversion",
+      "category": "orders",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Partial quotation conversion",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "ORD-LEGACY-RECOVERY",
+      "name": "Legacy source-linked recovery",
+      "category": "orders",
+      "valueType": "count",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Legacy source-linked recovery",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-03"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.order_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "orders"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-PROD-TARGET",
+      "name": "Production target",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Production target",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-PLANNED-OUTPUT",
+      "name": "Planned output",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Planned output",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-ACTUAL-OUTPUT",
+      "name": "Actual output",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Actual output",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-PROD-COMPLETION",
+      "name": "Production completion",
+      "category": "manufacturing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Production completion",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-ACTIVE-BATCHES",
+      "name": "Active batches",
+      "category": "manufacturing",
+      "valueType": "count",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Active batches",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-COMPLETE-BATCHES",
+      "name": "Completed batches",
+      "category": "manufacturing",
+      "valueType": "count",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Completed batches",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-DELAYED-BATCHES",
+      "name": "Delayed batches",
+      "category": "manufacturing",
+      "valueType": "count",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Delayed batches",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-MAT-AVAIL",
+      "name": "Material availability",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Material availability",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-MAT-REQ",
+      "name": "Material requirement",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Material requirement",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-MAT-CONSUMED",
+      "name": "Material consumption",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Material consumption",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-MAT-SHORT",
+      "name": "Material shortage",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Material shortage",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-YIELD",
+      "name": "Output yield",
+      "category": "manufacturing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Only when UOM conversion meaningful",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-SCRAP-RECOVER",
+      "name": "Recoverable scrap",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Recoverable scrap",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-BYPRODUCT",
+      "name": "By-product output",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "By-product output",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-QC-PASS",
+      "name": "QC pass quantity",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "QC pass quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-QC-REJECT",
+      "name": "QC reject quantity",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "QC reject quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-QC-HOLD",
+      "name": "QC hold quantity",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "QC hold quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-REWORK",
+      "name": "Rework quantity",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Rework quantity",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-PACK-PROGRESS",
+      "name": "Packaging progress",
+      "category": "manufacturing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Packaging progress",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-FG-AVAIL",
+      "name": "Finished goods availability",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Finished goods availability",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-DIRECT-MAT-COST",
+      "name": "Direct material cost",
+      "category": "manufacturing",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Direct material cost",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-05"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-DIRECT-PROD-COST",
+      "name": "Direct production cost",
+      "category": "manufacturing",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Direct production cost",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "name": "Manual overhead allocation",
+      "category": "manufacturing",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Manual overhead allocation",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [
+        "incomplete_production_allocation"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-BATCH-COST",
+      "name": "Batch cost",
+      "category": "manufacturing",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Batch cost",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [
+        "ENG-P15-03"
+      ],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [
+        "incomplete_production_allocation"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-UNIT-COST",
+      "name": "Product unit cost",
+      "category": "manufacturing",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Product unit cost",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-COST-COMPLETE",
+      "name": "Cost allocation completeness",
+      "category": "manufacturing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Cost allocation completeness",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-GROSS-CONTRIB",
+      "name": "Manufacturing gross contribution",
+      "category": "manufacturing",
+      "valueType": "money",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Manufacturing gross contribution",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [
+        "incomplete_cogs"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-JW-COMMIT",
+      "name": "Job-work commitments",
+      "category": "manufacturing",
+      "valueType": "count",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Job-work commitments",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-JW-DISPATCH",
+      "name": "Job-work dispatch",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Job-work dispatch",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-JW-RECEIPT",
+      "name": "Job-work receipt",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Job-work receipt",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-JW-DELAY",
+      "name": "Job-work delays",
+      "category": "manufacturing",
+      "valueType": "count",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Job-work delays",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-CUST-OWNED-MAT",
+      "name": "Customer-owned material",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Customer-owned material",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MFG-CO-OWNED-MAT",
+      "name": "Company-owned material",
+      "category": "manufacturing",
+      "valueType": "quantity",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "businessDefinition": "Company-owned material",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.production_progress",
+        "biz.jobwork_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "mfg",
+        "jobwork"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-DAILY-SALES",
+      "name": "Daily sales",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Daily sales",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-01",
+        "D-04"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-TXN-COUNT",
+      "name": "Transaction count",
+      "category": "retail",
+      "valueType": "count",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Transaction count",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-ATV",
+      "name": "Average transaction value",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Average transaction value",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-SALES-CATEGORY",
+      "name": "Sales by category",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Requires itemized lines; amount-only excluded from product qty",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-SALES-SUBCAT",
+      "name": "Sales by subcategory",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Sales by subcategory",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-SALES-PRODUCT",
+      "name": "Sales by product",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Sales by product",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-01"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-SALES-PAYMETHOD",
+      "name": "Sales by payment method",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Sales by payment method",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-CUSTOMER-DUES",
+      "name": "Customer dues",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Customer dues",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-PENDING-HANDOVER",
+      "name": "Pending handovers",
+      "category": "retail",
+      "valueType": "count",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Pending handovers",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-04"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-RESERVED-QTY",
+      "name": "Reserved quantities",
+      "category": "retail",
+      "valueType": "quantity",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Reserved quantities",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-CUST-RETURNS",
+      "name": "Customer returns",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Customer returns",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-SUP-RETURNS",
+      "name": "Supplier returns",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Supplier returns",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-REPLENISH",
+      "name": "Replenishment needs",
+      "category": "retail",
+      "valueType": "count",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Replenishment needs",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-STOCK-AVAIL",
+      "name": "Stock availability",
+      "category": "retail",
+      "valueType": "quantity",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Stock availability",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-EXPENSES",
+      "name": "Expenses",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Expenses",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "RTL-GROSS-PROFIT",
+      "name": "Gross profit",
+      "category": "retail",
+      "valueType": "money",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Gross profit",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "finance",
+        "inventory"
+      ],
+      "completenessKeys": [
+        "unknown_acquisition_cost"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-BUDGET",
+      "name": "Campaign budget",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Campaign budget",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-SPEND",
+      "name": "Recorded campaign spend",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Recorded campaign spend",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-BUDGET-UTIL",
+      "name": "Budget utilization",
+      "category": "marketing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Budget utilization",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-OBJ-PROGRESS",
+      "name": "Objective progress",
+      "category": "marketing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Objective progress",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-TARGET-PROGRESS",
+      "name": "Target progress",
+      "category": "marketing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Target progress",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-PLANNED-ACT",
+      "name": "Planned activities",
+      "category": "marketing",
+      "valueType": "count",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Planned activities",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-COMPLETE-ACT",
+      "name": "Completed activities",
+      "category": "marketing",
+      "valueType": "count",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Completed activities",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-DELAYED-ACT",
+      "name": "Delayed activities",
+      "category": "marketing",
+      "valueType": "count",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Delayed activities",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CREATIVE-SUB",
+      "name": "Creative submissions",
+      "category": "marketing",
+      "valueType": "count",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Creative submissions",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CREATIVE-APPROVAL",
+      "name": "Creative approval status",
+      "category": "marketing",
+      "valueType": "count",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Creative approval status",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CALENDAR-PROG",
+      "name": "Content calendar progress",
+      "category": "marketing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Content calendar progress",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-IMPRESSIONS",
+      "name": "Reported impressions",
+      "category": "marketing",
+      "valueType": "integer",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Manual/report entry",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-REACH",
+      "name": "Reported reach",
+      "category": "marketing",
+      "valueType": "integer",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Reported reach",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CLICKS",
+      "name": "Reported clicks",
+      "category": "marketing",
+      "valueType": "integer",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Reported clicks",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-LEADS",
+      "name": "Reported leads",
+      "category": "marketing",
+      "valueType": "integer",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Reported leads",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CONVERSIONS",
+      "name": "Reported conversions",
+      "category": "marketing",
+      "valueType": "integer",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Reported conversions",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CPR",
+      "name": "Cost per result",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Cost per result",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [
+        "zero_denominator"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CPL",
+      "name": "Cost per lead",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Cost per lead",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [
+        "zero_denominator"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CPCONV",
+      "name": "Cost per conversion",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Cost per conversion",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [
+        "zero_denominator"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-ATTR-REV",
+      "name": "Reported attributed revenue",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Attributed performance; not FIN-NET-SALES",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-11"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-ROAS",
+      "name": "ROAS",
+      "category": "marketing",
+      "valueType": "ratio",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "ROAS",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [
+        "zero_denominator",
+        "attribution_scope"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "MKT-CONTRIB",
+      "name": "Campaign contribution",
+      "category": "marketing",
+      "valueType": "money",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Campaign contribution",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "business.pulse"
+      ],
+      "eventInvalidationFamilies": [
+        "marketing"
+      ],
+      "completenessKeys": [
+        "incomplete_cogs"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-TRANSFER-COMMIT",
+      "name": "Connected transfer commitments",
+      "category": "connected",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Connected transfer commitments",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-TRANSFER-PROG",
+      "name": "Transfer progress",
+      "category": "connected",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Transfer progress",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [
+        "biz.transfer_progress"
+      ],
+      "eventInvalidationFamilies": [
+        "transfer"
+      ],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-SHARED-PRODUCTS",
+      "name": "Shared products",
+      "category": "connected",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Shared products",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-SHARED-PARTIES",
+      "name": "Shared parties",
+      "category": "connected",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Shared parties",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-RTL",
+      "name": "Manufacturing-to-Retail supply",
+      "category": "connected",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Manufacturing-to-Retail supply",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-TD",
+      "name": "Manufacturing-to-Distribution supply",
+      "category": "connected",
+      "valueType": "quantity",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "businessDefinition": "Manufacturing-to-Distribution supply",
+      "unit": "quantity",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-ATTR-LINK",
+      "name": "Eligible campaign attribution links",
+      "category": "connected",
+      "valueType": "count",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Eligible campaign attribution links",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "CM-COMPANY-SUMMARY",
+      "name": "Company-wide summary",
+      "category": "connected",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Restricted-moment-safe aggregation",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "company_summary_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-ATTN-OPEN",
+      "name": "Open attention signals",
+      "category": "shared",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Deterministic attention count",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-APPROVAL-PENDING",
+      "name": "Pending approvals",
+      "category": "shared",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Pending approvals",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-FX-MISSING",
+      "name": "Missing FX snapshot cases",
+      "category": "shared",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Missing FX snapshot cases",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "missing_fx_snapshot"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "name": "Unsupported FX settlement",
+      "category": "shared",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Unsupported FX settlement",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [
+        "unsupported_fx"
+      ],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-ACTIVITY-RECENT",
+      "name": "Recent activity items",
+      "category": "shared",
+      "valueType": "count",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Recent activity items",
+      "unit": "count",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": false,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-TARGET-REMAIN",
+      "name": "Remaining target",
+      "category": "shared",
+      "valueType": "money",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Remaining target",
+      "unit": "INR",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "sum",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    },
+    {
+      "metricId": "SHARED-PERIOD-COMPARE",
+      "name": "Period comparison delta",
+      "category": "shared",
+      "valueType": "ratio",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "businessDefinition": "Period comparison delta",
+      "unit": "ratio",
+      "currencyBasis": "per_D10_immutable_fx",
+      "aggregationMethod": "last",
+      "eligibleStates": [
+        "posted",
+        "committed"
+      ],
+      "nullBehavior": "typed_null_not_zero",
+      "zeroBehavior": "explicit_zero_only_with_evidence",
+      "roundingPolicy": "half_up_2dp_for_money",
+      "comparisonEligible": true,
+      "correctionBehavior": "include_reversals_net_of_original",
+      "permissionRequirement": "moment_read",
+      "capabilitiesRequired": [],
+      "productDecisionIds": [],
+      "engineeringDecisionIds": [],
+      "inclusionPredicates": [],
+      "exclusionPredicates": [
+        "draft",
+        "void_pending_approval"
+      ],
+      "projectionDependencies": [],
+      "eventInvalidationFamilies": [],
+      "completenessKeys": [],
+      "sourceEntities": [],
+      "acceptanceContractIds": []
+    }
+  ]
+}

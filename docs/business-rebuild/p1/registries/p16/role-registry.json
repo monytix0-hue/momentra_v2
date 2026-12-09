@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "roles": [
+    {
+      "roleId": "ROLE-TPL-OWNER",
+      "name": "Owner",
+      "status": "PROPOSED_TEMPLATE",
+      "systemImmutable": true,
+      "financialVisibility": "GOVERNANCE",
+      "delegationEligible": true,
+      "notes": "Preserve approved full financial visibility"
+    },
+    {
+      "roleId": "ROLE-TPL-ADMIN",
+      "name": "Admin",
+      "status": "PROPOSED_TEMPLATE",
+      "systemImmutable": false,
+      "financialVisibility": "COMPANY_FINANCIAL",
+      "delegationEligible": true,
+      "notes": "Preserve approved Owner/Admin financial visibility \u2014 not expanded to other templates silently"
+    },
+    {
+      "roleId": "ROLE-TPL-MANAGER",
+      "name": "Manager",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL",
+      "delegationEligible": true,
+      "notes": "Operational reads without company-wide profit unless explicitly granted"
+    },
+    {
+      "roleId": "ROLE-TPL-FINANCE",
+      "name": "Finance",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL",
+      "delegationEligible": true,
+      "lockedByDecision": "SEC-P16-02",
+      "notes": "Scoped AR/AP + authorized posting; no PERM-FIN-PROFIT-READ by default (P1.6A)"
+    },
+    {
+      "roleId": "ROLE-TPL-SALES",
+      "name": "Sales",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL"
+    },
+    {
+      "roleId": "ROLE-TPL-PURCHASE",
+      "name": "Purchase",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL"
+    },
+    {
+      "roleId": "ROLE-TPL-INVENTORY",
+      "name": "Inventory",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL"
+    },
+    {
+      "roleId": "ROLE-TPL-PRODUCTION",
+      "name": "Production",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL"
+    },
+    {
+      "roleId": "ROLE-TPL-MARKETING",
+      "name": "Marketing",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL"
+    },
+    {
+      "roleId": "ROLE-TPL-CASHIER",
+      "name": "Cashier",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "TRANSACTION_LOCAL",
+      "notes": "May record sales with line prices; no company-wide profit"
+    },
+    {
+      "roleId": "ROLE-TPL-VIEWER",
+      "name": "Viewer",
+      "status": "PROPOSED_TEMPLATE",
+      "financialVisibility": "OPERATIONAL"
+    }
+  ],
+  "note": "Templates are PROPOSED \u2014 not auto-provisioned roles"
+}

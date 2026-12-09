@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "impacts": [
+    {
+      "decisionId": "SEC-P16-01",
+      "status": "APPROVED_ACTIVE",
+      "canonicalPolicyRef": "registries/p16a/privileged-moment-access-policy.json",
+      "impactContracts": [
+        "moment-access-policy.json",
+        "authorization-policy-registry.json",
+        "metric/widget/drilldown aggregation",
+        "audit-event-registry.json"
+      ],
+      "permissionsAffected": [
+        "PERM-MOMENT-RESTRICTED"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16-02",
+      "status": "APPROVED_ACTIVE",
+      "canonicalPolicyRef": "registries/p16a/finance-visibility-policy.json",
+      "impactContracts": [
+        "role-registry.json",
+        "role-permission-map.json",
+        "financial-visibility-registry.json",
+        "intelligence maps"
+      ],
+      "permissionsAffected": [
+        "PERM-FIN-PROFIT-READ (excluded from Finance default)"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16-03",
+      "status": "APPROVED_IMPLEMENTATION_PENDING",
+      "canonicalPolicyRef": "registries/p16a/tenant-isolation-policy.json",
+      "impactContracts": [
+        "P1_3 schema tenant constraints",
+        "repository contracts",
+        "worker scope"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16-04",
+      "status": "APPROVED_IMPLEMENTATION_PENDING",
+      "canonicalPolicyRef": "registries/p16a/emergency-access-policy.json",
+      "impactContracts": [
+        "admin-permission-map.json",
+        "threat-control-registry.json",
+        "proposed EmergencyAccessGrant entity"
+      ],
+      "permissionsProposed": [
+        "PERM-EMERGENCY-REQUEST",
+        "PERM-EMERGENCY-AUTHORIZE",
+        "PERM-EMERGENCY-OPERATE"
+      ],
+      "auditTypesProposed": [
+        "biz.v1.security.EmergencyAccessRequested",
+        "biz.v1.security.EmergencyAccessAuthorized",
+        "biz.v1.security.EmergencyAccessActivated",
+        "biz.v1.security.EmergencyAccessDenied",
+        "biz.v1.security.EmergencyResourceAccessed",
+        "biz.v1.security.EmergencyAccessRevoked",
+        "biz.v1.security.EmergencyAccessExpired",
+        "biz.v1.security.EmergencyIncidentClosed",
+        "biz.v1.security.RestrictedMomentOwnerAdminBypass"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16-05",
+      "status": "APPROVED_ACTIVE",
+      "canonicalPolicyRef": "registries/p16a/independent-approval-policy.json",
+      "impactContracts": [
+        "approval-policy-registry.json",
+        "approval lifecycle docs",
+        "ENG-P14-02 unknown-cost gates"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16A-EG-CONSENT",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_activation_without_defined_consent_policy",
+      "blocksCapability": [
+        "emergency_grant_activation_beyond_design_skeleton"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16A-EG-DURATION",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_grant_expiry_without_approved_max_duration",
+      "blocksCapability": [
+        "default_automatic_expiry_policy"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16A-EG-FINCLASS",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_read_of_profit_and_governance_classified_fields",
+      "blocksCapability": [
+        "emergency_financial_profit_read",
+        "emergency_governance_financial_read"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16A-EG-WRITE",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_write_commands",
+      "blocksCapability": [
+        "emergency_inventory_write",
+        "emergency_finance_write",
+        "emergency_approval_authority"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16A-EG-EXPORT",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_export_and_download",
+      "blocksCapability": [
+        "emergency_story_export",
+        "emergency_media_bulk_download",
+        "emergency_financial_export"
+      ]
+    },
+    {
+      "decisionId": "SEC-P16A-EG-NOTIFY",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_customer_notification",
+      "blocksCapability": []
+    },
+    {
+      "decisionId": "SEC-P16A-EG-REVIEW",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_post_review_governance",
+      "blocksCapability": []
+    },
+    {
+      "decisionId": "SEC-P16A-EG-RETENTION",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_audit_retention_policy",
+      "blocksCapability": []
+    }
+  ]
+}

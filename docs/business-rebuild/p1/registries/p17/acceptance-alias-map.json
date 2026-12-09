@@ -1,0 +1,4576 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "aliasCount": 652,
+  "aliases": [
+    {
+      "aliasId": "AT-CMD-AcceptQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0001",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ActivateMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0002",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-AdjustStock",
+      "unifiedAcceptanceId": "UNI-ATC-0003",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-AllocateAdvance",
+      "unifiedAcceptanceId": "UNI-ATC-0004",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-AllocateProductionCost",
+      "unifiedAcceptanceId": "UNI-ATC-0005",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-AmendCommitment",
+      "unifiedAcceptanceId": "UNI-ATC-0006",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ApplySplitTender",
+      "unifiedAcceptanceId": "UNI-ATC-0007",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ApproveOrReleaseProductionPlan",
+      "unifiedAcceptanceId": "UNI-ATC-0008",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ApproveRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0009",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ApproveStockRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0010",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ArchiveMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0011",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-AssignMomentRole",
+      "unifiedAcceptanceId": "UNI-ATC-0012",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-AttachEvidence",
+      "unifiedAcceptanceId": "UNI-ATC-0013",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-BuildRepeatSaleDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0014",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CancelCommitment",
+      "unifiedAcceptanceId": "UNI-ATC-0015",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CancelStoryGenerationJob",
+      "unifiedAcceptanceId": "UNI-ATC-0016",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CaptureFxSnapshot",
+      "unifiedAcceptanceId": "UNI-ATC-0017",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CloseCampaign",
+      "unifiedAcceptanceId": "UNI-ATC-0018",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CloseMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0019",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CollectMoney",
+      "unifiedAcceptanceId": "UNI-ATC-0020",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CompleteHandover",
+      "unifiedAcceptanceId": "UNI-ATC-0021",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ConfigureApprovalPolicy",
+      "unifiedAcceptanceId": "UNI-ATC-0022",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ConfigureCampaignObjectives",
+      "unifiedAcceptanceId": "UNI-ATC-0023",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ConfigureMomentCapabilities",
+      "unifiedAcceptanceId": "UNI-ATC-0024",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ConfigureTaxProfile",
+      "unifiedAcceptanceId": "UNI-ATC-0025",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ConfirmPublishing",
+      "unifiedAcceptanceId": "UNI-ATC-0026",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ConvertQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0027",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CorrectCampaignResult",
+      "unifiedAcceptanceId": "UNI-ATC-0028",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CorrectOrReversePostedRecord",
+      "unifiedAcceptanceId": "UNI-ATC-0029",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CorrectPhysicalMovement",
+      "unifiedAcceptanceId": "UNI-ATC-0030",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CorrectProductionOrCustodyRecord",
+      "unifiedAcceptanceId": "UNI-ATC-0031",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateBomRecipe",
+      "unifiedAcceptanceId": "UNI-ATC-0032",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateBuyer",
+      "unifiedAcceptanceId": "UNI-ATC-0033",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateCampaignActivity",
+      "unifiedAcceptanceId": "UNI-ATC-0034",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateCategory",
+      "unifiedAcceptanceId": "UNI-ATC-0035",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateChannel",
+      "unifiedAcceptanceId": "UNI-ATC-0036",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateCompany",
+      "unifiedAcceptanceId": "UNI-ATC-0037",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateContentCalendarActivity",
+      "unifiedAcceptanceId": "UNI-ATC-0038",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateCreativeVersion",
+      "unifiedAcceptanceId": "UNI-ATC-0039",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateCustomer",
+      "unifiedAcceptanceId": "UNI-ATC-0040",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateCustomerOrder",
+      "unifiedAcceptanceId": "UNI-ATC-0041",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateJobWorkOrder",
+      "unifiedAcceptanceId": "UNI-ATC-0042",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateJobWorker",
+      "unifiedAcceptanceId": "UNI-ATC-0043",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateLocation",
+      "unifiedAcceptanceId": "UNI-ATC-0044",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateMachine",
+      "unifiedAcceptanceId": "UNI-ATC-0045",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateMaterial",
+      "unifiedAcceptanceId": "UNI-ATC-0046",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateMomentSetupDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0047",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreatePrincipal",
+      "unifiedAcceptanceId": "UNI-ATC-0048",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateProduct",
+      "unifiedAcceptanceId": "UNI-ATC-0049",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateProductionPlan",
+      "unifiedAcceptanceId": "UNI-ATC-0050",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0051",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateSubcategory",
+      "unifiedAcceptanceId": "UNI-ATC-0052",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateSupplier",
+      "unifiedAcceptanceId": "UNI-ATC-0053",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateSupplierOrder",
+      "unifiedAcceptanceId": "UNI-ATC-0054",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-CreateUnitConversion",
+      "unifiedAcceptanceId": "UNI-ATC-0055",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-DecideCreativeApproval",
+      "unifiedAcceptanceId": "UNI-ATC-0056",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-DiscardDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0057",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-DispatchGoods",
+      "unifiedAcceptanceId": "UNI-ATC-0058",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-DispatchTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0059",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-FastSellCheckout",
+      "unifiedAcceptanceId": "UNI-ATC-0060",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-GenerateStory",
+      "unifiedAcceptanceId": "UNI-ATC-0061",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-InitiateTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0062",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-InviteCompanyMember",
+      "unifiedAcceptanceId": "UNI-ATC-0063",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-IssueQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0064",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-LinkInvoiceToSourceLines",
+      "unifiedAcceptanceId": "UNI-ATC-0065",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-PackProducts",
+      "unifiedAcceptanceId": "UNI-ATC-0066",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-PaySomeone",
+      "unifiedAcceptanceId": "UNI-ATC-0067",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-PostUpdate",
+      "unifiedAcceptanceId": "UNI-ATC-0068",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReceiveGoods",
+      "unifiedAcceptanceId": "UNI-ATC-0069",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReceiveTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0070",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordCampaignIssue",
+      "unifiedAcceptanceId": "UNI-ATC-0071",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordCampaignResult",
+      "unifiedAcceptanceId": "UNI-ATC-0072",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordCampaignSpend",
+      "unifiedAcceptanceId": "UNI-ATC-0073",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordClientCollection",
+      "unifiedAcceptanceId": "UNI-ATC-0074",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordClientFunding",
+      "unifiedAcceptanceId": "UNI-ATC-0075",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordClientInvoice",
+      "unifiedAcceptanceId": "UNI-ATC-0076",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordCompletedBillableWork",
+      "unifiedAcceptanceId": "UNI-ATC-0077",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordCredit",
+      "unifiedAcceptanceId": "UNI-ATC-0078",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordCustomerAdvance",
+      "unifiedAcceptanceId": "UNI-ATC-0079",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordExpense",
+      "unifiedAcceptanceId": "UNI-ATC-0080",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordJobWorkCustodyMovement",
+      "unifiedAcceptanceId": "UNI-ATC-0081",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordJobWorkServiceInvoice",
+      "unifiedAcceptanceId": "UNI-ATC-0082",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordMaterialConsumption",
+      "unifiedAcceptanceId": "UNI-ATC-0083",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordMediaBooking",
+      "unifiedAcceptanceId": "UNI-ATC-0084",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordOpeningPayable",
+      "unifiedAcceptanceId": "UNI-ATC-0085",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordOpeningReceivable",
+      "unifiedAcceptanceId": "UNI-ATC-0086",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordOpeningStock",
+      "unifiedAcceptanceId": "UNI-ATC-0087",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordProductionOutputs",
+      "unifiedAcceptanceId": "UNI-ATC-0088",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordPurchase",
+      "unifiedAcceptanceId": "UNI-ATC-0089",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordQcDisposition",
+      "unifiedAcceptanceId": "UNI-ATC-0090",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordRefund",
+      "unifiedAcceptanceId": "UNI-ATC-0091",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordRework",
+      "unifiedAcceptanceId": "UNI-ATC-0092",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecordSale",
+      "unifiedAcceptanceId": "UNI-ATC-0093",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RecoverLegacyRetailFulfilment",
+      "unifiedAcceptanceId": "UNI-ATC-0094",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RedeemCompanyInvite",
+      "unifiedAcceptanceId": "UNI-ATC-0095",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RegenerateStoryVersion",
+      "unifiedAcceptanceId": "UNI-ATC-0096",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RejectRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0097",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReleaseAcceptedOutput",
+      "unifiedAcceptanceId": "UNI-ATC-0098",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReleaseReservation",
+      "unifiedAcceptanceId": "UNI-ATC-0099",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReopenMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0100",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReportIssue",
+      "unifiedAcceptanceId": "UNI-ATC-0101",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RequestStockTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0102",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RequestStoryExport",
+      "unifiedAcceptanceId": "UNI-ATC-0103",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReserveStock",
+      "unifiedAcceptanceId": "UNI-ATC-0104",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ResolveIncompleteTaxClassification",
+      "unifiedAcceptanceId": "UNI-ATC-0105",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ResolveIssue",
+      "unifiedAcceptanceId": "UNI-ATC-0106",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ResumeDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0107",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReturnGoods",
+      "unifiedAcceptanceId": "UNI-ATC-0108",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReturnUnusedMaterials",
+      "unifiedAcceptanceId": "UNI-ATC-0109",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReviseAndReissueQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0110",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReviseBomRecipe",
+      "unifiedAcceptanceId": "UNI-ATC-0111",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReviseBudget",
+      "unifiedAcceptanceId": "UNI-ATC-0112",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReviseCampaignPlan",
+      "unifiedAcceptanceId": "UNI-ATC-0113",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ReviseTarget",
+      "unifiedAcceptanceId": "UNI-ATC-0114",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-RevokeAccess",
+      "unifiedAcceptanceId": "UNI-ATC-0115",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-SaveDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0116",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-SaveProductionProgress",
+      "unifiedAcceptanceId": "UNI-ATC-0117",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-SaveStorySnapshot",
+      "unifiedAcceptanceId": "UNI-ATC-0118",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-SetStockOwnershipTag",
+      "unifiedAcceptanceId": "UNI-ATC-0119",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-ShareCatalogueItem",
+      "unifiedAcceptanceId": "UNI-ATC-0120",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-StartProduction",
+      "unifiedAcceptanceId": "UNI-ATC-0121",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-SubmitApprovalRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0122",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-SubmitCreativeForApproval",
+      "unifiedAcceptanceId": "UNI-ATC-0123",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-UpdateAuthorizedMomentSettings",
+      "unifiedAcceptanceId": "UNI-ATC-0124",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-UpdateCampaignProgress",
+      "unifiedAcceptanceId": "UNI-ATC-0125",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-UpdateCompanySettings",
+      "unifiedAcceptanceId": "UNI-ATC-0126",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-UpdateMomentSetup",
+      "unifiedAcceptanceId": "UNI-ATC-0127",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-UpdateProduct",
+      "unifiedAcceptanceId": "UNI-ATC-0128",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-UploadCreativeAssetMetadata",
+      "unifiedAcceptanceId": "UNI-ATC-0129",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-CMD-WithdrawApprovalRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0130",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-01",
+      "unifiedAcceptanceId": "UNI-ATC-0131",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-02",
+      "unifiedAcceptanceId": "UNI-ATC-0132",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-03",
+      "unifiedAcceptanceId": "UNI-ATC-0133",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-018",
+      "unifiedAcceptanceId": "UNI-ATC-0133",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "duplicate_scenario"
+    },
+    {
+      "aliasId": "AT-P12-04",
+      "unifiedAcceptanceId": "UNI-ATC-0134",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-05",
+      "unifiedAcceptanceId": "UNI-ATC-0135",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-06",
+      "unifiedAcceptanceId": "UNI-ATC-0136",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-07",
+      "unifiedAcceptanceId": "UNI-ATC-0137",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-08",
+      "unifiedAcceptanceId": "UNI-ATC-0138",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-09",
+      "unifiedAcceptanceId": "UNI-ATC-0139",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-10",
+      "unifiedAcceptanceId": "UNI-ATC-0140",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-11",
+      "unifiedAcceptanceId": "UNI-ATC-0141",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-12",
+      "unifiedAcceptanceId": "UNI-ATC-0142",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-13",
+      "unifiedAcceptanceId": "UNI-ATC-0143",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-14",
+      "unifiedAcceptanceId": "UNI-ATC-0144",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-15",
+      "unifiedAcceptanceId": "UNI-ATC-0145",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-16",
+      "unifiedAcceptanceId": "UNI-ATC-0146",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-17",
+      "unifiedAcceptanceId": "UNI-ATC-0147",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-18",
+      "unifiedAcceptanceId": "UNI-ATC-0148",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-19",
+      "unifiedAcceptanceId": "UNI-ATC-0149",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-20",
+      "unifiedAcceptanceId": "UNI-ATC-0150",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-21",
+      "unifiedAcceptanceId": "UNI-ATC-0151",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-22",
+      "unifiedAcceptanceId": "UNI-ATC-0152",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-23",
+      "unifiedAcceptanceId": "UNI-ATC-0153",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-24",
+      "unifiedAcceptanceId": "UNI-ATC-0154",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-25",
+      "unifiedAcceptanceId": "UNI-ATC-0155",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-26",
+      "unifiedAcceptanceId": "UNI-ATC-0156",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-27",
+      "unifiedAcceptanceId": "UNI-ATC-0157",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-28",
+      "unifiedAcceptanceId": "UNI-ATC-0158",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-29",
+      "unifiedAcceptanceId": "UNI-ATC-0159",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "AT-P12-30",
+      "unifiedAcceptanceId": "UNI-ATC-0160",
+      "sourcePhase": "P1.2",
+      "sourceRegistry": "acceptance-test-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0161",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0162",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0163",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0164",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0165",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-006",
+      "unifiedAcceptanceId": "UNI-ATC-0166",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-007",
+      "unifiedAcceptanceId": "UNI-ATC-0167",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-008",
+      "unifiedAcceptanceId": "UNI-ATC-0168",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-009",
+      "unifiedAcceptanceId": "UNI-ATC-0169",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-010",
+      "unifiedAcceptanceId": "UNI-ATC-0170",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-011",
+      "unifiedAcceptanceId": "UNI-ATC-0171",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-012",
+      "unifiedAcceptanceId": "UNI-ATC-0172",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-013",
+      "unifiedAcceptanceId": "UNI-ATC-0173",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-014",
+      "unifiedAcceptanceId": "UNI-ATC-0174",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-015",
+      "unifiedAcceptanceId": "UNI-ATC-0175",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-016",
+      "unifiedAcceptanceId": "UNI-ATC-0176",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-017",
+      "unifiedAcceptanceId": "UNI-ATC-0177",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-018",
+      "unifiedAcceptanceId": "UNI-ATC-0178",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-019",
+      "unifiedAcceptanceId": "UNI-ATC-0179",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-020",
+      "unifiedAcceptanceId": "UNI-ATC-0180",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-021",
+      "unifiedAcceptanceId": "UNI-ATC-0181",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-022",
+      "unifiedAcceptanceId": "UNI-ATC-0182",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-023",
+      "unifiedAcceptanceId": "UNI-ATC-0183",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-024",
+      "unifiedAcceptanceId": "UNI-ATC-0184",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-025",
+      "unifiedAcceptanceId": "UNI-ATC-0185",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-ALLOC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0186",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-ALLOC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0187",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-ALLOC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0188",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-ALLOC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0189",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-ALLOC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0190",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-CON-001",
+      "unifiedAcceptanceId": "UNI-ATC-0191",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-CON-002",
+      "unifiedAcceptanceId": "UNI-ATC-0192",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-COR-001",
+      "unifiedAcceptanceId": "UNI-ATC-0193",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FIFO-001",
+      "unifiedAcceptanceId": "UNI-ATC-0194",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FIFO-002",
+      "unifiedAcceptanceId": "UNI-ATC-0195",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FIFO-003",
+      "unifiedAcceptanceId": "UNI-ATC-0196",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FIFO-004",
+      "unifiedAcceptanceId": "UNI-ATC-0197",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FX-001",
+      "unifiedAcceptanceId": "UNI-ATC-0198",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FX-002",
+      "unifiedAcceptanceId": "UNI-ATC-0199",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-FX-003",
+      "unifiedAcceptanceId": "UNI-ATC-0200",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-LEG-001",
+      "unifiedAcceptanceId": "UNI-ATC-0201",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-TAX-001",
+      "unifiedAcceptanceId": "UNI-ATC-0202",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-TAX-002",
+      "unifiedAcceptanceId": "UNI-ATC-0203",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-XFER-001",
+      "unifiedAcceptanceId": "UNI-ATC-0204",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-ATC-XFER-002",
+      "unifiedAcceptanceId": "UNI-ATC-0205",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AcceptQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0206",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ActivateMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0207",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AdjustStock",
+      "unifiedAcceptanceId": "UNI-ATC-0208",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AllocateAdvance",
+      "unifiedAcceptanceId": "UNI-ATC-0209",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AllocateProductionCost",
+      "unifiedAcceptanceId": "UNI-ATC-0210",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AmendCommitment",
+      "unifiedAcceptanceId": "UNI-ATC-0211",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ApplySplitTender",
+      "unifiedAcceptanceId": "UNI-ATC-0212",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ApproveOrReleaseProductionPlan",
+      "unifiedAcceptanceId": "UNI-ATC-0213",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ApproveRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0214",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ApproveStockRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0215",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ArchiveMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0216",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AssignMomentRole",
+      "unifiedAcceptanceId": "UNI-ATC-0217",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-AttachEvidence",
+      "unifiedAcceptanceId": "UNI-ATC-0218",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-BuildRepeatSaleDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0219",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CancelCommitment",
+      "unifiedAcceptanceId": "UNI-ATC-0220",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CancelStoryGenerationJob",
+      "unifiedAcceptanceId": "UNI-ATC-0221",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CaptureFxSnapshot",
+      "unifiedAcceptanceId": "UNI-ATC-0222",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CloseCampaign",
+      "unifiedAcceptanceId": "UNI-ATC-0223",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CloseMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0224",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CollectMoney",
+      "unifiedAcceptanceId": "UNI-ATC-0225",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CompleteHandover",
+      "unifiedAcceptanceId": "UNI-ATC-0226",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ConfigureApprovalPolicy",
+      "unifiedAcceptanceId": "UNI-ATC-0227",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ConfigureCampaignObjectives",
+      "unifiedAcceptanceId": "UNI-ATC-0228",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ConfigureMomentCapabilities",
+      "unifiedAcceptanceId": "UNI-ATC-0229",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ConfigureTaxProfile",
+      "unifiedAcceptanceId": "UNI-ATC-0230",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ConfirmPublishing",
+      "unifiedAcceptanceId": "UNI-ATC-0231",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ConvertQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0232",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CorrectCampaignResult",
+      "unifiedAcceptanceId": "UNI-ATC-0233",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CorrectOrReversePostedRecord",
+      "unifiedAcceptanceId": "UNI-ATC-0234",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CorrectPhysicalMovement",
+      "unifiedAcceptanceId": "UNI-ATC-0235",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CorrectProductionOrCustodyRecord",
+      "unifiedAcceptanceId": "UNI-ATC-0236",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateBomRecipe",
+      "unifiedAcceptanceId": "UNI-ATC-0237",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateBuyer",
+      "unifiedAcceptanceId": "UNI-ATC-0238",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateCampaignActivity",
+      "unifiedAcceptanceId": "UNI-ATC-0239",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateCategory",
+      "unifiedAcceptanceId": "UNI-ATC-0240",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateChannel",
+      "unifiedAcceptanceId": "UNI-ATC-0241",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateCompany",
+      "unifiedAcceptanceId": "UNI-ATC-0242",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateContentCalendarActivity",
+      "unifiedAcceptanceId": "UNI-ATC-0243",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateCreativeVersion",
+      "unifiedAcceptanceId": "UNI-ATC-0244",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateCustomer",
+      "unifiedAcceptanceId": "UNI-ATC-0245",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateCustomerOrder",
+      "unifiedAcceptanceId": "UNI-ATC-0246",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateJobWorkOrder",
+      "unifiedAcceptanceId": "UNI-ATC-0247",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateJobWorker",
+      "unifiedAcceptanceId": "UNI-ATC-0248",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateLocation",
+      "unifiedAcceptanceId": "UNI-ATC-0249",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateMachine",
+      "unifiedAcceptanceId": "UNI-ATC-0250",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateMaterial",
+      "unifiedAcceptanceId": "UNI-ATC-0251",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateMomentSetupDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0252",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreatePrincipal",
+      "unifiedAcceptanceId": "UNI-ATC-0253",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateProduct",
+      "unifiedAcceptanceId": "UNI-ATC-0254",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateProductionPlan",
+      "unifiedAcceptanceId": "UNI-ATC-0255",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0256",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateSubcategory",
+      "unifiedAcceptanceId": "UNI-ATC-0257",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateSupplier",
+      "unifiedAcceptanceId": "UNI-ATC-0258",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateSupplierOrder",
+      "unifiedAcceptanceId": "UNI-ATC-0259",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-CreateUnitConversion",
+      "unifiedAcceptanceId": "UNI-ATC-0260",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-DecideCreativeApproval",
+      "unifiedAcceptanceId": "UNI-ATC-0261",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-DiscardDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0262",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-DispatchGoods",
+      "unifiedAcceptanceId": "UNI-ATC-0263",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-DispatchTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0264",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-FastSellCheckout",
+      "unifiedAcceptanceId": "UNI-ATC-0265",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-GenerateStory",
+      "unifiedAcceptanceId": "UNI-ATC-0266",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-InitiateTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0267",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-InviteCompanyMember",
+      "unifiedAcceptanceId": "UNI-ATC-0268",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-IssueQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0269",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-LinkInvoiceToSourceLines",
+      "unifiedAcceptanceId": "UNI-ATC-0270",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-PackProducts",
+      "unifiedAcceptanceId": "UNI-ATC-0271",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-PaySomeone",
+      "unifiedAcceptanceId": "UNI-ATC-0272",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-PostUpdate",
+      "unifiedAcceptanceId": "UNI-ATC-0273",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReceiveGoods",
+      "unifiedAcceptanceId": "UNI-ATC-0274",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReceiveTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0275",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordCampaignIssue",
+      "unifiedAcceptanceId": "UNI-ATC-0276",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordCampaignResult",
+      "unifiedAcceptanceId": "UNI-ATC-0277",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordCampaignSpend",
+      "unifiedAcceptanceId": "UNI-ATC-0278",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordClientCollection",
+      "unifiedAcceptanceId": "UNI-ATC-0279",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordClientFunding",
+      "unifiedAcceptanceId": "UNI-ATC-0280",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordClientInvoice",
+      "unifiedAcceptanceId": "UNI-ATC-0281",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordCompletedBillableWork",
+      "unifiedAcceptanceId": "UNI-ATC-0282",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordCredit",
+      "unifiedAcceptanceId": "UNI-ATC-0283",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordCustomerAdvance",
+      "unifiedAcceptanceId": "UNI-ATC-0284",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordExpense",
+      "unifiedAcceptanceId": "UNI-ATC-0285",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordJobWorkCustodyMovement",
+      "unifiedAcceptanceId": "UNI-ATC-0286",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordJobWorkServiceInvoice",
+      "unifiedAcceptanceId": "UNI-ATC-0287",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordMaterialConsumption",
+      "unifiedAcceptanceId": "UNI-ATC-0288",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordMediaBooking",
+      "unifiedAcceptanceId": "UNI-ATC-0289",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordOpeningPayable",
+      "unifiedAcceptanceId": "UNI-ATC-0290",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordOpeningReceivable",
+      "unifiedAcceptanceId": "UNI-ATC-0291",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordOpeningStock",
+      "unifiedAcceptanceId": "UNI-ATC-0292",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordProductionOutputs",
+      "unifiedAcceptanceId": "UNI-ATC-0293",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordPurchase",
+      "unifiedAcceptanceId": "UNI-ATC-0294",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordQcDisposition",
+      "unifiedAcceptanceId": "UNI-ATC-0295",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordRefund",
+      "unifiedAcceptanceId": "UNI-ATC-0296",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordRework",
+      "unifiedAcceptanceId": "UNI-ATC-0297",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecordSale",
+      "unifiedAcceptanceId": "UNI-ATC-0298",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RecoverLegacyRetailFulfilment",
+      "unifiedAcceptanceId": "UNI-ATC-0299",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RedeemCompanyInvite",
+      "unifiedAcceptanceId": "UNI-ATC-0300",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RegenerateStoryVersion",
+      "unifiedAcceptanceId": "UNI-ATC-0301",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RejectRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0302",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReleaseAcceptedOutput",
+      "unifiedAcceptanceId": "UNI-ATC-0303",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReleaseReservation",
+      "unifiedAcceptanceId": "UNI-ATC-0304",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReopenMoment",
+      "unifiedAcceptanceId": "UNI-ATC-0305",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReportIssue",
+      "unifiedAcceptanceId": "UNI-ATC-0306",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RequestStockTransfer",
+      "unifiedAcceptanceId": "UNI-ATC-0307",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RequestStoryExport",
+      "unifiedAcceptanceId": "UNI-ATC-0308",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReserveStock",
+      "unifiedAcceptanceId": "UNI-ATC-0309",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ResolveIncompleteTaxClassification",
+      "unifiedAcceptanceId": "UNI-ATC-0310",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ResolveIssue",
+      "unifiedAcceptanceId": "UNI-ATC-0311",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ResumeDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0312",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReturnGoods",
+      "unifiedAcceptanceId": "UNI-ATC-0313",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReturnUnusedMaterials",
+      "unifiedAcceptanceId": "UNI-ATC-0314",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReviseAndReissueQuotation",
+      "unifiedAcceptanceId": "UNI-ATC-0315",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReviseBomRecipe",
+      "unifiedAcceptanceId": "UNI-ATC-0316",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReviseBudget",
+      "unifiedAcceptanceId": "UNI-ATC-0317",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReviseCampaignPlan",
+      "unifiedAcceptanceId": "UNI-ATC-0318",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ReviseTarget",
+      "unifiedAcceptanceId": "UNI-ATC-0319",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-RevokeAccess",
+      "unifiedAcceptanceId": "UNI-ATC-0320",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-SaveDraft",
+      "unifiedAcceptanceId": "UNI-ATC-0321",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-SaveProductionProgress",
+      "unifiedAcceptanceId": "UNI-ATC-0322",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-SaveStorySnapshot",
+      "unifiedAcceptanceId": "UNI-ATC-0323",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-SetStockOwnershipTag",
+      "unifiedAcceptanceId": "UNI-ATC-0324",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-ShareCatalogueItem",
+      "unifiedAcceptanceId": "UNI-ATC-0325",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-StartProduction",
+      "unifiedAcceptanceId": "UNI-ATC-0326",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-SubmitApprovalRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0327",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-SubmitCreativeForApproval",
+      "unifiedAcceptanceId": "UNI-ATC-0328",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-UpdateAuthorizedMomentSettings",
+      "unifiedAcceptanceId": "UNI-ATC-0329",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-UpdateCampaignProgress",
+      "unifiedAcceptanceId": "UNI-ATC-0330",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-UpdateCompanySettings",
+      "unifiedAcceptanceId": "UNI-ATC-0331",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-UpdateMomentSetup",
+      "unifiedAcceptanceId": "UNI-ATC-0332",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-UpdateProduct",
+      "unifiedAcceptanceId": "UNI-ATC-0333",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-UploadCreativeAssetMetadata",
+      "unifiedAcceptanceId": "UNI-ATC-0334",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-CMD-WithdrawApprovalRequest",
+      "unifiedAcceptanceId": "UNI-ATC-0335",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-01",
+      "unifiedAcceptanceId": "UNI-ATC-0336",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-02",
+      "unifiedAcceptanceId": "UNI-ATC-0337",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-03",
+      "unifiedAcceptanceId": "UNI-ATC-0338",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-04",
+      "unifiedAcceptanceId": "UNI-ATC-0339",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-05",
+      "unifiedAcceptanceId": "UNI-ATC-0340",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-06",
+      "unifiedAcceptanceId": "UNI-ATC-0341",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-07",
+      "unifiedAcceptanceId": "UNI-ATC-0342",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-08",
+      "unifiedAcceptanceId": "UNI-ATC-0343",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-09",
+      "unifiedAcceptanceId": "UNI-ATC-0344",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-10",
+      "unifiedAcceptanceId": "UNI-ATC-0345",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-11",
+      "unifiedAcceptanceId": "UNI-ATC-0346",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-12",
+      "unifiedAcceptanceId": "UNI-ATC-0347",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-13",
+      "unifiedAcceptanceId": "UNI-ATC-0348",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-14",
+      "unifiedAcceptanceId": "UNI-ATC-0349",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-15",
+      "unifiedAcceptanceId": "UNI-ATC-0350",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-16",
+      "unifiedAcceptanceId": "UNI-ATC-0351",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-17",
+      "unifiedAcceptanceId": "UNI-ATC-0352",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-18",
+      "unifiedAcceptanceId": "UNI-ATC-0353",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-19",
+      "unifiedAcceptanceId": "UNI-ATC-0354",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-20",
+      "unifiedAcceptanceId": "UNI-ATC-0355",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-21",
+      "unifiedAcceptanceId": "UNI-ATC-0356",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-22",
+      "unifiedAcceptanceId": "UNI-ATC-0357",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-23",
+      "unifiedAcceptanceId": "UNI-ATC-0358",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-24",
+      "unifiedAcceptanceId": "UNI-ATC-0359",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-25",
+      "unifiedAcceptanceId": "UNI-ATC-0360",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-26",
+      "unifiedAcceptanceId": "UNI-ATC-0361",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-27",
+      "unifiedAcceptanceId": "UNI-ATC-0362",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-28",
+      "unifiedAcceptanceId": "UNI-ATC-0363",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-29",
+      "unifiedAcceptanceId": "UNI-ATC-0364",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "DB-MAP-AT-P12-30",
+      "unifiedAcceptanceId": "UNI-ATC-0365",
+      "sourcePhase": "P1.3",
+      "sourceRegistry": "p13/database-acceptance-contracts.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0366",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0367",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0368",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0369",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0370",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-006",
+      "unifiedAcceptanceId": "UNI-ATC-0371",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-007",
+      "unifiedAcceptanceId": "UNI-ATC-0372",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-008",
+      "unifiedAcceptanceId": "UNI-ATC-0373",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-009",
+      "unifiedAcceptanceId": "UNI-ATC-0374",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-010",
+      "unifiedAcceptanceId": "UNI-ATC-0375",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-011",
+      "unifiedAcceptanceId": "UNI-ATC-0376",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-012",
+      "unifiedAcceptanceId": "UNI-ATC-0377",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-013",
+      "unifiedAcceptanceId": "UNI-ATC-0378",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-014",
+      "unifiedAcceptanceId": "UNI-ATC-0379",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-015",
+      "unifiedAcceptanceId": "UNI-ATC-0380",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-016",
+      "unifiedAcceptanceId": "UNI-ATC-0381",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-017",
+      "unifiedAcceptanceId": "UNI-ATC-0382",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-018",
+      "unifiedAcceptanceId": "UNI-ATC-0383",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-019",
+      "unifiedAcceptanceId": "UNI-ATC-0384",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-020",
+      "unifiedAcceptanceId": "UNI-ATC-0385",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-021",
+      "unifiedAcceptanceId": "UNI-ATC-0386",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-022",
+      "unifiedAcceptanceId": "UNI-ATC-0387",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-023",
+      "unifiedAcceptanceId": "UNI-ATC-0388",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-024",
+      "unifiedAcceptanceId": "UNI-ATC-0389",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-025",
+      "unifiedAcceptanceId": "UNI-ATC-0390",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-026",
+      "unifiedAcceptanceId": "UNI-ATC-0391",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-027",
+      "unifiedAcceptanceId": "UNI-ATC-0392",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-028",
+      "unifiedAcceptanceId": "UNI-ATC-0393",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-029",
+      "unifiedAcceptanceId": "UNI-ATC-0394",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-030",
+      "unifiedAcceptanceId": "UNI-ATC-0395",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-031",
+      "unifiedAcceptanceId": "UNI-ATC-0396",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-032",
+      "unifiedAcceptanceId": "UNI-ATC-0397",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-033",
+      "unifiedAcceptanceId": "UNI-ATC-0398",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-034",
+      "unifiedAcceptanceId": "UNI-ATC-0399",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-035",
+      "unifiedAcceptanceId": "UNI-ATC-0400",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-036",
+      "unifiedAcceptanceId": "UNI-ATC-0401",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-037",
+      "unifiedAcceptanceId": "UNI-ATC-0402",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-038",
+      "unifiedAcceptanceId": "UNI-ATC-0403",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-039",
+      "unifiedAcceptanceId": "UNI-ATC-0404",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-040",
+      "unifiedAcceptanceId": "UNI-ATC-0405",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-041",
+      "unifiedAcceptanceId": "UNI-ATC-0406",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-042",
+      "unifiedAcceptanceId": "UNI-ATC-0407",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-043",
+      "unifiedAcceptanceId": "UNI-ATC-0408",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-044",
+      "unifiedAcceptanceId": "UNI-ATC-0409",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-045",
+      "unifiedAcceptanceId": "UNI-ATC-0410",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-046",
+      "unifiedAcceptanceId": "UNI-ATC-0411",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-047",
+      "unifiedAcceptanceId": "UNI-ATC-0412",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-048",
+      "unifiedAcceptanceId": "UNI-ATC-0413",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-049",
+      "unifiedAcceptanceId": "UNI-ATC-0414",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "ENG-P15A-ATC-050",
+      "unifiedAcceptanceId": "UNI-ATC-0415",
+      "sourcePhase": "P1.5A",
+      "sourceRegistry": "p15a/decision-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-061",
+      "unifiedAcceptanceId": "UNI-ATC-0415",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "duplicate_scenario"
+    },
+    {
+      "aliasId": "INT-ATC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0416",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0417",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-006",
+      "unifiedAcceptanceId": "UNI-ATC-0417",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "duplicate_scenario"
+    },
+    {
+      "aliasId": "INT-ATC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0418",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0419",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0420",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-006",
+      "unifiedAcceptanceId": "UNI-ATC-0421",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-007",
+      "unifiedAcceptanceId": "UNI-ATC-0422",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-008",
+      "unifiedAcceptanceId": "UNI-ATC-0423",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-009",
+      "unifiedAcceptanceId": "UNI-ATC-0424",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-010",
+      "unifiedAcceptanceId": "UNI-ATC-0425",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-011",
+      "unifiedAcceptanceId": "UNI-ATC-0426",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-012",
+      "unifiedAcceptanceId": "UNI-ATC-0427",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-013",
+      "unifiedAcceptanceId": "UNI-ATC-0428",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-014",
+      "unifiedAcceptanceId": "UNI-ATC-0429",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-015",
+      "unifiedAcceptanceId": "UNI-ATC-0430",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-016",
+      "unifiedAcceptanceId": "UNI-ATC-0431",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-017",
+      "unifiedAcceptanceId": "UNI-ATC-0432",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-018",
+      "unifiedAcceptanceId": "UNI-ATC-0433",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-019",
+      "unifiedAcceptanceId": "UNI-ATC-0434",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-020",
+      "unifiedAcceptanceId": "UNI-ATC-0435",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-021",
+      "unifiedAcceptanceId": "UNI-ATC-0436",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-022",
+      "unifiedAcceptanceId": "UNI-ATC-0437",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-023",
+      "unifiedAcceptanceId": "UNI-ATC-0438",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-024",
+      "unifiedAcceptanceId": "UNI-ATC-0439",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-025",
+      "unifiedAcceptanceId": "UNI-ATC-0440",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-050",
+      "unifiedAcceptanceId": "UNI-ATC-0440",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "duplicate_scenario"
+    },
+    {
+      "aliasId": "INT-ATC-026",
+      "unifiedAcceptanceId": "UNI-ATC-0441",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-027",
+      "unifiedAcceptanceId": "UNI-ATC-0442",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-028",
+      "unifiedAcceptanceId": "UNI-ATC-0443",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-029",
+      "unifiedAcceptanceId": "UNI-ATC-0444",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-ATC-030",
+      "unifiedAcceptanceId": "UNI-ATC-0445",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-COV-EVENTS",
+      "unifiedAcceptanceId": "UNI-ATC-0446",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-COV-ROUTES",
+      "unifiedAcceptanceId": "UNI-ATC-0447",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-COV-WORKERS",
+      "unifiedAcceptanceId": "UNI-ATC-0448",
+      "sourcePhase": "P1.4",
+      "sourceRegistry": "p14/integration-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0449",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0450",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0451",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0452",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0453",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-006",
+      "unifiedAcceptanceId": "UNI-ATC-0454",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-007",
+      "unifiedAcceptanceId": "UNI-ATC-0455",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-008",
+      "unifiedAcceptanceId": "UNI-ATC-0456",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-009",
+      "unifiedAcceptanceId": "UNI-ATC-0457",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-010",
+      "unifiedAcceptanceId": "UNI-ATC-0458",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-011",
+      "unifiedAcceptanceId": "UNI-ATC-0459",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-012",
+      "unifiedAcceptanceId": "UNI-ATC-0460",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-013",
+      "unifiedAcceptanceId": "UNI-ATC-0461",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-014",
+      "unifiedAcceptanceId": "UNI-ATC-0462",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-015",
+      "unifiedAcceptanceId": "UNI-ATC-0463",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-016",
+      "unifiedAcceptanceId": "UNI-ATC-0464",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-017",
+      "unifiedAcceptanceId": "UNI-ATC-0465",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-019",
+      "unifiedAcceptanceId": "UNI-ATC-0466",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-020",
+      "unifiedAcceptanceId": "UNI-ATC-0467",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-021",
+      "unifiedAcceptanceId": "UNI-ATC-0468",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-022",
+      "unifiedAcceptanceId": "UNI-ATC-0469",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-023",
+      "unifiedAcceptanceId": "UNI-ATC-0470",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-024",
+      "unifiedAcceptanceId": "UNI-ATC-0471",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-025",
+      "unifiedAcceptanceId": "UNI-ATC-0472",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-026",
+      "unifiedAcceptanceId": "UNI-ATC-0473",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-027",
+      "unifiedAcceptanceId": "UNI-ATC-0474",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-028",
+      "unifiedAcceptanceId": "UNI-ATC-0475",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-029",
+      "unifiedAcceptanceId": "UNI-ATC-0476",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-030",
+      "unifiedAcceptanceId": "UNI-ATC-0477",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-031",
+      "unifiedAcceptanceId": "UNI-ATC-0478",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-032",
+      "unifiedAcceptanceId": "UNI-ATC-0479",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-033",
+      "unifiedAcceptanceId": "UNI-ATC-0480",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-034",
+      "unifiedAcceptanceId": "UNI-ATC-0481",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-035",
+      "unifiedAcceptanceId": "UNI-ATC-0482",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-036",
+      "unifiedAcceptanceId": "UNI-ATC-0483",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-037",
+      "unifiedAcceptanceId": "UNI-ATC-0484",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-038",
+      "unifiedAcceptanceId": "UNI-ATC-0485",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-039",
+      "unifiedAcceptanceId": "UNI-ATC-0486",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-040",
+      "unifiedAcceptanceId": "UNI-ATC-0487",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-041",
+      "unifiedAcceptanceId": "UNI-ATC-0488",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-042",
+      "unifiedAcceptanceId": "UNI-ATC-0489",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-043",
+      "unifiedAcceptanceId": "UNI-ATC-0490",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-044",
+      "unifiedAcceptanceId": "UNI-ATC-0491",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-045",
+      "unifiedAcceptanceId": "UNI-ATC-0492",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-046",
+      "unifiedAcceptanceId": "UNI-ATC-0493",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-047",
+      "unifiedAcceptanceId": "UNI-ATC-0494",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-048",
+      "unifiedAcceptanceId": "UNI-ATC-0495",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-049",
+      "unifiedAcceptanceId": "UNI-ATC-0496",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-ATC-050",
+      "unifiedAcceptanceId": "UNI-ATC-0497",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-COLLECTIONS",
+      "unifiedAcceptanceId": "UNI-ATC-0498",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-DIRECT-COST",
+      "unifiedAcceptanceId": "UNI-ATC-0499",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-DISCOUNTS",
+      "unifiedAcceptanceId": "UNI-ATC-0500",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-GROSS-SALES",
+      "unifiedAcceptanceId": "UNI-ATC-0501",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-NET-SALES",
+      "unifiedAcceptanceId": "UNI-ATC-0502",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-OPERATING-EXPENSE",
+      "unifiedAcceptanceId": "UNI-ATC-0503",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-OUTSTANDING-AR",
+      "unifiedAcceptanceId": "UNI-ATC-0504",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-OVERHEAD-ALLOC",
+      "unifiedAcceptanceId": "UNI-ATC-0505",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-PAYMENTS",
+      "unifiedAcceptanceId": "UNI-ATC-0506",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-PURCHASE-RETURNS",
+      "unifiedAcceptanceId": "UNI-ATC-0507",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-PURCHASES",
+      "unifiedAcceptanceId": "UNI-ATC-0508",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "INT-P15-MET-FIN-SALES-RETURNS",
+      "unifiedAcceptanceId": "UNI-ATC-0509",
+      "sourcePhase": "P1.5",
+      "sourceRegistry": "p15/intelligence-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0510",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0511",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0512",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0513",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0514",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-007",
+      "unifiedAcceptanceId": "UNI-ATC-0515",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-008",
+      "unifiedAcceptanceId": "UNI-ATC-0516",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-009",
+      "unifiedAcceptanceId": "UNI-ATC-0517",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-010",
+      "unifiedAcceptanceId": "UNI-ATC-0518",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-011",
+      "unifiedAcceptanceId": "UNI-ATC-0519",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-012",
+      "unifiedAcceptanceId": "UNI-ATC-0520",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-013",
+      "unifiedAcceptanceId": "UNI-ATC-0521",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-014",
+      "unifiedAcceptanceId": "UNI-ATC-0522",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-015",
+      "unifiedAcceptanceId": "UNI-ATC-0523",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-016",
+      "unifiedAcceptanceId": "UNI-ATC-0524",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-017",
+      "unifiedAcceptanceId": "UNI-ATC-0525",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-018",
+      "unifiedAcceptanceId": "UNI-ATC-0526",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-019",
+      "unifiedAcceptanceId": "UNI-ATC-0527",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-020",
+      "unifiedAcceptanceId": "UNI-ATC-0528",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-021",
+      "unifiedAcceptanceId": "UNI-ATC-0529",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-022",
+      "unifiedAcceptanceId": "UNI-ATC-0530",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-023",
+      "unifiedAcceptanceId": "UNI-ATC-0531",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-024",
+      "unifiedAcceptanceId": "UNI-ATC-0532",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-025",
+      "unifiedAcceptanceId": "UNI-ATC-0533",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-026",
+      "unifiedAcceptanceId": "UNI-ATC-0534",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-027",
+      "unifiedAcceptanceId": "UNI-ATC-0535",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-028",
+      "unifiedAcceptanceId": "UNI-ATC-0536",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-029",
+      "unifiedAcceptanceId": "UNI-ATC-0537",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-030",
+      "unifiedAcceptanceId": "UNI-ATC-0538",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-031",
+      "unifiedAcceptanceId": "UNI-ATC-0539",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-032",
+      "unifiedAcceptanceId": "UNI-ATC-0540",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-033",
+      "unifiedAcceptanceId": "UNI-ATC-0541",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-034",
+      "unifiedAcceptanceId": "UNI-ATC-0542",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-035",
+      "unifiedAcceptanceId": "UNI-ATC-0543",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-036",
+      "unifiedAcceptanceId": "UNI-ATC-0544",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-037",
+      "unifiedAcceptanceId": "UNI-ATC-0545",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-038",
+      "unifiedAcceptanceId": "UNI-ATC-0546",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-039",
+      "unifiedAcceptanceId": "UNI-ATC-0547",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-040",
+      "unifiedAcceptanceId": "UNI-ATC-0548",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-041",
+      "unifiedAcceptanceId": "UNI-ATC-0549",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-042",
+      "unifiedAcceptanceId": "UNI-ATC-0550",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-043",
+      "unifiedAcceptanceId": "UNI-ATC-0551",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-044",
+      "unifiedAcceptanceId": "UNI-ATC-0552",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-045",
+      "unifiedAcceptanceId": "UNI-ATC-0553",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-046",
+      "unifiedAcceptanceId": "UNI-ATC-0554",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-047",
+      "unifiedAcceptanceId": "UNI-ATC-0555",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-048",
+      "unifiedAcceptanceId": "UNI-ATC-0556",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-049",
+      "unifiedAcceptanceId": "UNI-ATC-0557",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-051",
+      "unifiedAcceptanceId": "UNI-ATC-0558",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-052",
+      "unifiedAcceptanceId": "UNI-ATC-0559",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-053",
+      "unifiedAcceptanceId": "UNI-ATC-0560",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-054",
+      "unifiedAcceptanceId": "UNI-ATC-0561",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-055",
+      "unifiedAcceptanceId": "UNI-ATC-0562",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-056",
+      "unifiedAcceptanceId": "UNI-ATC-0563",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-057",
+      "unifiedAcceptanceId": "UNI-ATC-0564",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-ATC-058",
+      "unifiedAcceptanceId": "UNI-ATC-0565",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-activity_evidence",
+      "unifiedAcceptanceId": "UNI-ATC-0566",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-approvals",
+      "unifiedAcceptanceId": "UNI-ATC-0567",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-catalogue_categories",
+      "unifiedAcceptanceId": "UNI-ATC-0568",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-company_access",
+      "unifiedAcceptanceId": "UNI-ATC-0569",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-connected_moments_transfers",
+      "unifiedAcceptanceId": "UNI-ATC-0570",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-drafts",
+      "unifiedAcceptanceId": "UNI-ATC-0571",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-finance",
+      "unifiedAcceptanceId": "UNI-ATC-0572",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-guided_setup",
+      "unifiedAcceptanceId": "UNI-ATC-0573",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-inventory",
+      "unifiedAcceptanceId": "UNI-ATC-0574",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-locations",
+      "unifiedAcceptanceId": "UNI-ATC-0575",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-manufacturing_production",
+      "unifiedAcceptanceId": "UNI-ATC-0576",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-marketing_campaigns",
+      "unifiedAcceptanceId": "UNI-ATC-0577",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-media_attachments",
+      "unifiedAcceptanceId": "UNI-ATC-0578",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-memory_stories",
+      "unifiedAcceptanceId": "UNI-ATC-0579",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-moment_lifecycle",
+      "unifiedAcceptanceId": "UNI-ATC-0580",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-orders_fulfilment",
+      "unifiedAcceptanceId": "UNI-ATC-0581",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-parties_relationships",
+      "unifiedAcceptanceId": "UNI-ATC-0582",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-plans_targets",
+      "unifiedAcceptanceId": "UNI-ATC-0583",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-taxation",
+      "unifiedAcceptanceId": "UNI-ATC-0584",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16-FAM-units_conversions",
+      "unifiedAcceptanceId": "UNI-ATC-0585",
+      "sourcePhase": "P1.6",
+      "sourceRegistry": "p16/security-acceptance-registry.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-001",
+      "unifiedAcceptanceId": "UNI-ATC-0586",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-002",
+      "unifiedAcceptanceId": "UNI-ATC-0587",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-003",
+      "unifiedAcceptanceId": "UNI-ATC-0588",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-004",
+      "unifiedAcceptanceId": "UNI-ATC-0589",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-005",
+      "unifiedAcceptanceId": "UNI-ATC-0590",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-006",
+      "unifiedAcceptanceId": "UNI-ATC-0591",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-007",
+      "unifiedAcceptanceId": "UNI-ATC-0592",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-008",
+      "unifiedAcceptanceId": "UNI-ATC-0593",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-009",
+      "unifiedAcceptanceId": "UNI-ATC-0594",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-010",
+      "unifiedAcceptanceId": "UNI-ATC-0595",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-011",
+      "unifiedAcceptanceId": "UNI-ATC-0596",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-012",
+      "unifiedAcceptanceId": "UNI-ATC-0597",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-013",
+      "unifiedAcceptanceId": "UNI-ATC-0598",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-014",
+      "unifiedAcceptanceId": "UNI-ATC-0599",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-015",
+      "unifiedAcceptanceId": "UNI-ATC-0600",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-016",
+      "unifiedAcceptanceId": "UNI-ATC-0601",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-017",
+      "unifiedAcceptanceId": "UNI-ATC-0602",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-018",
+      "unifiedAcceptanceId": "UNI-ATC-0603",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-019",
+      "unifiedAcceptanceId": "UNI-ATC-0604",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-020",
+      "unifiedAcceptanceId": "UNI-ATC-0605",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-021",
+      "unifiedAcceptanceId": "UNI-ATC-0606",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-022",
+      "unifiedAcceptanceId": "UNI-ATC-0607",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-023",
+      "unifiedAcceptanceId": "UNI-ATC-0608",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-024",
+      "unifiedAcceptanceId": "UNI-ATC-0609",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-025",
+      "unifiedAcceptanceId": "UNI-ATC-0610",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-026",
+      "unifiedAcceptanceId": "UNI-ATC-0611",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-027",
+      "unifiedAcceptanceId": "UNI-ATC-0612",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-028",
+      "unifiedAcceptanceId": "UNI-ATC-0613",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-029",
+      "unifiedAcceptanceId": "UNI-ATC-0614",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-030",
+      "unifiedAcceptanceId": "UNI-ATC-0615",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-031",
+      "unifiedAcceptanceId": "UNI-ATC-0616",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-032",
+      "unifiedAcceptanceId": "UNI-ATC-0617",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-033",
+      "unifiedAcceptanceId": "UNI-ATC-0618",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-034",
+      "unifiedAcceptanceId": "UNI-ATC-0619",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-035",
+      "unifiedAcceptanceId": "UNI-ATC-0620",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-036",
+      "unifiedAcceptanceId": "UNI-ATC-0621",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-037",
+      "unifiedAcceptanceId": "UNI-ATC-0622",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-038",
+      "unifiedAcceptanceId": "UNI-ATC-0623",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-039",
+      "unifiedAcceptanceId": "UNI-ATC-0624",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-040",
+      "unifiedAcceptanceId": "UNI-ATC-0625",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-041",
+      "unifiedAcceptanceId": "UNI-ATC-0626",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-042",
+      "unifiedAcceptanceId": "UNI-ATC-0627",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-043",
+      "unifiedAcceptanceId": "UNI-ATC-0628",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-044",
+      "unifiedAcceptanceId": "UNI-ATC-0629",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-045",
+      "unifiedAcceptanceId": "UNI-ATC-0630",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-046",
+      "unifiedAcceptanceId": "UNI-ATC-0631",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-047",
+      "unifiedAcceptanceId": "UNI-ATC-0632",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-048",
+      "unifiedAcceptanceId": "UNI-ATC-0633",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-049",
+      "unifiedAcceptanceId": "UNI-ATC-0634",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-050",
+      "unifiedAcceptanceId": "UNI-ATC-0635",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-051",
+      "unifiedAcceptanceId": "UNI-ATC-0636",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-052",
+      "unifiedAcceptanceId": "UNI-ATC-0637",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-053",
+      "unifiedAcceptanceId": "UNI-ATC-0638",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-054",
+      "unifiedAcceptanceId": "UNI-ATC-0639",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-055",
+      "unifiedAcceptanceId": "UNI-ATC-0640",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-056",
+      "unifiedAcceptanceId": "UNI-ATC-0641",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-057",
+      "unifiedAcceptanceId": "UNI-ATC-0642",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-058",
+      "unifiedAcceptanceId": "UNI-ATC-0643",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-059",
+      "unifiedAcceptanceId": "UNI-ATC-0644",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-060",
+      "unifiedAcceptanceId": "UNI-ATC-0645",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-062",
+      "unifiedAcceptanceId": "UNI-ATC-0646",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-063",
+      "unifiedAcceptanceId": "UNI-ATC-0647",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    },
+    {
+      "aliasId": "SEC-P16A-ATC-064",
+      "unifiedAcceptanceId": "UNI-ATC-0648",
+      "sourcePhase": "P1.6A",
+      "sourceRegistry": "p16a/security-acceptance-map.json",
+      "relationship": "source_of"
+    }
+  ]
+}

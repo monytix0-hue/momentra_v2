@@ -1,0 +1,36 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "deferred": [
+    {
+      "acceptanceCriteria": [
+        "Document existing durable persistence on Android, iOS, and Web clients",
+        "Compare Room/SQLite/GRDB/SwiftData/IndexedDB candidates against current code",
+        "Produce encryption-at-rest gap analysis without selecting a library",
+        "Define migration risk for queue schema versioning per platform",
+        "Confirm spike gates WP-OFF-02 and WP-OFF-03 only",
+        "Confirm P2 foundation packages have zero dependency on storage library choice",
+        "Deliver recommendation options without product owner approval of a single stack",
+        "Record blockers for offline persistence implementation packages only"
+      ],
+      "blocksArchitectureFreeze": false,
+      "blocksOfflinePersistenceImpl": true,
+      "blocksP2Foundation": false,
+      "id": "ENG-P17A-LOCAL-STORAGE-TECH",
+      "spikeRegistry": "registries/p17af/local-storage-engineering-spike.json",
+      "status": "APPROVED_DEFERRED_ENGINEERING_SPIKE"
+    }
+  ],
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "unauthorizedRuntimeChanges": 0
+}

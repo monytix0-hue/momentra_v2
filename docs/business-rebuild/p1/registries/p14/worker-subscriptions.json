@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "subscriptions": [
+    {
+      "worker": "projection-worker",
+      "subscribes": [
+        "biz.v1.*"
+      ],
+      "queue": "momentra-outbox",
+      "runtimePathHint": "backend/workers/projection-worker",
+      "idempotent": true
+    },
+    {
+      "worker": "analytics-worker",
+      "subscribes": [
+        "biz.v1.finance.*",
+        "biz.v1.inventory.*",
+        "biz.v1.mfg.*",
+        "biz.v1.marketing.*",
+        "biz.v1.orders.*"
+      ],
+      "queue": "momentra-outbox",
+      "runtimePathHint": "backend/workers/analytics-worker",
+      "idempotent": true
+    },
+    {
+      "worker": "notification-worker",
+      "subscribes": [
+        "biz.v1.approvals.*",
+        "biz.v1.finance.*",
+        "biz.v1.inventory.*",
+        "biz.v1.transfer.*",
+        "biz.v1.mfg.*",
+        "biz.v1.marketing.*"
+      ],
+      "queue": "momentra-outbox",
+      "runtimePathHint": "backend/workers/notification-worker",
+      "idempotent": true
+    },
+    {
+      "worker": "memory-worker",
+      "subscribes": [
+        "biz.v1.stories.*",
+        "biz.v1.activity.*"
+      ],
+      "queue": "momentra-outbox",
+      "runtimePathHint": "backend/workers/memory-worker",
+      "idempotent": true
+    },
+    {
+      "worker": "scheduler",
+      "subscribes": [],
+      "produces": "scheduled_eval_jobs",
+      "runtimePathHint": "backend/workers/scheduler",
+      "idempotent": true
+    },
+    {
+      "worker": "fastapi-ai",
+      "subscribes": [],
+      "invokedBy": "memory-worker|analytics-insight-jobs",
+      "writesDomain": false,
+      "runtimePathHint": "backend/python/fastapi-ai"
+    }
+  ]
+}

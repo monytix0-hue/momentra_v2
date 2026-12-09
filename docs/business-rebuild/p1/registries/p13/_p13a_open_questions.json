@@ -1,0 +1,26 @@
+{
+  "questions": [
+    {
+      "id": "ENG-P14-01",
+      "question": "Exact monetary rounding scale for allocation residual (last-line vs largest-remainder) \u2014 engineering default last-line documented; confirm in P1.4 implementation tests",
+      "classification": "ENGINEERING",
+      "blocksArchitecture": false,
+      "autoApproved": false
+    },
+    {
+      "id": "ENG-P14-02",
+      "question": "Whether physical release with UNKNOWN_COST requires UI warning-only or hard acknowledge \u2014 contract permits release with COGS suppressed",
+      "classification": "ENGINEERING_UX",
+      "blocksArchitecture": false,
+      "autoApproved": false
+    },
+    {
+      "id": "REL-STAT-01",
+      "question": "Qualified statutory reviewer identity and checklist for India GST production release gate (ENG-P13-04)",
+      "classification": "STATUTORY_RELEASE_GATE",
+      "blocksArchitecture": false,
+      "blocksProductionTaxClaims": true,
+      "autoApproved": false
+    }
+  ]
+}

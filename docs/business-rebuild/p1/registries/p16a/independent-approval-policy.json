@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "policyId": "INDEP-APPR-01",
+  "decisionId": "SEC-P16-05",
+  "status": "APPROVED_ACTIVE",
+  "separationOfDuties": {
+    "independentApproverRequired": true,
+    "submitterCannotApprove": true,
+    "singleOwnerException": false,
+    "ownerSelfApprovalException": false,
+    "adminSelfApprovalException": false,
+    "breakGlassSelfApprovalException": false,
+    "identityComparison": "canonical_user_id",
+    "differentSessionsSameUserInsufficient": true
+  },
+  "singleOwnerBehavior": {
+    "nonApprovalOperations": "available",
+    "approvalRequiredWithoutIndependentApprover": "pending_or_blocked",
+    "selfApproval": false,
+    "autoApproval": false,
+    "userSafeExplanationRequired": true
+  },
+  "unknownCostInteraction": "ENG-P14-02 acknowledgement does not waive independent approval",
+  "integrityPreserved": [
+    "immutable_approved_payload",
+    "approval_policy_version",
+    "source_version",
+    "stock_availability",
+    "accounting_integrity",
+    "tax_validation",
+    "fx_validation",
+    "idempotency"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "counts": {
+    "originalDecisionIdsPreserved": 8,
+    "canonicalApprovedDispositions": 6,
+    "consolidatedDecisionAliases": 2,
+    "existingInvariantsReaffirmed": 1,
+    "supersededInterimPolicies": 2,
+    "affectedCommandContracts": 8,
+    "affectedDatabaseContracts": 8,
+    "affectedApiContracts": 6,
+    "affectedEventContracts": 4,
+    "affectedWorkerContracts": 5,
+    "affectedMetricDefinitions": 10,
+    "affectedWidgetDefinitions": 4,
+    "affectedProjectionContracts": 5,
+    "updatedAcceptanceContracts": 50,
+    "generatedArtifactsRegenerated": 11,
+    "registryIntegrityFailures": 0,
+    "remainingApprovalRequiredDecisionsForThisScope": 0,
+    "remainingImplementationDependencies": 2,
+    "activeReleaseGates": 1,
+    "unauthorizedRuntimeChanges": 0
+  },
+  "verdict": "PASS \u2014 ENGINEERING DECISIONS LOCKED \u2014 READY FOR P1.6"
+}

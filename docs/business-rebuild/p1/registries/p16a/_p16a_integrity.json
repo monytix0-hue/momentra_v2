@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "failures": [],
+  "verdict": "PASS \u2014 SECURITY DECISIONS LOCKED \u2014 READY FOR P1.7",
+  "remainingProductDecisions": [
+    {
+      "id": "SEC-P16A-EG-CONSENT",
+      "topic": "Customer Owner/Admin consent for emergency access",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_activation_without_defined_consent_policy",
+      "options": [
+        "A: Customer Owner consent required before ACTIVE",
+        "B: Customer Admin consent sufficient",
+        "C: Platform-only authorization without customer consent (exceptional path)"
+      ],
+      "recommendation": "Present explicit governance choice \u2014 do not enable ambiguous consent bypass",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_grant_activation_beyond_design_skeleton"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-DURATION",
+      "topic": "Maximum approved emergency access duration",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_grant_expiry_without_approved_max_duration",
+      "options": [
+        "A: Per-incident cap (numeric TBD)",
+        "B: Role-based cap (numeric TBD)"
+      ],
+      "recommendation": "Do not invent a numeric duration in design artifacts",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "default_automatic_expiry_policy"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-FINCLASS",
+      "topic": "Confidential financial field access under emergency grant",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_read_of_profit_and_governance_classified_fields",
+      "options": [
+        "A: Operational balances only",
+        "B: Include profit/governance classifications with extra authorization"
+      ],
+      "recommendation": "Fail closed \u2014 no profit/governance fields until explicitly approved",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_financial_profit_read",
+        "emergency_governance_financial_read"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-WRITE",
+      "topic": "Write operations under emergency grant",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_write_commands",
+      "options": [
+        "A: Read-only emergency access only",
+        "B: Limited write allowlist per incident"
+      ],
+      "recommendation": "Fail closed \u2014 writes denied until explicit product policy",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_inventory_write",
+        "emergency_finance_write",
+        "emergency_approval_authority"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-EXPORT",
+      "topic": "Downloads and exports under emergency grant",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_export_and_download",
+      "options": [
+        "A: Forbidden under emergency",
+        "B: Redacted export allowlist"
+      ],
+      "recommendation": "Fail closed \u2014 exports denied by default",
+      "productApprovalRequired": true,
+      "blocksCapability": [
+        "emergency_story_export",
+        "emergency_media_bulk_download",
+        "emergency_financial_export"
+      ]
+    },
+    {
+      "id": "SEC-P16A-EG-NOTIFY",
+      "topic": "Customer notification on emergency access",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_customer_notification",
+      "productApprovalRequired": true,
+      "blocksCapability": []
+    },
+    {
+      "id": "SEC-P16A-EG-REVIEW",
+      "topic": "Post-incident review requirements",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_access_post_review_governance",
+      "productApprovalRequired": true,
+      "blocksCapability": []
+    },
+    {
+      "id": "SEC-P16A-EG-RETENTION",
+      "topic": "Emergency audit retention period",
+      "status": "NEW_DECISION_REQUIRED",
+      "failClosedCapability": "emergency_audit_retention_policy",
+      "productApprovalRequired": true,
+      "blocksCapability": []
+    }
+  ]
+}

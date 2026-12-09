@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "periods": [
+    {
+      "periodId": "P-TODAY",
+      "label": "Today",
+      "timezone": "company_local",
+      "inclusiveStart": true,
+      "exclusiveEnd": true
+    },
+    {
+      "periodId": "P-YDAY",
+      "label": "Yesterday",
+      "timezone": "company_local"
+    },
+    {
+      "periodId": "P-WEEK",
+      "label": "Current week",
+      "fyRule": "company_config"
+    },
+    {
+      "periodId": "P-MONTH",
+      "label": "Current month",
+      "fyRule": "company_config"
+    },
+    {
+      "periodId": "P-QUARTER",
+      "label": "Current quarter",
+      "fyRule": "company_config"
+    },
+    {
+      "periodId": "P-FY",
+      "label": "Current financial year",
+      "fyRule": "company_config"
+    },
+    {
+      "periodId": "P-CUSTOM",
+      "label": "Custom range",
+      "partialCompareLabelRequired": true
+    },
+    {
+      "periodId": "P-LIFETIME",
+      "label": "Moment lifetime"
+    },
+    {
+      "periodId": "P-ASOF",
+      "label": "As-of date"
+    },
+    {
+      "periodId": "P-PREV-EQ",
+      "label": "Previous equivalent period",
+      "zeroBaselineBehavior": "not_comparable_not_infinite_growth"
+    }
+  ]
+}

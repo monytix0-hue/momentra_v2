@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "widgetId": "W-REQ-TD-PULSE-FINANCE",
+      "surfaceId": "REQ-TD-PULSE-FINANCE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "COMPANY_FINANCIAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-ATTN",
+      "surfaceId": "REQ-TD-PULSE-ATTN",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-PAY",
+      "surfaceId": "REQ-TD-PULSE-PAY",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-TARGET",
+      "surfaceId": "REQ-TD-PULSE-TARGET",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-DIST",
+      "surfaceId": "REQ-TD-PULSE-DIST",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-ACT",
+      "surfaceId": "REQ-TD-PULSE-ACT",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-PULSE-GST",
+      "surfaceId": "REQ-TD-PULSE-GST",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-ORDERS",
+      "surfaceId": "REQ-TD-MOM-ORDERS",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-STOCK",
+      "surfaceId": "REQ-TD-MOM-STOCK",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE",
+      "surfaceId": "REQ-TD-LIFE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM",
+      "surfaceId": "REQ-TD-MEM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-QA-HUB",
+      "surfaceId": "REQ-TD-QA-HUB",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-HUB",
+      "surfaceId": "REQ-TD-CM-HUB",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-WIM",
+      "surfaceId": "REQ-MFG-PULSE-WIM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM",
+      "surfaceId": "REQ-MFG-MOM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-LIFE",
+      "surfaceId": "REQ-MFG-LIFE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MEM",
+      "surfaceId": "REQ-MFG-MEM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-RTL-PULSE",
+      "surfaceId": "REQ-RTL-PULSE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-RTL-MEM",
+      "surfaceId": "REQ-RTL-MEM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-RTL-MOM",
+      "surfaceId": "REQ-RTL-MOM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-RTL-LIFE",
+      "surfaceId": "REQ-RTL-LIFE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-PULSE",
+      "surfaceId": "REQ-MKT-PULSE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-MOM",
+      "surfaceId": "REQ-MKT-MOM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-LIFE",
+      "surfaceId": "REQ-MKT-LIFE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-MEM",
+      "surfaceId": "REQ-MKT-MEM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-LOADING",
+      "surfaceId": "REQ-SHARED-STATE-LOADING",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-EMPTY",
+      "surfaceId": "REQ-SHARED-STATE-EMPTY",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-ERROR",
+      "surfaceId": "REQ-SHARED-STATE-ERROR",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-RESTRICTED",
+      "surfaceId": "REQ-SHARED-STATE-RESTRICTED",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-OFFLINE",
+      "surfaceId": "REQ-SHARED-STATE-OFFLINE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "surfaceId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M01",
+      "surfaceId": "REQ-TD-MOM-AN-M01",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M04",
+      "surfaceId": "REQ-TD-MOM-AN-M04",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M02",
+      "surfaceId": "REQ-TD-MOM-AN-M02",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-AN-M03",
+      "surfaceId": "REQ-TD-MOM-AN-M03",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-DEALER",
+      "surfaceId": "REQ-TD-MOM-DEALER",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MOM-WH",
+      "surfaceId": "REQ-TD-MOM-WH",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-1",
+      "surfaceId": "REQ-TD-LIFE-1",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-2",
+      "surfaceId": "REQ-TD-LIFE-2",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-3",
+      "surfaceId": "REQ-TD-LIFE-3",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-4",
+      "surfaceId": "REQ-TD-LIFE-4",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-5",
+      "surfaceId": "REQ-TD-LIFE-5",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-LIFE-6",
+      "surfaceId": "REQ-TD-LIFE-6",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-1",
+      "surfaceId": "REQ-TD-MEM-1",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-2",
+      "surfaceId": "REQ-TD-MEM-2",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-3",
+      "surfaceId": "REQ-TD-MEM-3",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-4",
+      "surfaceId": "REQ-TD-MEM-4",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-5",
+      "surfaceId": "REQ-TD-MEM-5",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-6",
+      "surfaceId": "REQ-TD-MEM-6",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-7",
+      "surfaceId": "REQ-TD-MEM-7",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-8",
+      "surfaceId": "REQ-TD-MEM-8",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-9",
+      "surfaceId": "REQ-TD-MEM-9",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-10",
+      "surfaceId": "REQ-TD-MEM-10",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-11",
+      "surfaceId": "REQ-TD-MEM-11",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-MEM-12",
+      "surfaceId": "REQ-TD-MEM-12",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-HIST",
+      "surfaceId": "REQ-TD-CM-HIST",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-TD-CM-STOCK",
+      "surfaceId": "REQ-TD-CM-STOCK",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ATTN",
+      "surfaceId": "REQ-MFG-PULSE-ATTN",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-QUAL",
+      "surfaceId": "REQ-MFG-PULSE-QUAL",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ORD",
+      "surfaceId": "REQ-MFG-PULSE-ORD",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-MAT",
+      "surfaceId": "REQ-MFG-PULSE-MAT",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-SALES",
+      "surfaceId": "REQ-MFG-PULSE-SALES",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COST",
+      "surfaceId": "REQ-MFG-PULSE-COST",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-PROFIT-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "COMPANY_FINANCIAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-COLLECT",
+      "surfaceId": "REQ-MFG-PULSE-COLLECT",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-PAY",
+      "surfaceId": "REQ-MFG-PULSE-PAY",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-STOCK",
+      "surfaceId": "REQ-MFG-PULSE-STOCK",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-RHYTHM",
+      "surfaceId": "REQ-MFG-PULSE-RHYTHM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-ACT",
+      "surfaceId": "REQ-MFG-PULSE-ACT",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-PULSE-GST",
+      "surfaceId": "REQ-MFG-PULSE-GST",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PLANS",
+      "surfaceId": "REQ-MFG-MOM-PLANS",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-CO",
+      "surfaceId": "REQ-MFG-MOM-CO",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PO",
+      "surfaceId": "REQ-MFG-MOM-PO",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-PEOPLE",
+      "surfaceId": "REQ-MFG-MOM-PEOPLE",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MFG-MOM-MONEY",
+      "surfaceId": "REQ-MFG-MOM-MONEY",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-RTL-CM",
+      "surfaceId": "REQ-RTL-CM",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P01",
+      "surfaceId": "REQ-MKT-AN-P01",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P02",
+      "surfaceId": "REQ-MKT-AN-P02",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P03",
+      "surfaceId": "REQ-MKT-AN-P03",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P04",
+      "surfaceId": "REQ-MKT-AN-P04",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-P05",
+      "surfaceId": "REQ-MKT-AN-P05",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M01",
+      "surfaceId": "REQ-MKT-AN-M01",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M02",
+      "surfaceId": "REQ-MKT-AN-M02",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M03",
+      "surfaceId": "REQ-MKT-AN-M03",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-M04",
+      "surfaceId": "REQ-MKT-AN-M04",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L01",
+      "surfaceId": "REQ-MKT-AN-L01",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L02",
+      "surfaceId": "REQ-MKT-AN-L02",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L03",
+      "surfaceId": "REQ-MKT-AN-L03",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-L04",
+      "surfaceId": "REQ-MKT-AN-L04",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME01",
+      "surfaceId": "REQ-MKT-AN-ME01",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME02",
+      "surfaceId": "REQ-MKT-AN-ME02",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME03",
+      "surfaceId": "REQ-MKT-AN-ME03",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-MKT-AN-ME04",
+      "surfaceId": "REQ-MKT-AN-ME04",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-SETTINGS",
+      "surfaceId": "REQ-SHARED-SETTINGS",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-DRAFTS",
+      "surfaceId": "REQ-SHARED-DRAFTS",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-EXPORT",
+      "surfaceId": "REQ-SHARED-EXPORT",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-APPROVAL-SHEET",
+      "surfaceId": "REQ-SHARED-APPROVAL-SHEET",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-SHARED-SOURCE-DRILL",
+      "surfaceId": "REQ-SHARED-SOURCE-DRILL",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-FIN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-P11A-D04-PENDING",
+      "surfaceId": "REQ-P11A-D04-PENDING",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-INV-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    },
+    {
+      "widgetId": "W-REQ-P11A-D15-METRICS",
+      "surfaceId": "REQ-P11A-D15-METRICS",
+      "requiredPermissionIds": [
+        "PERM-ANALYTICS-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "financialVisibilityMin": "OPERATIONAL",
+      "hideBalancesNotSecurity": true,
+      "filterBeforeAggregate": true
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "packageCount": 10,
+  "packages": [
+    {
+      "id": "WP-P2-FOUNDATION",
+      "phase": "P2",
+      "title": "Business foundation, company governance, security and shared command infrastructure",
+      "objective": "Isolate biz schema/module, tenant persistence, authz, audit, idempotency, runCommand",
+      "dependsOn": [],
+      "securityInline": true,
+      "outboxInline": true,
+      "proposedOwnership": "backend/typescript/src/modules/ (biz isolation \u2014 path TBD at P2)"
+    },
+    {
+      "id": "WP-P3-FINANCE",
+      "phase": "P3",
+      "title": "Shared finance, obligations, taxation, FX and financial corrections",
+      "objective": "Journal posting, tax/FX snapshots, obligations, settlements, reversals",
+      "dependsOn": [
+        "WP-P2-FOUNDATION"
+      ],
+      "securityInline": true
+    },
+    {
+      "id": "WP-P4-INVENTORY",
+      "phase": "P4",
+      "title": "Shared inventory, FIFO, reservations, orders, fulfilment and transfers",
+      "objective": "Stock ledger, ownership/custody, FIFO, reservations, connected-moment transfers",
+      "dependsOn": [
+        "WP-P2-FOUNDATION",
+        "WP-P3-FINANCE"
+      ],
+      "securityInline": true
+    },
+    {
+      "id": "WP-P5-TRADING",
+      "phase": "P5",
+      "title": "Trading and Distribution industry pack",
+      "dependsOn": [
+        "WP-P3-FINANCE",
+        "WP-P4-INVENTORY"
+      ]
+    },
+    {
+      "id": "WP-P6-RETAIL",
+      "phase": "P6",
+      "title": "Retail Store industry pack (no new Retail order creation)",
+      "dependsOn": [
+        "WP-P3-FINANCE",
+        "WP-P4-INVENTORY"
+      ]
+    },
+    {
+      "id": "WP-P7-MFG",
+      "phase": "P7",
+      "title": "Manufacturing and MTO/job-work industry pack",
+      "dependsOn": [
+        "WP-P3-FINANCE",
+        "WP-P4-INVENTORY"
+      ]
+    },
+    {
+      "id": "WP-P8-CAMPAIGN",
+      "phase": "P8",
+      "title": "Marketing and Campaigns (Client + Own Business)",
+      "dependsOn": [
+        "WP-P3-FINANCE"
+      ]
+    },
+    {
+      "id": "WP-P9-INTEL",
+      "phase": "P9",
+      "title": "Analytics, widgets, projections and Memory",
+      "dependsOn": [
+        "WP-P5-TRADING",
+        "WP-P6-RETAIL",
+        "WP-P7-MFG",
+        "WP-P8-CAMPAIGN"
+      ]
+    },
+    {
+      "id": "WP-P10-AI",
+      "phase": "P10",
+      "title": "AI, Stories, attention and notifications",
+      "dependsOn": [
+        "WP-P9-INTEL"
+      ]
+    },
+    {
+      "id": "WP-P11-RELEASE",
+      "phase": "P11",
+      "title": "Cross-platform integration, verification and release readiness",
+      "dependsOn": [
+        "WP-P10-AI",
+        "WP-P2-FOUNDATION"
+      ],
+      "releaseGates": [
+        "REL-STAT-01",
+        "ENG-P14-04",
+        "REL-PROD-HOLD-01"
+      ]
+    }
+  ],
+  "sequenceNote": "Security/audit/outbox ship with owning capabilities, not deferred to P11"
+}

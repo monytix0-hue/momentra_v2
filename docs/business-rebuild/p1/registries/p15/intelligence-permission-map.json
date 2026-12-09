@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "permissions": [
+    {
+      "artifact": "metric",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "widget",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "drilldown",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "attention",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "memory",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "story",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "ai_insight",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    },
+    {
+      "artifact": "export",
+      "scopes": [
+        "company",
+        "moment",
+        "capability",
+        "role",
+        "finance_visibility"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "p1.1a-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "companyAuthorizationBoundary": true,
+  "momentTypes": [
+    {
+      "id": "TRADING_DISTRIBUTION",
+      "label": "Trading & Distribution",
+      "unifies": [
+        "Trading",
+        "Wholesale",
+        "Distribution",
+        "Dealership"
+      ],
+      "setupCapabilities": [
+        "BUY_RESELL",
+        "DISTRIBUTE",
+        "DEALERSHIP",
+        "WHOLESALE"
+      ],
+      "ownershipPreferences": [
+        "OWN_STOCK",
+        "CONSIGNMENT",
+        "BOTH",
+        "AGENCY"
+      ],
+      "sources": [
+        "trading/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+        "trading/momentra_trading_distribution_v5_0.html"
+      ],
+      "excluded": [
+        "Restaurant",
+        "Consumer Service"
+      ],
+      "approvedPolicies": [
+        "D-02",
+        "D-08",
+        "D-15"
+      ]
+    },
+    {
+      "id": "MANUFACTURING",
+      "label": "Manufacturing & Job Work",
+      "unifies": [
+        "Make & sell",
+        "Make to order (MTO)",
+        "Give job work",
+        "Take job work"
+      ],
+      "setupCapabilities": [
+        "MAKE_AND_SELL",
+        "MAKE_TO_ORDER",
+        "GIVE_JOB_WORK",
+        "TAKE_JOB_WORK"
+      ],
+      "sources": [
+        "manufacturing/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+        "manufacturing/momentra_manufacturing_v8_1.html"
+      ],
+      "phase1Exclusions": [
+        "MRP",
+        "Maintenance",
+        "Capacity planning",
+        "Deep industry routing"
+      ],
+      "approvedPolicies": [
+        "D-05",
+        "D-06",
+        "D-17",
+        "D-24"
+      ]
+    },
+    {
+      "id": "RETAIL_STORE",
+      "label": "Retail Store",
+      "unifies": [
+        "Retail counter"
+      ],
+      "forbiddenCapabilities": [
+        "CREATE_CUSTOMER_ORDER",
+        "CREATE_PURCHASE_ORDER",
+        "FULFILMENT_ROUTE",
+        "COMMITMENTS_ROUTE"
+      ],
+      "sources": [
+        "retail/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+        "retail/momentra_retail_v2_3.html"
+      ],
+      "excluded": [
+        "Restaurant",
+        "Consumer Service"
+      ],
+      "approvedPolicies": [
+        "D-03",
+        "D-04"
+      ]
+    },
+    {
+      "id": "CLIENT_CAMPAIGN",
+      "label": "Client Campaign",
+      "unifies": [
+        "Agency client marketing"
+      ],
+      "immutableType": true,
+      "finance": {
+        "clientInvoice": true,
+        "clientCollection": true,
+        "clientFunding": true
+      },
+      "sources": [
+        "marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+        "marketing/momentra_marketing_campaigns_v1_0.html"
+      ]
+    },
+    {
+      "id": "OWN_BUSINESS_CAMPAIGN",
+      "label": "Own Business Campaign",
+      "unifies": [
+        "Own brand marketing"
+      ],
+      "immutableType": true,
+      "finance": {
+        "clientInvoice": false,
+        "clientCollection": false,
+        "clientFunding": false
+      },
+      "attributedSalesAreObservationsOnly": true,
+      "sources": [
+        "marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+        "marketing/momentra_marketing_campaigns_v1_0.html"
+      ]
+    }
+  ],
+  "p11aNote": "14 PRODUCT_APPROVAL_REQUIRED decisions locked PRODUCT_OWNER_APPROVED; see product-decisions.json"
+}

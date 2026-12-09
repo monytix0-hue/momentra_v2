@@ -1,0 +1,1038 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "queries": [
+    {
+      "queryId": "Q-REQ-TD-PULSE-FINANCE",
+      "surfaceId": "REQ-TD-PULSE-FINANCE",
+      "operationId": "getPulse",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryPulseFinance"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ATTN",
+      "surfaceId": "REQ-TD-PULSE-ATTN",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryNeedsAttention"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-PAY",
+      "surfaceId": "REQ-TD-PULSE-PAY",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryPaymentReadiness"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-TARGET",
+      "surfaceId": "REQ-TD-PULSE-TARGET",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryTargets"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-DIST",
+      "surfaceId": "REQ-TD-PULSE-DIST",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryDistributionOverview"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-ACT",
+      "surfaceId": "REQ-TD-PULSE-ACT",
+      "operationId": "getActivityTimeline",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryRecentActivity"
+    },
+    {
+      "queryId": "Q-REQ-TD-PULSE-GST",
+      "surfaceId": "REQ-TD-PULSE-GST",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryGstPosition"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-ORDERS",
+      "surfaceId": "REQ-TD-MOM-ORDERS",
+      "operationId": "listOrders",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryOrdersCommitments"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-STOCK",
+      "surfaceId": "REQ-TD-MOM-STOCK",
+      "operationId": "getInventoryBalances",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryStockProducts"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE",
+      "surfaceId": "REQ-TD-LIFE",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeEcosystem"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM",
+      "surfaceId": "REQ-TD-MEM",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryJourney"
+    },
+    {
+      "queryId": "Q-REQ-TD-QA-HUB",
+      "surfaceId": "REQ-TD-QA-HUB",
+      "operationId": "getQuickAdds",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "OpenQuickAddHub"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HUB",
+      "surfaceId": "REQ-TD-CM-HUB",
+      "operationId": "listConnectedMoments",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "OpenConnectedHub"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-WIM",
+      "surfaceId": "REQ-MFG-PULSE-WIM",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryWorkInMotion"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM",
+      "surfaceId": "REQ-MFG-MOM",
+      "operationId": "getProductionProgress",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMomentsProduction"
+    },
+    {
+      "queryId": "Q-REQ-MFG-LIFE",
+      "surfaceId": "REQ-MFG-LIFE",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryLifeManufacturing"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MEM",
+      "surfaceId": "REQ-MFG-MEM",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMemoryManufacturing"
+    },
+    {
+      "queryId": "Q-REQ-RTL-PULSE",
+      "surfaceId": "REQ-RTL-PULSE",
+      "operationId": "getPulse",
+      "classification": "read_only",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailPulse"
+    },
+    {
+      "queryId": "Q-REQ-RTL-MEM",
+      "surfaceId": "REQ-RTL-MEM",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailMemory"
+    },
+    {
+      "queryId": "Q-REQ-RTL-MOM",
+      "surfaceId": "REQ-RTL-MOM",
+      "operationId": "getMomentsSurface",
+      "classification": "read_only",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailMoments"
+    },
+    {
+      "queryId": "Q-REQ-RTL-LIFE",
+      "surfaceId": "REQ-RTL-LIFE",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailLife"
+    },
+    {
+      "queryId": "Q-REQ-MKT-PULSE",
+      "surfaceId": "REQ-MKT-PULSE",
+      "operationId": "getPulse",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignPulse"
+    },
+    {
+      "queryId": "Q-REQ-MKT-MOM",
+      "surfaceId": "REQ-MKT-MOM",
+      "operationId": "getCampaignProgress",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignMoments"
+    },
+    {
+      "queryId": "Q-REQ-MKT-LIFE",
+      "surfaceId": "REQ-MKT-LIFE",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignLife"
+    },
+    {
+      "queryId": "Q-REQ-MKT-MEM",
+      "surfaceId": "REQ-MKT-MEM",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignMemory"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-LOADING",
+      "surfaceId": "REQ-SHARED-STATE-LOADING",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-EMPTY",
+      "surfaceId": "REQ-SHARED-STATE-EMPTY",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-ERROR",
+      "surfaceId": "REQ-SHARED-STATE-ERROR",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-RESTRICTED",
+      "surfaceId": "REQ-SHARED-STATE-RESTRICTED",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-OFFLINE",
+      "surfaceId": "REQ-SHARED-STATE-OFFLINE",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "surfaceId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M01",
+      "surfaceId": "REQ-TD-MOM-AN-M01",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM01"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M04",
+      "surfaceId": "REQ-TD-MOM-AN-M04",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM04"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M02",
+      "surfaceId": "REQ-TD-MOM-AN-M02",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM02"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-AN-M03",
+      "surfaceId": "REQ-TD-MOM-AN-M03",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM03"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-DEALER",
+      "surfaceId": "REQ-TD-MOM-DEALER",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryDEALER"
+    },
+    {
+      "queryId": "Q-REQ-TD-MOM-WH",
+      "surfaceId": "REQ-TD-MOM-WH",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryWH"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-1",
+      "surfaceId": "REQ-TD-LIFE-1",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-2",
+      "surfaceId": "REQ-TD-LIFE-2",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-3",
+      "surfaceId": "REQ-TD-LIFE-3",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-4",
+      "surfaceId": "REQ-TD-LIFE-4",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-5",
+      "surfaceId": "REQ-TD-LIFE-5",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-LIFE-6",
+      "surfaceId": "REQ-TD-LIFE-6",
+      "operationId": "getLife",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-1",
+      "surfaceId": "REQ-TD-MEM-1",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-2",
+      "surfaceId": "REQ-TD-MEM-2",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-3",
+      "surfaceId": "REQ-TD-MEM-3",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-4",
+      "surfaceId": "REQ-TD-MEM-4",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-5",
+      "surfaceId": "REQ-TD-MEM-5",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-6",
+      "surfaceId": "REQ-TD-MEM-6",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-7",
+      "surfaceId": "REQ-TD-MEM-7",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-8",
+      "surfaceId": "REQ-TD-MEM-8",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-9",
+      "surfaceId": "REQ-TD-MEM-9",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-10",
+      "surfaceId": "REQ-TD-MEM-10",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-11",
+      "surfaceId": "REQ-TD-MEM-11",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-MEM-12",
+      "surfaceId": "REQ-TD-MEM-12",
+      "operationId": "getMemory",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-HIST",
+      "surfaceId": "REQ-TD-CM-HIST",
+      "operationId": "listConnectedMoments",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryTransferHistory"
+    },
+    {
+      "queryId": "Q-REQ-TD-CM-STOCK",
+      "surfaceId": "REQ-TD-CM-STOCK",
+      "operationId": "getInventoryBalances",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryCmStock"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ATTN",
+      "surfaceId": "REQ-MFG-PULSE-ATTN",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMfgAttention"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-QUAL",
+      "surfaceId": "REQ-MFG-PULSE-QUAL",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryQuality"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ORD",
+      "surfaceId": "REQ-MFG-PULSE-ORD",
+      "operationId": "listOrders",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryOpenOrders"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-MAT",
+      "surfaceId": "REQ-MFG-PULSE-MAT",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMaterials"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-SALES",
+      "surfaceId": "REQ-MFG-PULSE-SALES",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QuerySales"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COST",
+      "surfaceId": "REQ-MFG-PULSE-COST",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryCostProfit"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-COLLECT",
+      "surfaceId": "REQ-MFG-PULSE-COLLECT",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryToCollect"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-PAY",
+      "surfaceId": "REQ-MFG-PULSE-PAY",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryToPay"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-STOCK",
+      "surfaceId": "REQ-MFG-PULSE-STOCK",
+      "operationId": "getInventoryBalances",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryStock"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-RHYTHM",
+      "surfaceId": "REQ-MFG-PULSE-RHYTHM",
+      "operationId": "getProductionProgress",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryProductionRhythm"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-ACT",
+      "surfaceId": "REQ-MFG-PULSE-ACT",
+      "operationId": "getActivityTimeline",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryRecentActivity"
+    },
+    {
+      "queryId": "Q-REQ-MFG-PULSE-GST",
+      "surfaceId": "REQ-MFG-PULSE-GST",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryGstPosition"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PLANS",
+      "surfaceId": "REQ-MFG-MOM-PLANS",
+      "operationId": "getProductionProgress",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryProductionPlans"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-CO",
+      "surfaceId": "REQ-MFG-MOM-CO",
+      "operationId": "listOrders",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryCustomerOrders"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PO",
+      "surfaceId": "REQ-MFG-MOM-PO",
+      "operationId": "listOrders",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryPurchaseOrders"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-PEOPLE",
+      "surfaceId": "REQ-MFG-MOM-PEOPLE",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryPeopleCommitments"
+    },
+    {
+      "queryId": "Q-REQ-MFG-MOM-MONEY",
+      "surfaceId": "REQ-MFG-MOM-MONEY",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMoneyCommitments"
+    },
+    {
+      "queryId": "Q-REQ-RTL-CM",
+      "surfaceId": "REQ-RTL-CM",
+      "operationId": "listConnectedMoments",
+      "classification": "read_only",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "OpenConnectedHub"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P01",
+      "surfaceId": "REQ-MKT-AN-P01",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP01"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P02",
+      "surfaceId": "REQ-MKT-AN-P02",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP02"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P03",
+      "surfaceId": "REQ-MKT-AN-P03",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP03"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P04",
+      "surfaceId": "REQ-MKT-AN-P04",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP04"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-P05",
+      "surfaceId": "REQ-MKT-AN-P05",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP05"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M01",
+      "surfaceId": "REQ-MKT-AN-M01",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM01"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M02",
+      "surfaceId": "REQ-MKT-AN-M02",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM02"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M03",
+      "surfaceId": "REQ-MKT-AN-M03",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM03"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-M04",
+      "surfaceId": "REQ-MKT-AN-M04",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM04"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L01",
+      "surfaceId": "REQ-MKT-AN-L01",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL01"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L02",
+      "surfaceId": "REQ-MKT-AN-L02",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL02"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L03",
+      "surfaceId": "REQ-MKT-AN-L03",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL03"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-L04",
+      "surfaceId": "REQ-MKT-AN-L04",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL04"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME01",
+      "surfaceId": "REQ-MKT-AN-ME01",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME01"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME02",
+      "surfaceId": "REQ-MKT-AN-ME02",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME02"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME03",
+      "surfaceId": "REQ-MKT-AN-ME03",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME03"
+    },
+    {
+      "queryId": "Q-REQ-MKT-AN-ME04",
+      "surfaceId": "REQ-MKT-AN-ME04",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME04"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SETTINGS",
+      "surfaceId": "REQ-SHARED-SETTINGS",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenSETTINGS"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-DRAFTS",
+      "surfaceId": "REQ-SHARED-DRAFTS",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenDRAFTS"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-EXPORT",
+      "surfaceId": "REQ-SHARED-EXPORT",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenEXPORT"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-APPROVAL-SHEET",
+      "surfaceId": "REQ-SHARED-APPROVAL-SHEET",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenSHEET"
+    },
+    {
+      "queryId": "Q-REQ-SHARED-SOURCE-DRILL",
+      "surfaceId": "REQ-SHARED-SOURCE-DRILL",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenDRILL"
+    },
+    {
+      "queryId": "Q-REQ-P11A-D04-PENDING",
+      "surfaceId": "REQ-P11A-D04-PENDING",
+      "operationId": "listPendingHandovers",
+      "classification": "read_only",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryPendingHandover"
+    },
+    {
+      "queryId": "Q-REQ-P11A-D15-METRICS",
+      "surfaceId": "REQ-P11A-D15-METRICS",
+      "operationId": "batchWidgets",
+      "classification": "read_only",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryIndependentFulfilment"
+    }
+  ],
+  "unmappedReadSurfaces": []
+}

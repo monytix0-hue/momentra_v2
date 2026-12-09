@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": "p1.1a-draft",
+  "applicabilityValues": [
+    "REQUIRED",
+    "OPTIONAL",
+    "CONDITIONAL",
+    "FORBIDDEN"
+  ],
+  "momentTypes": [
+    "TRADING_DISTRIBUTION",
+    "MANUFACTURING",
+    "RETAIL_STORE",
+    "CLIENT_CAMPAIGN",
+    "OWN_BUSINESS_CAMPAIGN"
+  ],
+  "enforcedRules": [
+    "RETAIL_STORE FORBIDDEN: create new customer orders or purchase orders",
+    "OWN_BUSINESS_CAMPAIGN FORBIDDEN: client invoices and client collections",
+    "Campaign attributed sales do not create accounting sales",
+    "Manufacturing customer-owned custody does not become company-owned inventory",
+    "Internal stock transfers do not automatically create revenue",
+    "Amount-only sales and purchases do not infer physical stock quantities",
+    "Capability availability is not user authorization",
+    "P1.1A D-01: amount-only never invents stock; unknown tax \u2260 zero tax",
+    "P1.1A D-02: Phase 1 custody tags only; no commission settlement automation",
+    "P1.1A D-04: deferred handover uses reservation + pending issue, not a second sale",
+    "P1.1A D-08: Connected Moment transfers same-company only",
+    "P1.1A D-09: negative available stock hard-blocked; approval cannot bypass",
+    "P1.1A D-10: no silent FX conversion; cross-currency settlement disabled until approved"
+  ],
+  "capabilities": [
+    {
+      "id": "SETUP_GUIDED",
+      "label": "Guided setup",
+      "group": "setup",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "5 steps T&D/Mfg/Mkt; 4 steps Retail",
+      "sources": []
+    },
+    {
+      "id": "SETUP_GST",
+      "label": "GST/tax configuration",
+      "group": "setup",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "CONDITIONAL",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "CONDITIONAL",
+        "CLIENT_CAMPAIGN": "CONDITIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "CONDITIONAL"
+      },
+      "notes": "Conditional when tax enabled",
+      "sources": []
+    },
+    {
+      "id": "SETUP_OPENING_BALANCES",
+      "label": "Opening stock/AR/AP",
+      "group": "setup",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Marketing uses budget/funding not AR/AP openings",
+      "sources": []
+    },
+    {
+      "id": "SETUP_CAPABILITY_MULTISELECT",
+      "label": "Industry capability multi-select",
+      "group": "setup",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Retail subtype fixed; Campaign mode Client/Own",
+      "sources": []
+    },
+    {
+      "id": "SETUP_CAMPAIGN_MODE",
+      "label": "Campaign mode Client vs Own",
+      "group": "setup",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "Immutable after financial posting",
+      "sources": []
+    },
+    {
+      "id": "MASTER_PRODUCT",
+      "label": "Product/SKU master",
+      "group": "catalogue",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "Marketing offering optional",
+      "sources": []
+    },
+    {
+      "id": "MASTER_MATERIAL",
+      "label": "Material master",
+      "group": "catalogue",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MASTER_BOM",
+      "label": "BOM/Recipe",
+      "group": "catalogue",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MASTER_PARTY_CUSTOMER",
+      "label": "Customer/buyer party",
+      "group": "parties",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Retail walk-in anonymous OK; Marketing uses client/vendor",
+      "sources": []
+    },
+    {
+      "id": "MASTER_PARTY_SUPPLIER",
+      "label": "Supplier/payee",
+      "group": "parties",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MASTER_PRINCIPAL",
+      "label": "Principal/brand relationship",
+      "group": "parties",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Non-financial",
+      "sources": []
+    },
+    {
+      "id": "MASTER_LOCATION",
+      "label": "Location",
+      "group": "locations",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MASTER_CHANNEL",
+      "label": "Channel",
+      "group": "catalogue",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MASTER_JOB_WORKER",
+      "label": "Job worker/subcontractor",
+      "group": "parties",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "When job work enabled",
+      "sources": []
+    },
+    {
+      "id": "MASTER_MACHINE",
+      "label": "Machine",
+      "group": "catalogue",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_QUICK_SALE",
+      "label": "Quick amount sale",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_ITEMIZED_SALE",
+      "label": "Itemized sale",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_FAST_SELL",
+      "label": "Fast Sell counter basket",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_QUICK_PURCHASE",
+      "label": "Quick amount purchase",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_ITEMIZED_PURCHASE",
+      "label": "Itemized purchase",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_COLLECT",
+      "label": "Collect money / AR allocation",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "CONDITIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Client: collection; Own: FORBIDDEN client collect",
+      "sources": []
+    },
+    {
+      "id": "QA_PAY",
+      "label": "Pay someone / AP allocation",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "Marketing vendor payment",
+      "sources": []
+    },
+    {
+      "id": "QA_EXPENSE",
+      "label": "Record expense/spend",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_CUSTOMER_ORDER",
+      "label": "Create customer/sales order",
+      "group": "orders",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Retail FORBIDDEN",
+      "sources": []
+    },
+    {
+      "id": "QA_SUPPLIER_ORDER",
+      "label": "Create purchase/supplier order",
+      "group": "orders",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Retail FORBIDDEN",
+      "sources": []
+    },
+    {
+      "id": "QA_QUOTATION",
+      "label": "Create quotation",
+      "group": "orders",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Eligibility + partial conversion (D-17); commitment only",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-17"
+      ]
+    },
+    {
+      "id": "QA_DISPATCH",
+      "label": "Dispatch goods",
+      "group": "inventory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "CONDITIONAL",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Retail via handover/stock not order dispatch",
+      "sources": []
+    },
+    {
+      "id": "QA_RECEIVE",
+      "label": "Receive goods",
+      "group": "inventory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_STOCK_ADJUST",
+      "label": "Update/adjust stock",
+      "group": "inventory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_RETURN",
+      "label": "Return goods / credit",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_PLAN",
+      "label": "Revise plan/targets/budget",
+      "group": "plans",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_UPDATE",
+      "label": "Post update/issue",
+      "group": "activity",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "QA_APPROVAL",
+      "label": "Review/approval decision",
+      "group": "approvals",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "CM_SHARE",
+      "label": "Catalogue share",
+      "group": "connected",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Same-company catalogue share (D-08)",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "id": "CM_TRANSFER",
+      "label": "Cross-Moment stock transfer",
+      "group": "connected",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Same-company only (D-08); reject cross-company; no artificial revenue",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-08"
+      ]
+    },
+    {
+      "id": "MFG_PRODUCTION_PLAN",
+      "label": "Production plan",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_START_PRODUCTION",
+      "label": "Start/complete production run",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_QC",
+      "label": "QC disposition",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_PACK",
+      "label": "Pack products",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_REWORK",
+      "label": "Rework lot",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_JOB_WORK",
+      "label": "Job work order Give/Take",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_JOB_CUSTODY",
+      "label": "Job work custody movement",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Customer-owned \u2260 company inventory",
+      "sources": []
+    },
+    {
+      "id": "MFG_JOB_BILL",
+      "label": "Job work service invoice",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MFG_COST_ALLOC",
+      "label": "Production cost allocation",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Direct + manual overhead per D-05; not advanced absorption",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "id": "MKT_ACTIVITY",
+      "label": "Add activity",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MKT_PROGRESS",
+      "label": "Update progress",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MKT_SPEND",
+      "label": "Record campaign spend",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MKT_PAYMENT",
+      "label": "Record vendor payment",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MKT_CLIENT_INVOICE",
+      "label": "Record client invoice",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Own FORBIDDEN",
+      "sources": []
+    },
+    {
+      "id": "MKT_CLIENT_COLLECTION",
+      "label": "Record client collection",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Own FORBIDDEN",
+      "sources": []
+    },
+    {
+      "id": "MKT_CLIENT_FUNDING",
+      "label": "Record client funding",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Own FORBIDDEN; not fee revenue",
+      "sources": []
+    },
+    {
+      "id": "MKT_RESULT",
+      "label": "Campaign result observation",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "Not accounting sale",
+      "sources": []
+    },
+    {
+      "id": "MKT_CREATIVE",
+      "label": "Creative version",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MKT_CONTENT",
+      "label": "Content plan / publish",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "MKT_BOOKING",
+      "label": "Media booking commitment",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "Commitment \u2260 incurred until spend",
+      "sources": []
+    },
+    {
+      "id": "MKT_MILESTONE",
+      "label": "Milestone / deliverable",
+      "group": "marketing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "WIDGET_PULSE",
+      "label": "Pulse surface widgets",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "WIDGET_MOMENTS",
+      "label": "Moments surface widgets",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "WIDGET_LIFE",
+      "label": "Life surface widgets",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "WIDGET_MEMORY",
+      "label": "Memory surface widgets",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "WIDGET_DISTRIBUTION",
+      "label": "Distribution overview widgets",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "CONDITIONAL",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "When Distribute/Dealership",
+      "sources": []
+    },
+    {
+      "id": "WIDGET_GST",
+      "label": "GST position widget",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "CONDITIONAL",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "CONDITIONAL",
+        "CLIENT_CAMPAIGN": "CONDITIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "CONDITIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "EXPORT_REPORT",
+      "label": "Export/reporting",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "STORY_MOMENT",
+      "label": "Moment Stories",
+      "group": "memory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "",
+      "sources": []
+    },
+    {
+      "id": "TAX_AMOUNT_ONLY_STATES",
+      "label": "Amount-only tax classification states",
+      "group": "taxation",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "States NOT_APPLICABLE|TAX_INCLUDED|TAX_EXTRA|NOT_RECORDED; incompleteness visible; no fabricated heads",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-01"
+      ]
+    },
+    {
+      "id": "INV_OWNERSHIP_TAGS",
+      "label": "Stock ownership/custody tags",
+      "group": "inventory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Company-owned/consignment/agency/customer custody separation; Phase 1 no commission settlement",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-02"
+      ]
+    },
+    {
+      "id": "RTL_SOURCE_RECOVERY",
+      "label": "Retail source-linked fulfilment recovery",
+      "group": "inventory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Recover physical movement against verified sale/purchase; no order/PO/fulfil nav",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-03"
+      ]
+    },
+    {
+      "id": "RTL_DEFERRED_HANDOVER",
+      "label": "Retail deferred handover with reservation",
+      "group": "commercial",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "FORBIDDEN",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Reserve available; pending issue; complete against original sale",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-04"
+      ]
+    },
+    {
+      "id": "MFG_MANUAL_OVERHEAD",
+      "label": "Manual overhead allocation to production",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Allocate from eligible expenses; no duplicate expense; suppress unsupported margins",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-05"
+      ]
+    },
+    {
+      "id": "MFG_OWNERSHIP_MATRIX",
+      "label": "Job work per-line ownership matrix",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Explicit ownership on inputs/outputs/scrap/by-products; block ambiguous posts",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-06"
+      ]
+    },
+    {
+      "id": "INV_NEGATIVE_HARD_BLOCK",
+      "label": "Negative available stock hard block",
+      "group": "inventory",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "No override; corrections via adjustment only",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-09"
+      ]
+    },
+    {
+      "id": "FX_MANUAL_SNAPSHOT",
+      "label": "Manual FX snapshots for multi-currency",
+      "group": "finance",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "OPTIONAL",
+        "MANUFACTURING": "OPTIONAL",
+        "RETAIL_STORE": "OPTIONAL",
+        "CLIENT_CAMPAIGN": "OPTIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "OPTIONAL"
+      },
+      "notes": "Immutable txn FX; cross-currency settlement disabled until ENG-P13-03",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-10"
+      ]
+    },
+    {
+      "id": "APPROVAL_CONFIG_THRESHOLDS",
+      "label": "Configurable approval thresholds",
+      "group": "approvals",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "REQUIRED",
+        "CLIENT_CAMPAIGN": "REQUIRED",
+        "OWN_BUSINESS_CAMPAIGN": "REQUIRED"
+      },
+      "notes": "No hardcoded INR; mandatory QC/maker-checker still apply",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-12"
+      ]
+    },
+    {
+      "id": "METRICS_INDEPENDENT_FULFIL",
+      "label": "Independent order/invoice/movement metrics",
+      "group": "analytics",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "REQUIRED",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "No blended progress; dual remaining",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "id": "MFG_PLAN_OVERCOMMIT_WARN",
+      "label": "Production plan overcommit warn",
+      "group": "manufacturing",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "FORBIDDEN",
+        "MANUFACTURING": "REQUIRED",
+        "RETAIL_STORE": "FORBIDDEN",
+        "CLIENT_CAMPAIGN": "FORBIDDEN",
+        "OWN_BUSINESS_CAMPAIGN": "FORBIDDEN"
+      },
+      "notes": "Warn on plan; enforce stock on execution (D-09)",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-24"
+      ]
+    },
+    {
+      "id": "TAX_INDIA_FIRST_ENGINE",
+      "label": "Country-aware tax; India GST first",
+      "group": "taxation",
+      "applicability": {
+        "TRADING_DISTRIBUTION": "CONDITIONAL",
+        "MANUFACTURING": "CONDITIONAL",
+        "RETAIL_STORE": "CONDITIONAL",
+        "CLIENT_CAMPAIGN": "CONDITIONAL",
+        "OWN_BUSINESS_CAMPAIGN": "CONDITIONAL"
+      },
+      "notes": "Extensible; unsupported jurisdictions non-claiming; no certified filing without statutory review",
+      "sources": [],
+      "approvedDecisionIds": [
+        "D-25"
+      ]
+    }
+  ]
+}

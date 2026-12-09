@@ -1,0 +1,242 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "assets": [
+    {
+      "actualSha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "availability": "IMPORTED",
+      "expectedSha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "relativePath": "trading/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "availability": "IMPORTED",
+      "expectedSha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "relativePath": "trading/momentra_trading_distribution_v5_0.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "availability": "IMPORTED",
+      "expectedSha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "relativePath": "manufacturing/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "availability": "IMPORTED",
+      "expectedSha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "relativePath": "manufacturing/momentra_manufacturing_v8_1.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "availability": "IMPORTED",
+      "expectedSha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "relativePath": "retail/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "availability": "IMPORTED",
+      "expectedSha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "relativePath": "retail/momentra_retail_v2_3.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "availability": "IMPORTED",
+      "expectedSha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "relativePath": "marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "availability": "IMPORTED",
+      "expectedSha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "relativePath": "marketing/momentra_marketing_campaigns_v1_0.html",
+      "verificationStatus": "PASS"
+    }
+  ],
+  "baselineAssets": [
+    {
+      "actualSha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "availability": "IMPORTED",
+      "expectedSha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "relativePath": "trading/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "availability": "IMPORTED",
+      "expectedSha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "relativePath": "trading/momentra_trading_distribution_v5_0.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "availability": "IMPORTED",
+      "expectedSha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "relativePath": "manufacturing/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "availability": "IMPORTED",
+      "expectedSha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "relativePath": "manufacturing/momentra_manufacturing_v8_1.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "availability": "IMPORTED",
+      "expectedSha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "relativePath": "retail/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "availability": "IMPORTED",
+      "expectedSha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "relativePath": "retail/momentra_retail_v2_3.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "availability": "IMPORTED",
+      "expectedSha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "relativePath": "marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "availability": "IMPORTED",
+      "expectedSha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "relativePath": "marketing/momentra_marketing_campaigns_v1_0.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "availability": "NOT_SUPPLIED",
+      "expectedSha256": null,
+      "relativePath": null,
+      "verificationStatus": "NOT_SUPPLIED"
+    },
+    {
+      "availability": "NOT_SUPPLIED",
+      "expectedSha256": null,
+      "relativePath": null,
+      "verificationStatus": "NOT_SUPPLIED"
+    }
+  ],
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineImportPath": "reference/business/baseline-2026-12-09",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "committedRepoPaths": [
+    "reference/business/baseline-2026-12-09/trading/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+    "reference/business/baseline-2026-12-09/trading/momentra_trading_distribution_v5_0.html",
+    "reference/business/baseline-2026-12-09/manufacturing/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+    "reference/business/baseline-2026-12-09/manufacturing/momentra_manufacturing_v8_1.html",
+    "reference/business/baseline-2026-12-09/retail/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+    "reference/business/baseline-2026-12-09/retail/momentra_retail_v2_3.html",
+    "reference/business/baseline-2026-12-09/marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+    "reference/business/baseline-2026-12-09/marketing/momentra_marketing_campaigns_v1_0.html"
+  ],
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "missing": [
+    {
+      "availability": "NOT_SUPPLIED",
+      "expectedSha256": null,
+      "relativePath": null,
+      "verificationStatus": "NOT_SUPPLIED"
+    },
+    {
+      "availability": "NOT_SUPPLIED",
+      "expectedSha256": null,
+      "relativePath": null,
+      "verificationStatus": "NOT_SUPPLIED"
+    }
+  ],
+  "missingSourceArtifacts": 2,
+  "missingSourceDependencies": [
+    {
+      "blocksArchitectureFreeze": false,
+      "blocksClientVisualImpl": true,
+      "id": "GAP-SRC-ARCH-DIAGRAMS"
+    },
+    {
+      "blocksArchitectureFreeze": false,
+      "blocksClientVisualImpl": true,
+      "id": "GAP-SRC-EMPTY-STATES"
+    }
+  ],
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "sourceVerificationFailures": [],
+  "unauthorizedRuntimeChanges": 0,
+  "verifiedOnDisk": [
+    {
+      "actualSha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "expectedSha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "relativePath": "trading/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+      "repoPath": "reference/business/baseline-2026-12-09/trading/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "expectedSha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "relativePath": "trading/momentra_trading_distribution_v5_0.html",
+      "repoPath": "reference/business/baseline-2026-12-09/trading/momentra_trading_distribution_v5_0.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "expectedSha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "relativePath": "manufacturing/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+      "repoPath": "reference/business/baseline-2026-12-09/manufacturing/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "expectedSha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "relativePath": "manufacturing/momentra_manufacturing_v8_1.html",
+      "repoPath": "reference/business/baseline-2026-12-09/manufacturing/momentra_manufacturing_v8_1.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "expectedSha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "relativePath": "retail/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+      "repoPath": "reference/business/baseline-2026-12-09/retail/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "expectedSha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "relativePath": "retail/momentra_retail_v2_3.html",
+      "repoPath": "reference/business/baseline-2026-12-09/retail/momentra_retail_v2_3.html",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "expectedSha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "relativePath": "marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+      "repoPath": "reference/business/baseline-2026-12-09/marketing/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+      "verificationStatus": "PASS"
+    },
+    {
+      "actualSha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "expectedSha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "relativePath": "marketing/momentra_marketing_campaigns_v1_0.html",
+      "repoPath": "reference/business/baseline-2026-12-09/marketing/momentra_marketing_campaigns_v1_0.html",
+      "verificationStatus": "PASS"
+    }
+  ],
+  "verifiedSourceArtifacts": 8
+}

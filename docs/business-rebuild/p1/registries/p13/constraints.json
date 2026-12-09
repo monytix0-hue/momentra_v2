@@ -1,0 +1,2478 @@
+{
+  "schemaVersion": "1.1.0-draft",
+  "constraints": [
+    {
+      "id": "ck_company__1",
+      "table": "biz.company",
+      "type": "CHECK",
+      "expression": "status IN ('ACTIVE','SUSPENDED','CLOSED')"
+    },
+    {
+      "id": "fk_company_membership__company_id",
+      "table": "biz.company_membership",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_company_membership__company_id_user_id",
+      "table": "biz.company_membership",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "user_id"
+      ]
+    },
+    {
+      "id": "ck_company_membership__1",
+      "table": "biz.company_membership",
+      "type": "CHECK",
+      "expression": "status IN ('ACTIVE','INVITED','REVOKED')"
+    },
+    {
+      "id": "fk_company_invite__company_id",
+      "table": "biz.company_invite",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_company_invite__code",
+      "table": "biz.company_invite",
+      "type": "UNIQUE",
+      "columns": [
+        "code"
+      ]
+    },
+    {
+      "id": "fk_business_moment__company_id",
+      "table": "biz.business_moment",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_business_moment__company_id_moment_id",
+      "table": "biz.business_moment",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "moment_id"
+      ]
+    },
+    {
+      "id": "ck_business_moment__1",
+      "table": "biz.business_moment",
+      "type": "CHECK",
+      "expression": "moment_type IN ('TRADING_DISTRIBUTION','MANUFACTURING','RETAIL_STORE','CLIENT_CAMPAIGN','OWN_BUSINESS_CAMPAIGN')"
+    },
+    {
+      "id": "ck_business_moment__2",
+      "table": "biz.business_moment",
+      "type": "CHECK",
+      "expression": "lifecycle_status IN ('DRAFT','ACTIVE','CLOSED','ARCHIVED')"
+    },
+    {
+      "id": "fk_moment_capability__company_id_moment_id",
+      "table": "biz.moment_capability",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "fk_moment_capability__company_id",
+      "table": "biz.moment_capability",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_moment_capability__moment_id_capability_code",
+      "table": "biz.moment_capability",
+      "type": "UNIQUE",
+      "columns": [
+        "moment_id",
+        "capability_code"
+      ]
+    },
+    {
+      "id": "fk_moment_grant__company_id",
+      "table": "biz.moment_grant",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_moment_grant__company_id_moment_id",
+      "table": "biz.moment_grant",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "uq_moment_grant__moment_id_user_id",
+      "table": "biz.moment_grant",
+      "type": "UNIQUE",
+      "columns": [
+        "moment_id",
+        "user_id"
+      ]
+    },
+    {
+      "id": "fk_approval_threshold_rule__company_id",
+      "table": "biz.approval_threshold_rule",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "type_approval_threshold_rule__threshold_amount",
+      "table": "biz.approval_threshold_rule",
+      "type": "DATATYPE",
+      "column": "threshold_amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_party__company_id",
+      "table": "biz.party",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_party__company_id_party_id",
+      "table": "biz.party",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "party_id"
+      ]
+    },
+    {
+      "id": "fk_party_relationship__company_id",
+      "table": "biz.party_relationship",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_location__company_id",
+      "table": "biz.location",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_location__company_id_location_id",
+      "table": "biz.location",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "location_id"
+      ]
+    },
+    {
+      "id": "fk_channel__company_id",
+      "table": "biz.channel",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_category__company_id",
+      "table": "biz.category",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_unit_of_measure__company_id",
+      "table": "biz.unit_of_measure",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_unit_of_measure__company_id_code",
+      "table": "biz.unit_of_measure",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "code"
+      ]
+    },
+    {
+      "id": "fk_unit_conversion__company_id",
+      "table": "biz.unit_conversion",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "type_unit_conversion__factor",
+      "table": "biz.unit_conversion",
+      "type": "DATATYPE",
+      "column": "factor",
+      "pgType": "NUMERIC(18,8)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_product__company_id",
+      "table": "biz.product",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_product__company_id_product_id",
+      "table": "biz.product",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "product_id"
+      ]
+    },
+    {
+      "id": "ck_product__1",
+      "table": "biz.product",
+      "type": "CHECK",
+      "expression": "product_kind IN ('FINISHED','MATERIAL','SERVICE','SEMI_FINISHED','OTHER')"
+    },
+    {
+      "id": "fk_tax_jurisdiction__company_id",
+      "table": "biz.tax_jurisdiction",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_tax_registration__company_id",
+      "table": "biz.tax_registration",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_tax_classification__company_id",
+      "table": "biz.tax_classification",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_tax_snapshot__company_id",
+      "table": "biz.tax_snapshot",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_tax_snapshot__1",
+      "table": "biz.tax_snapshot",
+      "type": "CHECK",
+      "expression": "completeness_status IN ('COMPLETE','INCOMPLETE','MANUAL_EVIDENCE')"
+    },
+    {
+      "id": "ck_tax_snapshot__2",
+      "table": "biz.tax_snapshot",
+      "type": "CHECK",
+      "expression": "treatment IN ('INCLUSIVE','EXCLUSIVE','UNKNOWN')"
+    },
+    {
+      "id": "fk_fx_snapshot__company_id",
+      "table": "biz.fx_snapshot",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_fx_snapshot__1",
+      "table": "biz.fx_snapshot",
+      "type": "CHECK",
+      "expression": "rate > 0"
+    },
+    {
+      "id": "ck_fx_snapshot__2",
+      "table": "biz.fx_snapshot",
+      "type": "CHECK",
+      "expression": "rate_direction IN ('FROM_TO','TO_FROM')"
+    },
+    {
+      "id": "ck_fx_snapshot__3",
+      "table": "biz.fx_snapshot",
+      "type": "CHECK",
+      "expression": "source IN ('MANUAL','SYSTEM')"
+    },
+    {
+      "id": "type_fx_snapshot__rate",
+      "table": "biz.fx_snapshot",
+      "type": "DATATYPE",
+      "column": "rate",
+      "pgType": "NUMERIC(18,8)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "ck_system_account__1",
+      "table": "biz.system_account",
+      "type": "CHECK",
+      "expression": "account_class IN ('ASSET','LIABILITY','EQUITY','REVENUE','EXPENSE','SUSPENSE')"
+    },
+    {
+      "id": "ck_system_account__2",
+      "table": "biz.system_account",
+      "type": "CHECK",
+      "expression": "normal_balance IN ('DEBIT','CREDIT')"
+    },
+    {
+      "id": "fk_company_account__company_id",
+      "table": "biz.company_account",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_company_account__company_id_account_code",
+      "table": "biz.company_account",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "account_code"
+      ]
+    },
+    {
+      "id": "fk_journal_entry__company_id",
+      "table": "biz.journal_entry",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_journal_entry__1",
+      "table": "biz.journal_entry",
+      "type": "CHECK",
+      "expression": "status IN ('POSTED','REVERSED')"
+    },
+    {
+      "id": "fk_journal_line__journal_entry_id",
+      "table": "biz.journal_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "journal_entry_id"
+        ],
+        "ref": "biz.journal_entry(journal_entry_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_journal_line__company_id",
+      "table": "biz.journal_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_journal_line__1",
+      "table": "biz.journal_line",
+      "type": "CHECK",
+      "expression": "debit_base >= 0 AND credit_base >= 0"
+    },
+    {
+      "id": "ck_journal_line__2",
+      "table": "biz.journal_line",
+      "type": "CHECK",
+      "expression": "NOT (debit_base > 0 AND credit_base > 0)"
+    },
+    {
+      "id": "type_journal_line__debit_base",
+      "table": "biz.journal_line",
+      "type": "DATATYPE",
+      "column": "debit_base",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_journal_line__credit_base",
+      "table": "biz.journal_line",
+      "type": "DATATYPE",
+      "column": "credit_base",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_journal_line__debit_txn",
+      "table": "biz.journal_line",
+      "type": "DATATYPE",
+      "column": "debit_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_journal_line__credit_txn",
+      "table": "biz.journal_line",
+      "type": "DATATYPE",
+      "column": "credit_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_commercial_document__company_id",
+      "table": "biz.commercial_document",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_commercial_document__company_id_moment_id",
+      "table": "biz.commercial_document",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_commercial_document__1",
+      "table": "biz.commercial_document",
+      "type": "CHECK",
+      "expression": "document_type IN ('SALE','PURCHASE','EXPENSE','CREDIT_NOTE','CLIENT_INVOICE','REFUND')"
+    },
+    {
+      "id": "ck_commercial_document__2",
+      "table": "biz.commercial_document",
+      "type": "CHECK",
+      "expression": "entry_mode IN ('AMOUNT_ONLY','ITEMIZED')"
+    },
+    {
+      "id": "ck_commercial_document__3",
+      "table": "biz.commercial_document",
+      "type": "CHECK",
+      "expression": "status IN ('POSTED','REVERSED','SUPERSEDED')"
+    },
+    {
+      "id": "ck_commercial_document__4",
+      "table": "biz.commercial_document",
+      "type": "CHECK",
+      "expression": "gross_txn >= 0 AND gross_base >= 0"
+    },
+    {
+      "id": "type_commercial_document__gross_txn",
+      "table": "biz.commercial_document",
+      "type": "DATATYPE",
+      "column": "gross_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_commercial_document__net_txn",
+      "table": "biz.commercial_document",
+      "type": "DATATYPE",
+      "column": "net_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_commercial_document__tax_txn",
+      "table": "biz.commercial_document",
+      "type": "DATATYPE",
+      "column": "tax_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_commercial_document__gross_base",
+      "table": "biz.commercial_document",
+      "type": "DATATYPE",
+      "column": "gross_base",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_commercial_document_line__document_id",
+      "table": "biz.commercial_document_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "document_id"
+        ],
+        "ref": "biz.commercial_document(document_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_commercial_document_line__company_id",
+      "table": "biz.commercial_document_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_commercial_document_line__document_id_line_no",
+      "table": "biz.commercial_document_line",
+      "type": "UNIQUE",
+      "columns": [
+        "document_id",
+        "line_no"
+      ]
+    },
+    {
+      "id": "type_commercial_document_line__quantity",
+      "table": "biz.commercial_document_line",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_commercial_document_line__unit_price_txn",
+      "table": "biz.commercial_document_line",
+      "type": "DATATYPE",
+      "column": "unit_price_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_commercial_document_line__line_gross_txn",
+      "table": "biz.commercial_document_line",
+      "type": "DATATYPE",
+      "column": "line_gross_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_obligation__company_id",
+      "table": "biz.obligation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_obligation__company_id_moment_id",
+      "table": "biz.obligation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_obligation__1",
+      "table": "biz.obligation",
+      "type": "CHECK",
+      "expression": "obligation_kind IN ('RECEIVABLE','PAYABLE')"
+    },
+    {
+      "id": "ck_obligation__2",
+      "table": "biz.obligation",
+      "type": "CHECK",
+      "expression": "status IN ('OPEN','PARTIAL','SETTLED','VOID')"
+    },
+    {
+      "id": "ck_obligation__3",
+      "table": "biz.obligation",
+      "type": "CHECK",
+      "expression": "original_amount >= 0 AND outstanding_amount >= 0 AND outstanding_amount <= original_amount"
+    },
+    {
+      "id": "type_obligation__original_amount",
+      "table": "biz.obligation",
+      "type": "DATATYPE",
+      "column": "original_amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_obligation__outstanding_amount",
+      "table": "biz.obligation",
+      "type": "DATATYPE",
+      "column": "outstanding_amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_settlement__company_id",
+      "table": "biz.settlement",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_settlement__company_id_moment_id",
+      "table": "biz.settlement",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_settlement__1",
+      "table": "biz.settlement",
+      "type": "CHECK",
+      "expression": "settlement_kind IN ('COLLECTION','PAYMENT','REFUND','ADVANCE_IN','ADVANCE_OUT')"
+    },
+    {
+      "id": "ck_settlement__2",
+      "table": "biz.settlement",
+      "type": "CHECK",
+      "expression": "amount > 0"
+    },
+    {
+      "id": "type_settlement__amount",
+      "table": "biz.settlement",
+      "type": "DATATYPE",
+      "column": "amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_settlement_allocation__company_id",
+      "table": "biz.settlement_allocation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_settlement_allocation__settlement_id_obligation_id",
+      "table": "biz.settlement_allocation",
+      "type": "UNIQUE",
+      "columns": [
+        "settlement_id",
+        "obligation_id"
+      ]
+    },
+    {
+      "id": "ck_settlement_allocation__1",
+      "table": "biz.settlement_allocation",
+      "type": "CHECK",
+      "expression": "allocated_amount > 0"
+    },
+    {
+      "id": "type_settlement_allocation__allocated_amount",
+      "table": "biz.settlement_allocation",
+      "type": "DATATYPE",
+      "column": "allocated_amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_advance__company_id",
+      "table": "biz.advance",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_advance__company_id_moment_id",
+      "table": "biz.advance",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_advance__1",
+      "table": "biz.advance",
+      "type": "CHECK",
+      "expression": "advance_kind IN ('CUSTOMER','SUPPLIER')"
+    },
+    {
+      "id": "ck_advance__2",
+      "table": "biz.advance",
+      "type": "CHECK",
+      "expression": "unallocated_amount >= 0 AND unallocated_amount <= original_amount"
+    },
+    {
+      "id": "type_advance__original_amount",
+      "table": "biz.advance",
+      "type": "DATATYPE",
+      "column": "original_amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_advance__unallocated_amount",
+      "table": "biz.advance",
+      "type": "DATATYPE",
+      "column": "unallocated_amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_inventory_movement__company_id",
+      "table": "biz.inventory_movement",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_inventory_movement__company_id_moment_id",
+      "table": "biz.inventory_movement",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_inventory_movement__1",
+      "table": "biz.inventory_movement",
+      "type": "CHECK",
+      "expression": "owner_kind IN ('COMPANY','CUSTOMER','SUPPLIER','OTHER')"
+    },
+    {
+      "id": "ck_inventory_movement__2",
+      "table": "biz.inventory_movement",
+      "type": "CHECK",
+      "expression": "quantity <> 0"
+    },
+    {
+      "id": "type_inventory_movement__quantity",
+      "table": "biz.inventory_movement",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_inventory_balance__company_id",
+      "table": "biz.inventory_balance",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_inventory_balance__company_id_product_id_location_id_owner_kind_owner_party_id_lot_code",
+      "table": "biz.inventory_balance",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "product_id",
+        "location_id",
+        "owner_kind",
+        "owner_party_id",
+        "lot_code"
+      ]
+    },
+    {
+      "id": "ck_inventory_balance__1",
+      "table": "biz.inventory_balance",
+      "type": "CHECK",
+      "expression": "on_hand_qty >= 0"
+    },
+    {
+      "id": "ck_inventory_balance__2",
+      "table": "biz.inventory_balance",
+      "type": "CHECK",
+      "expression": "reserved_qty >= 0"
+    },
+    {
+      "id": "ck_inventory_balance__3",
+      "table": "biz.inventory_balance",
+      "type": "CHECK",
+      "expression": "held_qty >= 0"
+    },
+    {
+      "id": "ck_inventory_balance__4",
+      "table": "biz.inventory_balance",
+      "type": "CHECK",
+      "expression": "in_transit_qty >= 0"
+    },
+    {
+      "id": "ck_inventory_balance__5",
+      "table": "biz.inventory_balance",
+      "type": "CHECK",
+      "expression": "available_qty >= 0"
+    },
+    {
+      "id": "type_inventory_balance__on_hand_qty",
+      "table": "biz.inventory_balance",
+      "type": "DATATYPE",
+      "column": "on_hand_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_inventory_balance__reserved_qty",
+      "table": "biz.inventory_balance",
+      "type": "DATATYPE",
+      "column": "reserved_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_inventory_balance__held_qty",
+      "table": "biz.inventory_balance",
+      "type": "DATATYPE",
+      "column": "held_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_inventory_balance__in_transit_qty",
+      "table": "biz.inventory_balance",
+      "type": "DATATYPE",
+      "column": "in_transit_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_inventory_balance__available_qty",
+      "table": "biz.inventory_balance",
+      "type": "DATATYPE",
+      "column": "available_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_stock_reservation__company_id",
+      "table": "biz.stock_reservation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_stock_reservation__company_id_moment_id",
+      "table": "biz.stock_reservation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_stock_reservation__1",
+      "table": "biz.stock_reservation",
+      "type": "CHECK",
+      "expression": "status IN ('OPEN','PARTIAL','CONSUMED','RELEASED','CANCELLED')"
+    },
+    {
+      "id": "ck_stock_reservation__2",
+      "table": "biz.stock_reservation",
+      "type": "CHECK",
+      "expression": "consumed_qty + released_qty <= quantity"
+    },
+    {
+      "id": "type_stock_reservation__quantity",
+      "table": "biz.stock_reservation",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_stock_reservation__consumed_qty",
+      "table": "biz.stock_reservation",
+      "type": "DATATYPE",
+      "column": "consumed_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_stock_reservation__released_qty",
+      "table": "biz.stock_reservation",
+      "type": "DATATYPE",
+      "column": "released_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_pending_handover__company_id",
+      "table": "biz.pending_handover",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_pending_handover__company_id_moment_id",
+      "table": "biz.pending_handover",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "type_pending_handover__quantity_pending",
+      "table": "biz.pending_handover",
+      "type": "DATATYPE",
+      "column": "quantity_pending",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_cost_layer__company_id",
+      "table": "biz.cost_layer",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_cost_layer__1",
+      "table": "biz.cost_layer",
+      "type": "CHECK",
+      "expression": "cost_status IN ('KNOWN','UNKNOWN_COST')"
+    },
+    {
+      "id": "ck_cost_layer__2",
+      "table": "biz.cost_layer",
+      "type": "CHECK",
+      "expression": "remaining_qty >= 0 AND remaining_qty <= original_qty"
+    },
+    {
+      "id": "ck_cost_layer__3",
+      "table": "biz.cost_layer",
+      "type": "CHECK",
+      "expression": "owner_kind = 'COMPANY' OR remaining_qty >= 0"
+    },
+    {
+      "id": "type_cost_layer__original_qty",
+      "table": "biz.cost_layer",
+      "type": "DATATYPE",
+      "column": "original_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_cost_layer__remaining_qty",
+      "table": "biz.cost_layer",
+      "type": "DATATYPE",
+      "column": "remaining_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_cost_layer__unit_cost_base",
+      "table": "biz.cost_layer",
+      "type": "DATATYPE",
+      "column": "unit_cost_base",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_cost_layer__consumed_qty",
+      "table": "biz.cost_layer",
+      "type": "DATATYPE",
+      "column": "consumed_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_cost_consumption__company_id",
+      "table": "biz.cost_consumption",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_cost_consumption__1",
+      "table": "biz.cost_consumption",
+      "type": "CHECK",
+      "expression": "quantity > 0"
+    },
+    {
+      "id": "type_cost_consumption__quantity",
+      "table": "biz.cost_consumption",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_cost_consumption__cost_base",
+      "table": "biz.cost_consumption",
+      "type": "DATATYPE",
+      "column": "cost_base",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_quotation__company_id",
+      "table": "biz.quotation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_quotation__company_id_moment_id",
+      "table": "biz.quotation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_quotation__1",
+      "table": "biz.quotation",
+      "type": "CHECK",
+      "expression": "status IN ('DRAFT','ISSUED','ACCEPTED','PARTIALLY_CONVERTED','CONVERTED','CANCELLED','SUPERSEDED')"
+    },
+    {
+      "id": "fk_quotation_version__company_id",
+      "table": "biz.quotation_version",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_quotation_version__quotation_id_version_no",
+      "table": "biz.quotation_version",
+      "type": "UNIQUE",
+      "columns": [
+        "quotation_id",
+        "version_no"
+      ]
+    },
+    {
+      "id": "fk_quotation_line__company_id",
+      "table": "biz.quotation_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_quotation_line__1",
+      "table": "biz.quotation_line",
+      "type": "CHECK",
+      "expression": "converted_qty >= 0 AND converted_qty <= quantity"
+    },
+    {
+      "id": "type_quotation_line__quantity",
+      "table": "biz.quotation_line",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_quotation_line__converted_qty",
+      "table": "biz.quotation_line",
+      "type": "DATATYPE",
+      "column": "converted_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_quotation_line__unit_price_txn",
+      "table": "biz.quotation_line",
+      "type": "DATATYPE",
+      "column": "unit_price_txn",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_commercial_order__company_id",
+      "table": "biz.commercial_order",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_commercial_order__company_id_moment_id",
+      "table": "biz.commercial_order",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_commercial_order__1",
+      "table": "biz.commercial_order",
+      "type": "CHECK",
+      "expression": "order_side IN ('CUSTOMER','SUPPLIER')"
+    },
+    {
+      "id": "ck_commercial_order__2",
+      "table": "biz.commercial_order",
+      "type": "CHECK",
+      "expression": "status IN ('OPEN','AMENDED','PARTIAL','FULFILLED','CANCELLED')"
+    },
+    {
+      "id": "fk_order_line__company_id",
+      "table": "biz.order_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_order_line__1",
+      "table": "biz.order_line",
+      "type": "CHECK",
+      "expression": "invoiced_qty >= 0 AND received_qty >= 0 AND dispatched_qty >= 0"
+    },
+    {
+      "id": "ck_order_line__2",
+      "table": "biz.order_line",
+      "type": "CHECK",
+      "expression": "invoiced_qty + cancelled_qty <= ordered_qty"
+    },
+    {
+      "id": "type_order_line__ordered_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "ordered_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_order_line__invoiced_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "invoiced_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_order_line__received_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "received_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_order_line__dispatched_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "dispatched_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_order_line__delivered_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "delivered_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_order_line__returned_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "returned_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_order_line__cancelled_qty",
+      "table": "biz.order_line",
+      "type": "DATATYPE",
+      "column": "cancelled_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_catalogue_share_grant__company_id",
+      "table": "biz.catalogue_share_grant",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_catalogue_share_grant__1",
+      "table": "biz.catalogue_share_grant",
+      "type": "CHECK",
+      "expression": "source_moment_id <> dest_moment_id"
+    },
+    {
+      "id": "fk_stock_request__company_id",
+      "table": "biz.stock_request",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_transfer__company_id",
+      "table": "biz.transfer",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_transfer__1",
+      "table": "biz.transfer",
+      "type": "CHECK",
+      "expression": "status IN ('DRAFT','APPROVED','DISPATCHED','PARTIAL','RECEIVED','CANCELLED')"
+    },
+    {
+      "id": "fk_transfer_line__company_id",
+      "table": "biz.transfer_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_transfer_line__1",
+      "table": "biz.transfer_line",
+      "type": "CHECK",
+      "expression": "received_qty <= dispatched_qty AND dispatched_qty <= requested_qty"
+    },
+    {
+      "id": "type_transfer_line__requested_qty",
+      "table": "biz.transfer_line",
+      "type": "DATATYPE",
+      "column": "requested_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_transfer_line__dispatched_qty",
+      "table": "biz.transfer_line",
+      "type": "DATATYPE",
+      "column": "dispatched_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_transfer_line__received_qty",
+      "table": "biz.transfer_line",
+      "type": "DATATYPE",
+      "column": "received_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_bom_recipe__company_id",
+      "table": "biz.bom_recipe",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_bom_recipe__company_id_moment_id",
+      "table": "biz.bom_recipe",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "fk_bom_line__company_id",
+      "table": "biz.bom_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_bom_line__1",
+      "table": "biz.bom_line",
+      "type": "CHECK",
+      "expression": "line_role IN ('INPUT','OUTPUT','BYPRODUCT','SCRAP')"
+    },
+    {
+      "id": "type_bom_line__expected_qty",
+      "table": "biz.bom_line",
+      "type": "DATATYPE",
+      "column": "expected_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_production_plan__company_id",
+      "table": "biz.production_plan",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_production_plan__company_id_moment_id",
+      "table": "biz.production_plan",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "fk_production_run__company_id",
+      "table": "biz.production_run",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_production_run__company_id_moment_id",
+      "table": "biz.production_run",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "type_production_run__target_qty",
+      "table": "biz.production_run",
+      "type": "DATATYPE",
+      "column": "target_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_production_consumption__company_id",
+      "table": "biz.production_consumption",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_production_consumption__1",
+      "table": "biz.production_consumption",
+      "type": "CHECK",
+      "expression": "quantity > 0"
+    },
+    {
+      "id": "type_production_consumption__quantity",
+      "table": "biz.production_consumption",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_production_output__company_id",
+      "table": "biz.production_output",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_production_output__1",
+      "table": "biz.production_output",
+      "type": "CHECK",
+      "expression": "disposition IN ('ACCEPTED','REJECTED','HELD','REWORK','SCRAP','BYPRODUCT')"
+    },
+    {
+      "id": "type_production_output__quantity",
+      "table": "biz.production_output",
+      "type": "DATATYPE",
+      "column": "quantity",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_production_cost_allocation__company_id",
+      "table": "biz.production_cost_allocation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_production_cost_allocation__1",
+      "table": "biz.production_cost_allocation",
+      "type": "CHECK",
+      "expression": "allocated_amount_base > 0"
+    },
+    {
+      "id": "type_production_cost_allocation__allocated_amount_base",
+      "table": "biz.production_cost_allocation",
+      "type": "DATATYPE",
+      "column": "allocated_amount_base",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_job_work_order__company_id",
+      "table": "biz.job_work_order",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_job_work_order__company_id_moment_id",
+      "table": "biz.job_work_order",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_job_work_order__1",
+      "table": "biz.job_work_order",
+      "type": "CHECK",
+      "expression": "direction IN ('GIVE','TAKE')"
+    },
+    {
+      "id": "fk_job_work_line__company_id",
+      "table": "biz.job_work_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_job_work_line__1",
+      "table": "biz.job_work_line",
+      "type": "CHECK",
+      "expression": "invoiced_qty <= completed_billable_qty"
+    },
+    {
+      "id": "ck_job_work_line__2",
+      "table": "biz.job_work_line",
+      "type": "CHECK",
+      "expression": "ownership_kind IN ('COMPANY','CUSTOMER','MIXED_UNRESOLVED')"
+    },
+    {
+      "id": "type_job_work_line__ordered_qty",
+      "table": "biz.job_work_line",
+      "type": "DATATYPE",
+      "column": "ordered_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_job_work_line__completed_billable_qty",
+      "table": "biz.job_work_line",
+      "type": "DATATYPE",
+      "column": "completed_billable_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "type_job_work_line__invoiced_qty",
+      "table": "biz.job_work_line",
+      "type": "DATATYPE",
+      "column": "invoiced_qty",
+      "pgType": "NUMERIC(18,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_campaign__company_id",
+      "table": "biz.campaign",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_campaign__company_id_moment_id",
+      "table": "biz.campaign",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "ck_campaign__1",
+      "table": "biz.campaign",
+      "type": "CHECK",
+      "expression": "campaign_kind IN ('CLIENT','OWN_BUSINESS')"
+    },
+    {
+      "id": "fk_campaign_activity__company_id",
+      "table": "biz.campaign_activity",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_creative_asset__company_id",
+      "table": "biz.creative_asset",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_creative_version__company_id",
+      "table": "biz.creative_version",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_media_booking__company_id",
+      "table": "biz.media_booking",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_client_funding_receipt__company_id",
+      "table": "biz.client_funding_receipt",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "type_client_funding_receipt__amount",
+      "table": "biz.client_funding_receipt",
+      "type": "DATATYPE",
+      "column": "amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_campaign_result_observation__company_id",
+      "table": "biz.campaign_result_observation",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_campaign_result_observation__campaign_id_metric_definition_id_period_start_period_end_observation_mode",
+      "table": "biz.campaign_result_observation",
+      "type": "UNIQUE",
+      "columns": [
+        "campaign_id",
+        "metric_definition_id",
+        "period_start",
+        "period_end",
+        "observation_mode"
+      ]
+    },
+    {
+      "id": "ck_campaign_result_observation__1",
+      "table": "biz.campaign_result_observation",
+      "type": "CHECK",
+      "expression": "observation_mode IN ('INCREMENTAL','CUMULATIVE')"
+    },
+    {
+      "id": "type_campaign_result_observation__value_numeric",
+      "table": "biz.campaign_result_observation",
+      "type": "DATATYPE",
+      "column": "value_numeric",
+      "pgType": "NUMERIC(24,6)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_metric_definition__company_id",
+      "table": "biz.metric_definition",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_metric_definition__company_id_code",
+      "table": "biz.metric_definition",
+      "type": "UNIQUE",
+      "columns": [
+        "company_id",
+        "code"
+      ]
+    },
+    {
+      "id": "fk_plan_target__company_id",
+      "table": "biz.plan_target",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_plan_target__company_id_moment_id",
+      "table": "biz.plan_target",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "fk_budget__company_id",
+      "table": "biz.budget",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_budget__company_id_moment_id",
+      "table": "biz.budget",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "type_budget__amount",
+      "table": "biz.budget",
+      "type": "DATATYPE",
+      "column": "amount",
+      "pgType": "NUMERIC(19,4)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_approval_request__company_id",
+      "table": "biz.approval_request",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_approval_request__1",
+      "table": "biz.approval_request",
+      "type": "CHECK",
+      "expression": "status IN ('PENDING','APPROVED','REJECTED','WITHDRAWN','EXPIRED')"
+    },
+    {
+      "id": "fk_draft__company_id",
+      "table": "biz.draft",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_activity_update__company_id",
+      "table": "biz.activity_update",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_activity_update__company_id_moment_id",
+      "table": "biz.activity_update",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "fk_evidence_attachment__company_id",
+      "table": "biz.evidence_attachment",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_story_generation_job__company_id",
+      "table": "biz.story_generation_job",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_story_generation_job__company_id_moment_id",
+      "table": "biz.story_generation_job",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "fk_story_snapshot__company_id",
+      "table": "biz.story_snapshot",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_story_snapshot__company_id_moment_id",
+      "table": "biz.story_snapshot",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "uq_story_snapshot__moment_id_version_no",
+      "table": "biz.story_snapshot",
+      "type": "UNIQUE",
+      "columns": [
+        "moment_id",
+        "version_no"
+      ]
+    },
+    {
+      "id": "fk_legacy_source_map__company_id",
+      "table": "biz.legacy_source_map",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_legacy_source_map__legacy_schema_legacy_table_legacy_id_mapping_kind",
+      "table": "biz.legacy_source_map",
+      "type": "UNIQUE",
+      "columns": [
+        "legacy_schema",
+        "legacy_table",
+        "legacy_id",
+        "mapping_kind"
+      ]
+    },
+    {
+      "id": "fk_command_idempotency_extension__company_id",
+      "table": "biz.command_idempotency_extension",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_command_idempotency_extension__operation_code_idempotency_key",
+      "table": "biz.command_idempotency_extension",
+      "type": "UNIQUE",
+      "columns": [
+        "operation_code",
+        "idempotency_key"
+      ]
+    },
+    {
+      "id": "fk_projection_watermark__company_id",
+      "table": "biz.projection_watermark",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "uq_projection_watermark__projection_name_company_id_moment_id",
+      "table": "biz.projection_watermark",
+      "type": "UNIQUE",
+      "columns": [
+        "projection_name",
+        "company_id",
+        "moment_id"
+      ]
+    },
+    {
+      "id": "fk_cost_allocation_template__company_id",
+      "table": "biz.cost_allocation_template",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_cost_allocation_template__company_id_moment_id",
+      "table": "biz.cost_allocation_template",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "uq_cost_allocation_template__bom_id_version_no",
+      "table": "biz.cost_allocation_template",
+      "type": "UNIQUE",
+      "columns": [
+        "bom_id",
+        "version_no"
+      ]
+    },
+    {
+      "id": "ck_cost_allocation_template__1",
+      "table": "biz.cost_allocation_template",
+      "type": "CHECK",
+      "expression": "status IN ('ACTIVE','SUPERSEDED','DRAFT')"
+    },
+    {
+      "id": "fk_cost_allocation_template_line__template_id",
+      "table": "biz.cost_allocation_template_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "template_id"
+        ],
+        "ref": "biz.cost_allocation_template(template_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_cost_allocation_template_line__company_id",
+      "table": "biz.cost_allocation_template_line",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "ck_cost_allocation_template_line__1",
+      "table": "biz.cost_allocation_template_line",
+      "type": "CHECK",
+      "expression": "weight >= 0"
+    },
+    {
+      "id": "ck_cost_allocation_template_line__2",
+      "table": "biz.cost_allocation_template_line",
+      "type": "CHECK",
+      "expression": "output_role IN ('FINISHED','SEMI_FINISHED','BYPRODUCT','RECOVERABLE_SCRAP')"
+    },
+    {
+      "id": "type_cost_allocation_template_line__weight",
+      "table": "biz.cost_allocation_template_line",
+      "type": "DATATYPE",
+      "column": "weight",
+      "pgType": "NUMERIC(18,8)",
+      "rule": "no_float_money_or_qty"
+    },
+    {
+      "id": "fk_production_allocation_override__company_id",
+      "table": "biz.production_allocation_override",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id"
+        ],
+        "ref": "biz.company(company_id)",
+        "onDelete": "RESTRICT"
+      }
+    },
+    {
+      "id": "fk_production_allocation_override__company_id_moment_id",
+      "table": "biz.production_allocation_override",
+      "type": "FOREIGN_KEY",
+      "definition": {
+        "cols": [
+          "company_id",
+          "moment_id"
+        ],
+        "ref": "biz.business_moment(company_id, moment_id)",
+        "onDelete": "RESTRICT",
+        "note": "composite tenant FK"
+      }
+    },
+    {
+      "id": "TX_INV_JOURNAL_BALANCE",
+      "type": "TRANSACTIONAL",
+      "rule": "sum(debit_base)=sum(credit_base) per journal_entry",
+      "enforcement": "app+trigger_preferred",
+      "notOrdinaryCheck": true
+    },
+    {
+      "id": "TX_INV_ALLOCATION_WEIGHT_SUM",
+      "type": "TRANSACTIONAL",
+      "rule": "sum(weights)=1.0 for template lines / override",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-02"
+    },
+    {
+      "id": "TX_INV_FIFO_LAYER_CONSERVE",
+      "type": "TRANSACTIONAL",
+      "rule": "consumed+remaining=original; no over-consume under concurrency",
+      "enforcement": "FOR UPDATE + check",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-01"
+    },
+    {
+      "id": "TX_INV_OBLIGATION_OUTSTANDING",
+      "type": "TRANSACTIONAL",
+      "rule": "outstanding = original - sum(allocations) +/- credits",
+      "enforcement": "locked update",
+      "notOrdinaryCheck": true
+    },
+    {
+      "id": "TX_INV_AVAILABLE_QTY",
+      "type": "TRANSACTIONAL",
+      "rule": "available = on_hand - reserved - held >= 0",
+      "enforcement": "locked balance update",
+      "notOrdinaryCheck": true
+    },
+    {
+      "id": "TX_INV_FX_BASE_RECONCILE",
+      "type": "TRANSACTIONAL",
+      "rule": "reject settlement if base amounts diverge without approved FX treatment",
+      "enforcement": "app_in_tx before writes",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-03"
+    },
+    {
+      "id": "TX_INV_TRANSFER_TAX_GATE",
+      "type": "TRANSACTIONAL",
+      "rule": "block dispatch when tax_treatment_status in BLOCKED_*",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-05"
+    },
+    {
+      "id": "TX_INV_NO_COMMISSION_POST",
+      "type": "TRANSACTIONAL",
+      "rule": "reject consignment/agency commercial posting paths",
+      "enforcement": "command validation",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-07"
+    },
+    {
+      "id": "TX_INV_COST_ALLOC_CONSERVE",
+      "type": "TRANSACTIONAL",
+      "rule": "sum allocated = eligible pool after rounding residual",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-02"
+    },
+    {
+      "id": "TX_INV_CUSTODY_EXCLUDE_VALUATION",
+      "type": "TRANSACTIONAL",
+      "rule": "owner_kind!=COMPANY excluded from cost_layer/COGS",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-01"
+    },
+    {
+      "id": "policy_tenant_composite_fk",
+      "table": "biz.*",
+      "type": "POLICY",
+      "expression": "Prefer composite FKs to prevent cross-company references"
+    },
+    {
+      "id": "ck_company__valuation_method",
+      "table": "biz.company",
+      "type": "CHECK",
+      "expression": "inventory_valuation_method IN ('PERPETUAL_FIFO')",
+      "decision": "ENG-P13-01"
+    }
+  ],
+  "transactionalInvariants": [
+    {
+      "id": "TX_INV_JOURNAL_BALANCE",
+      "type": "TRANSACTIONAL",
+      "rule": "sum(debit_base)=sum(credit_base) per journal_entry",
+      "enforcement": "app+trigger_preferred",
+      "notOrdinaryCheck": true
+    },
+    {
+      "id": "TX_INV_ALLOCATION_WEIGHT_SUM",
+      "type": "TRANSACTIONAL",
+      "rule": "sum(weights)=1.0 for template lines / override",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-02"
+    },
+    {
+      "id": "TX_INV_FIFO_LAYER_CONSERVE",
+      "type": "TRANSACTIONAL",
+      "rule": "consumed+remaining=original; no over-consume under concurrency",
+      "enforcement": "FOR UPDATE + check",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-01"
+    },
+    {
+      "id": "TX_INV_OBLIGATION_OUTSTANDING",
+      "type": "TRANSACTIONAL",
+      "rule": "outstanding = original - sum(allocations) +/- credits",
+      "enforcement": "locked update",
+      "notOrdinaryCheck": true
+    },
+    {
+      "id": "TX_INV_AVAILABLE_QTY",
+      "type": "TRANSACTIONAL",
+      "rule": "available = on_hand - reserved - held >= 0",
+      "enforcement": "locked balance update",
+      "notOrdinaryCheck": true
+    },
+    {
+      "id": "TX_INV_FX_BASE_RECONCILE",
+      "type": "TRANSACTIONAL",
+      "rule": "reject settlement if base amounts diverge without approved FX treatment",
+      "enforcement": "app_in_tx before writes",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-03"
+    },
+    {
+      "id": "TX_INV_TRANSFER_TAX_GATE",
+      "type": "TRANSACTIONAL",
+      "rule": "block dispatch when tax_treatment_status in BLOCKED_*",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-05"
+    },
+    {
+      "id": "TX_INV_NO_COMMISSION_POST",
+      "type": "TRANSACTIONAL",
+      "rule": "reject consignment/agency commercial posting paths",
+      "enforcement": "command validation",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-07"
+    },
+    {
+      "id": "TX_INV_COST_ALLOC_CONSERVE",
+      "type": "TRANSACTIONAL",
+      "rule": "sum allocated = eligible pool after rounding residual",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-02"
+    },
+    {
+      "id": "TX_INV_CUSTODY_EXCLUDE_VALUATION",
+      "type": "TRANSACTIONAL",
+      "rule": "owner_kind!=COMPANY excluded from cost_layer/COGS",
+      "enforcement": "app_in_tx",
+      "notOrdinaryCheck": true,
+      "decision": "ENG-P13-01"
+    }
+  ]
+}

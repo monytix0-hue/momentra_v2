@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "p16Contracts": 78,
+  "p16MandatoryAtc": 58,
+  "p16FamilyContracts": 20,
+  "p16aDecisionClosureContracts": 64,
+  "p16IdsMissingFromUnified": [],
+  "p16aIdsMissingFromUnified": [],
+  "threatControlsCurrent": 5,
+  "auditEventsCurrent": 13,
+  "approvedSecurityDecisionsStillActive": [
+    "SEC-P16-01",
+    "SEC-P16-02",
+    "SEC-P16-03",
+    "SEC-P16-04",
+    "SEC-P16-05"
+  ],
+  "emergencyGovernancePending": 8,
+  "emergencyAccessActivated": false,
+  "conclusion": "No evidence that P1.6A deleted P1.6 ATC/FAM contracts. Unified acceptance preserves both. Threat/audit \"18\u2192N\" deltas are unproven historical claims vs thin authored registries.",
+  "lostSecurityControls": [],
+  "weakenedControls": [],
+  "untraceableControls": []
+}

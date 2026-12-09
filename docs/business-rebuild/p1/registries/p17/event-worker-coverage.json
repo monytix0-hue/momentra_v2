@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "domainEvents": 121,
+  "workerSubscriptions": 6,
+  "queueFamilies": 5,
+  "schedulerJobs": 10,
+  "jobs": 10,
+  "activatedInP14": false
+}

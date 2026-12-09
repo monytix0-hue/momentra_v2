@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "formulas": [
+    {
+      "metricId": "FIN-GROSS-SALES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_gross_sales_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-NET-SALES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_net_sales_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-SALES-RETURNS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_sales_returns_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-DISCOUNTS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_discounts_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-PURCHASES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_purchases_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-PURCHASE-RETURNS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_purchase_returns_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OPERATING-EXPENSE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_operating_expense_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-DIRECT-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_direct_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OVERHEAD-ALLOC",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_overhead_alloc_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-COLLECTIONS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_collections_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-PAYMENTS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_payments_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AR",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_outstanding_ar_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OUTSTANDING-AP",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_outstanding_ap_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OVERDUE-AR",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_overdue_ar_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OVERDUE-AP",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_overdue_ap_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-ADVANCES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_advances_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-UNALLOC-PAY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_unalloc_pay_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-CASH-IN",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_cash_in_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-CASH-OUT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_cash_out_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-COGS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_cogs_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-GROSS-PROFIT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_gross_profit_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-GROSS-MARGIN",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_gross_margin_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OPERATING-CONTRIB",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_operating_contrib_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-BUDGET-UTIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_budget_util_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-TARGET-PROGRESS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_target_progress_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-OUTPUT-TAX",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_output_tax_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-INPUT-TAX",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_input_tax_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-TAX-INCOMPLETE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_tax_incomplete_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-CLIENT-INVOICE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_client_invoice_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-CLIENT-COLLECT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_client_collect_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "FIN-CLIENT-DUE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(fin_client_due_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-ONHAND-OWNED",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_onhand_owned_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-AVAILABLE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_available_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-RESERVED",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_reserved_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-IN-TRANSIT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_in_transit_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-CUSTODY-3P",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_custody_3p_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-CUSTODY-CUSTOMER",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_custody_customer_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-CUSTODY-SUPPLIER",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_custody_supplier_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-PENDING-RECEIPT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_pending_receipt_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-PENDING-DISPATCH",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_pending_dispatch_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-PENDING-HANDOVER",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_pending_handover_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-LOW-STOCK",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_low_stock_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-OUT-OF-STOCK",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_out_of_stock_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-VALUATION",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_valuation_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-KNOWN-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_known_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-UNKNOWN-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_unknown_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-MOVEMENT-SUM",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_movement_sum_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-ADJUST-SUM",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_adjust_sum_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-TURNOVER",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_turnover_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "INV-AGEING-DAYS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(inv_ageing_days_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-QUOTE-COUNT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_quote_count_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-QUOTE-VALUE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_quote_value_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-QUOTE-CONV-ELIG",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_quote_conv_elig_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-ORDER-COUNT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_order_count_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-ORDER-VALUE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_order_value_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-CONFIRMED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_confirmed_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-INVOICED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_invoiced_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-INVOICED-VAL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_invoiced_val_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-DISPATCHED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_dispatched_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-DELIVERED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_delivered_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-RECEIVED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_received_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-PENDING-FULFIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_pending_fulfil_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-CANCELLED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_cancelled_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-RETURNED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_returned_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-OVERDUE-FULFIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_overdue_fulfil_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-COMPLETION",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_completion_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-PARTIAL-CONV",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_partial_conv_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "ORD-LEGACY-RECOVERY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(ord_legacy_recovery_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-PROD-TARGET",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_prod_target_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-PLANNED-OUTPUT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_planned_output_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-ACTUAL-OUTPUT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_actual_output_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-PROD-COMPLETION",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_prod_completion_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-ACTIVE-BATCHES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_active_batches_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-COMPLETE-BATCHES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_complete_batches_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-DELAYED-BATCHES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_delayed_batches_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-MAT-AVAIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_mat_avail_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-MAT-REQ",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_mat_req_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-MAT-CONSUMED",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_mat_consumed_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-MAT-SHORT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_mat_short_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-YIELD",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_yield_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-SCRAP-RECOVER",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_scrap_recover_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-BYPRODUCT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_byproduct_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-QC-PASS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_qc_pass_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-QC-REJECT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_qc_reject_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-QC-HOLD",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_qc_hold_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-REWORK",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_rework_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-PACK-PROGRESS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_pack_progress_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-FG-AVAIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_fg_avail_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-DIRECT-MAT-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_direct_mat_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-DIRECT-PROD-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_direct_prod_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-OVERHEAD-ALLOC",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_overhead_alloc_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-BATCH-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_batch_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-UNIT-COST",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_unit_cost_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-COST-COMPLETE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_cost_complete_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-GROSS-CONTRIB",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_gross_contrib_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-JW-COMMIT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_jw_commit_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-JW-DISPATCH",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_jw_dispatch_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-JW-RECEIPT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_jw_receipt_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-JW-DELAY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_jw_delay_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-CUST-OWNED-MAT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_cust_owned_mat_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MFG-CO-OWNED-MAT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mfg_co_owned_mat_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-DAILY-SALES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_daily_sales_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-TXN-COUNT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_txn_count_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-ATV",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_atv_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-SALES-CATEGORY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_sales_category_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-SALES-SUBCAT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_sales_subcat_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-SALES-PRODUCT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_sales_product_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-SALES-PAYMETHOD",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_sales_paymethod_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-CUSTOMER-DUES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_customer_dues_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-PENDING-HANDOVER",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_pending_handover_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-RESERVED-QTY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_reserved_qty_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-CUST-RETURNS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_cust_returns_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-SUP-RETURNS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_sup_returns_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-REPLENISH",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_replenish_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-STOCK-AVAIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_stock_avail_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-EXPENSES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_expenses_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "RTL-GROSS-PROFIT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(rtl_gross_profit_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-BUDGET",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_budget_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-SPEND",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_spend_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-BUDGET-UTIL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_budget_util_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-OBJ-PROGRESS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_obj_progress_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-TARGET-PROGRESS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_target_progress_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-PLANNED-ACT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_planned_act_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-COMPLETE-ACT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_complete_act_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-DELAYED-ACT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_delayed_act_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CREATIVE-SUB",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_creative_sub_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CREATIVE-APPROVAL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_creative_approval_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CALENDAR-PROG",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_calendar_prog_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-IMPRESSIONS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_impressions_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-REACH",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_reach_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CLICKS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_clicks_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-LEADS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_leads_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CONVERSIONS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_conversions_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CPR",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_cpr_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CPL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_cpl_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CPCONV",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_cpconv_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-ATTR-REV",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_attr_rev_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-ROAS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_roas_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "MKT-CONTRIB",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(mkt_contrib_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-TRANSFER-COMMIT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_transfer_commit_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-TRANSFER-PROG",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_transfer_prog_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-SHARED-PRODUCTS",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_shared_products_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-SHARED-PARTIES",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_shared_parties_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-RTL",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_supply_mfg_rtl_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-SUPPLY-MFG-TD",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_supply_mfg_td_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-ATTR-LINK",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_attr_link_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "CM-COMPANY-SUMMARY",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(cm_company_summary_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-ATTN-OPEN",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_attn_open_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-APPROVAL-PENDING",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_approval_pending_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-FX-MISSING",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_fx_missing_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-FX-UNSUPPORTED",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_fx_unsupported_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-ACTIVITY-RECENT",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_activity_recent_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-TARGET-REMAIN",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_target_remain_facts)",
+      "aggregationMethod": "sum",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    },
+    {
+      "metricId": "SHARED-PERIOD-COMPARE",
+      "formulaVersion": "1.0.0-draft",
+      "expression": "aggregate(shared_period_compare_facts)",
+      "aggregationMethod": "last",
+      "businessEffectiveDateField": "business_effective_on",
+      "asOfSemantics": "committed_through_as_of",
+      "notes": "Design-time formula; implementation uses authoritative ledger facts"
+    }
+  ]
+}

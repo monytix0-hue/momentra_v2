@@ -1,0 +1,851 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "historicalSource652": 652,
+  "historicalCanonical648": 648,
+  "trueDuplicateAliases": 4,
+  "offlineAcceptance40": 40,
+  "newAuthzNotifyAcceptance20": 20,
+  "titleCollisionsDeduped": 0,
+  "expandedCanonicalUnique": 708,
+  "mandatoryP16A": 64,
+  "p16ContractsPreserved": 78,
+  "note": "P1.6 78 preserved; P1.6A mandatory 64; all acceptance NOT_EXECUTED at design closure",
+  "inventory": [
+    {
+      "segment": "historical_p17_canonical",
+      "count": 648,
+      "source": "registries/p17/unified-acceptance-registry.json",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-001",
+      "title": "Offline sale queued and committed after reconnect",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-002",
+      "title": "Offline purchase queued and committed",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-003",
+      "title": "Duplicate replay produces one posting",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-004",
+      "title": "App restart preserves pending queue",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-005",
+      "title": "Network failure after server commit",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-006",
+      "title": "Two-device overselling conflict",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-007",
+      "title": "Insufficient stock rejection",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-008",
+      "title": "Real-world sale evidence retained after rejection",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-009",
+      "title": "Offline product creation followed by sale",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-010",
+      "title": "Parent command rejection blocks dependent command",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-011",
+      "title": "Dependency cycle rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-012",
+      "title": "Offline collection against already-settled invoice",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-013",
+      "title": "Stale payment allocation conflict",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-014",
+      "title": "Tax configuration changed before synchronization",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-015",
+      "title": "FX evidence remains immutable",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-016",
+      "title": "Closed accounting period conflict",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-017",
+      "title": "Revoked company membership",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-018",
+      "title": "Revoked restricted-Moment grant",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-019",
+      "title": "Finance permission revoked before synchronization",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-020",
+      "title": "Company switching isolates pending commands",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-021",
+      "title": "Logout with pending transactions",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-022",
+      "title": "Expired offline authorization",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-023",
+      "title": "Approval-required sale remains pending",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-024",
+      "title": "Offline self-approval rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-025",
+      "title": "Offline emergency access rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-026",
+      "title": "Retail order creation remains forbidden",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-027",
+      "title": "Own Campaign client invoice remains forbidden",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-028",
+      "title": "Customer-owned material is not valued as company stock",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-029",
+      "title": "Offline production overcommit rejected at execution",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-030",
+      "title": "Unknown-cost acknowledgement preserved",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-031",
+      "title": "Incomplete profit remains suppressed",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-032",
+      "title": "Largest-remainder allocation remains deterministic",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-033",
+      "title": "Local queue tampering detected or rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-034",
+      "title": "Browser storage failure handled safely",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-035",
+      "title": "Queue cancellation before commitment",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-036",
+      "title": "Cancellation after commitment requires correction",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-037",
+      "title": "Temporary ID mapping remains consistent",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-038",
+      "title": "Partial synchronization preserves unresolved commands",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-039",
+      "title": "Provisional metrics remain distinguishable",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "OFF-ATC-040",
+      "title": "Personal and Group regression protection",
+      "status": "PROPOSED",
+      "executed": false,
+      "requirementIds": [
+        "REQ-SHARED-STATE-OFFLINE"
+      ],
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "segment": "p17a_offline",
+      "executionStatus": "NOT_EXECUTED"
+    },
+    {
+      "acceptanceId": "AN-ATC-001",
+      "title": "Per-class operational cache offline authorization expires at 24 hours",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-002",
+      "title": "Product and stock cache offline authorization expires at 24 hours",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-003",
+      "title": "Transaction queuing offline authorization capped at twelve hours",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-004",
+      "title": "Sensitive balance projections expire at four hours offline",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-005",
+      "title": "Profit and margin surfaces require online authorization only",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-006",
+      "title": "Shortest authorization class wins for multi-class operations",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-007",
+      "title": "Server-issued offline authorization evidence required before commit",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-008",
+      "title": "Client clock skew cannot extend offline authorization TTL",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-009",
+      "title": "Reauthorization required before sync when evidence expired",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-010",
+      "title": "ONLINE_REQUIRED command eligibility never widened by TTL policy",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-011",
+      "title": "Emergency activation blocked when owner notify obligation persist fails",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-012",
+      "title": "Emergency activation allowed when notify obligation atomically persisted with grant",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-013",
+      "title": "External owner notification delivery not required before ACTIVE grant",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-014",
+      "title": "Notification delivery retry dedupe without delaying termination",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-015",
+      "title": "Termination creates durable notify obligation independent of delivery",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-016",
+      "title": "Emergency access fail-closed when notification obligation state corrupt",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-017",
+      "title": "Queue tamper detection invalidates offline authorization evidence",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-018",
+      "title": "Revoked membership invalidates cache before per-class TTL elapses",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-019",
+      "title": "Finance balance read class constrains preview tighter than queue class where both apply",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    },
+    {
+      "acceptanceId": "AN-ATC-020",
+      "title": "Local storage engineering spike does not block architecture freeze",
+      "status": "PROPOSED",
+      "executed": false,
+      "executionStatus": "NOT_EXECUTED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL",
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ],
+      "phase": "P1.7AF",
+      "segment": "p17af_authz_notify"
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "before": {
+    "momentTypes": 5,
+    "capabilities": 64,
+    "entities": 65,
+    "surfaces": 183,
+    "requirements": 201
+  },
+  "after": {
+    "momentTypes": 5,
+    "capabilities": 76,
+    "entities": 76,
+    "surfaces": 198,
+    "requirements": 230,
+    "productDecisionsApproved": 14,
+    "downstreamOpenQuestions": 7,
+    "widgetLikeSurfaces": 83,
+    "quickAddSurfaces": 75,
+    "forbiddenSurfaces": 3
+  },
+  "cap_changes": [
+    [
+      "added",
+      "TAX_AMOUNT_ONLY_STATES",
+      "D-01"
+    ],
+    [
+      "added",
+      "INV_OWNERSHIP_TAGS",
+      "D-02"
+    ],
+    [
+      "added",
+      "RTL_SOURCE_RECOVERY",
+      "D-03"
+    ],
+    [
+      "added",
+      "RTL_DEFERRED_HANDOVER",
+      "D-04"
+    ],
+    [
+      "added",
+      "MFG_MANUAL_OVERHEAD",
+      "D-05"
+    ],
+    [
+      "updated",
+      "MFG_COST_ALLOC",
+      "D-05"
+    ],
+    [
+      "added",
+      "MFG_OWNERSHIP_MATRIX",
+      "D-06"
+    ],
+    [
+      "updated",
+      "CM_SHARE",
+      "D-08"
+    ],
+    [
+      "updated",
+      "CM_TRANSFER",
+      "D-08"
+    ],
+    [
+      "added",
+      "INV_NEGATIVE_HARD_BLOCK",
+      "D-09"
+    ],
+    [
+      "added",
+      "FX_MANUAL_SNAPSHOT",
+      "D-10"
+    ],
+    [
+      "added",
+      "APPROVAL_CONFIG_THRESHOLDS",
+      "D-12"
+    ],
+    [
+      "added",
+      "METRICS_INDEPENDENT_FULFIL",
+      "D-15"
+    ],
+    [
+      "updated",
+      "QA_QUOTATION",
+      "D-17"
+    ],
+    [
+      "added",
+      "MFG_PLAN_OVERCOMMIT_WARN",
+      "D-24"
+    ],
+    [
+      "added",
+      "TAX_INDIA_FIRST_ENGINE",
+      "D-25"
+    ]
+  ],
+  "ent_changes": [
+    [
+      "added",
+      "TaxClassificationState",
+      "D-01"
+    ],
+    [
+      "added",
+      "StockOwnershipTag",
+      "D-02"
+    ],
+    [
+      "added",
+      "RetailSourceRecovery",
+      "D-03"
+    ],
+    [
+      "added",
+      "PendingHandoverIssue",
+      "D-04"
+    ],
+    [
+      "added",
+      "StockReservation",
+      "D-04"
+    ],
+    [
+      "added",
+      "ManualOverheadAllocation",
+      "D-05"
+    ],
+    [
+      "added",
+      "JobWorkLineOwnership",
+      "D-06"
+    ],
+    [
+      "added",
+      "FxRateSnapshot",
+      "D-10"
+    ],
+    [
+      "added",
+      "ApprovalThresholdRule",
+      "D-12"
+    ],
+    [
+      "added",
+      "FulfilmentQuantitySet",
+      "D-15"
+    ],
+    [
+      "updated",
+      "Quotation",
+      "D-17"
+    ],
+    [
+      "added",
+      "TaxJurisdictionConfig",
+      "D-25"
+    ],
+    [
+      "updated",
+      "ConnectedTransfer",
+      "D-08"
+    ],
+    [
+      "updated",
+      "CustodyStock",
+      "D-02/D-06"
+    ],
+    [
+      "updated",
+      "ProductionCostAllocation",
+      "D-05"
+    ]
+  ],
+  "surf_changes": [
+    [
+      "added",
+      "REQ-P11A-D01-TAX-STATE",
+      "D-01"
+    ],
+    [
+      "added",
+      "REQ-P11A-D02-OWNERSHIP",
+      "D-02"
+    ],
+    [
+      "added",
+      "REQ-P11A-D03-RECOVERY",
+      "D-03"
+    ],
+    [
+      "added",
+      "REQ-P11A-D04-DEFER",
+      "D-04"
+    ],
+    [
+      "added",
+      "REQ-P11A-D04-PENDING",
+      "D-04"
+    ],
+    [
+      "added",
+      "REQ-P11A-D05-OVERHEAD",
+      "D-05"
+    ],
+    [
+      "added",
+      "REQ-P11A-D06-OWN-MATRIX",
+      "D-06"
+    ],
+    [
+      "added",
+      "REQ-P11A-D08-SAMECO",
+      "D-08"
+    ],
+    [
+      "added",
+      "REQ-P11A-D09-BLOCK",
+      "D-09"
+    ],
+    [
+      "added",
+      "REQ-P11A-D10-FX",
+      "D-10"
+    ],
+    [
+      "added",
+      "REQ-P11A-D12-THRESH",
+      "D-12"
+    ],
+    [
+      "added",
+      "REQ-P11A-D15-METRICS",
+      "D-15"
+    ],
+    [
+      "added",
+      "REQ-P11A-D17-CONVERT",
+      "D-17"
+    ],
+    [
+      "added",
+      "REQ-P11A-D24-WARN",
+      "D-24"
+    ],
+    [
+      "added",
+      "REQ-P11A-D25-TAXCFG",
+      "D-25"
+    ],
+    [
+      "updated",
+      "REQ-TD-QA-QSALE",
+      "D-01"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-HUB",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-MFG-QA-PLAN",
+      "D-24"
+    ],
+    [
+      "updated",
+      "REQ-RTL-FAST",
+      "D-04"
+    ],
+    [
+      "updated",
+      "REQ-RTL-QA01",
+      "D-01"
+    ],
+    [
+      "updated",
+      "REQ-RTL-FORBIDDEN-ORDERS",
+      "D-03"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-SHARE",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-REQ",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-XFER",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-WH",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-HIST",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-TD-CM-STOCK",
+      "D-08"
+    ],
+    [
+      "updated",
+      "REQ-MFG-QA-QSALE",
+      "D-01"
+    ],
+    [
+      "updated",
+      "REQ-MFG-QA-QUOTE",
+      "D-17"
+    ],
+    [
+      "updated",
+      "REQ-MFG-QA-COST",
+      "D-05"
+    ],
+    [
+      "updated",
+      "REQ-RTL-CM",
+      "D-08"
+    ]
+  ],
+  "new_reqs_count": 29,
+  "changelog": [
+    {
+      "decisionId": "D-01",
+      "title": "Quick amount tax treatment",
+      "approvedPolicy": "Explicit classification or incomplete tax",
+      "sourceSpecification": "Trading V5.1 \u00a73/\u00a74; Manufacturing V8.1 App F; Retail V6.0 \u00a75.1",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Amount-only sale/purchase with tax states NOT_APPLICABLE|TAX_INCLUDED|TAX_EXTRA|NOT_RECORDED; never invent qty/stock; never fabricate GST heads or present unknown as zero",
+      "affectedModules": [
+        "Finance",
+        "Taxation",
+        "Analytics"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-01",
+        "REQ-P11A-D01-TAX-STATE"
+      ],
+      "updatedRequirementIds": [
+        "REQ-TD-QA-QSALE",
+        "REQ-RTL-QA01",
+        "REQ-MFG-QA-QSALE"
+      ],
+      "newEntityIds": [
+        "TaxClassificationState"
+      ],
+      "newCapabilityIds": [
+        "TAX_AMOUNT_ONLY_STATES"
+      ],
+      "acceptanceTests": [
+        "TD5-05",
+        "TD5-06",
+        "RTL23-01"
+      ]
+    },
+    {
+      "decisionId": "D-02",
+      "title": "Consignment and agency ownership",
+      "approvedPolicy": "Custody tracking only in Phase 1",
+      "sourceSpecification": "Trading V5.1 \u00a71 consignment/agency",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Explicit owner/custodian/location; separate company-owned/consignment/agency/customer custody; no auto valuation/COGS/revenue; defer commission settlement",
+      "affectedModules": [
+        "Inventory",
+        "Finance",
+        "Trading ext"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-02",
+        "REQ-P11A-D02-OWNERSHIP"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [
+        "StockOwnershipTag"
+      ],
+      "newCapabilityIds": [
+        "INV_OWNERSHIP_TAGS"
+      ],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-03",
+      "title": "Retail legacy fulfilment",
+      "approvedPolicy": "Source-linked recovery",
+      "sourceSpecification": "Retail V6.0 \u00a71/\u00a73/\u00a79; RTL23-08/27",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Preserve historic records; authorized physical recovery against verified sale/purchase source; no restored order/PO/fulfil navigation",
+      "affectedModules": [
+        "Orders",
+        "Inventory",
+        "Retail"
+      ],
+      "affectedMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-03",
+        "REQ-P11A-D03-RECOVERY"
+      ],
+      "updatedRequirementIds": [
+        "REQ-RTL-FORBIDDEN-ORDERS"
+      ],
+      "newEntityIds": [
+        "RetailSourceRecovery"
+      ],
+      "newCapabilityIds": [
+        "RTL_SOURCE_RECOVERY"
+      ],
+      "acceptanceTests": [
+        "RTL23-08",
+        "RTL23-27"
+      ]
+    },
+    {
+      "decisionId": "D-04",
+      "title": "Retail deferred handover",
+      "approvedPolicy": "Allow with stock reservation",
+      "sourceSpecification": "Retail V6.0 \u00a74/\u00a79; RTL23-08",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Fast Sell default immediate handover; deferred creates commercial post + atomic reserve + pending issue; complete against original sale; no new sale; no retail order module",
+      "affectedModules": [
+        "Retail",
+        "Inventory",
+        "Finance"
+      ],
+      "affectedMomentTypes": [
+        "RETAIL_STORE"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-04",
+        "REQ-P11A-D04-DEFER",
+        "REQ-P11A-D04-PENDING"
+      ],
+      "updatedRequirementIds": [
+        "REQ-RTL-FAST"
+      ],
+      "newEntityIds": [
+        "PendingHandoverIssue",
+        "StockReservation"
+      ],
+      "newCapabilityIds": [
+        "RTL_DEFERRED_HANDOVER"
+      ],
+      "acceptanceTests": [
+        "RTL23-05",
+        "RTL23-08"
+      ]
+    },
+    {
+      "decisionId": "D-05",
+      "title": "Manufacturing costing",
+      "approvedPolicy": "Direct costs plus manual overhead allocation",
+      "sourceSpecification": "Manufacturing V8.1 E1/App H/\u00a76",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Material/labour/processing/packaging + manual overhead from eligible expenses; distinguish production/carrying/COGS/unallocated; suppress unsupported margins; defer advanced absorption",
+      "affectedModules": [
+        "Manufacturing",
+        "Finance",
+        "Analytics"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-05",
+        "REQ-P11A-D05-OVERHEAD"
+      ],
+      "updatedRequirementIds": [
+        "REQ-MFG-QA-COST"
+      ],
+      "newEntityIds": [
+        "ManualOverheadAllocation"
+      ],
+      "newCapabilityIds": [
+        "MFG_MANUAL_OVERHEAD"
+      ],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-06",
+      "title": "Job work ownership",
+      "approvedPolicy": "Explicit per-line ownership matrix",
+      "sourceSpecification": "Manufacturing V8.1 \u00a74/D1/E1",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Capture ownership of inputs/outputs/scrap/by-products; Take customer-owned default custody; block ambiguous ownership-changing commands; billing independent of custody",
+      "affectedModules": [
+        "Manufacturing",
+        "Inventory",
+        "Finance"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-06",
+        "REQ-P11A-D06-OWN-MATRIX"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [
+        "JobWorkLineOwnership"
+      ],
+      "newCapabilityIds": [
+        "MFG_OWNERSHIP_MATRIX"
+      ],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-08",
+      "title": "Cross-Moment inventory sharing",
+      "approvedPolicy": "Same-company only",
+      "sourceSpecification": "Trading V5.1 \u00a75; Retail \u00a76; Manufacturing Connected",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Allow CM share/request/transfer within same company; reject cross-company; no artificial revenue; tax-jurisdiction gate when statutory obligations apply",
+      "affectedModules": [
+        "Connected Moments",
+        "Tax",
+        "Inventory"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-08",
+        "REQ-P11A-D08-SAMECO"
+      ],
+      "updatedRequirementIds": [
+        "REQ-TD-CM-HUB",
+        "REQ-TD-CM-SHARE",
+        "REQ-TD-CM-REQ",
+        "REQ-TD-CM-XFER",
+        "REQ-TD-CM-WH",
+        "REQ-TD-CM-HIST",
+        "REQ-TD-CM-STOCK",
+        "REQ-RTL-CM"
+      ],
+      "newEntityIds": [],
+      "newCapabilityIds": [],
+      "acceptanceTests": [
+        "TD5-26",
+        "TD5-27",
+        "TD5-28"
+      ]
+    },
+    {
+      "decisionId": "D-09",
+      "title": "Negative stock",
+      "approvedPolicy": "Hard block",
+      "sourceSpecification": "Trading V5.1 stock; Manufacturing essentials/App H",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "No negative-stock overrides; nonnegative available under concurrency for all decreasing commands; corrections via explicit adjustment with audit; approval cannot bypass",
+      "affectedModules": [
+        "Inventory",
+        "Governance"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-09",
+        "REQ-P11A-D09-BLOCK"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [],
+      "newCapabilityIds": [
+        "INV_NEGATIVE_HARD_BLOCK"
+      ],
+      "acceptanceTests": [
+        "TD5-30",
+        "MFG81 concurrency"
+      ]
+    },
+    {
+      "decisionId": "D-10",
+      "title": "Currency and FX",
+      "approvedPolicy": "Multi-currency with manual FX snapshots",
+      "sourceSpecification": "Trading V5.1 \u00a74 international; Manufacturing international; Retail currency",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Base + transaction currency; ISO; precision; immutable FX snapshots; no silent conversion; defer auto feeds/revaluation; cross-currency settlement disabled until approved",
+      "affectedModules": [
+        "Finance"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-10",
+        "REQ-P11A-D10-FX"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [
+        "FxRateSnapshot"
+      ],
+      "newCapabilityIds": [
+        "FX_MANUAL_SNAPSHOT"
+      ],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-12",
+      "title": "Approval thresholds",
+      "approvedPolicy": "Configurable; no hardcoded amounts",
+      "sourceSpecification": "Trading purchase approval; Manufacturing \u00a78; Marketing \u00a76",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Company-configured rules by action/amount/currency/qty/role/Moment/location/risk; no INR HTML defaults; mandatory auth/QC still active; approval \u2260 integrity bypass",
+      "affectedModules": [
+        "Approvals",
+        "Governance"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-12",
+        "REQ-P11A-D12-THRESH"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [
+        "ApprovalThresholdRule"
+      ],
+      "newCapabilityIds": [
+        "APPROVAL_CONFIG_THRESHOLDS"
+      ],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-15",
+      "title": "Fulfilment metrics",
+      "approvedPolicy": "Independent order, invoice and movement metrics",
+      "sourceSpecification": "Trading V5.1 \u00a73.1 / M14",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Independent ordered/invoiced/received/dispatched/delivered/returned/cancelled/reserved; settlement independent; dual remaining calculations; no blended progress",
+      "affectedModules": [
+        "Orders",
+        "Analytics",
+        "Inventory"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-15",
+        "REQ-P11A-D15-METRICS"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [
+        "FulfilmentQuantitySet"
+      ],
+      "newCapabilityIds": [
+        "METRICS_INDEPENDENT_FULFIL"
+      ],
+      "acceptanceTests": [
+        "TD5-14",
+        "TD5-15",
+        "TD5-16"
+      ]
+    },
+    {
+      "decisionId": "D-17",
+      "title": "Quotation conversion",
+      "approvedPolicy": "Eligibility rules plus partial conversion",
+      "sourceSpecification": "Manufacturing V8.1 \u00a73/\u00a79/App H",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Lifecycle Draft\u2192\u2026\u2192Superseded; convert only issued+accepted; partial conversion; creates commitment only; legacy Standard/MTO read-only until migration mapping approved",
+      "affectedModules": [
+        "Orders",
+        "Manufacturing"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-17",
+        "REQ-P11A-D17-CONVERT"
+      ],
+      "updatedRequirementIds": [
+        "REQ-MFG-QA-QUOTE"
+      ],
+      "newEntityIds": [],
+      "newCapabilityIds": [],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-24",
+      "title": "Production overcommit",
+      "approvedPolicy": "Warn during planning; enforce during execution",
+      "sourceSpecification": "Manufacturing V8.1 D1 / App H",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Plans may exceed materials with warnings; no auto consume/reserve; reservations only available qty; execution enforces D-09; defer MRP/capacity",
+      "affectedModules": [
+        "Manufacturing",
+        "Inventory",
+        "Approvals"
+      ],
+      "affectedMomentTypes": [
+        "MANUFACTURING"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-24",
+        "REQ-P11A-D24-WARN"
+      ],
+      "updatedRequirementIds": [
+        "REQ-MFG-QA-PLAN"
+      ],
+      "newEntityIds": [],
+      "newCapabilityIds": [
+        "MFG_PLAN_OVERCOMMIT_WARN"
+      ],
+      "acceptanceTests": []
+    },
+    {
+      "decisionId": "D-25",
+      "title": "Country taxation",
+      "approvedPolicy": "India first plus extensible international engine",
+      "sourceSpecification": "Trading \u00a74; Manufacturing GST; Retail \u00a78; Marketing tax",
+      "previousBehavior": "PRODUCT_APPROVAL_REQUIRED / unresolved alternatives in P1.1 register",
+      "approvedBehavior": "Shared country-aware tax contract; India GST first priority subject to review; unsupported jurisdictions: non-tax ops + explicit manual tax; no certified filing claims; snapshots immutable",
+      "affectedModules": [
+        "Taxation",
+        "Finance",
+        "Analytics"
+      ],
+      "affectedMomentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "newRequirementIds": [
+        "REQ-P11A-D-25",
+        "REQ-P11A-D25-TAXCFG"
+      ],
+      "updatedRequirementIds": [],
+      "newEntityIds": [
+        "TaxJurisdictionConfig"
+      ],
+      "newCapabilityIds": [
+        "TAX_INDIA_FIRST_ENGINE"
+      ],
+      "acceptanceTests": [
+        "TD5-02",
+        "RTL23-17"
+      ]
+    }
+  ],
+  "downstream": [
+    {
+      "id": "ENG-P13-01",
+      "title": "Inventory valuation method (FIFO/weighted/etc.)",
+      "classification": "ENGINEERING_ACCOUNTING_REVIEW",
+      "note": "D-05 does not approve a valuation method; record for P1.3",
+      "decisionRefs": [
+        "D-05"
+      ]
+    },
+    {
+      "id": "ENG-P13-02",
+      "title": "Multi-output / by-product cost split formula",
+      "classification": "ENGINEERING_ACCOUNTING_REVIEW",
+      "note": "D-05/D-06 require explicit formula before implement",
+      "decisionRefs": [
+        "D-05",
+        "D-06"
+      ]
+    },
+    {
+      "id": "ENG-P13-03",
+      "title": "Cross-currency settlement and exchange-difference posting",
+      "classification": "PRODUCT_OR_ACCOUNTING_REQUIRED",
+      "note": "D-10 disables until contracts approved",
+      "decisionRefs": [
+        "D-10"
+      ]
+    },
+    {
+      "id": "ENG-P13-04",
+      "title": "Statutory India GST validation / filing readiness claims",
+      "classification": "STATUTORY_REVIEW",
+      "note": "D-25 allows recorded GST; certified liability/ITC/filing needs separate approval",
+      "decisionRefs": [
+        "D-25"
+      ]
+    },
+    {
+      "id": "ENG-P13-05",
+      "title": "Transfer tax treatment across different registrations/jurisdictions",
+      "classification": "STATUTORY_REVIEW",
+      "note": "D-08 requires approved tax treatment before posting affected transfers",
+      "decisionRefs": [
+        "D-08"
+      ]
+    },
+    {
+      "id": "ENG-P13-06",
+      "title": "Legacy Standard/MTO quotation migration mapping",
+      "classification": "DATA_MIGRATION_REQUIRED",
+      "note": "D-17 keeps legacy quotes read-only until mapping approved",
+      "decisionRefs": [
+        "D-17"
+      ]
+    },
+    {
+      "id": "ENG-P13-07",
+      "title": "Automated commission / principal consignment settlement",
+      "classification": "DEFERRED_FEATURE",
+      "note": "D-02 Phase 1 custody only",
+      "decisionRefs": [
+        "D-02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "journeyCount": 7,
+  "journeys": [
+    {
+      "journeyId": "JNY-TRD-FULL",
+      "industry": "TRADING_DISTRIBUTION",
+      "steps": [
+        "setup",
+        "quote",
+        "partial_convert",
+        "order",
+        "sale",
+        "deferred_delivery",
+        "collect",
+        "purchase",
+        "partial_receipt",
+        "supplier_pay",
+        "return",
+        "transfer",
+        "connected",
+        "pulse_drilldown"
+      ]
+    },
+    {
+      "journeyId": "JNY-RTL-FULL",
+      "industry": "RETAIL_STORE",
+      "steps": [
+        "setup",
+        "product_search",
+        "fast_sell",
+        "split_pay",
+        "partial_pay",
+        "deferred_handover",
+        "reservation",
+        "handover",
+        "customer_return",
+        "supplier_return",
+        "stock_update",
+        "concurrent_oversell_block",
+        "no_new_retail_order"
+      ]
+    },
+    {
+      "journeyId": "JNY-MFG-FULL",
+      "industry": "MANUFACTURING",
+      "steps": [
+        "setup",
+        "bom",
+        "plan",
+        "start",
+        "consume",
+        "output",
+        "qc",
+        "pack",
+        "rework",
+        "multi_output_alloc",
+        "unknown_cost_ack",
+        "job_give",
+        "job_take",
+        "ownership",
+        "billing",
+        "completeness"
+      ]
+    },
+    {
+      "journeyId": "JNY-CLIENT-CAMP",
+      "industry": "CLIENT_CAMPAIGN",
+      "steps": [
+        "setup",
+        "objectives",
+        "client",
+        "budget",
+        "content",
+        "creative",
+        "version",
+        "approval",
+        "results",
+        "invoice",
+        "collect",
+        "reimburse",
+        "intel"
+      ]
+    },
+    {
+      "journeyId": "JNY-OWN-CAMP",
+      "industry": "OWN_BUSINESS_CAMPAIGN",
+      "steps": [
+        "setup",
+        "objectives",
+        "budget",
+        "expenses",
+        "content",
+        "approvals",
+        "results",
+        "attributed_sales",
+        "no_client_invoice",
+        "no_collection",
+        "no_receivable"
+      ]
+    },
+    {
+      "journeyId": "JNY-CONNECTED",
+      "industry": "CROSS_MOMENT",
+      "steps": [
+        "shared_product",
+        "transfer_request",
+        "independent_approval",
+        "dispatch",
+        "in_transit",
+        "receipt",
+        "partial_receipt",
+        "correction",
+        "cost_lineage",
+        "restricted_bypass_audit",
+        "reg_mismatch_reject",
+        "cross_company_reject",
+        "no_transfer_revenue",
+        "conservation"
+      ]
+    },
+    {
+      "journeyId": "JNY-SEC-CROSS-TENANT",
+      "industry": "SHARED",
+      "securityFocus": "SEC-P16-03",
+      "steps": [
+        "cross_company_deny"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "originalRequirements": 230,
+  "addedPriorP17A": 24,
+  "addedP17AF": 4,
+  "totalRequirements": 258,
+  "reqSharedStateEmpty": "PARTIAL",
+  "reqRtlNoord": "NOT_APPLICABLE_WITH_ACCEPTANCE",
+  "denominationsReportedSeparately": true,
+  "newRequirements": [
+    {
+      "requirementId": "REQ-OFF-AUTHZ-TTL",
+      "title": "Per-class offline authorization TTL matrix",
+      "status": "COVERED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-AUTHZ-EVIDENCE",
+      "title": "Server-issued offline authorization evidence",
+      "status": "COVERED",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-AUTHZ-TTL"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-NOTIFY-PERSIST",
+      "title": "Atomic emergency activation and owner notify obligation persist",
+      "status": "COVERED",
+      "decisionIds": [
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-NOTIFY-DELIVERY",
+      "title": "Post-activation notification delivery retry dedupe and escalation",
+      "status": "COVERED",
+      "decisionIds": [
+        "DEC-P17A-EG-NOTIFY-GATING"
+      ]
+    }
+  ],
+  "priorClosureRef": "registries/p17a-closure/requirement-closure-map.json"
+}

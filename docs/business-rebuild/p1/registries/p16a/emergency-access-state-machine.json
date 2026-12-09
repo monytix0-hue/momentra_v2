@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "machineId": "EMERGENCY-ACCESS-SM",
+  "states": [
+    "REQUESTED",
+    "AUTHORIZED",
+    "ACTIVE",
+    "DENIED",
+    "REVOKED",
+    "EXPIRED",
+    "CLOSED"
+  ],
+  "initial": "REQUESTED",
+  "terminal": [
+    "DENIED",
+    "REVOKED",
+    "EXPIRED",
+    "CLOSED"
+  ],
+  "transitions": [
+    {
+      "from": "REQUESTED",
+      "to": "AUTHORIZED",
+      "event": "EmergencyAccessAuthorized"
+    },
+    {
+      "from": "REQUESTED",
+      "to": "DENIED",
+      "event": "EmergencyAccessDenied"
+    },
+    {
+      "from": "AUTHORIZED",
+      "to": "ACTIVE",
+      "event": "EmergencyAccessActivated",
+      "guards": [
+        "consent_policy_satisfied_or_fail_closed"
+      ]
+    },
+    {
+      "from": "ACTIVE",
+      "to": "REVOKED",
+      "event": "EmergencyAccessRevoked"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "EXPIRED",
+      "event": "EmergencyAccessExpired"
+    },
+    {
+      "from": "ACTIVE",
+      "to": "CLOSED",
+      "event": "EmergencyIncidentClosed"
+    },
+    {
+      "from": "AUTHORIZED",
+      "to": "CLOSED",
+      "event": "EmergencyIncidentClosed"
+    },
+    {
+      "from": "EXPIRED",
+      "to": "CLOSED",
+      "event": "EmergencyIncidentClosed"
+    }
+  ],
+  "note": "Activation requires explicit authorization \u2014 request creation alone does not grant access"
+}

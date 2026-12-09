@@ -1,0 +1,377 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contracts": [
+    {
+      "id": "INT-P15-ATC-001",
+      "title": "Revenue differs from collections",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-002",
+      "title": "Purchase differs from payment",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-003",
+      "title": "Internal transfer not revenue",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-004",
+      "title": "Custody excluded from owned valuation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-005",
+      "title": "Amount-only sale no product qty",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-006",
+      "title": "Unknown cost not zero",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-007",
+      "title": "Incomplete COGS no complete gross profit",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-008",
+      "title": "Partial production allocation incomplete",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-009",
+      "title": "Multi-output cost conservation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-010",
+      "title": "Mixed currency rejected without FX",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-011",
+      "title": "Missing FX snapshot",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-012",
+      "title": "Unsupported FX settlement",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-013",
+      "title": "Incomplete tax classification",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-014",
+      "title": "Operational GST not statutory ITC",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-015",
+      "title": "Independent order invoice fulfilment progress",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-016",
+      "title": "Partial quotation conversion",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-017",
+      "title": "Retail order forbidden",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-018",
+      "title": "Retail deferred handover reservation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-019",
+      "title": "Duplicate FastSell delivery",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-020",
+      "title": "Manufacturing QC hold",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-021",
+      "title": "Customer-owned output excluded",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-022",
+      "title": "Job-work ownership separation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-023",
+      "title": "Attributed revenue not accounting revenue",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-024",
+      "title": "Own Campaign client invoice unavailable",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-025",
+      "title": "Zero denominator CPR",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-026",
+      "title": "Reach not blindly summed",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-027",
+      "title": "Partial period comparison",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-028",
+      "title": "Zero baseline growth",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-029",
+      "title": "Target above 100%",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-030",
+      "title": "Plan revision history",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-031",
+      "title": "Duplicate event processing",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-032",
+      "title": "Out-of-order events",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-033",
+      "title": "Backdated invalidation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-034",
+      "title": "Financial reversal correction",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-035",
+      "title": "Widget drilldown reconciliation",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-036",
+      "title": "Restricted financial widget",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-037",
+      "title": "Restricted moment aggregation leakage",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-038",
+      "title": "Revoked membership cache flush",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-039",
+      "title": "Empty versus zero",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-040",
+      "title": "Incomplete versus unavailable",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-041",
+      "title": "Stale projection response",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-042",
+      "title": "Attention deduplication",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-043",
+      "title": "Attention resolve reopen",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-044",
+      "title": "Notification fail keeps attention",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-045",
+      "title": "Immutable story snapshot",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-046",
+      "title": "Versioned story regenerate",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-047",
+      "title": "Unauthorized story retrieval",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-048",
+      "title": "AI cannot invent metrics",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-049",
+      "title": "AI unavailability fallback",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-ATC-050",
+      "title": "Personal Group compatibility",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-GROSS-SALES",
+      "title": "Metric contract FIN-GROSS-SALES",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-NET-SALES",
+      "title": "Metric contract FIN-NET-SALES",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-SALES-RETURNS",
+      "title": "Metric contract FIN-SALES-RETURNS",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-DISCOUNTS",
+      "title": "Metric contract FIN-DISCOUNTS",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-PURCHASES",
+      "title": "Metric contract FIN-PURCHASES",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-PURCHASE-RETURNS",
+      "title": "Metric contract FIN-PURCHASE-RETURNS",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-OPERATING-EXPENSE",
+      "title": "Metric contract FIN-OPERATING-EXPENSE",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-DIRECT-COST",
+      "title": "Metric contract FIN-DIRECT-COST",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-OVERHEAD-ALLOC",
+      "title": "Metric contract FIN-OVERHEAD-ALLOC",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-COLLECTIONS",
+      "title": "Metric contract FIN-COLLECTIONS",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-PAYMENTS",
+      "title": "Metric contract FIN-PAYMENTS",
+      "status": "PROPOSED",
+      "executed": false
+    },
+    {
+      "id": "INT-P15-MET-FIN-OUTSTANDING-AR",
+      "title": "Metric contract FIN-OUTSTANDING-AR",
+      "status": "PROPOSED",
+      "executed": false
+    }
+  ]
+}

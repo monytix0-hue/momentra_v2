@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "conflictCount": 18,
+  "conflicts": [
+    {
+      "conflictId": "OFF-CONF-001",
+      "code": "INSUFFICIENT_STOCK",
+      "title": "Insufficient stock",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-002",
+      "code": "STALE_ENTITY_VERSION",
+      "title": "Stale entity version",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-003",
+      "code": "INACTIVE_PRODUCT",
+      "title": "Deleted or inactive product",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-004",
+      "code": "INACTIVE_PARTY",
+      "title": "Deleted or inactive party",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-005",
+      "code": "CHANGED_PRICE",
+      "title": "Changed price",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-006",
+      "code": "CHANGED_TAX_CONFIG",
+      "title": "Changed tax configuration",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-007",
+      "code": "CHANGED_PERMISSIONS",
+      "title": "Changed permissions",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-008",
+      "code": "REVOKED_MEMBERSHIP",
+      "title": "Revoked membership",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-009",
+      "code": "ARCHIVED_MOMENT",
+      "title": "Archived Moment",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-010",
+      "code": "ALREADY_SETTLED",
+      "title": "Already-settled obligation",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-011",
+      "code": "INVALID_SOURCE_DOC",
+      "title": "Invalid source document",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-012",
+      "code": "DUPLICATE_COMMERCIAL",
+      "title": "Duplicate commercial record",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-013",
+      "code": "CLOSED_PERIOD",
+      "title": "Closed accounting period",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": true,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-014",
+      "code": "MISSING_DEPENDENCY",
+      "title": "Missing dependency",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-015",
+      "code": "CHANGED_APPROVAL_POLICY",
+      "title": "Changed approval policy",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": true,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-016",
+      "code": "UNSUPPORTED_FX_SETTLEMENT",
+      "title": "Unsupported currency settlement",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-017",
+      "code": "OWNERSHIP_MISMATCH",
+      "title": "Ownership mismatch",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    },
+    {
+      "conflictId": "OFF-CONF-018",
+      "code": "MISSING_VALUATION_EVIDENCE",
+      "title": "Missing valuation evidence",
+      "preserveOriginalPayload": true,
+      "lastWriteWinsForbidden": true,
+      "permittedResolutionActions": [
+        "edit_resubmit",
+        "cancel_pending",
+        "authorized_correction"
+      ],
+      "manualApprovalMayBeRequired": false,
+      "dependentCommands": "block_until_resolved"
+    }
+  ]
+}

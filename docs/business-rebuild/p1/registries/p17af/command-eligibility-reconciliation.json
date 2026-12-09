@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "commandCount": 131,
+  "persistentCommands": 130,
+  "notApplicableUiOnly": 1,
+  "notApplicableCommandId": "RejectRetailOrderCreation",
+  "notApplicableRationale": "ui_only action; not additional persistent command",
+  "breakdown": {
+    "ONLINE_REQUIRED": 37,
+    "LOCAL_DRAFT_ONLY": 7,
+    "OFFLINE_QUEUEABLE_WITH_DEPENDENCIES": 10,
+    "OFFLINE_QUEUEABLE": 76,
+    "NOT_APPLICABLE": 1
+  },
+  "proof": "76+10+7+37=130 persistent; NOT_APPLICABLE=1 ui_only; total 131"
+}

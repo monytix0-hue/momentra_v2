@@ -1,0 +1,652 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "mandatoryCount": 64,
+  "mappings": [
+    {
+      "id": "SEC-P16A-ATC-001",
+      "title": "Eligible Owner accesses same-company restricted Moment",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-002",
+      "title": "Eligible Admin accesses same-company restricted Moment",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-003",
+      "title": "Bypass generates required audit evidence",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-004",
+      "title": "Explicit ordinary grant remains usable",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-005",
+      "title": "Non-privileged user without grant is denied",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-006",
+      "title": "Custom role named Admin does not gain bypass",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-007",
+      "title": "Suspended Owner is denied",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-008",
+      "title": "Revoked Admin is denied",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-009",
+      "title": "Cross-company access is denied",
+      "securityDecisionIds": [
+        "SEC-P16-01",
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-010",
+      "title": "Bypass does not override location restrictions",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-011",
+      "title": "Bypass does not override forbidden industry actions",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-012",
+      "title": "Bypass does not override mandatory approval",
+      "securityDecisionIds": [
+        "SEC-P16-01",
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-013",
+      "title": "Authorized Owner aggregate includes eligible restricted data",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-014",
+      "title": "Non-privileged aggregate excludes unauthorized restricted data",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-015",
+      "title": "Role removal invalidates privileged access",
+      "securityDecisionIds": [
+        "SEC-P16-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-016",
+      "title": "Finance can access authorized receivables",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-017",
+      "title": "Finance can access authorized payables",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-018",
+      "title": "Finance can perform authorized posting",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-019",
+      "title": "Finance lacks default profit permission",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-020",
+      "title": "Finance cannot retrieve unauthorized profit drilldowns",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-021",
+      "title": "Finance cannot infer hidden profit through derived metrics",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-022",
+      "title": "Finance exports enforce field restrictions",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-023",
+      "title": "Finance AI summaries enforce financial redaction",
+      "securityDecisionIds": [
+        "SEC-P16-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-024",
+      "title": "Cross-company source reference rejected",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-025",
+      "title": "Cross-company join leakage prevented",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-026",
+      "title": "Multi-company membership does not permit mixed-company records",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-027",
+      "title": "Repository queries require company scope",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-028",
+      "title": "Database constraints reject incompatible tenant relationships",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-029",
+      "title": "Worker service identities enforce tenant scope",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-030",
+      "title": "Cached results cannot cross company boundaries",
+      "securityDecisionIds": [
+        "SEC-P16-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-031",
+      "title": "Platform admin without emergency grant is denied",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-032",
+      "title": "Unapproved emergency request grants no access",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-033",
+      "title": "Active grant permits only approved scope",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-034",
+      "title": "Expired grant is denied",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-035",
+      "title": "Revoked grant is denied",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-036",
+      "title": "Cross-company emergency access is denied",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-037",
+      "title": "Unauthorized action under active grant is denied",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-038",
+      "title": "Actual support identity is preserved",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-039",
+      "title": "Emergency access audit is complete",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-040",
+      "title": "Required audit failure prevents protected access",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-041",
+      "title": "No unrestricted customer impersonation",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-042",
+      "title": "Emergency access cannot bypass mandatory approval",
+      "securityDecisionIds": [
+        "SEC-P16-04",
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-043",
+      "title": "Incident closure terminates access",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-044",
+      "title": "Unsupported financial writes fail closed",
+      "securityDecisionIds": [
+        "SEC-P16-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-045",
+      "title": "Requester cannot approve own request",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-046",
+      "title": "Owner cannot self-approve",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-047",
+      "title": "Admin cannot self-approve",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-048",
+      "title": "Different sessions of the same user cannot satisfy independence",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-049",
+      "title": "Independent eligible approver can approve",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-050",
+      "title": "Unauthorized independent user cannot approve",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-051",
+      "title": "Single-owner approval-required operation remains pending or blocked",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-052",
+      "title": "Ordinary non-approval operation remains available",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-053",
+      "title": "Approval policy cannot silently bypass pending request",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-054",
+      "title": "Changed approved payload requires reevaluation",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-055",
+      "title": "Revoked approver is handled according to approved execution contract",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-056",
+      "title": "Duplicate approval execution is prevented",
+      "securityDecisionIds": [
+        "SEC-P16-05"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-057",
+      "title": "Negative-stock prevention remains enforced",
+      "securityDecisionIds": [
+        "SEC-P16-05",
+        "ENG-P14-02"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-058",
+      "title": "Accounting integrity remains enforced",
+      "securityDecisionIds": [
+        "SEC-P16-05",
+        "ENG-P15-03"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-059",
+      "title": "All P1.5A approved policies remain active",
+      "securityDecisionIds": [
+        "ENG-P14-01",
+        "ENG-P14-02",
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-060",
+      "title": "GST statutory release gate remains open",
+      "securityDecisionIds": [
+        "REL-STAT-01"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-061",
+      "title": "Production backlog HOLD remains active",
+      "securityDecisionIds": [
+        "ENG-P14-04"
+      ],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-062",
+      "title": "No runtime Business routes are registered",
+      "securityDecisionIds": [],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-063",
+      "title": "No legacy Business data is modified",
+      "securityDecisionIds": [],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    },
+    {
+      "id": "SEC-P16A-ATC-064",
+      "title": "Personal and Group contracts remain unchanged",
+      "securityDecisionIds": [],
+      "status": "PROPOSED",
+      "executed": false,
+      "note": "Runtime acceptance NOT_EXECUTED \u2014 design locked P1.6A"
+    }
+  ]
+}

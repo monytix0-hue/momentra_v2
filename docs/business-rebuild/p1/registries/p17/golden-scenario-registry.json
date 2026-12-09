@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "scenarioCount": 20,
+  "scenarios": [
+    {
+      "scenarioId": "GLD-FIN-FULL-PAY",
+      "title": "Sale with full payment",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-PARTIAL-PAY",
+      "title": "Sale with partial payment / outstanding AR",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-PO-PARTIAL-RECEIPT",
+      "title": "Purchase with partial receipt + supplier obligation",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-SUPPLIER-PARTIAL-PAY",
+      "title": "Partial supplier payment",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-CUSTOMER-REFUND",
+      "title": "Customer refund",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-SUPPLIER-RETURN",
+      "title": "Supplier return",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-SPLIT-PAY",
+      "title": "Split payment",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-TAX-INCL",
+      "title": "Tax-inclusive amount",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-TAX-EXCL",
+      "title": "Tax-exclusive amount",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-TAX-UNKNOWN",
+      "title": "Unknown tax classification",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-FX-MANUAL",
+      "title": "Manual FX snapshot",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-FX-CROSS-BLOCK",
+      "title": "Unsupported cross-currency settlement",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-INV-FIFO",
+      "title": "FIFO cost selection",
+      "domain": "inventory"
+    },
+    {
+      "scenarioId": "GLD-FIN-MULTI-OUT-ALLOC",
+      "title": "Multi-output largest-remainder allocation",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-REVERSAL",
+      "title": "Exact reversal",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-UNKNOWN-COST",
+      "title": "Unknown-cost transaction incompleteness",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-FIN-GP-INCOMPLETE",
+      "title": "Incomplete gross profit",
+      "domain": "financial"
+    },
+    {
+      "scenarioId": "GLD-INV-TRANSFER-NO-REV",
+      "title": "Connected Moment transfer without revenue",
+      "domain": "inventory"
+    },
+    {
+      "scenarioId": "GLD-SEC-INDEP-APPROVAL",
+      "title": "Independent approval cannot self-satisfy",
+      "domain": "security"
+    },
+    {
+      "scenarioId": "GLD-INV-NO-OVERSELL",
+      "title": "Concurrent oversell prevention",
+      "domain": "inventory"
+    }
+  ],
+  "executionStatus": "NOT_EXECUTED"
+}

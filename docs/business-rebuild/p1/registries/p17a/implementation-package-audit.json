@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T14:54:17Z",
+  "designOnly": true,
+  "runtimeTestsExecuted": 0,
+  "policiesModified": false,
+  "packageCount": 10,
+  "classification": "PHASE_ALIGNED_WORK_PACKAGES_NOT_FINE_GRAINED_ENGINEERING_TICKETS",
+  "packages": [
+    {
+      "id": "WP-P2-FOUNDATION",
+      "phase": "P2",
+      "title": "Business foundation, company governance, security and shared command infrastructure",
+      "objective": "Isolate biz schema/module, tenant persistence, authz, audit, idempotency, runCommand",
+      "dependsOn": [],
+      "securityInline": true,
+      "outboxInline": true,
+      "proposedOwnership": "backend/typescript/src/modules/ (biz isolation \u2014 path TBD at P2)",
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "biz schema additive only; no V103",
+      "apiChanges": "/v1/biz routes when authorized",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P2 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": true
+    },
+    {
+      "id": "WP-P3-FINANCE",
+      "phase": "P3",
+      "title": "Shared finance, obligations, taxation, FX and financial corrections",
+      "objective": "Journal posting, tax/FX snapshots, obligations, settlements, reversals",
+      "dependsOn": [
+        "WP-P2-FOUNDATION"
+      ],
+      "securityInline": true,
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P3 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": true
+    },
+    {
+      "id": "WP-P4-INVENTORY",
+      "phase": "P4",
+      "title": "Shared inventory, FIFO, reservations, orders, fulfilment and transfers",
+      "objective": "Stock ledger, ownership/custody, FIFO, reservations, connected-moment transfers",
+      "dependsOn": [
+        "WP-P2-FOUNDATION",
+        "WP-P3-FINANCE"
+      ],
+      "securityInline": true,
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P4 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": true
+    },
+    {
+      "id": "WP-P5-TRADING",
+      "phase": "P5",
+      "title": "Trading and Distribution industry pack",
+      "dependsOn": [
+        "WP-P3-FINANCE",
+        "WP-P4-INVENTORY"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P5 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": false
+    },
+    {
+      "id": "WP-P6-RETAIL",
+      "phase": "P6",
+      "title": "Retail Store industry pack (no new Retail order creation)",
+      "dependsOn": [
+        "WP-P3-FINANCE",
+        "WP-P4-INVENTORY"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P6 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": false
+    },
+    {
+      "id": "WP-P7-MFG",
+      "phase": "P7",
+      "title": "Manufacturing and MTO/job-work industry pack",
+      "dependsOn": [
+        "WP-P3-FINANCE",
+        "WP-P4-INVENTORY"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P7 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": false
+    },
+    {
+      "id": "WP-P8-CAMPAIGN",
+      "phase": "P8",
+      "title": "Marketing and Campaigns (Client + Own Business)",
+      "dependsOn": [
+        "WP-P3-FINANCE"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P8 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": false
+    },
+    {
+      "id": "WP-P9-INTEL",
+      "phase": "P9",
+      "title": "Analytics, widgets, projections and Memory",
+      "dependsOn": [
+        "WP-P5-TRADING",
+        "WP-P6-RETAIL",
+        "WP-P7-MFG",
+        "WP-P8-CAMPAIGN"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P9 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": false
+    },
+    {
+      "id": "WP-P10-AI",
+      "phase": "P10",
+      "title": "AI, Stories, attention and notifications",
+      "dependsOn": [
+        "WP-P9-INTEL"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P10 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": false
+    },
+    {
+      "id": "WP-P11-RELEASE",
+      "phase": "P11",
+      "title": "Cross-platform integration, verification and release readiness",
+      "dependsOn": [
+        "WP-P10-AI",
+        "WP-P2-FOUNDATION"
+      ],
+      "releaseGates": [
+        "REL-STAT-01",
+        "ENG-P14-04",
+        "REL-PROD-HOLD-01"
+      ],
+      "requiredContracts": "Phase contracts from P1.2\u2013P1.6A for owning domain",
+      "databaseChanges": "domain tables as per p13 maps",
+      "apiChanges": "industry/intel routes as needed",
+      "securityControls": "Inline with owning capability (not deferred to P11)",
+      "acceptanceContracts": "Subset of unified UNI-ATC + phase ATCs",
+      "exitGate": "Phase P11 design+impl exit",
+      "recoveryStrategy": "Forward-fix additive migrations; feature flags; keep legacy 501 until cutover",
+      "subdivisionRequired": true
+    }
+  ],
+  "recommendation": "Subdivide P2 into schema/authz/command/outbox tickets; subdivide P3/P4 into ledger primitives before industry packs; keep P11 verification separate from feature build."
+}

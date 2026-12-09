@@ -1,0 +1,6396 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7",
+  "generatedAt": "2026-12-09T14:45:34Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "nodeCount": 1064,
+  "nodes": [
+    {
+      "nodeId": "req:REQ-SRC-TD-POSTING",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-TD-POSTING",
+      "label": "Canonical posting separation"
+    },
+    {
+      "nodeId": "req:REQ-SRC-TD-QA",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-TD-QA",
+      "label": "Quick Add contracts"
+    },
+    {
+      "nodeId": "req:REQ-SRC-TD-CM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-TD-CM",
+      "label": "Connected Moments transfers"
+    },
+    {
+      "nodeId": "req:REQ-SRC-TD-WIDGETS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-TD-WIDGETS",
+      "label": "Pulse/Moments/Life/Memory"
+    },
+    {
+      "nodeId": "req:REQ-SRC-TD-ACCEPT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-TD-ACCEPT",
+      "label": "Acceptance TD5-01\u201336"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MFG-UNIFY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MFG-UNIFY",
+      "label": "Unified manufacturing moment"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MFG-PROD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MFG-PROD",
+      "label": "Production/job work sheets"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MFG-POST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MFG-POST",
+      "label": "Posting permissions"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MFG-ACCEPT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MFG-ACCEPT",
+      "label": "Acceptance MFG81-01\u201330"
+    },
+    {
+      "nodeId": "req:REQ-SRC-RTL-INVAR",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-RTL-INVAR",
+      "label": "Binding retail invariants"
+    },
+    {
+      "nodeId": "req:REQ-SRC-RTL-FAST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-RTL-FAST",
+      "label": "Fast Sell"
+    },
+    {
+      "nodeId": "req:REQ-SRC-RTL-NOORD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-RTL-NOORD",
+      "label": "No new orders/PO; historic recovery via D-03"
+    },
+    {
+      "nodeId": "req:REQ-SRC-RTL-ACCEPT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-RTL-ACCEPT",
+      "label": "Acceptance RTL23-01\u201338"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MKT-TYPES",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MKT-TYPES",
+      "label": "Client vs Own campaign"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MKT-QA",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MKT-QA",
+      "label": "Marketing QA-01\u201310"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MKT-WIDGETS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MKT-WIDGETS",
+      "label": "17 AN-* widgets"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MKT-PERMS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MKT-PERMS",
+      "label": "Roles & privilege matrix"
+    },
+    {
+      "nodeId": "req:REQ-SRC-MKT-ACCEPT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SRC-MKT-ACCEPT",
+      "label": "Acceptance AT-01\u201340 / ATT-01\u201312"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-FINANCE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-FINANCE",
+      "label": "Pulse Finance"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-ATTN",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-ATTN",
+      "label": "Pulse Needs attention"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-PAY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-PAY",
+      "label": "Pulse Payment readiness"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-TARGET",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-TARGET",
+      "label": "Pulse Target & budget"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-DIST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-DIST",
+      "label": "Pulse Distribution overview"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-ACT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-ACT",
+      "label": "Pulse Recent activity"
+    },
+    {
+      "nodeId": "req:REQ-TD-PULSE-GST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-PULSE-GST",
+      "label": "Pulse GST position"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-ORDERS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-ORDERS",
+      "label": "Moments Orders & commitments"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-STOCK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-STOCK",
+      "label": "Moments Stock & products"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE",
+      "label": "Life Business ecosystem"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM",
+      "label": "Memory Business journey"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-HUB",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-HUB",
+      "label": "Quick Adds hub"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-QSALE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-QSALE",
+      "label": "Quick Sale"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-ISALE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-ISALE",
+      "label": "Itemized Sale"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-QPUR",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-QPUR",
+      "label": "Quick Purchase"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-IPUR",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-IPUR",
+      "label": "Itemized Purchase"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-COLLECT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-COLLECT",
+      "label": "Collect money"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-PAY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-PAY",
+      "label": "Pay someone"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-EXP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-EXP",
+      "label": "Record expense"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-CORD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-CORD",
+      "label": "Customer order"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-SORD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-SORD",
+      "label": "Supplier order"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-DISP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-DISP",
+      "label": "Dispatch goods"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-RECV",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-RECV",
+      "label": "Receive goods"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-STK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-STK",
+      "label": "Update stock"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-RET",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-RET",
+      "label": "Return goods"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-PLAN",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-PLAN",
+      "label": "Revise plan"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-UPD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-UPD",
+      "label": "Post update"
+    },
+    {
+      "nodeId": "req:REQ-TD-QA-REV",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-QA-REV",
+      "label": "Review request"
+    },
+    {
+      "nodeId": "req:REQ-TD-SETUP-01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-SETUP-01",
+      "label": "Setup Your business"
+    },
+    {
+      "nodeId": "req:REQ-TD-SETUP-02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-SETUP-02",
+      "label": "Setup Your people"
+    },
+    {
+      "nodeId": "req:REQ-TD-SETUP-03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-SETUP-03",
+      "label": "Setup Your plan"
+    },
+    {
+      "nodeId": "req:REQ-TD-SETUP-04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-SETUP-04",
+      "label": "Setup Activation review"
+    },
+    {
+      "nodeId": "req:REQ-TD-SETUP-05",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-SETUP-05",
+      "label": "Setup Activated"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-HUB",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-HUB",
+      "label": "Connected Moments hub"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-WIM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-WIM",
+      "label": "Pulse Work in motion"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-PLAN",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-PLAN",
+      "label": "Production Plan"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-START",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-START",
+      "label": "Start Production"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-PACK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-PACK",
+      "label": "Pack Products"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-REWORK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-REWORK",
+      "label": "Rework"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-JOB",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-JOB",
+      "label": "Job Work Order"
+    },
+    {
+      "nodeId": "req:REQ-MFG-SETUP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-SETUP",
+      "label": "Manufacturing 5-step setup"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MOM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MOM",
+      "label": "Moments production widgets"
+    },
+    {
+      "nodeId": "req:REQ-MFG-LIFE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-LIFE",
+      "label": "Life entity profiles"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MEM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MEM",
+      "label": "Memory production story"
+    },
+    {
+      "nodeId": "req:REQ-RTL-PULSE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-PULSE",
+      "label": "Pulse retail"
+    },
+    {
+      "nodeId": "req:REQ-RTL-FAST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-FAST",
+      "label": "Fast Sell"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA01",
+      "label": "Record sale quick/itemized"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA02",
+      "label": "Record purchase"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA06",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA06",
+      "label": "Unified stock"
+    },
+    {
+      "nodeId": "req:REQ-RTL-FORBIDDEN-ORDERS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-FORBIDDEN-ORDERS",
+      "label": "Retired order routes"
+    },
+    {
+      "nodeId": "req:REQ-RTL-SETUP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-SETUP",
+      "label": "Retail 4-step setup"
+    },
+    {
+      "nodeId": "req:REQ-RTL-MEM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-MEM",
+      "label": "Memory retail"
+    },
+    {
+      "nodeId": "req:REQ-RTL-MOM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-MOM",
+      "label": "Moments retail"
+    },
+    {
+      "nodeId": "req:REQ-RTL-LIFE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-LIFE",
+      "label": "Life retail"
+    },
+    {
+      "nodeId": "req:REQ-MKT-PULSE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-PULSE",
+      "label": "Pulse campaign AN-P01\u2013P05"
+    },
+    {
+      "nodeId": "req:REQ-MKT-MOM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-MOM",
+      "label": "Moments AN-M01\u2013M04"
+    },
+    {
+      "nodeId": "req:REQ-MKT-LIFE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-LIFE",
+      "label": "Life AN-L01\u2013L04"
+    },
+    {
+      "nodeId": "req:REQ-MKT-MEM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-MEM",
+      "label": "Memory AN-ME*"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA01",
+      "label": "Add Activity"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA03",
+      "label": "Record Spend"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA05",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA05",
+      "label": "Record Invoice"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA05-OWN-FORBID",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA05-OWN-FORBID",
+      "label": "Own: Invoice forbidden"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA06",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA06",
+      "label": "Record Collection"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA10",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA10",
+      "label": "Campaign Result"
+    },
+    {
+      "nodeId": "req:REQ-MKT-SETUP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-SETUP",
+      "label": "Campaign 5-step setup"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-CREATIVE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-CREATIVE",
+      "label": "Add creative version"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-BOOKING",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-BOOKING",
+      "label": "Book media"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-STATE-LOADING",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-STATE-LOADING",
+      "label": "App state loading"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-STATE-EMPTY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-STATE-EMPTY",
+      "label": "App state empty"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-STATE-ERROR",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-STATE-ERROR",
+      "label": "App state error"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-STATE-RESTRICTED",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-STATE-RESTRICTED",
+      "label": "App state restricted"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-STATE-OFFLINE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-STATE-OFFLINE",
+      "label": "App state offline"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-STATE-APPROVAL-PENDING",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "label": "App state approval-pending"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-AN-M01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-AN-M01",
+      "label": "AN-M01 Orders & Commitments"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-AN-M04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-AN-M04",
+      "label": "AN-M04 Open Commitments"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-AN-M02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-AN-M02",
+      "label": "AN-M02 Stock & Products"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-AN-M03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-AN-M03",
+      "label": "AN-M03 People & Network"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-DEALER",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-DEALER",
+      "label": "Dealer network"
+    },
+    {
+      "nodeId": "req:REQ-TD-MOM-WH",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MOM-WH",
+      "label": "Warehouse & logistics"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE-1",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE-1",
+      "label": "Life \u00b7 Current business"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE-2",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE-2",
+      "label": "Life \u00b7 Buyers & channels"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE-3",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE-3",
+      "label": "Life \u00b7 Money moving"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE-4",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE-4",
+      "label": "Life \u00b7 People & activity"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE-5",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE-5",
+      "label": "Life \u00b7 Territory performance"
+    },
+    {
+      "nodeId": "req:REQ-TD-LIFE-6",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-LIFE-6",
+      "label": "Life \u00b7 Product & brand performance"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-1",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-1",
+      "label": "Memory \u00b7 Monthly Sales"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-2",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-2",
+      "label": "Memory \u00b7 Monthly Purchases"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-3",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-3",
+      "label": "Memory \u00b7 Money Collections"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-4",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-4",
+      "label": "Memory \u00b7 Money Payments"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-5",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-5",
+      "label": "Memory \u00b7 Fulfilment Dispatch"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-6",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-6",
+      "label": "Memory \u00b7 Fulfilment Receipt"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-7",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-7",
+      "label": "Memory \u00b7 People Customers"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-8",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-8",
+      "label": "Memory \u00b7 People Suppliers"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-9",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-9",
+      "label": "Memory \u00b7 Distribution Reorders"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-10",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-10",
+      "label": "Memory \u00b7 Distribution Delivery"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-11",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-11",
+      "label": "Memory \u00b7 Journal Money"
+    },
+    {
+      "nodeId": "req:REQ-TD-MEM-12",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MEM-12",
+      "label": "Memory \u00b7 Journal Operations"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-PRODUCT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-PRODUCT",
+      "label": "Master product"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-BUYER",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-BUYER",
+      "label": "Master buyer"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-CUSTOMER",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-CUSTOMER",
+      "label": "Master customer"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-SUPPLIER",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-SUPPLIER",
+      "label": "Master supplier"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-LOCATION",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-LOCATION",
+      "label": "Master location"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-PRINCIPAL",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-PRINCIPAL",
+      "label": "Master principal"
+    },
+    {
+      "nodeId": "req:REQ-TD-MASTER-CATEGORY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-MASTER-CATEGORY",
+      "label": "Categories CRUD"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-SHARE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-SHARE",
+      "label": "CM Share catalogue"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-REQ",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-REQ",
+      "label": "CM Request stock"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-XFER",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-XFER",
+      "label": "CM Transfer"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-WH",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-WH",
+      "label": "CM Warehouse transfer"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-HIST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-HIST",
+      "label": "CM History"
+    },
+    {
+      "nodeId": "req:REQ-TD-CM-STOCK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-TD-CM-STOCK",
+      "label": "CM Stock by location"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-ATTN",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-ATTN",
+      "label": "Needs attention"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-QUAL",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-QUAL",
+      "label": "Quality"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-ORD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-ORD",
+      "label": "Orders"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-MAT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-MAT",
+      "label": "Materials"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-SALES",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-SALES",
+      "label": "Sales"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-COST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-COST",
+      "label": "Cost & profit"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-COLLECT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-COLLECT",
+      "label": "To collect"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-PAY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-PAY",
+      "label": "To pay"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-STOCK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-STOCK",
+      "label": "Stock"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-RHYTHM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-RHYTHM",
+      "label": "Production rhythm"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-ACT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-ACT",
+      "label": "Recent activity"
+    },
+    {
+      "nodeId": "req:REQ-MFG-PULSE-GST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-PULSE-GST",
+      "label": "GST position P06"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MOM-PLANS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MOM-PLANS",
+      "label": "Moments Production plans"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MOM-CO",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MOM-CO",
+      "label": "Moments Customer orders"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MOM-PO",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MOM-PO",
+      "label": "Moments Purchase orders"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MOM-PEOPLE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MOM-PEOPLE",
+      "label": "Moments People & commitments"
+    },
+    {
+      "nodeId": "req:REQ-MFG-MOM-MONEY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-MOM-MONEY",
+      "label": "Moments Money commitments"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-QSALE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-QSALE",
+      "label": "Quick Sale"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-ISALE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-ISALE",
+      "label": "Itemized Sale"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-QPUR",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-QPUR",
+      "label": "Quick Purchase"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-IPUR",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-IPUR",
+      "label": "Itemized Purchase"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-SO",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-SO",
+      "label": "Sales Order"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-PO",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-PO",
+      "label": "Purchase Order"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-QUOTE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-QUOTE",
+      "label": "Quotation"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-COLLECT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-COLLECT",
+      "label": "Collect / Advance"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-PAY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-PAY",
+      "label": "Pay someone"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-EXP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-EXP",
+      "label": "Expense"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-DISP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-DISP",
+      "label": "Dispatch"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-RECV",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-RECV",
+      "label": "Receive"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-ADJ",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-ADJ",
+      "label": "Stock adjustment"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-RET",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-RET",
+      "label": "Return"
+    },
+    {
+      "nodeId": "req:REQ-MFG-QA-COST",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MFG-QA-COST",
+      "label": "Allocate production cost"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA03",
+      "label": "Collection"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA04",
+      "label": "Payment"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA05",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA05",
+      "label": "Expense"
+    },
+    {
+      "nodeId": "req:REQ-RTL-RETURN",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-RETURN",
+      "label": "Return & credit"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA09",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA09",
+      "label": "Revise plan"
+    },
+    {
+      "nodeId": "req:REQ-RTL-QA10",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-QA10",
+      "label": "Issue/update"
+    },
+    {
+      "nodeId": "req:REQ-RTL-CM",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-RTL-CM",
+      "label": "Connected Moments retail"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-P01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-P01",
+      "label": "AN-P01 Target & Budget"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-P02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-P02",
+      "label": "AN-P02 Needs Attention"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-P03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-P03",
+      "label": "AN-P03 Payment Readiness"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-P04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-P04",
+      "label": "AN-P04 Finance"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-P05",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-P05",
+      "label": "AN-P05 Activity"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-M01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-M01",
+      "label": "AN-M01 Campaign Moment"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-M02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-M02",
+      "label": "AN-M02 People"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-M03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-M03",
+      "label": "AN-M03 Channels & Network"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-M04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-M04",
+      "label": "AN-M04 Open Commitments"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-L01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-L01",
+      "label": "AN-L01 Life widget 1"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-L02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-L02",
+      "label": "AN-L02 Life widget 2"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-L03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-L03",
+      "label": "AN-L03 Life widget 3"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-L04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-L04",
+      "label": "AN-L04 Life widget 4"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-ME01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-ME01",
+      "label": "AN-ME01 Memory 1"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-ME02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-ME02",
+      "label": "AN-ME02 Memory 2"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-ME03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-ME03",
+      "label": "AN-ME03 Memory 3"
+    },
+    {
+      "nodeId": "req:REQ-MKT-AN-ME04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-AN-ME04",
+      "label": "AN-ME04 Patterns & Decisions"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA02",
+      "label": "Update Progress"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA04",
+      "label": "Record Payment"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA07",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA07",
+      "label": "Budget/Target revision"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA08",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA08",
+      "label": "Approval/Decision"
+    },
+    {
+      "nodeId": "req:REQ-MKT-QA09",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-QA09",
+      "label": "Team Update/Issue"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-DELIV",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-DELIV",
+      "label": "Add deliverable"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-MS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-MS",
+      "label": "Add milestone"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-CONTENT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-CONTENT",
+      "label": "Plan content"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-PUB",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-PUB",
+      "label": "Confirm publishing"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-FUND",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-FUND",
+      "label": "Client funding"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-FUND-OWN-FORBID",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-FUND-OWN-FORBID",
+      "label": "Own: funding forbidden"
+    },
+    {
+      "nodeId": "req:REQ-MKT-EXT-REFLECT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-MKT-EXT-REFLECT",
+      "label": "Add reflection"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-SETTINGS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-SETTINGS",
+      "label": "Settings"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-DRAFTS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-DRAFTS",
+      "label": "Draft recovery"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-EXPORT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-EXPORT",
+      "label": "Export / CSV"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-APPROVAL-SHEET",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-APPROVAL-SHEET",
+      "label": "Review and approval sheets"
+    },
+    {
+      "nodeId": "req:REQ-SHARED-SOURCE-DRILL",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-SHARED-SOURCE-DRILL",
+      "label": "Source drilldowns"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-01",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-01",
+      "label": "Approved policy: Quick amount tax treatment"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-02",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-02",
+      "label": "Approved policy: Consignment and agency ownership"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-03",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-03",
+      "label": "Approved policy: Retail legacy fulfilment"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-04",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-04",
+      "label": "Approved policy: Retail deferred handover"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-05",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-05",
+      "label": "Approved policy: Manufacturing costing"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-06",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-06",
+      "label": "Approved policy: Job work ownership"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-08",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-08",
+      "label": "Approved policy: Cross-Moment inventory sharing"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-09",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-09",
+      "label": "Approved policy: Negative stock"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-10",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-10",
+      "label": "Approved policy: Currency and FX"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-12",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-12",
+      "label": "Approved policy: Approval thresholds"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-15",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-15",
+      "label": "Approved policy: Fulfilment metrics"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-17",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-17",
+      "label": "Approved policy: Quotation conversion"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-24",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-24",
+      "label": "Approved policy: Production overcommit"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D-25",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D-25",
+      "label": "Approved policy: Country taxation"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D01-TAX-STATE",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D01-TAX-STATE",
+      "label": "Amount-only tax classification"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D02-OWNERSHIP",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D02-OWNERSHIP",
+      "label": "Stock ownership/custody tags"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D03-RECOVERY",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D03-RECOVERY",
+      "label": "Retail source-linked recovery"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D04-DEFER",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D04-DEFER",
+      "label": "Deferred handover with reservation"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D04-PENDING",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D04-PENDING",
+      "label": "Pending handover Needs Attention"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D05-OVERHEAD",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D05-OVERHEAD",
+      "label": "Manual overhead allocation"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D06-OWN-MATRIX",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D06-OWN-MATRIX",
+      "label": "Job work line ownership capture"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D08-SAMECO",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D08-SAMECO",
+      "label": "Same-company Connected transfer gate"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D09-BLOCK",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D09-BLOCK",
+      "label": "Negative stock hard block (system)"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D10-FX",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D10-FX",
+      "label": "Manual FX snapshot on foreign txn"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D12-THRESH",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D12-THRESH",
+      "label": "Configure approval thresholds"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D15-METRICS",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D15-METRICS",
+      "label": "Independent fulfilment metrics"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D17-CONVERT",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D17-CONVERT",
+      "label": "Quotation partial conversion"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D24-WARN",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D24-WARN",
+      "label": "Production plan shortage warning"
+    },
+    {
+      "nodeId": "req:REQ-P11A-D25-TAXCFG",
+      "nodeType": "requirement",
+      "canonicalRef": "REQ-P11A-D25-TAXCFG",
+      "label": "Tax jurisdiction configuration"
+    },
+    {
+      "nodeId": "cap:SETUP_GUIDED",
+      "nodeType": "capability",
+      "canonicalRef": "SETUP_GUIDED",
+      "label": "SETUP_GUIDED"
+    },
+    {
+      "nodeId": "cap:SETUP_GST",
+      "nodeType": "capability",
+      "canonicalRef": "SETUP_GST",
+      "label": "SETUP_GST"
+    },
+    {
+      "nodeId": "cap:SETUP_OPENING_BALANCES",
+      "nodeType": "capability",
+      "canonicalRef": "SETUP_OPENING_BALANCES",
+      "label": "SETUP_OPENING_BALANCES"
+    },
+    {
+      "nodeId": "cap:SETUP_CAPABILITY_MULTISELECT",
+      "nodeType": "capability",
+      "canonicalRef": "SETUP_CAPABILITY_MULTISELECT",
+      "label": "SETUP_CAPABILITY_MULTISELECT"
+    },
+    {
+      "nodeId": "cap:SETUP_CAMPAIGN_MODE",
+      "nodeType": "capability",
+      "canonicalRef": "SETUP_CAMPAIGN_MODE",
+      "label": "SETUP_CAMPAIGN_MODE"
+    },
+    {
+      "nodeId": "cap:MASTER_PRODUCT",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_PRODUCT",
+      "label": "MASTER_PRODUCT"
+    },
+    {
+      "nodeId": "cap:MASTER_MATERIAL",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_MATERIAL",
+      "label": "MASTER_MATERIAL"
+    },
+    {
+      "nodeId": "cap:MASTER_BOM",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_BOM",
+      "label": "MASTER_BOM"
+    },
+    {
+      "nodeId": "cap:MASTER_PARTY_CUSTOMER",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_PARTY_CUSTOMER",
+      "label": "MASTER_PARTY_CUSTOMER"
+    },
+    {
+      "nodeId": "cap:MASTER_PARTY_SUPPLIER",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_PARTY_SUPPLIER",
+      "label": "MASTER_PARTY_SUPPLIER"
+    },
+    {
+      "nodeId": "cap:MASTER_PRINCIPAL",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_PRINCIPAL",
+      "label": "MASTER_PRINCIPAL"
+    },
+    {
+      "nodeId": "cap:MASTER_LOCATION",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_LOCATION",
+      "label": "MASTER_LOCATION"
+    },
+    {
+      "nodeId": "cap:MASTER_CHANNEL",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_CHANNEL",
+      "label": "MASTER_CHANNEL"
+    },
+    {
+      "nodeId": "cap:MASTER_JOB_WORKER",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_JOB_WORKER",
+      "label": "MASTER_JOB_WORKER"
+    },
+    {
+      "nodeId": "cap:MASTER_MACHINE",
+      "nodeType": "capability",
+      "canonicalRef": "MASTER_MACHINE",
+      "label": "MASTER_MACHINE"
+    },
+    {
+      "nodeId": "cap:QA_QUICK_SALE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_QUICK_SALE",
+      "label": "QA_QUICK_SALE"
+    },
+    {
+      "nodeId": "cap:QA_ITEMIZED_SALE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_ITEMIZED_SALE",
+      "label": "QA_ITEMIZED_SALE"
+    },
+    {
+      "nodeId": "cap:QA_FAST_SELL",
+      "nodeType": "capability",
+      "canonicalRef": "QA_FAST_SELL",
+      "label": "QA_FAST_SELL"
+    },
+    {
+      "nodeId": "cap:QA_QUICK_PURCHASE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_QUICK_PURCHASE",
+      "label": "QA_QUICK_PURCHASE"
+    },
+    {
+      "nodeId": "cap:QA_ITEMIZED_PURCHASE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_ITEMIZED_PURCHASE",
+      "label": "QA_ITEMIZED_PURCHASE"
+    },
+    {
+      "nodeId": "cap:QA_COLLECT",
+      "nodeType": "capability",
+      "canonicalRef": "QA_COLLECT",
+      "label": "QA_COLLECT"
+    },
+    {
+      "nodeId": "cap:QA_PAY",
+      "nodeType": "capability",
+      "canonicalRef": "QA_PAY",
+      "label": "QA_PAY"
+    },
+    {
+      "nodeId": "cap:QA_EXPENSE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_EXPENSE",
+      "label": "QA_EXPENSE"
+    },
+    {
+      "nodeId": "cap:QA_CUSTOMER_ORDER",
+      "nodeType": "capability",
+      "canonicalRef": "QA_CUSTOMER_ORDER",
+      "label": "QA_CUSTOMER_ORDER"
+    },
+    {
+      "nodeId": "cap:QA_SUPPLIER_ORDER",
+      "nodeType": "capability",
+      "canonicalRef": "QA_SUPPLIER_ORDER",
+      "label": "QA_SUPPLIER_ORDER"
+    },
+    {
+      "nodeId": "cap:QA_QUOTATION",
+      "nodeType": "capability",
+      "canonicalRef": "QA_QUOTATION",
+      "label": "QA_QUOTATION"
+    },
+    {
+      "nodeId": "cap:QA_DISPATCH",
+      "nodeType": "capability",
+      "canonicalRef": "QA_DISPATCH",
+      "label": "QA_DISPATCH"
+    },
+    {
+      "nodeId": "cap:QA_RECEIVE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_RECEIVE",
+      "label": "QA_RECEIVE"
+    },
+    {
+      "nodeId": "cap:QA_STOCK_ADJUST",
+      "nodeType": "capability",
+      "canonicalRef": "QA_STOCK_ADJUST",
+      "label": "QA_STOCK_ADJUST"
+    },
+    {
+      "nodeId": "cap:QA_RETURN",
+      "nodeType": "capability",
+      "canonicalRef": "QA_RETURN",
+      "label": "QA_RETURN"
+    },
+    {
+      "nodeId": "cap:QA_PLAN",
+      "nodeType": "capability",
+      "canonicalRef": "QA_PLAN",
+      "label": "QA_PLAN"
+    },
+    {
+      "nodeId": "cap:QA_UPDATE",
+      "nodeType": "capability",
+      "canonicalRef": "QA_UPDATE",
+      "label": "QA_UPDATE"
+    },
+    {
+      "nodeId": "cap:QA_APPROVAL",
+      "nodeType": "capability",
+      "canonicalRef": "QA_APPROVAL",
+      "label": "QA_APPROVAL"
+    },
+    {
+      "nodeId": "cap:CM_SHARE",
+      "nodeType": "capability",
+      "canonicalRef": "CM_SHARE",
+      "label": "CM_SHARE"
+    },
+    {
+      "nodeId": "cap:CM_TRANSFER",
+      "nodeType": "capability",
+      "canonicalRef": "CM_TRANSFER",
+      "label": "CM_TRANSFER"
+    },
+    {
+      "nodeId": "cap:MFG_PRODUCTION_PLAN",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_PRODUCTION_PLAN",
+      "label": "MFG_PRODUCTION_PLAN"
+    },
+    {
+      "nodeId": "cap:MFG_START_PRODUCTION",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_START_PRODUCTION",
+      "label": "MFG_START_PRODUCTION"
+    },
+    {
+      "nodeId": "cap:MFG_QC",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_QC",
+      "label": "MFG_QC"
+    },
+    {
+      "nodeId": "cap:MFG_PACK",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_PACK",
+      "label": "MFG_PACK"
+    },
+    {
+      "nodeId": "cap:MFG_REWORK",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_REWORK",
+      "label": "MFG_REWORK"
+    },
+    {
+      "nodeId": "cap:MFG_JOB_WORK",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_JOB_WORK",
+      "label": "MFG_JOB_WORK"
+    },
+    {
+      "nodeId": "cap:MFG_JOB_CUSTODY",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_JOB_CUSTODY",
+      "label": "MFG_JOB_CUSTODY"
+    },
+    {
+      "nodeId": "cap:MFG_JOB_BILL",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_JOB_BILL",
+      "label": "MFG_JOB_BILL"
+    },
+    {
+      "nodeId": "cap:MFG_COST_ALLOC",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_COST_ALLOC",
+      "label": "MFG_COST_ALLOC"
+    },
+    {
+      "nodeId": "cap:MKT_ACTIVITY",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_ACTIVITY",
+      "label": "MKT_ACTIVITY"
+    },
+    {
+      "nodeId": "cap:MKT_PROGRESS",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_PROGRESS",
+      "label": "MKT_PROGRESS"
+    },
+    {
+      "nodeId": "cap:MKT_SPEND",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_SPEND",
+      "label": "MKT_SPEND"
+    },
+    {
+      "nodeId": "cap:MKT_PAYMENT",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_PAYMENT",
+      "label": "MKT_PAYMENT"
+    },
+    {
+      "nodeId": "cap:MKT_CLIENT_INVOICE",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_CLIENT_INVOICE",
+      "label": "MKT_CLIENT_INVOICE"
+    },
+    {
+      "nodeId": "cap:MKT_CLIENT_COLLECTION",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_CLIENT_COLLECTION",
+      "label": "MKT_CLIENT_COLLECTION"
+    },
+    {
+      "nodeId": "cap:MKT_CLIENT_FUNDING",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_CLIENT_FUNDING",
+      "label": "MKT_CLIENT_FUNDING"
+    },
+    {
+      "nodeId": "cap:MKT_RESULT",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_RESULT",
+      "label": "MKT_RESULT"
+    },
+    {
+      "nodeId": "cap:MKT_CREATIVE",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_CREATIVE",
+      "label": "MKT_CREATIVE"
+    },
+    {
+      "nodeId": "cap:MKT_CONTENT",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_CONTENT",
+      "label": "MKT_CONTENT"
+    },
+    {
+      "nodeId": "cap:MKT_BOOKING",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_BOOKING",
+      "label": "MKT_BOOKING"
+    },
+    {
+      "nodeId": "cap:MKT_MILESTONE",
+      "nodeType": "capability",
+      "canonicalRef": "MKT_MILESTONE",
+      "label": "MKT_MILESTONE"
+    },
+    {
+      "nodeId": "cap:WIDGET_PULSE",
+      "nodeType": "capability",
+      "canonicalRef": "WIDGET_PULSE",
+      "label": "WIDGET_PULSE"
+    },
+    {
+      "nodeId": "cap:WIDGET_MOMENTS",
+      "nodeType": "capability",
+      "canonicalRef": "WIDGET_MOMENTS",
+      "label": "WIDGET_MOMENTS"
+    },
+    {
+      "nodeId": "cap:WIDGET_LIFE",
+      "nodeType": "capability",
+      "canonicalRef": "WIDGET_LIFE",
+      "label": "WIDGET_LIFE"
+    },
+    {
+      "nodeId": "cap:WIDGET_MEMORY",
+      "nodeType": "capability",
+      "canonicalRef": "WIDGET_MEMORY",
+      "label": "WIDGET_MEMORY"
+    },
+    {
+      "nodeId": "cap:WIDGET_DISTRIBUTION",
+      "nodeType": "capability",
+      "canonicalRef": "WIDGET_DISTRIBUTION",
+      "label": "WIDGET_DISTRIBUTION"
+    },
+    {
+      "nodeId": "cap:WIDGET_GST",
+      "nodeType": "capability",
+      "canonicalRef": "WIDGET_GST",
+      "label": "WIDGET_GST"
+    },
+    {
+      "nodeId": "cap:EXPORT_REPORT",
+      "nodeType": "capability",
+      "canonicalRef": "EXPORT_REPORT",
+      "label": "EXPORT_REPORT"
+    },
+    {
+      "nodeId": "cap:STORY_MOMENT",
+      "nodeType": "capability",
+      "canonicalRef": "STORY_MOMENT",
+      "label": "STORY_MOMENT"
+    },
+    {
+      "nodeId": "cap:TAX_AMOUNT_ONLY_STATES",
+      "nodeType": "capability",
+      "canonicalRef": "TAX_AMOUNT_ONLY_STATES",
+      "label": "TAX_AMOUNT_ONLY_STATES"
+    },
+    {
+      "nodeId": "cap:INV_OWNERSHIP_TAGS",
+      "nodeType": "capability",
+      "canonicalRef": "INV_OWNERSHIP_TAGS",
+      "label": "INV_OWNERSHIP_TAGS"
+    },
+    {
+      "nodeId": "cap:RTL_SOURCE_RECOVERY",
+      "nodeType": "capability",
+      "canonicalRef": "RTL_SOURCE_RECOVERY",
+      "label": "RTL_SOURCE_RECOVERY"
+    },
+    {
+      "nodeId": "cap:RTL_DEFERRED_HANDOVER",
+      "nodeType": "capability",
+      "canonicalRef": "RTL_DEFERRED_HANDOVER",
+      "label": "RTL_DEFERRED_HANDOVER"
+    },
+    {
+      "nodeId": "cap:MFG_MANUAL_OVERHEAD",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_MANUAL_OVERHEAD",
+      "label": "MFG_MANUAL_OVERHEAD"
+    },
+    {
+      "nodeId": "cap:MFG_OWNERSHIP_MATRIX",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_OWNERSHIP_MATRIX",
+      "label": "MFG_OWNERSHIP_MATRIX"
+    },
+    {
+      "nodeId": "cap:INV_NEGATIVE_HARD_BLOCK",
+      "nodeType": "capability",
+      "canonicalRef": "INV_NEGATIVE_HARD_BLOCK",
+      "label": "INV_NEGATIVE_HARD_BLOCK"
+    },
+    {
+      "nodeId": "cap:FX_MANUAL_SNAPSHOT",
+      "nodeType": "capability",
+      "canonicalRef": "FX_MANUAL_SNAPSHOT",
+      "label": "FX_MANUAL_SNAPSHOT"
+    },
+    {
+      "nodeId": "cap:APPROVAL_CONFIG_THRESHOLDS",
+      "nodeType": "capability",
+      "canonicalRef": "APPROVAL_CONFIG_THRESHOLDS",
+      "label": "APPROVAL_CONFIG_THRESHOLDS"
+    },
+    {
+      "nodeId": "cap:METRICS_INDEPENDENT_FULFIL",
+      "nodeType": "capability",
+      "canonicalRef": "METRICS_INDEPENDENT_FULFIL",
+      "label": "METRICS_INDEPENDENT_FULFIL"
+    },
+    {
+      "nodeId": "cap:MFG_PLAN_OVERCOMMIT_WARN",
+      "nodeType": "capability",
+      "canonicalRef": "MFG_PLAN_OVERCOMMIT_WARN",
+      "label": "MFG_PLAN_OVERCOMMIT_WARN"
+    },
+    {
+      "nodeId": "cap:TAX_INDIA_FIRST_ENGINE",
+      "nodeType": "capability",
+      "canonicalRef": "TAX_INDIA_FIRST_ENGINE",
+      "label": "TAX_INDIA_FIRST_ENGINE"
+    },
+    {
+      "nodeId": "cmd:CreateCompany",
+      "nodeType": "command",
+      "canonicalRef": "CreateCompany",
+      "label": "Create company workspace"
+    },
+    {
+      "nodeId": "cmd:UpdateCompanySettings",
+      "nodeType": "command",
+      "canonicalRef": "UpdateCompanySettings",
+      "label": "Update company settings"
+    },
+    {
+      "nodeId": "cmd:InviteCompanyMember",
+      "nodeType": "command",
+      "canonicalRef": "InviteCompanyMember",
+      "label": "Mint company invite (/c/)"
+    },
+    {
+      "nodeId": "cmd:RedeemCompanyInvite",
+      "nodeType": "command",
+      "canonicalRef": "RedeemCompanyInvite",
+      "label": "Redeem company invite"
+    },
+    {
+      "nodeId": "cmd:AssignMomentRole",
+      "nodeType": "command",
+      "canonicalRef": "AssignMomentRole",
+      "label": "Assign role/capability grants"
+    },
+    {
+      "nodeId": "cmd:ConfigureApprovalPolicy",
+      "nodeType": "command",
+      "canonicalRef": "ConfigureApprovalPolicy",
+      "label": "Configure approval threshold rules"
+    },
+    {
+      "nodeId": "cmd:RevokeAccess",
+      "nodeType": "command",
+      "canonicalRef": "RevokeAccess",
+      "label": "Revoke membership or grants"
+    },
+    {
+      "nodeId": "cmd:CreateMomentSetupDraft",
+      "nodeType": "command",
+      "canonicalRef": "CreateMomentSetupDraft",
+      "label": "Create Business Moment setup draft"
+    },
+    {
+      "nodeId": "cmd:UpdateMomentSetup",
+      "nodeType": "command",
+      "canonicalRef": "UpdateMomentSetup",
+      "label": "Update setup draft fields"
+    },
+    {
+      "nodeId": "cmd:ConfigureMomentCapabilities",
+      "nodeType": "command",
+      "canonicalRef": "ConfigureMomentCapabilities",
+      "label": "Set industry capability multi-select"
+    },
+    {
+      "nodeId": "cmd:ActivateMoment",
+      "nodeType": "command",
+      "canonicalRef": "ActivateMoment",
+      "label": "Atomic idempotent activation"
+    },
+    {
+      "nodeId": "cmd:UpdateAuthorizedMomentSettings",
+      "nodeType": "command",
+      "canonicalRef": "UpdateAuthorizedMomentSettings",
+      "label": "Post-activation authorized settings"
+    },
+    {
+      "nodeId": "cmd:CloseMoment",
+      "nodeType": "command",
+      "canonicalRef": "CloseMoment",
+      "label": "Close Moment where specified"
+    },
+    {
+      "nodeId": "cmd:ArchiveMoment",
+      "nodeType": "command",
+      "canonicalRef": "ArchiveMoment",
+      "label": "Archive Moment"
+    },
+    {
+      "nodeId": "cmd:ReopenMoment",
+      "nodeType": "command",
+      "canonicalRef": "ReopenMoment",
+      "label": "Reopen closed Moment with authorization"
+    },
+    {
+      "nodeId": "cmd:CreateProduct",
+      "nodeType": "command",
+      "canonicalRef": "CreateProduct",
+      "label": "Master: CreateProduct"
+    },
+    {
+      "nodeId": "cmd:UpdateProduct",
+      "nodeType": "command",
+      "canonicalRef": "UpdateProduct",
+      "label": "Master: UpdateProduct"
+    },
+    {
+      "nodeId": "cmd:CreateMaterial",
+      "nodeType": "command",
+      "canonicalRef": "CreateMaterial",
+      "label": "Master: CreateMaterial"
+    },
+    {
+      "nodeId": "cmd:CreateCategory",
+      "nodeType": "command",
+      "canonicalRef": "CreateCategory",
+      "label": "Master: CreateCategory"
+    },
+    {
+      "nodeId": "cmd:CreateSubcategory",
+      "nodeType": "command",
+      "canonicalRef": "CreateSubcategory",
+      "label": "Master: CreateSubcategory"
+    },
+    {
+      "nodeId": "cmd:CreateUnitConversion",
+      "nodeType": "command",
+      "canonicalRef": "CreateUnitConversion",
+      "label": "Master: CreateUnitConversion"
+    },
+    {
+      "nodeId": "cmd:CreateCustomer",
+      "nodeType": "command",
+      "canonicalRef": "CreateCustomer",
+      "label": "Master: CreateCustomer"
+    },
+    {
+      "nodeId": "cmd:CreateBuyer",
+      "nodeType": "command",
+      "canonicalRef": "CreateBuyer",
+      "label": "Master: CreateBuyer"
+    },
+    {
+      "nodeId": "cmd:CreateSupplier",
+      "nodeType": "command",
+      "canonicalRef": "CreateSupplier",
+      "label": "Master: CreateSupplier"
+    },
+    {
+      "nodeId": "cmd:CreatePrincipal",
+      "nodeType": "command",
+      "canonicalRef": "CreatePrincipal",
+      "label": "Master: CreatePrincipal"
+    },
+    {
+      "nodeId": "cmd:CreateJobWorker",
+      "nodeType": "command",
+      "canonicalRef": "CreateJobWorker",
+      "label": "Master: CreateJobWorker"
+    },
+    {
+      "nodeId": "cmd:CreateLocation",
+      "nodeType": "command",
+      "canonicalRef": "CreateLocation",
+      "label": "Master: CreateLocation"
+    },
+    {
+      "nodeId": "cmd:CreateChannel",
+      "nodeType": "command",
+      "canonicalRef": "CreateChannel",
+      "label": "Master: CreateChannel"
+    },
+    {
+      "nodeId": "cmd:CreateMachine",
+      "nodeType": "command",
+      "canonicalRef": "CreateMachine",
+      "label": "Master: CreateMachine"
+    },
+    {
+      "nodeId": "cmd:CreateBomRecipe",
+      "nodeType": "command",
+      "canonicalRef": "CreateBomRecipe",
+      "label": "Master: CreateBomRecipe"
+    },
+    {
+      "nodeId": "cmd:ReviseBomRecipe",
+      "nodeType": "command",
+      "canonicalRef": "ReviseBomRecipe",
+      "label": "Master: ReviseBomRecipe"
+    },
+    {
+      "nodeId": "cmd:RecordSale",
+      "nodeType": "command",
+      "canonicalRef": "RecordSale",
+      "label": "Record sale (quick or itemized modes)"
+    },
+    {
+      "nodeId": "cmd:RecordPurchase",
+      "nodeType": "command",
+      "canonicalRef": "RecordPurchase",
+      "label": "Record purchase (quick or itemized)"
+    },
+    {
+      "nodeId": "cmd:RecordExpense",
+      "nodeType": "command",
+      "canonicalRef": "RecordExpense",
+      "label": "Record incurred expense"
+    },
+    {
+      "nodeId": "cmd:CollectMoney",
+      "nodeType": "command",
+      "canonicalRef": "CollectMoney",
+      "label": "Allocate collection to eligible AR"
+    },
+    {
+      "nodeId": "cmd:PaySomeone",
+      "nodeType": "command",
+      "canonicalRef": "PaySomeone",
+      "label": "Allocate payment to eligible AP"
+    },
+    {
+      "nodeId": "cmd:RecordCustomerAdvance",
+      "nodeType": "command",
+      "canonicalRef": "RecordCustomerAdvance",
+      "label": "Record customer advance liability"
+    },
+    {
+      "nodeId": "cmd:AllocateAdvance",
+      "nodeType": "command",
+      "canonicalRef": "AllocateAdvance",
+      "label": "Allocate advance to invoices (not new cash)"
+    },
+    {
+      "nodeId": "cmd:RecordOpeningReceivable",
+      "nodeType": "command",
+      "canonicalRef": "RecordOpeningReceivable",
+      "label": "Opening AR fact"
+    },
+    {
+      "nodeId": "cmd:RecordOpeningPayable",
+      "nodeType": "command",
+      "canonicalRef": "RecordOpeningPayable",
+      "label": "Opening AP fact"
+    },
+    {
+      "nodeId": "cmd:RecordCredit",
+      "nodeType": "command",
+      "canonicalRef": "RecordCredit",
+      "label": "Commercial credit against original invoice"
+    },
+    {
+      "nodeId": "cmd:RecordRefund",
+      "nodeType": "command",
+      "canonicalRef": "RecordRefund",
+      "label": "Cash refund linked to credit"
+    },
+    {
+      "nodeId": "cmd:CorrectOrReversePostedRecord",
+      "nodeType": "command",
+      "canonicalRef": "CorrectOrReversePostedRecord",
+      "label": "Append-only correction/reversal"
+    },
+    {
+      "nodeId": "cmd:ConfigureTaxProfile",
+      "nodeType": "command",
+      "canonicalRef": "ConfigureTaxProfile",
+      "label": "Configure jurisdiction tax profile"
+    },
+    {
+      "nodeId": "cmd:ResolveIncompleteTaxClassification",
+      "nodeType": "command",
+      "canonicalRef": "ResolveIncompleteTaxClassification",
+      "label": "Governed classification of NOT_RECORDED tax"
+    },
+    {
+      "nodeId": "cmd:CaptureFxSnapshot",
+      "nodeType": "command",
+      "canonicalRef": "CaptureFxSnapshot",
+      "label": "Attach immutable manual FX snapshot"
+    },
+    {
+      "nodeId": "cmd:RecordClientInvoice",
+      "nodeType": "command",
+      "canonicalRef": "RecordClientInvoice",
+      "label": "Client campaign invoice"
+    },
+    {
+      "nodeId": "cmd:RecordClientCollection",
+      "nodeType": "command",
+      "canonicalRef": "RecordClientCollection",
+      "label": "Client collection allocation"
+    },
+    {
+      "nodeId": "cmd:CreateQuotation",
+      "nodeType": "command",
+      "canonicalRef": "CreateQuotation",
+      "label": "Create quotation draft"
+    },
+    {
+      "nodeId": "cmd:IssueQuotation",
+      "nodeType": "command",
+      "canonicalRef": "IssueQuotation",
+      "label": "Issue quotation"
+    },
+    {
+      "nodeId": "cmd:ReviseAndReissueQuotation",
+      "nodeType": "command",
+      "canonicalRef": "ReviseAndReissueQuotation",
+      "label": "Revise expired/superseded quote"
+    },
+    {
+      "nodeId": "cmd:AcceptQuotation",
+      "nodeType": "command",
+      "canonicalRef": "AcceptQuotation",
+      "label": "Record acceptance evidence"
+    },
+    {
+      "nodeId": "cmd:ConvertQuotation",
+      "nodeType": "command",
+      "canonicalRef": "ConvertQuotation",
+      "label": "Partial/full conversion to order"
+    },
+    {
+      "nodeId": "cmd:CreateCustomerOrder",
+      "nodeType": "command",
+      "canonicalRef": "CreateCustomerOrder",
+      "label": "Create customer/sales order commitment"
+    },
+    {
+      "nodeId": "cmd:CreateSupplierOrder",
+      "nodeType": "command",
+      "canonicalRef": "CreateSupplierOrder",
+      "label": "Create supplier/PO commitment"
+    },
+    {
+      "nodeId": "cmd:AmendCommitment",
+      "nodeType": "command",
+      "canonicalRef": "AmendCommitment",
+      "label": "Amend eligible open commitment"
+    },
+    {
+      "nodeId": "cmd:CancelCommitment",
+      "nodeType": "command",
+      "canonicalRef": "CancelCommitment",
+      "label": "Cancel eligible commitment"
+    },
+    {
+      "nodeId": "cmd:LinkInvoiceToSourceLines",
+      "nodeType": "command",
+      "canonicalRef": "LinkInvoiceToSourceLines",
+      "label": "Link invoice lines to eligible order lines"
+    },
+    {
+      "nodeId": "cmd:RejectRetailOrderCreation",
+      "nodeType": "command",
+      "canonicalRef": "RejectRetailOrderCreation",
+      "label": "Explicit reject path for retail order attempts"
+    },
+    {
+      "nodeId": "cmd:RecordOpeningStock",
+      "nodeType": "command",
+      "canonicalRef": "RecordOpeningStock",
+      "label": "Opening stock adjustment"
+    },
+    {
+      "nodeId": "cmd:ReceiveGoods",
+      "nodeType": "command",
+      "canonicalRef": "ReceiveGoods",
+      "label": "Physical receipt against eligible source"
+    },
+    {
+      "nodeId": "cmd:DispatchGoods",
+      "nodeType": "command",
+      "canonicalRef": "DispatchGoods",
+      "label": "Physical dispatch against eligible source"
+    },
+    {
+      "nodeId": "cmd:CompleteHandover",
+      "nodeType": "command",
+      "canonicalRef": "CompleteHandover",
+      "label": "Complete deferred retail handover issue"
+    },
+    {
+      "nodeId": "cmd:ReserveStock",
+      "nodeType": "command",
+      "canonicalRef": "ReserveStock",
+      "label": "Atomic reservation of available qty"
+    },
+    {
+      "nodeId": "cmd:ReleaseReservation",
+      "nodeType": "command",
+      "canonicalRef": "ReleaseReservation",
+      "label": "Release reservation via cancel/correct/complete"
+    },
+    {
+      "nodeId": "cmd:AdjustStock",
+      "nodeType": "command",
+      "canonicalRef": "AdjustStock",
+      "label": "Explicit stock adjustment with reason"
+    },
+    {
+      "nodeId": "cmd:RequestStockTransfer",
+      "nodeType": "command",
+      "canonicalRef": "RequestStockTransfer",
+      "label": "Request cross-Moment stock"
+    },
+    {
+      "nodeId": "cmd:ApproveStockRequest",
+      "nodeType": "command",
+      "canonicalRef": "ApproveStockRequest",
+      "label": "Approve request and reserve"
+    },
+    {
+      "nodeId": "cmd:InitiateTransfer",
+      "nodeType": "command",
+      "canonicalRef": "InitiateTransfer",
+      "label": "Start same-company transfer"
+    },
+    {
+      "nodeId": "cmd:DispatchTransfer",
+      "nodeType": "command",
+      "canonicalRef": "DispatchTransfer",
+      "label": "Dispatch transfer from source"
+    },
+    {
+      "nodeId": "cmd:ReceiveTransfer",
+      "nodeType": "command",
+      "canonicalRef": "ReceiveTransfer",
+      "label": "Partial/full transfer receipt"
+    },
+    {
+      "nodeId": "cmd:ReturnGoods",
+      "nodeType": "command",
+      "canonicalRef": "ReturnGoods",
+      "label": "Physical return with optional credit path"
+    },
+    {
+      "nodeId": "cmd:CorrectPhysicalMovement",
+      "nodeType": "command",
+      "canonicalRef": "CorrectPhysicalMovement",
+      "label": "Correct movement with lineage"
+    },
+    {
+      "nodeId": "cmd:ShareCatalogueItem",
+      "nodeType": "command",
+      "canonicalRef": "ShareCatalogueItem",
+      "label": "Share catalogue metadata same-company"
+    },
+    {
+      "nodeId": "cmd:SetStockOwnershipTag",
+      "nodeType": "command",
+      "canonicalRef": "SetStockOwnershipTag",
+      "label": "Set ownership/custody tags"
+    },
+    {
+      "nodeId": "cmd:FastSellCheckout",
+      "nodeType": "command",
+      "canonicalRef": "FastSellCheckout",
+      "label": "Orchestrate Fast Sell basket+tender+handover"
+    },
+    {
+      "nodeId": "cmd:ApplySplitTender",
+      "nodeType": "command",
+      "canonicalRef": "ApplySplitTender",
+      "label": "Record split tender parts summing to received"
+    },
+    {
+      "nodeId": "cmd:BuildRepeatSaleDraft",
+      "nodeType": "command",
+      "canonicalRef": "BuildRepeatSaleDraft",
+      "label": "Copy last sale into draft (no post)"
+    },
+    {
+      "nodeId": "cmd:RecoverLegacyRetailFulfilment",
+      "nodeType": "command",
+      "canonicalRef": "RecoverLegacyRetailFulfilment",
+      "label": "Source-linked recovery of physical issue"
+    },
+    {
+      "nodeId": "cmd:CreateProductionPlan",
+      "nodeType": "command",
+      "canonicalRef": "CreateProductionPlan",
+      "label": "Create production plan"
+    },
+    {
+      "nodeId": "cmd:ApproveOrReleaseProductionPlan",
+      "nodeType": "command",
+      "canonicalRef": "ApproveOrReleaseProductionPlan",
+      "label": "Approve/release plan"
+    },
+    {
+      "nodeId": "cmd:StartProduction",
+      "nodeType": "command",
+      "canonicalRef": "StartProduction",
+      "label": "Start production run"
+    },
+    {
+      "nodeId": "cmd:SaveProductionProgress",
+      "nodeType": "command",
+      "canonicalRef": "SaveProductionProgress",
+      "label": "Save in-progress run"
+    },
+    {
+      "nodeId": "cmd:RecordMaterialConsumption",
+      "nodeType": "command",
+      "canonicalRef": "RecordMaterialConsumption",
+      "label": "Actual material consumption"
+    },
+    {
+      "nodeId": "cmd:ReturnUnusedMaterials",
+      "nodeType": "command",
+      "canonicalRef": "ReturnUnusedMaterials",
+      "label": "Return unused materials to stock"
+    },
+    {
+      "nodeId": "cmd:RecordProductionOutputs",
+      "nodeType": "command",
+      "canonicalRef": "RecordProductionOutputs",
+      "label": "Record finished/semi/byproduct/scrap/waste"
+    },
+    {
+      "nodeId": "cmd:RecordQcDisposition",
+      "nodeType": "command",
+      "canonicalRef": "RecordQcDisposition",
+      "label": "Accept/hold/reject/rework disposition"
+    },
+    {
+      "nodeId": "cmd:ReleaseAcceptedOutput",
+      "nodeType": "command",
+      "canonicalRef": "ReleaseAcceptedOutput",
+      "label": "Release QC-accepted to sellable stock"
+    },
+    {
+      "nodeId": "cmd:PackProducts",
+      "nodeType": "command",
+      "canonicalRef": "PackProducts",
+      "label": "Pack bulk to SKU"
+    },
+    {
+      "nodeId": "cmd:RecordRework",
+      "nodeType": "command",
+      "canonicalRef": "RecordRework",
+      "label": "Rework rejected/held lot"
+    },
+    {
+      "nodeId": "cmd:CreateJobWorkOrder",
+      "nodeType": "command",
+      "canonicalRef": "CreateJobWorkOrder",
+      "label": "Give/Take job work commitment"
+    },
+    {
+      "nodeId": "cmd:RecordJobWorkCustodyMovement",
+      "nodeType": "command",
+      "canonicalRef": "RecordJobWorkCustodyMovement",
+      "label": "Custody dispatch/receipt"
+    },
+    {
+      "nodeId": "cmd:RecordCompletedBillableWork",
+      "nodeType": "command",
+      "canonicalRef": "RecordCompletedBillableWork",
+      "label": "Record completed billable qty"
+    },
+    {
+      "nodeId": "cmd:RecordJobWorkServiceInvoice",
+      "nodeType": "command",
+      "canonicalRef": "RecordJobWorkServiceInvoice",
+      "label": "Service invoice Give=purchase Take=sale"
+    },
+    {
+      "nodeId": "cmd:AllocateProductionCost",
+      "nodeType": "command",
+      "canonicalRef": "AllocateProductionCost",
+      "label": "Allocate direct + manual overhead"
+    },
+    {
+      "nodeId": "cmd:CorrectProductionOrCustodyRecord",
+      "nodeType": "command",
+      "canonicalRef": "CorrectProductionOrCustodyRecord",
+      "label": "Correct production/custody with lineage"
+    },
+    {
+      "nodeId": "cmd:ConfigureCampaignObjectives",
+      "nodeType": "command",
+      "canonicalRef": "ConfigureCampaignObjectives",
+      "label": "Configure objectives/metrics"
+    },
+    {
+      "nodeId": "cmd:CreateCampaignActivity",
+      "nodeType": "command",
+      "canonicalRef": "CreateCampaignActivity",
+      "label": "Create activity"
+    },
+    {
+      "nodeId": "cmd:UpdateCampaignProgress",
+      "nodeType": "command",
+      "canonicalRef": "UpdateCampaignProgress",
+      "label": "Update progress"
+    },
+    {
+      "nodeId": "cmd:RecordCampaignIssue",
+      "nodeType": "command",
+      "canonicalRef": "RecordCampaignIssue",
+      "label": "Record issue"
+    },
+    {
+      "nodeId": "cmd:UploadCreativeAssetMetadata",
+      "nodeType": "command",
+      "canonicalRef": "UploadCreativeAssetMetadata",
+      "label": "Upload creative metadata"
+    },
+    {
+      "nodeId": "cmd:CreateCreativeVersion",
+      "nodeType": "command",
+      "canonicalRef": "CreateCreativeVersion",
+      "label": "Immutable creative version"
+    },
+    {
+      "nodeId": "cmd:SubmitCreativeForApproval",
+      "nodeType": "command",
+      "canonicalRef": "SubmitCreativeForApproval",
+      "label": "Submit creative"
+    },
+    {
+      "nodeId": "cmd:DecideCreativeApproval",
+      "nodeType": "command",
+      "canonicalRef": "DecideCreativeApproval",
+      "label": "Approve/request revision"
+    },
+    {
+      "nodeId": "cmd:CreateContentCalendarActivity",
+      "nodeType": "command",
+      "canonicalRef": "CreateContentCalendarActivity",
+      "label": "Plan content"
+    },
+    {
+      "nodeId": "cmd:ConfirmPublishing",
+      "nodeType": "command",
+      "canonicalRef": "ConfirmPublishing",
+      "label": "Confirm publish event"
+    },
+    {
+      "nodeId": "cmd:RecordCampaignSpend",
+      "nodeType": "command",
+      "canonicalRef": "RecordCampaignSpend",
+      "label": "Incurred campaign spend"
+    },
+    {
+      "nodeId": "cmd:RecordMediaBooking",
+      "nodeType": "command",
+      "canonicalRef": "RecordMediaBooking",
+      "label": "Media booking commitment (not spend)"
+    },
+    {
+      "nodeId": "cmd:RecordClientFunding",
+      "nodeType": "command",
+      "canonicalRef": "RecordClientFunding",
+      "label": "Client funding receipt (not fee revenue)"
+    },
+    {
+      "nodeId": "cmd:RecordCampaignResult",
+      "nodeType": "command",
+      "canonicalRef": "RecordCampaignResult",
+      "label": "Observational result (not accounting sale)"
+    },
+    {
+      "nodeId": "cmd:CorrectCampaignResult",
+      "nodeType": "command",
+      "canonicalRef": "CorrectCampaignResult",
+      "label": "Superseding correction of observation"
+    },
+    {
+      "nodeId": "cmd:ReviseCampaignPlan",
+      "nodeType": "command",
+      "canonicalRef": "ReviseCampaignPlan",
+      "label": "Revise targets/budgets effective-dated"
+    },
+    {
+      "nodeId": "cmd:CloseCampaign",
+      "nodeType": "command",
+      "canonicalRef": "CloseCampaign",
+      "label": "Close campaign"
+    },
+    {
+      "nodeId": "cmd:ReviseTarget",
+      "nodeType": "command",
+      "canonicalRef": "ReviseTarget",
+      "label": "Create/revise sales or product target"
+    },
+    {
+      "nodeId": "cmd:ReviseBudget",
+      "nodeType": "command",
+      "canonicalRef": "ReviseBudget",
+      "label": "Create/revise spend budget"
+    },
+    {
+      "nodeId": "cmd:SubmitApprovalRequest",
+      "nodeType": "command",
+      "canonicalRef": "SubmitApprovalRequest",
+      "label": "Submit for maker-checker (no posting)"
+    },
+    {
+      "nodeId": "cmd:ApproveRequest",
+      "nodeType": "command",
+      "canonicalRef": "ApproveRequest",
+      "label": "Approve pending request then revalidate before post"
+    },
+    {
+      "nodeId": "cmd:RejectRequest",
+      "nodeType": "command",
+      "canonicalRef": "RejectRequest",
+      "label": "Reject pending request"
+    },
+    {
+      "nodeId": "cmd:WithdrawApprovalRequest",
+      "nodeType": "command",
+      "canonicalRef": "WithdrawApprovalRequest",
+      "label": "Withdraw pending request"
+    },
+    {
+      "nodeId": "cmd:PostUpdate",
+      "nodeType": "command",
+      "canonicalRef": "PostUpdate",
+      "label": "Post operational update"
+    },
+    {
+      "nodeId": "cmd:ReportIssue",
+      "nodeType": "command",
+      "canonicalRef": "ReportIssue",
+      "label": "Report issue"
+    },
+    {
+      "nodeId": "cmd:ResolveIssue",
+      "nodeType": "command",
+      "canonicalRef": "ResolveIssue",
+      "label": "Resolve issue"
+    },
+    {
+      "nodeId": "cmd:AttachEvidence",
+      "nodeType": "command",
+      "canonicalRef": "AttachEvidence",
+      "label": "Attach evidence upload"
+    },
+    {
+      "nodeId": "cmd:SaveDraft",
+      "nodeType": "command",
+      "canonicalRef": "SaveDraft",
+      "label": "Save draft snapshot"
+    },
+    {
+      "nodeId": "cmd:ResumeDraft",
+      "nodeType": "command",
+      "canonicalRef": "ResumeDraft",
+      "label": "Resume draft"
+    },
+    {
+      "nodeId": "cmd:DiscardDraft",
+      "nodeType": "command",
+      "canonicalRef": "DiscardDraft",
+      "label": "Discard draft"
+    },
+    {
+      "nodeId": "cmd:GenerateStory",
+      "nodeType": "command",
+      "canonicalRef": "GenerateStory",
+      "label": "Request async story generation"
+    },
+    {
+      "nodeId": "cmd:SaveStorySnapshot",
+      "nodeType": "command",
+      "canonicalRef": "SaveStorySnapshot",
+      "label": "Save immutable story snapshot"
+    },
+    {
+      "nodeId": "cmd:RegenerateStoryVersion",
+      "nodeType": "command",
+      "canonicalRef": "RegenerateStoryVersion",
+      "label": "Regenerate as new version"
+    },
+    {
+      "nodeId": "cmd:RequestStoryExport",
+      "nodeType": "command",
+      "canonicalRef": "RequestStoryExport",
+      "label": "Request export"
+    },
+    {
+      "nodeId": "cmd:CancelStoryGenerationJob",
+      "nodeType": "command",
+      "canonicalRef": "CancelStoryGenerationJob",
+      "label": "Cancel eligible generation job"
+    },
+    {
+      "nodeId": "tbl:audit.audit_record",
+      "nodeType": "table",
+      "canonicalRef": "audit.audit_record",
+      "label": "referenced_by_command_map"
+    },
+    {
+      "nodeId": "tbl:events.domain_event",
+      "nodeType": "table",
+      "canonicalRef": "events.domain_event",
+      "label": "referenced_by_command_map"
+    },
+    {
+      "nodeId": "tbl:events.outbox_event",
+      "nodeType": "table",
+      "canonicalRef": "events.outbox_event",
+      "label": "referenced_by_command_map"
+    },
+    {
+      "nodeId": "tbl:platform.idempotency_record",
+      "nodeType": "table",
+      "canonicalRef": "platform.idempotency_record",
+      "label": "referenced_by_command_map"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-FINANCE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-FINANCE",
+      "label": "Q-REQ-TD-PULSE-FINANCE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-ATTN",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-ATTN",
+      "label": "Q-REQ-TD-PULSE-ATTN"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-PAY",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-PAY",
+      "label": "Q-REQ-TD-PULSE-PAY"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-TARGET",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-TARGET",
+      "label": "Q-REQ-TD-PULSE-TARGET"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-DIST",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-DIST",
+      "label": "Q-REQ-TD-PULSE-DIST"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-ACT",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-ACT",
+      "label": "Q-REQ-TD-PULSE-ACT"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-PULSE-GST",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-PULSE-GST",
+      "label": "Q-REQ-TD-PULSE-GST"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-ORDERS",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-ORDERS",
+      "label": "Q-REQ-TD-MOM-ORDERS"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-STOCK",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-STOCK",
+      "label": "Q-REQ-TD-MOM-STOCK"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE",
+      "label": "Q-REQ-TD-LIFE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM",
+      "label": "Q-REQ-TD-MEM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-QA-HUB",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-QA-HUB",
+      "label": "Q-REQ-TD-QA-HUB"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-CM-HUB",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-CM-HUB",
+      "label": "Q-REQ-TD-CM-HUB"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-WIM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-WIM",
+      "label": "Q-REQ-MFG-PULSE-WIM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MOM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MOM",
+      "label": "Q-REQ-MFG-MOM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-LIFE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-LIFE",
+      "label": "Q-REQ-MFG-LIFE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MEM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MEM",
+      "label": "Q-REQ-MFG-MEM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-RTL-PULSE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-RTL-PULSE",
+      "label": "Q-REQ-RTL-PULSE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-RTL-MEM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-RTL-MEM",
+      "label": "Q-REQ-RTL-MEM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-RTL-MOM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-RTL-MOM",
+      "label": "Q-REQ-RTL-MOM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-RTL-LIFE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-RTL-LIFE",
+      "label": "Q-REQ-RTL-LIFE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-PULSE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-PULSE",
+      "label": "Q-REQ-MKT-PULSE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-MOM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-MOM",
+      "label": "Q-REQ-MKT-MOM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-LIFE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-LIFE",
+      "label": "Q-REQ-MKT-LIFE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-MEM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-MEM",
+      "label": "Q-REQ-MKT-MEM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-STATE-LOADING",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-STATE-LOADING",
+      "label": "Q-REQ-SHARED-STATE-LOADING"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-STATE-EMPTY",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-STATE-EMPTY",
+      "label": "Q-REQ-SHARED-STATE-EMPTY"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-STATE-ERROR",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-STATE-ERROR",
+      "label": "Q-REQ-SHARED-STATE-ERROR"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-STATE-RESTRICTED",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-STATE-RESTRICTED",
+      "label": "Q-REQ-SHARED-STATE-RESTRICTED"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-STATE-OFFLINE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-STATE-OFFLINE",
+      "label": "Q-REQ-SHARED-STATE-OFFLINE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "label": "Q-REQ-SHARED-STATE-APPROVAL-PENDING"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-AN-M01",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-AN-M01",
+      "label": "Q-REQ-TD-MOM-AN-M01"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-AN-M04",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-AN-M04",
+      "label": "Q-REQ-TD-MOM-AN-M04"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-AN-M02",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-AN-M02",
+      "label": "Q-REQ-TD-MOM-AN-M02"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-AN-M03",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-AN-M03",
+      "label": "Q-REQ-TD-MOM-AN-M03"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-DEALER",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-DEALER",
+      "label": "Q-REQ-TD-MOM-DEALER"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MOM-WH",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MOM-WH",
+      "label": "Q-REQ-TD-MOM-WH"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE-1",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE-1",
+      "label": "Q-REQ-TD-LIFE-1"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE-2",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE-2",
+      "label": "Q-REQ-TD-LIFE-2"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE-3",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE-3",
+      "label": "Q-REQ-TD-LIFE-3"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE-4",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE-4",
+      "label": "Q-REQ-TD-LIFE-4"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE-5",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE-5",
+      "label": "Q-REQ-TD-LIFE-5"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-LIFE-6",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-LIFE-6",
+      "label": "Q-REQ-TD-LIFE-6"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-1",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-1",
+      "label": "Q-REQ-TD-MEM-1"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-2",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-2",
+      "label": "Q-REQ-TD-MEM-2"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-3",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-3",
+      "label": "Q-REQ-TD-MEM-3"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-4",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-4",
+      "label": "Q-REQ-TD-MEM-4"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-5",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-5",
+      "label": "Q-REQ-TD-MEM-5"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-6",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-6",
+      "label": "Q-REQ-TD-MEM-6"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-7",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-7",
+      "label": "Q-REQ-TD-MEM-7"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-8",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-8",
+      "label": "Q-REQ-TD-MEM-8"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-9",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-9",
+      "label": "Q-REQ-TD-MEM-9"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-10",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-10",
+      "label": "Q-REQ-TD-MEM-10"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-11",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-11",
+      "label": "Q-REQ-TD-MEM-11"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-MEM-12",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-MEM-12",
+      "label": "Q-REQ-TD-MEM-12"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-CM-HIST",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-CM-HIST",
+      "label": "Q-REQ-TD-CM-HIST"
+    },
+    {
+      "nodeId": "qry:Q-REQ-TD-CM-STOCK",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-TD-CM-STOCK",
+      "label": "Q-REQ-TD-CM-STOCK"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-ATTN",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-ATTN",
+      "label": "Q-REQ-MFG-PULSE-ATTN"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-QUAL",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-QUAL",
+      "label": "Q-REQ-MFG-PULSE-QUAL"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-ORD",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-ORD",
+      "label": "Q-REQ-MFG-PULSE-ORD"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-MAT",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-MAT",
+      "label": "Q-REQ-MFG-PULSE-MAT"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-SALES",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-SALES",
+      "label": "Q-REQ-MFG-PULSE-SALES"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-COST",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-COST",
+      "label": "Q-REQ-MFG-PULSE-COST"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-COLLECT",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-COLLECT",
+      "label": "Q-REQ-MFG-PULSE-COLLECT"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-PAY",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-PAY",
+      "label": "Q-REQ-MFG-PULSE-PAY"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-STOCK",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-STOCK",
+      "label": "Q-REQ-MFG-PULSE-STOCK"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-RHYTHM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-RHYTHM",
+      "label": "Q-REQ-MFG-PULSE-RHYTHM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-ACT",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-ACT",
+      "label": "Q-REQ-MFG-PULSE-ACT"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-PULSE-GST",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-PULSE-GST",
+      "label": "Q-REQ-MFG-PULSE-GST"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MOM-PLANS",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MOM-PLANS",
+      "label": "Q-REQ-MFG-MOM-PLANS"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MOM-CO",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MOM-CO",
+      "label": "Q-REQ-MFG-MOM-CO"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MOM-PO",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MOM-PO",
+      "label": "Q-REQ-MFG-MOM-PO"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MOM-PEOPLE",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MOM-PEOPLE",
+      "label": "Q-REQ-MFG-MOM-PEOPLE"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MFG-MOM-MONEY",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MFG-MOM-MONEY",
+      "label": "Q-REQ-MFG-MOM-MONEY"
+    },
+    {
+      "nodeId": "qry:Q-REQ-RTL-CM",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-RTL-CM",
+      "label": "Q-REQ-RTL-CM"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-P01",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-P01",
+      "label": "Q-REQ-MKT-AN-P01"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-P02",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-P02",
+      "label": "Q-REQ-MKT-AN-P02"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-P03",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-P03",
+      "label": "Q-REQ-MKT-AN-P03"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-P04",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-P04",
+      "label": "Q-REQ-MKT-AN-P04"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-P05",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-P05",
+      "label": "Q-REQ-MKT-AN-P05"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-M01",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-M01",
+      "label": "Q-REQ-MKT-AN-M01"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-M02",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-M02",
+      "label": "Q-REQ-MKT-AN-M02"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-M03",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-M03",
+      "label": "Q-REQ-MKT-AN-M03"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-M04",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-M04",
+      "label": "Q-REQ-MKT-AN-M04"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-L01",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-L01",
+      "label": "Q-REQ-MKT-AN-L01"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-L02",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-L02",
+      "label": "Q-REQ-MKT-AN-L02"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-L03",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-L03",
+      "label": "Q-REQ-MKT-AN-L03"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-L04",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-L04",
+      "label": "Q-REQ-MKT-AN-L04"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-ME01",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-ME01",
+      "label": "Q-REQ-MKT-AN-ME01"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-ME02",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-ME02",
+      "label": "Q-REQ-MKT-AN-ME02"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-ME03",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-ME03",
+      "label": "Q-REQ-MKT-AN-ME03"
+    },
+    {
+      "nodeId": "qry:Q-REQ-MKT-AN-ME04",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-MKT-AN-ME04",
+      "label": "Q-REQ-MKT-AN-ME04"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-SETTINGS",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-SETTINGS",
+      "label": "Q-REQ-SHARED-SETTINGS"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-DRAFTS",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-DRAFTS",
+      "label": "Q-REQ-SHARED-DRAFTS"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-EXPORT",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-EXPORT",
+      "label": "Q-REQ-SHARED-EXPORT"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-APPROVAL-SHEET",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-APPROVAL-SHEET",
+      "label": "Q-REQ-SHARED-APPROVAL-SHEET"
+    },
+    {
+      "nodeId": "qry:Q-REQ-SHARED-SOURCE-DRILL",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-SHARED-SOURCE-DRILL",
+      "label": "Q-REQ-SHARED-SOURCE-DRILL"
+    },
+    {
+      "nodeId": "qry:Q-REQ-P11A-D04-PENDING",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-P11A-D04-PENDING",
+      "label": "Q-REQ-P11A-D04-PENDING"
+    },
+    {
+      "nodeId": "qry:Q-REQ-P11A-D15-METRICS",
+      "nodeType": "query",
+      "canonicalRef": "Q-REQ-P11A-D15-METRICS",
+      "label": "Q-REQ-P11A-D15-METRICS"
+    },
+    {
+      "nodeId": "tbl:biz.company",
+      "nodeType": "table",
+      "canonicalRef": "biz.company",
+      "label": "Authoritative company tenant (rebuild); legacy business.comp"
+    },
+    {
+      "nodeId": "tbl:biz.company_membership",
+      "nodeType": "table",
+      "canonicalRef": "biz.company_membership",
+      "label": "User membership in company"
+    },
+    {
+      "nodeId": "tbl:biz.company_invite",
+      "nodeType": "table",
+      "canonicalRef": "biz.company_invite",
+      "label": "Company invite codes (/c/{code}) \u2014 rebuild; distinct from Gr"
+    },
+    {
+      "nodeId": "tbl:biz.business_moment",
+      "nodeType": "table",
+      "canonicalRef": "biz.business_moment",
+      "label": "Business Moment bound to company + type"
+    },
+    {
+      "nodeId": "tbl:biz.moment_capability",
+      "nodeType": "table",
+      "canonicalRef": "biz.moment_capability",
+      "label": "Enabled operating capabilities per Moment"
+    },
+    {
+      "nodeId": "tbl:biz.moment_grant",
+      "nodeType": "table",
+      "canonicalRef": "biz.moment_grant",
+      "label": "Moment-scoped access grants"
+    },
+    {
+      "nodeId": "tbl:biz.approval_threshold_rule",
+      "nodeType": "table",
+      "canonicalRef": "biz.approval_threshold_rule",
+      "label": "Configurable approval thresholds (no hardcoded INR fixtures)"
+    },
+    {
+      "nodeId": "tbl:biz.party",
+      "nodeType": "table",
+      "canonicalRef": "biz.party",
+      "label": "Customers, suppliers, principals, dealers, job-workers"
+    },
+    {
+      "nodeId": "tbl:biz.party_relationship",
+      "nodeType": "table",
+      "canonicalRef": "biz.party_relationship",
+      "label": "Principal/dealer and related links"
+    },
+    {
+      "nodeId": "tbl:biz.location",
+      "nodeType": "table",
+      "canonicalRef": "biz.location",
+      "label": "Warehouses, stores, plants"
+    },
+    {
+      "nodeId": "tbl:biz.channel",
+      "nodeType": "table",
+      "canonicalRef": "biz.channel",
+      "label": "Sales/distribution channels"
+    },
+    {
+      "nodeId": "tbl:biz.category",
+      "nodeType": "table",
+      "canonicalRef": "biz.category",
+      "label": "Product/material categories"
+    },
+    {
+      "nodeId": "tbl:biz.unit_of_measure",
+      "nodeType": "table",
+      "canonicalRef": "biz.unit_of_measure",
+      "label": "UOM definitions"
+    },
+    {
+      "nodeId": "tbl:biz.unit_conversion",
+      "nodeType": "table",
+      "canonicalRef": "biz.unit_conversion",
+      "label": "Conversion factors with snapshotability"
+    },
+    {
+      "nodeId": "tbl:biz.product",
+      "nodeType": "table",
+      "canonicalRef": "biz.product",
+      "label": "Products, materials, SKUs \u2014 master only; no implicit stock/c"
+    },
+    {
+      "nodeId": "tbl:biz.tax_jurisdiction",
+      "nodeType": "table",
+      "canonicalRef": "biz.tax_jurisdiction",
+      "label": "Tax jurisdiction configuration"
+    },
+    {
+      "nodeId": "tbl:biz.tax_registration",
+      "nodeType": "table",
+      "canonicalRef": "biz.tax_registration",
+      "label": "Company tax registrations"
+    },
+    {
+      "nodeId": "tbl:biz.tax_classification",
+      "nodeType": "table",
+      "canonicalRef": "biz.tax_classification",
+      "label": "Effective-dated classifications/rates"
+    },
+    {
+      "nodeId": "tbl:biz.tax_snapshot",
+      "nodeType": "table",
+      "canonicalRef": "biz.tax_snapshot",
+      "label": "Immutable tax snapshot bound to a posted document"
+    },
+    {
+      "nodeId": "tbl:biz.fx_snapshot",
+      "nodeType": "table",
+      "canonicalRef": "biz.fx_snapshot",
+      "label": "Immutable FX snapshot for foreign-currency postings"
+    },
+    {
+      "nodeId": "tbl:biz.system_account",
+      "nodeType": "table",
+      "canonicalRef": "biz.system_account",
+      "label": "Chart of system accounts (not full ERP UI Phase 1)"
+    },
+    {
+      "nodeId": "tbl:biz.company_account",
+      "nodeType": "table",
+      "canonicalRef": "biz.company_account",
+      "label": "Company-enabled accounts / mappings"
+    },
+    {
+      "nodeId": "tbl:biz.journal_entry",
+      "nodeType": "table",
+      "canonicalRef": "biz.journal_entry",
+      "label": "Balanced double-entry journal header"
+    },
+    {
+      "nodeId": "tbl:biz.journal_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.journal_line",
+      "label": "Journal debit/credit lines \u2014 must balance per entry"
+    },
+    {
+      "nodeId": "tbl:biz.commercial_document",
+      "nodeType": "table",
+      "canonicalRef": "biz.commercial_document",
+      "label": "Sale/purchase/credit/expense/client invoice header"
+    },
+    {
+      "nodeId": "tbl:biz.commercial_document_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.commercial_document_line",
+      "label": "Itemized commercial lines with source lineage"
+    },
+    {
+      "nodeId": "tbl:biz.obligation",
+      "nodeType": "table",
+      "canonicalRef": "biz.obligation",
+      "label": "Receivable/payable obligations with outstanding"
+    },
+    {
+      "nodeId": "tbl:biz.settlement",
+      "nodeType": "table",
+      "canonicalRef": "biz.settlement",
+      "label": "Cash/bank collection or payment header"
+    },
+    {
+      "nodeId": "tbl:biz.settlement_allocation",
+      "nodeType": "table",
+      "canonicalRef": "biz.settlement_allocation",
+      "label": "Immutable allocation of settlement to obligation"
+    },
+    {
+      "nodeId": "tbl:biz.advance",
+      "nodeType": "table",
+      "canonicalRef": "biz.advance",
+      "label": "Customer/supplier advances"
+    },
+    {
+      "nodeId": "tbl:biz.inventory_movement",
+      "nodeType": "table",
+      "canonicalRef": "biz.inventory_movement",
+      "label": "Authoritative physical movement ledger"
+    },
+    {
+      "nodeId": "tbl:biz.inventory_balance",
+      "nodeType": "table",
+      "canonicalRef": "biz.inventory_balance",
+      "label": "Transactionally maintained on-hand balances (not authorizati"
+    },
+    {
+      "nodeId": "tbl:biz.stock_reservation",
+      "nodeType": "table",
+      "canonicalRef": "biz.stock_reservation",
+      "label": "Reservations for deferred handover and transfers"
+    },
+    {
+      "nodeId": "tbl:biz.pending_handover",
+      "nodeType": "table",
+      "canonicalRef": "biz.pending_handover",
+      "label": "Retail deferred physical issue"
+    },
+    {
+      "nodeId": "tbl:biz.cost_layer",
+      "nodeType": "table",
+      "canonicalRef": "biz.cost_layer",
+      "label": "Acquisition/production cost layers (FIFO candidate) \u2014 valuat"
+    },
+    {
+      "nodeId": "tbl:biz.cost_consumption",
+      "nodeType": "table",
+      "canonicalRef": "biz.cost_consumption",
+      "label": "Layer consumption for issues/COGS"
+    },
+    {
+      "nodeId": "tbl:biz.quotation",
+      "nodeType": "table",
+      "canonicalRef": "biz.quotation",
+      "label": "Quotation header (commitment only)"
+    },
+    {
+      "nodeId": "tbl:biz.quotation_version",
+      "nodeType": "table",
+      "canonicalRef": "biz.quotation_version",
+      "label": "Immutable issued quotation versions"
+    },
+    {
+      "nodeId": "tbl:biz.quotation_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.quotation_line",
+      "label": "Quotation lines with remaining convertible qty"
+    },
+    {
+      "nodeId": "tbl:biz.commercial_order",
+      "nodeType": "table",
+      "canonicalRef": "biz.commercial_order",
+      "label": "Customer/supplier orders \u2014 not retail create; commitment onl"
+    },
+    {
+      "nodeId": "tbl:biz.order_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.order_line",
+      "label": "Independent ordered/invoiced/moved quantities (D-15)"
+    },
+    {
+      "nodeId": "tbl:biz.catalogue_share_grant",
+      "nodeType": "table",
+      "canonicalRef": "biz.catalogue_share_grant",
+      "label": "Eligible catalogue sharing between Connected Moments"
+    },
+    {
+      "nodeId": "tbl:biz.stock_request",
+      "nodeType": "table",
+      "canonicalRef": "biz.stock_request",
+      "label": "Stock request between Moments"
+    },
+    {
+      "nodeId": "tbl:biz.transfer",
+      "nodeType": "table",
+      "canonicalRef": "biz.transfer",
+      "label": "Internal transfer header \u2014 same company only"
+    },
+    {
+      "nodeId": "tbl:biz.transfer_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.transfer_line",
+      "label": "Transfer lines with dispatch/receipt qty"
+    },
+    {
+      "nodeId": "tbl:biz.bom_recipe",
+      "nodeType": "table",
+      "canonicalRef": "biz.bom_recipe",
+      "label": "BOM/recipe versions \u2014 expected qty only"
+    },
+    {
+      "nodeId": "tbl:biz.bom_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.bom_line",
+      "label": "BOM input/output expected lines"
+    },
+    {
+      "nodeId": "tbl:biz.production_plan",
+      "nodeType": "table",
+      "canonicalRef": "biz.production_plan",
+      "label": "Production plan header"
+    },
+    {
+      "nodeId": "tbl:biz.production_run",
+      "nodeType": "table",
+      "canonicalRef": "biz.production_run",
+      "label": "Production execution run"
+    },
+    {
+      "nodeId": "tbl:biz.production_consumption",
+      "nodeType": "table",
+      "canonicalRef": "biz.production_consumption",
+      "label": "Actual material consumption with source lineage"
+    },
+    {
+      "nodeId": "tbl:biz.production_output",
+      "nodeType": "table",
+      "canonicalRef": "biz.production_output",
+      "label": "Outputs with QC disposition"
+    },
+    {
+      "nodeId": "tbl:biz.production_cost_allocation",
+      "nodeType": "table",
+      "canonicalRef": "biz.production_cost_allocation",
+      "label": "Eligible expense/overhead allocation to production \u2014 no dupl"
+    },
+    {
+      "nodeId": "tbl:biz.job_work_order",
+      "nodeType": "table",
+      "canonicalRef": "biz.job_work_order",
+      "label": "Give/Take job-work orders"
+    },
+    {
+      "nodeId": "tbl:biz.job_work_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.job_work_line",
+      "label": "Job-work lines with ownership and billable qty"
+    },
+    {
+      "nodeId": "tbl:biz.campaign",
+      "nodeType": "table",
+      "canonicalRef": "biz.campaign",
+      "label": "Campaign header for Client or Own Business Moment"
+    },
+    {
+      "nodeId": "tbl:biz.campaign_activity",
+      "nodeType": "table",
+      "canonicalRef": "biz.campaign_activity",
+      "label": "Activities, progress, issues"
+    },
+    {
+      "nodeId": "tbl:biz.creative_asset",
+      "nodeType": "table",
+      "canonicalRef": "biz.creative_asset",
+      "label": "Creative asset metadata"
+    },
+    {
+      "nodeId": "tbl:biz.creative_version",
+      "nodeType": "table",
+      "canonicalRef": "biz.creative_version",
+      "label": "Versioned creatives with approval state"
+    },
+    {
+      "nodeId": "tbl:biz.media_booking",
+      "nodeType": "table",
+      "canonicalRef": "biz.media_booking",
+      "label": "Operational media booking \u2014 financial post via shared comman"
+    },
+    {
+      "nodeId": "tbl:biz.client_funding_receipt",
+      "nodeType": "table",
+      "canonicalRef": "biz.client_funding_receipt",
+      "label": "Operational funding record \u2014 no invented posting; Own Campai"
+    },
+    {
+      "nodeId": "tbl:biz.campaign_result_observation",
+      "nodeType": "table",
+      "canonicalRef": "biz.campaign_result_observation",
+      "label": "Observational results \u2014 not accounting sales"
+    },
+    {
+      "nodeId": "tbl:biz.metric_definition",
+      "nodeType": "table",
+      "canonicalRef": "biz.metric_definition",
+      "label": "Campaign metric definitions"
+    },
+    {
+      "nodeId": "tbl:biz.plan_target",
+      "nodeType": "table",
+      "canonicalRef": "biz.plan_target",
+      "label": "Versioned targets"
+    },
+    {
+      "nodeId": "tbl:biz.budget",
+      "nodeType": "table",
+      "canonicalRef": "biz.budget",
+      "label": "Versioned budgets"
+    },
+    {
+      "nodeId": "tbl:biz.approval_request",
+      "nodeType": "table",
+      "canonicalRef": "biz.approval_request",
+      "label": "Approval request bound to immutable payload version"
+    },
+    {
+      "nodeId": "tbl:biz.draft",
+      "nodeType": "table",
+      "canonicalRef": "biz.draft",
+      "label": "Save/resume drafts \u2014 no posting"
+    },
+    {
+      "nodeId": "tbl:biz.activity_update",
+      "nodeType": "table",
+      "canonicalRef": "biz.activity_update",
+      "label": "Operational activity updates and issues"
+    },
+    {
+      "nodeId": "tbl:biz.evidence_attachment",
+      "nodeType": "table",
+      "canonicalRef": "biz.evidence_attachment",
+      "label": "Evidence/media metadata references"
+    },
+    {
+      "nodeId": "tbl:biz.story_generation_job",
+      "nodeType": "table",
+      "canonicalRef": "biz.story_generation_job",
+      "label": "Async story generation job \u2014 not financial"
+    },
+    {
+      "nodeId": "tbl:biz.story_snapshot",
+      "nodeType": "table",
+      "canonicalRef": "biz.story_snapshot",
+      "label": "Immutable saved story snapshot"
+    },
+    {
+      "nodeId": "tbl:biz.legacy_source_map",
+      "nodeType": "table",
+      "canonicalRef": "biz.legacy_source_map",
+      "label": "Bridge from preserved legacy business.* rows to rebuild reco"
+    },
+    {
+      "nodeId": "tbl:biz.command_idempotency_extension",
+      "nodeType": "table",
+      "canonicalRef": "biz.command_idempotency_extension",
+      "label": "Optional biz-scoped fingerprint mirror; authoritative store "
+    },
+    {
+      "nodeId": "tbl:biz.projection_watermark",
+      "nodeType": "table",
+      "canonicalRef": "biz.projection_watermark",
+      "label": "Projection freshness watermarks for biz rebuild read models"
+    },
+    {
+      "nodeId": "tbl:biz.cost_allocation_template",
+      "nodeType": "table",
+      "canonicalRef": "biz.cost_allocation_template",
+      "label": "Versioned multi-output cost allocation weights bound to BOM/"
+    },
+    {
+      "nodeId": "tbl:biz.cost_allocation_template_line",
+      "nodeType": "table",
+      "canonicalRef": "biz.cost_allocation_template_line",
+      "label": "Template weight lines; weights >=0 and sum to 1.0 per templa"
+    },
+    {
+      "nodeId": "tbl:biz.production_allocation_override",
+      "nodeType": "table",
+      "canonicalRef": "biz.production_allocation_override",
+      "label": "Authorized batch-specific allocation override for a producti"
+    },
+    {
+      "nodeId": "api:listCompanies",
+      "nodeType": "api_route",
+      "canonicalRef": "listCompanies",
+      "label": "/v1/biz/companies"
+    },
+    {
+      "nodeId": "api:createCompany",
+      "nodeType": "api_route",
+      "canonicalRef": "createCompany",
+      "label": "/v1/biz/companies"
+    },
+    {
+      "nodeId": "api:getCompany",
+      "nodeType": "api_route",
+      "canonicalRef": "getCompany",
+      "label": "/v1/biz/companies/{companyId}"
+    },
+    {
+      "nodeId": "api:updateCompanySettings",
+      "nodeType": "api_route",
+      "canonicalRef": "updateCompanySettings",
+      "label": "/v1/biz/companies/{companyId}/settings"
+    },
+    {
+      "nodeId": "api:listMemberships",
+      "nodeType": "api_route",
+      "canonicalRef": "listMemberships",
+      "label": "/v1/biz/companies/{companyId}/memberships"
+    },
+    {
+      "nodeId": "api:inviteMember",
+      "nodeType": "api_route",
+      "canonicalRef": "inviteMember",
+      "label": "/v1/biz/companies/{companyId}/invites"
+    },
+    {
+      "nodeId": "cmd:InviteMember",
+      "nodeType": "command",
+      "canonicalRef": "InviteMember",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:acceptInvite",
+      "nodeType": "api_route",
+      "canonicalRef": "acceptInvite",
+      "label": "/v1/biz/company-invites/{code}/accept"
+    },
+    {
+      "nodeId": "cmd:AcceptInvite",
+      "nodeType": "command",
+      "canonicalRef": "AcceptInvite",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:assignRole",
+      "nodeType": "api_route",
+      "canonicalRef": "assignRole",
+      "label": "/v1/biz/companies/{companyId}/roles"
+    },
+    {
+      "nodeId": "cmd:AssignRole",
+      "nodeType": "command",
+      "canonicalRef": "AssignRole",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:revokeAccess",
+      "nodeType": "api_route",
+      "canonicalRef": "revokeAccess",
+      "label": "/v1/biz/companies/{companyId}/access/revoke"
+    },
+    {
+      "nodeId": "api:configureApprovalPolicy",
+      "nodeType": "api_route",
+      "canonicalRef": "configureApprovalPolicy",
+      "label": "/v1/biz/companies/{companyId}/approval-policies"
+    },
+    {
+      "nodeId": "api:listMomentTypes",
+      "nodeType": "api_route",
+      "canonicalRef": "listMomentTypes",
+      "label": "/v1/biz/moment-types"
+    },
+    {
+      "nodeId": "api:listCompanyMoments",
+      "nodeType": "api_route",
+      "canonicalRef": "listCompanyMoments",
+      "label": "/v1/biz/companies/{companyId}/moments"
+    },
+    {
+      "nodeId": "api:createSetupDraft",
+      "nodeType": "api_route",
+      "canonicalRef": "createSetupDraft",
+      "label": "/v1/biz/companies/{companyId}/setup-drafts"
+    },
+    {
+      "nodeId": "cmd:CreateSetupDraft",
+      "nodeType": "command",
+      "canonicalRef": "CreateSetupDraft",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:updateSetup",
+      "nodeType": "api_route",
+      "canonicalRef": "updateSetup",
+      "label": "/v1/biz/moments/{momentId}/setup"
+    },
+    {
+      "nodeId": "cmd:UpdateSetup",
+      "nodeType": "command",
+      "canonicalRef": "UpdateSetup",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:validateSetup",
+      "nodeType": "api_route",
+      "canonicalRef": "validateSetup",
+      "label": "/v1/biz/moments/{momentId}/setup/validate"
+    },
+    {
+      "nodeId": "api:activateMoment",
+      "nodeType": "api_route",
+      "canonicalRef": "activateMoment",
+      "label": "/v1/biz/moments/{momentId}/activate"
+    },
+    {
+      "nodeId": "cmd:ReviewAndActivateMoment",
+      "nodeType": "command",
+      "canonicalRef": "ReviewAndActivateMoment",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:updateMomentSettings",
+      "nodeType": "api_route",
+      "canonicalRef": "updateMomentSettings",
+      "label": "/v1/biz/moments/{momentId}/settings"
+    },
+    {
+      "nodeId": "cmd:UpdateAuthorizedSettings",
+      "nodeType": "command",
+      "canonicalRef": "UpdateAuthorizedSettings",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:configureCapabilities",
+      "nodeType": "api_route",
+      "canonicalRef": "configureCapabilities",
+      "label": "/v1/biz/moments/{momentId}/capabilities"
+    },
+    {
+      "nodeId": "cmd:ConfigureOperatingCapabilities",
+      "nodeType": "command",
+      "canonicalRef": "ConfigureOperatingCapabilities",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:transitionMomentLifecycle",
+      "nodeType": "api_route",
+      "canonicalRef": "transitionMomentLifecycle",
+      "label": "/v1/biz/moments/{momentId}/lifecycle"
+    },
+    {
+      "nodeId": "api:getCapabilities",
+      "nodeType": "api_route",
+      "canonicalRef": "getCapabilities",
+      "label": "/v1/biz/moments/{momentId}/capabilities"
+    },
+    {
+      "nodeId": "api:getAvailableActions",
+      "nodeType": "api_route",
+      "canonicalRef": "getAvailableActions",
+      "label": "/v1/biz/moments/{momentId}/available-actions"
+    },
+    {
+      "nodeId": "api:searchProducts",
+      "nodeType": "api_route",
+      "canonicalRef": "searchProducts",
+      "label": "/v1/biz/moments/{momentId}/products"
+    },
+    {
+      "nodeId": "api:searchCategories",
+      "nodeType": "api_route",
+      "canonicalRef": "searchCategories",
+      "label": "/v1/biz/moments/{momentId}/categories"
+    },
+    {
+      "nodeId": "api:searchParties",
+      "nodeType": "api_route",
+      "canonicalRef": "searchParties",
+      "label": "/v1/biz/moments/{momentId}/parties"
+    },
+    {
+      "nodeId": "api:searchLocations",
+      "nodeType": "api_route",
+      "canonicalRef": "searchLocations",
+      "label": "/v1/biz/moments/{momentId}/locations"
+    },
+    {
+      "nodeId": "api:listUoms",
+      "nodeType": "api_route",
+      "canonicalRef": "listUoms",
+      "label": "/v1/biz/companies/{companyId}/uoms"
+    },
+    {
+      "nodeId": "api:listChannels",
+      "nodeType": "api_route",
+      "canonicalRef": "listChannels",
+      "label": "/v1/biz/moments/{momentId}/channels"
+    },
+    {
+      "nodeId": "api:executeBizCommand",
+      "nodeType": "api_route",
+      "canonicalRef": "executeBizCommand",
+      "label": "/v1/biz/commands"
+    },
+    {
+      "nodeId": "api:getPulse",
+      "nodeType": "api_route",
+      "canonicalRef": "getPulse",
+      "label": "/v1/biz/moments/{momentId}/pulse"
+    },
+    {
+      "nodeId": "api:getMomentsSurface",
+      "nodeType": "api_route",
+      "canonicalRef": "getMomentsSurface",
+      "label": "/v1/biz/moments/{momentId}/moments-surface"
+    },
+    {
+      "nodeId": "api:getLife",
+      "nodeType": "api_route",
+      "canonicalRef": "getLife",
+      "label": "/v1/biz/moments/{momentId}/life"
+    },
+    {
+      "nodeId": "api:getMemory",
+      "nodeType": "api_route",
+      "canonicalRef": "getMemory",
+      "label": "/v1/biz/moments/{momentId}/memory"
+    },
+    {
+      "nodeId": "api:getQuickAdds",
+      "nodeType": "api_route",
+      "canonicalRef": "getQuickAdds",
+      "label": "/v1/biz/moments/{momentId}/quick-adds"
+    },
+    {
+      "nodeId": "api:listEligibleSources",
+      "nodeType": "api_route",
+      "canonicalRef": "listEligibleSources",
+      "label": "/v1/biz/moments/{momentId}/eligible-sources"
+    },
+    {
+      "nodeId": "api:getActivityTimeline",
+      "nodeType": "api_route",
+      "canonicalRef": "getActivityTimeline",
+      "label": "/v1/biz/moments/{momentId}/activity"
+    },
+    {
+      "nodeId": "api:getFinanceBalances",
+      "nodeType": "api_route",
+      "canonicalRef": "getFinanceBalances",
+      "label": "/v1/biz/moments/{momentId}/finance/balances"
+    },
+    {
+      "nodeId": "api:getInventoryBalances",
+      "nodeType": "api_route",
+      "canonicalRef": "getInventoryBalances",
+      "label": "/v1/biz/moments/{momentId}/inventory/balances"
+    },
+    {
+      "nodeId": "api:listOrders",
+      "nodeType": "api_route",
+      "canonicalRef": "listOrders",
+      "label": "/v1/biz/moments/{momentId}/orders"
+    },
+    {
+      "nodeId": "api:listQuotations",
+      "nodeType": "api_route",
+      "canonicalRef": "listQuotations",
+      "label": "/v1/biz/moments/{momentId}/quotations"
+    },
+    {
+      "nodeId": "api:getProductionProgress",
+      "nodeType": "api_route",
+      "canonicalRef": "getProductionProgress",
+      "label": "/v1/biz/moments/{momentId}/production/progress"
+    },
+    {
+      "nodeId": "api:getJobWorkProgress",
+      "nodeType": "api_route",
+      "canonicalRef": "getJobWorkProgress",
+      "label": "/v1/biz/moments/{momentId}/job-work/progress"
+    },
+    {
+      "nodeId": "api:getCampaignProgress",
+      "nodeType": "api_route",
+      "canonicalRef": "getCampaignProgress",
+      "label": "/v1/biz/moments/{momentId}/campaigns/progress"
+    },
+    {
+      "nodeId": "api:listApprovals",
+      "nodeType": "api_route",
+      "canonicalRef": "listApprovals",
+      "label": "/v1/biz/moments/{momentId}/approvals"
+    },
+    {
+      "nodeId": "api:listConnectedMoments",
+      "nodeType": "api_route",
+      "canonicalRef": "listConnectedMoments",
+      "label": "/v1/biz/moments/{momentId}/connected-moments"
+    },
+    {
+      "nodeId": "api:listPendingHandovers",
+      "nodeType": "api_route",
+      "canonicalRef": "listPendingHandovers",
+      "label": "/v1/biz/moments/{momentId}/pending-handovers"
+    },
+    {
+      "nodeId": "api:widgetDrilldown",
+      "nodeType": "api_route",
+      "canonicalRef": "widgetDrilldown",
+      "label": "/v1/biz/moments/{momentId}/widgets/{widgetId}/drilldown"
+    },
+    {
+      "nodeId": "api:entityHistory",
+      "nodeType": "api_route",
+      "canonicalRef": "entityHistory",
+      "label": "/v1/biz/moments/{momentId}/entities/{entityType}/{entityId}/history"
+    },
+    {
+      "nodeId": "api:batchWidgets",
+      "nodeType": "api_route",
+      "canonicalRef": "batchWidgets",
+      "label": "/v1/biz/moments/{momentId}/widgets:batch"
+    },
+    {
+      "nodeId": "api:createMediaUploadIntent",
+      "nodeType": "api_route",
+      "canonicalRef": "createMediaUploadIntent",
+      "label": "/v1/biz/moments/{momentId}/media/upload-intents"
+    },
+    {
+      "nodeId": "api:completeMediaUpload",
+      "nodeType": "api_route",
+      "canonicalRef": "completeMediaUpload",
+      "label": "/v1/biz/moments/{momentId}/media/{mediaId}/complete"
+    },
+    {
+      "nodeId": "api:getMediaDownload",
+      "nodeType": "api_route",
+      "canonicalRef": "getMediaDownload",
+      "label": "/v1/biz/moments/{momentId}/media/{mediaId}/download"
+    },
+    {
+      "nodeId": "api:associateAttachment",
+      "nodeType": "api_route",
+      "canonicalRef": "associateAttachment",
+      "label": "/v1/biz/moments/{momentId}/attachments"
+    },
+    {
+      "nodeId": "api:generateStory",
+      "nodeType": "api_route",
+      "canonicalRef": "generateStory",
+      "label": "/v1/biz/moments/{momentId}/stories:generate"
+    },
+    {
+      "nodeId": "api:getStoryJob",
+      "nodeType": "api_route",
+      "canonicalRef": "getStoryJob",
+      "label": "/v1/biz/moments/{momentId}/story-jobs/{jobId}"
+    },
+    {
+      "nodeId": "api:cancelStoryJob",
+      "nodeType": "api_route",
+      "canonicalRef": "cancelStoryJob",
+      "label": "/v1/biz/moments/{momentId}/story-jobs/{jobId}:cancel"
+    },
+    {
+      "nodeId": "cmd:CancelStoryGeneration",
+      "nodeType": "command",
+      "canonicalRef": "CancelStoryGeneration",
+      "label": "api_route_reference_only"
+    },
+    {
+      "nodeId": "api:getStorySnapshot",
+      "nodeType": "api_route",
+      "canonicalRef": "getStorySnapshot",
+      "label": "/v1/biz/moments/{momentId}/stories/{snapshotId}"
+    },
+    {
+      "nodeId": "api:regenerateStory",
+      "nodeType": "api_route",
+      "canonicalRef": "regenerateStory",
+      "label": "/v1/biz/moments/{momentId}/stories:regenerate"
+    },
+    {
+      "nodeId": "api:requestStoryExport",
+      "nodeType": "api_route",
+      "canonicalRef": "requestStoryExport",
+      "label": "/v1/biz/moments/{momentId}/stories/{snapshotId}/exports"
+    },
+    {
+      "nodeId": "api:getStoryExport",
+      "nodeType": "api_route",
+      "canonicalRef": "getStoryExport",
+      "label": "/v1/biz/moments/{momentId}/story-exports/{exportId}"
+    },
+    {
+      "nodeId": "api:adminListCompanies",
+      "nodeType": "api_route",
+      "canonicalRef": "adminListCompanies",
+      "label": "/admin/api/biz/companies"
+    },
+    {
+      "nodeId": "api:adminGetHealth",
+      "nodeType": "api_route",
+      "canonicalRef": "adminGetHealth",
+      "label": "/admin/api/biz/health"
+    },
+    {
+      "nodeId": "api:adminGetJobStatus",
+      "nodeType": "api_route",
+      "canonicalRef": "adminGetJobStatus",
+      "label": "/admin/api/biz/jobs/{{jobId}}"
+    },
+    {
+      "nodeId": "api:adminGetProjectionConsistency",
+      "nodeType": "api_route",
+      "canonicalRef": "adminGetProjectionConsistency",
+      "label": "/admin/api/biz/projections/consistency"
+    },
+    {
+      "nodeId": "api:adminGetAudit",
+      "nodeType": "api_route",
+      "canonicalRef": "adminGetAudit",
+      "label": "/admin/api/biz/audit"
+    },
+    {
+      "nodeId": "api:legacyBusinessUnavailable",
+      "nodeType": "api_route",
+      "canonicalRef": "legacyBusinessUnavailable",
+      "label": "/v1/business/*"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.CompanyCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.CompanyCreated",
+      "label": "biz.v1.company.CompanyCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.CompanySettingsUpdated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.CompanySettingsUpdated",
+      "label": "biz.v1.company.CompanySettingsUpdated"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.MemberInvited",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.MemberInvited",
+      "label": "biz.v1.company.MemberInvited"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.MemberJoined",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.MemberJoined",
+      "label": "biz.v1.company.MemberJoined"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.RoleAssigned",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.RoleAssigned",
+      "label": "biz.v1.company.RoleAssigned"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.AccessRevoked",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.AccessRevoked",
+      "label": "biz.v1.company.AccessRevoked"
+    },
+    {
+      "nodeId": "evt:biz.v1.company.ApprovalPolicyConfigured",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.company.ApprovalPolicyConfigured",
+      "label": "biz.v1.company.ApprovalPolicyConfigured"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.SetupDraftCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.SetupDraftCreated",
+      "label": "biz.v1.moment.SetupDraftCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.SetupUpdated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.SetupUpdated",
+      "label": "biz.v1.moment.SetupUpdated"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.MomentActivated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.MomentActivated",
+      "label": "biz.v1.moment.MomentActivated"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.MomentSettingsUpdated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.MomentSettingsUpdated",
+      "label": "biz.v1.moment.MomentSettingsUpdated"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.CapabilitiesConfigured",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.CapabilitiesConfigured",
+      "label": "biz.v1.moment.CapabilitiesConfigured"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.MomentClosed",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.MomentClosed",
+      "label": "biz.v1.moment.MomentClosed"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.MomentArchived",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.MomentArchived",
+      "label": "biz.v1.moment.MomentArchived"
+    },
+    {
+      "nodeId": "evt:biz.v1.moment.MomentReopened",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.moment.MomentReopened",
+      "label": "biz.v1.moment.MomentReopened"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.ProductUpserted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.ProductUpserted",
+      "label": "biz.v1.master.ProductUpserted"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.MaterialUpserted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.MaterialUpserted",
+      "label": "biz.v1.master.MaterialUpserted"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.PartyUpserted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.PartyUpserted",
+      "label": "biz.v1.master.PartyUpserted"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.LocationUpserted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.LocationUpserted",
+      "label": "biz.v1.master.LocationUpserted"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.CategoryUpserted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.CategoryUpserted",
+      "label": "biz.v1.master.CategoryUpserted"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.ChannelUpserted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.ChannelUpserted",
+      "label": "biz.v1.master.ChannelUpserted"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.UnitConversionConfigured",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.UnitConversionConfigured",
+      "label": "biz.v1.master.UnitConversionConfigured"
+    },
+    {
+      "nodeId": "evt:biz.v1.master.MasterArchived",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.master.MasterArchived",
+      "label": "biz.v1.master.MasterArchived"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.SaleRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.SaleRecorded",
+      "label": "biz.v1.finance.SaleRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.PurchaseRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.PurchaseRecorded",
+      "label": "biz.v1.finance.PurchaseRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.ExpenseRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.ExpenseRecorded",
+      "label": "biz.v1.finance.ExpenseRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.CollectionPosted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.CollectionPosted",
+      "label": "biz.v1.finance.CollectionPosted"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.PaymentPosted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.PaymentPosted",
+      "label": "biz.v1.finance.PaymentPosted"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.AdvanceRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.AdvanceRecorded",
+      "label": "biz.v1.finance.AdvanceRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.AdvanceAllocated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.AdvanceAllocated",
+      "label": "biz.v1.finance.AdvanceAllocated"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.OpeningReceivableRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.OpeningReceivableRecorded",
+      "label": "biz.v1.finance.OpeningReceivableRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.OpeningPayableRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.OpeningPayableRecorded",
+      "label": "biz.v1.finance.OpeningPayableRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.CreditRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.CreditRecorded",
+      "label": "biz.v1.finance.CreditRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.RefundRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.RefundRecorded",
+      "label": "biz.v1.finance.RefundRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.FinancialCorrectionPosted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.FinancialCorrectionPosted",
+      "label": "biz.v1.finance.FinancialCorrectionPosted"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.TaxClassificationResolved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.TaxClassificationResolved",
+      "label": "biz.v1.finance.TaxClassificationResolved"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.FxSnapshotCaptured",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.FxSnapshotCaptured",
+      "label": "biz.v1.finance.FxSnapshotCaptured"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.ClientInvoiceRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.ClientInvoiceRecorded",
+      "label": "biz.v1.finance.ClientInvoiceRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.finance.ClientCollectionRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.finance.ClientCollectionRecorded",
+      "label": "biz.v1.finance.ClientCollectionRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.QuotationCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.QuotationCreated",
+      "label": "biz.v1.orders.QuotationCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.QuotationIssued",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.QuotationIssued",
+      "label": "biz.v1.orders.QuotationIssued"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.QuotationRevised",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.QuotationRevised",
+      "label": "biz.v1.orders.QuotationRevised"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.QuotationAccepted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.QuotationAccepted",
+      "label": "biz.v1.orders.QuotationAccepted"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.QuotationConverted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.QuotationConverted",
+      "label": "biz.v1.orders.QuotationConverted"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.CustomerOrderCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.CustomerOrderCreated",
+      "label": "biz.v1.orders.CustomerOrderCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.SupplierOrderCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.SupplierOrderCreated",
+      "label": "biz.v1.orders.SupplierOrderCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.CommitmentAmended",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.CommitmentAmended",
+      "label": "biz.v1.orders.CommitmentAmended"
+    },
+    {
+      "nodeId": "evt:biz.v1.orders.CommitmentCancelled",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.orders.CommitmentCancelled",
+      "label": "biz.v1.orders.CommitmentCancelled"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.OpeningStockRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.OpeningStockRecorded",
+      "label": "biz.v1.inventory.OpeningStockRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.GoodsReceived",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.GoodsReceived",
+      "label": "biz.v1.inventory.GoodsReceived"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.GoodsDispatched",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.GoodsDispatched",
+      "label": "biz.v1.inventory.GoodsDispatched"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.HandoverCompleted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.HandoverCompleted",
+      "label": "biz.v1.inventory.HandoverCompleted"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.StockReserved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.StockReserved",
+      "label": "biz.v1.inventory.StockReserved"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.ReservationReleased",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.ReservationReleased",
+      "label": "biz.v1.inventory.ReservationReleased"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.StockAdjusted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.StockAdjusted",
+      "label": "biz.v1.inventory.StockAdjusted"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.GoodsReturned",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.GoodsReturned",
+      "label": "biz.v1.inventory.GoodsReturned"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.PhysicalMovementCorrected",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.PhysicalMovementCorrected",
+      "label": "biz.v1.inventory.PhysicalMovementCorrected"
+    },
+    {
+      "nodeId": "evt:biz.v1.inventory.OwnershipTagSet",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.inventory.OwnershipTagSet",
+      "label": "biz.v1.inventory.OwnershipTagSet"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.StockRequested",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.StockRequested",
+      "label": "biz.v1.transfer.StockRequested"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.StockRequestApproved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.StockRequestApproved",
+      "label": "biz.v1.transfer.StockRequestApproved"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.TransferInitiated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.TransferInitiated",
+      "label": "biz.v1.transfer.TransferInitiated"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.TransferDispatched",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.TransferDispatched",
+      "label": "biz.v1.transfer.TransferDispatched"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.TransferReceived",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.TransferReceived",
+      "label": "biz.v1.transfer.TransferReceived"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.TransferCancelled",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.TransferCancelled",
+      "label": "biz.v1.transfer.TransferCancelled"
+    },
+    {
+      "nodeId": "evt:biz.v1.transfer.CatalogueShared",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.transfer.CatalogueShared",
+      "label": "biz.v1.transfer.CatalogueShared"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.BomCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.BomCreated",
+      "label": "biz.v1.mfg.BomCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.BomRevised",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.BomRevised",
+      "label": "biz.v1.mfg.BomRevised"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductionPlanCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductionPlanCreated",
+      "label": "biz.v1.mfg.ProductionPlanCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductionPlanApproved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductionPlanApproved",
+      "label": "biz.v1.mfg.ProductionPlanApproved"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductionStarted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductionStarted",
+      "label": "biz.v1.mfg.ProductionStarted"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductionProgressSaved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductionProgressSaved",
+      "label": "biz.v1.mfg.ProductionProgressSaved"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.MaterialConsumed",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.MaterialConsumed",
+      "label": "biz.v1.mfg.MaterialConsumed"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.UnusedMaterialsReturned",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.UnusedMaterialsReturned",
+      "label": "biz.v1.mfg.UnusedMaterialsReturned"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductionOutputRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductionOutputRecorded",
+      "label": "biz.v1.mfg.ProductionOutputRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.QcDispositionRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.QcDispositionRecorded",
+      "label": "biz.v1.mfg.QcDispositionRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.AcceptedOutputReleased",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.AcceptedOutputReleased",
+      "label": "biz.v1.mfg.AcceptedOutputReleased"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductsPacked",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductsPacked",
+      "label": "biz.v1.mfg.ProductsPacked"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ReworkRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ReworkRecorded",
+      "label": "biz.v1.mfg.ReworkRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.mfg.ProductionCostAllocated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.mfg.ProductionCostAllocated",
+      "label": "biz.v1.mfg.ProductionCostAllocated"
+    },
+    {
+      "nodeId": "evt:biz.v1.jobwork.JobWorkOrderCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.jobwork.JobWorkOrderCreated",
+      "label": "biz.v1.jobwork.JobWorkOrderCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.jobwork.CustodyDispatched",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.jobwork.CustodyDispatched",
+      "label": "biz.v1.jobwork.CustodyDispatched"
+    },
+    {
+      "nodeId": "evt:biz.v1.jobwork.CustodyReceived",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.jobwork.CustodyReceived",
+      "label": "biz.v1.jobwork.CustodyReceived"
+    },
+    {
+      "nodeId": "evt:biz.v1.jobwork.BillableWorkRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.jobwork.BillableWorkRecorded",
+      "label": "biz.v1.jobwork.BillableWorkRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.jobwork.ServiceInvoiceRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.jobwork.ServiceInvoiceRecorded",
+      "label": "biz.v1.jobwork.ServiceInvoiceRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignConfigured",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignConfigured",
+      "label": "biz.v1.marketing.CampaignConfigured"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignActivityCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignActivityCreated",
+      "label": "biz.v1.marketing.CampaignActivityCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignProgressUpdated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignProgressUpdated",
+      "label": "biz.v1.marketing.CampaignProgressUpdated"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignIssueReported",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignIssueReported",
+      "label": "biz.v1.marketing.CampaignIssueReported"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CreativeAssetUploaded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CreativeAssetUploaded",
+      "label": "biz.v1.marketing.CreativeAssetUploaded"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CreativeVersionCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CreativeVersionCreated",
+      "label": "biz.v1.marketing.CreativeVersionCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CreativeSubmitted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CreativeSubmitted",
+      "label": "biz.v1.marketing.CreativeSubmitted"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CreativeApproved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CreativeApproved",
+      "label": "biz.v1.marketing.CreativeApproved"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CreativeRevisionRequested",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CreativeRevisionRequested",
+      "label": "biz.v1.marketing.CreativeRevisionRequested"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CalendarActivityCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CalendarActivityCreated",
+      "label": "biz.v1.marketing.CalendarActivityCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.PublishingConfirmed",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.PublishingConfirmed",
+      "label": "biz.v1.marketing.PublishingConfirmed"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignSpendRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignSpendRecorded",
+      "label": "biz.v1.marketing.CampaignSpendRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignResultRecorded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignResultRecorded",
+      "label": "biz.v1.marketing.CampaignResultRecorded"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignResultCorrected",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignResultCorrected",
+      "label": "biz.v1.marketing.CampaignResultCorrected"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignTargetsRevised",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignTargetsRevised",
+      "label": "biz.v1.marketing.CampaignTargetsRevised"
+    },
+    {
+      "nodeId": "evt:biz.v1.marketing.CampaignClosed",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.marketing.CampaignClosed",
+      "label": "biz.v1.marketing.CampaignClosed"
+    },
+    {
+      "nodeId": "evt:biz.v1.planning.TargetCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.planning.TargetCreated",
+      "label": "biz.v1.planning.TargetCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.planning.TargetRevised",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.planning.TargetRevised",
+      "label": "biz.v1.planning.TargetRevised"
+    },
+    {
+      "nodeId": "evt:biz.v1.planning.BudgetCreated",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.planning.BudgetCreated",
+      "label": "biz.v1.planning.BudgetCreated"
+    },
+    {
+      "nodeId": "evt:biz.v1.planning.BudgetRevised",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.planning.BudgetRevised",
+      "label": "biz.v1.planning.BudgetRevised"
+    },
+    {
+      "nodeId": "evt:biz.v1.approvals.ApprovalSubmitted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.approvals.ApprovalSubmitted",
+      "label": "biz.v1.approvals.ApprovalSubmitted"
+    },
+    {
+      "nodeId": "evt:biz.v1.approvals.ApprovalApproved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.approvals.ApprovalApproved",
+      "label": "biz.v1.approvals.ApprovalApproved"
+    },
+    {
+      "nodeId": "evt:biz.v1.approvals.ApprovalRejected",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.approvals.ApprovalRejected",
+      "label": "biz.v1.approvals.ApprovalRejected"
+    },
+    {
+      "nodeId": "evt:biz.v1.approvals.ApprovalWithdrawn",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.approvals.ApprovalWithdrawn",
+      "label": "biz.v1.approvals.ApprovalWithdrawn"
+    },
+    {
+      "nodeId": "evt:biz.v1.activity.UpdatePosted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.activity.UpdatePosted",
+      "label": "biz.v1.activity.UpdatePosted"
+    },
+    {
+      "nodeId": "evt:biz.v1.activity.IssueReported",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.activity.IssueReported",
+      "label": "biz.v1.activity.IssueReported"
+    },
+    {
+      "nodeId": "evt:biz.v1.activity.IssueResolved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.activity.IssueResolved",
+      "label": "biz.v1.activity.IssueResolved"
+    },
+    {
+      "nodeId": "evt:biz.v1.activity.EvidenceAttached",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.activity.EvidenceAttached",
+      "label": "biz.v1.activity.EvidenceAttached"
+    },
+    {
+      "nodeId": "evt:biz.v1.drafts.DraftSaved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.drafts.DraftSaved",
+      "label": "biz.v1.drafts.DraftSaved"
+    },
+    {
+      "nodeId": "evt:biz.v1.drafts.DraftDiscarded",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.drafts.DraftDiscarded",
+      "label": "biz.v1.drafts.DraftDiscarded"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StoryGenerationRequested",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StoryGenerationRequested",
+      "label": "biz.v1.stories.StoryGenerationRequested"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StoryGenerationCompleted",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StoryGenerationCompleted",
+      "label": "biz.v1.stories.StoryGenerationCompleted"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StoryGenerationFailed",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StoryGenerationFailed",
+      "label": "biz.v1.stories.StoryGenerationFailed"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StoryGenerationCancelled",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StoryGenerationCancelled",
+      "label": "biz.v1.stories.StoryGenerationCancelled"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StorySnapshotSaved",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StorySnapshotSaved",
+      "label": "biz.v1.stories.StorySnapshotSaved"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StoryExportRequested",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StoryExportRequested",
+      "label": "biz.v1.stories.StoryExportRequested"
+    },
+    {
+      "nodeId": "evt:biz.v1.stories.StoryExportReady",
+      "nodeType": "event",
+      "canonicalRef": "biz.v1.stories.StoryExportReady",
+      "label": "biz.v1.stories.StoryExportReady"
+    },
+    {
+      "nodeId": "met:FIN-GROSS-SALES",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-GROSS-SALES",
+      "label": "Gross sales"
+    },
+    {
+      "nodeId": "met:FIN-NET-SALES",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-NET-SALES",
+      "label": "Net sales"
+    },
+    {
+      "nodeId": "met:FIN-SALES-RETURNS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-SALES-RETURNS",
+      "label": "Recorded sales returns"
+    },
+    {
+      "nodeId": "met:FIN-DISCOUNTS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-DISCOUNTS",
+      "label": "Discounts"
+    },
+    {
+      "nodeId": "met:FIN-PURCHASES",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-PURCHASES",
+      "label": "Purchases"
+    },
+    {
+      "nodeId": "met:FIN-PURCHASE-RETURNS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-PURCHASE-RETURNS",
+      "label": "Purchase returns"
+    },
+    {
+      "nodeId": "met:FIN-OPERATING-EXPENSE",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OPERATING-EXPENSE",
+      "label": "Operating expenses"
+    },
+    {
+      "nodeId": "met:FIN-DIRECT-COST",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-DIRECT-COST",
+      "label": "Direct costs"
+    },
+    {
+      "nodeId": "met:FIN-OVERHEAD-ALLOC",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OVERHEAD-ALLOC",
+      "label": "Allocated overhead"
+    },
+    {
+      "nodeId": "met:FIN-COLLECTIONS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-COLLECTIONS",
+      "label": "Collections"
+    },
+    {
+      "nodeId": "met:FIN-PAYMENTS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-PAYMENTS",
+      "label": "Payments"
+    },
+    {
+      "nodeId": "met:FIN-OUTSTANDING-AR",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OUTSTANDING-AR",
+      "label": "Outstanding receivables"
+    },
+    {
+      "nodeId": "met:FIN-OUTSTANDING-AP",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OUTSTANDING-AP",
+      "label": "Outstanding payables"
+    },
+    {
+      "nodeId": "met:FIN-OVERDUE-AR",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OVERDUE-AR",
+      "label": "Overdue receivables"
+    },
+    {
+      "nodeId": "met:FIN-OVERDUE-AP",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OVERDUE-AP",
+      "label": "Overdue payables"
+    },
+    {
+      "nodeId": "met:FIN-ADVANCES",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-ADVANCES",
+      "label": "Advances"
+    },
+    {
+      "nodeId": "met:FIN-UNALLOC-PAY",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-UNALLOC-PAY",
+      "label": "Unallocated payments"
+    },
+    {
+      "nodeId": "met:FIN-CASH-IN",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-CASH-IN",
+      "label": "Recorded cash inflows"
+    },
+    {
+      "nodeId": "met:FIN-CASH-OUT",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-CASH-OUT",
+      "label": "Recorded cash outflows"
+    },
+    {
+      "nodeId": "met:FIN-COGS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-COGS",
+      "label": "Cost of goods sold"
+    },
+    {
+      "nodeId": "met:FIN-GROSS-PROFIT",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-GROSS-PROFIT",
+      "label": "Gross profit"
+    },
+    {
+      "nodeId": "met:FIN-GROSS-MARGIN",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-GROSS-MARGIN",
+      "label": "Gross margin"
+    },
+    {
+      "nodeId": "met:FIN-OPERATING-CONTRIB",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OPERATING-CONTRIB",
+      "label": "Operating contribution"
+    },
+    {
+      "nodeId": "met:FIN-BUDGET-UTIL",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-BUDGET-UTIL",
+      "label": "Budget utilization"
+    },
+    {
+      "nodeId": "met:FIN-TARGET-PROGRESS",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-TARGET-PROGRESS",
+      "label": "Financial target progress"
+    },
+    {
+      "nodeId": "met:FIN-OUTPUT-TAX",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-OUTPUT-TAX",
+      "label": "Recorded output tax"
+    },
+    {
+      "nodeId": "met:FIN-INPUT-TAX",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-INPUT-TAX",
+      "label": "Recorded input tax"
+    },
+    {
+      "nodeId": "met:FIN-TAX-INCOMPLETE",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-TAX-INCOMPLETE",
+      "label": "Incomplete tax coverage"
+    },
+    {
+      "nodeId": "met:FIN-CLIENT-INVOICE",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-CLIENT-INVOICE",
+      "label": "Client invoice value"
+    },
+    {
+      "nodeId": "met:FIN-CLIENT-COLLECT",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-CLIENT-COLLECT",
+      "label": "Client collections"
+    },
+    {
+      "nodeId": "met:FIN-CLIENT-DUE",
+      "nodeType": "metric",
+      "canonicalRef": "FIN-CLIENT-DUE",
+      "label": "Outstanding client dues"
+    },
+    {
+      "nodeId": "met:INV-ONHAND-OWNED",
+      "nodeType": "metric",
+      "canonicalRef": "INV-ONHAND-OWNED",
+      "label": "Owned on-hand stock"
+    },
+    {
+      "nodeId": "met:INV-AVAILABLE",
+      "nodeType": "metric",
+      "canonicalRef": "INV-AVAILABLE",
+      "label": "Available stock"
+    },
+    {
+      "nodeId": "met:INV-RESERVED",
+      "nodeType": "metric",
+      "canonicalRef": "INV-RESERVED",
+      "label": "Reserved stock"
+    },
+    {
+      "nodeId": "met:INV-IN-TRANSIT",
+      "nodeType": "metric",
+      "canonicalRef": "INV-IN-TRANSIT",
+      "label": "In-transit stock"
+    },
+    {
+      "nodeId": "met:INV-CUSTODY-3P",
+      "nodeType": "metric",
+      "canonicalRef": "INV-CUSTODY-3P",
+      "label": "Third-party custody stock"
+    },
+    {
+      "nodeId": "met:INV-CUSTODY-CUSTOMER",
+      "nodeType": "metric",
+      "canonicalRef": "INV-CUSTODY-CUSTOMER",
+      "label": "Customer-owned stock"
+    },
+    {
+      "nodeId": "met:INV-CUSTODY-SUPPLIER",
+      "nodeType": "metric",
+      "canonicalRef": "INV-CUSTODY-SUPPLIER",
+      "label": "Supplier-owned stock"
+    },
+    {
+      "nodeId": "met:INV-PENDING-RECEIPT",
+      "nodeType": "metric",
+      "canonicalRef": "INV-PENDING-RECEIPT",
+      "label": "Pending receipt"
+    },
+    {
+      "nodeId": "met:INV-PENDING-DISPATCH",
+      "nodeType": "metric",
+      "canonicalRef": "INV-PENDING-DISPATCH",
+      "label": "Pending dispatch"
+    },
+    {
+      "nodeId": "met:INV-PENDING-HANDOVER",
+      "nodeType": "metric",
+      "canonicalRef": "INV-PENDING-HANDOVER",
+      "label": "Pending handover"
+    },
+    {
+      "nodeId": "met:INV-LOW-STOCK",
+      "nodeType": "metric",
+      "canonicalRef": "INV-LOW-STOCK",
+      "label": "Low-stock products"
+    },
+    {
+      "nodeId": "met:INV-OUT-OF-STOCK",
+      "nodeType": "metric",
+      "canonicalRef": "INV-OUT-OF-STOCK",
+      "label": "Out-of-stock products"
+    },
+    {
+      "nodeId": "met:INV-VALUATION",
+      "nodeType": "metric",
+      "canonicalRef": "INV-VALUATION",
+      "label": "Inventory valuation"
+    },
+    {
+      "nodeId": "met:INV-KNOWN-COST",
+      "nodeType": "metric",
+      "canonicalRef": "INV-KNOWN-COST",
+      "label": "Known-cost inventory value"
+    },
+    {
+      "nodeId": "met:INV-UNKNOWN-COST",
+      "nodeType": "metric",
+      "canonicalRef": "INV-UNKNOWN-COST",
+      "label": "Unknown-cost inventory"
+    },
+    {
+      "nodeId": "met:INV-MOVEMENT-SUM",
+      "nodeType": "metric",
+      "canonicalRef": "INV-MOVEMENT-SUM",
+      "label": "Stock movement summary"
+    },
+    {
+      "nodeId": "met:INV-ADJUST-SUM",
+      "nodeType": "metric",
+      "canonicalRef": "INV-ADJUST-SUM",
+      "label": "Stock adjustment summary"
+    },
+    {
+      "nodeId": "met:INV-TURNOVER",
+      "nodeType": "metric",
+      "canonicalRef": "INV-TURNOVER",
+      "label": "Stock turnover"
+    },
+    {
+      "nodeId": "met:INV-AGEING-DAYS",
+      "nodeType": "metric",
+      "canonicalRef": "INV-AGEING-DAYS",
+      "label": "Inventory ageing"
+    },
+    {
+      "nodeId": "met:ORD-QUOTE-COUNT",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-QUOTE-COUNT",
+      "label": "Quotation count"
+    },
+    {
+      "nodeId": "met:ORD-QUOTE-VALUE",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-QUOTE-VALUE",
+      "label": "Quotation value"
+    },
+    {
+      "nodeId": "met:ORD-QUOTE-CONV-ELIG",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-QUOTE-CONV-ELIG",
+      "label": "Eligible quotation conversion"
+    },
+    {
+      "nodeId": "met:ORD-ORDER-COUNT",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-ORDER-COUNT",
+      "label": "Order count"
+    },
+    {
+      "nodeId": "met:ORD-ORDER-VALUE",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-ORDER-VALUE",
+      "label": "Order value"
+    },
+    {
+      "nodeId": "met:ORD-CONFIRMED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-CONFIRMED-QTY",
+      "label": "Confirmed order quantity"
+    },
+    {
+      "nodeId": "met:ORD-INVOICED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-INVOICED-QTY",
+      "label": "Invoiced quantity"
+    },
+    {
+      "nodeId": "met:ORD-INVOICED-VAL",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-INVOICED-VAL",
+      "label": "Invoiced value"
+    },
+    {
+      "nodeId": "met:ORD-DISPATCHED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-DISPATCHED-QTY",
+      "label": "Dispatched quantity"
+    },
+    {
+      "nodeId": "met:ORD-DELIVERED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-DELIVERED-QTY",
+      "label": "Delivered quantity"
+    },
+    {
+      "nodeId": "met:ORD-RECEIVED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-RECEIVED-QTY",
+      "label": "Received quantity"
+    },
+    {
+      "nodeId": "met:ORD-PENDING-FULFIL",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-PENDING-FULFIL",
+      "label": "Pending fulfilment"
+    },
+    {
+      "nodeId": "met:ORD-CANCELLED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-CANCELLED-QTY",
+      "label": "Cancelled quantity"
+    },
+    {
+      "nodeId": "met:ORD-RETURNED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-RETURNED-QTY",
+      "label": "Returned quantity"
+    },
+    {
+      "nodeId": "met:ORD-OVERDUE-FULFIL",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-OVERDUE-FULFIL",
+      "label": "Overdue fulfilment"
+    },
+    {
+      "nodeId": "met:ORD-COMPLETION",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-COMPLETION",
+      "label": "Order completion"
+    },
+    {
+      "nodeId": "met:ORD-PARTIAL-CONV",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-PARTIAL-CONV",
+      "label": "Partial quotation conversion"
+    },
+    {
+      "nodeId": "met:ORD-LEGACY-RECOVERY",
+      "nodeType": "metric",
+      "canonicalRef": "ORD-LEGACY-RECOVERY",
+      "label": "Legacy source-linked recovery"
+    },
+    {
+      "nodeId": "met:MFG-PROD-TARGET",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-PROD-TARGET",
+      "label": "Production target"
+    },
+    {
+      "nodeId": "met:MFG-PLANNED-OUTPUT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-PLANNED-OUTPUT",
+      "label": "Planned output"
+    },
+    {
+      "nodeId": "met:MFG-ACTUAL-OUTPUT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-ACTUAL-OUTPUT",
+      "label": "Actual output"
+    },
+    {
+      "nodeId": "met:MFG-PROD-COMPLETION",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-PROD-COMPLETION",
+      "label": "Production completion"
+    },
+    {
+      "nodeId": "met:MFG-ACTIVE-BATCHES",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-ACTIVE-BATCHES",
+      "label": "Active batches"
+    },
+    {
+      "nodeId": "met:MFG-COMPLETE-BATCHES",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-COMPLETE-BATCHES",
+      "label": "Completed batches"
+    },
+    {
+      "nodeId": "met:MFG-DELAYED-BATCHES",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-DELAYED-BATCHES",
+      "label": "Delayed batches"
+    },
+    {
+      "nodeId": "met:MFG-MAT-AVAIL",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-MAT-AVAIL",
+      "label": "Material availability"
+    },
+    {
+      "nodeId": "met:MFG-MAT-REQ",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-MAT-REQ",
+      "label": "Material requirement"
+    },
+    {
+      "nodeId": "met:MFG-MAT-CONSUMED",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-MAT-CONSUMED",
+      "label": "Material consumption"
+    },
+    {
+      "nodeId": "met:MFG-MAT-SHORT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-MAT-SHORT",
+      "label": "Material shortage"
+    },
+    {
+      "nodeId": "met:MFG-YIELD",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-YIELD",
+      "label": "Output yield"
+    },
+    {
+      "nodeId": "met:MFG-SCRAP-RECOVER",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-SCRAP-RECOVER",
+      "label": "Recoverable scrap"
+    },
+    {
+      "nodeId": "met:MFG-BYPRODUCT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-BYPRODUCT",
+      "label": "By-product output"
+    },
+    {
+      "nodeId": "met:MFG-QC-PASS",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-QC-PASS",
+      "label": "QC pass quantity"
+    },
+    {
+      "nodeId": "met:MFG-QC-REJECT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-QC-REJECT",
+      "label": "QC reject quantity"
+    },
+    {
+      "nodeId": "met:MFG-QC-HOLD",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-QC-HOLD",
+      "label": "QC hold quantity"
+    },
+    {
+      "nodeId": "met:MFG-REWORK",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-REWORK",
+      "label": "Rework quantity"
+    },
+    {
+      "nodeId": "met:MFG-PACK-PROGRESS",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-PACK-PROGRESS",
+      "label": "Packaging progress"
+    },
+    {
+      "nodeId": "met:MFG-FG-AVAIL",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-FG-AVAIL",
+      "label": "Finished goods availability"
+    },
+    {
+      "nodeId": "met:MFG-DIRECT-MAT-COST",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-DIRECT-MAT-COST",
+      "label": "Direct material cost"
+    },
+    {
+      "nodeId": "met:MFG-DIRECT-PROD-COST",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-DIRECT-PROD-COST",
+      "label": "Direct production cost"
+    },
+    {
+      "nodeId": "met:MFG-OVERHEAD-ALLOC",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-OVERHEAD-ALLOC",
+      "label": "Manual overhead allocation"
+    },
+    {
+      "nodeId": "met:MFG-BATCH-COST",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-BATCH-COST",
+      "label": "Batch cost"
+    },
+    {
+      "nodeId": "met:MFG-UNIT-COST",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-UNIT-COST",
+      "label": "Product unit cost"
+    },
+    {
+      "nodeId": "met:MFG-COST-COMPLETE",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-COST-COMPLETE",
+      "label": "Cost allocation completeness"
+    },
+    {
+      "nodeId": "met:MFG-GROSS-CONTRIB",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-GROSS-CONTRIB",
+      "label": "Manufacturing gross contribution"
+    },
+    {
+      "nodeId": "met:MFG-JW-COMMIT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-JW-COMMIT",
+      "label": "Job-work commitments"
+    },
+    {
+      "nodeId": "met:MFG-JW-DISPATCH",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-JW-DISPATCH",
+      "label": "Job-work dispatch"
+    },
+    {
+      "nodeId": "met:MFG-JW-RECEIPT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-JW-RECEIPT",
+      "label": "Job-work receipt"
+    },
+    {
+      "nodeId": "met:MFG-JW-DELAY",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-JW-DELAY",
+      "label": "Job-work delays"
+    },
+    {
+      "nodeId": "met:MFG-CUST-OWNED-MAT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-CUST-OWNED-MAT",
+      "label": "Customer-owned material"
+    },
+    {
+      "nodeId": "met:MFG-CO-OWNED-MAT",
+      "nodeType": "metric",
+      "canonicalRef": "MFG-CO-OWNED-MAT",
+      "label": "Company-owned material"
+    },
+    {
+      "nodeId": "met:RTL-DAILY-SALES",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-DAILY-SALES",
+      "label": "Daily sales"
+    },
+    {
+      "nodeId": "met:RTL-TXN-COUNT",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-TXN-COUNT",
+      "label": "Transaction count"
+    },
+    {
+      "nodeId": "met:RTL-ATV",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-ATV",
+      "label": "Average transaction value"
+    },
+    {
+      "nodeId": "met:RTL-SALES-CATEGORY",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-SALES-CATEGORY",
+      "label": "Sales by category"
+    },
+    {
+      "nodeId": "met:RTL-SALES-SUBCAT",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-SALES-SUBCAT",
+      "label": "Sales by subcategory"
+    },
+    {
+      "nodeId": "met:RTL-SALES-PRODUCT",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-SALES-PRODUCT",
+      "label": "Sales by product"
+    },
+    {
+      "nodeId": "met:RTL-SALES-PAYMETHOD",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-SALES-PAYMETHOD",
+      "label": "Sales by payment method"
+    },
+    {
+      "nodeId": "met:RTL-CUSTOMER-DUES",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-CUSTOMER-DUES",
+      "label": "Customer dues"
+    },
+    {
+      "nodeId": "met:RTL-PENDING-HANDOVER",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-PENDING-HANDOVER",
+      "label": "Pending handovers"
+    },
+    {
+      "nodeId": "met:RTL-RESERVED-QTY",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-RESERVED-QTY",
+      "label": "Reserved quantities"
+    },
+    {
+      "nodeId": "met:RTL-CUST-RETURNS",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-CUST-RETURNS",
+      "label": "Customer returns"
+    },
+    {
+      "nodeId": "met:RTL-SUP-RETURNS",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-SUP-RETURNS",
+      "label": "Supplier returns"
+    },
+    {
+      "nodeId": "met:RTL-REPLENISH",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-REPLENISH",
+      "label": "Replenishment needs"
+    },
+    {
+      "nodeId": "met:RTL-STOCK-AVAIL",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-STOCK-AVAIL",
+      "label": "Stock availability"
+    },
+    {
+      "nodeId": "met:RTL-EXPENSES",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-EXPENSES",
+      "label": "Expenses"
+    },
+    {
+      "nodeId": "met:RTL-GROSS-PROFIT",
+      "nodeType": "metric",
+      "canonicalRef": "RTL-GROSS-PROFIT",
+      "label": "Gross profit"
+    },
+    {
+      "nodeId": "met:MKT-BUDGET",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-BUDGET",
+      "label": "Campaign budget"
+    },
+    {
+      "nodeId": "met:MKT-SPEND",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-SPEND",
+      "label": "Recorded campaign spend"
+    },
+    {
+      "nodeId": "met:MKT-BUDGET-UTIL",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-BUDGET-UTIL",
+      "label": "Budget utilization"
+    },
+    {
+      "nodeId": "met:MKT-OBJ-PROGRESS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-OBJ-PROGRESS",
+      "label": "Objective progress"
+    },
+    {
+      "nodeId": "met:MKT-TARGET-PROGRESS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-TARGET-PROGRESS",
+      "label": "Target progress"
+    },
+    {
+      "nodeId": "met:MKT-PLANNED-ACT",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-PLANNED-ACT",
+      "label": "Planned activities"
+    },
+    {
+      "nodeId": "met:MKT-COMPLETE-ACT",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-COMPLETE-ACT",
+      "label": "Completed activities"
+    },
+    {
+      "nodeId": "met:MKT-DELAYED-ACT",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-DELAYED-ACT",
+      "label": "Delayed activities"
+    },
+    {
+      "nodeId": "met:MKT-CREATIVE-SUB",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CREATIVE-SUB",
+      "label": "Creative submissions"
+    },
+    {
+      "nodeId": "met:MKT-CREATIVE-APPROVAL",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CREATIVE-APPROVAL",
+      "label": "Creative approval status"
+    },
+    {
+      "nodeId": "met:MKT-CALENDAR-PROG",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CALENDAR-PROG",
+      "label": "Content calendar progress"
+    },
+    {
+      "nodeId": "met:MKT-IMPRESSIONS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-IMPRESSIONS",
+      "label": "Reported impressions"
+    },
+    {
+      "nodeId": "met:MKT-REACH",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-REACH",
+      "label": "Reported reach"
+    },
+    {
+      "nodeId": "met:MKT-CLICKS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CLICKS",
+      "label": "Reported clicks"
+    },
+    {
+      "nodeId": "met:MKT-LEADS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-LEADS",
+      "label": "Reported leads"
+    },
+    {
+      "nodeId": "met:MKT-CONVERSIONS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CONVERSIONS",
+      "label": "Reported conversions"
+    },
+    {
+      "nodeId": "met:MKT-CPR",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CPR",
+      "label": "Cost per result"
+    },
+    {
+      "nodeId": "met:MKT-CPL",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CPL",
+      "label": "Cost per lead"
+    },
+    {
+      "nodeId": "met:MKT-CPCONV",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CPCONV",
+      "label": "Cost per conversion"
+    },
+    {
+      "nodeId": "met:MKT-ATTR-REV",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-ATTR-REV",
+      "label": "Reported attributed revenue"
+    },
+    {
+      "nodeId": "met:MKT-ROAS",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-ROAS",
+      "label": "ROAS"
+    },
+    {
+      "nodeId": "met:MKT-CONTRIB",
+      "nodeType": "metric",
+      "canonicalRef": "MKT-CONTRIB",
+      "label": "Campaign contribution"
+    },
+    {
+      "nodeId": "met:CM-TRANSFER-COMMIT",
+      "nodeType": "metric",
+      "canonicalRef": "CM-TRANSFER-COMMIT",
+      "label": "Connected transfer commitments"
+    },
+    {
+      "nodeId": "met:CM-TRANSFER-PROG",
+      "nodeType": "metric",
+      "canonicalRef": "CM-TRANSFER-PROG",
+      "label": "Transfer progress"
+    },
+    {
+      "nodeId": "met:CM-SHARED-PRODUCTS",
+      "nodeType": "metric",
+      "canonicalRef": "CM-SHARED-PRODUCTS",
+      "label": "Shared products"
+    },
+    {
+      "nodeId": "met:CM-SHARED-PARTIES",
+      "nodeType": "metric",
+      "canonicalRef": "CM-SHARED-PARTIES",
+      "label": "Shared parties"
+    },
+    {
+      "nodeId": "met:CM-SUPPLY-MFG-RTL",
+      "nodeType": "metric",
+      "canonicalRef": "CM-SUPPLY-MFG-RTL",
+      "label": "Manufacturing-to-Retail supply"
+    },
+    {
+      "nodeId": "met:CM-SUPPLY-MFG-TD",
+      "nodeType": "metric",
+      "canonicalRef": "CM-SUPPLY-MFG-TD",
+      "label": "Manufacturing-to-Distribution supply"
+    },
+    {
+      "nodeId": "met:CM-ATTR-LINK",
+      "nodeType": "metric",
+      "canonicalRef": "CM-ATTR-LINK",
+      "label": "Eligible campaign attribution links"
+    },
+    {
+      "nodeId": "met:CM-COMPANY-SUMMARY",
+      "nodeType": "metric",
+      "canonicalRef": "CM-COMPANY-SUMMARY",
+      "label": "Company-wide summary"
+    },
+    {
+      "nodeId": "met:SHARED-ATTN-OPEN",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-ATTN-OPEN",
+      "label": "Open attention signals"
+    },
+    {
+      "nodeId": "met:SHARED-APPROVAL-PENDING",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-APPROVAL-PENDING",
+      "label": "Pending approvals"
+    },
+    {
+      "nodeId": "met:SHARED-FX-MISSING",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-FX-MISSING",
+      "label": "Missing FX snapshot cases"
+    },
+    {
+      "nodeId": "met:SHARED-FX-UNSUPPORTED",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-FX-UNSUPPORTED",
+      "label": "Unsupported FX settlement"
+    },
+    {
+      "nodeId": "met:SHARED-ACTIVITY-RECENT",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-ACTIVITY-RECENT",
+      "label": "Recent activity items"
+    },
+    {
+      "nodeId": "met:SHARED-TARGET-REMAIN",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-TARGET-REMAIN",
+      "label": "Remaining target"
+    },
+    {
+      "nodeId": "met:SHARED-PERIOD-COMPARE",
+      "nodeType": "metric",
+      "canonicalRef": "SHARED-PERIOD-COMPARE",
+      "label": "Period comparison delta"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-FINANCE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-FINANCE",
+      "label": "W-REQ-TD-PULSE-FINANCE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-ATTN",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-ATTN",
+      "label": "W-REQ-TD-PULSE-ATTN"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-PAY",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-PAY",
+      "label": "W-REQ-TD-PULSE-PAY"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-TARGET",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-TARGET",
+      "label": "W-REQ-TD-PULSE-TARGET"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-DIST",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-DIST",
+      "label": "W-REQ-TD-PULSE-DIST"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-ACT",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-ACT",
+      "label": "W-REQ-TD-PULSE-ACT"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-PULSE-GST",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-PULSE-GST",
+      "label": "W-REQ-TD-PULSE-GST"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-ORDERS",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-ORDERS",
+      "label": "W-REQ-TD-MOM-ORDERS"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-STOCK",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-STOCK",
+      "label": "W-REQ-TD-MOM-STOCK"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE",
+      "label": "W-REQ-TD-LIFE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM",
+      "label": "W-REQ-TD-MEM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-QA-HUB",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-QA-HUB",
+      "label": "W-REQ-TD-QA-HUB"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-CM-HUB",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-CM-HUB",
+      "label": "W-REQ-TD-CM-HUB"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-WIM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-WIM",
+      "label": "W-REQ-MFG-PULSE-WIM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MOM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MOM",
+      "label": "W-REQ-MFG-MOM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-LIFE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-LIFE",
+      "label": "W-REQ-MFG-LIFE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MEM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MEM",
+      "label": "W-REQ-MFG-MEM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-RTL-PULSE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-RTL-PULSE",
+      "label": "W-REQ-RTL-PULSE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-RTL-MEM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-RTL-MEM",
+      "label": "W-REQ-RTL-MEM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-RTL-MOM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-RTL-MOM",
+      "label": "W-REQ-RTL-MOM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-RTL-LIFE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-RTL-LIFE",
+      "label": "W-REQ-RTL-LIFE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-PULSE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-PULSE",
+      "label": "W-REQ-MKT-PULSE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-MOM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-MOM",
+      "label": "W-REQ-MKT-MOM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-LIFE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-LIFE",
+      "label": "W-REQ-MKT-LIFE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-MEM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-MEM",
+      "label": "W-REQ-MKT-MEM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-STATE-LOADING",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-STATE-LOADING",
+      "label": "W-REQ-SHARED-STATE-LOADING"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-STATE-EMPTY",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-STATE-EMPTY",
+      "label": "W-REQ-SHARED-STATE-EMPTY"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-STATE-ERROR",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-STATE-ERROR",
+      "label": "W-REQ-SHARED-STATE-ERROR"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-STATE-RESTRICTED",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-STATE-RESTRICTED",
+      "label": "W-REQ-SHARED-STATE-RESTRICTED"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-STATE-OFFLINE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-STATE-OFFLINE",
+      "label": "W-REQ-SHARED-STATE-OFFLINE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-STATE-APPROVAL-PENDING",
+      "label": "W-REQ-SHARED-STATE-APPROVAL-PENDING"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-AN-M01",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-AN-M01",
+      "label": "W-REQ-TD-MOM-AN-M01"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-AN-M04",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-AN-M04",
+      "label": "W-REQ-TD-MOM-AN-M04"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-AN-M02",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-AN-M02",
+      "label": "W-REQ-TD-MOM-AN-M02"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-AN-M03",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-AN-M03",
+      "label": "W-REQ-TD-MOM-AN-M03"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-DEALER",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-DEALER",
+      "label": "W-REQ-TD-MOM-DEALER"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MOM-WH",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MOM-WH",
+      "label": "W-REQ-TD-MOM-WH"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE-1",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE-1",
+      "label": "W-REQ-TD-LIFE-1"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE-2",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE-2",
+      "label": "W-REQ-TD-LIFE-2"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE-3",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE-3",
+      "label": "W-REQ-TD-LIFE-3"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE-4",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE-4",
+      "label": "W-REQ-TD-LIFE-4"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE-5",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE-5",
+      "label": "W-REQ-TD-LIFE-5"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-LIFE-6",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-LIFE-6",
+      "label": "W-REQ-TD-LIFE-6"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-1",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-1",
+      "label": "W-REQ-TD-MEM-1"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-2",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-2",
+      "label": "W-REQ-TD-MEM-2"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-3",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-3",
+      "label": "W-REQ-TD-MEM-3"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-4",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-4",
+      "label": "W-REQ-TD-MEM-4"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-5",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-5",
+      "label": "W-REQ-TD-MEM-5"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-6",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-6",
+      "label": "W-REQ-TD-MEM-6"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-7",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-7",
+      "label": "W-REQ-TD-MEM-7"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-8",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-8",
+      "label": "W-REQ-TD-MEM-8"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-9",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-9",
+      "label": "W-REQ-TD-MEM-9"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-10",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-10",
+      "label": "W-REQ-TD-MEM-10"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-11",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-11",
+      "label": "W-REQ-TD-MEM-11"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-MEM-12",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-MEM-12",
+      "label": "W-REQ-TD-MEM-12"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-CM-HIST",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-CM-HIST",
+      "label": "W-REQ-TD-CM-HIST"
+    },
+    {
+      "nodeId": "wdg:W-REQ-TD-CM-STOCK",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-TD-CM-STOCK",
+      "label": "W-REQ-TD-CM-STOCK"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-ATTN",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-ATTN",
+      "label": "W-REQ-MFG-PULSE-ATTN"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-QUAL",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-QUAL",
+      "label": "W-REQ-MFG-PULSE-QUAL"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-ORD",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-ORD",
+      "label": "W-REQ-MFG-PULSE-ORD"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-MAT",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-MAT",
+      "label": "W-REQ-MFG-PULSE-MAT"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-SALES",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-SALES",
+      "label": "W-REQ-MFG-PULSE-SALES"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-COST",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-COST",
+      "label": "W-REQ-MFG-PULSE-COST"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-COLLECT",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-COLLECT",
+      "label": "W-REQ-MFG-PULSE-COLLECT"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-PAY",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-PAY",
+      "label": "W-REQ-MFG-PULSE-PAY"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-STOCK",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-STOCK",
+      "label": "W-REQ-MFG-PULSE-STOCK"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-RHYTHM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-RHYTHM",
+      "label": "W-REQ-MFG-PULSE-RHYTHM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-ACT",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-ACT",
+      "label": "W-REQ-MFG-PULSE-ACT"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-PULSE-GST",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-PULSE-GST",
+      "label": "W-REQ-MFG-PULSE-GST"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MOM-PLANS",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MOM-PLANS",
+      "label": "W-REQ-MFG-MOM-PLANS"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MOM-CO",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MOM-CO",
+      "label": "W-REQ-MFG-MOM-CO"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MOM-PO",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MOM-PO",
+      "label": "W-REQ-MFG-MOM-PO"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MOM-PEOPLE",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MOM-PEOPLE",
+      "label": "W-REQ-MFG-MOM-PEOPLE"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MFG-MOM-MONEY",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MFG-MOM-MONEY",
+      "label": "W-REQ-MFG-MOM-MONEY"
+    },
+    {
+      "nodeId": "wdg:W-REQ-RTL-CM",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-RTL-CM",
+      "label": "W-REQ-RTL-CM"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-P01",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-P01",
+      "label": "W-REQ-MKT-AN-P01"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-P02",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-P02",
+      "label": "W-REQ-MKT-AN-P02"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-P03",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-P03",
+      "label": "W-REQ-MKT-AN-P03"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-P04",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-P04",
+      "label": "W-REQ-MKT-AN-P04"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-P05",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-P05",
+      "label": "W-REQ-MKT-AN-P05"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-M01",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-M01",
+      "label": "W-REQ-MKT-AN-M01"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-M02",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-M02",
+      "label": "W-REQ-MKT-AN-M02"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-M03",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-M03",
+      "label": "W-REQ-MKT-AN-M03"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-M04",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-M04",
+      "label": "W-REQ-MKT-AN-M04"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-L01",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-L01",
+      "label": "W-REQ-MKT-AN-L01"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-L02",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-L02",
+      "label": "W-REQ-MKT-AN-L02"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-L03",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-L03",
+      "label": "W-REQ-MKT-AN-L03"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-L04",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-L04",
+      "label": "W-REQ-MKT-AN-L04"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-ME01",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-ME01",
+      "label": "W-REQ-MKT-AN-ME01"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-ME02",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-ME02",
+      "label": "W-REQ-MKT-AN-ME02"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-ME03",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-ME03",
+      "label": "W-REQ-MKT-AN-ME03"
+    },
+    {
+      "nodeId": "wdg:W-REQ-MKT-AN-ME04",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-MKT-AN-ME04",
+      "label": "W-REQ-MKT-AN-ME04"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-SETTINGS",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-SETTINGS",
+      "label": "W-REQ-SHARED-SETTINGS"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-DRAFTS",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-DRAFTS",
+      "label": "W-REQ-SHARED-DRAFTS"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-EXPORT",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-EXPORT",
+      "label": "W-REQ-SHARED-EXPORT"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-APPROVAL-SHEET",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-APPROVAL-SHEET",
+      "label": "W-REQ-SHARED-APPROVAL-SHEET"
+    },
+    {
+      "nodeId": "wdg:W-REQ-SHARED-SOURCE-DRILL",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-SHARED-SOURCE-DRILL",
+      "label": "W-REQ-SHARED-SOURCE-DRILL"
+    },
+    {
+      "nodeId": "wdg:W-REQ-P11A-D04-PENDING",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-P11A-D04-PENDING",
+      "label": "W-REQ-P11A-D04-PENDING"
+    },
+    {
+      "nodeId": "wdg:W-REQ-P11A-D15-METRICS",
+      "nodeType": "widget",
+      "canonicalRef": "W-REQ-P11A-D15-METRICS",
+      "label": "W-REQ-P11A-D15-METRICS"
+    }
+  ]
+}

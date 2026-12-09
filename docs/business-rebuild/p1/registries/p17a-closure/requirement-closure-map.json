@@ -1,0 +1,684 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "originalRequirementDenom": 230,
+  "addedRequirements": 24,
+  "totalRequirementsExpanded": 254,
+  "closureSummary": {
+    "reconciledFromDiagnostic": 25,
+    "coveredOriginalRequirements": 228,
+    "coveredAddedRequirements": 24,
+    "coveredAfterClosure": 252,
+    "partiallyCovered": 1,
+    "contractGapsRemaining": 0,
+    "notApplicable": 1
+  },
+  "closures": [
+    {
+      "requirementId": "REQ-SRC-TD-QA",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link REQ-SRC-TD-QA to existing QA_* capabilities and TD Quick Add surfaces/commands; no new product behavior",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-TD-WIDGETS",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Attach D-15 / METRICS_INDEPENDENT_FULFIL and WIDGET_* capabilities to this requirement",
+      "decisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-TD-ACCEPT",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Map TD5-* source acceptance IDs into acceptance-alias-map or requirement acceptanceContractIds; do not invent new scenarios if already covered",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-ACCEPT",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Alias MFG81 suite into unified acceptance where scenarios exist",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-ACCEPT",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Alias RTL23 suite; bind D-03/D-04",
+      "decisionIds": [
+        "D-03",
+        "D-04"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-QA",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link to existing MKT_* capabilities and campaign commands",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-WIDGETS",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link marketing widgets/metrics; verify AN-* naming vs registry IDs",
+      "decisionIds": [
+        "D-15"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-ACCEPT",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Alias marketing AT/ATT suites into unified acceptance",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-TD-QA-HUB",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Ensure hub surface exists in surface-registry and links child QA surfaces; UI-only if no backend command",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-LOADING",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Add shared UI-state surface contracts; no new backend commands",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-EMPTY",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "PARTIALLY_COVERED",
+      "closureRationale": "Import approved empty-states HTML when available; until then keep SOURCE_GAP; backend verification not blocked",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-ERROR",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Bind client error-state UX to existing error-code registry; UI contract only",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-RESTRICTED",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link requirement to SEC-P16-01 and restricted UI state surfaces",
+      "decisionIds": [
+        "SEC-P16-01"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-OFFLINE",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Closed by DEC-P17A-OFFLINE-V1 Option C \u2014 full durable offline command queue for eligible commands; financial/inventory/approval/security invariants remain binding; local queue never equals server-committed.",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link to approval UI surfaces and independent-approval policy",
+      "decisionIds": [
+        "SEC-P16-05",
+        "D-12"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-SETTINGS",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Enumerate Settings sub-surfaces and bind to existing governance commands/queries",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-DRAFTS",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Engineering: define draft store lifecycle + recovery query; product only if UX differs by industry",
+      "decisionIds": []
+    },
+    {
+      "requirementId": "REQ-SHARED-EXPORT",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link EXPORT_REPORT to permission + audit events; preserve EG-EXPORT pending product approval",
+      "decisionIds": [
+        "SEC-P16-02",
+        "SEC-P16A-EG-EXPORT fail-closed"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-APPROVAL-SHEET",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Bind approval sheet surfaces to ApproveCommand/RejectApproval; UI-only chrome separate from commands",
+      "decisionIds": [
+        "SEC-P16-05",
+        "D-12"
+      ]
+    },
+    {
+      "requirementId": "REQ-SHARED-SOURCE-DRILL",
+      "priorStatus": "CONTRACT_GAP",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link requirement to drilldown registry + permission map; no new product behavior",
+      "decisionIds": [
+        "SEC-P16-02",
+        "D-15"
+      ]
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-UNIFY",
+      "priorStatus": "PARTIALLY_COVERED",
+      "closureStatus": "COVERED",
+      "closureRationale": "Mark COVERED by linking MANUFACTURING pack capabilities; do not reintroduce split Moment types"
+    },
+    {
+      "requirementId": "REQ-SRC-MFG-POST",
+      "priorStatus": "PARTIALLY_COVERED",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link to permission + posting templates"
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-INVAR",
+      "priorStatus": "PARTIALLY_COVERED",
+      "closureStatus": "COVERED",
+      "closureRationale": "Attach D-03/D-04 and retail invariant caps; keep REQ-SRC-RTL-NOORD as NOT_APPLICABLE forbidden twin"
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-TYPES",
+      "priorStatus": "PARTIALLY_COVERED",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link D-06 + campaign Moment types; preserve Own Campaign billing prohibitions"
+    },
+    {
+      "requirementId": "REQ-SRC-MKT-PERMS",
+      "priorStatus": "PARTIALLY_COVERED",
+      "closureStatus": "COVERED",
+      "closureRationale": "Link marketing privilege matrix requirement to role/permission maps"
+    },
+    {
+      "requirementId": "REQ-SRC-RTL-NOORD",
+      "priorStatus": "NOT_APPLICABLE",
+      "closureStatus": "NOT_APPLICABLE",
+      "closureRationale": "Retail order prohibition binding; acceptance via D-03 aliases",
+      "acceptancePreserved": true
+    },
+    {
+      "requirementId": "REQ-OFF-QUEUE",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-SYNC",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-CONFLICT",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-DEPS",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-FIN",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-INV",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-APPR",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-SEC",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-UX",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-METRICS",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-DRAFT",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-MULTIDEVICE",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-REAUTH",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-RETAIL",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-OFF-MFG",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-CONSENT",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-CONSENT"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-DURATION",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-DURATION"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-FIN",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-FINCLASS"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-READONLY",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-WRITE"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-EXPORT",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-EXPORT"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-NOTIFY",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-NOTIFY"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-REVIEW",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-REVIEW"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-RETENTION",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-RETENTION"
+      ]
+    },
+    {
+      "requirementId": "REQ-EG-OFFLINE-BLOCK",
+      "priorStatus": "NEW",
+      "closureStatus": "COVERED",
+      "closureRationale": "Introduced by P1.7A closure",
+      "decisionIds": [
+        "SEC-P16A-EG-WRITE"
+      ]
+    }
+  ],
+  "newRequirements": [
+    {
+      "requirementId": "REQ-OFF-QUEUE",
+      "title": "Durable offline command queue across Android, iOS, Web",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-SYNC",
+      "title": "Synchronization engine with dependency ordering and safe retry",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-CONFLICT",
+      "title": "Canonical offline conflict resolution without last-write-wins",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-DEPS",
+      "title": "Temporary identifiers and dependency graph integrity",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-FIN",
+      "title": "Offline financial integrity and provisional previews",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-INV",
+      "title": "Offline inventory integrity including stock version checks",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-APPR",
+      "title": "Offline approval preparation without offline approval authority",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-SEC",
+      "title": "Encrypted local storage, TTL, tamper and replay resistance",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-UX",
+      "title": "Shared synchronization UX across five Moment types",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-METRICS",
+      "title": "Provisional metrics distinguishable from committed totals",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-DRAFT",
+      "title": "Draft vs queued command lifecycle separation",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-MULTIDEVICE",
+      "title": "Multi-device conflict detection and recovery",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-REAUTH",
+      "title": "Reauthorization of pending commands on reconnect",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-RETAIL",
+      "title": "Retail FastSell and handover offline without new orders",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-OFF-MFG",
+      "title": "Manufacturing offline with ownership and QC controls",
+      "status": "COVERED",
+      "kind": "offline",
+      "decisionIds": [
+        "DEC-P17A-OFFLINE-V1"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-CONSENT",
+      "title": "Emergency consent and independent platform authorization",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-CONSENT"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-DURATION",
+      "title": "120-minute grant maximum without auto-renew",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-DURATION"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-FIN",
+      "title": "Operational balance scope without profit/margin",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-FINCLASS"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-READONLY",
+      "title": "Read-only emergency operations",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-WRITE"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-EXPORT",
+      "title": "Explicit redacted export authorization",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-EXPORT"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-NOTIFY",
+      "title": "Owner notification at activation and termination",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-NOTIFY"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-REVIEW",
+      "title": "Independent post-incident review within 24h",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-REVIEW"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-RETENTION",
+      "title": "24-month audit retention with legal review gate",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-RETENTION"
+      ],
+      "closurePhase": "P1.7A"
+    },
+    {
+      "requirementId": "REQ-EG-OFFLINE-BLOCK",
+      "title": "Emergency sessions cannot operate offline",
+      "status": "COVERED",
+      "kind": "emergency_governance",
+      "decisionIds": [
+        "SEC-P16A-EG-WRITE"
+      ],
+      "closurePhase": "P1.7A"
+    }
+  ]
+}

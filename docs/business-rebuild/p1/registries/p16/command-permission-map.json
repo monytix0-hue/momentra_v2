@@ -1,0 +1,2777 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "commandId": "CreateCompany",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "SETUP_GUIDED"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-10",
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "kind": "canonical",
+      "owningModule": "approvals",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "APPROVAL_CONFIG_THRESHOLDS"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RevokeAccess",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "kind": "draft",
+      "owningModule": "guided_setup",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "SETUP_GUIDED"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "kind": "draft",
+      "owningModule": "guided_setup",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "SETUP_GUIDED"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "kind": "canonical",
+      "owningModule": "guided_setup",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "SETUP_CAPABILITY_MULTISELECT",
+        "SETUP_CAMPAIGN_MODE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ActivateMoment",
+      "kind": "canonical",
+      "owningModule": "guided_setup",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "SETUP_GUIDED"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "kind": "canonical",
+      "owningModule": "guided_setup",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12",
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CloseMoment",
+      "kind": "canonical",
+      "owningModule": "moment_lifecycle",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "kind": "canonical",
+      "owningModule": "moment_lifecycle",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ReopenMoment",
+      "kind": "canonical",
+      "owningModule": "moment_lifecycle",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateProduct",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PRODUCT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "UpdateProduct",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PRODUCT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateMaterial",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_MATERIAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateCategory",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PRODUCT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PRODUCT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "kind": "canonical",
+      "owningModule": "units_conversions",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateCustomer",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PARTY_CUSTOMER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateBuyer",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PARTY_CUSTOMER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateSupplier",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PARTY_SUPPLIER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_PRINCIPAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_JOB_WORKER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateLocation",
+      "kind": "canonical",
+      "owningModule": "locations",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_LOCATION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateChannel",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_CHANNEL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateMachine",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_MACHINE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_BOM"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MASTER-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MASTER_BOM"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordSale",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-SALE-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUICK_SALE",
+        "QA_ITEMIZED_SALE",
+        "TAX_AMOUNT_ONLY_STATES"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-01",
+        "D-10",
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordPurchase",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-PURCHASE-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUICK_PURCHASE",
+        "QA_ITEMIZED_PURCHASE",
+        "TAX_AMOUNT_ONLY_STATES"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-01",
+        "D-10",
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordExpense",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-EXPENSE-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_EXPENSE",
+        "MKT_SPEND"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CollectMoney",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "QA_COLLECT",
+        "MKT_CLIENT_COLLECTION"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "PaySomeone",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "QA_PAY",
+        "MKT_PAYMENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "QA_COLLECT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "SETUP_OPENING_BALANCES"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "SETUP_OPENING_BALANCES"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordCredit",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "QA_RETURN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordRefund",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "QA_RETURN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "kind": "correction",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-CORRECT"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "kind": "canonical",
+      "owningModule": "taxation",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [
+        "TAX_INDIA_FIRST_ENGINE",
+        "SETUP_GST"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "kind": "canonical",
+      "owningModule": "taxation",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "TAX_AMOUNT_ONLY_STATES"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-01",
+        "D-25"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "FX_MANUAL_SNAPSHOT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-10"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "MKT_CLIENT_INVOICE"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": "Own Campaign forbids client invoice/collection permissions"
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "MKT_CLIENT_COLLECTION"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": "Own Campaign forbids client invoice/collection permissions"
+    },
+    {
+      "commandId": "CreateQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUOTATION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "IssueQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUOTATION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUOTATION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "AcceptQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUOTATION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_QUOTATION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-17"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_CUSTOMER_ORDER"
+      ],
+      "forbiddenMomentTypes": [
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "notes": "Retail forbids new order commands (D-17)"
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_SUPPLIER_ORDER"
+      ],
+      "forbiddenMomentTypes": [
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "AmendCommitment",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_CUSTOMER_ORDER",
+        "QA_SUPPLIER_ORDER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CancelCommitment",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-ORD-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-PURCHASE-WRITE",
+        "PERM-COMM-SALE-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-15"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RejectRetailOrderCreation",
+      "kind": "ui_only",
+      "owningModule": "orders_fulfilment",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Deny",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-03"
+      ],
+      "notes": "UI-only rejection surface"
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "SETUP_OPENING_BALANCES",
+        "QA_STOCK_ADJUST"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-02",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "QA_RECEIVE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09",
+        "D-15"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "DispatchGoods",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "QA_DISPATCH"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09",
+        "D-15"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CompleteHandover",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "RTL_DEFERRED_HANDOVER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReserveStock",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "INV_NEGATIVE_HARD_BLOCK"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09",
+        "D-04"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-04",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "AdjustStock",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "QA_STOCK_ADJUST",
+        "INV_NEGATIVE_HARD_BLOCK"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "CM_TRANSFER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "kind": "approval",
+      "owningModule": "connected_moments_transfers",
+      "requiredPermissionIds": [
+        "PERM-APPR-ACT",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "CM_TRANSFER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "CM_TRANSFER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "CM_TRANSFER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "CM_TRANSFER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-08",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReturnGoods",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "QA_RETURN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "kind": "correction",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-CORRECT"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "CM_SHARE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-08"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "INV_OWNERSHIP_TAGS"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-02",
+        "D-06"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "kind": "orchestration",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-SALE-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_FAST_SELL",
+        "RTL_DEFERRED_HANDOVER"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-04",
+        "D-01",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-SALE-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_FAST_SELL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "kind": "draft",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-COMM-SALE-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_FAST_SELL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE"
+      ],
+      "requiredCapabilities": [
+        "RTL_SOURCE_RECOVERY"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-03",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_PRODUCTION_PLAN",
+        "MFG_PLAN_OVERCOMMIT_WARN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-24"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "kind": "approval",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-APPR-ACT",
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_PRODUCTION_PLAN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-24",
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "StartProduction",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_START_PRODUCTION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09",
+        "D-24"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "kind": "draft",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_START_PRODUCTION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_START_PRODUCTION",
+        "INV_NEGATIVE_HARD_BLOCK"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_START_PRODUCTION"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-QC"
+      ],
+      "requiredCapabilities": [
+        "MFG_QC"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-INV-MOVE",
+        "PERM-MFG-QC"
+      ],
+      "requiredCapabilities": [
+        "MFG_QC"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "PackProducts",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_PACK"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordRework",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_REWORK"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_JOB_WORK",
+        "MFG_OWNERSHIP_MATRIX"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_JOB_CUSTODY"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-06",
+        "D-09",
+        "D-02"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-WRITE"
+      ],
+      "requiredCapabilities": [
+        "MFG_JOB_WORK"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "MFG_JOB_BILL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "MFG_COST_ALLOC",
+        "MFG_MANUAL_OVERHEAD"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-05"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "kind": "correction",
+      "owningModule": "manufacturing_production",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MFG-CORRECT"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-06"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-CAMPAIGN"
+      ],
+      "requiredCapabilities": [
+        "SETUP_CAMPAIGN_MODE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "MKT_ACTIVITY"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "MKT_PROGRESS"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_UPDATE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "kind": "canonical",
+      "owningModule": "media_attachments",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-CREATIVE"
+      ],
+      "requiredCapabilities": [
+        "MKT_CREATIVE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-CREATIVE"
+      ],
+      "requiredCapabilities": [
+        "MKT_CREATIVE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "kind": "approval",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-CREATIVE"
+      ],
+      "requiredCapabilities": [
+        "MKT_CREATIVE",
+        "QA_APPROVAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "kind": "approval",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-APPR-ACT",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_APPROVAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "MKT_CONTENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "MKT_CONTENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "MKT_SPEND"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-BOOKING"
+      ],
+      "requiredCapabilities": [
+        "MKT_BOOKING"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-FIN-POST"
+      ],
+      "requiredCapabilities": [
+        "MKT_CLIENT_FUNDING"
+      ],
+      "forbiddenMomentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-RESULTS"
+      ],
+      "requiredCapabilities": [
+        "MKT_RESULT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "kind": "correction",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MKT-RESULTS"
+      ],
+      "requiredCapabilities": [
+        "MKT_RESULT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "kind": "canonical",
+      "owningModule": "plans_targets",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-PLAN-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_PLAN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "CloseCampaign",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-GOV-OWNER"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ReviseTarget",
+      "kind": "canonical",
+      "owningModule": "plans_targets",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-PLAN-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_PLAN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ReviseBudget",
+      "kind": "canonical",
+      "owningModule": "plans_targets",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-PLAN-WRITE"
+      ],
+      "requiredCapabilities": [
+        "QA_PLAN"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "requiredPermissionIds": [
+        "PERM-APPR-SUBMIT",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_APPROVAL",
+        "APPROVAL_CONFIG_THRESHOLDS"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "ApproveRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "requiredPermissionIds": [
+        "PERM-APPR-ACT",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_APPROVAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12",
+        "D-09"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "RejectRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "requiredPermissionIds": [
+        "PERM-APPR-ACT",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_APPROVAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "requiredPermissionIds": [
+        "PERM-APPR-SUBMIT",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_APPROVAL"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "ApprovalRequired",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [
+        "D-12"
+      ],
+      "notes": null
+    },
+    {
+      "commandId": "PostUpdate",
+      "kind": "canonical",
+      "owningModule": "activity_evidence",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_UPDATE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ReportIssue",
+      "kind": "canonical",
+      "owningModule": "activity_evidence",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_UPDATE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ResolveIssue",
+      "kind": "canonical",
+      "owningModule": "activity_evidence",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [
+        "QA_UPDATE"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "AttachEvidence",
+      "kind": "canonical",
+      "owningModule": "media_attachments",
+      "requiredPermissionIds": [
+        "PERM-ACT-WRITE",
+        "PERM-AUTH-SESSION"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "SaveDraft",
+      "kind": "draft",
+      "owningModule": "drafts",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-DRAFT-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "ResumeDraft",
+      "kind": "draft",
+      "owningModule": "drafts",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-DRAFT-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "DiscardDraft",
+      "kind": "draft",
+      "owningModule": "drafts",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-DRAFT-WRITE"
+      ],
+      "requiredCapabilities": [],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "GenerateStory",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MEM-WRITE"
+      ],
+      "requiredCapabilities": [
+        "STORY_MOMENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MEM-WRITE"
+      ],
+      "requiredCapabilities": [
+        "STORY_MOMENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MEM-WRITE"
+      ],
+      "requiredCapabilities": [
+        "STORY_MOMENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MEM-WRITE"
+      ],
+      "requiredCapabilities": [
+        "EXPORT_REPORT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "requiredPermissionIds": [
+        "PERM-AUTH-SESSION",
+        "PERM-MEM-WRITE"
+      ],
+      "requiredCapabilities": [
+        "STORY_MOMENT"
+      ],
+      "forbiddenMomentTypes": [],
+      "decision": "Allow",
+      "authorizeTypedCommand": true,
+      "entryPoint": "POST /v1/biz/commands",
+      "compatAlias": "POST /api/v1/biz/commands",
+      "fieldVisibility": "server_derived",
+      "productDecisionIds": [],
+      "notes": null
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# P1.3 Logical ERD
+
+```mermaid
+erDiagram
+  COMPANY ||--o{ BUSINESS_MOMENT : owns
+  COMPANY ||--o{ COMPANY_MEMBERSHIP : has
+  BUSINESS_MOMENT ||--o{ MOMENT_CAPABILITY : configures
+  COMPANY ||--o{ PRODUCT : catalogues
+  COMPANY ||--o{ PARTY : parties
+  BUSINESS_MOMENT ||--o{ COMMERCIAL_DOCUMENT : posts
+  COMMERCIAL_DOCUMENT ||--o{ COMMERCIAL_DOCUMENT_LINE : lines
+  COMMERCIAL_DOCUMENT ||--o| TAX_SNAPSHOT : snapshots
+  COMMERCIAL_DOCUMENT ||--o| FX_SNAPSHOT : fx
+  COMMERCIAL_DOCUMENT ||--o| JOURNAL_ENTRY : journals
+  JOURNAL_ENTRY ||--|{ JOURNAL_LINE : balances
+  COMMERCIAL_DOCUMENT ||--o| OBLIGATION : raises
+  SETTLEMENT ||--o{ SETTLEMENT_ALLOCATION : allocates
+  OBLIGATION ||--o{ SETTLEMENT_ALLOCATION : receives
+  BUSINESS_MOMENT ||--o{ INVENTORY_MOVEMENT : moves
+  PRODUCT ||--o{ INVENTORY_BALANCE : balances
+  LOCATION ||--o{ INVENTORY_BALANCE : at
+  STOCK_RESERVATION ||--o| PENDING_HANDOVER : defers
+  COST_LAYER ||--o{ COST_CONSUMPTION : consumes
+  QUOTATION ||--o{ QUOTATION_VERSION : versions
+  COMMERCIAL_ORDER ||--o{ ORDER_LINE : lines
+  TRANSFER ||--o{ TRANSFER_LINE : lines
+  PRODUCTION_RUN ||--o{ PRODUCTION_CONSUMPTION : consumes
+  PRODUCTION_RUN ||--o{ PRODUCTION_OUTPUT : outputs
+  JOB_WORK_ORDER ||--o{ JOB_WORK_LINE : lines
+  CAMPAIGN ||--o{ CAMPAIGN_RESULT_OBSERVATION : observes
+  APPROVAL_REQUEST ||--|| DRAFT : may_bind
+```
+
+Proposed physical schema: `biz`.
+Legacy `business.*` preserved outside this diagram.

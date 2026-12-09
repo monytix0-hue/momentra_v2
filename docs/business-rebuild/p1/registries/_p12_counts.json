@@ -1,0 +1,23 @@
+{
+  "canonicalCommands": 110,
+  "orchestrationCommands": 1,
+  "draftOperations": 7,
+  "approvalOperations": 8,
+  "correctionOperations": 4,
+  "uiOnlyCommands": 1,
+  "totalCommands": 131,
+  "readOnlySurfaces": 99,
+  "uiOnlyForbiddenSurfaces": 3,
+  "writeMappedSurfaces": 95,
+  "writeUnmappedOrNestedSurfaces": 0,
+  "validationRules": 37,
+  "stateMachines": 24,
+  "stateTransitions": 72,
+  "errorCodes": 21,
+  "warningCodes": 5,
+  "acceptanceTests": 160,
+  "mappedRequirementsApprox": 95,
+  "unmappedWriteSurfaces": 0,
+  "integrityErrorCount": 0,
+  "systemInvariantSurfaces": 1
+}

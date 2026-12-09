@@ -1,0 +1,166 @@
+{
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "branch": "business-v4-clean",
+  "cumulativeApprovedFinalDecisions": 12,
+  "currentVerifiedHead": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "designOnly": true,
+  "designSnapshotNote": "uncommitted-working-tree",
+  "freezeNamespace": "registries/p18-freeze",
+  "generatedAt": "2026-12-09T15:30:00Z",
+  "interpretation": "Implementation agents must treat registries/p17af/approved-final-decisions.json as the active twelve-decision closure set; earlier phase registers are evidentiary and must not re-open locked product choices.",
+  "phase": "P1.8",
+  "priorPhase": "P1.7AF",
+  "remainingArchitectureBlockingProductDecisions": 0,
+  "runtimeTestsExecuted": 0,
+  "schemaVersion": "1.0.0-draft",
+  "sources": {
+    "closureP17A": {
+      "decisionCount": 9,
+      "path": "registries/p17a-closure/approved-decisions.json",
+      "phase": "P1.7A"
+    },
+    "engineeringP13A": {
+      "decisionCount": 10,
+      "note": "Approved dispositions consolidated in P1.5A",
+      "path": "registries/p13/engineering-decisions.json",
+      "phase": "P1.3A"
+    },
+    "engineeringP15A": {
+      "decisionCount": 8,
+      "path": "registries/p15a/approved-engineering-decisions.json",
+      "phase": "P1.5A"
+    },
+    "finalP17AF": {
+      "decisionCount": 12,
+      "decisions": [
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedOption": "C",
+          "doesNotSupersede": [
+            "finance invariants",
+            "inventory invariants",
+            "approval separation",
+            "security/tenant isolation",
+            "emergency fail-closed activation"
+          ],
+          "id": "DEC-P17A-OFFLINE-V1",
+          "requirementIds": [
+            "REQ-SHARED-STATE-OFFLINE"
+          ],
+          "status": "APPROVED_LOCKED",
+          "supersedes": [
+            "interim draft-only offline posture",
+            "cached-read-only-only offline interim policies"
+          ],
+          "title": "V1 offline connectivity \u2014 full durable command queue"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Company Admin consent plus independent platform authorization",
+          "id": "SEC-P16A-EG-CONSENT",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency access consent"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Maximum 120 minutes per grant; no automatic renewal",
+          "id": "SEC-P16A-EG-DURATION",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency access duration"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Scoped operational balances only; profit/margin forbidden",
+          "id": "SEC-P16A-EG-FINCLASS",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency financial visibility"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Read-only; no business mutations",
+          "id": "SEC-P16A-EG-WRITE",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency write scope"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Explicit redacted allowlist per export authorization",
+          "id": "SEC-P16A-EG-EXPORT",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency export"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Company Owner notified at activation and termination",
+          "id": "SEC-P16A-EG-NOTIFY",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency customer notification"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "Independent review within 24 hours of incident closure",
+          "id": "SEC-P16A-EG-REVIEW",
+          "status": "APPROVED_LOCKED",
+          "title": "Post-incident review"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedDisposition": "24 months minimum subject to legal/privacy review gate",
+          "id": "SEC-P16A-EG-RETENTION",
+          "status": "APPROVED_LOCKED",
+          "title": "Emergency audit retention"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedOption": "C",
+          "id": "DEC-P17A-OFFLINE-AUTHZ-TTL",
+          "requirementIds": [
+            "REQ-OFF-AUTHZ-TTL",
+            "REQ-OFF-AUTHZ-EVIDENCE"
+          ],
+          "status": "APPROVED_ACTIVE_IMPLEMENTATION_PENDING",
+          "summary": "Per-class maxima: operational 24h, product/stock 24h, transaction queuing 12h, sensitive balances 4h; profit/margin, governance, approvals, emergency, exports ONLINE_ONLY. Shortest class wins. Server-issued evidence; not alternate auth credential.",
+          "title": "Per-class maximum offline authorization and cache TTL"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "approvedOption": "B",
+          "id": "DEC-P17A-EG-NOTIFY-GATING",
+          "refines": "SEC-P16A-EG-NOTIFY",
+          "requirementIds": [
+            "REQ-EG-NOTIFY-PERSIST",
+            "REQ-EG-NOTIFY-DELIVERY"
+          ],
+          "status": "APPROVED_ACTIVE_IMPLEMENTATION_PENDING",
+          "summary": "Activation proceeds after Admin consent + independent platform auth when Owner notification obligation is durably persisted atomically with grant activation. External delivery not required before ACTIVE. Failed persist blocks activation. Termination never delayed; durable termination notify obligation still created; fail-closed access.",
+          "title": "Emergency owner notification gating at activation"
+        },
+        {
+          "approvalSession": "Product owner (2026-12-09)",
+          "blocksArchitectureFreeze": false,
+          "blocksOfflinePersistenceImpl": true,
+          "candidatesOnly": true,
+          "id": "ENG-P17A-LOCAL-STORAGE-TECH",
+          "requirementIds": [],
+          "status": "APPROVED_DEFERRED_ENGINEERING_SPIKE",
+          "title": "Client durable storage technology selection"
+        }
+      ],
+      "path": "registries/p17af/approved-final-decisions.json",
+      "phase": "P1.7AF"
+    },
+    "productP11A": {
+      "decisionCount": 14,
+      "path": "registries/product-decisions.json",
+      "phase": "P1.1A"
+    },
+    "securityP16A": {
+      "decisionCount": 5,
+      "path": "registries/p16a/approved-security-decisions.json",
+      "phase": "P1.6A"
+    }
+  },
+  "unauthorizedRuntimeChanges": 0
+}

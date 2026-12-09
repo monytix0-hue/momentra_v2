@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "queues": [
+    {
+      "queueId": "momentra-outbox",
+      "existing": true,
+      "path": "backend/typescript/src/platform/queue/outbox-queue.ts",
+      "purpose": "Outbox fan-in; jobId=outboxEventId",
+      "concurrencyDefault": 5,
+      "attempts": 5,
+      "backoff": "exponential:2000"
+    },
+    {
+      "queueId": "biz-projection",
+      "existing": false,
+      "optional": true,
+      "purpose": "Optional projection isolation"
+    },
+    {
+      "queueId": "biz-analytics",
+      "existing": false,
+      "optional": true,
+      "purpose": "Optional analytics isolation"
+    },
+    {
+      "queueId": "biz-story",
+      "existing": false,
+      "optional": true,
+      "purpose": "Optional story/export isolation"
+    },
+    {
+      "queueId": "biz-media",
+      "existing": false,
+      "optional": true,
+      "purpose": "Optional media processing"
+    }
+  ]
+}

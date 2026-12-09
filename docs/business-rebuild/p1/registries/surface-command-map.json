@@ -1,0 +1,2365 @@
+{
+  "schemaVersion": "p1.2-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "quickAddSurfacesNote": "P1.1A reported 68 Quick Add hub/sheets; they collapse onto fewer canonical commands via shared modes (quick/itemized/fast).",
+  "mappings": [
+    {
+      "surfaceId": "REQ-TD-PULSE-FINANCE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryPulseFinance",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-ATTN",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryNeedsAttention",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-PAY",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryPaymentReadiness",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-TARGET",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryTargets",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-DIST",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryDistributionOverview",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-ACT",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryRecentActivity",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-PULSE-GST",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryGstPosition",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-ORDERS",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryOrdersCommitments",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-STOCK",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryStockProducts",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeEcosystem",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryJourney",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-QA-HUB",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "OpenQuickAddHub",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-QA-QSALE",
+      "classification": "write",
+      "canonicalCommand": "RecordSale",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QuickSale",
+      "mode": "canonical",
+      "permissions": [
+        "sale.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-ISALE",
+      "classification": "write",
+      "canonicalCommand": "RecordSale",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "RecordItemizedSale",
+      "mode": "canonical",
+      "permissions": [
+        "sale.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-QPUR",
+      "classification": "write",
+      "canonicalCommand": "RecordPurchase",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QuickPurchase",
+      "mode": "canonical",
+      "permissions": [
+        "purchase.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-IPUR",
+      "classification": "write",
+      "canonicalCommand": "RecordPurchase",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "RecordItemizedPurchase",
+      "mode": "canonical",
+      "permissions": [
+        "purchase.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-COLLECT",
+      "classification": "write",
+      "canonicalCommand": "CollectMoney",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CollectMoney",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-PAY",
+      "classification": "write",
+      "canonicalCommand": "PaySomeone",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "PaySomeone",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-EXP",
+      "classification": "write",
+      "canonicalCommand": "RecordExpense",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "RecordExpense",
+      "mode": "canonical",
+      "permissions": [
+        "expense.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-CORD",
+      "classification": "write",
+      "canonicalCommand": "CreateCustomerOrder",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateCustomerOrder",
+      "mode": "canonical",
+      "permissions": [
+        "orders.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-SORD",
+      "classification": "write",
+      "canonicalCommand": "CreateSupplierOrder",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateSupplierOrder",
+      "mode": "canonical",
+      "permissions": [
+        "orders.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-DISP",
+      "classification": "write",
+      "canonicalCommand": "DispatchGoods",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "DispatchGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-RECV",
+      "classification": "write",
+      "canonicalCommand": "ReceiveGoods",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ReceiveGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-STK",
+      "classification": "write",
+      "canonicalCommand": "AdjustStock",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "UpdateStock",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-RET",
+      "classification": "write",
+      "canonicalCommand": "ReturnGoods",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ReturnGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-PLAN",
+      "classification": "write",
+      "canonicalCommand": "ReviseTarget",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "RevisePlan",
+      "mode": "canonical",
+      "permissions": [
+        "plan.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-UPD",
+      "classification": "write",
+      "canonicalCommand": "PostUpdate",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "PostUpdate",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-QA-REV",
+      "classification": "write",
+      "canonicalCommand": "ApproveRequest",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ReviewRequest",
+      "mode": "approval",
+      "permissions": [
+        "approve"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-SETUP-01",
+      "classification": "write",
+      "canonicalCommand": "UpdateMomentSetup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "SaveSetupBusiness",
+      "mode": "draft",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-SETUP-02",
+      "classification": "write",
+      "canonicalCommand": "UpdateMomentSetup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "SaveSetupPeople",
+      "mode": "draft",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-SETUP-03",
+      "classification": "write",
+      "canonicalCommand": "UpdateMomentSetup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "SaveSetupPlan",
+      "mode": "draft",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-SETUP-04",
+      "classification": "write",
+      "canonicalCommand": "UpdateMomentSetup",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ReviewActivation",
+      "mode": "draft",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-SETUP-05",
+      "classification": "write",
+      "canonicalCommand": "ActivateMoment",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ActivateMoment",
+      "mode": "canonical",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-CM-HUB",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "OpenConnectedHub",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-WIM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryWorkInMotion",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-PLAN",
+      "classification": "write",
+      "canonicalCommand": "CreateProductionPlan",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CreateProductionPlan",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-START",
+      "classification": "write",
+      "canonicalCommand": "StartProduction",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "StartProduction",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-PACK",
+      "classification": "write",
+      "canonicalCommand": "PackProducts",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "PackProducts",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-REWORK",
+      "classification": "write",
+      "canonicalCommand": "RecordRework",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "ReworkLot",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-JOB",
+      "classification": "write",
+      "canonicalCommand": "CreateJobWorkOrder",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CreateJobWorkOrder",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-SETUP",
+      "classification": "write",
+      "canonicalCommand": "ActivateMoment",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "ActivateManufacturingMoment",
+      "mode": "canonical",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMomentsProduction",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-LIFE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryLifeManufacturing",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-MEM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMemoryManufacturing",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-RTL-PULSE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailPulse",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-RTL-FAST",
+      "classification": "write",
+      "canonicalCommand": "FastSellCheckout",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RecordFastSell",
+      "mode": "orchestration",
+      "permissions": [
+        "sale.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA01",
+      "classification": "write",
+      "canonicalCommand": "RecordSale",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RecordSale",
+      "mode": "canonical",
+      "permissions": [
+        "sale.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA02",
+      "classification": "write",
+      "canonicalCommand": "RecordPurchase",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RecordPurchase",
+      "mode": "canonical",
+      "permissions": [
+        "purchase.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA06",
+      "classification": "write",
+      "canonicalCommand": "AdjustStock",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RecordStockEvent",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-FORBIDDEN-ORDERS",
+      "classification": "ui_only_forbidden",
+      "canonicalCommand": "RejectRetailOrderCreation",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "\u2014FORBIDDEN\u2014",
+      "notes": "forbidden write"
+    },
+    {
+      "surfaceId": "REQ-RTL-SETUP",
+      "classification": "write",
+      "canonicalCommand": "ActivateMoment",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "ActivateRetailMoment",
+      "mode": "canonical",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-MEM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailMemory",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-RTL-MOM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailMoments",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-RTL-LIFE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryRetailLife",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-PULSE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignPulse",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-MOM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignMoments",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-LIFE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignLife",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-MEM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryCampaignMemory",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-QA01",
+      "classification": "write",
+      "canonicalCommand": "CreateCampaignActivity",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "AddActivity",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA03",
+      "classification": "write",
+      "canonicalCommand": "RecordCampaignSpend",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordCampaignSpend",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA05",
+      "classification": "write",
+      "canonicalCommand": "RecordClientInvoice",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordClientInvoice",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA05-OWN-FORBID",
+      "classification": "ui_only_forbidden",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "\u2014FORBIDDEN\u2014",
+      "notes": "Own Campaign client finance forbidden \u2014 capability reject on RecordClientInvoice/Collection"
+    },
+    {
+      "surfaceId": "REQ-MKT-QA06",
+      "classification": "write",
+      "canonicalCommand": "RecordClientCollection",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordClientCollection",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA10",
+      "classification": "write",
+      "canonicalCommand": "RecordCampaignResult",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordCampaignResult",
+      "mode": "canonical",
+      "permissions": [
+        "results.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-SETUP",
+      "classification": "write",
+      "canonicalCommand": "ActivateMoment",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "ActivateCampaignMoment",
+      "mode": "canonical",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-CREATIVE",
+      "classification": "write",
+      "canonicalCommand": "CreateCreativeVersion",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "CreateCreativeVersion",
+      "mode": "canonical",
+      "permissions": [
+        "creative.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-BOOKING",
+      "classification": "write",
+      "canonicalCommand": "RecordMediaBooking",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "CreateMediaBooking",
+      "mode": "canonical",
+      "permissions": [
+        "booking.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-LOADING",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-EMPTY",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-ERROR",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-RESTRICTED",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-OFFLINE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-STATE-APPROVAL-PENDING",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "ALL"
+      ],
+      "proposedLabel": "RenderAppState",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M01",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM01",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M04",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM04",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M02",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM02",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-AN-M03",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryM03",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-DEALER",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryDEALER",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MOM-WH",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryWH",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-1",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-2",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-3",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-4",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-5",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-LIFE-6",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryLifeDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-1",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-2",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-3",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-4",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-5",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-6",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-7",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-8",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-9",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-10",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-11",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MEM-12",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryMemoryDetail",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-PRODUCT",
+      "classification": "write",
+      "canonicalCommand": "CreateProduct",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateProduct",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-BUYER",
+      "classification": "write",
+      "canonicalCommand": "CreateBuyer",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateBuyer",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-CUSTOMER",
+      "classification": "write",
+      "canonicalCommand": "CreateCustomer",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateCustomer",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-SUPPLIER",
+      "classification": "write",
+      "canonicalCommand": "CreateSupplier",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateSupplier",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-LOCATION",
+      "classification": "write",
+      "canonicalCommand": "CreateLocation",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateLocation",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-PRINCIPAL",
+      "classification": "write",
+      "canonicalCommand": "CreatePrincipal",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreatePrincipal",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-MASTER-CATEGORY",
+      "classification": "write",
+      "canonicalCommand": "CreateCategory",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "CreateCategory",
+      "mode": "canonical",
+      "permissions": [
+        "master.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-CM-SHARE",
+      "classification": "write",
+      "canonicalCommand": "ShareCatalogueItem",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ShareCatalogueProduct",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-CM-REQ",
+      "classification": "write",
+      "canonicalCommand": "RequestStockTransfer",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "RequestStockTransfer",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-CM-XFER",
+      "classification": "write",
+      "canonicalCommand": "ApproveStockRequest",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ApproveTransferRequest",
+      "mode": "approval",
+      "permissions": [
+        "approve"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-CM-WH",
+      "classification": "write",
+      "canonicalCommand": "InitiateTransfer",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "WarehouseTransfer",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-TD-CM-HIST",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryTransferHistory",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-TD-CM-STOCK",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "QueryCmStock",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-ATTN",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMfgAttention",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-QUAL",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryQuality",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-ORD",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryOpenOrders",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-MAT",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMaterials",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-SALES",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QuerySales",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-COST",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryCostProfit",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-COLLECT",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryToCollect",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-PAY",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryToPay",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-STOCK",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryStock",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-RHYTHM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryProductionRhythm",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-ACT",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryRecentActivity",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-PULSE-GST",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryGstPosition",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-PLANS",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryProductionPlans",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-CO",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryCustomerOrders",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-PO",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryPurchaseOrders",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-PEOPLE",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryPeopleCommitments",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-MOM-MONEY",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryMoneyCommitments",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-QSALE",
+      "classification": "write",
+      "canonicalCommand": "RecordSale",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QuickSale",
+      "mode": "canonical",
+      "permissions": [
+        "sale.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-ISALE",
+      "classification": "write",
+      "canonicalCommand": "RecordSale",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "RecordItemizedSale",
+      "mode": "canonical",
+      "permissions": [
+        "sale.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-QPUR",
+      "classification": "write",
+      "canonicalCommand": "RecordPurchase",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QuickPurchase",
+      "mode": "canonical",
+      "permissions": [
+        "purchase.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-IPUR",
+      "classification": "write",
+      "canonicalCommand": "RecordPurchase",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "RecordItemizedPurchase",
+      "mode": "canonical",
+      "permissions": [
+        "purchase.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-SO",
+      "classification": "write",
+      "canonicalCommand": "CreateCustomerOrder",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CreateSalesOrder",
+      "mode": "canonical",
+      "permissions": [
+        "orders.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-PO",
+      "classification": "write",
+      "canonicalCommand": "CreateSupplierOrder",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CreatePurchaseOrder",
+      "mode": "canonical",
+      "permissions": [
+        "orders.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-QUOTE",
+      "classification": "write",
+      "canonicalCommand": "CreateQuotation",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CreateQuotation",
+      "mode": "canonical",
+      "permissions": [
+        "orders.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-COLLECT",
+      "classification": "write",
+      "canonicalCommand": "CollectMoney",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CollectMoney",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-PAY",
+      "classification": "write",
+      "canonicalCommand": "PaySomeone",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "PaySomeone",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-EXP",
+      "classification": "write",
+      "canonicalCommand": "RecordExpense",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "RecordExpense",
+      "mode": "canonical",
+      "permissions": [
+        "expense.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-DISP",
+      "classification": "write",
+      "canonicalCommand": "DispatchGoods",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "DispatchGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-RECV",
+      "classification": "write",
+      "canonicalCommand": "ReceiveGoods",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "ReceiveGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-ADJ",
+      "classification": "write",
+      "canonicalCommand": "AdjustStock",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "UpdateStock",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-RET",
+      "classification": "write",
+      "canonicalCommand": "ReturnGoods",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "ReturnGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MFG-QA-COST",
+      "classification": "write",
+      "canonicalCommand": "AllocateProductionCost",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "AllocateProductionCost",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA03",
+      "classification": "write",
+      "canonicalCommand": "CollectMoney",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "CollectMoney",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA04",
+      "classification": "write",
+      "canonicalCommand": "PaySomeone",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "PaySomeone",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA05",
+      "classification": "write",
+      "canonicalCommand": "RecordExpense",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RecordExpense",
+      "mode": "canonical",
+      "permissions": [
+        "expense.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-RETURN",
+      "classification": "write",
+      "canonicalCommand": "ReturnGoods",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "ReturnGoods",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA09",
+      "classification": "write",
+      "canonicalCommand": "ReviseTarget",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RevisePlan",
+      "mode": "canonical",
+      "permissions": [
+        "plan.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-QA10",
+      "classification": "write",
+      "canonicalCommand": "PostUpdate",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "PostUpdate",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-RTL-CM",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "OpenConnectedHub",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P01",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP01",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P02",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP02",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P03",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP03",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P04",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP04",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-P05",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryP05",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M01",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM01",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M02",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM02",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M03",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM03",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-M04",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryM04",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L01",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL01",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L02",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL02",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L03",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL03",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-L04",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryL04",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME01",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME01",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME02",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME02",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME03",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME03",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-AN-ME04",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "QueryME04",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-MKT-QA02",
+      "classification": "write",
+      "canonicalCommand": "UpdateCampaignProgress",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "UpdateProgress",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA04",
+      "classification": "write",
+      "canonicalCommand": "PaySomeone",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordCampaignPayment",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA07",
+      "classification": "write",
+      "canonicalCommand": "ReviseCampaignPlan",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "ReviseCampaignPlan",
+      "mode": "canonical",
+      "permissions": [
+        "plan.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA08",
+      "classification": "write",
+      "canonicalCommand": "ApproveRequest",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordApproval",
+      "mode": "approval",
+      "permissions": [
+        "approve"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-QA09",
+      "classification": "write",
+      "canonicalCommand": "PostUpdate",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "PostCampaignUpdate",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-DELIV",
+      "classification": "write",
+      "canonicalCommand": "CreateCampaignActivity",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "CreateDeliverable",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-MS",
+      "classification": "write",
+      "canonicalCommand": "CreateCampaignActivity",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "CreateMilestone",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-CONTENT",
+      "classification": "write",
+      "canonicalCommand": "CreateContentCalendarActivity",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "CreateContentPlan",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-PUB",
+      "classification": "write",
+      "canonicalCommand": "ConfirmPublishing",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "ConfirmPublish",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-FUND",
+      "classification": "write",
+      "canonicalCommand": "RecordClientFunding",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN"
+      ],
+      "proposedLabel": "RecordClientFunding",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-FUND-OWN-FORBID",
+      "classification": "ui_only_forbidden",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "\u2014FORBIDDEN\u2014",
+      "notes": "Own Campaign client finance forbidden \u2014 capability reject on RecordClientInvoice/Collection"
+    },
+    {
+      "surfaceId": "REQ-MKT-EXT-REFLECT",
+      "classification": "write",
+      "canonicalCommand": "PostUpdate",
+      "momentTypes": [
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "AddReflection",
+      "mode": "canonical",
+      "permissions": [
+        "activity.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-SHARED-SETTINGS",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenSETTINGS",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-DRAFTS",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenDRAFTS",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-EXPORT",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenEXPORT",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-APPROVAL-SHEET",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenSHEET",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-SHARED-SOURCE-DRILL",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "OpenDRILL",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-P11A-D01-TAX-STATE",
+      "classification": "write",
+      "canonicalCommand": "ResolveIncompleteTaxClassification",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "ClassifyAmountOnlyTax",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D02-OWNERSHIP",
+      "classification": "write",
+      "canonicalCommand": "SetStockOwnershipTag",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "SetStockOwnershipTag",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D03-RECOVERY",
+      "classification": "write",
+      "canonicalCommand": "RecoverLegacyRetailFulfilment",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "RecoverRetailFulfilment",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D04-DEFER",
+      "classification": "write",
+      "canonicalCommand": "CompleteHandover",
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "CompleteDeferredHandover",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D04-PENDING",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "QueryPendingHandover",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-P11A-D05-OVERHEAD",
+      "classification": "write",
+      "canonicalCommand": "AllocateProductionCost",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "AllocateManualOverhead",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D06-OWN-MATRIX",
+      "classification": "write",
+      "canonicalCommand": "CreateJobWorkOrder",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CaptureJobWorkOwnership",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D08-SAMECO",
+      "classification": "write",
+      "canonicalCommand": "InitiateTransfer",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "TransferStockSameCompany",
+      "mode": "canonical",
+      "permissions": [
+        "inventory.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D09-BLOCK",
+      "classification": "system_invariant",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE"
+      ],
+      "proposedLabel": "EnforceNonNegativeAvailable",
+      "notes": "D-09 hard block enforced inside inventory-decreasing commands; not a user-facing write command"
+    },
+    {
+      "surfaceId": "REQ-P11A-D10-FX",
+      "classification": "write",
+      "canonicalCommand": "CaptureFxSnapshot",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "CaptureFxSnapshot",
+      "mode": "canonical",
+      "permissions": [
+        "finance.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D12-THRESH",
+      "classification": "write",
+      "canonicalCommand": "ConfigureApprovalPolicy",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "ConfigureApprovalThresholds",
+      "mode": "canonical",
+      "permissions": [
+        "owner"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D15-METRICS",
+      "classification": "read_only",
+      "canonicalCommand": null,
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "QueryIndependentFulfilment",
+      "notes": "read/query surface"
+    },
+    {
+      "surfaceId": "REQ-P11A-D17-CONVERT",
+      "classification": "write",
+      "canonicalCommand": "ConvertQuotation",
+      "momentTypes": [
+        "MANUFACTURING",
+        "TRADING_DISTRIBUTION"
+      ],
+      "proposedLabel": "ConvertQuotationPartial",
+      "mode": "canonical",
+      "permissions": [
+        "orders.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D24-WARN",
+      "classification": "write",
+      "canonicalCommand": "CreateProductionPlan",
+      "momentTypes": [
+        "MANUFACTURING"
+      ],
+      "proposedLabel": "CreateProductionPlanWithWarning",
+      "mode": "canonical",
+      "permissions": [
+        "production.write"
+      ]
+    },
+    {
+      "surfaceId": "REQ-P11A-D25-TAXCFG",
+      "classification": "write",
+      "canonicalCommand": "ConfigureTaxProfile",
+      "momentTypes": [
+        "TRADING_DISTRIBUTION",
+        "MANUFACTURING",
+        "RETAIL_STORE",
+        "CLIENT_CAMPAIGN",
+        "OWN_BUSINESS_CAMPAIGN"
+      ],
+      "proposedLabel": "ConfigureTaxJurisdiction",
+      "mode": "canonical",
+      "permissions": [
+        "owner"
+      ]
+    }
+  ],
+  "counts": {
+    "surfaces": 198,
+    "read_only": 99,
+    "ui_only_forbidden": 3,
+    "write_mapped": 95,
+    "write_unmapped_or_nested": 0,
+    "canonicalCommands": 131,
+    "orchestrationCommands": 1,
+    "draftOperations": 7,
+    "approvalOperations": 8,
+    "system_invariant": 1,
+    "writeMappedSurfaces": 95
+  },
+  "unmappedSamples": [
+    "REQ-P11A-D09-BLOCK:EnforceNonNegativeAvailable"
+  ]
+}

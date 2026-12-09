@@ -1,0 +1,2584 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "eventNamespace": "biz.v1",
+  "events": [
+    {
+      "eventType": "biz.v1.company.CompanyCreated",
+      "family": "company",
+      "name": "CompanyCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.company.CompanySettingsUpdated",
+      "family": "company",
+      "name": "CompanySettingsUpdated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.company.MemberInvited",
+      "family": "company",
+      "name": "MemberInvited",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.company.MemberJoined",
+      "family": "company",
+      "name": "MemberJoined",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.company.RoleAssigned",
+      "family": "company",
+      "name": "RoleAssigned",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.company.AccessRevoked",
+      "family": "company",
+      "name": "AccessRevoked",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.company.ApprovalPolicyConfigured",
+      "family": "company",
+      "name": "ApprovalPolicyConfigured",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.SetupDraftCreated",
+      "family": "moment",
+      "name": "SetupDraftCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.SetupUpdated",
+      "family": "moment",
+      "name": "SetupUpdated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.MomentActivated",
+      "family": "moment",
+      "name": "MomentActivated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.MomentSettingsUpdated",
+      "family": "moment",
+      "name": "MomentSettingsUpdated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.CapabilitiesConfigured",
+      "family": "moment",
+      "name": "CapabilitiesConfigured",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.MomentClosed",
+      "family": "moment",
+      "name": "MomentClosed",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.MomentArchived",
+      "family": "moment",
+      "name": "MomentArchived",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.moment.MomentReopened",
+      "family": "moment",
+      "name": "MomentReopened",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.ProductUpserted",
+      "family": "master",
+      "name": "ProductUpserted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.MaterialUpserted",
+      "family": "master",
+      "name": "MaterialUpserted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.PartyUpserted",
+      "family": "master",
+      "name": "PartyUpserted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.LocationUpserted",
+      "family": "master",
+      "name": "LocationUpserted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.CategoryUpserted",
+      "family": "master",
+      "name": "CategoryUpserted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.ChannelUpserted",
+      "family": "master",
+      "name": "ChannelUpserted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.UnitConversionConfigured",
+      "family": "master",
+      "name": "UnitConversionConfigured",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.master.MasterArchived",
+      "family": "master",
+      "name": "MasterArchived",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.SaleRecorded",
+      "family": "finance",
+      "name": "SaleRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.PurchaseRecorded",
+      "family": "finance",
+      "name": "PurchaseRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.ExpenseRecorded",
+      "family": "finance",
+      "name": "ExpenseRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.CollectionPosted",
+      "family": "finance",
+      "name": "CollectionPosted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.PaymentPosted",
+      "family": "finance",
+      "name": "PaymentPosted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.AdvanceRecorded",
+      "family": "finance",
+      "name": "AdvanceRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.AdvanceAllocated",
+      "family": "finance",
+      "name": "AdvanceAllocated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.OpeningReceivableRecorded",
+      "family": "finance",
+      "name": "OpeningReceivableRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.OpeningPayableRecorded",
+      "family": "finance",
+      "name": "OpeningPayableRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.CreditRecorded",
+      "family": "finance",
+      "name": "CreditRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.RefundRecorded",
+      "family": "finance",
+      "name": "RefundRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.FinancialCorrectionPosted",
+      "family": "finance",
+      "name": "FinancialCorrectionPosted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.TaxClassificationResolved",
+      "family": "finance",
+      "name": "TaxClassificationResolved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.FxSnapshotCaptured",
+      "family": "finance",
+      "name": "FxSnapshotCaptured",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.ClientInvoiceRecorded",
+      "family": "finance",
+      "name": "ClientInvoiceRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.finance.ClientCollectionRecorded",
+      "family": "finance",
+      "name": "ClientCollectionRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationCreated",
+      "family": "orders",
+      "name": "QuotationCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationIssued",
+      "family": "orders",
+      "name": "QuotationIssued",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationRevised",
+      "family": "orders",
+      "name": "QuotationRevised",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationAccepted",
+      "family": "orders",
+      "name": "QuotationAccepted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.QuotationConverted",
+      "family": "orders",
+      "name": "QuotationConverted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.CustomerOrderCreated",
+      "family": "orders",
+      "name": "CustomerOrderCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.SupplierOrderCreated",
+      "family": "orders",
+      "name": "SupplierOrderCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.CommitmentAmended",
+      "family": "orders",
+      "name": "CommitmentAmended",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.orders.CommitmentCancelled",
+      "family": "orders",
+      "name": "CommitmentCancelled",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.OpeningStockRecorded",
+      "family": "inventory",
+      "name": "OpeningStockRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.GoodsReceived",
+      "family": "inventory",
+      "name": "GoodsReceived",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.GoodsDispatched",
+      "family": "inventory",
+      "name": "GoodsDispatched",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.HandoverCompleted",
+      "family": "inventory",
+      "name": "HandoverCompleted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.StockReserved",
+      "family": "inventory",
+      "name": "StockReserved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.ReservationReleased",
+      "family": "inventory",
+      "name": "ReservationReleased",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.StockAdjusted",
+      "family": "inventory",
+      "name": "StockAdjusted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.GoodsReturned",
+      "family": "inventory",
+      "name": "GoodsReturned",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.PhysicalMovementCorrected",
+      "family": "inventory",
+      "name": "PhysicalMovementCorrected",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.inventory.OwnershipTagSet",
+      "family": "inventory",
+      "name": "OwnershipTagSet",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.StockRequested",
+      "family": "transfer",
+      "name": "StockRequested",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.StockRequestApproved",
+      "family": "transfer",
+      "name": "StockRequestApproved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferInitiated",
+      "family": "transfer",
+      "name": "TransferInitiated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferDispatched",
+      "family": "transfer",
+      "name": "TransferDispatched",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferReceived",
+      "family": "transfer",
+      "name": "TransferReceived",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.TransferCancelled",
+      "family": "transfer",
+      "name": "TransferCancelled",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.transfer.CatalogueShared",
+      "family": "transfer",
+      "name": "CatalogueShared",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.BomCreated",
+      "family": "mfg",
+      "name": "BomCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.BomRevised",
+      "family": "mfg",
+      "name": "BomRevised",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionPlanCreated",
+      "family": "mfg",
+      "name": "ProductionPlanCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionPlanApproved",
+      "family": "mfg",
+      "name": "ProductionPlanApproved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionStarted",
+      "family": "mfg",
+      "name": "ProductionStarted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionProgressSaved",
+      "family": "mfg",
+      "name": "ProductionProgressSaved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.MaterialConsumed",
+      "family": "mfg",
+      "name": "MaterialConsumed",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.UnusedMaterialsReturned",
+      "family": "mfg",
+      "name": "UnusedMaterialsReturned",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionOutputRecorded",
+      "family": "mfg",
+      "name": "ProductionOutputRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.QcDispositionRecorded",
+      "family": "mfg",
+      "name": "QcDispositionRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.AcceptedOutputReleased",
+      "family": "mfg",
+      "name": "AcceptedOutputReleased",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductsPacked",
+      "family": "mfg",
+      "name": "ProductsPacked",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ReworkRecorded",
+      "family": "mfg",
+      "name": "ReworkRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.mfg.ProductionCostAllocated",
+      "family": "mfg",
+      "name": "ProductionCostAllocated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.jobwork.JobWorkOrderCreated",
+      "family": "jobwork",
+      "name": "JobWorkOrderCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.jobwork.CustodyDispatched",
+      "family": "jobwork",
+      "name": "CustodyDispatched",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.jobwork.CustodyReceived",
+      "family": "jobwork",
+      "name": "CustodyReceived",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.jobwork.BillableWorkRecorded",
+      "family": "jobwork",
+      "name": "BillableWorkRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.jobwork.ServiceInvoiceRecorded",
+      "family": "jobwork",
+      "name": "ServiceInvoiceRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignConfigured",
+      "family": "marketing",
+      "name": "CampaignConfigured",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignActivityCreated",
+      "family": "marketing",
+      "name": "CampaignActivityCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignProgressUpdated",
+      "family": "marketing",
+      "name": "CampaignProgressUpdated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignIssueReported",
+      "family": "marketing",
+      "name": "CampaignIssueReported",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeAssetUploaded",
+      "family": "marketing",
+      "name": "CreativeAssetUploaded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeVersionCreated",
+      "family": "marketing",
+      "name": "CreativeVersionCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeSubmitted",
+      "family": "marketing",
+      "name": "CreativeSubmitted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeApproved",
+      "family": "marketing",
+      "name": "CreativeApproved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CreativeRevisionRequested",
+      "family": "marketing",
+      "name": "CreativeRevisionRequested",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CalendarActivityCreated",
+      "family": "marketing",
+      "name": "CalendarActivityCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.PublishingConfirmed",
+      "family": "marketing",
+      "name": "PublishingConfirmed",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignSpendRecorded",
+      "family": "marketing",
+      "name": "CampaignSpendRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignResultRecorded",
+      "family": "marketing",
+      "name": "CampaignResultRecorded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignResultCorrected",
+      "family": "marketing",
+      "name": "CampaignResultCorrected",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignTargetsRevised",
+      "family": "marketing",
+      "name": "CampaignTargetsRevised",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.marketing.CampaignClosed",
+      "family": "marketing",
+      "name": "CampaignClosed",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "analytics-worker",
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.planning.TargetCreated",
+      "family": "planning",
+      "name": "TargetCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.planning.TargetRevised",
+      "family": "planning",
+      "name": "TargetRevised",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.planning.BudgetCreated",
+      "family": "planning",
+      "name": "BudgetCreated",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.planning.BudgetRevised",
+      "family": "planning",
+      "name": "BudgetRevised",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalSubmitted",
+      "family": "approvals",
+      "name": "ApprovalSubmitted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalApproved",
+      "family": "approvals",
+      "name": "ApprovalApproved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalRejected",
+      "family": "approvals",
+      "name": "ApprovalRejected",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.approvals.ApprovalWithdrawn",
+      "family": "approvals",
+      "name": "ApprovalWithdrawn",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "notification-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.activity.UpdatePosted",
+      "family": "activity",
+      "name": "UpdatePosted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.activity.IssueReported",
+      "family": "activity",
+      "name": "IssueReported",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.activity.IssueResolved",
+      "family": "activity",
+      "name": "IssueResolved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.activity.EvidenceAttached",
+      "family": "activity",
+      "name": "EvidenceAttached",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.drafts.DraftSaved",
+      "family": "drafts",
+      "name": "DraftSaved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.drafts.DraftDiscarded",
+      "family": "drafts",
+      "name": "DraftDiscarded",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationRequested",
+      "family": "stories",
+      "name": "StoryGenerationRequested",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationCompleted",
+      "family": "stories",
+      "name": "StoryGenerationCompleted",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationFailed",
+      "family": "stories",
+      "name": "StoryGenerationFailed",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StoryGenerationCancelled",
+      "family": "stories",
+      "name": "StoryGenerationCancelled",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StorySnapshotSaved",
+      "family": "stories",
+      "name": "StorySnapshotSaved",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StoryExportRequested",
+      "family": "stories",
+      "name": "StoryExportRequested",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    },
+    {
+      "eventType": "biz.v1.stories.StoryExportReady",
+      "family": "stories",
+      "name": "StoryExportReady",
+      "schemaVersion": "1.0.0",
+      "domain": "BUSINESS_BIZ",
+      "producer": "biz_command_handler",
+      "namespace": "biz.v1",
+      "legacyCompatible": false,
+      "ordering": "aggregate_version",
+      "deduplication": "domain_event_id",
+      "sensitiveFieldRestrictions": [
+        "mask_amounts_unless_finance_read"
+      ],
+      "retention": "platform_default",
+      "compatibility": "reject_unknown_major",
+      "consumers": [
+        "memory-worker",
+        "projection-worker"
+      ]
+    }
+  ]
+}

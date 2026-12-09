@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7AF",
+  "generatedAt": "2026-12-09T15:12:36Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17af",
+  "priorClosureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "classCount": 9,
+  "shortestClassWins": true,
+  "maximaNotGuarantees": true,
+  "classes": [
+    {
+      "classId": "AUTHZ-OPS-24H",
+      "title": "Non-sensitive cached operational data",
+      "maxTtlHours": 24,
+      "onlineOnly": false,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-PRODUCT-STOCK-24H",
+      "title": "Permitted product and stock information",
+      "maxTtlHours": 24,
+      "onlineOnly": false,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-TXN-12H",
+      "title": "Eligible transaction queuing",
+      "maxTtlHours": 12,
+      "onlineOnly": false,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-SENSITIVE-BAL-4H",
+      "title": "Sensitive financial balances",
+      "maxTtlHours": 4,
+      "onlineOnly": false,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-PROFIT-MARGIN-ONLINE",
+      "title": "Profit and margin visibility",
+      "maxTtlHours": null,
+      "onlineOnly": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-GOVERNANCE-ONLINE",
+      "title": "Sensitive governance mutations and settings",
+      "maxTtlHours": null,
+      "onlineOnly": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-APPROVAL-ONLINE",
+      "title": "Approval decisions and authority",
+      "maxTtlHours": null,
+      "onlineOnly": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-EMERGENCY-ONLINE",
+      "title": "Emergency access operations",
+      "maxTtlHours": null,
+      "onlineOnly": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    },
+    {
+      "classId": "AUTHZ-SENSITIVE-EXPORT-ONLINE",
+      "title": "Sensitive exports and story export",
+      "maxTtlHours": null,
+      "onlineOnly": true,
+      "decisionId": "DEC-P17A-OFFLINE-AUTHZ-TTL"
+    }
+  ]
+}

@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "contracts": [
+    {
+      "id": "DB-ATC-001",
+      "title": "Tenant-aware composite FK rejects cross-company child insert",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-002",
+      "title": "Journal entry rejects unbalanced debit/credit",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-003",
+      "title": "Money columns reject float types (NUMERIC only)",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-004",
+      "title": "Tax snapshot immutable \u2014 UPDATE blocked",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-005",
+      "title": "FX snapshot immutable \u2014 UPDATE blocked",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-006",
+      "title": "Settlement allocation cannot exceed obligation outstanding under concurrency",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-007",
+      "title": "Reservation consume cannot exceed open reservation qty",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-008",
+      "title": "Negative available_qty rejected (D-09)",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-009",
+      "title": "FIFO layer remaining conserved when ENG-P13-01 enabled",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-010",
+      "title": "Transfer conservation source+transit+dest",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-011",
+      "title": "Production consumption requires movement lineage",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-012",
+      "title": "Cost allocation cannot exceed eligible expense remainder",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-013",
+      "title": "Customer-owned custody excluded from company valuation",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-014",
+      "title": "Correction creates reversal lineage without destructive update",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-015",
+      "title": "Rollback leaves no domain row or outbox row",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-016",
+      "title": "Outbox inserted atomically with journal",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-017",
+      "title": "Idempotency unique (operation_code, idempotency_key)",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-018",
+      "title": "Concurrent sale of last unit \u2014 one success one INSUFFICIENT_STOCK",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-019",
+      "title": "Projection watermark lag detectable",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-020",
+      "title": "Legacy business.* tables still present; V103 not applied",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-021",
+      "title": "Own Campaign client invoice insert rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-022",
+      "title": "Cross-currency settlement rejected (ENG-P13-03)",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-023",
+      "title": "Quotation converted_qty cannot exceed quantity concurrently",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-024",
+      "title": "Order invoiced_qty independent of dispatched_qty",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-025",
+      "title": "Incomplete tax uses suspense \u2014 not zero tax",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-01",
+      "title": "DB guarantee mapping for AT-P12-01",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-01",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-02",
+      "title": "DB guarantee mapping for AT-P12-02",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-02",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-03",
+      "title": "DB guarantee mapping for AT-P12-03",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-03",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-04",
+      "title": "DB guarantee mapping for AT-P12-04",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-04",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-05",
+      "title": "DB guarantee mapping for AT-P12-05",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-05",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-06",
+      "title": "DB guarantee mapping for AT-P12-06",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-06",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-07",
+      "title": "DB guarantee mapping for AT-P12-07",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-07",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-08",
+      "title": "DB guarantee mapping for AT-P12-08",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-08",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-09",
+      "title": "DB guarantee mapping for AT-P12-09",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-09",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-10",
+      "title": "DB guarantee mapping for AT-P12-10",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-10",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-11",
+      "title": "DB guarantee mapping for AT-P12-11",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-11",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-12",
+      "title": "DB guarantee mapping for AT-P12-12",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-12",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-13",
+      "title": "DB guarantee mapping for AT-P12-13",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-13",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-14",
+      "title": "DB guarantee mapping for AT-P12-14",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-14",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-15",
+      "title": "DB guarantee mapping for AT-P12-15",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-15",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-16",
+      "title": "DB guarantee mapping for AT-P12-16",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-16",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-17",
+      "title": "DB guarantee mapping for AT-P12-17",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-17",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-18",
+      "title": "DB guarantee mapping for AT-P12-18",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-18",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-19",
+      "title": "DB guarantee mapping for AT-P12-19",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-19",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-20",
+      "title": "DB guarantee mapping for AT-P12-20",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-20",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-21",
+      "title": "DB guarantee mapping for AT-P12-21",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-21",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-22",
+      "title": "DB guarantee mapping for AT-P12-22",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-22",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-23",
+      "title": "DB guarantee mapping for AT-P12-23",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-23",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-24",
+      "title": "DB guarantee mapping for AT-P12-24",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-24",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-25",
+      "title": "DB guarantee mapping for AT-P12-25",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-25",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-26",
+      "title": "DB guarantee mapping for AT-P12-26",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-26",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-27",
+      "title": "DB guarantee mapping for AT-P12-27",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-27",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-28",
+      "title": "DB guarantee mapping for AT-P12-28",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-28",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-29",
+      "title": "DB guarantee mapping for AT-P12-29",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-29",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-P12-30",
+      "title": "DB guarantee mapping for AT-P12-30",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-P12-30",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateCompany",
+      "title": "DB guarantee mapping for AT-CMD-CreateCompany",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateCompany",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-UpdateCompanySettings",
+      "title": "DB guarantee mapping for AT-CMD-UpdateCompanySettings",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-UpdateCompanySettings",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-InviteCompanyMember",
+      "title": "DB guarantee mapping for AT-CMD-InviteCompanyMember",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-InviteCompanyMember",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RedeemCompanyInvite",
+      "title": "DB guarantee mapping for AT-CMD-RedeemCompanyInvite",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RedeemCompanyInvite",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AssignMomentRole",
+      "title": "DB guarantee mapping for AT-CMD-AssignMomentRole",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AssignMomentRole",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ConfigureApprovalPolicy",
+      "title": "DB guarantee mapping for AT-CMD-ConfigureApprovalPolicy",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ConfigureApprovalPolicy",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RevokeAccess",
+      "title": "DB guarantee mapping for AT-CMD-RevokeAccess",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RevokeAccess",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateMomentSetupDraft",
+      "title": "DB guarantee mapping for AT-CMD-CreateMomentSetupDraft",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateMomentSetupDraft",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-UpdateMomentSetup",
+      "title": "DB guarantee mapping for AT-CMD-UpdateMomentSetup",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-UpdateMomentSetup",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ConfigureMomentCapabilities",
+      "title": "DB guarantee mapping for AT-CMD-ConfigureMomentCapabilities",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ConfigureMomentCapabilities",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ActivateMoment",
+      "title": "DB guarantee mapping for AT-CMD-ActivateMoment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ActivateMoment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-UpdateAuthorizedMomentSettings",
+      "title": "DB guarantee mapping for AT-CMD-UpdateAuthorizedMomentSettings",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-UpdateAuthorizedMomentSettings",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CloseMoment",
+      "title": "DB guarantee mapping for AT-CMD-CloseMoment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CloseMoment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ArchiveMoment",
+      "title": "DB guarantee mapping for AT-CMD-ArchiveMoment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ArchiveMoment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReopenMoment",
+      "title": "DB guarantee mapping for AT-CMD-ReopenMoment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReopenMoment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateProduct",
+      "title": "DB guarantee mapping for AT-CMD-CreateProduct",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateProduct",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-UpdateProduct",
+      "title": "DB guarantee mapping for AT-CMD-UpdateProduct",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-UpdateProduct",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateMaterial",
+      "title": "DB guarantee mapping for AT-CMD-CreateMaterial",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateMaterial",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateCategory",
+      "title": "DB guarantee mapping for AT-CMD-CreateCategory",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateCategory",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateSubcategory",
+      "title": "DB guarantee mapping for AT-CMD-CreateSubcategory",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateSubcategory",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateUnitConversion",
+      "title": "DB guarantee mapping for AT-CMD-CreateUnitConversion",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateUnitConversion",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateCustomer",
+      "title": "DB guarantee mapping for AT-CMD-CreateCustomer",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateCustomer",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateBuyer",
+      "title": "DB guarantee mapping for AT-CMD-CreateBuyer",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateBuyer",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateSupplier",
+      "title": "DB guarantee mapping for AT-CMD-CreateSupplier",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateSupplier",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreatePrincipal",
+      "title": "DB guarantee mapping for AT-CMD-CreatePrincipal",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreatePrincipal",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateJobWorker",
+      "title": "DB guarantee mapping for AT-CMD-CreateJobWorker",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateJobWorker",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateLocation",
+      "title": "DB guarantee mapping for AT-CMD-CreateLocation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateLocation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateChannel",
+      "title": "DB guarantee mapping for AT-CMD-CreateChannel",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateChannel",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateMachine",
+      "title": "DB guarantee mapping for AT-CMD-CreateMachine",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateMachine",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateBomRecipe",
+      "title": "DB guarantee mapping for AT-CMD-CreateBomRecipe",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateBomRecipe",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReviseBomRecipe",
+      "title": "DB guarantee mapping for AT-CMD-ReviseBomRecipe",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReviseBomRecipe",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordSale",
+      "title": "DB guarantee mapping for AT-CMD-RecordSale",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordSale",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordPurchase",
+      "title": "DB guarantee mapping for AT-CMD-RecordPurchase",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordPurchase",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordExpense",
+      "title": "DB guarantee mapping for AT-CMD-RecordExpense",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordExpense",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CollectMoney",
+      "title": "DB guarantee mapping for AT-CMD-CollectMoney",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CollectMoney",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-PaySomeone",
+      "title": "DB guarantee mapping for AT-CMD-PaySomeone",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-PaySomeone",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordCustomerAdvance",
+      "title": "DB guarantee mapping for AT-CMD-RecordCustomerAdvance",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordCustomerAdvance",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AllocateAdvance",
+      "title": "DB guarantee mapping for AT-CMD-AllocateAdvance",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AllocateAdvance",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordOpeningReceivable",
+      "title": "DB guarantee mapping for AT-CMD-RecordOpeningReceivable",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordOpeningReceivable",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordOpeningPayable",
+      "title": "DB guarantee mapping for AT-CMD-RecordOpeningPayable",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordOpeningPayable",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordCredit",
+      "title": "DB guarantee mapping for AT-CMD-RecordCredit",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordCredit",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordRefund",
+      "title": "DB guarantee mapping for AT-CMD-RecordRefund",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordRefund",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CorrectOrReversePostedRecord",
+      "title": "DB guarantee mapping for AT-CMD-CorrectOrReversePostedRecord",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CorrectOrReversePostedRecord",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ConfigureTaxProfile",
+      "title": "DB guarantee mapping for AT-CMD-ConfigureTaxProfile",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ConfigureTaxProfile",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ResolveIncompleteTaxClassification",
+      "title": "DB guarantee mapping for AT-CMD-ResolveIncompleteTaxClassification",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ResolveIncompleteTaxClassification",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CaptureFxSnapshot",
+      "title": "DB guarantee mapping for AT-CMD-CaptureFxSnapshot",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CaptureFxSnapshot",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordClientInvoice",
+      "title": "DB guarantee mapping for AT-CMD-RecordClientInvoice",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordClientInvoice",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordClientCollection",
+      "title": "DB guarantee mapping for AT-CMD-RecordClientCollection",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordClientCollection",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateQuotation",
+      "title": "DB guarantee mapping for AT-CMD-CreateQuotation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateQuotation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-IssueQuotation",
+      "title": "DB guarantee mapping for AT-CMD-IssueQuotation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-IssueQuotation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReviseAndReissueQuotation",
+      "title": "DB guarantee mapping for AT-CMD-ReviseAndReissueQuotation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReviseAndReissueQuotation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AcceptQuotation",
+      "title": "DB guarantee mapping for AT-CMD-AcceptQuotation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AcceptQuotation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ConvertQuotation",
+      "title": "DB guarantee mapping for AT-CMD-ConvertQuotation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ConvertQuotation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateCustomerOrder",
+      "title": "DB guarantee mapping for AT-CMD-CreateCustomerOrder",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateCustomerOrder",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateSupplierOrder",
+      "title": "DB guarantee mapping for AT-CMD-CreateSupplierOrder",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateSupplierOrder",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AmendCommitment",
+      "title": "DB guarantee mapping for AT-CMD-AmendCommitment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AmendCommitment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CancelCommitment",
+      "title": "DB guarantee mapping for AT-CMD-CancelCommitment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CancelCommitment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-LinkInvoiceToSourceLines",
+      "title": "DB guarantee mapping for AT-CMD-LinkInvoiceToSourceLines",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-LinkInvoiceToSourceLines",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordOpeningStock",
+      "title": "DB guarantee mapping for AT-CMD-RecordOpeningStock",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordOpeningStock",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReceiveGoods",
+      "title": "DB guarantee mapping for AT-CMD-ReceiveGoods",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReceiveGoods",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-DispatchGoods",
+      "title": "DB guarantee mapping for AT-CMD-DispatchGoods",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-DispatchGoods",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CompleteHandover",
+      "title": "DB guarantee mapping for AT-CMD-CompleteHandover",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CompleteHandover",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReserveStock",
+      "title": "DB guarantee mapping for AT-CMD-ReserveStock",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReserveStock",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReleaseReservation",
+      "title": "DB guarantee mapping for AT-CMD-ReleaseReservation",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReleaseReservation",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AdjustStock",
+      "title": "DB guarantee mapping for AT-CMD-AdjustStock",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AdjustStock",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RequestStockTransfer",
+      "title": "DB guarantee mapping for AT-CMD-RequestStockTransfer",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RequestStockTransfer",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ApproveStockRequest",
+      "title": "DB guarantee mapping for AT-CMD-ApproveStockRequest",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ApproveStockRequest",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-InitiateTransfer",
+      "title": "DB guarantee mapping for AT-CMD-InitiateTransfer",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-InitiateTransfer",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-DispatchTransfer",
+      "title": "DB guarantee mapping for AT-CMD-DispatchTransfer",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-DispatchTransfer",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReceiveTransfer",
+      "title": "DB guarantee mapping for AT-CMD-ReceiveTransfer",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReceiveTransfer",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReturnGoods",
+      "title": "DB guarantee mapping for AT-CMD-ReturnGoods",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReturnGoods",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CorrectPhysicalMovement",
+      "title": "DB guarantee mapping for AT-CMD-CorrectPhysicalMovement",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CorrectPhysicalMovement",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ShareCatalogueItem",
+      "title": "DB guarantee mapping for AT-CMD-ShareCatalogueItem",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ShareCatalogueItem",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-SetStockOwnershipTag",
+      "title": "DB guarantee mapping for AT-CMD-SetStockOwnershipTag",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-SetStockOwnershipTag",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-FastSellCheckout",
+      "title": "DB guarantee mapping for AT-CMD-FastSellCheckout",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-FastSellCheckout",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ApplySplitTender",
+      "title": "DB guarantee mapping for AT-CMD-ApplySplitTender",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ApplySplitTender",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-BuildRepeatSaleDraft",
+      "title": "DB guarantee mapping for AT-CMD-BuildRepeatSaleDraft",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-BuildRepeatSaleDraft",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecoverLegacyRetailFulfilment",
+      "title": "DB guarantee mapping for AT-CMD-RecoverLegacyRetailFulfilment",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecoverLegacyRetailFulfilment",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateProductionPlan",
+      "title": "DB guarantee mapping for AT-CMD-CreateProductionPlan",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateProductionPlan",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ApproveOrReleaseProductionPlan",
+      "title": "DB guarantee mapping for AT-CMD-ApproveOrReleaseProductionPlan",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ApproveOrReleaseProductionPlan",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-StartProduction",
+      "title": "DB guarantee mapping for AT-CMD-StartProduction",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-StartProduction",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-SaveProductionProgress",
+      "title": "DB guarantee mapping for AT-CMD-SaveProductionProgress",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-SaveProductionProgress",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordMaterialConsumption",
+      "title": "DB guarantee mapping for AT-CMD-RecordMaterialConsumption",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordMaterialConsumption",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReturnUnusedMaterials",
+      "title": "DB guarantee mapping for AT-CMD-ReturnUnusedMaterials",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReturnUnusedMaterials",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordProductionOutputs",
+      "title": "DB guarantee mapping for AT-CMD-RecordProductionOutputs",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordProductionOutputs",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordQcDisposition",
+      "title": "DB guarantee mapping for AT-CMD-RecordQcDisposition",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordQcDisposition",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReleaseAcceptedOutput",
+      "title": "DB guarantee mapping for AT-CMD-ReleaseAcceptedOutput",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReleaseAcceptedOutput",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-PackProducts",
+      "title": "DB guarantee mapping for AT-CMD-PackProducts",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-PackProducts",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordRework",
+      "title": "DB guarantee mapping for AT-CMD-RecordRework",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordRework",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateJobWorkOrder",
+      "title": "DB guarantee mapping for AT-CMD-CreateJobWorkOrder",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateJobWorkOrder",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordJobWorkCustodyMovement",
+      "title": "DB guarantee mapping for AT-CMD-RecordJobWorkCustodyMovement",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordJobWorkCustodyMovement",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordCompletedBillableWork",
+      "title": "DB guarantee mapping for AT-CMD-RecordCompletedBillableWork",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordCompletedBillableWork",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordJobWorkServiceInvoice",
+      "title": "DB guarantee mapping for AT-CMD-RecordJobWorkServiceInvoice",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordJobWorkServiceInvoice",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AllocateProductionCost",
+      "title": "DB guarantee mapping for AT-CMD-AllocateProductionCost",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AllocateProductionCost",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CorrectProductionOrCustodyRecord",
+      "title": "DB guarantee mapping for AT-CMD-CorrectProductionOrCustodyRecord",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CorrectProductionOrCustodyRecord",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ConfigureCampaignObjectives",
+      "title": "DB guarantee mapping for AT-CMD-ConfigureCampaignObjectives",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ConfigureCampaignObjectives",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateCampaignActivity",
+      "title": "DB guarantee mapping for AT-CMD-CreateCampaignActivity",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateCampaignActivity",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-UpdateCampaignProgress",
+      "title": "DB guarantee mapping for AT-CMD-UpdateCampaignProgress",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-UpdateCampaignProgress",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordCampaignIssue",
+      "title": "DB guarantee mapping for AT-CMD-RecordCampaignIssue",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordCampaignIssue",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-UploadCreativeAssetMetadata",
+      "title": "DB guarantee mapping for AT-CMD-UploadCreativeAssetMetadata",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-UploadCreativeAssetMetadata",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateCreativeVersion",
+      "title": "DB guarantee mapping for AT-CMD-CreateCreativeVersion",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateCreativeVersion",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-SubmitCreativeForApproval",
+      "title": "DB guarantee mapping for AT-CMD-SubmitCreativeForApproval",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-SubmitCreativeForApproval",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-DecideCreativeApproval",
+      "title": "DB guarantee mapping for AT-CMD-DecideCreativeApproval",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-DecideCreativeApproval",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CreateContentCalendarActivity",
+      "title": "DB guarantee mapping for AT-CMD-CreateContentCalendarActivity",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CreateContentCalendarActivity",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ConfirmPublishing",
+      "title": "DB guarantee mapping for AT-CMD-ConfirmPublishing",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ConfirmPublishing",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordCampaignSpend",
+      "title": "DB guarantee mapping for AT-CMD-RecordCampaignSpend",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordCampaignSpend",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordMediaBooking",
+      "title": "DB guarantee mapping for AT-CMD-RecordMediaBooking",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordMediaBooking",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordClientFunding",
+      "title": "DB guarantee mapping for AT-CMD-RecordClientFunding",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordClientFunding",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RecordCampaignResult",
+      "title": "DB guarantee mapping for AT-CMD-RecordCampaignResult",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RecordCampaignResult",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CorrectCampaignResult",
+      "title": "DB guarantee mapping for AT-CMD-CorrectCampaignResult",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CorrectCampaignResult",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReviseCampaignPlan",
+      "title": "DB guarantee mapping for AT-CMD-ReviseCampaignPlan",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReviseCampaignPlan",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CloseCampaign",
+      "title": "DB guarantee mapping for AT-CMD-CloseCampaign",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CloseCampaign",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReviseTarget",
+      "title": "DB guarantee mapping for AT-CMD-ReviseTarget",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReviseTarget",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReviseBudget",
+      "title": "DB guarantee mapping for AT-CMD-ReviseBudget",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReviseBudget",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-SubmitApprovalRequest",
+      "title": "DB guarantee mapping for AT-CMD-SubmitApprovalRequest",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-SubmitApprovalRequest",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ApproveRequest",
+      "title": "DB guarantee mapping for AT-CMD-ApproveRequest",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ApproveRequest",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RejectRequest",
+      "title": "DB guarantee mapping for AT-CMD-RejectRequest",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RejectRequest",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-WithdrawApprovalRequest",
+      "title": "DB guarantee mapping for AT-CMD-WithdrawApprovalRequest",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-WithdrawApprovalRequest",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-PostUpdate",
+      "title": "DB guarantee mapping for AT-CMD-PostUpdate",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-PostUpdate",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ReportIssue",
+      "title": "DB guarantee mapping for AT-CMD-ReportIssue",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ReportIssue",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ResolveIssue",
+      "title": "DB guarantee mapping for AT-CMD-ResolveIssue",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ResolveIssue",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-AttachEvidence",
+      "title": "DB guarantee mapping for AT-CMD-AttachEvidence",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-AttachEvidence",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-SaveDraft",
+      "title": "DB guarantee mapping for AT-CMD-SaveDraft",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-SaveDraft",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-ResumeDraft",
+      "title": "DB guarantee mapping for AT-CMD-ResumeDraft",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-ResumeDraft",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-DiscardDraft",
+      "title": "DB guarantee mapping for AT-CMD-DiscardDraft",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-DiscardDraft",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-GenerateStory",
+      "title": "DB guarantee mapping for AT-CMD-GenerateStory",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-GenerateStory",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-SaveStorySnapshot",
+      "title": "DB guarantee mapping for AT-CMD-SaveStorySnapshot",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-SaveStorySnapshot",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RegenerateStoryVersion",
+      "title": "DB guarantee mapping for AT-CMD-RegenerateStoryVersion",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RegenerateStoryVersion",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-RequestStoryExport",
+      "title": "DB guarantee mapping for AT-CMD-RequestStoryExport",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-RequestStoryExport",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-MAP-AT-CMD-CancelStoryGenerationJob",
+      "title": "DB guarantee mapping for AT-CMD-CancelStoryGenerationJob",
+      "status": "PROPOSED",
+      "executed": false,
+      "p12TestId": "AT-CMD-CancelStoryGenerationJob",
+      "mapsP12": true
+    },
+    {
+      "id": "DB-ATC-FIFO-001",
+      "title": "FIFO layer consumption and conservation",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-01",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-FIFO-002",
+      "title": "Unknown acquisition cost without fabricated zero",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-01",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-FIFO-003",
+      "title": "Transfer cost-layer preservation",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-01",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-FIFO-004",
+      "title": "Original cost references for returns",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-01",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-ALLOC-001",
+      "title": "Allocation weights not summing to 1.0 rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-02",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-ALLOC-002",
+      "title": "Allocation rounding and residual conservation",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-02",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-ALLOC-003",
+      "title": "Unauthorized allocation override rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-02",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-ALLOC-004",
+      "title": "Duplicate overhead allocation rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-02",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-ALLOC-005",
+      "title": "Customer-owned output excluded from owned valuation",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-02",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-FX-001",
+      "title": "Cross-currency settlement rejection",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-03",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-FX-002",
+      "title": "Same-currency settlement with unreconciled base-currency difference rejected",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-03",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-FX-003",
+      "title": "No partial obligation updates on rejected FX settlement",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-03",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-TAX-001",
+      "title": "Incomplete tax classification suspense not zero",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-04",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-TAX-002",
+      "title": "Tax snapshot immutability",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-04",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-XFER-001",
+      "title": "Unsupported registration mismatch rejection before dispatch",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-05",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-XFER-002",
+      "title": "No artificial revenue from internal transfer",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-05",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-CON-001",
+      "title": "Consignment custody excluded from owned valuation",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-07",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-CON-002",
+      "title": "Unsupported commission posting rejection",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "ENG-P13-07",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-LEG-001",
+      "title": "Legacy schema preservation; V103 not applied",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "LEGACY",
+      "addedIn": "P1.3A"
+    },
+    {
+      "id": "DB-ATC-COR-001",
+      "title": "Atomic financial and inventory correction",
+      "status": "PROPOSED",
+      "executed": false,
+      "mapsP12": true,
+      "engineeringDecisionId": "CORRECTION",
+      "addedIn": "P1.3A"
+    }
+  ],
+  "note": "PROPOSED only \u2014 none executed in P1.3A",
+  "phase": "P1.3A"
+}

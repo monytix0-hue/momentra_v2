@@ -1,0 +1,2853 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "commandId": "CreateCompany",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "tables": [
+        "audit.audit_record",
+        "biz.company",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "UpdateCompanySettings",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "tables": [
+        "audit.audit_record",
+        "biz.company",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "InviteCompanyMember",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.company",
+        "biz.company_invite",
+        "biz.company_membership",
+        "biz.moment_grant",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RedeemCompanyInvite",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.company",
+        "biz.company_invite",
+        "biz.company_membership",
+        "biz.moment_grant",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AssignMomentRole",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.company",
+        "biz.company_invite",
+        "biz.company_membership",
+        "biz.moment_grant",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ConfigureApprovalPolicy",
+      "kind": "canonical",
+      "owningModule": "approvals",
+      "tables": [
+        "audit.audit_record",
+        "biz.approval_threshold_rule",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RevokeAccess",
+      "kind": "canonical",
+      "owningModule": "company_access",
+      "tables": [
+        "audit.audit_record",
+        "biz.company_membership",
+        "biz.moment_grant",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateMomentSetupDraft",
+      "kind": "draft",
+      "owningModule": "guided_setup",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.draft",
+        "biz.moment_capability",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "UpdateMomentSetup",
+      "kind": "draft",
+      "owningModule": "guided_setup",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.draft",
+        "biz.moment_capability",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ConfigureMomentCapabilities",
+      "kind": "canonical",
+      "owningModule": "guided_setup",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.draft",
+        "biz.moment_capability",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ActivateMoment",
+      "kind": "canonical",
+      "owningModule": "guided_setup",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.draft",
+        "biz.moment_capability",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "UpdateAuthorizedMomentSettings",
+      "kind": "canonical",
+      "owningModule": "guided_setup",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "biz.draft",
+        "biz.moment_capability",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CloseMoment",
+      "kind": "canonical",
+      "owningModule": "moment_lifecycle",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ArchiveMoment",
+      "kind": "canonical",
+      "owningModule": "moment_lifecycle",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReopenMoment",
+      "kind": "canonical",
+      "owningModule": "moment_lifecycle",
+      "tables": [
+        "audit.audit_record",
+        "biz.business_moment",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateProduct",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.product",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "UpdateProduct",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.product",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateMaterial",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.product",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateCategory",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.category",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateSubcategory",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.category",
+        "biz.channel",
+        "biz.product",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateUnitConversion",
+      "kind": "canonical",
+      "owningModule": "units_conversions",
+      "tables": [
+        "audit.audit_record",
+        "biz.unit_conversion",
+        "biz.unit_of_measure",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateCustomer",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "tables": [
+        "audit.audit_record",
+        "biz.party",
+        "biz.party_relationship",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateBuyer",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "tables": [
+        "audit.audit_record",
+        "biz.party",
+        "biz.party_relationship",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateSupplier",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "tables": [
+        "audit.audit_record",
+        "biz.party",
+        "biz.party_relationship",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreatePrincipal",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "tables": [
+        "audit.audit_record",
+        "biz.party",
+        "biz.party_relationship",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateJobWorker",
+      "kind": "canonical",
+      "owningModule": "parties_relationships",
+      "tables": [
+        "audit.audit_record",
+        "biz.party",
+        "biz.party_relationship",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateLocation",
+      "kind": "canonical",
+      "owningModule": "locations",
+      "tables": [
+        "audit.audit_record",
+        "biz.location",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateChannel",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.channel",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateMachine",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.category",
+        "biz.channel",
+        "biz.product",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateBomRecipe",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.bom_recipe",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record",
+        "biz.cost_allocation_template",
+        "biz.cost_allocation_template_line",
+        "biz.production_allocation_override"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReviseBomRecipe",
+      "kind": "canonical",
+      "owningModule": "catalogue_categories",
+      "tables": [
+        "audit.audit_record",
+        "biz.bom_recipe",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record",
+        "biz.cost_allocation_template",
+        "biz.cost_allocation_template_line",
+        "biz.production_allocation_override"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordSale",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.fx_snapshot",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "invoice_ar",
+        "inventory": "none_unless_handover",
+        "tax": "snapshot_or_incomplete",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordPurchase",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.fx_snapshot",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "invoice_ap",
+        "inventory": "none_unless_receipt",
+        "tax": "snapshot_or_incomplete",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordExpense",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.journal_entry",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "expense_ap_or_cash",
+        "inventory": "none",
+        "tax": "none_standalone_calculator",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CollectMoney",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.fx_snapshot",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.settlement",
+        "biz.settlement_allocation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "cash_allocation",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "PaySomeone",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.fx_snapshot",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.settlement",
+        "biz.settlement_allocation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "cash_allocation",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordCustomerAdvance",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.advance",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "advance_liability",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AllocateAdvance",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.advance",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.settlement_allocation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "advance_allocation",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordOpeningReceivable",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.obligation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "opening_ar",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordOpeningPayable",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.obligation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "opening_ap",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordCredit",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.obligation",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "credit",
+        "inventory": "none_unless_return",
+        "tax": "original_snapshot",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordRefund",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "cash_refund",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CorrectOrReversePostedRecord",
+      "kind": "correction",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "reversal_replacement",
+        "inventory": "as_applicable",
+        "tax": "preserve_original_snapshots",
+        "reservation": "as_applicable",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ConfigureTaxProfile",
+      "kind": "canonical",
+      "owningModule": "taxation",
+      "tables": [
+        "audit.audit_record",
+        "biz.tax_classification",
+        "biz.tax_jurisdiction",
+        "biz.tax_registration",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "config_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ResolveIncompleteTaxClassification",
+      "kind": "canonical",
+      "owningModule": "taxation",
+      "tables": [
+        "audit.audit_record",
+        "biz.tax_classification",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "tax_classification_only",
+        "inventory": "none",
+        "tax": "complete_snapshot",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CaptureFxSnapshot",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.fx_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "fx_snapshot",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordClientInvoice",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.obligation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "client_ar",
+        "inventory": "none",
+        "tax": "snapshot_or_incomplete",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordClientCollection",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.journal_entry",
+        "biz.obligation",
+        "biz.settlement",
+        "biz.settlement_allocation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "cash_allocation",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.quotation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "IssueQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.quotation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReviseAndReissueQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_order",
+        "biz.legacy_source_map",
+        "biz.order_line",
+        "biz.quotation",
+        "biz.quotation_line",
+        "biz.quotation_version",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AcceptQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_order",
+        "biz.legacy_source_map",
+        "biz.order_line",
+        "biz.quotation",
+        "biz.quotation_line",
+        "biz.quotation_version",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ConvertQuotation",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.quotation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_only",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateCustomerOrder",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_order",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_only",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateSupplierOrder",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_order",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_only",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AmendCommitment",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_order",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_amend",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CancelCommitment",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_order",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_cancel",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "release_if_any",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "LinkInvoiceToSourceLines",
+      "kind": "canonical",
+      "owningModule": "orders_fulfilment",
+      "tables": [
+        "audit.audit_record",
+        "biz.journal_entry",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "invoice_link_only",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RejectRetailOrderCreation",
+      "kind": "ui_only",
+      "owningModule": "orders_fulfilment",
+      "tables": [],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordOpeningStock",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.cost_layer",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "opening_adjustment",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReceiveGoods",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.cost_layer",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "receipt",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "DispatchGoods",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "dispatch",
+        "tax": "none",
+        "reservation": "consume_if_any",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CompleteHandover",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "biz.pending_handover",
+        "biz.stock_reservation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "issue_from_reservation",
+        "tax": "none",
+        "reservation": "release_and_issue",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReserveStock",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.stock_reservation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "create",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReleaseReservation",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.stock_reservation",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "release",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AdjustStock",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "adjustment",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RequestStockTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "tables": [
+        "audit.audit_record",
+        "biz.catalogue_share_grant",
+        "biz.inventory_balance",
+        "biz.inventory_movement",
+        "biz.stock_request",
+        "biz.stock_reservation",
+        "biz.transfer",
+        "biz.transfer_line",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ApproveStockRequest",
+      "kind": "approval",
+      "owningModule": "connected_moments_transfers",
+      "tables": [
+        "audit.audit_record",
+        "biz.stock_request",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "create",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "InitiateTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "tables": [
+        "audit.audit_record",
+        "biz.transfer",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "gate_if_jurisdiction",
+        "reservation": "create",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "DispatchTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "biz.transfer",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "transfer_dispatch",
+        "tax": "none",
+        "reservation": "consume",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReceiveTransfer",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "biz.transfer",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "transfer_receipt",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReturnGoods",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none_or_linked_credit",
+        "inventory": "return",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CorrectPhysicalMovement",
+      "kind": "correction",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "correction",
+        "tax": "none",
+        "reservation": "as_applicable",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ShareCatalogueItem",
+      "kind": "canonical",
+      "owningModule": "connected_moments_transfers",
+      "tables": [
+        "audit.audit_record",
+        "biz.catalogue_share_grant",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "SetStockOwnershipTag",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "tag_only",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "FastSellCheckout",
+      "kind": "orchestration",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.commercial_document",
+        "biz.inventory_movement",
+        "biz.journal_entry",
+        "biz.pending_handover",
+        "biz.settlement",
+        "biz.stock_reservation",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "invoice_ar_and_tender",
+        "inventory": "issue_or_reserve",
+        "tax": "snapshot_or_incomplete",
+        "reservation": "if_deferred",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ApplySplitTender",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.journal_entry",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "tender_allocation",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "BuildRepeatSaleDraft",
+      "kind": "draft",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.advance",
+        "biz.commercial_document",
+        "biz.commercial_document_line",
+        "biz.fx_snapshot",
+        "biz.journal_entry",
+        "biz.journal_line",
+        "biz.obligation",
+        "biz.settlement",
+        "biz.settlement_allocation",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecoverLegacyRetailFulfilment",
+      "kind": "canonical",
+      "owningModule": "inventory",
+      "tables": [
+        "audit.audit_record",
+        "biz.legacy_source_map",
+        "biz.pending_handover",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "recovery_issue",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateProductionPlan",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.production_plan",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ApproveOrReleaseProductionPlan",
+      "kind": "approval",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.bom_line",
+        "biz.bom_recipe",
+        "biz.inventory_balance",
+        "biz.inventory_movement",
+        "biz.job_work_line",
+        "biz.job_work_order",
+        "biz.production_consumption",
+        "biz.production_cost_allocation",
+        "biz.production_output",
+        "biz.production_plan",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "StartProduction",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "SaveProductionProgress",
+      "kind": "draft",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordMaterialConsumption",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "consumption",
+        "tax": "none",
+        "reservation": "consume_if_any",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReturnUnusedMaterials",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "return_unused",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordProductionOutputs",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.cost_layer",
+        "biz.inventory_movement",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record",
+        "biz.cost_allocation_template",
+        "biz.cost_allocation_template_line",
+        "biz.production_allocation_override"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none_until_qc_release",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordQcDisposition",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.bom_line",
+        "biz.bom_recipe",
+        "biz.inventory_balance",
+        "biz.inventory_movement",
+        "biz.job_work_line",
+        "biz.job_work_order",
+        "biz.production_consumption",
+        "biz.production_cost_allocation",
+        "biz.production_output",
+        "biz.production_plan",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReleaseAcceptedOutput",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.cost_layer",
+        "biz.inventory_movement",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "release_accepted",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "PackProducts",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "pack_conversion",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordRework",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.inventory_movement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "rework",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateJobWorkOrder",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.job_work_order",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_only",
+        "inventory": "none",
+        "tax": "estimate_only",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordJobWorkCustodyMovement",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.bom_line",
+        "biz.bom_recipe",
+        "biz.inventory_balance",
+        "biz.inventory_movement",
+        "biz.job_work_line",
+        "biz.job_work_order",
+        "biz.production_consumption",
+        "biz.production_cost_allocation",
+        "biz.production_output",
+        "biz.production_plan",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "custody_only",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordCompletedBillableWork",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.job_work_order",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordJobWorkServiceInvoice",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.journal_entry",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "service_invoice",
+        "inventory": "none",
+        "tax": "snapshot",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AllocateProductionCost",
+      "kind": "canonical",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.journal_entry",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "cost_allocation_not_expense",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CorrectProductionOrCustodyRecord",
+      "kind": "correction",
+      "owningModule": "manufacturing_production",
+      "tables": [
+        "audit.audit_record",
+        "biz.bom_line",
+        "biz.bom_recipe",
+        "biz.inventory_balance",
+        "biz.inventory_movement",
+        "biz.job_work_line",
+        "biz.job_work_order",
+        "biz.production_consumption",
+        "biz.production_cost_allocation",
+        "biz.production_output",
+        "biz.production_plan",
+        "biz.production_run",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "as_applicable",
+        "tax": "none",
+        "reservation": "as_applicable",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ConfigureCampaignObjectives",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateCampaignActivity",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign_activity",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "UpdateCampaignProgress",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign_activity",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordCampaignIssue",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.campaign_result_observation",
+        "biz.client_funding_receipt",
+        "biz.commercial_document",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.metric_definition",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "UploadCreativeAssetMetadata",
+      "kind": "canonical",
+      "owningModule": "media_attachments",
+      "tables": [
+        "audit.audit_record",
+        "biz.creative_asset",
+        "biz.evidence_attachment",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateCreativeVersion",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "SubmitCreativeForApproval",
+      "kind": "approval",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.creative_version",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "DecideCreativeApproval",
+      "kind": "approval",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.campaign_result_observation",
+        "biz.client_funding_receipt",
+        "biz.commercial_document",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.metric_definition",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CreateContentCalendarActivity",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.campaign_result_observation",
+        "biz.client_funding_receipt",
+        "biz.commercial_document",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.metric_definition",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ConfirmPublishing",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign_activity",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordCampaignSpend",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.journal_entry",
+        "biz.media_booking",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "expense_ap_or_cash",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordMediaBooking",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.campaign_result_observation",
+        "biz.client_funding_receipt",
+        "biz.commercial_document",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.metric_definition",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "commitment_only",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordClientFunding",
+      "kind": "canonical",
+      "owningModule": "finance",
+      "tables": [
+        "audit.audit_record",
+        "biz.advance",
+        "biz.commercial_document",
+        "biz.commercial_document_line",
+        "biz.fx_snapshot",
+        "biz.journal_entry",
+        "biz.journal_line",
+        "biz.obligation",
+        "biz.settlement",
+        "biz.settlement_allocation",
+        "biz.tax_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "funding_liability",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RecordCampaignResult",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.campaign_result_observation",
+        "biz.client_funding_receipt",
+        "biz.commercial_document",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.metric_definition",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "result_observation",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CorrectCampaignResult",
+      "kind": "correction",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.campaign_result_observation",
+        "biz.client_funding_receipt",
+        "biz.commercial_document",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.metric_definition",
+        "biz.obligation",
+        "biz.settlement",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "result_correction",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReviseCampaignPlan",
+      "kind": "canonical",
+      "owningModule": "plans_targets",
+      "tables": [
+        "audit.audit_record",
+        "biz.budget",
+        "biz.plan_target",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CloseCampaign",
+      "kind": "canonical",
+      "owningModule": "marketing_campaigns",
+      "tables": [
+        "audit.audit_record",
+        "biz.campaign",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReviseTarget",
+      "kind": "canonical",
+      "owningModule": "plans_targets",
+      "tables": [
+        "audit.audit_record",
+        "biz.plan_target",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReviseBudget",
+      "kind": "canonical",
+      "owningModule": "plans_targets",
+      "tables": [
+        "audit.audit_record",
+        "biz.budget",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "SubmitApprovalRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "tables": [
+        "audit.audit_record",
+        "biz.approval_request",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ApproveRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "tables": [
+        "audit.audit_record",
+        "biz.approval_request",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none_until_bound_command_posts",
+        "inventory": "none_until_bound_command_posts",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RejectRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "tables": [
+        "audit.audit_record",
+        "biz.approval_request",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "WithdrawApprovalRequest",
+      "kind": "approval",
+      "owningModule": "approvals",
+      "tables": [
+        "audit.audit_record",
+        "biz.approval_request",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "PostUpdate",
+      "kind": "canonical",
+      "owningModule": "activity_evidence",
+      "tables": [
+        "audit.audit_record",
+        "biz.activity_update",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ReportIssue",
+      "kind": "canonical",
+      "owningModule": "activity_evidence",
+      "tables": [
+        "audit.audit_record",
+        "biz.activity_update",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ResolveIssue",
+      "kind": "canonical",
+      "owningModule": "activity_evidence",
+      "tables": [
+        "audit.audit_record",
+        "biz.activity_update",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "AttachEvidence",
+      "kind": "canonical",
+      "owningModule": "media_attachments",
+      "tables": [
+        "audit.audit_record",
+        "biz.evidence_attachment",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "SaveDraft",
+      "kind": "draft",
+      "owningModule": "drafts",
+      "tables": [
+        "audit.audit_record",
+        "biz.draft",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "ResumeDraft",
+      "kind": "draft",
+      "owningModule": "drafts",
+      "tables": [
+        "audit.audit_record",
+        "biz.draft",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "DiscardDraft",
+      "kind": "draft",
+      "owningModule": "drafts",
+      "tables": [
+        "audit.audit_record",
+        "biz.draft",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "GenerateStory",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "tables": [
+        "audit.audit_record",
+        "biz.story_generation_job",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "SaveStorySnapshot",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "tables": [
+        "audit.audit_record",
+        "biz.story_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RegenerateStoryVersion",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "tables": [
+        "audit.audit_record",
+        "biz.story_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "RequestStoryExport",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "tables": [
+        "audit.audit_record",
+        "biz.story_generation_job",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    },
+    {
+      "commandId": "CancelStoryGenerationJob",
+      "kind": "canonical",
+      "owningModule": "memory_stories",
+      "tables": [
+        "audit.audit_record",
+        "biz.story_generation_job",
+        "biz.story_snapshot",
+        "events.domain_event",
+        "events.outbox_event",
+        "platform.idempotency_record"
+      ],
+      "postingEffects": {
+        "financial": "none",
+        "inventory": "none",
+        "tax": "none",
+        "reservation": "none",
+        "observational": "none",
+        "audit": "required"
+      }
+    }
+  ],
+  "unmappedCommands": [],
+  "phase": "P1.3A"
+}

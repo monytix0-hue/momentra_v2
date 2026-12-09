@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "stages": [
+    {
+      "stageId": "M1",
+      "name": "Create schema biz + extensions deps",
+      "dependsOn": [],
+      "creates": [
+        "SCHEMA biz"
+      ],
+      "preconditions": [
+        "legacy business.* intact",
+        "V103 not applied"
+      ]
+    },
+    {
+      "stageId": "M2",
+      "name": "Company, membership, moment, grants",
+      "dependsOn": [
+        "M1"
+      ],
+      "creates": [
+        "company",
+        "company_membership",
+        "company_invite",
+        "business_moment",
+        "moment_capability",
+        "moment_grant",
+        "approval_threshold_rule"
+      ]
+    },
+    {
+      "stageId": "M3",
+      "name": "Masters",
+      "dependsOn": [
+        "M2"
+      ],
+      "creates": [
+        "party",
+        "location",
+        "channel",
+        "category",
+        "uom",
+        "product"
+      ]
+    },
+    {
+      "stageId": "M4",
+      "name": "Tax and FX config + snapshot tables",
+      "dependsOn": [
+        "M2"
+      ],
+      "creates": [
+        "tax_*",
+        "fx_snapshot"
+      ]
+    },
+    {
+      "stageId": "M5",
+      "name": "Finance journal and commercial docs",
+      "dependsOn": [
+        "M3",
+        "M4"
+      ],
+      "creates": [
+        "system_account",
+        "journal_*",
+        "commercial_*",
+        "obligation",
+        "settlement*"
+      ]
+    },
+    {
+      "stageId": "M6",
+      "name": "Inventory ledger, balances, reservations, cost layers",
+      "dependsOn": [
+        "M3"
+      ],
+      "creates": [
+        "inventory_*",
+        "stock_reservation",
+        "pending_handover",
+        "cost_*"
+      ]
+    },
+    {
+      "stageId": "M7",
+      "name": "Quotations and orders",
+      "dependsOn": [
+        "M3"
+      ],
+      "creates": [
+        "quotation*",
+        "commercial_order",
+        "order_line"
+      ]
+    },
+    {
+      "stageId": "M8",
+      "name": "Transfers and catalogue share",
+      "dependsOn": [
+        "M6"
+      ],
+      "creates": [
+        "transfer*",
+        "stock_request",
+        "catalogue_share_grant"
+      ]
+    },
+    {
+      "stageId": "M9",
+      "name": "Manufacturing and job work",
+      "dependsOn": [
+        "M6"
+      ],
+      "creates": [
+        "bom*",
+        "production_*",
+        "job_work_*"
+      ]
+    },
+    {
+      "stageId": "M10",
+      "name": "Marketing",
+      "dependsOn": [
+        "M5"
+      ],
+      "creates": [
+        "campaign*",
+        "creative*",
+        "media_booking",
+        "observations"
+      ]
+    },
+    {
+      "stageId": "M11",
+      "name": "Plans, approvals, drafts, activity, stories",
+      "dependsOn": [
+        "M2"
+      ],
+      "creates": [
+        "plan_target",
+        "budget",
+        "approval_request",
+        "draft",
+        "activity*",
+        "story_*"
+      ]
+    },
+    {
+      "stageId": "M12",
+      "name": "Legacy map + projection watermarks",
+      "dependsOn": [
+        "M5",
+        "M6",
+        "M7"
+      ],
+      "creates": [
+        "legacy_source_map",
+        "projection_watermark"
+      ]
+    },
+    {
+      "stageId": "M13",
+      "name": "Constraints, balance triggers, RLS policies (app still authorizes)",
+      "dependsOn": [
+        "M12"
+      ],
+      "creates": [
+        "checks",
+        "triggers",
+        "indexes"
+      ]
+    }
+  ],
+  "executable": false,
+  "v103": "FORBIDDEN"
+}

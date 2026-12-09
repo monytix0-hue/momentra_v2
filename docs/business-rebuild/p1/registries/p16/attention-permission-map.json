@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6",
+  "mappings": [
+    {
+      "ruleId": "ATTN-OVERDUE-AR",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-OVERDUE-AP",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-LOW-STOCK",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-OOS",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-PENDING-HANDOVER",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-PENDING-DISPATCH",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-PENDING-RECEIPT",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-TRANSFER-DELAY",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-MAT-SHORT",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-PROD-DELAY",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-PROD-OVERCOMMIT",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-QC-HOLD",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-REWORK",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-JW-DELAY",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-CAMP-DELAY",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-CREATIVE-APPROVAL",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-APPROVAL",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-BUDGET",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-TARGET-RISK",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-INCOMPLETE-COST",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-INCOMPLETE-TAX",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-FX-MISSING",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-FX-UNSUPPORTED",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    },
+    {
+      "ruleId": "ATTN-UNSUPPORTED-RECON",
+      "requiredPermissionIds": [
+        "PERM-ATTN-READ",
+        "PERM-MOMENT-READ"
+      ],
+      "maskFinancialInNotification": true
+    }
+  ]
+}

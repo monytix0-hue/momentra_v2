@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.7A",
+  "generatedAt": "2026-12-09T15:05:18Z",
+  "runtimeTestsExecuted": 0,
+  "designOnly": true,
+  "unauthorizedRuntimeChanges": 0,
+  "closureNamespace": "registries/p17a-closure",
+  "diagnosticNamespacePreserved": "registries/p17a",
+  "envelope": {
+    "schemaVersion": "1.0.0-draft",
+    "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+    "baselineTag": "business-rebuild-p0-complete",
+    "phase": "P1.7A",
+    "generatedAt": "2026-12-09T15:05:18Z",
+    "runtimeTestsExecuted": 0,
+    "designOnly": true,
+    "unauthorizedRuntimeChanges": 0,
+    "closureNamespace": "registries/p17a-closure",
+    "diagnosticNamespacePreserved": "registries/p17a",
+    "extends": "registries/command-registry.json platformConventions",
+    "canonicalProcessor": "backend/typescript/src/platform/transaction/run-command.ts",
+    "noAlternateWriteApi": true,
+    "fields": [
+      {
+        "name": "clientCommandId",
+        "required": true,
+        "description": "Client-generated stable command ID"
+      },
+      {
+        "name": "idempotencyKey",
+        "required": true
+      },
+      {
+        "name": "deviceInstallationId",
+        "required": true
+      },
+      {
+        "name": "commandSchemaVersion",
+        "required": true
+      },
+      {
+        "name": "companyId",
+        "required": true
+      },
+      {
+        "name": "momentId",
+        "required": true
+      },
+      {
+        "name": "localSequence",
+        "required": true
+      },
+      {
+        "name": "dependencyClientCommandIds",
+        "required": false,
+        "type": "string[]"
+      },
+      {
+        "name": "clientEntityIds",
+        "required": false,
+        "type": "object"
+      },
+      {
+        "name": "expectedSourceVersions",
+        "required": false,
+        "type": "object"
+      },
+      {
+        "name": "clientEffectiveAt",
+        "required": false
+      },
+      {
+        "name": "clientOccurredAt",
+        "required": false
+      },
+      {
+        "name": "timeZone",
+        "required": true
+      },
+      {
+        "name": "localCreatedAt",
+        "required": true
+      },
+      {
+        "name": "payload",
+        "required": true
+      },
+      {
+        "name": "payloadHash",
+        "required": true
+      },
+      {
+        "name": "offlineOrigin",
+        "required": true,
+        "type": "object"
+      },
+      {
+        "name": "cachedEvidenceVersions",
+        "required": false
+      },
+      {
+        "name": "acknowledgementEvidence",
+        "required": false
+      }
+    ],
+    "untrustedClientClaims": [
+      "roles",
+      "ownership",
+      "authorization",
+      "profitVisibility"
+    ]
+  },
+  "canonicalCommandRegistry": "registries/command-registry.json"
+}

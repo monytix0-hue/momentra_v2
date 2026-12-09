@@ -1,0 +1,572 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "mappings": [
+    {
+      "entityId": "Company",
+      "module": "company_access",
+      "tables": [
+        "biz.company"
+      ]
+    },
+    {
+      "entityId": "CompanyMembership",
+      "module": "company_access",
+      "tables": [
+        "biz.company_membership"
+      ]
+    },
+    {
+      "entityId": "BusinessMoment",
+      "module": "moment_lifecycle",
+      "tables": [
+        "biz.business_moment"
+      ]
+    },
+    {
+      "entityId": "MomentConfiguration",
+      "module": "guided_setup",
+      "tables": [
+        "biz.business_moment",
+        "biz.moment_capability"
+      ]
+    },
+    {
+      "entityId": "ProductSku",
+      "module": "catalogue_categories",
+      "tables": [
+        "biz.product"
+      ]
+    },
+    {
+      "entityId": "Material",
+      "module": "catalogue_categories",
+      "tables": [
+        "biz.product"
+      ]
+    },
+    {
+      "entityId": "Category",
+      "module": "catalogue_categories",
+      "tables": [
+        "biz.category"
+      ]
+    },
+    {
+      "entityId": "BomRecipe",
+      "module": "catalogue_categories",
+      "tables": [
+        "biz.bom_recipe"
+      ]
+    },
+    {
+      "entityId": "UnitConversion",
+      "module": "units_conversions",
+      "tables": [
+        "biz.unit_of_measure",
+        "biz.unit_conversion"
+      ]
+    },
+    {
+      "entityId": "Party",
+      "module": "parties_relationships",
+      "tables": [
+        "biz.party"
+      ]
+    },
+    {
+      "entityId": "PrincipalRelationship",
+      "module": "parties_relationships",
+      "tables": [
+        "biz.party_relationship"
+      ]
+    },
+    {
+      "entityId": "JobWorker",
+      "module": "parties_relationships",
+      "tables": [
+        "biz.party"
+      ]
+    },
+    {
+      "entityId": "Location",
+      "module": "locations",
+      "tables": [
+        "biz.location"
+      ]
+    },
+    {
+      "entityId": "Channel",
+      "module": "catalogue_categories",
+      "tables": [
+        "biz.channel"
+      ]
+    },
+    {
+      "entityId": "TaxConfiguration",
+      "module": "taxation",
+      "tables": [
+        "biz.tax_registration",
+        "biz.tax_classification"
+      ]
+    },
+    {
+      "entityId": "SaleInvoice",
+      "module": "finance",
+      "tables": [
+        "biz.commercial_document"
+      ]
+    },
+    {
+      "entityId": "PurchaseInvoice",
+      "module": "finance",
+      "tables": [
+        "biz.commercial_document"
+      ]
+    },
+    {
+      "entityId": "Expense",
+      "module": "finance",
+      "tables": [
+        "biz.commercial_document"
+      ]
+    },
+    {
+      "entityId": "CollectionAllocation",
+      "module": "finance",
+      "tables": [
+        "biz.obligation",
+        "biz.settlement_allocation"
+      ]
+    },
+    {
+      "entityId": "PaymentAllocation",
+      "module": "finance",
+      "tables": [
+        "biz.obligation",
+        "biz.settlement_allocation"
+      ]
+    },
+    {
+      "entityId": "OpeningReceivable",
+      "module": "finance",
+      "tables": [
+        "biz.obligation"
+      ]
+    },
+    {
+      "entityId": "OpeningPayable",
+      "module": "finance",
+      "tables": [
+        "biz.obligation"
+      ]
+    },
+    {
+      "entityId": "CustomerOrder",
+      "module": "orders_fulfilment",
+      "tables": [
+        "biz.commercial_order"
+      ]
+    },
+    {
+      "entityId": "SupplierOrder",
+      "module": "orders_fulfilment",
+      "tables": [
+        "biz.commercial_order"
+      ]
+    },
+    {
+      "entityId": "Quotation",
+      "module": "orders_fulfilment",
+      "tables": [
+        "biz.quotation"
+      ]
+    },
+    {
+      "entityId": "OrderLine",
+      "module": "orders_fulfilment",
+      "tables": [
+        "biz.order_line"
+      ]
+    },
+    {
+      "entityId": "DispatchMovement",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_movement"
+      ]
+    },
+    {
+      "entityId": "ReceiptMovement",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_movement"
+      ]
+    },
+    {
+      "entityId": "StockAdjustment",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_movement"
+      ]
+    },
+    {
+      "entityId": "StockLedgerEntry",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_movement",
+        "biz.inventory_balance",
+        "biz.cost_layer"
+      ]
+    },
+    {
+      "entityId": "OpeningStock",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_movement"
+      ]
+    },
+    {
+      "entityId": "ReturnCredit",
+      "module": "finance",
+      "tables": [
+        "biz.commercial_document"
+      ]
+    },
+    {
+      "entityId": "ConnectedTransfer",
+      "module": "connected_moments_transfers",
+      "tables": [
+        "biz.transfer"
+      ]
+    },
+    {
+      "entityId": "CatalogueShare",
+      "module": "connected_moments_transfers",
+      "tables": [
+        "biz.catalogue_share_grant"
+      ]
+    },
+    {
+      "entityId": "PlanTargetVersion",
+      "module": "plans_targets",
+      "tables": [
+        "biz.plan_target"
+      ]
+    },
+    {
+      "entityId": "ApprovalRequest",
+      "module": "approvals",
+      "tables": [
+        "biz.approval_request"
+      ]
+    },
+    {
+      "entityId": "ActivityUpdate",
+      "module": "activity_evidence",
+      "tables": [
+        "biz.activity_update"
+      ]
+    },
+    {
+      "entityId": "MediaAttachment",
+      "module": "media_attachments",
+      "tables": [
+        "biz.evidence_attachment"
+      ]
+    },
+    {
+      "entityId": "DraftSnapshot",
+      "module": "drafts",
+      "tables": [
+        "biz.draft"
+      ]
+    },
+    {
+      "entityId": "WidgetProjection",
+      "module": "analytics",
+      "tables": [
+        "biz.projection_watermark"
+      ]
+    },
+    {
+      "entityId": "MomentStorySnapshot",
+      "module": "memory_stories",
+      "tables": [
+        "biz.story_generation_job",
+        "biz.story_snapshot"
+      ]
+    },
+    {
+      "entityId": "ProductionPlan",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.production_plan"
+      ]
+    },
+    {
+      "entityId": "ProductionRun",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.production_run"
+      ]
+    },
+    {
+      "entityId": "QcLotDisposition",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.production_output"
+      ]
+    },
+    {
+      "entityId": "PackConversion",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.production_output"
+      ]
+    },
+    {
+      "entityId": "ReworkRun",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.production_output"
+      ]
+    },
+    {
+      "entityId": "JobWorkOrder",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.job_work_order"
+      ]
+    },
+    {
+      "entityId": "JobWorkCustodyMovement",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.inventory_movement"
+      ]
+    },
+    {
+      "entityId": "JobWorkServiceInvoice",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.commercial_document"
+      ]
+    },
+    {
+      "entityId": "CustodyStock",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_movement",
+        "biz.inventory_balance"
+      ]
+    },
+    {
+      "entityId": "ProductionCostAllocation",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.cost_layer",
+        "biz.production_cost_allocation"
+      ]
+    },
+    {
+      "entityId": "Machine",
+      "module": "catalogue_categories",
+      "tables": [
+        "biz.product"
+      ]
+    },
+    {
+      "entityId": "CampaignMembership",
+      "module": "company_access",
+      "tables": [
+        "biz.campaign"
+      ]
+    },
+    {
+      "entityId": "CampaignClient",
+      "module": "parties_relationships",
+      "tables": [
+        "biz.party"
+      ]
+    },
+    {
+      "entityId": "CampaignActivity",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.campaign_activity"
+      ]
+    },
+    {
+      "entityId": "Milestone",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.campaign_activity"
+      ]
+    },
+    {
+      "entityId": "Deliverable",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.campaign_activity"
+      ]
+    },
+    {
+      "entityId": "CreativeVersion",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.creative_asset",
+        "biz.creative_version"
+      ]
+    },
+    {
+      "entityId": "ContentPlan",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.client_funding_receipt",
+        "biz.campaign_result_observation",
+        "biz.metric_definition",
+        "biz.commercial_document",
+        "biz.settlement",
+        "biz.obligation"
+      ]
+    },
+    {
+      "entityId": "PublishEvent",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.campaign",
+        "biz.campaign_activity",
+        "biz.creative_asset",
+        "biz.creative_version",
+        "biz.media_booking",
+        "biz.client_funding_receipt",
+        "biz.campaign_result_observation",
+        "biz.metric_definition",
+        "biz.commercial_document",
+        "biz.settlement",
+        "biz.obligation"
+      ]
+    },
+    {
+      "entityId": "MediaBooking",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.media_booking"
+      ]
+    },
+    {
+      "entityId": "ClientInvoice",
+      "module": "finance",
+      "tables": [
+        "biz.commercial_document"
+      ]
+    },
+    {
+      "entityId": "ClientFundingReceipt",
+      "module": "finance",
+      "tables": [
+        "biz.client_funding_receipt"
+      ]
+    },
+    {
+      "entityId": "ResultObservation",
+      "module": "marketing_campaigns",
+      "tables": [
+        "biz.campaign_result_observation"
+      ]
+    },
+    {
+      "entityId": "MetricDefinition",
+      "module": "plans_targets",
+      "tables": [
+        "biz.campaign_result_observation",
+        "biz.metric_definition"
+      ]
+    },
+    {
+      "entityId": "TaxClassificationState",
+      "module": "taxation",
+      "tables": [
+        "biz.tax_classification",
+        "biz.tax_snapshot"
+      ]
+    },
+    {
+      "entityId": "StockOwnershipTag",
+      "module": "inventory",
+      "tables": [
+        "biz.inventory_balance"
+      ]
+    },
+    {
+      "entityId": "RetailSourceRecovery",
+      "module": "inventory",
+      "tables": [
+        "biz.legacy_source_map"
+      ]
+    },
+    {
+      "entityId": "PendingHandoverIssue",
+      "module": "inventory",
+      "tables": [
+        "biz.stock_reservation",
+        "biz.pending_handover"
+      ]
+    },
+    {
+      "entityId": "StockReservation",
+      "module": "inventory",
+      "tables": [
+        "biz.stock_reservation"
+      ]
+    },
+    {
+      "entityId": "ManualOverheadAllocation",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.production_cost_allocation"
+      ]
+    },
+    {
+      "entityId": "JobWorkLineOwnership",
+      "module": "manufacturing_production",
+      "tables": [
+        "biz.job_work_order"
+      ]
+    },
+    {
+      "entityId": "FxRateSnapshot",
+      "module": "finance",
+      "tables": [
+        "biz.fx_snapshot"
+      ]
+    },
+    {
+      "entityId": "ApprovalThresholdRule",
+      "module": "approvals",
+      "tables": [
+        "biz.approval_threshold_rule"
+      ]
+    },
+    {
+      "entityId": "FulfilmentQuantitySet",
+      "module": "orders_fulfilment",
+      "tables": [
+        "biz.order_line"
+      ]
+    },
+    {
+      "entityId": "TaxJurisdictionConfig",
+      "module": "taxation",
+      "tables": [
+        "biz.tax_jurisdiction"
+      ]
+    }
+  ],
+  "orphanEntities": []
+}

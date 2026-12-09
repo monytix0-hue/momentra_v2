@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "approvalEvidence": "Product owner explicitly approved P1.6A authorization (2026-12-09)",
+  "approvalSession": "P1.6A authorization (2026-12-09)",
+  "policyId": "FIN-VIS-01",
+  "decisionId": "SEC-P16-02",
+  "status": "APPROVED_ACTIVE",
+  "financeTemplate": {
+    "roleId": "ROLE-TPL-FINANCE",
+    "financialVisibility": "OPERATIONAL",
+    "defaultProfitPermission": false,
+    "permissionIds": [
+      "PERM-ANALYTICS-READ",
+      "PERM-APPR-ACT",
+      "PERM-APPR-SUBMIT",
+      "PERM-AUDIT-READ",
+      "PERM-COMM-EXPENSE-WRITE",
+      "PERM-COMM-PURCHASE-WRITE",
+      "PERM-FIN-CORRECT",
+      "PERM-FIN-POST",
+      "PERM-FIN-READ",
+      "PERM-GOV-COMPANY-READ",
+      "PERM-MOMENT-READ",
+      "PERM-ORD-WRITE"
+    ]
+  },
+  "ownerAdminProfitAllowed": true,
+  "derivedInformationControls": [
+    "filter_before_aggregate",
+    "widget_completeness_masks",
+    "drilldown_field_allowlists",
+    "export_column_restrictions",
+    "ai_redaction",
+    "memory_story_snapshots",
+    "connected_moment_summaries"
+  ],
+  "explicitGrantRequiredForDelegatedProfit": true
+}

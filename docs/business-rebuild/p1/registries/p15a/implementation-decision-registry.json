@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.5A",
+  "approvalEvidence": "Product owner explicitly approved engineering decision dispositions (P1.5A authorization)",
+  "approvalSession": "P1.5A authorization (2026-12-09)",
+  "decisions": [
+    {
+      "id": "ENG-P14-03",
+      "status": "APPROVED \u2014 IMPLEMENTATION PENDING",
+      "canonicalOpenApi": "backend/typescript/openapi/momentra-v1.yaml",
+      "draftOpenApi": "docs/business-rebuild/p1/registries/p14/openapi.biz.v1.draft.json",
+      "activeMergeForbiddenInDesignPhases": true
+    },
+    {
+      "id": "ENG-P14-04",
+      "status": "APPROVED \u2014 IMPLEMENTATION PENDING \u2014 PRODUCTION HOLD RETAINED",
+      "sharedOutboxPath": "backend/typescript/src/platform/queue/outbox-queue.ts",
+      "outboxEvents": "backend/typescript/src/platform/events/outbox.ts",
+      "dispatcherWorker": "backend/workers/outbox-dispatcher",
+      "optionalBizQueues": "unprovisioned_optional"
+    }
+  ]
+}

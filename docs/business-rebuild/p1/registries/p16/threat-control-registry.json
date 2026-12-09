@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0-draft",
+  "baselineCommit": "7063dff8671734c70dfd16009b26a46626e46e36",
+  "baselineTag": "business-rebuild-p0-complete",
+  "phase": "P1.6A",
+  "controls": [
+    {
+      "controlId": "THR-INJECT-01",
+      "area": "ai_upload",
+      "mitigation": "Sanitize + schema-bound prompts; no tool execution from uploads"
+    },
+    {
+      "controlId": "THR-AGG-01",
+      "area": "analytics",
+      "mitigation": "Filter authorized rows before aggregation"
+    },
+    {
+      "controlId": "THR-XCOMP-01",
+      "area": "multi_tenant",
+      "mitigation": "Deny cross-company IDs even when user belongs to both"
+    },
+    {
+      "controlId": "THR-EG-01",
+      "area": "emergency_access",
+      "mitigation": "Fail-closed for FINCLASS/WRITE/EXPORT until SEC-P16A-EG-* approved; platform admin \u2260 financial authority"
+    },
+    {
+      "controlId": "THR-EG-02",
+      "area": "break_glass",
+      "mitigation": "No customer token issuance; support actor attribution; mandatory audit before protected access"
+    }
+  ]
+}
