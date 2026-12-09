@@ -42,15 +42,40 @@ describe('OpenAPI contract (Phase 2)', () => {
   });
 
   it('documents error responses on command endpoints', async () => {
+    const raw = YAML.parse(readFileSync(specPath, 'utf8'));
     const api = await SwaggerParser.dereference(specPath);
     for (const [path, item] of Object.entries(api.paths ?? {})) {
       for (const method of ['post', 'patch', 'delete'] as const) {
         const op = (item as Record<string, { responses?: Record<string, unknown> }>)[method];
         if (!op?.responses) continue;
+        const rawOp = (raw.paths?.[path] as Record<string, { 'x-momentra-impl'?: string }>)?.[method];
+        if (rawOp?.['x-momentra-impl'] === 'UNAVAILABLE') {
+          assert.ok(op.responses['501'], `${method.toUpperCase()} ${path} UNAVAILABLE missing 501`);
+          assert.ok(op.responses['401'], `${method.toUpperCase()} ${path} missing 401`);
+          assert.ok(op.responses['500'], `${method.toUpperCase()} ${path} missing 500`);
+          continue;
+        }
         assert.ok(op.responses['400'], `${method.toUpperCase()} ${path} missing 400`);
         assert.ok(op.responses['401'], `${method.toUpperCase()} ${path} missing 401`);
         assert.ok(op.responses['500'], `${method.toUpperCase()} ${path} missing 500`);
       }
+    }
+  });
+
+  it('marks Business compatibility routes as UNAVAILABLE with 501', async () => {
+    const raw = YAML.parse(readFileSync(specPath, 'utf8'));
+    const sample = [
+      ['/business/moments', 'get'],
+      ['/companies', 'post'],
+      ['/company/invites', 'post'],
+    ] as const;
+    for (const [path, method] of sample) {
+      const op = (raw.paths?.[path] as Record<string, { 'x-momentra-impl'?: string; responses?: Record<string, unknown> }>)?.[
+        method
+      ];
+      assert.ok(op, `missing ${method.toUpperCase()} ${path}`);
+      assert.equal(op['x-momentra-impl'], 'UNAVAILABLE');
+      assert.ok(op.responses?.['501'], `${method.toUpperCase()} ${path} missing 501`);
     }
   });
 

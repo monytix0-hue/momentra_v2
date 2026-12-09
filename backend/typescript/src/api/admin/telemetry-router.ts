@@ -98,8 +98,16 @@ adminTelemetryRouter.get('/personal-setups', async (_req, res, next) => {
 
 adminTelemetryRouter.get('/business-setups', async (_req, res, next) => {
   try {
+    // P0-C: historical read-only. Business APIs are UNAVAILABLE; do not imply live ops.
     const data = await withDb((client) => adminTelemetry.getBusinessSetupReport(client));
-    res.json({ data });
+    res.json({
+      data,
+      meta: {
+        status: 'HISTORICAL_READ_ONLY',
+        message:
+          'Business domain is temporarily unavailable pending rebuild. This report is preserved telemetry only.',
+      },
+    });
   } catch (e) {
     next(e);
   }

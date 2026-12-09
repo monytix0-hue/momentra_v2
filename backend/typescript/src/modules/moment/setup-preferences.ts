@@ -1,22 +1,11 @@
 import { z } from 'zod';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import {
-  BUSINESS_SETUP_CATALOG,
-  type BusinessSetupFamilyCode,
-} from '../business/setup-service';
-export { BUSINESS_SETUP_CATALOG, type BusinessSetupFamilyCode };
-import {
-  expandOperatingPreferencesForUi,
-  isLegacyBusinessFamily,
-  isOperatingFamily,
-  normalizeOperatingPreferences,
-  OperatingSetupFieldError,
-} from '../business/operating-catalog';
-import {
   PERSONAL_SETUP_CATALOG,
   type PersonalSetupSystemCode,
 } from '../personal/setup-service';
 import { TRAVEL_CURRENCY_CODES, isTravelCurrencyCode } from '../finance/travel-currencies';
+import { throwBusinessUnavailable } from '../../platform/business-isolation/unavailable';
 
 /** Preference keys that must be string[]. */
 const ARRAY_KEYS = new Set<string>(['extraCurrencies']);
@@ -101,39 +90,13 @@ export function validateAndMergePersonalPreferences(
 }
 
 export function validateAndMergeBusinessPreferences(
-  familyCode: BusinessSetupFamilyCode | 'TEAM_OPERATIONS' | 'BUSINESS_RUNWAY' | 'BUSINESS_OPERATIONS',
-  input: Record<string, unknown> | undefined,
-  creator?: { userId: string; displayName: string },
-  options: { draft?: boolean } = {}
+  _familyCode: string,
+  _input: Record<string, unknown> | undefined,
+  _creator?: { userId: string; displayName: string },
+  _options: { draft?: boolean } = {}
 ): Record<string, unknown> {
-  if (isLegacyBusinessFamily(familyCode)) {
-    return { ...(input ?? {}) };
-  }
-  if (isOperatingFamily(familyCode)) {
-    try {
-      const closed = normalizeOperatingPreferences(
-        familyCode,
-        input,
-        creator ?? {
-          userId: '00000000-0000-0000-0000-000000000000',
-          displayName: 'Owner',
-        },
-        options
-      );
-      // Persist closed operating keys plus Figma UI aliases so GET /setup prefills exact keys.
-      return expandOperatingPreferencesForUi(closed);
-    } catch (err) {
-      if (err instanceof OperatingSetupFieldError) {
-        throw new AppError(ErrorCode.VALIDATION_FAILED, err.message, 400, { fields: err.fields });
-      }
-      throw new AppError(
-        ErrorCode.VALIDATION_FAILED,
-        err instanceof Error ? err.message : 'Invalid operating setup.',
-        400
-      );
-    }
-  }
-  throw new AppError(ErrorCode.VALIDATION_FAILED, `Unknown business setup: ${familyCode}`, 400);
+  // P0-B: fail closed — do not echo or invent Business preferences during isolation.
+  throwBusinessUnavailable();
 }
 
 export const personalSetupBlockSchema = z
@@ -269,19 +232,19 @@ export function resolvePersonalSetupMomentType(
 }
 
 export function resolveBusinessSetupTitle(
-  familyCode: BusinessSetupFamilyCode,
+  _familyCode: string,
   titleOverride?: string
 ): string {
-  const catalog = BUSINESS_SETUP_CATALOG.find((s) => s.familyCode === familyCode)!;
-  return titleOverride ?? catalog.defaultTitle;
+  // Business vertical wiped (blank canvas).
+  return titleOverride ?? 'Business';
 }
 
 export function resolveBusinessSetupMomentType(
-  familyCode: BusinessSetupFamilyCode,
+  _familyCode: string,
   momentTypeOverride?: string
 ): string {
-  const catalog = BUSINESS_SETUP_CATALOG.find((s) => s.familyCode === familyCode)!;
-  return momentTypeOverride ?? catalog.defaultMomentTypeCode;
+  // Business vertical wiped (blank canvas).
+  return momentTypeOverride ?? '';
 }
 
 /** Normalize groupSetup to a budgets list (legacy or new). */

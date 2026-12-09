@@ -1,6 +1,9 @@
 /**
  * Typed projection invalidation hints — matches OpenAPI ProjectionHint.
  * Public codes only; never DB object names.
+ *
+ * P0-C: `business.*` codes remain for legacy client decode / LEGACY_MAP only.
+ * Active publishers must not emit Business hints (see projection-routing + poll routes).
  */
 export const PROJECTION_CODES = [
   'personal.pulse',

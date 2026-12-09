@@ -2,7 +2,8 @@ import type { Pool } from 'pg';
 import type { DerivedNotificationSignal } from './types';
 
 /**
- * Phase 1A: Business V4 tear-down — business derived signals disabled.
+ * P0-B: Business derived notification signals isolated.
+ * Shared scheduler still invokes this evaluator; returns no signals (no purge).
  */
 export async function evaluateBusinessSignals(_pool: Pool): Promise<DerivedNotificationSignal[]> {
   return [];

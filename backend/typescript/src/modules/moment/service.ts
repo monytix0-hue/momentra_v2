@@ -24,11 +24,7 @@ import {
 } from './setup-persistence';
 import { bindInviteToMoment } from '../collaboration/invite-service';
 import { emitLeanBusinessEvent } from '../analytics/lean-events';
-import {
-  assertMarketingSubtypeStable,
-  isMarketingSubtype,
-  type MarketingEvent,
-} from '../business/operating-marketing';
+import { throwBusinessUnavailable } from '../../platform/business-isolation/unavailable';
 
 const participantRoleSchema = z.enum([
   'ORGANIZER',
@@ -38,50 +34,6 @@ const participantRoleSchema = z.enum([
   'CONTRIBUTOR',
   'OBSERVER',
 ]);
-
-/** Minimal event projection for marketing subtype lock after financial posts. */
-async function loadMarketingLockEvents(
-  client: PoolClient,
-  momentId: string
-): Promise<MarketingEvent[]> {
-  const rows = await client.query<{
-    operating_event_id: string;
-    event_type: string;
-    title: string;
-    amount: string | null;
-    payment_status: string;
-    approval_status: string;
-    occurred_at: Date;
-  }>(
-    `SELECT operating_event_id, event_type, title, amount::text, payment_status, approval_status, occurred_at
-     FROM business.operating_event
-     WHERE moment_id = $1
-     ORDER BY occurred_at DESC
-     LIMIT 200`,
-    [momentId]
-  );
-  return rows.rows.map((row) => ({
-    operatingEventId: row.operating_event_id,
-    eventType: row.event_type,
-    title: row.title,
-    amount: row.amount,
-    paymentStatus: row.payment_status,
-    approvalStatus: row.approval_status,
-    occurredAt: row.occurred_at.toISOString(),
-  }));
-}
-
-function assertMarketingSubtypeChange(
-  previousSubtype: string,
-  nextSubtype: string,
-  events: MarketingEvent[]
-): void {
-  if (!isMarketingSubtype(previousSubtype) && !isMarketingSubtype(nextSubtype)) return;
-  const check = assertMarketingSubtypeStable(previousSubtype, nextSubtype, events);
-  if (!check.ok) {
-    throw new AppError(ErrorCode.VALIDATION_FAILED, check.message, 409);
-  }
-}
 
 export const createMomentParticipantSchema = z
   .object({
@@ -125,6 +77,13 @@ export const createMomentSchema = z
   })
   .strict()
   .superRefine((body, ctx) => {
+    if (body.domainCode === 'BUSINESS') {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Business domain is temporarily unavailable pending rebuild.',
+        path: ['domainCode'],
+      });
+    }
     if (body.personalSetup && body.domainCode !== 'PERSONAL') {
       ctx.addIssue({ code: 'custom', message: 'personalSetup is only valid for PERSONAL moments.', path: ['personalSetup'] });
     }
@@ -360,26 +319,8 @@ export async function createMoment(
       );
     }
   } else if (body.domainCode === 'BUSINESS') {
-    if (body.companyId) {
-      const membership = await client.query(
-        `SELECT 1 FROM business.company_membership
-         WHERE company_id = $1 AND user_id = $2 AND status = 'ACTIVE'`,
-        [body.companyId, ctx.userId]
-      );
-      if (!membership.rowCount) {
-        throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Active company membership required.', 403);
-      }
-    }
-    await client.query(
-      `INSERT INTO business.business_moment_context (moment_id, company_id, business_family, team_id, status, version)
-       VALUES ($1, $2, $3, $4, $5, 1)`,
-      [momentId, body.companyId ?? null, familyCode, body.teamId ?? null, momentStatus]
-    );
-    await client.query(
-      `INSERT INTO collaboration.moment_participant (moment_id, user_id, participant_role, status, joined_at)
-       VALUES ($1, $2, 'ORGANIZER', 'ACTIVE', now())`,
-      [momentId, ctx.userId]
-    );
+    // P0-B: fail closed — do not create new Business moments during rebuild isolation.
+    throwBusinessUnavailable();
   }
 
   const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {
@@ -401,8 +342,8 @@ export async function createMoment(
 
   await insertAudit(client, ctx, 'MOMENT_CREATE', 'MOMENT', momentId, domainEventId, result as unknown as Record<string, unknown>);
 
-  const leanDomain =
-    body.domainCode === 'GROUP' ? 'group' : body.domainCode === 'BUSINESS' ? 'business' : 'personal';
+  // BUSINESS create throws above; remaining domains are PERSONAL | GROUP.
+  const leanDomain = body.domainCode === 'GROUP' ? 'group' : 'personal';
   await emitLeanBusinessEvent(client, ctx, {
     eventName: 'moment_created',
     eventId: domainEventId,
@@ -522,21 +463,7 @@ export async function createMoment(
       preferences,
       momentStatus
     );
-    if (
-      momentStatus === 'ACTIVE' &&
-      body.businessSetup.familyCode === 'MARKETING_CAMPAIGNS' &&
-      body.companyId
-    ) {
-      const { insertReportingCadenceActivity, normalizeOperatingPreferences } = await import(
-        '../business/operating-service'
-      );
-      const normalized = normalizeOperatingPreferences(
-        body.businessSetup.familyCode,
-        preferences,
-        { userId: ctx.userId, displayName: 'Owner' }
-      );
-      await insertReportingCadenceActivity(client, ctx, momentId, body.companyId, normalized);
-    }
+    // Business vertical wiped (blank canvas) — no marketing reporting-cadence seeding.
   }
 
   if (body.domainCode === 'GROUP' && body.groupSetup) {
@@ -648,56 +575,8 @@ export async function activateMomentDraft(
       [ctx.userId]
     );
   } else if (m.domain_code === 'BUSINESS') {
-    await client.query(
-      `UPDATE business.business_moment_context SET status = 'ACTIVE', updated_at = now(), version = version + 1
-       WHERE moment_id = $1`,
-      [momentId]
-    );
-    const setup = await client.query<{
-      family_code: string;
-      title: string;
-      company_id: string;
-      preferences: Record<string, unknown> | null;
-    }>(
-      `SELECT family_code, title, company_id, preferences
-       FROM business.business_system_setup
-       WHERE moment_id = $1 AND status = 'DRAFT' LIMIT 1`,
-      [momentId]
-    );
-    if (setup.rows[0]) {
-      const subtype = String(setup.rows[0].preferences?.subtype ?? '').trim();
-      if (subtype) {
-        await syncBusinessMomentTypeFromSubtype(client, momentId, subtype);
-      }
-      await insertBusinessFamilyContext(
-        client,
-        momentId,
-        setup.rows[0].family_code,
-        setup.rows[0].title
-      );
-      await client.query(
-        `UPDATE business.business_system_setup SET status = 'ACTIVE', updated_at = now(), version = version + 1
-         WHERE moment_id = $1 AND status = 'DRAFT'`,
-        [momentId]
-      );
-      if (setup.rows[0].family_code === 'MARKETING_CAMPAIGNS' && setup.rows[0].company_id) {
-        const { insertReportingCadenceActivity, normalizeOperatingPreferences } = await import(
-          '../business/operating-service'
-        );
-        const normalized = normalizeOperatingPreferences(
-          'MARKETING_CAMPAIGNS',
-          setup.rows[0].preferences ?? {},
-          { userId: ctx.userId, displayName: 'Owner' }
-        );
-        await insertReportingCadenceActivity(
-          client,
-          ctx,
-          momentId,
-          setup.rows[0].company_id,
-          normalized
-        );
-      }
-    }
+    // P0-B: fail closed — do not activate Business drafts during rebuild isolation.
+    throwBusinessUnavailable();
   }
 
   const ver = await client.query<{ version: string; moment_type_code: string }>(
@@ -1249,95 +1128,23 @@ export const linkBusinessCompanySchema = z
 
 /** Attach a company to a business moment that was started without one. */
 export async function linkBusinessMomentCompany(
-  client: PoolClient,
-  ctx: RequestContext,
-  momentId: string,
-  companyId: string
+  _client: PoolClient,
+  _ctx: RequestContext,
+  _momentId: string,
+  _companyId: string
 ): Promise<{ momentId: string; companyId: string }> {
-  await assertMomentLifecycleLeader(client, ctx, momentId);
-  const membership = await client.query(
-    `SELECT 1 FROM business.company_membership
-     WHERE company_id = $1 AND user_id = $2 AND status = 'ACTIVE'
-       AND membership_type IN ('OWNER', 'ADMIN')`,
-    [companyId, ctx.userId]
-  );
-  if (!membership.rowCount) {
-    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Active company ownership required.', 403);
-  }
-  const current = await client.query<{ company_id: string | null }>(
-    `SELECT company_id FROM business.business_moment_context WHERE moment_id = $1`,
-    [momentId]
-  );
-  if (!current.rows[0]) {
-    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Business moment not found.', 404);
-  }
-  if (current.rows[0].company_id && current.rows[0].company_id !== companyId) {
-    throw new AppError(ErrorCode.VALIDATION_FAILED, 'This business already belongs to a company.', 400);
-  }
-  if (!current.rows[0].company_id) {
-    await client.query(
-      `UPDATE business.business_moment_context
-       SET company_id = $2, updated_at = now(), version = version + 1
-       WHERE moment_id = $1 AND company_id IS NULL`,
-      [momentId, companyId]
-    );
-    await client.query(
-      `UPDATE business.business_system_setup
-       SET company_id = $2, updated_at = now()
-       WHERE moment_id = $1 AND company_id IS NULL`,
-      [momentId, companyId]
-    );
-  }
-  return { momentId, companyId };
+  // P0-B: fail closed during Business rebuild isolation.
+  throwBusinessUnavailable();
 }
 
 /** Copy a business moment's setup into a new moment. Recorded sales and expenses stay on the original. */
 export async function duplicateBusinessMoment(
-  client: PoolClient,
-  ctx: RequestContext,
-  sourceMomentId: string
+  _client: PoolClient,
+  _ctx: RequestContext,
+  _sourceMomentId: string
 ): Promise<MomentResult> {
-  await assertMomentLifecycleLeader(client, ctx, sourceMomentId);
-  const src = await client.query<{
-    domain_code: string;
-    title: string;
-    type_code: string;
-    business_family: string;
-    company_id: string | null;
-    preferences: Record<string, unknown> | null;
-  }>(
-    `SELECT m.domain_code, m.title, mt.code AS type_code, bmc.business_family, bmc.company_id, bss.preferences
-     FROM core.moment m
-     JOIN core.moment_type mt ON mt.moment_type_id = m.moment_type_id
-     JOIN business.business_moment_context bmc ON bmc.moment_id = m.moment_id
-     LEFT JOIN business.business_system_setup bss ON bss.moment_id = m.moment_id
-     WHERE m.moment_id = $1
-     ORDER BY bss.created_at DESC NULLS LAST
-     LIMIT 1`,
-    [sourceMomentId]
-  );
-  const row = src.rows[0];
-  if (!row || row.domain_code !== 'BUSINESS') {
-    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Only business moments can be duplicated this way.', 400);
-  }
-  const copySuffix = ' (Copy)';
-  const baseTitle = row.title.trim() || 'Business';
-  const title =
-    baseTitle.length + copySuffix.length <= 500
-      ? `${baseTitle}${copySuffix}`
-      : `${baseTitle.slice(0, Math.max(1, 500 - copySuffix.length))}${copySuffix}`;
-  const createBody = createMomentSchema.parse({
-    domainCode: 'BUSINESS',
-    momentTypeCode: row.type_code,
-    title,
-    status: 'ACTIVE',
-    companyId: row.company_id ?? undefined,
-    businessSetup: {
-      familyCode: row.business_family,
-      preferences: row.preferences ?? {},
-    },
-  });
-  return createMoment(client, ctx, createBody);
+  // P0-B: fail closed during Business rebuild isolation.
+  throwBusinessUnavailable();
 }
 
 /** The setup document's Section 01–05 edits, saved against a DRAFT moment. */
@@ -1358,10 +1165,10 @@ export type UpdateBusinessSetupDraftInput = z.infer<typeof updateBusinessSetupDr
  * strict required-field guards so go-live edits cannot wipe required plan fields.
  */
 export async function updateBusinessSetupDraft(
-  client: PoolClient,
-  ctx: RequestContext,
-  momentId: string,
-  body: UpdateBusinessSetupDraftInput
+  _client: PoolClient,
+  _ctx: RequestContext,
+  _momentId: string,
+  _body: UpdateBusinessSetupDraftInput
 ): Promise<{
   momentId: string;
   setupId: string | null;
@@ -1371,75 +1178,8 @@ export async function updateBusinessSetupDraft(
   momentTypeCode: string;
   preferences: Record<string, unknown>;
 }> {
-  await assertMomentLifecycleLeader(client, ctx, momentId);
-  const row = await client.query<{
-    status: string;
-    domain_code: string;
-    title: string;
-    version: string;
-    family_code: string | null;
-    company_id: string | null;
-  }>(
-    `SELECT m.status, m.domain_code, m.title, m.version::text,
-            bss.family_code, bmc.company_id
-     FROM core.moment m
-     LEFT JOIN business.business_system_setup bss
-       ON bss.moment_id = m.moment_id AND bss.status IN ('DRAFT', 'ACTIVE')
-     LEFT JOIN business.business_moment_context bmc ON bmc.moment_id = m.moment_id
-     WHERE m.moment_id = $1
-     ORDER BY CASE bss.status WHEN 'ACTIVE' THEN 0 WHEN 'DRAFT' THEN 1 ELSE 2 END
-     LIMIT 1`,
-    [momentId]
-  );
-  const found = row.rows[0];
-  if (!found) {
-    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Moment not found.', 404);
-  }
-  if (found.domain_code !== 'BUSINESS') {
-    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Only business setups can be saved this way.', 400);
-  }
-  if (found.status !== 'DRAFT' && found.status !== 'ACTIVE') {
-    throw new AppError(
-      ErrorCode.VALIDATION_FAILED,
-      'Only DRAFT or ACTIVE business moments can update setup preferences.',
-      409
-    );
-  }
-  const familyCode = found.family_code;
-  if (!familyCode) {
-    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Business setup not found.', 404);
-  }
-  const isDraft = found.status === 'DRAFT';
-  const preferences = validateAndMergeBusinessPreferences(
-    familyCode as Parameters<typeof validateAndMergeBusinessPreferences>[0],
-    body.preferences,
-    { userId: ctx.userId, displayName: 'Owner' },
-    { draft: isDraft }
-  );
-  const title =
-    body.title ?? (String(preferences.identityName ?? '').trim() || found.title);
-  const setupId = await updateBusinessSetupDraftRow(client, momentId, title, preferences);
-  const syncedType = await syncBusinessMomentTypeFromSubtype(
-    client,
-    momentId,
-    String(preferences.subtype ?? '')
-  );
-  const updated = await client.query<{ version: string }>(
-    `UPDATE core.moment
-     SET title = $2, version = version + 1, updated_at = now()
-     WHERE moment_id = $1
-     RETURNING version::text`,
-    [momentId, title]
-  );
-  return {
-    momentId,
-    setupId,
-    title,
-    status: found.status,
-    version: parseInt(updated.rows[0]!.version, 10),
-    momentTypeCode: syncedType ?? String(preferences.subtype ?? ''),
-    preferences: syncedType ? { ...preferences, subtype: syncedType } : preferences,
-  };
+  // P0-B: fail closed during Business rebuild isolation.
+  throwBusinessUnavailable();
 }
 
 /** Prefill for Personal or Business setup resume (DRAFT or ACTIVE). */
@@ -1506,13 +1246,7 @@ export async function getDomainSetupPrefill(
     );
     familyCode = setup.rows[0]?.family_code ?? null;
     preferences = setup.rows[0]?.preferences ?? {};
-    // Expand closed prefs → Figma keys (+ choice labels) for setup shell prefill.
-    if (Object.keys(preferences).length > 0) {
-      const { expandOperatingPreferencesForUi } = await import(
-        '../business/operating-catalog'
-      );
-      preferences = expandOperatingPreferencesForUi(preferences, { forUi: true });
-    }
+    // Business vertical wiped (blank canvas) — no operating-pref expansion.
     companyId = setup.rows[0]?.company_id ?? null;
     if (!companyId) {
       const bmc = await client.query<{ company_id: string }>(

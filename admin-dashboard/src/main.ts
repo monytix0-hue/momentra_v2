@@ -39,7 +39,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'vc', label: 'VC' },
   { id: 'overview', label: 'Playground' },
   { id: 'setups', label: 'Personal setups' },
-  { id: 'businessSetups', label: 'Business setups' },
+  { id: 'businessSetups', label: 'Business setups (retired)' },
   { id: 'groupExperiences', label: 'Group Experiences' },
   { id: 'users', label: 'People' },
   { id: 'screens', label: 'Screen time' },
@@ -1081,15 +1081,15 @@ async function renderPersonalSetups(parent: HTMLElement): Promise<void> {
 }
 
 async function renderBusinessSetups(parent: HTMLElement): Promise<void> {
-  const data = await api.businessSetups();
-  parent.appendChild(el('h1', 'page-title', 'Business family setups'));
+  parent.appendChild(el('h1', 'page-title', 'Business family setups (retired)'));
   parent.appendChild(
     el(
       'p',
       'page-sub',
-      'Figma Business Create setups (Team Ops · Runway · Operations) — previews, activations, and screen time.'
+      'P0 isolation: Business create/operate APIs return 501. This panel is historical read-only — not an active operations console. Do not treat counts as live Business availability.'
     )
   );
+  const data = await api.businessSetups();
 
   const countByCode = new Map(data.activations.map((a) => [a.familyCode, a]));
   const grid = el('div', 'setup-grid');
@@ -1129,7 +1129,13 @@ async function renderBusinessSetups(parent: HTMLElement): Promise<void> {
 
   parent.appendChild(el('h2', 'section-title', 'Who activated what'));
   if (!data.people.length) {
-    parent.appendChild(emptyState('💼', 'No setups activated yet', 'Activate from Business → Create after company setup.'));
+    parent.appendChild(
+      emptyState(
+        '📦',
+        'No historical Business setups in telemetry',
+        'Business create is unavailable pending rebuild. Personal and Group admin tabs remain active.'
+      )
+    );
     return;
   }
   const groups = el('div', 'group-list');

@@ -6,6 +6,7 @@ import {
   type StoryFamilyProfile,
 } from './profiles';
 import { trySignedDownloadUrl } from '../media/service';
+import { throwBusinessUnavailable } from '../../platform/business-isolation/unavailable';
 
 export interface StorySnapshot {
   identity: {
@@ -491,13 +492,14 @@ export async function buildMomentStorySnapshot(
   const moment = await client.query<{
     title: string;
     status: string;
+    domain_code: string;
     start_at: Date | null;
     end_at: Date | null;
     completed_at: Date | null;
     moment_type_code: string | null;
     group_family: string | null;
   }>(
-    `SELECT m.title, m.status, m.start_at, m.end_at, m.completed_at,
+    `SELECT m.title, m.status, m.domain_code, m.start_at, m.end_at, m.completed_at,
             mt.code AS moment_type_code, gmc.group_family
      FROM core.moment m
      LEFT JOIN core.moment_type mt ON mt.moment_type_id = m.moment_type_id
@@ -510,196 +512,9 @@ export async function buildMomentStorySnapshot(
     throw new Error('Moment not found for story snapshot');
   }
 
-  // Phase 1A: Business V4 tear-down — operating story builders return empty stubs.
-  const setup = await client.query<{ family_code: string; preferences: Record<string, unknown>; title: string }>(
-    `SELECT family_code, preferences, title
-     FROM business.business_system_setup
-     WHERE moment_id = $1 AND status = 'ACTIVE'
-     ORDER BY updated_at DESC
-     LIMIT 1`,
-    [momentId]
-  ).catch(() => ({ rows: [] as Array<{ family_code: string; preferences: Record<string, unknown>; title: string }> }));
-  const businessFamily = setup.rows[0]?.family_code;
-  if (
-    businessFamily === 'MARKETING_CAMPAIGNS' ||
-    businessFamily === 'RETAIL_CONSUMER' ||
-    businessFamily === 'MANUFACTURING_PRODUCTION' ||
-    businessFamily === 'TRADING_DISTRIBUTION'
-  ) {
-    const prefs = setup.rows[0]?.preferences ?? {};
-    const title = String(prefs.identityName ?? setup.rows[0]?.title ?? row.title);
-    if (businessFamily === 'MARKETING_CAMPAIGNS' && String(prefs.subtype ?? '').toUpperCase() === 'OWN_BUSINESS_CAMPAIGN') {
-      // Own Business Campaign: spend-led v3 facts for this Moment only (Client keeps its own path).
-      const { composeMarketingOwnSnapshot, marketingOwnEventsFromRows } = await import('./marketing-story-v3');
-      const currency = String(prefs.currency ?? 'INR').trim().toUpperCase().match(/^[A-Z]{3}/)?.[0] ?? 'INR';
-      const ownRows = await client.query<import('./marketing-story-v3').MarketingOwnEventDbRow>(
-        `SELECT operating_event_id, event_type, title, note, amount::text, currency_code, quantity::text,
-                payment_status, approval_status, payment_relevance, submitted_by_user_id, decided_by_user_id,
-                occurred_at, parent_event_id, counterparty_name, channel_name, payload
-         FROM business.operating_event
-         WHERE moment_id = $1
-         ORDER BY occurred_at ASC
-         LIMIT 500`,
-        [momentId]
-      );
-      const events = marketingOwnEventsFromRows(ownRows.rows, currency);
-      const today = new Date().toISOString().slice(0, 10);
-      const start = String(prefs.startDate ?? '').slice(0, 10) || events[0]?.occurredAt.slice(0, 10) || today;
-      const end = today < start ? start : today;
-      const budgetSeed = Number(prefs.monthlyBudget) > 0 ? Number(prefs.monthlyBudget) : null;
-      return {
-        snapshot: composeMarketingOwnSnapshot({ momentId, title, currency, events, start, end, budgetSeed }),
-        sourceManifest: { operatingEvents: events.length },
-      };
-    }
-    if (businessFamily === 'MARKETING_CAMPAIGNS') {
-      const { composeMarketingStory } = await import('./marketing-story');
-      return { snapshot: composeMarketingStory({ momentId, title }), sourceManifest: { operatingEvents: 0 } };
-    }
-    if (businessFamily === 'RETAIL_CONSUMER') {
-      const subtype = String(prefs.subtype ?? '').toUpperCase();
-      if (subtype === 'RESTAURANT_FOOD') {
-        const { composeRestaurantSnapshot, restaurantEventsFromRows } = await import('./restaurant-story-v3');
-        const currency = String(prefs.currency ?? 'INR').trim().toUpperCase().match(/^[A-Z]{3}/)?.[0] ?? 'INR';
-        const restaurantRows = await client.query<import('./restaurant-story-v3').RestaurantEventDbRow>(
-          `SELECT operating_event_id, event_type, title, note, amount::text, currency_code, quantity::text,
-                  payment_status, approval_status, payment_relevance, submitted_by_user_id, decided_by_user_id,
-                  occurred_at, parent_event_id, counterparty_name, channel_name, payload
-           FROM business.operating_event
-           WHERE moment_id = $1
-           ORDER BY occurred_at ASC
-           LIMIT 500`,
-          [momentId]
-        );
-        const events = restaurantEventsFromRows(restaurantRows.rows, currency);
-        const today = new Date().toISOString().slice(0, 10);
-        const start = String(prefs.startDate ?? '').slice(0, 10) || events[0]?.occurredAt.slice(0, 10) || today;
-        const end = today < start ? start : today;
-        const monthlyTarget = Number(prefs.monthlyTarget) > 0 ? Number(prefs.monthlyTarget) : null;
-        const targetMetric = typeof prefs.targetMetric === 'string' ? String(prefs.targetMetric) : null;
-        return {
-          snapshot: composeRestaurantSnapshot({
-            momentId,
-            title,
-            currency,
-            events,
-            start,
-            end,
-            monthlyTarget,
-            targetMetric,
-          }),
-          sourceManifest: { operatingEvents: events.length },
-        };
-      }
-      if (subtype === 'CONSUMER_SERVICE') {
-        const { composeConsumerSnapshot, consumerEventsFromRows } = await import('./consumer-story-v3');
-        const currency = String(prefs.currency ?? 'INR').trim().toUpperCase().match(/^[A-Z]{3}/)?.[0] ?? 'INR';
-        // Full history (no 500-row page): Story totals match the unpaged widgets and projection.
-        const consumerRows = await client.query<import('./consumer-story-v3').ConsumerEventDbRow>(
-          `SELECT operating_event_id, event_type, title, note, amount::text, currency_code, quantity::text,
-                  payment_status, approval_status, payment_relevance, submitted_by_user_id, decided_by_user_id,
-                  occurred_at, parent_event_id, counterparty_name, channel_name, payload
-           FROM business.operating_event
-           WHERE moment_id = $1
-           ORDER BY occurred_at ASC`,
-          [momentId]
-        );
-        const events = consumerEventsFromRows(consumerRows.rows, currency);
-        const today = new Date().toISOString().slice(0, 10);
-        const start = String(prefs.startDate ?? '').slice(0, 10) || events[0]?.occurredAt.slice(0, 10) || today;
-        const end = today < start ? start : today;
-        const monthlyTarget = Number(prefs.monthlyTarget) > 0 ? Number(prefs.monthlyTarget) : null;
-        const targetMetric = typeof prefs.targetMetric === 'string' ? String(prefs.targetMetric) : null;
-        return {
-          snapshot: composeConsumerSnapshot({
-            momentId,
-            title,
-            currency,
-            events,
-            start,
-            end,
-            monthlyTarget,
-            targetMetric,
-          }),
-          sourceManifest: { operatingEvents: events.length },
-        };
-      }
-      const { composeRetailStory } = await import('./retail-story');
-      if (subtype !== 'RETAIL_STORE') {
-        return { snapshot: composeRetailStory({ momentId, title, subtype }), sourceManifest: { operatingEvents: 0 } };
-      }
-      const { retailEventsFromRows } = await import('./retail-story-v3');
-      const currency = String(prefs.currency ?? 'INR').trim().toUpperCase().match(/^[A-Z]{3}/)?.[0] ?? 'INR';
-      const retailRows = await client.query<import('./retail-story-v3').RetailEventDbRow>(
-        `SELECT operating_event_id, event_type, title, note, amount::text, currency_code, quantity::text,
-                payment_status, approval_status, payment_relevance, submitted_by_user_id, decided_by_user_id,
-                occurred_at, parent_event_id, counterparty_name, channel_name, payload
-         FROM business.operating_event
-         WHERE moment_id = $1
-         ORDER BY occurred_at ASC
-         LIMIT 500`,
-        [momentId]
-      );
-      const events = retailEventsFromRows(retailRows.rows, currency);
-      const today = new Date().toISOString().slice(0, 10);
-      const start = String(prefs.startDate ?? '').slice(0, 10) || events[0]?.occurredAt.slice(0, 10) || today;
-      const end = today < start ? start : today;
-      const monthlyTarget = Number(prefs.monthlyTarget) > 0 ? Number(prefs.monthlyTarget) : null;
-      const targetMetric = typeof prefs.targetMetric === 'string' ? String(prefs.targetMetric) : null;
-      return {
-        snapshot: composeRetailStory({
-          momentId,
-          title,
-          subtype,
-          currency,
-          startAt: start,
-          endAt: end,
-          events,
-          monthlyTarget,
-          targetMetric,
-        }),
-        sourceManifest: { operatingEvents: events.length },
-      };
-    }
-    if (businessFamily === 'MANUFACTURING_PRODUCTION') {
-      const { composeManufacturingStory } = await import('./manufacturing-story');
-      const { manufacturingEventsFromRows } = await import('./manufacturing-story-v3');
-      const currency = String(prefs.currency ?? 'INR').trim().toUpperCase().match(/^[A-Z]{3}/)?.[0] ?? 'INR';
-      const subtype = String(prefs.subtype ?? '').toUpperCase() === 'MADE_TO_ORDER' ? 'MADE_TO_ORDER' : 'STANDARD_PRODUCTION';
-      const mfgRows = await client.query<import('./manufacturing-story-v3').ManufacturingEventDbRow>(
-        `SELECT operating_event_id, event_type, title, note, amount::text, currency_code, quantity::text,
-                payment_status, approval_status, payment_relevance, submitted_by_user_id, decided_by_user_id,
-                occurred_at, parent_event_id, counterparty_name, channel_name, payload
-         FROM business.operating_event
-         WHERE moment_id = $1
-         ORDER BY occurred_at ASC
-         LIMIT 500`,
-        [momentId]
-      );
-      const events = manufacturingEventsFromRows(mfgRows.rows, currency);
-      const today = new Date().toISOString().slice(0, 10);
-      const start = String(prefs.startDate ?? '').slice(0, 10) || events[0]?.occurredAt.slice(0, 10) || today;
-      const end = today < start ? start : today;
-      const monthlyTarget = Number(prefs.monthlyTarget) > 0 ? Number(prefs.monthlyTarget) : null;
-      const targetMetric = typeof prefs.targetMetric === 'string' ? String(prefs.targetMetric) : null;
-      return {
-        snapshot: composeManufacturingStory({
-          momentId,
-          title,
-          subtype,
-          currency,
-          startAt: start,
-          endAt: end,
-          events,
-          monthlyTarget,
-          targetMetric,
-        }),
-        sourceManifest: { operatingEvents: events.length },
-      };
-    }
-    // TRADING_DISTRIBUTION — empty generic business snapshot via retail stub
-    const { composeRetailStory } = await import('./retail-story');
-    return { snapshot: composeRetailStory({ momentId, title }), sourceManifest: { operatingEvents: 0 } };
+  // P0-B: Business story composers retired — fail closed before any business.* SQL.
+  if (row.domain_code === 'BUSINESS') {
+    throwBusinessUnavailable();
   }
 
   const familyProfile = resolveStoryFamilyProfile({

@@ -106,30 +106,9 @@ export async function authorize(
     const momentTypeId = domainRow.rows[0]?.moment_type_id ?? null;
 
     if (domainCode === 'BUSINESS') {
-      // Single authoritative policy for Business Moments (OPEN/RESTRICTED + grants).
-      const { evaluateCompanyMomentAccess } = await import('../business/access-policy');
-      const scope = await evaluateCompanyMomentAccess(client, ctx, input.momentId);
-      if (!scope) {
-        return { allowed: false, reason: 'Not permitted for this moment scope.' };
-      }
-      if (scope.membershipType === 'OBSERVER' && OBSERVER_DENIED_ACTIONS.has(input.actionCode)) {
-        return { allowed: false, reason: 'Observers can view but not create or edit.' };
-      }
-      if (scope.viewerRole === 'OBSERVER' && OBSERVER_DENIED_ACTIONS.has(input.actionCode)) {
-        return { allowed: false, reason: 'Viewers can view but not create or edit.' };
-      }
-      const catalog = await client.query<{ capability_id: string }>(
-        `SELECT capability_id FROM core.capability
-         WHERE code = $1 AND status = 'ACTIVE'
-         LIMIT 1`,
-        [input.actionCode]
-      );
-      if (catalog.rows[0] && momentTypeId) {
-        const mapped = await resolveCapabilityForMomentType(client, momentTypeId, input.actionCode);
-        if (!mapped) {
-          return { allowed: false, reason: 'Capability not enabled for this moment type.' };
-        }
-      }
+      // Business vertical wiped (blank canvas) — no BUSINESS moments are resolvable.
+      void momentTypeId;
+      return { allowed: false, reason: 'Business moments are not available.' };
     } else {
       const access = await client.query<{
         ok: boolean;

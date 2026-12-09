@@ -103,14 +103,10 @@ export function resolveStoryFamilyProfile(input: {
   momentTypeCode?: string | null;
   businessFamily?: string | null;
 }): StoryFamilyProfile {
-  if ((input.businessFamily ?? '').toUpperCase() === 'MARKETING_CAMPAIGNS') return 'MARKETING_CAMPAIGN';
-  if ((input.businessFamily ?? '').toUpperCase() === 'RETAIL_CONSUMER') return 'RETAIL_FOOD_CONSUMER';
-  if ((input.businessFamily ?? '').toUpperCase() === 'MANUFACTURING_PRODUCTION') return 'MANUFACTURING_MADE_TO_ORDER';
-  if ((input.businessFamily ?? '').toUpperCase() === 'TRADING_DISTRIBUTION') return 'TRADING_DISTRIBUTION';
-  if ((input.businessFamily ?? '').toUpperCase() === 'CONSUMER_SERVICE') return 'CONSUMER_SERVICE';
+  // P0-B: ignore retired Business families so Personal/Group resolution stays unpolluted.
+  void input.businessFamily;
   const type = (input.momentTypeCode ?? '').toUpperCase();
   const family = (input.groupFamily ?? '').toUpperCase();
-  if (type === 'TRADING_WHOLESALE' || type === 'DISTRIBUTION_DEALERSHIP') return 'TRADING_DISTRIBUTION';
   if (type === 'HOUSE_PARTY') return 'HOUSE_PARTY';
   if (type === 'TRIP') return 'TRIP';
   if (type === 'WEDDING') return 'WEDDING';

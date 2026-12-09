@@ -1,12 +1,9 @@
 import type { PoolClient } from 'pg';
 import type { RequestContext } from '../../platform/request-context/context';
 import { insertAudit, insertDomainEventAndOutbox } from '../../platform/events/outbox';
-import {
-  BUSINESS_SETUP_CATALOG,
-  type BusinessSetupFamilyCode,
-} from './setup-preferences';
 import type { PersonalSetupSystemCode } from '../personal/setup-service';
 import { PERSONAL_SETUP_CATALOG } from '../personal/setup-service';
+import { throwBusinessUnavailable } from '../../platform/business-isolation/unavailable';
 
 export async function insertPersonalSetupRow(
   client: PoolClient,
@@ -78,45 +75,17 @@ export async function insertBusinessFamilyContext(
 }
 
 export async function insertBusinessSetupRow(
-  client: PoolClient,
-  ctx: RequestContext,
-  momentId: string,
-  companyId: string | null,
-  familyCode: BusinessSetupFamilyCode | 'TEAM_OPERATIONS' | 'BUSINESS_RUNWAY' | 'BUSINESS_OPERATIONS',
-  title: string,
-  preferences: Record<string, unknown>,
-  status: 'DRAFT' | 'ACTIVE' = 'ACTIVE'
+  _client: PoolClient,
+  _ctx: RequestContext,
+  _momentId: string,
+  _companyId: string | null,
+  _familyCode: string,
+  _title: string,
+  _preferences: Record<string, unknown>,
+  _status: 'DRAFT' | 'ACTIVE' = 'ACTIVE'
 ): Promise<string> {
-  if (status === 'ACTIVE') {
-    await insertBusinessFamilyContext(client, momentId, familyCode, title);
-  }
-  const inserted = await client.query<{ business_system_setup_id: string }>(
-    `INSERT INTO business.business_system_setup (
-       company_id, user_id, moment_id, family_code, title, preferences, status, version
-     ) VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, 1)
-     RETURNING business_system_setup_id`,
-    [companyId, ctx.userId, momentId, familyCode, title, JSON.stringify(preferences), status]
-  );
-  const setupId = inserted.rows[0]!.business_system_setup_id;
-  if (status === 'DRAFT') {
-    return setupId;
-  }
-  const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {
-    eventName: 'BusinessSetupActivated',
-    domainCode: 'BUSINESS',
-    aggregateType: 'BUSINESS_SYSTEM_SETUP',
-    aggregateId: setupId,
-    scopeType: companyId ? 'COMPANY' : 'MOMENT',
-    scopeId: companyId ?? momentId,
-    payload: { setupId, familyCode, momentId, title, companyId },
-  });
-  await insertAudit(client, ctx, 'BUSINESS_SETUP_ACTIVATE', 'BUSINESS_SYSTEM_SETUP', setupId, domainEventId, {
-    familyCode,
-    momentId,
-    title,
-    companyId,
-  });
-  return setupId;
+  // P0-B: fail closed — no new Business setups during rebuild isolation.
+  throwBusinessUnavailable();
 }
 
 /**
@@ -124,23 +93,13 @@ export async function insertBusinessSetupRow(
  * Setup document edits after go-live must round-trip the same Figma fields.
  */
 export async function updateBusinessSetupDraftRow(
-  client: PoolClient,
-  momentId: string,
-  title: string,
-  preferences: Record<string, unknown>
+  _client: PoolClient,
+  _momentId: string,
+  _title: string,
+  _preferences: Record<string, unknown>
 ): Promise<string | null> {
-  const nextSubtype = String(preferences.subtype ?? '').toUpperCase();
-  if (nextSubtype) {
-    await syncBusinessMomentTypeFromSubtype(client, momentId, nextSubtype);
-  }
-  const updated = await client.query<{ business_system_setup_id: string }>(
-    `UPDATE business.business_system_setup
-     SET title = $2, preferences = $3::jsonb, updated_at = now(), version = version + 1
-     WHERE moment_id = $1 AND status IN ('DRAFT', 'ACTIVE')
-     RETURNING business_system_setup_id`,
-    [momentId, title, JSON.stringify(preferences)]
-  );
-  return updated.rows[0]?.business_system_setup_id ?? null;
+  // P0-B: fail closed — do not rewrite Business setups during rebuild isolation.
+  throwBusinessUnavailable();
 }
 
 /**
@@ -179,6 +138,8 @@ export function catalogSubtitleForPersonal(systemCode: PersonalSetupSystemCode):
   return PERSONAL_SETUP_CATALOG.find((s) => s.systemCode === systemCode)?.subtitle ?? '';
 }
 
-export function catalogSubtitleForBusiness(familyCode: BusinessSetupFamilyCode): string {
-  return BUSINESS_SETUP_CATALOG.find((s) => s.familyCode === familyCode)?.subtitle ?? '';
+export function catalogSubtitleForBusiness(familyCode: string): string {
+  // Business vertical wiped (blank canvas).
+  void familyCode;
+  return '';
 }

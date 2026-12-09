@@ -7,7 +7,8 @@ export function projectionCodesForDomain(domainCode: string): ProjectionCode[] {
     case 'GROUP':
       return ['group.moments', 'group.pulse'];
     case 'BUSINESS':
-      return ['business.moments', 'business.pulse'];
+      // P0-C: Business projections retired — do not advertise obsolete hints.
+      return [];
     default:
       return [];
   }

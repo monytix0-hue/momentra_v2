@@ -13,6 +13,14 @@ info:
 
     Circle full CRUD is CONTRACT_DEFERRED; GET /life360 is the Circle read
     projection.
+
+    P0-C: Legacy Business routes (/business/*, /companies/*, /company/invites/*)
+    are
+
+    temporarily UNAVAILABLE (HTTP 501 BUSINESS_UNAVAILABLE) pending unified
+    rebuild.
+
+    Historical Business path inventory: docs/business-rebuild/historical/.
 servers:
   - url: /v1
     description: Product API
@@ -60,11 +68,11 @@ paths:
   /business/moments:
     get:
       operationId: listBusinessMoments
-      summary: Business moments list
+      summary: "[UNAVAILABLE] Business moments list"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-pagination: cursor
       parameters:
         - $ref: "#/components/parameters/cursorQuery"
@@ -73,206 +81,481 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /business/moments/{momentId}/actions:
     get:
       operationId: getBusinessMomentActions
-      summary: Business moment actions projection
+      summary: "[UNAVAILABLE] Business moment actions projection"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/momentIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/capacity:
+    get:
+      operationId: getBusinessCapacity
+      summary: "[UNAVAILABLE] Business team capacity heuristic"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /business/moments/{momentId}/finance:
     get:
       operationId: getBusinessMomentFinance
-      summary: Business moment finance projection
+      summary: "[UNAVAILABLE] Business moment finance projection"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/momentIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/ledger:
+    get:
+      operationId: getBusinessMomentLedger
+      summary: "[UNAVAILABLE] Business ledger projection"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /business/moments/{momentId}/life:
     get:
       operationId: getBusinessMomentLife
-      summary: Business moment life projection
+      summary: "[UNAVAILABLE] Business moment life projection"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/momentIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /business/moments/{momentId}/memory:
     get:
       operationId: getBusinessMomentMemory
-      summary: Business moment memory projection
+      summary: "[UNAVAILABLE] Business moment memory projection"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/momentIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
-  /business/moments/{momentId}/pulse:
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/mom-deltas:
     get:
-      operationId: getBusinessMomentPulse
-      summary: Business moment pulse projection
+      operationId: getBusinessMomDeltas
+      summary: "[UNAVAILABLE] Business revenue/expense MoM deltas"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/momentIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
-  /companies:
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/operating:
     get:
-      operationId: listCompanies
-      summary: List authorized companies
+      operationId: getOperatingMoment
+      summary: "[UNAVAILABLE] Business operating projection"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/operating-events:
     post:
-      operationId: createCompany
-      summary: Create company
+      operationId: recordOperatingEvent
+      summary: "[UNAVAILABLE] Record operating event"
       tags:
         - Business
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/operating-events/{eventId}:
+    patch:
+      operationId: reviseOperatingEvent
+      summary: "[UNAVAILABLE] Revise operating event"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/eventIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/operating-events/{eventId}/decision:
+    post:
+      operationId: decideOperatingEvent
+      summary: "[UNAVAILABLE] Decide operating event"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/eventIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/operating-events/{eventId}/document:
+    get:
+      operationId: getOperatingDocument
+      summary: "[UNAVAILABLE] Operating document"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/eventIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/progress-snapshot:
+    get:
+      operationId: getBusinessProgressSnapshot
+      summary: "[UNAVAILABLE] Business forecast/review progress snapshot"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/pulse:
+    get:
+      operationId: getBusinessMomentPulse
+      summary: "[UNAVAILABLE] Business moment pulse projection"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/roster:
+    get:
+      operationId: getBusinessRoster
+      summary: "[UNAVAILABLE] Business company roster"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/share-link:
+    post:
+      operationId: createBusinessShareLink
+      summary: "[UNAVAILABLE] Create business dashboard share link"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/weekly-report:
+    get:
+      operationId: getBusinessWeeklyReport
+      summary: "[UNAVAILABLE] Business weekly activity report"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/widgets:
+    get:
+      operationId: getBusinessMomentWidgets
+      summary: "[UNAVAILABLE] Business widgets"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/widgets/{widgetId}/sources:
+    get:
+      operationId: getBusinessMomentWidgetSources
+      summary: "[UNAVAILABLE] Business widget sources"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/widgetIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /business/moments/{momentId}/workload:
+    get:
+      operationId: getBusinessWorkload
+      summary: "[UNAVAILABLE] Business workload by severity proxy"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies:
+    get:
+      operationId: listCompanies
+      summary: "[UNAVAILABLE] List authorized companies"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          description: >
+            Business domain temporarily unavailable pending rebuild (P0
+            isolation).
+
+            Body uses ErrorEnvelope with code BUSINESS_UNAVAILABLE (or
+            GOVERNANCE_DENIED).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+    post:
+      operationId: createCompany
+      summary: "[UNAVAILABLE] Create company"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: "#/components/parameters/idempotencyKeyHeader"
@@ -286,61 +569,39 @@ paths:
             schema:
               type: object
       responses:
-        "201":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CommandEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
-        "409":
-          $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /companies/{companyId}:
     get:
       operationId: getCompany
-      summary: Get company
+      summary: "[UNAVAILABLE] Get company"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/companyIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
     patch:
       operationId: updateCompany
-      summary: Update company
+      summary: "[UNAVAILABLE] Update company"
       tags:
         - Business
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       x-momentra-occ: required
       parameters:
@@ -356,63 +617,41 @@ paths:
             schema:
               type: object
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CommandEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
-        "409":
-          $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /companies/{companyId}/locations:
     get:
       operationId: listCompanyLocations
-      summary: List company locations
+      summary: "[UNAVAILABLE] List company locations"
       tags:
         - Business
         - CompanyLocation
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/companyIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
     post:
       operationId: createCompanyLocation
-      summary: Create company location
+      summary: "[UNAVAILABLE] Create company location"
       tags:
         - Business
         - CompanyLocation
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: "#/components/parameters/companyIdParam"
@@ -427,33 +666,21 @@ paths:
             schema:
               type: object
       responses:
-        "201":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CommandEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
-        "409":
-          $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /companies/{companyId}/locations/{locationId}:
     patch:
       operationId: updateCompanyLocation
-      summary: Update company location
+      summary: "[UNAVAILABLE] Update company location"
       tags:
         - Business
         - CompanyLocation
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       x-momentra-occ: required
       parameters:
@@ -470,61 +697,39 @@ paths:
             schema:
               type: object
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CommandEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
-        "409":
-          $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
-  /companies/{companyId}/teams:
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/operating-masters:
     get:
-      operationId: listCompanyTeams
-      summary: List company teams
+      operationId: listOperatingMasters
+      summary: "[UNAVAILABLE] List operating masters"
       tags:
         - Business
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: "#/components/parameters/companyIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
       responses:
-        "200":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ProjectionEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
     post:
-      operationId: createCompanyTeam
-      summary: Create company team
+      operationId: createOperatingMaster
+      summary: "[UNAVAILABLE] Create operating master"
       tags:
         - Business
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: "#/components/parameters/companyIdParam"
@@ -539,24 +744,358 @@ paths:
             schema:
               type: object
       responses:
-        "201":
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/CommandEnvelope"
-        "400":
-          $ref: "#/paths/~1me/get/responses/400"
         "401":
           $ref: "#/paths/~1me/get/responses/401"
-        "403":
-          $ref: "#/paths/~1me/get/responses/403"
-        "404":
-          $ref: "#/paths/~1me/get/responses/404"
-        "409":
-          $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/operating-masters/{masterId}:
+    patch:
+      operationId: updateOperatingMaster
+      summary: "[UNAVAILABLE] Update operating master"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/masterIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+    delete:
+      operationId: archiveOperatingMaster
+      summary: "[UNAVAILABLE] Archive operating master"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/masterIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/operating-price-lists:
+    get:
+      operationId: listOperatingPriceLists
+      summary: "[UNAVAILABLE] List operating price lists"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+    post:
+      operationId: createOperatingPriceList
+      summary: "[UNAVAILABLE] Create operating price list"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/operating-price-lists/{priceListId}:
+    patch:
+      operationId: updateOperatingPriceList
+      summary: "[UNAVAILABLE] Update operating price list"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/priceListIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/products:
+    get:
+      operationId: listCompanyProducts
+      summary: "[UNAVAILABLE] List company products"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+    post:
+      operationId: createCompanyProduct
+      summary: "[UNAVAILABLE] Create company product"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/products/{productId}:
+    patch:
+      operationId: updateCompanyProduct
+      summary: "[UNAVAILABLE] Update company product"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/productIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/products/{productId}/stock:
+    get:
+      operationId: getCompanyProductStock
+      summary: "[UNAVAILABLE] Company product stock"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/productIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /companies/{companyId}/teams:
+    get:
+      operationId: listCompanyTeams
+      summary: "[UNAVAILABLE] List company teams"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+    post:
+      operationId: createCompanyTeam
+      summary: "[UNAVAILABLE] Create company team"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /company/invites:
+    post:
+      operationId: mintCompanyInvite
+      summary: "[UNAVAILABLE] Mint company invite code/QR"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /company/invites/{code}:
+    get:
+      operationId: getCompanyInvite
+      summary: "[UNAVAILABLE] Preview company invite by code"
+      tags:
+        - Business
+      x-momentra-kind: read
+      x-momentra-impl: UNAVAILABLE
+      parameters:
+        - $ref: "#/components/parameters/codeParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
+  /company/invites/{code}/redeem:
+    post:
+      operationId: redeemCompanyInvite
+      summary: "[UNAVAILABLE] Redeem company invite and join"
+      tags:
+        - Business
+      x-momentra-kind: command
+      x-momentra-impl: UNAVAILABLE
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/codeParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+        "501":
+          $ref: "#/paths/~1companies/get/responses/501"
   /group/moments:
     get:
       operationId: listGroupMoments
@@ -595,6 +1134,77 @@ paths:
       summary: Group moment actions projection
       tags:
         - Group
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /group/moments/{momentId}/budget:
+    patch:
+      operationId: patchGroupMomentBudget
+      summary: Update group moment budget
+      tags:
+        - Group
+        - Finance
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /group/moments/{momentId}/delivery-handovers:
+    get:
+      operationId: listDeliveryHandovers
+      summary: List delivery handovers
+      tags:
+        - Collaboration
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
       parameters:
@@ -685,6 +1295,36 @@ paths:
       summary: Group moment memory projection
       tags:
         - Group
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /group/moments/{momentId}/ownership-records:
+    get:
+      operationId: listOwnershipRecords
+      summary: List ownership records
+      tags:
+        - Collaboration
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
       parameters:
@@ -865,6 +1505,65 @@ paths:
         - $ref: "#/components/parameters/correlationIdHeader"
       security:
         - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /me/notification-preferences:
+    get:
+      operationId: getMyNotificationPreferences
+      summary: Get global push notification preferences
+      tags:
+        - Notifications
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+    patch:
+      operationId: patchMyNotificationPreferences
+      summary: Update global push notification preferences
+      tags:
+        - Notifications
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
       responses:
         "200":
           description: Success
@@ -1091,6 +1790,40 @@ paths:
           $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+    delete:
+      operationId: deleteMoment
+      summary: Hard-delete moment (status=DELETED)
+      tags:
+        - Moments
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      x-momentra-occ: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
   /moments/{momentId}/activity:
     get:
       operationId: getMomentActivity
@@ -1185,7 +1918,27 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/BookingCreateRequest"
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/cancel:
     post:
       operationId: cancelMoment
       summary: Cancel moment
@@ -1232,6 +1985,46 @@ paths:
       summary: Record contribution
       tags:
         - Finance
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/delivery-handovers:
+    post:
+      operationId: createDeliveryHandover
+      summary: Plan delivery handover
+      tags:
+        - Collaboration
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
       x-momentra-idempotency: required
@@ -1426,6 +2219,73 @@ paths:
           $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/lifestyle-activities/{activityId}:
+    patch:
+      operationId: updateLifestyleActivity
+      summary: Update lifestyle activity
+      tags:
+        - Personal
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/activityIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+    delete:
+      operationId: voidLifestyleActivity
+      summary: Void lifestyle activity
+      tags:
+        - Personal
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/activityIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
   /moments/{momentId}/memories:
     post:
       operationId: createMemory
@@ -1546,12 +2406,117 @@ paths:
           $ref: "#/paths/~1moments/post/responses/409"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/notification-preferences:
+    get:
+      operationId: getMomentNotificationPreferences
+      summary: Get moment push notification preferences
+      tags:
+        - Notifications
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+    patch:
+      operationId: patchMomentNotificationPreferences
+      summary: Update moment push notification preferences
+      tags:
+        - Notifications
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
   /moments/{momentId}/observations:
     post:
       operationId: recordObservation
       summary: Record observation
       tags:
         - Personal
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/ownership-records:
+    post:
+      operationId: createOwnershipRecord
+      summary: Record ownership transfer
+      tags:
+        - Collaboration
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
       x-momentra-idempotency: required
@@ -2086,7 +3051,7 @@ paths:
       tags:
         - Poll
       x-momentra-kind: read
-      x-momentra-impl: CONTRACT_ONLY
+      x-momentra-impl: IMPLEMENTED
       parameters:
         - $ref: "#/components/parameters/pollIdParam"
         - $ref: "#/components/parameters/correlationIdHeader"
@@ -2116,7 +3081,7 @@ paths:
       tags:
         - Poll
       x-momentra-kind: command
-      x-momentra-impl: CONTRACT_ONLY
+      x-momentra-impl: IMPLEMENTED
       x-momentra-idempotency: required
       x-momentra-occ: required
       parameters:
@@ -2157,7 +3122,7 @@ paths:
       tags:
         - Poll
       x-momentra-kind: command
-      x-momentra-impl: CONTRACT_ONLY
+      x-momentra-impl: IMPLEMENTED
       x-momentra-idempotency: required
       parameters:
         - $ref: "#/components/parameters/pollIdParam"
@@ -2254,6 +3219,15 @@ components:
       schema:
         type: string
         format: uuid
+    codeParam:
+      name: code
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 8
+        pattern: ^[a-hj-np-z2-9]{8}$
     locationIdParam:
       name: locationId
       in: path
@@ -2270,6 +3244,50 @@ components:
         format: uuid
     actionProposalIdParam:
       name: actionProposalId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    eventIdParam:
+      name: eventId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    activityIdParam:
+      name: activityId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    masterIdParam:
+      name: masterId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    priceListIdParam:
+      name: priceListId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    widgetIdParam:
+      name: widgetId
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+        description: Widget contract id (e.g. P02, MKT-ATTRIBUTION, MFG-STOCK)
+    productIdParam:
+      name: productId
       in: path
       required: true
       schema:
@@ -2292,150 +3310,6 @@ components:
           minLength: 3
           maxLength: 3
           example: INR
-    BookingStayInput:
-      type: object
-      required:
-        - hotelName
-      properties:
-        hotelName:
-          type: string
-        referenceCode:
-          type: string
-          nullable: true
-        amount:
-          type: string
-          nullable: true
-        currencyCode:
-          type: string
-          nullable: true
-        startAt:
-          type: string
-          nullable: true
-        endAt:
-          type: string
-          nullable: true
-    BookingFlightSegmentInput:
-      type: object
-      properties:
-        legLabel:
-          type: string
-          enum: [OUTBOUND, RETURN, CONNECTING, OTHER]
-        airline:
-          type: string
-          nullable: true
-        flightNumber:
-          type: string
-          nullable: true
-        originCode:
-          type: string
-          nullable: true
-        destinationCode:
-          type: string
-          nullable: true
-        seatClass:
-          type: string
-          nullable: true
-        seatNumber:
-          type: string
-          nullable: true
-        departAt:
-          type: string
-          nullable: true
-        arriveAt:
-          type: string
-          nullable: true
-    BookingCreateRequest:
-      type: object
-      required:
-        - title
-      properties:
-        title:
-          type: string
-        bookingType:
-          type: string
-          enum: [HOTEL, FLIGHT, TRANSPORT, ACTIVITY, RESTAURANT, OTHER]
-        referenceCode:
-          type: string
-          nullable: true
-        amount:
-          type: string
-          nullable: true
-        currencyCode:
-          type: string
-          nullable: true
-        startAt:
-          type: string
-          nullable: true
-        endAt:
-          type: string
-          nullable: true
-        bookedAt:
-          type: string
-          nullable: true
-        status:
-          type: string
-          enum: [DRAFT, PLANNED, BOOKED, CONFIRMED, CANCELLED, COMPLETED]
-        bookedByParticipantId:
-          type: string
-          format: uuid
-          nullable: true
-        paidByParticipantId:
-          type: string
-          format: uuid
-          nullable: true
-        placeIds:
-          type: array
-          items:
-            type: string
-            format: uuid
-        stays:
-          type: array
-          items:
-            $ref: "#/components/schemas/BookingStayInput"
-        flightSegments:
-          type: array
-          items:
-            $ref: "#/components/schemas/BookingFlightSegmentInput"
-        linkExpense:
-          type: boolean
-        splitStrategy:
-          type: string
-          enum: [EQUAL, PERCENTAGE, EXACT, SHARES, POOLED]
-        splitInputs:
-          type: array
-          items:
-            type: object
-            required:
-              - participantId
-            properties:
-              participantId:
-                type: string
-                format: uuid
-              amount:
-                type: string
-                nullable: true
-              percent:
-                type: string
-                nullable: true
-              shares:
-                type: number
-                nullable: true
-        equalSplit:
-          type: boolean
-          description: Deprecated — prefer linkExpense + splitStrategy + splitInputs
-        splitParticipantIds:
-          type: array
-          description: Deprecated — prefer splitInputs
-          items:
-            type: string
-            format: uuid
-        attachmentUploadIds:
-          type: array
-          items:
-            type: string
-            format: uuid
-        asDraft:
-          type: boolean
     ErrorEnvelope:
       type: object
       required:
@@ -2490,7 +3364,13 @@ components:
             properties:
               projection:
                 type: string
-                description: Stable public projection code (not a DB object name).
+                description: >
+                  Stable public projection code (not a DB object name).
+
+                  business.* codes are retained for legacy client decode only;
+                  active
+
+                  publishers no longer emit them during P0 Business isolation.
                 enum:
                   - personal.pulse
                   - personal.moments
@@ -2788,13 +3668,37 @@ components:
           type: string
         categoryCode:
           type: string
+        subcategoryCode:
+          type: string
         financialAccountId:
           type: string
           format: uuid
           description: Optional paid-from financial account (Personal).
+        paymentMethodCode:
+          type: string
         effectiveAt:
           type: string
           format: date-time
+        recurringScheduleId:
+          type: string
+          format: uuid
+        asDraft:
+          type: boolean
+        sharedExperienceCode:
+          type: string
+          enum:
+            - SELF
+            - SPOUSE
+            - FAMILY
+            - FRIEND
+            - COLLEAGUE
+            - OTHER
+          description: Structured Shared Experience; SELF means no Relationships
+            contribution.
+        sharedExperienceLabel:
+          type: string
+          maxLength: 200
+          description: Optional label when sharedExperienceCode is OTHER.
         splits:
           type: array
           items:
@@ -2856,7 +3760,8 @@ components:
           description: User who created the poll
         canClose:
           type: boolean
-          description: Whether the current caller may close this poll (creator, organizer, or admin; false when not OPEN)
+          description: Whether the current caller may close this poll (creator, organizer,
+            or admin; false when not OPEN)
         options:
           type: array
           items:

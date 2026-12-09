@@ -18,7 +18,7 @@ interface EndpointDef {
   idempotency?: boolean;
   occ?: boolean;
   pagination?: boolean;
-  implStatus: 'IMPLEMENTED' | 'CONTRACT_ONLY';
+  implStatus: 'IMPLEMENTED' | 'CONTRACT_ONLY' | 'UNAVAILABLE';
 }
 
 const ENDPOINTS: EndpointDef[] = [
@@ -80,62 +80,60 @@ const ENDPOINTS: EndpointDef[] = [
     implStatus: 'IMPLEMENTED' as const,
   })),
   { method: 'patch', path: '/group/moments/{momentId}/budget', operationId: 'patchGroupMomentBudget', summary: 'Update group moment budget', tags: ['Group', 'Finance'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments', operationId: 'listBusinessMoments', summary: 'Business moments list', tags: ['Business'], kind: 'read', pagination: true, implStatus: 'IMPLEMENTED' },
+  // P0-C: Legacy Business surface retained in the contract as UNAVAILABLE (HTTP 501).
+  // Historical inventory: docs/business-rebuild/historical/business-openapi-paths-pre-p0c.json
+  { method: 'get', path: '/business/moments', operationId: 'listBusinessMoments', summary: '[UNAVAILABLE] Business moments list', tags: ['Business'], kind: 'read', pagination: true, implStatus: 'UNAVAILABLE' },
   ...(['pulse', 'life', 'memory', 'finance', 'actions'] as const).map((facet) => ({
     method: 'get' as const,
     path: `/business/moments/{momentId}/${facet}`,
     operationId: `getBusinessMoment${facet.charAt(0).toUpperCase()}${facet.slice(1)}`,
-    summary: `Business moment ${facet} projection`,
+    summary: `[UNAVAILABLE] Business moment ${facet} projection`,
     tags: ['Business'],
     kind: 'read' as const,
-    implStatus: 'IMPLEMENTED' as const,
+    implStatus: 'UNAVAILABLE' as const,
   })),
-  { method: 'get', path: '/companies', operationId: 'listCompanies', summary: 'List authorized companies', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/companies', operationId: 'createCompany', summary: 'Create company', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}', operationId: 'getCompany', summary: 'Get company', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'patch', path: '/companies/{companyId}', operationId: 'updateCompany', summary: 'Update company', tags: ['Business'], kind: 'command', idempotency: true, occ: true, implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/company/invites', operationId: 'mintCompanyInvite', summary: 'Mint company invite code/QR', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/company/invites/{code}', operationId: 'getCompanyInvite', summary: 'Preview company invite by code', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/company/invites/{code}/redeem', operationId: 'redeemCompanyInvite', summary: 'Redeem company invite and join', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}/locations', operationId: 'listCompanyLocations', summary: 'List company locations', tags: ['Business', 'CompanyLocation'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/companies/{companyId}/locations', operationId: 'createCompanyLocation', summary: 'Create company location', tags: ['Business', 'CompanyLocation'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'patch', path: '/companies/{companyId}/locations/{locationId}', operationId: 'updateCompanyLocation', summary: 'Update company location', tags: ['Business', 'CompanyLocation'], kind: 'command', idempotency: true, occ: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}/teams', operationId: 'listCompanyTeams', summary: 'List company teams', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/companies/{companyId}/teams', operationId: 'createCompanyTeam', summary: 'Create company team', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/companies', operationId: 'listCompanies', summary: '[UNAVAILABLE] List authorized companies', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/companies', operationId: 'createCompany', summary: '[UNAVAILABLE] Create company', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}', operationId: 'getCompany', summary: '[UNAVAILABLE] Get company', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'patch', path: '/companies/{companyId}', operationId: 'updateCompany', summary: '[UNAVAILABLE] Update company', tags: ['Business'], kind: 'command', idempotency: true, occ: true, implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/company/invites', operationId: 'mintCompanyInvite', summary: '[UNAVAILABLE] Mint company invite code/QR', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/company/invites/{code}', operationId: 'getCompanyInvite', summary: '[UNAVAILABLE] Preview company invite by code', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/company/invites/{code}/redeem', operationId: 'redeemCompanyInvite', summary: '[UNAVAILABLE] Redeem company invite and join', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}/locations', operationId: 'listCompanyLocations', summary: '[UNAVAILABLE] List company locations', tags: ['Business', 'CompanyLocation'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/companies/{companyId}/locations', operationId: 'createCompanyLocation', summary: '[UNAVAILABLE] Create company location', tags: ['Business', 'CompanyLocation'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'patch', path: '/companies/{companyId}/locations/{locationId}', operationId: 'updateCompanyLocation', summary: '[UNAVAILABLE] Update company location', tags: ['Business', 'CompanyLocation'], kind: 'command', idempotency: true, occ: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}/teams', operationId: 'listCompanyTeams', summary: '[UNAVAILABLE] List company teams', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/companies/{companyId}/teams', operationId: 'createCompanyTeam', summary: '[UNAVAILABLE] Create company team', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
   { method: 'post', path: '/media/uploads', operationId: 'createMediaUpload', summary: 'Create signed upload intent', tags: ['Media'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
   { method: 'post', path: '/media/uploads/{uploadId}/complete', operationId: 'completeMediaUpload', summary: 'Complete media upload', tags: ['Media'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
   { method: 'get', path: '/life360', operationId: 'getLife360', summary: 'Circle (Life360) projection read', tags: ['Circle'], kind: 'read', implStatus: 'IMPLEMENTED' },
   { method: 'post', path: '/ai/action-proposals/{actionProposalId}/execute', operationId: 'executeActionProposal', summary: 'Execute AI action proposal', tags: ['AI'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/capacity', operationId: 'getBusinessCapacity', summary: 'Business team capacity heuristic', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/workload', operationId: 'getBusinessWorkload', summary: 'Business workload by severity proxy', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/mom-deltas', operationId: 'getBusinessMomDeltas', summary: 'Business revenue/expense MoM deltas', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/progress-snapshot', operationId: 'getBusinessProgressSnapshot', summary: 'Business forecast/review progress snapshot', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/roster', operationId: 'getBusinessRoster', summary: 'Business company roster', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/weekly-report', operationId: 'getBusinessWeeklyReport', summary: 'Business weekly activity report', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/business/moments/{momentId}/share-link', operationId: 'createBusinessShareLink', summary: 'Create business dashboard share link', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  // Callers: npm run openapi:build → openapi/momentra-v1.yaml; openapi:validate; Android/iOS ApiService.
-  // No prior ENDPOINTS entries for /operating|/ledger|/widgets (routes exist in router.ts since P3).
-  // Reads: none. Writes: regenerated YAML path entries only.
-  // User: "Include `/widgets` and `/widgets/:widgetId/sources`." + "Regenerate and validate OpenAPI"
-  { method: 'get', path: '/business/moments/{momentId}/operating', operationId: 'getOperatingMoment', summary: 'Business operating projection (Pulse/Moments/Life/Memory + Quick Adds)', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/ledger', operationId: 'getBusinessMomentLedger', summary: 'Authoritative AR/AP/inventory ledger projection (server totals only)', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/widgets', operationId: 'getBusinessMomentWidgets', summary: 'Source-reconciled widget contracts with COMPLETE|PARTIAL|UNAVAILABLE|ZERO coverage', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/widgets/{widgetId}/sources', operationId: 'getBusinessMomentWidgetSources', summary: 'Eligible source records for a widget (reconciles displayed totals)', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/business/moments/{momentId}/operating-events', operationId: 'recordOperatingEvent', summary: 'Record an operating (business vertical) record', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'patch', path: '/business/moments/{momentId}/operating-events/{eventId}', operationId: 'reviseOperatingEvent', summary: 'Revise an operating record', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/business/moments/{momentId}/operating-events/{eventId}/decision', operationId: 'decideOperatingEvent', summary: 'Approve or reject an operating record', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/business/moments/{momentId}/operating-events/{eventId}/document', operationId: 'getOperatingDocument', summary: 'Read a structured invoice/challan document for reprint', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}/operating-masters', operationId: 'listOperatingMasters', summary: 'List operating masters (customers, items, warehouses, routes)', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/companies/{companyId}/operating-masters', operationId: 'createOperatingMaster', summary: 'Create an operating master', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'patch', path: '/companies/{companyId}/operating-masters/{masterId}', operationId: 'updateOperatingMaster', summary: 'Update an operating master', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'delete', path: '/companies/{companyId}/operating-masters/{masterId}', operationId: 'archiveOperatingMaster', summary: 'Archive an operating master', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}/products', operationId: 'listCompanyProducts', summary: 'List retail catalogue products (alias of operating masters)', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/companies/{companyId}/products', operationId: 'createCompanyProduct', summary: 'Create a retail catalogue product', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'patch', path: '/companies/{companyId}/products/{productId}', operationId: 'updateCompanyProduct', summary: 'Update a retail catalogue product', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}/products/{productId}/stock', operationId: 'getCompanyProductStock', summary: 'On-hand by location for a product on a moment', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'get', path: '/companies/{companyId}/operating-price-lists', operationId: 'listOperatingPriceLists', summary: 'List effective-dated price lists', tags: ['Business'], kind: 'read', implStatus: 'IMPLEMENTED' },
-  { method: 'post', path: '/companies/{companyId}/operating-price-lists', operationId: 'createOperatingPriceList', summary: 'Create an effective-dated price list', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
-  { method: 'patch', path: '/companies/{companyId}/operating-price-lists/{priceListId}', operationId: 'updateOperatingPriceList', summary: 'Update a price list', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/business/moments/{momentId}/capacity', operationId: 'getBusinessCapacity', summary: '[UNAVAILABLE] Business team capacity heuristic', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/workload', operationId: 'getBusinessWorkload', summary: '[UNAVAILABLE] Business workload by severity proxy', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/mom-deltas', operationId: 'getBusinessMomDeltas', summary: '[UNAVAILABLE] Business revenue/expense MoM deltas', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/progress-snapshot', operationId: 'getBusinessProgressSnapshot', summary: '[UNAVAILABLE] Business forecast/review progress snapshot', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/roster', operationId: 'getBusinessRoster', summary: '[UNAVAILABLE] Business company roster', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/weekly-report', operationId: 'getBusinessWeeklyReport', summary: '[UNAVAILABLE] Business weekly activity report', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/business/moments/{momentId}/share-link', operationId: 'createBusinessShareLink', summary: '[UNAVAILABLE] Create business dashboard share link', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/operating', operationId: 'getOperatingMoment', summary: '[UNAVAILABLE] Business operating projection', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/ledger', operationId: 'getBusinessMomentLedger', summary: '[UNAVAILABLE] Business ledger projection', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/widgets', operationId: 'getBusinessMomentWidgets', summary: '[UNAVAILABLE] Business widgets', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/widgets/{widgetId}/sources', operationId: 'getBusinessMomentWidgetSources', summary: '[UNAVAILABLE] Business widget sources', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/business/moments/{momentId}/operating-events', operationId: 'recordOperatingEvent', summary: '[UNAVAILABLE] Record operating event', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'patch', path: '/business/moments/{momentId}/operating-events/{eventId}', operationId: 'reviseOperatingEvent', summary: '[UNAVAILABLE] Revise operating event', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/business/moments/{momentId}/operating-events/{eventId}/decision', operationId: 'decideOperatingEvent', summary: '[UNAVAILABLE] Decide operating event', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/business/moments/{momentId}/operating-events/{eventId}/document', operationId: 'getOperatingDocument', summary: '[UNAVAILABLE] Operating document', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}/operating-masters', operationId: 'listOperatingMasters', summary: '[UNAVAILABLE] List operating masters', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/companies/{companyId}/operating-masters', operationId: 'createOperatingMaster', summary: '[UNAVAILABLE] Create operating master', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'patch', path: '/companies/{companyId}/operating-masters/{masterId}', operationId: 'updateOperatingMaster', summary: '[UNAVAILABLE] Update operating master', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'delete', path: '/companies/{companyId}/operating-masters/{masterId}', operationId: 'archiveOperatingMaster', summary: '[UNAVAILABLE] Archive operating master', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}/products', operationId: 'listCompanyProducts', summary: '[UNAVAILABLE] List company products', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/companies/{companyId}/products', operationId: 'createCompanyProduct', summary: '[UNAVAILABLE] Create company product', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'patch', path: '/companies/{companyId}/products/{productId}', operationId: 'updateCompanyProduct', summary: '[UNAVAILABLE] Update company product', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}/products/{productId}/stock', operationId: 'getCompanyProductStock', summary: '[UNAVAILABLE] Company product stock', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'get', path: '/companies/{companyId}/operating-price-lists', operationId: 'listOperatingPriceLists', summary: '[UNAVAILABLE] List operating price lists', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
+  { method: 'post', path: '/companies/{companyId}/operating-price-lists', operationId: 'createOperatingPriceList', summary: '[UNAVAILABLE] Create operating price list', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+  { method: 'patch', path: '/companies/{companyId}/operating-price-lists/{priceListId}', operationId: 'updateOperatingPriceList', summary: '[UNAVAILABLE] Update operating price list', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
 ];
 
 function pathParams(path: string): string[] {
@@ -146,7 +144,7 @@ function buildOperation(ep: EndpointDef): string {
   const lines: string[] = [
     `    ${ep.method}:`,
     `      operationId: ${ep.operationId}`,
-    `      summary: ${ep.summary}`,
+    `      summary: ${JSON.stringify(ep.summary)}`,
     `      tags: [${ep.tags.map((t) => `"${t}"`).join(', ')}]`,
     `      x-momentra-kind: ${ep.kind}`,
     `      x-momentra-impl: ${ep.implStatus}`,
@@ -181,10 +179,20 @@ function buildOperation(ep: EndpointDef): string {
     lines.push('              type: object');
   }
 
+  lines.push('      responses:');
+  if (ep.implStatus === 'UNAVAILABLE') {
+    lines.push("        '501':");
+    lines.push("          $ref: './schemas/responses.yaml#/Error501'");
+    lines.push("        '401':");
+    lines.push("          $ref: './schemas/responses.yaml#/Error401'");
+    lines.push("        '500':");
+    lines.push("          $ref: './schemas/responses.yaml#/Error500'");
+    return lines.join('\n');
+  }
+
   const successCode = ep.method === 'post' && ep.kind === 'command' ? '201' : '200';
   const envelope = ep.kind === 'read' ? 'ProjectionEnvelope' : 'CommandEnvelope';
 
-  lines.push('      responses:');
   lines.push(`        '${successCode}':`);
   lines.push('          description: Success');
   lines.push('          content:');
@@ -397,6 +405,9 @@ info:
     Work and Finance commands are moment-scoped (single canonical engines).
     Group context uses GROUP-domain moments — no separate /groups CRUD entity.
     Circle full CRUD is CONTRACT_DEFERRED; GET /life360 is the Circle read projection.
+    P0-C: Legacy Business routes (/business/*, /companies/*, /company/invites/*) are
+    temporarily UNAVAILABLE (HTTP 501 BUSINESS_UNAVAILABLE) pending unified rebuild.
+    Historical Business path inventory: docs/business-rebuild/historical/.
 servers:
   - url: /v1
     description: Product API

@@ -8,6 +8,9 @@ info:
     Work and Finance commands are moment-scoped (single canonical engines).
     Group context uses GROUP-domain moments — no separate /groups CRUD entity.
     Circle full CRUD is CONTRACT_DEFERRED; GET /life360 is the Circle read projection.
+    P0-C: Legacy Business routes (/business/*, /companies/*, /company/invites/*) are
+    temporarily UNAVAILABLE (HTTP 501 BUSINESS_UNAVAILABLE) pending unified rebuild.
+    Historical Business path inventory: docs/business-rebuild/historical/.
 servers:
   - url: /v1
     description: Product API
@@ -15,7 +18,7 @@ paths:
   /ai/action-proposals/{actionProposalId}/execute:
     post:
       operationId: executeActionProposal
-      summary: Execute AI action proposal
+      summary: "Execute AI action proposal"
       tags: ["AI"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -54,10 +57,10 @@ paths:
   /business/moments:
     get:
       operationId: listBusinessMoments
-      summary: Business moments list
+      summary: "[UNAVAILABLE] Business moments list"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-pagination: cursor
       parameters:
         - $ref: '#/components/parameters/cursorQuery'
@@ -66,261 +69,171 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/actions:
     get:
       operationId: getBusinessMomentActions
-      summary: Business moment actions projection
+      summary: "[UNAVAILABLE] Business moment actions projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/capacity:
     get:
       operationId: getBusinessCapacity
-      summary: Business team capacity heuristic
+      summary: "[UNAVAILABLE] Business team capacity heuristic"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/finance:
     get:
       operationId: getBusinessMomentFinance
-      summary: Business moment finance projection
+      summary: "[UNAVAILABLE] Business moment finance projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/ledger:
     get:
       operationId: getBusinessMomentLedger
-      summary: Authoritative AR/AP/inventory ledger projection (server totals only)
+      summary: "[UNAVAILABLE] Business ledger projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/life:
     get:
       operationId: getBusinessMomentLife
-      summary: Business moment life projection
+      summary: "[UNAVAILABLE] Business moment life projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/memory:
     get:
       operationId: getBusinessMomentMemory
-      summary: Business moment memory projection
+      summary: "[UNAVAILABLE] Business moment memory projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/mom-deltas:
     get:
       operationId: getBusinessMomDeltas
-      summary: Business revenue/expense MoM deltas
+      summary: "[UNAVAILABLE] Business revenue/expense MoM deltas"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/operating:
     get:
       operationId: getOperatingMoment
-      summary: Business operating projection (Pulse/Moments/Life/Memory + Quick Adds)
+      summary: "[UNAVAILABLE] Business operating projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/operating-events:
     post:
       operationId: recordOperatingEvent
-      summary: Record an operating (business vertical) record
+      summary: "[UNAVAILABLE] Record operating event"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
@@ -335,31 +248,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/operating-events/{eventId}:
     patch:
       operationId: reviseOperatingEvent
-      summary: Revise an operating record
+      summary: "[UNAVAILABLE] Revise operating event"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
@@ -375,31 +276,19 @@ paths:
             schema:
               type: object
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/operating-events/{eventId}/decision:
     post:
       operationId: decideOperatingEvent
-      summary: Approve or reject an operating record
+      summary: "[UNAVAILABLE] Decide operating event"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
@@ -415,31 +304,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/operating-events/{eventId}/document:
     get:
       operationId: getOperatingDocument
-      summary: Read a structured invoice/challan document for reprint
+      summary: "[UNAVAILABLE] Operating document"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/eventIdParam'
@@ -447,116 +324,76 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/progress-snapshot:
     get:
       operationId: getBusinessProgressSnapshot
-      summary: Business forecast/review progress snapshot
+      summary: "[UNAVAILABLE] Business forecast/review progress snapshot"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/pulse:
     get:
       operationId: getBusinessMomentPulse
-      summary: Business moment pulse projection
+      summary: "[UNAVAILABLE] Business moment pulse projection"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/roster:
     get:
       operationId: getBusinessRoster
-      summary: Business company roster
+      summary: "[UNAVAILABLE] Business company roster"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/share-link:
     post:
       operationId: createBusinessShareLink
-      summary: Create business dashboard share link
+      summary: "[UNAVAILABLE] Create business dashboard share link"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
@@ -571,89 +408,57 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/weekly-report:
     get:
       operationId: getBusinessWeeklyReport
-      summary: Business weekly activity report
+      summary: "[UNAVAILABLE] Business weekly activity report"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/widgets:
     get:
       operationId: getBusinessMomentWidgets
-      summary: Source-reconciled widget contracts with COMPLETE|PARTIAL|UNAVAILABLE|ZERO coverage
+      summary: "[UNAVAILABLE] Business widgets"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/widgets/{widgetId}/sources:
     get:
       operationId: getBusinessMomentWidgetSources
-      summary: Eligible source records for a widget (reconciles displayed totals)
+      summary: "[UNAVAILABLE] Business widget sources"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/widgetIdParam'
@@ -661,83 +466,53 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /business/moments/{momentId}/workload:
     get:
       operationId: getBusinessWorkload
-      summary: Business workload by severity proxy
+      summary: "[UNAVAILABLE] Business workload by severity proxy"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/momentIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies:
     get:
       operationId: listCompanies
-      summary: List authorized companies
+      summary: "[UNAVAILABLE] List authorized companies"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     post:
       operationId: createCompany
-      summary: Create company
+      summary: "[UNAVAILABLE] Create company"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/idempotencyKeyHeader'
@@ -751,59 +526,37 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}:
     get:
       operationId: getCompany
-      summary: Get company
+      summary: "[UNAVAILABLE] Get company"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     patch:
       operationId: updateCompany
-      summary: Update company
+      summary: "[UNAVAILABLE] Update company"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       x-momentra-occ: required
       parameters:
@@ -819,59 +572,37 @@ paths:
             schema:
               type: object
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/locations:
     get:
       operationId: listCompanyLocations
-      summary: List company locations
+      summary: "[UNAVAILABLE] List company locations"
       tags: ["Business", "CompanyLocation"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     post:
       operationId: createCompanyLocation
-      summary: Create company location
+      summary: "[UNAVAILABLE] Create company location"
       tags: ["Business", "CompanyLocation"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -886,31 +617,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/locations/{locationId}:
     patch:
       operationId: updateCompanyLocation
-      summary: Update company location
+      summary: "[UNAVAILABLE] Update company location"
       tags: ["Business", "CompanyLocation"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       x-momentra-occ: required
       parameters:
@@ -927,59 +646,37 @@ paths:
             schema:
               type: object
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/operating-masters:
     get:
       operationId: listOperatingMasters
-      summary: List operating masters (customers, items, warehouses, routes)
+      summary: "[UNAVAILABLE] List operating masters"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     post:
       operationId: createOperatingMaster
-      summary: Create an operating master
+      summary: "[UNAVAILABLE] Create operating master"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -994,31 +691,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/operating-masters/{masterId}:
     patch:
       operationId: updateOperatingMaster
-      summary: Update an operating master
+      summary: "[UNAVAILABLE] Update operating master"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1034,30 +719,18 @@ paths:
             schema:
               type: object
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     delete:
       operationId: archiveOperatingMaster
-      summary: Archive an operating master
+      summary: "[UNAVAILABLE] Archive operating master"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1067,59 +740,37 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/operating-price-lists:
     get:
       operationId: listOperatingPriceLists
-      summary: List effective-dated price lists
+      summary: "[UNAVAILABLE] List operating price lists"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     post:
       operationId: createOperatingPriceList
-      summary: Create an effective-dated price list
+      summary: "[UNAVAILABLE] Create operating price list"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1134,31 +785,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/operating-price-lists/{priceListId}:
     patch:
       operationId: updateOperatingPriceList
-      summary: Update a price list
+      summary: "[UNAVAILABLE] Update operating price list"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1174,59 +813,37 @@ paths:
             schema:
               type: object
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/products:
     get:
       operationId: listCompanyProducts
-      summary: List retail catalogue products (alias of operating masters)
+      summary: "[UNAVAILABLE] List company products"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     post:
       operationId: createCompanyProduct
-      summary: Create a retail catalogue product
+      summary: "[UNAVAILABLE] Create company product"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1241,31 +858,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/products/{productId}:
     patch:
       operationId: updateCompanyProduct
-      summary: Update a retail catalogue product
+      summary: "[UNAVAILABLE] Update company product"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1281,31 +886,19 @@ paths:
             schema:
               type: object
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/products/{productId}/stock:
     get:
       operationId: getCompanyProductStock
-      summary: On-hand by location for a product on a moment
+      summary: "[UNAVAILABLE] Company product stock"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/productIdParam'
@@ -1313,57 +906,37 @@ paths:
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /companies/{companyId}/teams:
     get:
       operationId: listCompanyTeams
-      summary: List company teams
+      summary: "[UNAVAILABLE] List company teams"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
     post:
       operationId: createCompanyTeam
-      summary: Create company team
+      summary: "[UNAVAILABLE] Create company team"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/companyIdParam'
@@ -1378,31 +951,19 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /company/invites:
     post:
       operationId: mintCompanyInvite
-      summary: Mint company invite code/QR
+      summary: "[UNAVAILABLE] Mint company invite code/QR"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/idempotencyKeyHeader'
@@ -1416,60 +977,38 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /company/invites/{code}:
     get:
       operationId: getCompanyInvite
-      summary: Preview company invite by code
+      summary: "[UNAVAILABLE] Preview company invite by code"
       tags: ["Business"]
       x-momentra-kind: read
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       parameters:
         - $ref: '#/components/parameters/codeParam'
         - $ref: '#/components/parameters/correlationIdHeader'
       security:
         - bearerAuth: []
       responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/ProjectionEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /company/invites/{code}/redeem:
     post:
       operationId: redeemCompanyInvite
-      summary: Redeem company invite and join
+      summary: "[UNAVAILABLE] Redeem company invite and join"
       tags: ["Business"]
       x-momentra-kind: command
-      x-momentra-impl: IMPLEMENTED
+      x-momentra-impl: UNAVAILABLE
       x-momentra-idempotency: required
       parameters:
         - $ref: '#/components/parameters/codeParam'
@@ -1484,28 +1023,16 @@ paths:
             schema:
               type: object
       responses:
-        '201':
-          description: Success
-          content:
-            application/json:
-              schema:
-                $ref: './schemas/common.yaml#/CommandEnvelope'
-        '400':
-          $ref: './schemas/responses.yaml#/Error400'
+        '501':
+          $ref: './schemas/responses.yaml#/Error501'
         '401':
           $ref: './schemas/responses.yaml#/Error401'
-        '403':
-          $ref: './schemas/responses.yaml#/Error403'
-        '404':
-          $ref: './schemas/responses.yaml#/Error404'
-        '409':
-          $ref: './schemas/responses.yaml#/Error409Version'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
   /group/moments:
     get:
       operationId: listGroupMoments
-      summary: Group moments list
+      summary: "Group moments list"
       tags: ["Group"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1536,7 +1063,7 @@ paths:
   /group/moments/{momentId}/actions:
     get:
       operationId: getGroupMomentActions
-      summary: Group moment actions projection
+      summary: "Group moment actions projection"
       tags: ["Group"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1565,7 +1092,7 @@ paths:
   /group/moments/{momentId}/budget:
     patch:
       operationId: patchGroupMomentBudget
-      summary: Update group moment budget
+      summary: "Update group moment budget"
       tags: ["Group", "Finance"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -1604,7 +1131,7 @@ paths:
   /group/moments/{momentId}/delivery-handovers:
     get:
       operationId: listDeliveryHandovers
-      summary: List delivery handovers
+      summary: "List delivery handovers"
       tags: ["Collaboration"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1633,7 +1160,7 @@ paths:
   /group/moments/{momentId}/finance:
     get:
       operationId: getGroupMomentFinance
-      summary: Group moment finance projection
+      summary: "Group moment finance projection"
       tags: ["Group"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1662,7 +1189,7 @@ paths:
   /group/moments/{momentId}/life:
     get:
       operationId: getGroupMomentLife
-      summary: Group moment life projection
+      summary: "Group moment life projection"
       tags: ["Group"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1691,7 +1218,7 @@ paths:
   /group/moments/{momentId}/memory:
     get:
       operationId: getGroupMomentMemory
-      summary: Group moment memory projection
+      summary: "Group moment memory projection"
       tags: ["Group"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1720,7 +1247,7 @@ paths:
   /group/moments/{momentId}/ownership-records:
     get:
       operationId: listOwnershipRecords
-      summary: List ownership records
+      summary: "List ownership records"
       tags: ["Collaboration"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1749,7 +1276,7 @@ paths:
   /group/moments/{momentId}/pulse:
     get:
       operationId: getGroupMomentPulse
-      summary: Group moment pulse projection
+      summary: "Group moment pulse projection"
       tags: ["Group"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1778,7 +1305,7 @@ paths:
   /life360:
     get:
       operationId: getLife360
-      summary: Circle (Life360) projection read
+      summary: "Circle (Life360) projection read"
       tags: ["Circle"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1804,7 +1331,7 @@ paths:
   /me:
     get:
       operationId: getMe
-      summary: Bootstrap authenticated identity
+      summary: "Bootstrap authenticated identity"
       tags: ["Auth"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1830,7 +1357,7 @@ paths:
   /me/devices:
     post:
       operationId: registerDevice
-      summary: Register push device
+      summary: "Register push device"
       tags: ["Devices"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -1868,7 +1395,7 @@ paths:
   /me/devices/{deviceId}:
     delete:
       operationId: revokeDevice
-      summary: Revoke push device
+      summary: "Revoke push device"
       tags: ["Devices"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -1897,7 +1424,7 @@ paths:
   /me/notification-preferences:
     get:
       operationId: getMyNotificationPreferences
-      summary: Get global push notification preferences
+      summary: "Get global push notification preferences"
       tags: ["Notifications"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -1922,7 +1449,7 @@ paths:
           $ref: './schemas/responses.yaml#/Error500'
     patch:
       operationId: patchMyNotificationPreferences
-      summary: Update global push notification preferences
+      summary: "Update global push notification preferences"
       tags: ["Notifications"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -1954,7 +1481,7 @@ paths:
   /media/uploads:
     post:
       operationId: createMediaUpload
-      summary: Create signed upload intent
+      summary: "Create signed upload intent"
       tags: ["Media"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -1992,7 +1519,7 @@ paths:
   /media/uploads/{uploadId}/complete:
     post:
       operationId: completeMediaUpload
-      summary: Complete media upload
+      summary: "Complete media upload"
       tags: ["Media"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2031,7 +1558,7 @@ paths:
   /moments:
     post:
       operationId: createMoment
-      summary: Create moment
+      summary: "Create moment"
       tags: ["Moments"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2069,7 +1596,7 @@ paths:
   /moments/{momentId}:
     get:
       operationId: getMoment
-      summary: Get moment
+      summary: "Get moment"
       tags: ["Moments"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -2097,7 +1624,7 @@ paths:
           $ref: './schemas/responses.yaml#/Error500'
     patch:
       operationId: updateMoment
-      summary: Update moment
+      summary: "Update moment"
       tags: ["Moments"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2136,7 +1663,7 @@ paths:
           $ref: './schemas/responses.yaml#/Error500'
     delete:
       operationId: deleteMoment
-      summary: Hard-delete moment (status=DELETED)
+      summary: "Hard-delete moment (status=DELETED)"
       tags: ["Moments"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2170,7 +1697,7 @@ paths:
   /moments/{momentId}/activity:
     get:
       operationId: getMomentActivity
-      summary: Moment activity timeline
+      summary: "Moment activity timeline"
       tags: ["Activity"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -2202,7 +1729,7 @@ paths:
   /moments/{momentId}/archive:
     post:
       operationId: archiveMoment
-      summary: Archive moment
+      summary: "Archive moment"
       tags: ["Moments"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2242,7 +1769,7 @@ paths:
   /moments/{momentId}/bookings:
     post:
       operationId: createBooking
-      summary: Create booking
+      summary: "Create booking"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2281,7 +1808,7 @@ paths:
   /moments/{momentId}/cancel:
     post:
       operationId: cancelMoment
-      summary: Cancel moment
+      summary: "Cancel moment"
       tags: ["Moments"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2321,7 +1848,7 @@ paths:
   /moments/{momentId}/contributions:
     post:
       operationId: recordContribution
-      summary: Record contribution
+      summary: "Record contribution"
       tags: ["Finance"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2360,7 +1887,7 @@ paths:
   /moments/{momentId}/delivery-handovers:
     post:
       operationId: createDeliveryHandover
-      summary: Plan delivery handover
+      summary: "Plan delivery handover"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2399,7 +1926,7 @@ paths:
   /moments/{momentId}/expenses:
     post:
       operationId: createExpense
-      summary: Record expense in moment
+      summary: "Record expense in moment"
       tags: ["Finance"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2438,7 +1965,7 @@ paths:
   /moments/{momentId}/future-items:
     post:
       operationId: createFutureItem
-      summary: Create future item
+      summary: "Create future item"
       tags: ["Personal"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2477,7 +2004,7 @@ paths:
   /moments/{momentId}/goals:
     post:
       operationId: createGoal
-      summary: Create goal in moment
+      summary: "Create goal in moment"
       tags: ["Work"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2516,7 +2043,7 @@ paths:
   /moments/{momentId}/lifestyle-activities:
     post:
       operationId: createLifestyleActivity
-      summary: Create lifestyle activity
+      summary: "Create lifestyle activity"
       tags: ["Personal"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2555,7 +2082,7 @@ paths:
   /moments/{momentId}/lifestyle-activities/{activityId}:
     patch:
       operationId: updateLifestyleActivity
-      summary: Update lifestyle activity
+      summary: "Update lifestyle activity"
       tags: ["Personal"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2590,7 +2117,7 @@ paths:
           $ref: './schemas/responses.yaml#/Error500'
     delete:
       operationId: voidLifestyleActivity
-      summary: Void lifestyle activity
+      summary: "Void lifestyle activity"
       tags: ["Personal"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2620,7 +2147,7 @@ paths:
   /moments/{momentId}/memories:
     post:
       operationId: createMemory
-      summary: Create memory
+      summary: "Create memory"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2659,7 +2186,7 @@ paths:
   /moments/{momentId}/milestones:
     post:
       operationId: createMilestone
-      summary: Create milestone in moment
+      summary: "Create milestone in moment"
       tags: ["Work"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2698,7 +2225,7 @@ paths:
   /moments/{momentId}/movements:
     post:
       operationId: createMovement
-      summary: Record movement in moment
+      summary: "Record movement in moment"
       tags: ["Finance"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2737,7 +2264,7 @@ paths:
   /moments/{momentId}/notification-preferences:
     get:
       operationId: getMomentNotificationPreferences
-      summary: Get moment push notification preferences
+      summary: "Get moment push notification preferences"
       tags: ["Notifications"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -2765,7 +2292,7 @@ paths:
           $ref: './schemas/responses.yaml#/Error500'
     patch:
       operationId: patchMomentNotificationPreferences
-      summary: Update moment push notification preferences
+      summary: "Update moment push notification preferences"
       tags: ["Notifications"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2800,7 +2327,7 @@ paths:
   /moments/{momentId}/observations:
     post:
       operationId: recordObservation
-      summary: Record observation
+      summary: "Record observation"
       tags: ["Personal"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2839,7 +2366,7 @@ paths:
   /moments/{momentId}/ownership-records:
     post:
       operationId: createOwnershipRecord
-      summary: Record ownership transfer
+      summary: "Record ownership transfer"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2878,7 +2405,7 @@ paths:
   /moments/{momentId}/participants:
     post:
       operationId: addParticipant
-      summary: Add participant
+      summary: "Add participant"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2917,7 +2444,7 @@ paths:
   /moments/{momentId}/planning-items:
     post:
       operationId: createPlanningItem
-      summary: Create planning item
+      summary: "Create planning item"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2956,7 +2483,7 @@ paths:
   /moments/{momentId}/polls:
     post:
       operationId: createPoll
-      summary: Create poll in moment
+      summary: "Create poll in moment"
       tags: ["Poll"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -2995,7 +2522,7 @@ paths:
   /moments/{momentId}/purchase-items:
     post:
       operationId: addPurchaseItem
-      summary: Add purchase item
+      summary: "Add purchase item"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -3034,7 +2561,7 @@ paths:
   /moments/{momentId}/relationship-activities:
     post:
       operationId: recordRelationshipActivity
-      summary: Record relationship activity
+      summary: "Record relationship activity"
       tags: ["Personal"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -3073,7 +2600,7 @@ paths:
   /moments/{momentId}/residents:
     post:
       operationId: addResident
-      summary: Add resident
+      summary: "Add resident"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -3112,7 +2639,7 @@ paths:
   /moments/{momentId}/tasks:
     post:
       operationId: createTask
-      summary: Create task in moment
+      summary: "Create task in moment"
       tags: ["Work"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -3151,7 +2678,7 @@ paths:
   /moments/{momentId}/updates:
     post:
       operationId: postUpdate
-      summary: Post group update
+      summary: "Post group update"
       tags: ["Collaboration"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -3190,7 +2717,7 @@ paths:
   /personal/activity:
     get:
       operationId: getPersonalActivity
-      summary: Personal activity timeline
+      summary: "Personal activity timeline"
       tags: ["Personal", "Activity"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3221,7 +2748,7 @@ paths:
   /personal/attention:
     get:
       operationId: getPersonalAttention
-      summary: Personal attention projection
+      summary: "Personal attention projection"
       tags: ["Personal"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3247,7 +2774,7 @@ paths:
   /personal/life:
     get:
       operationId: getPersonalLife
-      summary: Personal life projection
+      summary: "Personal life projection"
       tags: ["Personal"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3273,7 +2800,7 @@ paths:
   /personal/memory:
     get:
       operationId: getPersonalMemory
-      summary: Personal memory projection
+      summary: "Personal memory projection"
       tags: ["Personal"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3299,7 +2826,7 @@ paths:
   /personal/moments:
     get:
       operationId: listPersonalMoments
-      summary: Personal moments list
+      summary: "Personal moments list"
       tags: ["Personal"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3330,7 +2857,7 @@ paths:
   /personal/pulse:
     get:
       operationId: getPersonalPulse
-      summary: Personal pulse projection
+      summary: "Personal pulse projection"
       tags: ["Personal"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3356,7 +2883,7 @@ paths:
   /polls/{pollId}:
     get:
       operationId: getPoll
-      summary: Get poll
+      summary: "Get poll"
       tags: ["Poll"]
       x-momentra-kind: read
       x-momentra-impl: IMPLEMENTED
@@ -3385,7 +2912,7 @@ paths:
   /polls/{pollId}/close:
     post:
       operationId: closePoll
-      summary: Close poll
+      summary: "Close poll"
       tags: ["Poll"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED
@@ -3425,7 +2952,7 @@ paths:
   /polls/{pollId}/votes:
     post:
       operationId: votePoll
-      summary: Cast poll vote
+      summary: "Cast poll vote"
       tags: ["Poll"]
       x-momentra-kind: command
       x-momentra-impl: IMPLEMENTED

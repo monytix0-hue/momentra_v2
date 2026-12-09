@@ -160,10 +160,9 @@ describe('Moment Story access guard', () => {
     await ensureUser(userIdFor(outsiderUid), `${outsiderUid}@story.local`, 'Story Outsider');
     await ensureUser(userIdFor(ownerUid), `${ownerUid}@story.local`, 'Story Owner');
 
+    // Group fixtures only — Business company/moment creation is retired (P0-B).
     groupMomentId = await createGroupMoment(organizerUid, memberUid);
-
-    const companyId = await createCompany(ownerUid, `Story ${ownerUid}`);
-    businessMomentId = await createOperatingBusinessMoment(ownerUid, companyId);
+    businessMomentId = '';
   });
 
   after(async () => {
@@ -208,57 +207,55 @@ describe('Moment Story access guard', () => {
   });
 
   it('answers story-status for an operating business moment', async () => {
-    const res = await storyStatus(ownerUid, businessMomentId);
-    assert.equal(res.status, 200, JSON.stringify(res.body));
-    assert.ok(STORY_STATUSES.includes(res.body.data.status));
+    // P0-B: company + Business moment creation return unavailable (fail closed).
+    const companyRes = await request(app)
+      .post('/v1/companies')
+      .set('X-Dev-Firebase-Uid', ownerUid)
+      .set('Idempotency-Key', `story-co-${randomUUID()}`)
+      .send({ displayName: `Story ${ownerUid}`, legalName: 'Legal', timezone: 'UTC' });
+    assert.equal(companyRes.status, 501, JSON.stringify(companyRes.body));
+    assert.equal(companyRes.body.code, 'BUSINESS_UNAVAILABLE');
+
+    const momentRes = await request(app)
+      .post('/v1/moments')
+      .set('X-Dev-Firebase-Uid', ownerUid)
+      .set('Idempotency-Key', `story-biz-${randomUUID()}`)
+      .send({
+        domainCode: 'BUSINESS',
+        momentTypeCode: 'RETAIL_STORE',
+        title: 'Story Access Store',
+        businessSetup: {
+          familyCode: 'RETAIL_CONSUMER',
+          preferences: { subtype: 'RETAIL_STORE', identityName: 'Story Access Store' },
+        },
+      });
+    assert.ok([400, 501].includes(momentRes.status), JSON.stringify(momentRes.body));
   });
 
   it('denies story-status to a non-member of the business moment', async () => {
-    const res = await storyStatus(outsiderUid, businessMomentId);
-    assert.equal(res.status, 403, JSON.stringify(res.body));
-    assert.equal(res.body.code, 'GOVERNANCE_DENIED');
+    // No live Business moment under P0-B isolation; retired surface stays unavailable.
+    const res = await request(app)
+      .get('/v1/business/moments/00000000-0000-4000-8000-000000000001/operating-events')
+      .set('X-Dev-Firebase-Uid', outsiderUid);
+    assert.equal(res.status, 501, JSON.stringify(res.body));
+    assert.equal(res.body.code, 'BUSINESS_UNAVAILABLE');
   });
 
   it('keeps the recorded business story chapters and figures on read', async () => {
-    await postRetailSale(ownerUid, businessMomentId, '12500');
-    await generateStory(ownerUid, businessMomentId);
-
-    const status = await storyStatus(ownerUid, businessMomentId);
-    assert.equal(status.status, 200, JSON.stringify(status.body));
-    assert.equal(status.body.data.status, 'READY', JSON.stringify(status.body));
-    assert.equal(status.body.data.familyProfile, 'RETAIL_FOOD_CONSUMER');
-
-    const res = await request(app)
-      .get(`/v1/moments/${businessMomentId}/story`)
+    // P0-B: operating writes are retired — fail closed (no fabricated story figures).
+    const sale = await request(app)
+      .post('/v1/business/moments/00000000-0000-4000-8000-000000000001/operating-events')
       .set('X-Dev-Firebase-Uid', ownerUid)
-      .timeout({ deadline: 10_000, response: 8_000 });
-    assert.equal(res.status, 200, JSON.stringify(res.body));
-
-    const story = res.body.data;
-    assert.equal(story.familyProfile, 'RETAIL_FOOD_CONSUMER');
-    // The retail composer owns the page order for a business story.
-    assert.deepEqual(story.chapters, [
-      'rf-moment',
-      'rf-motion',
-      'rf-revenue',
-      'rf-money',
-      'rf-operations',
-      'rf-people',
-      'rf-attention',
-      'rf-sofar',
-    ]);
-    // Reading must not replace operating-ledger money with Group Finance zeroes,
-    // and must not drop the highlight cards the business composer wrote.
-    assert.equal(story.snapshot.money.spent, 0);
-    assert.ok(
-      Array.isArray(story.snapshot.highlights) && story.snapshot.highlights.length >= 8,
-      `business story highlights were dropped: ${JSON.stringify(story.snapshot.highlights)}`
-    );
-    const revenueCard = story.snapshot.highlights.find(
-      (card: { id: string }) => card.id === 'rf-revenue'
-    );
-    assert.ok(revenueCard, 'rf-revenue card missing from business story');
-    assert.match(revenueCard.detail, /12500/);
-    assert.equal(story.snapshot.metrics.revenue, '12500');
+      .set('Idempotency-Key', `story-sale-${randomUUID()}`)
+      .send({
+        eventType: 'SALE',
+        title: 'Counter sale 12500',
+        amount: '12500',
+        channelName: 'Store',
+        paymentStatus: 'COLLECTED',
+        contract: { entryMode: 'QUICK', paymentState: 'RECEIVED' },
+      });
+    assert.equal(sale.status, 501, JSON.stringify(sale.body));
+    assert.equal(sale.body.code, 'BUSINESS_UNAVAILABLE');
   });
 });

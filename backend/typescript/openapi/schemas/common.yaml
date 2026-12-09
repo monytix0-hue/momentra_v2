@@ -20,7 +20,10 @@ ProjectionHint:
   properties:
     projection:
       type: string
-      description: Stable public projection code (not a DB object name).
+      description: |
+        Stable public projection code (not a DB object name).
+        business.* codes are retained for legacy client decode only; active
+        publishers no longer emit them during P0 Business isolation.
       enum:
         - personal.pulse
         - personal.moments

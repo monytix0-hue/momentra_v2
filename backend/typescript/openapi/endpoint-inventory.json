@@ -657,7 +657,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": true,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -669,7 +669,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -681,7 +681,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -693,7 +693,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -705,7 +705,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -717,7 +717,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -729,7 +729,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -741,7 +741,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -753,7 +753,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "PATCH",
@@ -765,7 +765,7 @@
     "idempotency": true,
     "occ": true,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -777,7 +777,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -789,7 +789,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -801,7 +801,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -813,7 +813,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -825,7 +825,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "PATCH",
@@ -837,7 +837,7 @@
     "idempotency": true,
     "occ": true,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -849,7 +849,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -861,7 +861,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -921,7 +921,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -933,7 +933,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -945,7 +945,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -957,7 +957,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -969,7 +969,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -981,7 +981,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -993,7 +993,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1005,7 +1005,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1017,7 +1017,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1029,7 +1029,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1041,7 +1041,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -1053,7 +1053,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "PATCH",
@@ -1065,7 +1065,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -1077,7 +1077,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1089,7 +1089,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1101,7 +1101,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -1113,7 +1113,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "PATCH",
@@ -1125,7 +1125,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "DELETE",
@@ -1137,7 +1137,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1149,7 +1149,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -1161,7 +1161,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "PATCH",
@@ -1173,7 +1173,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1185,7 +1185,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "GET",
@@ -1197,7 +1197,7 @@
     "idempotency": false,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "POST",
@@ -1209,7 +1209,7 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   },
   {
     "method": "PATCH",
@@ -1221,6 +1221,6 @@
     "idempotency": true,
     "occ": false,
     "pagination": false,
-    "implStatus": "IMPLEMENTED"
+    "implStatus": "UNAVAILABLE"
   }
 ]
