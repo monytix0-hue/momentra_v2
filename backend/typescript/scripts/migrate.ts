@@ -16,6 +16,10 @@ import path from 'path';
 import { createHash } from 'crypto';
 import { Pool, PoolClient } from 'pg';
 import dotenv from 'dotenv';
+import {
+  isTestDatabaseModeRequested,
+  resolveTestDatabaseUrl,
+} from '../src/platform/database/test-database-safety';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -205,7 +209,10 @@ async function main(): Promise<void> {
   const validationOnly = process.argv.includes('--validation-only');
   const repairLegacy = process.argv.includes('--repair-legacy') || process.env.REPAIR_LEGACY_SCHEMAS === '1';
   const checkOnly = process.argv.includes('--check-order');
-  const dbUrl = process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL;
+  // WP-P2.1A: never migrate the ordinary/remote DATABASE_URL when test mode is required.
+  const dbUrl = isTestDatabaseModeRequested()
+    ? resolveTestDatabaseUrl()
+    : process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL;
 
   const order = fs.readFileSync(MANIFEST, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
   assertOrderCoversDisk(order);
@@ -216,6 +223,11 @@ async function main(): Promise<void> {
   }
 
   if (!dbUrl) throw new Error('DATABASE_URL_DIRECT or DATABASE_URL required');
+
+  // Refuse accidental V103 opt-in during WP-P2.1A verification.
+  if (process.env.ALLOW_DESTRUCTIVE_V103 === '1') {
+    throw new Error('Refusing migrations while ALLOW_DESTRUCTIVE_V103=1 (forbidden in WP-P2.1A)');
+  }
 
   console.log('Connecting for migrations...');
 

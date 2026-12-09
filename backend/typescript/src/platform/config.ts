@@ -1,5 +1,9 @@
 import dotenv from 'dotenv';
 import path from 'path';
+import {
+  isTestDatabaseModeRequested,
+  resolveTestDatabaseUrl,
+} from './database/test-database-safety';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
@@ -95,16 +99,31 @@ function loadConfig(): AppConfig {
       projectId: firebaseProjectId,
       credentialsJson: process.env.FIREBASE_SERVICE_ACCOUNT_JSON ?? '',
     },
-    database: {
-      url: requireEnv('DATABASE_URL'),
-      directUrl: process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL!,
-      poolMax: parseInt(process.env.DB_POOL_MAX ?? '10', 10),
-      // Default 2: cuts cold connect stampede without parking many idle pooler sockets.
-      poolMin: parseInt(process.env.DB_POOL_MIN ?? '2', 10),
-      poolIdleMs: parseInt(process.env.DB_POOL_IDLE_MS ?? '30000', 10),
-      statementTimeoutMs: parseInt(process.env.DB_STATEMENT_TIMEOUT_MS ?? '30000', 10),
-      connectionTimeoutMs: parseInt(process.env.DB_CONNECTION_TIMEOUT_MS ?? '10000', 10),
-    },
+    database: (() => {
+      // WP-P2.1A: when required, never fall back to ordinary DATABASE_URL (blocks remote Supabase).
+      if (isTestDatabaseModeRequested()) {
+        const testUrl = resolveTestDatabaseUrl();
+        return {
+          url: testUrl,
+          directUrl: testUrl,
+          poolMax: parseInt(process.env.DB_POOL_MAX ?? '10', 10),
+          poolMin: parseInt(process.env.DB_POOL_MIN ?? '2', 10),
+          poolIdleMs: parseInt(process.env.DB_POOL_IDLE_MS ?? '30000', 10),
+          statementTimeoutMs: parseInt(process.env.DB_STATEMENT_TIMEOUT_MS ?? '30000', 10),
+          connectionTimeoutMs: parseInt(process.env.DB_CONNECTION_TIMEOUT_MS ?? '10000', 10),
+        };
+      }
+      return {
+        url: requireEnv('DATABASE_URL'),
+        directUrl: process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL!,
+        poolMax: parseInt(process.env.DB_POOL_MAX ?? '10', 10),
+        // Default 2: cuts cold connect stampede without parking many idle pooler sockets.
+        poolMin: parseInt(process.env.DB_POOL_MIN ?? '2', 10),
+        poolIdleMs: parseInt(process.env.DB_POOL_IDLE_MS ?? '30000', 10),
+        statementTimeoutMs: parseInt(process.env.DB_STATEMENT_TIMEOUT_MS ?? '30000', 10),
+        connectionTimeoutMs: parseInt(process.env.DB_CONNECTION_TIMEOUT_MS ?? '10000', 10),
+      };
+    })(),
     corsOrigins: normalizeOrigins(process.env.CORS_ORIGINS, 'http://localhost:3000'),
     publicAppOrigin: process.env.PUBLIC_APP_ORIGIN ?? 'https://momentra.tech',
     schemaRelease: process.env.SCHEMA_RELEASE ?? 'V001-V049',

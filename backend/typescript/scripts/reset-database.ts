@@ -7,6 +7,10 @@
 import { Pool } from 'pg';
 import dotenv from 'dotenv';
 import path from 'path';
+import {
+  isTestDatabaseModeRequested,
+  resolveTestDatabaseUrl,
+} from '../src/platform/database/test-database-safety';
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
@@ -35,8 +39,14 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const dbUrl = process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL;
+  // WP-P2.1A: when test mode is requested, never reset ordinary/remote DATABASE_URL.
+  const dbUrl = isTestDatabaseModeRequested()
+    ? resolveTestDatabaseUrl()
+    : process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL;
   if (!dbUrl) throw new Error('DATABASE_URL_DIRECT or DATABASE_URL required');
+  if (isTestDatabaseModeRequested() && process.env.ALLOW_DESTRUCTIVE_V103 === '1') {
+    throw new Error('Refusing reset while ALLOW_DESTRUCTIVE_V103=1');
+  }
 
   const pool = new Pool({ connectionString: dbUrl });
   const client = await pool.connect();

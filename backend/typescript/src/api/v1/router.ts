@@ -51,6 +51,7 @@ import { executeActionProposal } from '../../modules/ai/action-proposal.command'
 import { telemetryRouter } from './telemetry-router';
 import { leanAnalyticsRouter } from './lean-analytics-router';
 import { businessRetiredHttp } from '../../platform/business-isolation/unavailable';
+import { bizRouter } from '../../modules/biz/router';
 
 export const v1Router = Router();
 
@@ -66,6 +67,9 @@ v1Router.use(
 v1Router.use('/business', businessRetiredHttp);
 v1Router.use('/companies', businessRetiredHttp);
 v1Router.use('/company/invites', businessRetiredHttp);
+
+/** WP-P2.1: isolated Business V1 namespace — foundation only; incomplete ops fail closed. */
+v1Router.use('/biz', bizRouter);
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
   const userId = currentRequestUserId();
