@@ -13,7 +13,8 @@
 | Manifest self-checksum | `fc5bc9b62c9df842235fc36633ab5479ddb62524ff23a498c86cc39fec62d5df` |
 | Raw manifest SHA-256 | `7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0` |
 | WP-P2.6 tag | `business-v1-p2-6-complete` → `1c97384e46308c5a9dcedc5473301f61b606178f` |
-| WP-P2.7 tag | `business-v1-p2-7-complete` (this checkpoint) |
+| WP-P2.7 feat commit | `ab940d70860dcd6c0dee50477ed4e9379e6c2008` |
+| WP-P2.7 tag | `business-v1-p2-7-complete` → this exit-gate commit |
 | Architecture deviations | 0 |
 | Unauthorized changes | 0 |
 
