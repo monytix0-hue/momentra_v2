@@ -18,6 +18,7 @@ import { P35_TAX_COMMANDS } from './tax-commands';
 import { P36_FX_COMMANDS } from './fx-commands';
 import { P37_CORRECTION_COMMANDS } from './correction-commands';
 import { P42_OPENING_STOCK_COMMANDS } from './opening-stock-commands';
+import { P44_RESERVATION_COMMANDS } from './reservation-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /**
@@ -74,6 +75,7 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P36_FX_COMMANDS,
   ...P37_CORRECTION_COMMANDS,
   ...P42_OPENING_STOCK_COMMANDS,
+  ...P44_RESERVATION_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -143,6 +145,8 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   CaptureFxSnapshot: 'ONLINE_REQUIRED',
   CorrectOrReversePostedRecord: 'ONLINE_REQUIRED',
   RecordOpeningStock: 'ONLINE_REQUIRED',
+  ReserveStock: 'ONLINE_REQUIRED',
+  ReleaseReservation: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

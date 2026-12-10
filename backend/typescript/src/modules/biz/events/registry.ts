@@ -260,6 +260,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     producers: ['RecordOpeningStock'],
   },
   {
+    eventName: 'StockReserved',
+    canonicalEventType: 'biz.v1.inventory.StockReserved',
+    family: 'inventory',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['ReserveStock'],
+  },
+  {
+    eventName: 'ReservationReleased',
+    canonicalEventType: 'biz.v1.inventory.ReservationReleased',
+    family: 'inventory',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['ReleaseReservation'],
+  },
+  {
     eventName: 'OpeningCashRecorded',
     canonicalEventType: 'biz.v1.finance.OpeningCashRecorded',
     family: 'finance',

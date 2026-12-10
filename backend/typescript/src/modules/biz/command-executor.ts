@@ -78,6 +78,7 @@ import {
 import { captureFxSnapshotCommand } from './fx-commands';
 import { correctOrReversePostedRecordCommand } from './correction-commands';
 import { recordOpeningStockCommand } from './opening-stock-commands';
+import { releaseReservationCommand, reserveStockCommand } from './reservation-commands';
 import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
@@ -99,6 +100,8 @@ import {
   configureTaxProfileSchema,
   correctOrReversePostedRecordSchema,
   recordOpeningStockSchema,
+  releaseReservationSchema,
+  reserveStockSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -740,6 +743,41 @@ export async function dispatchBizDomainCommand(
       );
       const r = await recordOpeningStockCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
+    }
+    case 'ReserveStock': {
+      const body = parseStrict(
+        reserveStockSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'productId',
+          'locationId',
+          'quantity',
+          'uomId',
+          'sourceDocumentType',
+          'sourceDocumentId',
+          'idempotencyKey',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await reserveStockCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.reservationId) };
+    }
+    case 'ReleaseReservation': {
+      const body = parseStrict(
+        releaseReservationSchema,
+        pick(merged, [
+          'companyId',
+          'reservationId',
+          'quantity',
+          'idempotencyKey',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await releaseReservationCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.reservationId) };
     }
     default: {
       const _exhaustive: never = commandType;

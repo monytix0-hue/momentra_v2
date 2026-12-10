@@ -107,13 +107,13 @@ describe('AMD-FIN-002 F-P37 corrections', () => {
     await closePool();
   });
 
-  it('V122 correction_record; commands 43; risk HIGH; inventory blocked path UNAVAILABLE', async () => {
+  it('V122 correction_record; commands 45; risk HIGH; inventory blocked path UNAVAILABLE', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_name='correction_record'`
     );
     assert.equal(tables.rows[0].n, 1);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 43);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 45);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CorrectOrReversePostedRecord'));
 
     const risk = classifyCommandRisk({

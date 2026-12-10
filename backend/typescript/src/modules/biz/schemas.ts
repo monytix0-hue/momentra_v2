@@ -688,3 +688,38 @@ export const recordOpeningStockSchema = z
   .strict();
 
 export type RecordOpeningStockSchemaInput = z.infer<typeof recordOpeningStockSchema>;
+
+/** AMD-INV-001 / WP-P4.4 — Availability reservation (no financial/asset movement). */
+export const reserveStockSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    productId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid(),
+    sourceDocumentType: z.string().trim().min(1).max(100),
+    sourceDocumentId: z.string().uuid(),
+    idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type ReserveStockSchemaInput = z.infer<typeof reserveStockSchema>;
+
+export const releaseReservationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    reservationId: z.string().uuid(),
+    quantity: z
+      .union([z.string().regex(/^-?\d+(\.\d{1,6})?$/), z.number()])
+      .optional()
+      .nullable(),
+    idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type ReleaseReservationSchemaInput = z.infer<typeof releaseReservationSchema>;

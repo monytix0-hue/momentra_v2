@@ -9,6 +9,8 @@ export const RISK_CLASSES = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const;
 export type RiskClass = (typeof RISK_CLASSES)[number];
 
 export const RISK_CLASSIFIER_VERSION = 'amd-fin-002.risk.v1' as const;
+/** AMD-INV-001 inventory operation classifier (does not alter Finance amd-fin-002 classes). */
+export const INV_RISK_CLASSIFIER_VERSION = 'amd-inv-001.risk.v1' as const;
 
 export function isRiskClass(value: unknown): value is RiskClass {
   return typeof value === 'string' && (RISK_CLASSES as readonly string[]).includes(value);
@@ -29,15 +31,18 @@ export type RiskClassificationOutcome =
 function classified(
   result: RiskClass,
   reasonCode: string,
-  facts: Record<string, unknown>
+  facts: Record<string, unknown>,
+  opts?: { version?: string; source?: string }
 ): RiskClassificationOutcome {
+  const version = opts?.version ?? RISK_CLASSIFIER_VERSION;
+  const source = opts?.source ?? 'AMD-FIN-002';
   return {
     status: 'CLASSIFIED',
     evidence: {
       result,
-      classificationVersion: RISK_CLASSIFIER_VERSION,
+      classificationVersion: version,
       reasonCodes: [reasonCode],
-      sourceReferences: ['AMD-FIN-002', RISK_CLASSIFIER_VERSION],
+      sourceReferences: [source, version],
       inputFacts: facts,
     },
   };
@@ -163,6 +168,24 @@ export function classifyCommandRisk(input: {
         return classified('HIGH', 'CORRECTION_FIN', { ...facts, commandId: cmd });
       }
       return unavailable('CORRECTION_EVIDENCE_INCOMPLETE');
+    }
+    case 'ReserveStock': {
+      if (facts.eligibleUsableOwnedAvailability === true) {
+        return classified('LOW', 'RESERVE_STOCK', { ...facts, commandId: cmd }, {
+          version: INV_RISK_CLASSIFIER_VERSION,
+          source: 'AMD-INV-001',
+        });
+      }
+      return unavailable('RESERVE_STOCK_EVIDENCE_INCOMPLETE');
+    }
+    case 'ReleaseReservation': {
+      if (facts.eligibleActiveReservation === true) {
+        return classified('LOW', 'RELEASE_RESERVATION', { ...facts, commandId: cmd }, {
+          version: INV_RISK_CLASSIFIER_VERSION,
+          source: 'AMD-INV-001',
+        });
+      }
+      return unavailable('RELEASE_RESERVATION_EVIDENCE_INCOMPLETE');
     }
     default:
       return unavailable('NO_APPROVED_CLASSIFIER');
