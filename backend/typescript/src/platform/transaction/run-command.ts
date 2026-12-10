@@ -9,7 +9,15 @@ export interface CommandOptions<TBody, TResult> {
   body: TBody;
   ctx: RequestContext;
   resourceType: string;
-  execute: (client: PoolClient, body: TBody) => Promise<{ result: TResult; resourceId: string }>;
+  execute: (
+    client: PoolClient,
+    body: TBody
+  ) => Promise<{
+    result: TResult;
+    resourceId: string;
+    /** Optional redacted payload persisted for idempotent replay (e.g. omit invite secrets). */
+    persistResult?: TResult;
+  }>;
 }
 
 /** Standard command transaction: idempotency → domain work → complete idempotency. */
@@ -28,8 +36,15 @@ export async function runCommand<TBody, TResult>(opts: CommandOptions<TBody, TRe
     }
 
     try {
-      const { result, resourceId } = await opts.execute(client, opts.body);
-      await completeIdempotency(client, opts.operationCode, opts.idempotencyKey, opts.resourceType, resourceId, result);
+      const { result, resourceId, persistResult } = await opts.execute(client, opts.body);
+      await completeIdempotency(
+        client,
+        opts.operationCode,
+        opts.idempotencyKey,
+        opts.resourceType,
+        resourceId,
+        persistResult ?? result
+      );
       return result;
     } catch (e) {
       try {

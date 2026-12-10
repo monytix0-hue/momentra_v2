@@ -146,6 +146,32 @@ export async function assertCanUpdateSettings(
 }
 
 /**
+ * Re-check actor authority from rows already locked with FOR UPDATE.
+ * Prevents revoked actors from completing in-flight manage/settings mutations.
+ */
+export function assertLockedActorCanManageMembers(
+  locked: CompanyMembershipRow[],
+  ctx: RequestContext
+): CompanyMembershipRow {
+  const actor = locked.find((m) => m.userId === ctx.userId);
+  if (!actor || actor.status !== 'ACTIVE' || !canManageMembers(actor.roleCode)) {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Insufficient membership authority.', 403);
+  }
+  return actor;
+}
+
+export function assertLockedActorCanUpdateSettings(
+  locked: CompanyMembershipRow[],
+  ctx: RequestContext
+): CompanyMembershipRow {
+  const actor = locked.find((m) => m.userId === ctx.userId);
+  if (!actor || actor.status !== 'ACTIVE' || !canUpdateCompanySettings(actor.roleCode)) {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Insufficient membership authority.', 403);
+  }
+  return actor;
+}
+
+/**
  * Lock all memberships for a company (Owner-protection concurrency).
  */
 export async function lockCompanyMemberships(

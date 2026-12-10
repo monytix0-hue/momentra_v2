@@ -9,6 +9,8 @@ import type { RequestContext } from '../../platform/request-context/context';
 import {
   assertCanManageMembers,
   assertCanUpdateSettings,
+  assertLockedActorCanManageMembers,
+  assertLockedActorCanUpdateSettings,
   countActiveOwners,
   loadCompany,
   lockCompanyMemberships,
@@ -191,6 +193,10 @@ export async function updateCompanySettingsCommand(
     throw new AppError(ErrorCode.VERSION_CONFLICT, 'Company version conflict.', 409);
   }
 
+  // Revalidate actor under membership locks before mutating.
+  const locked = await lockCompanyMemberships(client, companyId);
+  assertLockedActorCanUpdateSettings(locked, ctx);
+
   const nextSettings = mergeSettings(company.settingsJson, body.settings);
   const nextName = body.displayName ?? company.displayName;
 
@@ -247,9 +253,9 @@ export interface InviteMemberResult {
   companyId: string;
   roleCode: string;
   expiresAt: string;
-  invitePath: string;
-  /** Returned once; never logged or listed. */
-  inviteCode: string;
+  invitePath: string | null;
+  /** Returned once on mint; null on idempotent replay (never persisted). */
+  inviteCode: string | null;
   warnings: unknown[];
   eventIds: string[];
 }
@@ -261,7 +267,11 @@ export async function inviteCompanyMemberCommand(
   body: InviteMemberInput
 ): Promise<InviteMemberResult> {
   rejectClientActorSpoof(body, ctx);
-  const { membership } = await assertCanManageMembers(client, ctx, companyId);
+  await assertCanManageMembers(client, ctx, companyId);
+
+  // Revalidate actor under membership locks before minting (revocation race).
+  const locked = await lockCompanyMemberships(client, companyId);
+  const membership = assertLockedActorCanManageMembers(locked, ctx);
 
   if (isOwnerRole(body.roleCode) && !isOwnerRole(membership.roleCode)) {
     throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Only an Owner may invite another Owner.', 403);
@@ -364,7 +374,7 @@ export async function redeemCompanyInviteCommand(
   }
 
   const company = await loadCompany(client, row.company_id);
-  if (!company || company.status === 'CLOSED') {
+  if (!company || company.status !== 'ACTIVE') {
     throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Company is not available for join.', 403);
   }
 
@@ -464,6 +474,8 @@ export async function revokeAccessCommand(
   await assertCanManageMembers(client, ctx, companyId);
 
   const locked = await lockCompanyMemberships(client, companyId);
+  // Actor must still be ACTIVE with manage-members under the same lock set.
+  assertLockedActorCanManageMembers(locked, ctx);
   const target = locked.find((m) => m.membershipId === body.membershipId);
   if (!target || target.companyId !== companyId) {
     // Do not leak whether membership exists in another company.

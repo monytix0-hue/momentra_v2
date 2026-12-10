@@ -19,6 +19,7 @@
 - `backend/typescript/src/platform/observability/sensitive-redaction.ts` (invite path / inviteCode redaction)
 - `backend/typescript/src/platform/observability/logging.ts` (prefer route template; redact via redactForLog)
 - `backend/typescript/src/platform/errors/errors.ts` (redact invite codes in app_error paths)
+- `backend/typescript/src/platform/transaction/run-command.ts` (`persistResult` for redacted idempotent replay)
 - `backend/typescript/tests/security-hygiene.test.ts` (invite redaction coverage)
 
 ## Evidence

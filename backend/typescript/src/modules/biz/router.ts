@@ -217,7 +217,12 @@ bizRouter.post('/companies/:companyId/invites', requireIdempotencyKey, async (re
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await inviteCompanyMemberCommand(client, ctx, companyId, rest);
-        return { result: r, resourceId: r.inviteId };
+        // Persist redacted replay payload — never store raw invite secrets.
+        return {
+          result: r,
+          resourceId: r.inviteId,
+          persistResult: { ...r, inviteCode: null, invitePath: null },
+        };
       },
     });
     res.status(201).json(commandEnvelope(result, ctx.correlationId));

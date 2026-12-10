@@ -11,6 +11,7 @@ Disposable DB: `127.0.0.1:55432` / `momentra_wp_p21_test` / instance `momentra-l
 | (integrity) | Controlled tx rollback | PASS |
 | AT-CMD-UpdateCompanySettings / UNI-ATC-0126 | Patch + immutable currency | PASS |
 | AT-CMD-InviteCompanyMember / UNI-ATC-0063 | Mint hashed invite | PASS |
+| (invite security) | Idempotent replay omits invite secrets | PASS |
 | AT-CMD-RedeemCompanyInvite / UNI-ATC-0095 | Accept + single-use | PASS |
 | (invite) | Expired reject | PASS |
 | AT-CMD-RevokeAccess / UNI-ATC-0115 | Revoke + last Owner block | PASS |

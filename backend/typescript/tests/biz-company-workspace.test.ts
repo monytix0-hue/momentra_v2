@@ -345,6 +345,36 @@ describe('WP-P2.3 Company Workspace', () => {
     assert.equal(members.body.data.count, 2);
   });
 
+  it('invite idempotent replay omits raw invite secrets', async () => {
+    const owner = `p23-idem-inv-${randomUUID()}`;
+    const created = await request(app)
+      .post('/v1/biz/companies')
+      .set(auth(owner))
+      .set(idem())
+      .send({ displayName: 'Idem Invite Co' });
+    const companyId = created.body.data.companyId;
+    const key = `idem-${randomUUID()}`;
+
+    const first = await request(app)
+      .post(`/v1/biz/companies/${companyId}/invites`)
+      .set(auth(owner))
+      .set({ ...auth(owner), 'Idempotency-Key': key })
+      .send({ roleCode: BIZ_ROLE_MEMBER, expiresInHours: 24 });
+    assert.equal(first.status, 201, JSON.stringify(first.body));
+    assert.ok(first.body.data.inviteCode);
+    assert.ok(first.body.data.invitePath);
+
+    const replay = await request(app)
+      .post(`/v1/biz/companies/${companyId}/invites`)
+      .set(auth(owner))
+      .set({ ...auth(owner), 'Idempotency-Key': key })
+      .send({ roleCode: BIZ_ROLE_MEMBER, expiresInHours: 24 });
+    assert.equal(replay.status, 201, JSON.stringify(replay.body));
+    assert.equal(replay.body.data.inviteId, first.body.data.inviteId);
+    assert.equal(replay.body.data.inviteCode, null);
+    assert.equal(replay.body.data.invitePath, null);
+  });
+
   it('expired invitation rejected', async () => {
     const owner = `p23-exp-o-${randomUUID()}`;
     const invitee = `p23-exp-i-${randomUUID()}`;

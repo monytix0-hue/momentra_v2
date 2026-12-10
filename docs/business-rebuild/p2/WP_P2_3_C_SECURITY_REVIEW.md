@@ -48,3 +48,6 @@
 1. Redact company invite codes from request path logs (`sensitive-redaction.ts`, `errors.ts`, `logging.ts`).
 2. Reject client-supplied `companyId` on CreateCompany.
 3. Hygiene + acceptance coverage for the above.
+4. Idempotent invite replay persists redacted payload (`inviteCode`/`invitePath` null) via `runCommand.persistResult`.
+5. Revalidate actor manage/settings authority under `FOR UPDATE` membership locks before invite/settings/revoke side effects.
+6. Redeem rejects non-`ACTIVE` companies (including `SUSPENDED`).
