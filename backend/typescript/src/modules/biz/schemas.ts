@@ -645,3 +645,18 @@ export const captureFxSnapshotSchema = z
   .strict();
 
 export type CaptureFxSnapshotInput = z.infer<typeof captureFxSnapshotSchema>;
+
+/** AMD-FIN-002 / F-P37 — Source-linked finance correction/reversal. */
+export const correctOrReversePostedRecordSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    targetType: z.enum(['SETTLEMENT', 'JOURNAL_ENTRY', 'ADVANCE', 'ADVANCE_ALLOCATION']),
+    targetId: z.string().uuid(),
+    reason: z.string().trim().min(1).max(2000),
+    inventoryDependent: z.boolean().optional().default(false),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type CorrectOrReversePostedRecordInput = z.infer<typeof correctOrReversePostedRecordSchema>;

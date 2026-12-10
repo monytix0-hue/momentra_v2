@@ -70,6 +70,7 @@ import {
   resolveIncompleteTaxClassificationCommand,
 } from './tax-commands';
 import { captureFxSnapshotCommand } from './fx-commands';
+import { correctOrReversePostedRecordCommand } from './correction-commands';
 import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
@@ -89,6 +90,7 @@ import {
   configureMomentCapabilitiesSchema,
   captureFxSnapshotSchema,
   configureTaxProfileSchema,
+  correctOrReversePostedRecordSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -157,6 +159,9 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
   }
   if (commandType === 'CaptureFxSnapshot') {
     return 'FX_SNAPSHOT';
+  }
+  if (commandType === 'CorrectOrReversePostedRecord') {
+    return 'CORRECTION';
   }
   if (
     commandType === 'RedeemCompanyInvite' ||
@@ -684,6 +689,22 @@ async function dispatchImplemented(
       );
       const r = await captureFxSnapshotCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.fxSnapshotId };
+    }
+    case 'CorrectOrReversePostedRecord': {
+      const body = parseStrict(
+        correctOrReversePostedRecordSchema,
+        pick(merged, [
+          'companyId',
+          'targetType',
+          'targetId',
+          'reason',
+          'inventoryDependent',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await correctOrReversePostedRecordCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.correctionId };
     }
     default: {
       const _exhaustive: never = commandType;

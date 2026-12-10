@@ -335,6 +335,13 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     freezeStatus: 'REGISTERED',
     producers: ['CaptureFxSnapshot'],
   },
+  {
+    eventName: 'PostedRecordCorrectedOrReversed',
+    canonicalEventType: 'biz.v1.finance.PostedRecordCorrectedOrReversed',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['CorrectOrReversePostedRecord'],
+  },
 ] as const;
 
 const BY_NAME = new Map(BIZ_FOUNDATION_EVENT_DEFINITIONS.map((d) => [d.eventName, d]));

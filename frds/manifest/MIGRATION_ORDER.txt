@@ -119,3 +119,4 @@ V118__biz_amd_fin_002_accounts_opening_cash_bank.sql
 V119__biz_advance_foundation.sql
 V120__biz_tax_infrastructure.sql
 V121__biz_fx_snapshot.sql
+V122__biz_correction_foundation.sql

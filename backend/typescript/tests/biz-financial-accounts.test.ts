@@ -151,8 +151,8 @@ describe('WP-P3.2 financial accounts foundation', () => {
     assert.ok(ok.journalEntryId);
   });
 
-  it('executable command count is 41; sales/purchase engines remain inactive', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 41);
+  it('executable command count is 42; sales/purchase engines remain inactive', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 42);
     const banned = [
       'PostOpeningBalance',
       'RecordOpeningBalance',
