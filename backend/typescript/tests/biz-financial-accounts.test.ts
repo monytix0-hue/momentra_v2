@@ -189,7 +189,7 @@ describe('WP-P3.2 financial accounts foundation', () => {
     const seed = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM biz.system_account`
     );
-    assert.equal(seed.rows[0]!.n, '13');
+    assert.equal(seed.rows[0]!.n, '15');
     const codes = (
       await pool.query<{ account_code: string }>(
         `SELECT account_code FROM biz.system_account ORDER BY 1`
@@ -204,12 +204,15 @@ describe('WP-P3.2 financial accounts foundation', () => {
       'CUSTOMER_ADVANCE',
       'EQUITY',
       'EXPENSE',
+      'INVENTORY',
       'SALES',
       'SUPPLIER_ADVANCE',
       'SUSPENSE',
       'TAX_PAYABLE',
       'TAX_RECOVERABLE',
+      'WIP',
     ]);
+    assert.ok(!codes.includes('EXPENSE_CLEARING'));
 
     const fk = await pool.query(
       `SELECT 1 FROM pg_constraint WHERE conname = 'fk_journal_line__account_code'`

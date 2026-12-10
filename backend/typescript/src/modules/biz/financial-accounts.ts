@@ -40,6 +40,9 @@ export const AMD_FIN_002_ACCOUNT_CODES = [
   'TAX_RECOVERABLE',
 ] as const;
 
+/** AMD-INV-001 inventory roles (seeded in V124; EXPENSE_CLEARING not seeded). */
+export const AMD_INV_001_ACCOUNT_CODES = ['INVENTORY', 'WIP'] as const;
+
 export const DEFAULT_ACCOUNT_INSTANCE_KEY = 'DEFAULT';
 
 export async function listSystemAccounts(client: PoolClient): Promise<

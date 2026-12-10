@@ -121,3 +121,4 @@ V120__biz_tax_infrastructure.sql
 V121__biz_fx_snapshot.sql
 V122__biz_correction_foundation.sql
 V123__biz_inventory_movement_ledger.sql
+V124__biz_cost_layer_and_inventory_accounts.sql

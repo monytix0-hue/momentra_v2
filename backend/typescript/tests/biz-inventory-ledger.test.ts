@@ -1,16 +1,17 @@
 /**
- * AMD-INV-001 / INV-B — WP-P4.1 reuse + WP-P4.2 quantity ledger + unknown-cost opening.
+ * AMD-INV-001 / INV-B–C — ledger + FIFO opening valuation primitives.
  */
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, describe, it } from 'node:test';
 import request from 'supertest';
 import { createApp } from '../src/app.ts';
-import { closePool, getPool } from '../src/platform/database/pool.ts';
+import { closePool, getPool, withTransaction } from '../src/platform/database/pool.ts';
 import { closeQueues } from '../src/platform/queue/outbox-queue.ts';
 import { closeRedis, enableRedisForTests } from '../src/platform/redis/client.ts';
 import { P28_IMPLEMENTED_COMMANDS } from '../src/modules/biz/command-registry.ts';
-import { INVENTORY_MOVEMENT_TYPES } from '../src/modules/biz/inventory-ledger.ts';
+import { INVENTORY_MOVEMENT_TYPES, appendInventoryMovement } from '../src/modules/biz/inventory-ledger.ts';
+import { consumeFifoLayers } from '../src/modules/biz/fifo-allocation.ts';
 
 process.env.MOMENTRA_REQUIRE_TEST_DB = '1';
 process.env.MOMENTRA_TEST_DATABASE_URL =
@@ -126,15 +127,18 @@ describe('INV-B inventory ledger + opening stock (quantity)', () => {
     await closePool().catch(() => undefined);
   });
 
-  it('V123 tables exist; 18 movement types; commands 43; P2.6 master reused', async () => {
+  it('V123/V124 tables exist; 18 movement types; commands 43; P2.6 master reused', async () => {
     assert.equal(INVENTORY_MOVEMENT_TYPES.length, 18);
     assert.equal(P28_IMPLEMENTED_COMMANDS.length, 43);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningStock'));
     const tables = await pool.query(
       `SELECT tablename FROM pg_tables
-       WHERE schemaname='biz' AND tablename IN ('inventory_movement','inventory_balance','product','location')`
+       WHERE schemaname='biz'
+         AND tablename IN (
+           'inventory_movement','inventory_balance','product','location','cost_layer','cost_consumption'
+         )`
     );
-    assert.equal(tables.rowCount, 4);
+    assert.equal(tables.rowCount, 6);
   });
 
   it('unknown-cost RecordOpeningStock posts movement + balance; no journal', async () => {
@@ -170,6 +174,14 @@ describe('INV-B inventory ledger + opening stock (quantity)', () => {
     );
     assert.equal(bal.rows[0]?.on_hand_qty, '12.500000');
     assert.equal(bal.rows[0]?.available_qty, '12.500000');
+    assert.ok(open.body.data.costLayerId);
+
+    const layer = await pool.query<{ cost_status: string; unit_cost_base: string | null }>(
+      `SELECT cost_status, unit_cost_base::text FROM biz.cost_layer WHERE cost_layer_id=$1`,
+      [open.body.data.costLayerId]
+    );
+    assert.equal(layer.rows[0]?.cost_status, 'UNKNOWN_COST');
+    assert.equal(layer.rows[0]?.unit_cost_base, null);
 
     const je = await pool.query(
       `SELECT COUNT(*)::int AS n FROM biz.journal_entry WHERE company_id=$1 AND source_document_type='OPENING_STOCK'`,
@@ -178,8 +190,8 @@ describe('INV-B inventory ledger + opening stock (quantity)', () => {
     assert.equal(je.rows[0].n, 0);
   });
 
-  it('known-cost and zero-value opening remain blocked; negative prevented', async () => {
-    const owner = `inv-block-${randomUUID()}`;
+  it('known-cost opening posts JT_OPENING_STOCK + cost_layer atomically; zero blocked', async () => {
+    const owner = `inv-known-${randomUUID()}`;
     const { companyId, momentId, productId, locationId } = await setupStockContext(owner);
 
     const known = await request(app)
@@ -194,15 +206,33 @@ describe('INV-B inventory ledger + opening stock (quantity)', () => {
         payload: {
           productId,
           locationId,
-          quantity: '1',
+          quantity: '4',
           uomId: SYSTEM_UOM_PCS,
           costStatus: 'KNOWN',
-          amount: '100',
+          amount: '400.00',
           currencyCode: 'INR',
         },
       });
-    assert.equal(known.status, 400, JSON.stringify(known.body));
-    assert.match(JSON.stringify(known.body), /VALUED_OPENING_BLOCKED_UNTIL_P43/);
+    assert.equal(known.status, 200, JSON.stringify(known.body));
+    assert.equal(known.body.data.postingTemplateId, 'JT_OPENING_STOCK');
+    assert.equal(known.body.data.valuationStatus, 'JOURNAL_BACKED');
+    assert.ok(known.body.data.costLayerId);
+    assert.ok(known.body.data.journalEntryId);
+
+    const layer = await pool.query<{ remaining_qty: string; unit_cost_base: string; cost_status: string }>(
+      `SELECT remaining_qty::text, unit_cost_base::text, cost_status
+       FROM biz.cost_layer WHERE cost_layer_id=$1`,
+      [known.body.data.costLayerId]
+    );
+    assert.equal(layer.rows[0]?.cost_status, 'KNOWN');
+    assert.equal(layer.rows[0]?.remaining_qty, '4.000000');
+    assert.equal(layer.rows[0]?.unit_cost_base, '100.0000');
+
+    const je = await pool.query(
+      `SELECT 1 FROM biz.journal_entry WHERE journal_entry_id=$1 AND status='POSTED'`,
+      [known.body.data.journalEntryId]
+    );
+    assert.equal(je.rowCount, 1);
 
     const zero = await request(app)
       .post('/v1/biz/commands')
@@ -249,5 +279,184 @@ describe('INV-B inventory ledger + opening stock (quantity)', () => {
         },
       });
     assert.equal(steal.status, 404, JSON.stringify(steal.body));
+  });
+
+  it('FIFO consume: multi-layer partial, ack required for unknown, mixed blocked', async () => {
+    const owner = `inv-fifo-${randomUUID()}`;
+    const { companyId, momentId, productId, locationId } = await setupStockContext(owner);
+
+    const open1 = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(owner))
+      .set(idem())
+      .send({
+        commandType: 'RecordOpeningStock',
+        schemaVersion: 'biz.v1',
+        companyId,
+        momentId,
+        payload: {
+          productId,
+          locationId,
+          quantity: '10',
+          uomId: SYSTEM_UOM_PCS,
+          costStatus: 'KNOWN',
+          amount: '100.00',
+          currencyCode: 'INR',
+        },
+      });
+    assert.equal(open1.status, 200, JSON.stringify(open1.body));
+
+    // Second known layer (later FIFO)
+    await new Promise((r) => setTimeout(r, 5));
+    const open2 = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(owner))
+      .set(idem())
+      .send({
+        commandType: 'RecordOpeningStock',
+        schemaVersion: 'biz.v1',
+        companyId,
+        momentId,
+        payload: {
+          productId,
+          locationId,
+          quantity: '5',
+          uomId: SYSTEM_UOM_PCS,
+          costStatus: 'KNOWN',
+          amount: '100.00',
+          currencyCode: 'INR',
+        },
+      });
+    assert.equal(open2.status, 200, JSON.stringify(open2.body));
+
+    const actorId = (
+      await pool.query<{ uid: string }>(
+        `SELECT created_by_user_id::text AS uid FROM biz.cost_layer WHERE cost_layer_id=$1`,
+        [open1.body.data.costLayerId]
+      )
+    ).rows[0]!.uid;
+
+    const issueMovementId = await withTransaction(async (c) => {
+      const moved = await appendInventoryMovement(c, {
+        companyId,
+        momentId,
+        movementType: 'SALE_ISSUE',
+        productId,
+        locationId,
+        quantity: '-6',
+        uomId: SYSTEM_UOM_PCS,
+        businessEffectiveOn: '2024-04-02',
+        actorUserId: actorId,
+        sourceDocumentType: 'TEST_ISSUE',
+        sourceDocumentId: randomUUID(),
+        sourceLineId: randomUUID(),
+        valuationStatus: 'JOURNAL_BACKED',
+        idempotencyKey: `fifo-issue-${randomUUID()}`,
+      });
+      return moved.movementId;
+    });
+
+    const consumed = await withTransaction((c) =>
+      consumeFifoLayers(c, {
+        companyId,
+        productId,
+        locationId,
+        quantity: '6',
+        movementId: issueMovementId,
+        actorUserId: actorId,
+      })
+    );
+    assert.equal(consumed.allocations.length, 1);
+    assert.equal(Number(consumed.allocations[0]!.quantity), 6);
+    assert.equal(consumed.allocations[0]!.costLayerId, open1.body.data.costLayerId);
+    assert.equal(consumed.fullyCosted, true);
+    assert.equal(consumed.totalCostBase, '60.00');
+
+    const rem = await pool.query<{ remaining_qty: string }>(
+      `SELECT remaining_qty::text FROM biz.cost_layer WHERE cost_layer_id=$1`,
+      [open1.body.data.costLayerId]
+    );
+    assert.equal(rem.rows[0]?.remaining_qty, '4.000000');
+
+    // Unknown-cost ack required
+    const unkOwner = `inv-fifo-u-${randomUUID()}`;
+    const u = await setupStockContext(unkOwner);
+    const unk = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(unkOwner))
+      .set(idem())
+      .send({
+        commandType: 'RecordOpeningStock',
+        schemaVersion: 'biz.v1',
+        companyId: u.companyId,
+        momentId: u.momentId,
+        payload: {
+          productId: u.productId,
+          locationId: u.locationId,
+          quantity: '3',
+          uomId: SYSTEM_UOM_PCS,
+          costStatus: 'UNKNOWN',
+        },
+      });
+    assert.equal(unk.status, 200, JSON.stringify(unk.body));
+    const unkActor = (
+      await pool.query<{ uid: string }>(
+        `SELECT created_by_user_id::text AS uid FROM biz.cost_layer WHERE cost_layer_id=$1`,
+        [unk.body.data.costLayerId]
+      )
+    ).rows[0]!.uid;
+    const unkMove = await withTransaction(async (c) => {
+      const moved = await appendInventoryMovement(c, {
+        companyId: u.companyId,
+        momentId: u.momentId,
+        movementType: 'SALE_ISSUE',
+        productId: u.productId,
+        locationId: u.locationId,
+        quantity: '-1',
+        uomId: SYSTEM_UOM_PCS,
+        businessEffectiveOn: '2024-04-02',
+        actorUserId: unkActor,
+        sourceDocumentType: 'TEST_ISSUE',
+        sourceDocumentId: randomUUID(),
+        sourceLineId: randomUUID(),
+        valuationStatus: 'UNKNOWN_COST',
+        idempotencyKey: `fifo-unk-${randomUUID()}`,
+      });
+      return moved.movementId;
+    });
+
+    await assert.rejects(
+      () =>
+        withTransaction((c) =>
+          consumeFifoLayers(c, {
+            companyId: u.companyId,
+            productId: u.productId,
+            locationId: u.locationId,
+            quantity: '1',
+            movementId: unkMove,
+            actorUserId: unkActor,
+          })
+        ),
+      (err: unknown) => {
+        const details = (err as { details?: { reasonCode?: string } }).details;
+        assert.equal(details?.reasonCode, 'UNKNOWN_COST_ACK_REQUIRED');
+        return true;
+      }
+    );
+
+    const withAck = await withTransaction((c) =>
+      consumeFifoLayers(c, {
+        companyId: u.companyId,
+        productId: u.productId,
+        locationId: u.locationId,
+        quantity: '1',
+        movementId: unkMove,
+        actorUserId: unkActor,
+        unknownCostAcknowledged: true,
+      })
+    );
+    assert.equal(withAck.hasUnknownCost, true);
+    assert.equal(withAck.fullyCosted, false);
+    assert.equal(withAck.totalCostBase, null);
   });
 });

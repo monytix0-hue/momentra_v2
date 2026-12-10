@@ -1,6 +1,6 @@
 /**
- * AMD-INV-001 — RecordOpeningStock (quantity / unknown-cost path for INV-B).
- * Known-cost journal-backed opening blocked until WP-P4.3 + JT_OPENING_STOCK.
+ * AMD-INV-001 — RecordOpeningStock.
+ * UNKNOWN: quantity incompleteness. KNOWN company-owned: JT_OPENING_STOCK + cost_layer atomic.
  */
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
@@ -12,8 +12,13 @@ import { assertAuthorized } from './authz/authorize';
 import { requireAccountingCutoverOn } from './accounting-cutover';
 import { recordBizCommandSideEffects } from './events';
 import { appendInventoryMovement } from './inventory-ledger';
+import { enableCompanyAccounts, assertJournalAccountEligible } from './financial-accounts';
+import { persistBalancedJournalEntry } from './journal-foundation';
+import { assertIsoCurrencyCode, parseMoneyDecimal } from './decimal';
 
 const DOMAIN = 'BUSINESS';
+export const JT_OPENING_STOCK = 'JT_OPENING_STOCK' as const;
+const OPENING_CLASSIFICATION = 'OPENING_BALANCE' as const;
 
 export const P42_OPENING_STOCK_COMMANDS = ['RecordOpeningStock'] as const;
 
@@ -145,15 +150,6 @@ export async function recordOpeningStockCommand(
     }
   }
 
-  if (body.costStatus === 'KNOWN') {
-    throw new AppError(
-      ErrorCode.VALIDATION_FAILED,
-      'Known-cost opening stock requires WP-P4.3 FIFO layers and JT_OPENING_STOCK; path blocked.',
-      400,
-      { reasonCode: 'VALUED_OPENING_BLOCKED_UNTIL_P43' }
-    );
-  }
-
   if (body.costStatus === 'ZERO') {
     throw new AppError(
       ErrorCode.VALIDATION_FAILED,
@@ -163,12 +159,45 @@ export async function recordOpeningStockCommand(
     );
   }
 
-  // UNKNOWN cost: quantity + durable incompleteness; no fabricated value/journal.
   const openingSourceId = randomUUID();
   const effectiveOn = body.businessEffectiveOn ?? cutoverOn;
   const idem =
     body.idempotencyKey ??
-    `opening:${body.companyId}:${body.productId}:${body.locationId}:${ownerKind}:${qty}:${effectiveOn}`;
+    `opening:${body.companyId}:${body.productId}:${body.locationId}:${ownerKind}:${body.costStatus}:${qty}:${effectiveOn}`;
+
+  const isKnown = body.costStatus === 'KNOWN' && ownerKind === 'COMPANY';
+  if (body.costStatus === 'KNOWN' && !isKnown) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Known-cost opening requires company ownership.',
+      400,
+      { reasonCode: 'KNOWN_COST_REQUIRES_COMPANY_OWNERSHIP' }
+    );
+  }
+
+  let inventoryValue: string | null = null;
+  let currencyCode: string | null = null;
+  if (isKnown) {
+    currencyCode = assertIsoCurrencyCode(
+      body.currencyCode ?? access.company.baseCurrencyCode
+    );
+    if (body.amount == null) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'Known-cost opening requires amount.', 400, {
+        reasonCode: 'OPENING_AMOUNT_REQUIRED',
+      });
+    }
+    inventoryValue = parseMoneyDecimal(body.amount, currencyCode, {
+      allowZero: false,
+      field: 'amount',
+    });
+    await enableCompanyAccounts(client, {
+      companyId: body.companyId,
+      accountCodes: ['INVENTORY', 'EQUITY'],
+      actorUserId: ctx.userId,
+    });
+    await assertJournalAccountEligible(client, body.companyId, 'INVENTORY');
+    await assertJournalAccountEligible(client, body.companyId, 'EQUITY');
+  }
 
   const moved = await appendInventoryMovement(client, {
     companyId: body.companyId,
@@ -186,23 +215,118 @@ export async function recordOpeningStockCommand(
     sourceDocumentType: 'OPENING_STOCK',
     sourceDocumentId: openingSourceId,
     sourceLineId: openingSourceId,
-    valuationStatus: 'UNKNOWN_COST',
+    valuationStatus: isKnown ? 'JOURNAL_BACKED' : 'UNKNOWN_COST',
     idempotencyKey: idem,
   });
+
+  let costLayerId: string | null = null;
+  let journalEntryId: string | null = null;
+  let postingTemplateId: string | null = null;
+
+  // Company-owned openings persist a cost_layer (KNOWN with journal, or UNKNOWN_COST without value).
+  if (ownerKind === 'COMPANY') {
+    costLayerId = randomUUID();
+    const fifoSeq = Date.now();
+    if (isKnown && inventoryValue && currencyCode) {
+      const unit = await client.query<{ unit_cost: string }>(
+        `SELECT round(($1::numeric / $2::numeric), 4)::text AS unit_cost`,
+        [inventoryValue, qty]
+      );
+      await client.query(
+        `INSERT INTO biz.cost_layer (
+           cost_layer_id, company_id, product_id, location_id, owner_kind,
+           original_qty, remaining_qty, unit_cost_base, currency_code, cost_status,
+           source_movement_id, received_at, fifo_seq, created_by_user_id, updated_by_user_id
+         ) VALUES (
+           $1,$2,$3,$4,'COMPANY',$5::numeric,$5::numeric,$6::numeric,$7,'KNOWN',
+           $8, now(), $9, $10, $10
+         )`,
+        [
+          costLayerId,
+          body.companyId,
+          body.productId,
+          body.locationId,
+          qty,
+          unit.rows[0]!.unit_cost,
+          currencyCode,
+          moved.movementId,
+          fifoSeq,
+          ctx.userId,
+        ]
+      );
+
+      const lines = [
+        {
+          accountCode: 'INVENTORY',
+          debitBase: inventoryValue,
+          creditBase: '0',
+          lineMemo: 'Opening inventory',
+        },
+        {
+          accountCode: 'EQUITY',
+          debitBase: '0',
+          creditBase: inventoryValue,
+          lineMemo: 'Opening balance equity offset',
+        },
+      ];
+      const journal = await persistBalancedJournalEntry(client, {
+        companyId: body.companyId,
+        momentId: body.momentId,
+        businessEffectiveOn: cutoverOn,
+        baseCurrencyCode: currencyCode,
+        sourceCommandId: `RecordOpeningStock:${openingSourceId}`,
+        sourceDocumentType: 'OPENING_STOCK',
+        sourceDocumentId: openingSourceId,
+        memo: `${JT_OPENING_STOCK} opening`,
+        lines,
+        actorUserId: ctx.userId,
+        status: 'POSTED',
+      });
+      journalEntryId = journal.journalEntryId;
+      postingTemplateId = JT_OPENING_STOCK;
+    } else {
+      await client.query(
+        `INSERT INTO biz.cost_layer (
+           cost_layer_id, company_id, product_id, location_id, owner_kind,
+           original_qty, remaining_qty, unit_cost_base, currency_code, cost_status,
+           source_movement_id, received_at, fifo_seq, created_by_user_id, updated_by_user_id
+         ) VALUES (
+           $1,$2,$3,$4,'COMPANY',$5::numeric,$5::numeric,NULL,NULL,'UNKNOWN_COST',
+           $6, now(), $7, $8, $8
+         )`,
+        [
+          costLayerId,
+          body.companyId,
+          body.productId,
+          body.locationId,
+          qty,
+          moved.movementId,
+          fifoSeq,
+          ctx.userId,
+        ]
+      );
+    }
+  }
 
   const snapshot = {
     openingSourceId,
     movementId: moved.movementId,
     balanceId: moved.balanceId,
+    costLayerId,
+    journalEntryId,
+    postingTemplateId,
     companyId: body.companyId,
     momentId: body.momentId,
     productId: body.productId,
     locationId: body.locationId,
     quantity: qty,
     uomId: body.uomId,
-    costStatus: 'UNKNOWN' as const,
-    valuationStatus: 'UNKNOWN_COST' as const,
-    journalPosting: 'NONE' as const,
+    costStatus: isKnown ? ('KNOWN' as const) : ('UNKNOWN' as const),
+    valuationStatus: isKnown ? ('JOURNAL_BACKED' as const) : ('UNKNOWN_COST' as const),
+    journalPosting: isKnown ? ('JT_OPENING_STOCK' as const) : ('NONE' as const),
+    openingClassification: isKnown ? OPENING_CLASSIFICATION : null,
+    amount: inventoryValue,
+    currencyCode,
     onHandQty: moved.onHandQty,
     availableQty: moved.availableQty,
     accountingCutoverOn: cutoverOn,
@@ -231,7 +355,7 @@ export async function recordOpeningStockCommand(
     commandId: 'RecordOpeningStock',
     ...snapshot,
     domainEventId,
-    postsFinancial: false,
+    postsFinancial: isKnown,
     postsInventory: true,
   };
 }
