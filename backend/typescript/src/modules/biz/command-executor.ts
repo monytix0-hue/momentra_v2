@@ -69,6 +69,7 @@ import {
   configureTaxProfileCommand,
   resolveIncompleteTaxClassificationCommand,
 } from './tax-commands';
+import { captureFxSnapshotCommand } from './fx-commands';
 import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
@@ -86,6 +87,7 @@ import {
   type BizCommandRequestInput,
   configureApprovalPolicySchema,
   configureMomentCapabilitiesSchema,
+  captureFxSnapshotSchema,
   configureTaxProfileSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
@@ -152,6 +154,9 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
     commandType === 'ResolveIncompleteTaxClassification'
   ) {
     return 'TAX_PROFILE';
+  }
+  if (commandType === 'CaptureFxSnapshot') {
+    return 'FX_SNAPSHOT';
   }
   if (
     commandType === 'RedeemCompanyInvite' ||
@@ -662,6 +667,23 @@ async function dispatchImplemented(
       );
       const r = await resolveIncompleteTaxClassificationCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.taxSnapshotId };
+    }
+    case 'CaptureFxSnapshot': {
+      const body = parseStrict(
+        captureFxSnapshotSchema,
+        pick(merged, [
+          'companyId',
+          'fromCurrency',
+          'toCurrency',
+          'rate',
+          'effectiveAt',
+          'source',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await captureFxSnapshotCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.fxSnapshotId };
     }
     default: {
       const _exhaustive: never = commandType;

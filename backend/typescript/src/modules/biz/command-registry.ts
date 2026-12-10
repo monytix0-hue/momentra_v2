@@ -15,6 +15,7 @@ import { P32_OPENING_CASH_BANK_COMMANDS } from './opening-cash-bank-commands';
 import { P33_OBLIGATION_COMMANDS } from './obligation-commands';
 import { P34_SETTLEMENT_COMMANDS } from './settlement-commands';
 import { P35_TAX_COMMANDS } from './tax-commands';
+import { P36_FX_COMMANDS } from './fx-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /**
@@ -68,6 +69,7 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P34_SETTLEMENT_COMMANDS,
   ...P34_ADVANCE_COMMANDS,
   ...P35_TAX_COMMANDS,
+  ...P36_FX_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -134,6 +136,7 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   AllocateAdvance: 'ONLINE_REQUIRED',
   ConfigureTaxProfile: 'ONLINE_REQUIRED',
   ResolveIncompleteTaxClassification: 'ONLINE_REQUIRED',
+  CaptureFxSnapshot: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

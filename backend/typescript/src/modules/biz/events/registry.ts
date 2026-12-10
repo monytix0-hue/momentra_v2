@@ -328,6 +328,13 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     freezeStatus: 'REGISTERED',
     producers: ['ResolveIncompleteTaxClassification'],
   },
+  {
+    eventName: 'FxSnapshotCaptured',
+    canonicalEventType: 'biz.v1.finance.FxSnapshotCaptured',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['CaptureFxSnapshot'],
+  },
 ] as const;
 
 const BY_NAME = new Map(BIZ_FOUNDATION_EVENT_DEFINITIONS.map((d) => [d.eventName, d]));

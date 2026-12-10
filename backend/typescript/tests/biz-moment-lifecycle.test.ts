@@ -112,7 +112,7 @@ describe('WP-P2.5 Moment lifecycle and setup', () => {
     assert.deepEqual(res.body.canonicalMomentTypes, [...BIZ_CANONICAL_MOMENT_TYPES]);
     assert.ok(res.body.operationalCommands.includes('CreateMomentSetupDraft'));
     assert.ok(res.body.operationalCommands.includes('ActivateMoment'));
-    assert.equal(res.body.operationalCommandsRegistered, 40);
+    assert.equal(res.body.operationalCommandsRegistered, 41);
   });
 
   it('AT-CMD type discovery: exactly five canonical supported types', async () => {

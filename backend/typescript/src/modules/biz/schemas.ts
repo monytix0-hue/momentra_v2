@@ -629,3 +629,19 @@ export const resolveIncompleteTaxClassificationSchema = z
 export type ResolveIncompleteTaxClassificationInput = z.infer<
   typeof resolveIncompleteTaxClassificationSchema
 >;
+
+/** AMD-FIN-002 / F-P36 — Manual immutable FX snapshot. */
+export const captureFxSnapshotSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    fromCurrency: z.string().trim().length(3),
+    toCurrency: z.string().trim().length(3),
+    rate: z.union([z.string().regex(/^\d+(\.\d{1,8})?$/), z.number().positive()]),
+    effectiveAt: z.string().datetime().optional().nullable(),
+    source: z.string().trim().min(1).max(500),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type CaptureFxSnapshotInput = z.infer<typeof captureFxSnapshotSchema>;

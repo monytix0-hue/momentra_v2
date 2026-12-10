@@ -116,8 +116,8 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     await pool.end();
   });
 
-  it('registry: exact 40-command set equality + aliases', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 40);
+  it('registry: exact 41-command set equality + aliases', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 41);
     const expected = new Set([
       'CreateCompany',
       'UpdateCompanySettings',
@@ -159,6 +159,7 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
       'AllocateAdvance',
       'ConfigureTaxProfile',
       'ResolveIncompleteTaxClassification',
+      'CaptureFxSnapshot',
     ]);
     assert.deepEqual(new Set(P28_IMPLEMENTED_COMMANDS), expected);
     assert.equal(assertExecutableCommand('ConfigureApproval'), 'ConfigureApprovalPolicy');
