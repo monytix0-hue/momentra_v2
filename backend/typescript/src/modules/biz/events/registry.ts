@@ -19,7 +19,8 @@ export type BizEventFamily =
   | 'activity'
   | 'governance'
   | 'finance'
-  | 'tax';
+  | 'tax'
+  | 'inventory';
 
 export interface BizEventDefinition {
   /** Stored PascalCase event_name (DB). */
@@ -250,6 +251,13 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     family: 'approvals',
     freezeStatus: 'EXTENSION_EVIDENCE',
     producers: ['executeApprovedCommand'],
+  },
+  {
+    eventName: 'OpeningStockRecorded',
+    canonicalEventType: 'biz.v1.inventory.OpeningStockRecorded',
+    family: 'inventory',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['RecordOpeningStock'],
   },
   {
     eventName: 'OpeningCashRecorded',

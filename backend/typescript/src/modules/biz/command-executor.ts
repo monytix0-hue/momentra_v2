@@ -77,6 +77,7 @@ import {
 } from './tax-commands';
 import { captureFxSnapshotCommand } from './fx-commands';
 import { correctOrReversePostedRecordCommand } from './correction-commands';
+import { recordOpeningStockCommand } from './opening-stock-commands';
 import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
@@ -97,6 +98,7 @@ import {
   captureFxSnapshotSchema,
   configureTaxProfileSchema,
   correctOrReversePostedRecordSchema,
+  recordOpeningStockSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -712,6 +714,32 @@ export async function dispatchBizDomainCommand(
       );
       const r = await correctOrReversePostedRecordCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.correctionId };
+    }
+    case 'RecordOpeningStock': {
+      const body = parseStrict(
+        recordOpeningStockSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'productId',
+          'locationId',
+          'quantity',
+          'uomId',
+          'costStatus',
+          'amount',
+          'currencyCode',
+          'ownerKind',
+          'ownerPartyId',
+          'conditionCode',
+          'businessEffectiveOn',
+          'memo',
+          'idempotencyKey',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordOpeningStockCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
     }
     default: {
       const _exhaustive: never = commandType;

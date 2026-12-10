@@ -660,3 +660,31 @@ export const correctOrReversePostedRecordSchema = z
   .strict();
 
 export type CorrectOrReversePostedRecordInput = z.infer<typeof correctOrReversePostedRecordSchema>;
+
+/** AMD-INV-001 / WP-P4.2 — Quantity opening stock (valued path blocked until P4.3). */
+export const recordOpeningStockSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    productId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid(),
+    costStatus: z.enum(['UNKNOWN', 'KNOWN', 'ZERO']).default('UNKNOWN'),
+    amount: z
+      .union([z.string().regex(/^-?\d+(\.\d{1,4})?$/), z.number()])
+      .optional()
+      .nullable(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    ownerKind: z.enum(['COMPANY', 'CUSTOMER', 'SUPPLIER', 'OTHER']).optional().default('COMPANY'),
+    ownerPartyId: z.string().uuid().optional().nullable(),
+    conditionCode: z.enum(['USABLE', 'DAMAGED', 'REJECTED']).optional().default('USABLE'),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    memo: z.string().trim().max(500).optional().nullable(),
+    idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordOpeningStockSchemaInput = z.infer<typeof recordOpeningStockSchema>;

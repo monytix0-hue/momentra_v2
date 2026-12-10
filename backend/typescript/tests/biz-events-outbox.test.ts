@@ -117,7 +117,7 @@ describe('WP-P2.9 events / outbox / consumer foundation', () => {
     assert.equal(act.testConsumerEnabled, true);
     assert.equal(act.productionAuthorized, false);
     assert.equal(bizTopicCodeForEventName('CompanyCreated'), 'BIZ.V1.COMPANY.COMPANYCREATED');
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 42);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 43);
   });
 
   it('ordering classifier: duplicate / gap / older / next', () => {

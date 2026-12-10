@@ -108,13 +108,13 @@ describe('WP-P2.10 foundation integration gate', () => {
     await closePool();
   });
 
-  it('INT inventory: 42 commands, 39+2+1 events, 11 roles, 48 perms, workers off', async () => {
+  it('INT inventory: 43 commands, 39+3+1 events, 11 roles, 48 perms, workers off', async () => {
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
     assert.equal(foundation.body.workPackage, 'AMD-D12-001');
     assert.equal(foundation.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(foundation.body.operationalCommandsRegistered, 42);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 42);
+    assert.equal(foundation.body.operationalCommandsRegistered, 43);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 43);
     assert.deepEqual(foundation.body.operationalCommands, [...P28_IMPLEMENTED_COMMANDS]);
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.inventoryEndpointsRegistered, 0);
@@ -125,7 +125,7 @@ describe('WP-P2.10 foundation integration gate', () => {
 
     const inv = bizFoundationEventInventory();
     assert.equal(inv.freezeRegisteredBridge, 39);
-    assert.equal(inv.extensionEvidence, 2);
+    assert.equal(inv.extensionEvidence, 3);
     assert.equal(inv.securityAudit, 1);
     assert.equal(CANONICAL_ROLE_TEMPLATE_IDS.length, 11);
     assert.equal(CANONICAL_PERMISSION_IDS.length, 48);
@@ -418,11 +418,20 @@ describe('WP-P2.10 foundation integration gate', () => {
       });
     assert.equal(channel.status, 200, JSON.stringify(channel.body));
 
-    const stock = await pool.query<{ n: string }>(
-      `SELECT COUNT(*)::text AS n FROM information_schema.tables
-       WHERE table_schema = 'biz' AND table_name IN ('stock_balance','inventory_balance','receivable','payable')`
-    );
-    assert.equal(stock.rows[0]!.n, '0');
+    // Master create must not create stock rows (inventory tables may exist from WP-P4.2).
+    for (const t of ['inventory_balance', 'stock_balance']) {
+      const exists = await pool.query(
+        `SELECT 1 FROM information_schema.tables WHERE table_schema='biz' AND table_name=$1`,
+        [t]
+      );
+      if (exists.rowCount) {
+        const c = await pool.query<{ n: string }>(
+          `SELECT COUNT(*)::text AS n FROM biz.${t} WHERE company_id = $1`,
+          [companyId]
+        );
+        assert.equal(c.rows[0]!.n, '0', `unexpected ${t} rows after master create`);
+      }
+    }
     assert.ok(productMs < 5000, `CreateProduct took ${productMs}ms`);
   });
 
@@ -594,12 +603,12 @@ describe('WP-P2.10 foundation integration gate', () => {
     );
   });
 
-  it('database catalog: 36 biz tables; V103=0; PUBLIC revoke; V106–V122 present', async () => {
+  it('database catalog: 38 biz tables; V103=0; PUBLIC revoke; V106–V123 present', async () => {
     const tables = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    assert.equal(tables.rows[0]!.n, '36');
+    assert.equal(tables.rows[0]!.n, '38');
 
     const v103 = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM momentra_migration_ledger
@@ -631,6 +640,7 @@ describe('WP-P2.10 foundation integration gate', () => {
       'V120__biz_tax_infrastructure.sql',
       'V121__biz_fx_snapshot.sql',
       'V122__biz_correction_foundation.sql',
+      'V123__biz_inventory_movement_ledger.sql',
     ]) {
       assert.ok(names.some((n) => n.includes(need.replace('.sql', '')) || n === need), need);
     }
