@@ -44,13 +44,13 @@ describe('AMD-FIN-002 F-P36 FX snapshot', () => {
     await closePool();
   });
 
-  it('V121 fx_snapshot; commands 45; risk MEDIUM with eligible facts', async () => {
+  it('V121 fx_snapshot; commands 51; risk MEDIUM with eligible facts', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_name = 'fx_snapshot'`
     );
     assert.equal(tables.rows[0].n, 1);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 45);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CaptureFxSnapshot'));
 
     const risk = classifyCommandRisk({

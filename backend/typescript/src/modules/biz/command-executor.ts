@@ -80,6 +80,14 @@ import { correctOrReversePostedRecordCommand } from './correction-commands';
 import { recordOpeningStockCommand } from './opening-stock-commands';
 import { releaseReservationCommand, reserveStockCommand } from './reservation-commands';
 import {
+  acceptQuotationCommand,
+  convertQuotationCommand,
+  createCustomerOrderCommand,
+  createQuotationCommand,
+  createSupplierOrderCommand,
+  issueQuotationCommand,
+} from './order-commands';
+import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
 } from './opening-cash-bank-commands';
@@ -102,6 +110,11 @@ import {
   recordOpeningStockSchema,
   releaseReservationSchema,
   reserveStockSchema,
+  createQuotationSchema,
+  issueQuotationSchema,
+  acceptQuotationSchema,
+  convertQuotationSchema,
+  createCommercialOrderSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -778,6 +791,79 @@ export async function dispatchBizDomainCommand(
       );
       const r = await releaseReservationCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.reservationId) };
+    }
+    case 'CreateQuotation': {
+      const body = parseStrict(
+        createQuotationSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'partyId',
+          'currencyCode',
+          'expiresAt',
+          'lines',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await createQuotationCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.quotationId) };
+    }
+    case 'IssueQuotation': {
+      const body = parseStrict(
+        issueQuotationSchema,
+        pick(merged, ['companyId', 'quotationId', 'ownerUserId', 'actorUserId'])
+      );
+      const r = await issueQuotationCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.quotationId) };
+    }
+    case 'AcceptQuotation': {
+      const body = parseStrict(
+        acceptQuotationSchema,
+        pick(merged, ['companyId', 'quotationId', 'ownerUserId', 'actorUserId'])
+      );
+      const r = await acceptQuotationCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.quotationId) };
+    }
+    case 'ConvertQuotation': {
+      const body = parseStrict(
+        convertQuotationSchema,
+        pick(merged, ['companyId', 'quotationId', 'lines', 'ownerUserId', 'actorUserId'])
+      );
+      const r = await convertQuotationCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.orderId) };
+    }
+    case 'CreateCustomerOrder': {
+      const body = parseStrict(
+        createCommercialOrderSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'partyId',
+          'currencyCode',
+          'lines',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await createCustomerOrderCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.orderId) };
+    }
+    case 'CreateSupplierOrder': {
+      const body = parseStrict(
+        createCommercialOrderSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'partyId',
+          'currencyCode',
+          'lines',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await createSupplierOrderCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.orderId) };
     }
     default: {
       const _exhaustive: never = commandType;

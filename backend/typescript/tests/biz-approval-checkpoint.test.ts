@@ -116,8 +116,8 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     await pool.end();
   });
 
-  it('registry: exact 45-command set equality + aliases', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 45);
+  it('registry: exact 51-command set equality + aliases', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
     const expected = new Set([
       'CreateCompany',
       'UpdateCompanySettings',
@@ -164,6 +164,12 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
       'RecordOpeningStock',
       'ReserveStock',
       'ReleaseReservation',
+      'CreateQuotation',
+      'IssueQuotation',
+      'AcceptQuotation',
+      'ConvertQuotation',
+      'CreateCustomerOrder',
+      'CreateSupplierOrder',
     ]);
     assert.deepEqual(new Set(P28_IMPLEMENTED_COMMANDS), expected);
     assert.equal(assertExecutableCommand('ConfigureApproval'), 'ConfigureApprovalPolicy');

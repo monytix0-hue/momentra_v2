@@ -122,8 +122,8 @@ describe('WP-P2.7 shared command infrastructure', () => {
     assert.equal(res.status, 200);
     assert.equal(res.body.workPackage, 'AMD-D12-001');
     assert.equal(res.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(res.body.operationalCommandsRegistered, 45);
-    assert.equal(res.body.commandRegistration.implementedCommandCount, 45);
+    assert.equal(res.body.operationalCommandsRegistered, 51);
+    assert.equal(res.body.commandRegistration.implementedCommandCount, 51);
     assert.equal(res.body.commandRegistration.architecturePersistentCommandCount, 133);
     assert.equal(res.body.commandRegistration.approvalLifecycleCommands.length, 5);
     assert.equal(res.body.commandRegistration.approvalFailClosedCount, 4);

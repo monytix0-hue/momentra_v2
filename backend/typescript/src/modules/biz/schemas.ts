@@ -723,3 +723,72 @@ export const releaseReservationSchema = z
   .strict();
 
 export type ReleaseReservationSchemaInput = z.infer<typeof releaseReservationSchema>;
+
+
+/** AMD-INV-001 / WP-P4.5 — Commitment-only quotation/order schemas. */
+const commitmentLineSchema = z
+  .object({
+    productId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid(),
+    unitPriceTxn: z
+      .union([z.string().regex(/^-?\d+(\.\d{1,4})?$/), z.number()])
+      .optional()
+      .nullable(),
+  })
+  .strict();
+
+export const createQuotationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    partyId: z.string().uuid(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    expiresAt: z.string().datetime().optional().nullable(),
+    lines: z.array(commitmentLineSchema).min(1),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const issueQuotationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    quotationId: z.string().uuid(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const acceptQuotationSchema = issueQuotationSchema;
+
+export const convertQuotationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    quotationId: z.string().uuid(),
+    lines: z
+      .array(
+        z
+          .object({
+            quotationLineId: z.string().uuid(),
+            quantity: requiredMoneyDecimal,
+          })
+          .strict()
+      )
+      .optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const createCommercialOrderSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    partyId: z.string().uuid(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    lines: z.array(commitmentLineSchema).min(1),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();

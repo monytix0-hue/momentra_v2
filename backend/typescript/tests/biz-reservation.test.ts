@@ -143,8 +143,8 @@ describe('INV-D WP-P4.4 reservations', () => {
     await closePool().catch(() => undefined);
   });
 
-  it('V125 stock_reservation; commands 45; risk LOW with eligibility facts', async () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 45);
+  it('V125 stock_reservation; commands 51; risk LOW with eligibility facts', async () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReserveStock'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReleaseReservation'));
     const t = await pool.query(

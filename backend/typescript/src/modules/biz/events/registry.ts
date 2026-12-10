@@ -20,7 +20,8 @@ export type BizEventFamily =
   | 'governance'
   | 'finance'
   | 'tax'
-  | 'inventory';
+  | 'inventory'
+  | 'orders';
 
 export interface BizEventDefinition {
   /** Stored PascalCase event_name (DB). */
@@ -272,6 +273,48 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     family: 'inventory',
     freezeStatus: 'EXTENSION_EVIDENCE',
     producers: ['ReleaseReservation'],
+  },
+  {
+    eventName: 'QuotationCreated',
+    canonicalEventType: 'biz.v1.orders.QuotationCreated',
+    family: 'orders',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['CreateQuotation'],
+  },
+  {
+    eventName: 'QuotationIssued',
+    canonicalEventType: 'biz.v1.orders.QuotationIssued',
+    family: 'orders',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['IssueQuotation'],
+  },
+  {
+    eventName: 'QuotationAccepted',
+    canonicalEventType: 'biz.v1.orders.QuotationAccepted',
+    family: 'orders',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['AcceptQuotation'],
+  },
+  {
+    eventName: 'QuotationConverted',
+    canonicalEventType: 'biz.v1.orders.QuotationConverted',
+    family: 'orders',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['ConvertQuotation'],
+  },
+  {
+    eventName: 'CustomerOrderCreated',
+    canonicalEventType: 'biz.v1.orders.CustomerOrderCreated',
+    family: 'orders',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['CreateCustomerOrder'],
+  },
+  {
+    eventName: 'SupplierOrderCreated',
+    canonicalEventType: 'biz.v1.orders.SupplierOrderCreated',
+    family: 'orders',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['CreateSupplierOrder'],
   },
   {
     eventName: 'OpeningCashRecorded',
