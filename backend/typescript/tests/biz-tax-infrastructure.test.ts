@@ -44,13 +44,13 @@ describe('AMD-FIN-002 F-P35-TAX infrastructure', () => {
     await closePool();
   });
 
-  it('V120 tax tables; commands 51; risk HIGH with facts; statutory review preserved', async () => {
+  it('V120 tax tables; commands 54; risk HIGH with facts; statutory review preserved', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_name LIKE 'tax_%'`
     );
     assert.ok(tables.rows[0].n >= 6);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 54);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ConfigureTaxProfile'));
 
     const risk = classifyCommandRisk({

@@ -20,6 +20,7 @@ import { P37_CORRECTION_COMMANDS } from './correction-commands';
 import { P42_OPENING_STOCK_COMMANDS } from './opening-stock-commands';
 import { P44_RESERVATION_COMMANDS } from './reservation-commands';
 import { P45_ORDER_COMMANDS } from './order-commands';
+import { P46_FULFILMENT_COMMANDS } from './fulfilment-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /**
@@ -78,6 +79,7 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P42_OPENING_STOCK_COMMANDS,
   ...P44_RESERVATION_COMMANDS,
   ...P45_ORDER_COMMANDS,
+  ...P46_FULFILMENT_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -155,6 +157,9 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   ConvertQuotation: 'ONLINE_REQUIRED',
   CreateCustomerOrder: 'ONLINE_REQUIRED',
   CreateSupplierOrder: 'ONLINE_REQUIRED',
+  ReceiveGoods: 'ONLINE_REQUIRED',
+  DispatchGoods: 'ONLINE_REQUIRED',
+  CompleteHandover: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

@@ -792,3 +792,50 @@ export const createCommercialOrderSchema = z
     actorUserId: z.string().uuid().optional(),
   })
   .strict();
+
+
+export const receiveGoodsSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    orderLineId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    costStatus: z.enum(['KNOWN', 'UNKNOWN']).optional().default('UNKNOWN'),
+    amount: z.union([z.string().regex(/^-?\d+(\.\d{1,4})?$/), z.number()]).optional().nullable(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const dispatchGoodsSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    orderLineId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    reservationId: z.string().uuid().optional().nullable(),
+    unknownCostAcknowledged: z.boolean().optional(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const completeHandoverSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    orderLineId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    reservationId: z.string().uuid(),
+    unknownCostAcknowledged: z.boolean().optional(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();

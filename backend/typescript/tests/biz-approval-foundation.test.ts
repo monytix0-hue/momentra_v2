@@ -132,14 +132,14 @@ describe('WP-P2.8 shared approval foundation', () => {
     await pool.end();
   });
 
-  it('foundation advertises D12_JOURNAL_SCAFFOLDING with 51 executable commands', async () => {
+  it('foundation advertises D12_JOURNAL_SCAFFOLDING with 54 executable commands', async () => {
     assert.equal(BIZ_WORK_PACKAGE, 'AMD-D12-001');
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 54);
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
     assert.equal(res.body.workPackage, 'AMD-D12-001');
     assert.equal(res.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(res.body.operationalCommandsRegistered, 51);
+    assert.equal(res.body.operationalCommandsRegistered, 54);
     assert.deepEqual(res.body.commandRegistration.approvalLifecycleCommands, [
       'ConfigureApprovalPolicy',
       'SubmitApprovalRequest',

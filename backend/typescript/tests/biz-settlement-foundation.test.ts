@@ -185,13 +185,13 @@ describe('WP-P3.4 settlement foundation', () => {
     await closePool();
   });
 
-  it('V117 settlement foundation; executable commands 51', async () => {
+  it('V117 settlement foundation; executable commands 54', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_type='BASE TABLE'`
     );
     assert.ok(tables.rows[0].n >= 25);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 54);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CollectMoney'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('PaySomeone'));
   });

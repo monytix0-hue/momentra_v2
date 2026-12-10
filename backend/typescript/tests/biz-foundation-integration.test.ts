@@ -108,13 +108,13 @@ describe('WP-P2.10 foundation integration gate', () => {
     await closePool();
   });
 
-  it('INT inventory: 51 commands, 39+11+1 events, 11 roles, 48 perms, workers off', async () => {
+  it('INT inventory: 54 commands, 39+14+1 events, 11 roles, 48 perms, workers off', async () => {
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
     assert.equal(foundation.body.workPackage, 'AMD-D12-001');
     assert.equal(foundation.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(foundation.body.operationalCommandsRegistered, 51);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 51);
+    assert.equal(foundation.body.operationalCommandsRegistered, 54);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 54);
     assert.deepEqual(foundation.body.operationalCommands, [...P28_IMPLEMENTED_COMMANDS]);
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.inventoryEndpointsRegistered, 0);
@@ -125,7 +125,7 @@ describe('WP-P2.10 foundation integration gate', () => {
 
     const inv = bizFoundationEventInventory();
     assert.equal(inv.freezeRegisteredBridge, 39);
-    assert.equal(inv.extensionEvidence, 11);
+    assert.equal(inv.extensionEvidence, 14);
     assert.equal(inv.securityAudit, 1);
     assert.equal(CANONICAL_ROLE_TEMPLATE_IDS.length, 11);
     assert.equal(CANONICAL_PERMISSION_IDS.length, 48);

@@ -88,6 +88,11 @@ import {
   issueQuotationCommand,
 } from './order-commands';
 import {
+  completeHandoverCommand,
+  dispatchGoodsCommand,
+  receiveGoodsCommand,
+} from './fulfilment-commands';
+import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
 } from './opening-cash-bank-commands';
@@ -115,6 +120,9 @@ import {
   acceptQuotationSchema,
   convertQuotationSchema,
   createCommercialOrderSchema,
+  receiveGoodsSchema,
+  dispatchGoodsSchema,
+  completeHandoverSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -864,6 +872,64 @@ export async function dispatchBizDomainCommand(
       );
       const r = await createSupplierOrderCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.orderId) };
+    }
+    case 'ReceiveGoods': {
+      const body = parseStrict(
+        receiveGoodsSchema,
+        pick(merged, [
+          'companyId',
+          'orderLineId',
+          'locationId',
+          'quantity',
+          'costStatus',
+          'amount',
+          'currencyCode',
+          'businessEffectiveOn',
+          'idempotencyKey',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await receiveGoodsCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
+    }
+    case 'DispatchGoods': {
+      const body = parseStrict(
+        dispatchGoodsSchema,
+        pick(merged, [
+          'companyId',
+          'orderLineId',
+          'locationId',
+          'quantity',
+          'reservationId',
+          'unknownCostAcknowledged',
+          'businessEffectiveOn',
+          'idempotencyKey',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await dispatchGoodsCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
+    }
+    case 'CompleteHandover': {
+      const body = parseStrict(
+        completeHandoverSchema,
+        pick(merged, [
+          'companyId',
+          'orderLineId',
+          'locationId',
+          'quantity',
+          'reservationId',
+          'unknownCostAcknowledged',
+          'businessEffectiveOn',
+          'idempotencyKey',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await completeHandoverCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
     }
     default: {
       const _exhaustive: never = commandType;
