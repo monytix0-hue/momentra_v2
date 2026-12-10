@@ -13,8 +13,7 @@
 | Vitest MODULE_NOT_FOUND pair | Pre-existing at P2.2 — not regression |
 | V103 executions | 0 |
 | Remote DB connections | 0 |
-| WP-P2.3 commit | `c8304f1a4b917bee8420c2328ac2b73ead09d338` |
-| Checkpoint tag | `business-v1-p2-3-complete` → `c8304f1a4b917bee8420c2328ac2b73ead09d338` |
+| Checkpoint tag | `business-v1-p2-3-complete` (annotated; peels to this commit) |
 
 WP-P2.4 not started. No push / deploy.
 
