@@ -66,6 +66,10 @@ import {
   recordSupplierAdvanceCommand,
 } from './advance-commands';
 import {
+  configureTaxProfileCommand,
+  resolveIncompleteTaxClassificationCommand,
+} from './tax-commands';
+import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
 } from './opening-cash-bank-commands';
@@ -82,6 +86,8 @@ import {
   type BizCommandRequestInput,
   configureApprovalPolicySchema,
   configureMomentCapabilitiesSchema,
+  configureTaxProfileSchema,
+  resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
   createChannelSchema,
@@ -140,6 +146,12 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
     commandType === 'AllocateAdvance'
   ) {
     return 'ADVANCE';
+  }
+  if (
+    commandType === 'ConfigureTaxProfile' ||
+    commandType === 'ResolveIncompleteTaxClassification'
+  ) {
+    return 'TAX_PROFILE';
   }
   if (
     commandType === 'RedeemCompanyInvite' ||
@@ -612,6 +624,44 @@ async function dispatchImplemented(
       );
       const r = await allocateAdvanceCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.advanceId };
+    }
+    case 'ConfigureTaxProfile': {
+      const body = parseStrict(
+        configureTaxProfileSchema,
+        pick(merged, [
+          'companyId',
+          'jurisdictionCode',
+          'displayName',
+          'adapterCode',
+          'registrationNumber',
+          'registrationEvidence',
+          'effectiveFrom',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await configureTaxProfileCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.jurisdictionId };
+    }
+    case 'ResolveIncompleteTaxClassification': {
+      const body = parseStrict(
+        resolveIncompleteTaxClassificationSchema,
+        pick(merged, [
+          'companyId',
+          'jurisdictionId',
+          'sourceDocumentType',
+          'sourceDocumentId',
+          'treatment',
+          'amount',
+          'currencyCode',
+          'useSuspenseTaxClassification',
+          'unresolvedReason',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await resolveIncompleteTaxClassificationCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.taxSnapshotId };
     }
     default: {
       const _exhaustive: never = commandType;

@@ -592,3 +592,40 @@ export const allocateAdvanceSchema = z
   .strict();
 
 export type AllocateAdvanceInput = z.infer<typeof allocateAdvanceSchema>;
+
+/** AMD-FIN-002 / F-P35 — Tax profile configuration (config-only; no invented rates). */
+export const configureTaxProfileSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    jurisdictionCode: z.string().trim().min(2).max(32),
+    displayName: z.string().trim().max(200).optional().nullable(),
+    adapterCode: z.enum(['MANUAL_EVIDENCE', 'INDIA_GST']).optional().default('MANUAL_EVIDENCE'),
+    registrationNumber: z.string().trim().min(1).max(64).optional().nullable(),
+    registrationEvidence: z.string().trim().max(2000).optional().nullable(),
+    effectiveFrom: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type ConfigureTaxProfileInput = z.infer<typeof configureTaxProfileSchema>;
+
+export const resolveIncompleteTaxClassificationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    jurisdictionId: z.string().uuid(),
+    sourceDocumentType: z.string().trim().min(1).max(64),
+    sourceDocumentId: z.string().uuid(),
+    treatment: z.enum(['NOT_APPLICABLE', 'TAX_INCLUDED', 'TAX_EXTRA', 'NOT_RECORDED']).optional(),
+    amount: z.union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number().int().positive()]).optional().nullable(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    useSuspenseTaxClassification: z.boolean().optional().default(false),
+    unresolvedReason: z.string().trim().min(1).max(2000),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type ResolveIncompleteTaxClassificationInput = z.infer<
+  typeof resolveIncompleteTaxClassificationSchema
+>;

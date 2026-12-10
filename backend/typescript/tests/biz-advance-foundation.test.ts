@@ -162,7 +162,7 @@ describe('AMD-FIN-002 F-P34-ADV advances', () => {
        WHERE table_schema='biz' AND table_name IN ('advance','advance_allocation')`
     );
     assert.equal(t.rows[0].n, 2);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 38);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 40);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordCustomerAdvance'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordSupplierAdvance'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('AllocateAdvance'));

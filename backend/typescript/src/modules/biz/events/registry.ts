@@ -18,7 +18,8 @@ export type BizEventFamily =
   | 'drafts'
   | 'activity'
   | 'governance'
-  | 'finance';
+  | 'finance'
+  | 'tax';
 
 export interface BizEventDefinition {
   /** Stored PascalCase event_name (DB). */
@@ -312,6 +313,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     family: 'finance',
     freezeStatus: 'REGISTERED',
     producers: ['AllocateAdvance'],
+  },
+  {
+    eventName: 'TaxProfileConfigured',
+    canonicalEventType: 'biz.v1.tax.TaxProfileConfigured',
+    family: 'tax',
+    freezeStatus: 'REGISTERED',
+    producers: ['ConfigureTaxProfile'],
+  },
+  {
+    eventName: 'IncompleteTaxClassificationResolved',
+    canonicalEventType: 'biz.v1.tax.IncompleteTaxClassificationResolved',
+    family: 'tax',
+    freezeStatus: 'REGISTERED',
+    producers: ['ResolveIncompleteTaxClassification'],
   },
 ] as const;
 
