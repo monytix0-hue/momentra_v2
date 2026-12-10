@@ -4,6 +4,8 @@
 
 | Check | Status |
 |---|---|
+| Checkpoint commit | `8ed198873517f8a6dcb1fc53c767b8b276da2456` |
+| Annotated tag | `business-v1-p2-10-complete` → same commit |
 | Branch | `business-v4-clean` |
 | Freeze | `c85b4cda437971cfebe43bf0b93b78fe56e97af2` / `business-v1-architecture-freeze` |
 | Manifest raw SHA-256 | `7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0` MATCH |

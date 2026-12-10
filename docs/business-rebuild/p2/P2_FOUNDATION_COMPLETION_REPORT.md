@@ -9,6 +9,7 @@
 | Architecture freeze | `c85b4cda437971cfebe43bf0b93b78fe56e97af2` (`business-v1-architecture-freeze`) |
 | Architecture version | `momentra-business-v1-architecture` |
 | WP-P2.9 | `2e74df5570ace490ee9d7996e5e817586503c063` (`business-v1-p2-9-complete`) |
+| WP-P2.10 checkpoint | `8ed198873517f8a6dcb1fc53c767b8b276da2456` (`business-v1-p2-10-complete`) |
 | Manifest raw / self | MATCH expected digests |
 | Deviations | **0** |
 
