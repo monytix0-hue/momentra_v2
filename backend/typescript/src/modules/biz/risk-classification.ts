@@ -1,6 +1,13 @@
 /**
- * AMD-D12-001 + AMD-FIN-001 — Deterministic risk classification.
+ * AMD-D12-001 + AMD-FIN-001 approach — Deterministic risk classification.
  * Server-derived vocabulary only. No AI scoring. No client downgrade. No monetary thresholds.
+ *
+ * Authority note (WP-P3.4-C):
+ * DEC-FIN-RISK-OPEN-01 authorizes the *deterministic classification approach* and fail-closed
+ * missing-evidence behaviour. It does **not** independently authorize a specific MEDIUM (or other)
+ * class for opening commands. FINANCE_RISK_CLASSIFICATION_PROPOSAL.md recorded opening rules as
+ * product-pending. Until a command-specific class matrix is explicitly product-approved, opening
+ * and settlement classifiers remain UNAVAILABLE (no automatic MEDIUM/LOW fallback).
  */
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 
@@ -23,39 +30,15 @@ export type RiskClassificationOutcome =
   | { status: 'CLASSIFIED'; evidence: RiskClassificationEvidence }
   | { status: 'UNAVAILABLE'; reasonCode: 'NO_APPROVED_CLASSIFIER' };
 
-const OPENING_COMMANDS = new Set(['RecordOpeningReceivable', 'RecordOpeningPayable']);
-
 /**
- * AMD-FIN-001-RISK-01: Opening AR/AP equity-offset cutover postings classify as MEDIUM.
- * Integrity failures remain hard rejects (not remapped to risk).
+ * No command currently has an explicitly approved command-specific class rule.
+ * Preserve UNAVAILABLE; policies that require risk evidence fail closed upstream.
  */
-export function classifyCommandRisk(input: {
+export function classifyCommandRisk(_input: {
   commandId: string;
   companyId: string;
   facts?: Record<string, unknown>;
 }): RiskClassificationOutcome {
-  if (OPENING_COMMANDS.has(input.commandId)) {
-    return {
-      status: 'CLASSIFIED',
-      evidence: {
-        result: 'MEDIUM',
-        classificationVersion: 'amd-fin-001.v1',
-        reasonCodes: ['OPENING_BALANCE_EQUITY_OFFSET'],
-        sourceReferences: [
-          'AMD-FIN-001',
-          'DEC-FIN-RISK-OPEN-01',
-          'DEC-FIN-OPEN-OFFSET-01',
-          'DEC-FIN-OPEN-JT-01',
-        ],
-        inputFacts: {
-          commandId: input.commandId,
-          companyId: input.companyId,
-          ...(input.facts ?? {}),
-        },
-      },
-    };
-  }
-
   return { status: 'UNAVAILABLE', reasonCode: 'NO_APPROVED_CLASSIFIER' };
 }
 
