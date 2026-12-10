@@ -1,13 +1,36 @@
 /**
- * WP-P2.1 — /v1/biz HTTP surface.
+ * WP-P2.3 — /v1/biz HTTP surface.
  *
  * Authorized here:
- * - GET /foundation — honest isolation/status metadata (no financial data).
- * - Catch-all fail-closed for every other method/path (no placeholder ops).
+ * - GET /foundation
+ * - Company Workspace + membership commands/queries assigned to WP-P2.3
+ * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: 64 proposed Business API operations, finance, inventory, workers.
+ * Not authorized: AssignRole, approval policies, moments, finance, inventory, workers.
  */
 import { Router } from 'express';
+import { z } from 'zod';
+import { requireIdempotencyKey } from '../../api/middleware/auth';
+import { getPool, withUserConnection } from '../../platform/database/pool';
+import { AppError, ErrorCode, commandEnvelope, projectionEnvelope } from '../../platform/errors/errors';
+import { formatZodError } from '../../platform/errors/zod-message';
+import { currentRequestUserId } from '../../platform/request-context/store';
+import { runCommand } from '../../platform/transaction/run-command';
+import {
+  createCompanyCommand,
+  inviteCompanyMemberCommand,
+  redeemCompanyInviteCommand,
+  revokeAccessCommand,
+  updateCompanySettingsCommand,
+} from './company-commands';
+import {
+  getCompanyForUser,
+  listCompaniesForUser,
+  listMembershipsForCompany,
+  selectCompanyContext,
+} from './company-queries';
+import { assertBizV1RuntimeActive, bizUnimplementedHttp } from './fail-closed';
+import { bizFeatureGateSnapshot } from './feature-gate';
 import {
   BIZ_CANONICAL_MOMENT_TYPES,
   BIZ_EVENT_NAMESPACE,
@@ -16,10 +39,48 @@ import {
   BIZ_SCHEMA_NAMESPACE,
   BIZ_WORK_PACKAGE,
 } from './module';
-import { bizFeatureGateSnapshot } from './feature-gate';
-import { bizUnimplementedHttp } from './fail-closed';
+import {
+  acceptInviteSchema,
+  createCompanySchema,
+  inviteMemberSchema,
+  revokeAccessSchema,
+  updateCompanySettingsSchema,
+} from './schemas';
 
 export const bizRouter = Router();
+
+const P23_COMMAND_OPS = [
+  'CreateCompany',
+  'UpdateCompanySettings',
+  'InviteCompanyMember',
+  'RedeemCompanyInvite',
+  'RevokeAccess',
+] as const;
+
+async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
+  const userId = currentRequestUserId();
+  if (!userId) {
+    const client = await getPool().connect();
+    try {
+      return await fn(client);
+    } finally {
+      client.release();
+    }
+  }
+  return withUserConnection(userId, fn);
+}
+
+function parseBody<T>(schema: z.ZodSchema<T>, body: unknown): T {
+  const parsed = schema.safeParse(body ?? {});
+  if (!parsed.success) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, formatZodError(parsed.error), 400);
+  }
+  return parsed.data;
+}
+
+function param(value: string | string[]): string {
+  return Array.isArray(value) ? value[0] : value;
+}
 
 bizRouter.get('/foundation', (req, res) => {
   const gate = bizFeatureGateSnapshot();
@@ -33,20 +94,185 @@ bizRouter.get('/foundation', (req, res) => {
     featureFlagIsAuthorization: gate.isAuthorization,
     emergencyAccessEnabled: gate.emergencyAccessEnabled,
     emergencyExportDatasets: gate.emergencyExportDatasets,
-    operationalCommandsRegistered: 0,
+    operationalCommandsRegistered: P23_COMMAND_OPS.length,
+    operationalCommands: [...P23_COMMAND_OPS],
     financialEndpointsRegistered: 0,
     inventoryEndpointsRegistered: 0,
     workersRegistered: 0,
     schedulersRegistered: 0,
-    migrationsExecuted: 0,
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'FOUNDATION_ONLY_NO_OPERATIONS'
+      ? 'COMPANY_WORKSPACE_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });
 });
 
-// Fail closed for every other /v1/biz path — no fake financial/inventory success.
+bizRouter.get('/companies', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const data = await withDb((client) => listCompaniesForUser(client, ctx));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/companies', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const body = parseBody(createCompanySchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_CREATE_COMPANY',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'COMPANY',
+      execute: async (client, b) => {
+        const r = await createCompanyCommand(client, ctx, b);
+        return { result: r, resourceId: r.companyId };
+      },
+    });
+    res.status(201).json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) => getCompanyForUser(client, ctx, companyId));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/companies/:companyId/context', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) => selectCompanyContext(client, ctx, companyId));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.patch('/companies/:companyId/settings', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const body = parseBody(updateCompanySettingsSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_UPDATE_COMPANY_SETTINGS',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, companyId },
+      ctx,
+      resourceType: 'COMPANY',
+      execute: async (client, b) => {
+        const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
+        const r = await updateCompanySettingsCommand(client, ctx, companyId, rest);
+        return { result: r, resourceId: r.companyId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/memberships', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) => listMembershipsForCompany(client, ctx, companyId));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/companies/:companyId/invites', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const body = parseBody(inviteMemberSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_INVITE_COMPANY_MEMBER',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, companyId },
+      ctx,
+      resourceType: 'COMPANY_INVITE',
+      execute: async (client, b) => {
+        const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
+        const r = await inviteCompanyMemberCommand(client, ctx, companyId, rest);
+        return { result: r, resourceId: r.inviteId };
+      },
+    });
+    res.status(201).json(commandEnvelope(result, ctx.correlationId));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/company-invites/:code/accept', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const code = param(req.params.code);
+    const body = parseBody(acceptInviteSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_REDEEM_COMPANY_INVITE',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, code },
+      ctx,
+      resourceType: 'COMPANY_MEMBERSHIP',
+      execute: async (client, b) => {
+        const { code: raw, ...rest } = b as { code: string; actorUserId?: string };
+        const r = await redeemCompanyInviteCommand(client, ctx, raw, rest);
+        return { result: r, resourceId: r.membershipId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/companies/:companyId/access/revoke', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const body = parseBody(revokeAccessSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_REVOKE_ACCESS',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, companyId },
+      ctx,
+      resourceType: 'COMPANY_MEMBERSHIP',
+      execute: async (client, b) => {
+        const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
+        const r = await revokeAccessCommand(client, ctx, companyId, rest);
+        return { result: r, resourceId: r.membershipId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// Fail closed for every other /v1/biz path — no fake financial/inventory/role success.
 bizRouter.use(bizUnimplementedHttp);

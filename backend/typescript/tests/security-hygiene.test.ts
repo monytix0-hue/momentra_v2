@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { redactForLog } from '../src/platform/observability/sensitive-redaction';
+import { redactForLog, redactRequestPath } from '../src/platform/observability/sensitive-redaction';
 import { lockScreenPush } from '../src/platform/notifications/lock-screen';
 import { SIGNED_DOWNLOAD_TTL_SEC } from '../src/modules/media/service';
 
@@ -32,6 +32,16 @@ describe('security hygiene', () => {
     assert.doesNotMatch(serialized, /supabase\.co\/storage/);
     assert.doesNotMatch(serialized, /lonely/);
     assert.equal((redacted.nested as { safe: string }).safe, 'ok');
+  });
+
+  it('redacts raw company invite codes from request paths (WP-P2.3)', () => {
+    const raw = 'YpVKfeRmYf6C7Y47BZP5QMiU';
+    const path = `/v1/biz/company-invites/${raw}/accept`;
+    assert.equal(redactRequestPath(path), '/v1/biz/company-invites/[redacted]/accept');
+    const logged = redactForLog({ route: path, inviteCode: raw }) as Record<string, unknown>;
+    assert.equal(logged.route, '/v1/biz/company-invites/[redacted]/accept');
+    assert.equal(logged.inviteCode, '[redacted]');
+    assert.doesNotMatch(JSON.stringify(logged), new RegExp(raw));
   });
 
   it('keeps money and mood off the lock-screen push', () => {

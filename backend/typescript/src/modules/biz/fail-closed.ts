@@ -1,5 +1,5 @@
 /**
- * WP-P2.1 — Fail-closed responses for inactive / incomplete Business V1 runtime.
+ * WP-P2.3 — Fail-closed responses for inactive / incomplete Business V1 runtime.
  */
 import type { Request, Response, NextFunction } from 'express';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
@@ -12,7 +12,7 @@ export const BIZ_RUNTIME_INACTIVE_MESSAGE =
 
 export const BIZ_OPERATION_UNAVAILABLE_CODE = 'BIZ_OPERATION_UNAVAILABLE';
 export const BIZ_OPERATION_UNAVAILABLE_MESSAGE =
-  'Business V1 operation is not available in WP-P2.1 foundation isolation.';
+  'Business V1 operation is not available in WP-P2.3 Company Workspace scope.';
 
 export function throwBizRuntimeInactive(): never {
   throw new AppError(ErrorCode.GOVERNANCE_DENIED, BIZ_RUNTIME_INACTIVE_MESSAGE, 501);
@@ -35,7 +35,7 @@ export function bizUnimplementedHttp(req: Request, res: Response, _next: NextFun
   res.status(501).json({
     code: inactive ? BIZ_RUNTIME_INACTIVE_CODE : BIZ_OPERATION_UNAVAILABLE_CODE,
     message: inactive ? BIZ_RUNTIME_INACTIVE_MESSAGE : BIZ_OPERATION_UNAVAILABLE_MESSAGE,
-    workPackage: 'WP-P2.1',
+    workPackage: 'WP-P2.3',
     path: req.path,
     correlationId: getCorrelationId(req),
   });

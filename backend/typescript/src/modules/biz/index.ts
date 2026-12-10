@@ -16,3 +16,17 @@ export {
   BIZ_RUNTIME_INACTIVE_MESSAGE,
 } from './fail-closed';
 export { bizRouter } from './router';
+export {
+  BIZ_ROLE_OWNER,
+  BIZ_ROLE_ADMIN,
+  BIZ_ROLE_MEMBER,
+  BIZ_COMPANY_ROLE_CODES,
+} from './roles';
+export {
+  createCompanyCommand,
+  updateCompanySettingsCommand,
+  inviteCompanyMemberCommand,
+  redeemCompanyInviteCommand,
+  revokeAccessCommand,
+  hashInviteCode,
+} from './company-commands';

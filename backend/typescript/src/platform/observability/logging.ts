@@ -15,7 +15,7 @@ export function requestLogMiddleware(req: Request, res: Response, next: NextFunc
         event: 'request_received',
         correlationId: getCorrelationId(req),
         maestroRunId,
-        route: req.path,
+        route: req.route?.path ?? req.path,
         method: req.method,
       })
     );
@@ -29,6 +29,7 @@ export function requestLogMiddleware(req: Request, res: Response, next: NextFunc
       requestId: req.correlationId,
       correlationId: getCorrelationId(req),
       maestroRunId: maestroRunId || undefined,
+      // Prefer Express route template (no raw invite codes); redactForLog also masks paths.
       route: req.route?.path ?? req.path,
       method: req.method,
       status: res.statusCode,

@@ -1,14 +1,14 @@
 /**
- * WP-P2.1 — Business V1 runtime module metadata (isolation foundation only).
+ * WP-P2.3 — Business V1 runtime module metadata (Company Workspace + membership).
  *
  * Namespace: /v1/biz (and /api/v1/biz via app compatibility mount).
- * Schema (future): biz — not created in WP-P2.1.
- * Events (future): biz.v1.* — not activated in WP-P2.1.
+ * Schema: biz (V106/V107 foundation).
+ * Events: biz.v1.company.* via platform outbox (workers not activated).
  *
  * Does not restore retired modules/business.
  */
 export const BIZ_MODULE_ID = 'biz' as const;
-export const BIZ_WORK_PACKAGE = 'WP-P2.1' as const;
+export const BIZ_WORK_PACKAGE = 'WP-P2.3' as const;
 export const BIZ_HTTP_NAMESPACE = '/v1/biz' as const;
 export const BIZ_EVENT_NAMESPACE = 'biz.v1' as const;
 export const BIZ_SCHEMA_NAMESPACE = 'biz' as const;

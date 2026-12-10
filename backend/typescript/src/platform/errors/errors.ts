@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
 import { getCorrelationId } from '../observability/correlation';
+import { redactRequestPath } from '../observability/sensitive-redaction';
 import type { ProjectionHint } from '../projections/hints';
 
 export enum ErrorCode {
@@ -117,7 +118,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
           level: 'warn',
           msg: 'app_error',
           correlationId,
-          route: req.path,
+          route: redactRequestPath(req.path),
           method: req.method,
           status: err.httpStatus,
           errorCode: err.code,
@@ -133,7 +134,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
     JSON.stringify({
       level: 'error',
       correlationId,
-      route: req.path,
+      route: redactRequestPath(req.path),
       method: req.method,
       errorCode: ErrorCode.INFRASTRUCTURE_UNAVAILABLE,
       err: String(err),
