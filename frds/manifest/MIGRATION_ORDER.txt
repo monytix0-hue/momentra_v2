@@ -102,4 +102,6 @@ V101__operating_moment_capabilities.sql
 V102__business_authz_isolation.sql
 V104__business_v4_foundations.sql
 V105__business_v4_ledger_integrity.sql
+V106__biz_schema_foundation.sql
+V107__biz_tenant_foundation_tables.sql
 V103__drop_business_v4_teardown.sql

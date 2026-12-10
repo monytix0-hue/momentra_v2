@@ -17,6 +17,7 @@ import { createHash } from 'crypto';
 import { Pool, PoolClient } from 'pg';
 import dotenv from 'dotenv';
 import {
+  assertConnectedTestDatabaseIdentity,
   isTestDatabaseModeRequested,
   resolveTestDatabaseUrl,
 } from '../src/platform/database/test-database-safety';
@@ -224,9 +225,9 @@ async function main(): Promise<void> {
 
   if (!dbUrl) throw new Error('DATABASE_URL_DIRECT or DATABASE_URL required');
 
-  // Refuse accidental V103 opt-in during WP-P2.1A verification.
+  // Refuse accidental V103 opt-in (WP-P2.1A / WP-P2.2 — V103 remains forbidden on this path).
   if (process.env.ALLOW_DESTRUCTIVE_V103 === '1') {
-    throw new Error('Refusing migrations while ALLOW_DESTRUCTIVE_V103=1 (forbidden in WP-P2.1A)');
+    throw new Error('Refusing migrations while ALLOW_DESTRUCTIVE_V103=1 (V103 forbidden)');
   }
 
   console.log('Connecting for migrations...');
@@ -252,6 +253,9 @@ async function main(): Promise<void> {
   const client = await pool.connect();
 
   try {
+    if (isTestDatabaseModeRequested()) {
+      await assertConnectedTestDatabaseIdentity(client);
+    }
     await ensureLedger(client);
 
     const locked = await client.query<{ locked: boolean }>(

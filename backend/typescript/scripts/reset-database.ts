@@ -8,6 +8,7 @@ import { Pool } from 'pg';
 import dotenv from 'dotenv';
 import path from 'path';
 import {
+  assertConnectedTestDatabaseIdentity,
   isTestDatabaseModeRequested,
   resolveTestDatabaseUrl,
 } from '../src/platform/database/test-database-safety';
@@ -26,6 +27,7 @@ const SCHEMAS = [
   'governance',
   'finance',
   'work',
+  'biz', // WP-P2.2 additive Business V1 schema (disposable reset only)
   'business',
   'collaboration',
   'personal',
@@ -52,6 +54,9 @@ async function main(): Promise<void> {
   const client = await pool.connect();
 
   try {
+    if (isTestDatabaseModeRequested()) {
+      await assertConnectedTestDatabaseIdentity(client);
+    }
     console.log('Resetting Momentra schemas...');
     await client.query('BEGIN');
 

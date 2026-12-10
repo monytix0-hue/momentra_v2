@@ -26,15 +26,20 @@ Disposable PostgreSQL for Personal/Group database regression without using remot
 - Host: `127.0.0.1`
 - Port: `55432`
 - DB: `momentra_wp_p21_test`
-- Env: `MOMENTRA_REQUIRE_TEST_DB=1` + `MOMENTRA_TEST_DATABASE_URL=...`
+- Env: `MOMENTRA_REQUIRE_TEST_DB=1` + `MOMENTRA_TEST_DATABASE_URL=...` + `MOMENTRA_TEST_DB_INSTANCE_ID=momentra-local-disposable-wp-p21`
 
 ## Commands
 
 ```bash
+# Preferred: compose-aware helper (provisions marker)
+bash backend/typescript/scripts/wp-p21a-local-db.sh init
+
+# Or manually:
 docker compose -f docker-compose.test-db.yml up -d
-# wait healthy, then:
+bash backend/typescript/scripts/wp-p21a-local-db.sh ensure-marker
 export MOMENTRA_REQUIRE_TEST_DB=1
 export MOMENTRA_TEST_DATABASE_URL='postgresql://momentra_test:momentra_test_only@127.0.0.1:55432/momentra_wp_p21_test'
+export MOMENTRA_TEST_DB_INSTANCE_ID='momentra-local-disposable-wp-p21'
 cd backend/typescript
 npx tsx scripts/reset-database.ts --confirm
 npx tsx scripts/migrate.ts --install-only
@@ -42,6 +47,7 @@ npx tsx scripts/migrate.ts --install-only
 
 ## Safety
 
-- Guard rejects Supabase / cloud hosts and non-approved DB names.
+- Guard rejects Supabase / cloud hosts and non-approved DB names/users.
 - Ordinary `DATABASE_URL` is not used when `MOMENTRA_REQUIRE_TEST_DB=1`.
-- `ALLOW_DESTRUCTIVE_V103` must remain unset (migrator refuses if set during WP-P2.1A migrate path).
+- Destructive ops require provisioning marker `instance_id` (compose/init only).
+- `ALLOW_DESTRUCTIVE_V103` must remain unset (migrator refuses if set).

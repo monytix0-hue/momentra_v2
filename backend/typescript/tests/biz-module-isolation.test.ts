@@ -153,14 +153,22 @@ describe('WP-P2.1 Business module isolation', () => {
     }
   });
 
-  it('does not add active biz migrations under frds discovery', () => {
+  it('only allows authorized WP-P2.2 additive biz migrations under frds discovery', () => {
     let names: string[] = [];
     try {
       names = readdirSync(frdsBusinessDir);
     } catch {
       names = [];
     }
-    assert.ok(!names.some((n) => n.toLowerCase().includes('biz_v1') && n.endsWith('.sql')));
+    const authorizedBiz = new Set([
+      'V106__biz_schema_foundation.sql',
+      'V107__biz_tenant_foundation_tables.sql',
+    ]);
+    const bizNamed = names.filter((n) => n.toLowerCase().includes('biz') && n.endsWith('.sql'));
+    for (const name of bizNamed) {
+      assert.ok(authorizedBiz.has(name), `unexpected biz migration: ${name}`);
+    }
+    assert.ok(!names.some((n) => n.startsWith('V103') && !n.includes('drop_business')));
   });
 
   it('foundation router only exposes /foundation before fail-closed catch-all', () => {
