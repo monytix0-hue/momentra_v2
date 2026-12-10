@@ -108,13 +108,13 @@ describe('WP-P2.10 foundation integration gate', () => {
     await closePool();
   });
 
-  it('INT inventory: 31 commands, 28+2+1 events, 11 roles, 48 perms, workers off', async () => {
+  it('INT inventory: 33 commands, 30+2+1 events, 11 roles, 48 perms, workers off', async () => {
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
     assert.equal(foundation.body.workPackage, 'AMD-D12-001');
     assert.equal(foundation.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(foundation.body.operationalCommandsRegistered, 31);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 31);
+    assert.equal(foundation.body.operationalCommandsRegistered, 33);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 33);
     assert.deepEqual(foundation.body.operationalCommands, [...P28_IMPLEMENTED_COMMANDS]);
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.inventoryEndpointsRegistered, 0);
@@ -124,7 +124,7 @@ describe('WP-P2.10 foundation integration gate', () => {
     assert.equal(foundation.body.emergencyExportDatasets, 0);
 
     const inv = bizFoundationEventInventory();
-    assert.equal(inv.freezeRegisteredBridge, 28);
+    assert.equal(inv.freezeRegisteredBridge, 30);
     assert.equal(inv.extensionEvidence, 2);
     assert.equal(inv.securityAudit, 1);
     assert.equal(CANONICAL_ROLE_TEMPLATE_IDS.length, 11);
@@ -594,12 +594,12 @@ describe('WP-P2.10 foundation integration gate', () => {
     );
   });
 
-  it('database catalog: 23 biz tables; V103=0; PUBLIC revoke; V106–V116 present', async () => {
+  it('database catalog: 25 biz tables; V103=0; PUBLIC revoke; V106–V117 present', async () => {
     const tables = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    assert.equal(tables.rows[0]!.n, '23');
+    assert.equal(tables.rows[0]!.n, '25');
 
     const v103 = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM momentra_migration_ledger
@@ -609,7 +609,7 @@ describe('WP-P2.10 foundation integration gate', () => {
 
     const migs = await pool.query<{ migration_file: string }>(
       `SELECT migration_file FROM momentra_migration_ledger
-       WHERE migration_file ~ 'V10[6-9]|V11[0-6]'
+       WHERE migration_file ~ 'V10[6-9]|V11[0-7]'
        ORDER BY migration_file`
     );
     const names = migs.rows.map((r) => r.migration_file);
@@ -625,6 +625,7 @@ describe('WP-P2.10 foundation integration gate', () => {
       'V114__biz_financial_accounts_foundation.sql',
       'V115__biz_obligation_foundation.sql',
       'V116__biz_opening_accounting_amd_fin_001.sql',
+      'V117__biz_settlement_foundation.sql',
     ]) {
       assert.ok(names.some((n) => n.includes(need.replace('.sql', '')) || n === need), need);
     }

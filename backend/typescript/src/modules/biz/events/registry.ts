@@ -264,6 +264,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     freezeStatus: 'REGISTERED',
     producers: ['RecordOpeningPayable'],
   },
+  {
+    eventName: 'MoneyCollected',
+    canonicalEventType: 'biz.v1.finance.MoneyCollected',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['CollectMoney'],
+  },
+  {
+    eventName: 'MoneyPaid',
+    canonicalEventType: 'biz.v1.finance.MoneyPaid',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['PaySomeone'],
+  },
 ] as const;
 
 const BY_NAME = new Map(BIZ_FOUNDATION_EVENT_DEFINITIONS.map((d) => [d.eventName, d]));

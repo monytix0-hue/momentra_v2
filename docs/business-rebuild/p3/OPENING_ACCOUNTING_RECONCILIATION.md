@@ -8,4 +8,4 @@
 | Migration | V116 |
 | Pre-existing incomplete obligations | Remain ACCOUNTING_INCOMPLETE; no backfill |
 | Cash/bank opening | Still deferred (P3.2 residual) |
-| Settlement | Fail-closed until P3.4 |
+| Settlement | JOURNAL_BACKED opening AR/AP now eligible for CollectMoney/PaySomeone (WP-P3.4 uncommitted runtime) |

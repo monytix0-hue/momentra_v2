@@ -64,6 +64,7 @@ import {
   recordOpeningPayableCommand,
   recordOpeningReceivableCommand,
 } from './obligation-commands';
+import { collectMoneyCommand, paySomeoneCommand } from './settlement-commands';
 import {
   acceptInviteSchema,
   activateMomentSchema,
@@ -85,6 +86,7 @@ import {
   createUnitConversionSchema,
   inviteMemberSchema,
   recordOpeningObligationSchema,
+  settleObligationSchema,
   revokeAccessSchema,
   submitApprovalRequestSchema,
   transitionMomentLifecycleSchema,
@@ -113,6 +115,9 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
     commandType === 'RecordOpeningPayable'
   ) {
     return 'OBLIGATION';
+  }
+  if (commandType === 'CollectMoney' || commandType === 'PaySomeone') {
+    return 'SETTLEMENT';
   }
   if (
     commandType === 'RedeemCompanyInvite' ||
@@ -448,6 +453,44 @@ async function dispatchImplemented(
       );
       const r = await recordOpeningPayableCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.obligationId };
+    }
+    case 'CollectMoney': {
+      const body = parseStrict(
+        settleObligationSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'obligationId',
+          'amount',
+          'currencyCode',
+          'paymentAccountCode',
+          'businessEffectiveOn',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await collectMoneyCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.settlementId };
+    }
+    case 'PaySomeone': {
+      const body = parseStrict(
+        settleObligationSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'obligationId',
+          'amount',
+          'currencyCode',
+          'paymentAccountCode',
+          'businessEffectiveOn',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await paySomeoneCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.settlementId };
     }
     default: {
       const _exhaustive: never = commandType;

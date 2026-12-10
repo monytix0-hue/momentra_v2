@@ -500,3 +500,21 @@ export const recordOpeningObligationSchema = z
   .strict();
 
 export type RecordOpeningObligationInput = z.infer<typeof recordOpeningObligationSchema>;
+
+/** WP-P3.4 — CollectMoney / PaySomeone against a JOURNAL_BACKED obligation. */
+export const settleObligationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    obligationId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    paymentAccountCode: z.enum(['CASH', 'BANK']).optional().default('CASH'),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    memo: z.string().trim().max(500).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type SettleObligationInput = z.infer<typeof settleObligationSchema>;

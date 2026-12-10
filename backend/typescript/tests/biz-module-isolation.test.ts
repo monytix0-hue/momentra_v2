@@ -172,6 +172,7 @@ describe('WP-P2.1 Business module isolation', () => {
       'V114__biz_financial_accounts_foundation.sql',
       'V115__biz_obligation_foundation.sql',
       'V116__biz_opening_accounting_amd_fin_001.sql',
+      'V117__biz_settlement_foundation.sql',
     ]);
     const bizNamed = names.filter((n) => n.toLowerCase().includes('biz') && n.endsWith('.sql'));
     for (const name of bizNamed) {
@@ -224,7 +225,7 @@ describe('WP-P2.1 /v1/biz HTTP surface (isolated router)', () => {
     assert.equal(foundation.status, 200);
     assert.equal(foundation.body.workPackage, 'AMD-D12-001');
     assert.equal(foundation.body.runtimeEnabled, false);
-    assert.equal(foundation.body.operationalCommandsRegistered, 31);
+    assert.equal(foundation.body.operationalCommandsRegistered, 33);
     assert.equal(foundation.body.status, 'INACTIVE_FAIL_CLOSED');
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.emergencyAccessEnabled, false);

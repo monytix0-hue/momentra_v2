@@ -11,6 +11,7 @@ import {
 } from './approval-commands';
 import { P26_MASTER_COMMANDS } from './master-commands';
 import { P33_OBLIGATION_COMMANDS } from './obligation-commands';
+import { P34_SETTLEMENT_COMMANDS } from './settlement-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /** Architecture-wide persistent command count (freeze). UI-only excluded from 130. */
@@ -56,6 +57,7 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P27_IMPLEMENTED_COMMANDS,
   ...P28_APPROVAL_LIFECYCLE_COMMANDS,
   ...P33_OBLIGATION_COMMANDS,
+  ...P34_SETTLEMENT_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -113,6 +115,8 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   WithdrawApprovalRequest: 'ONLINE_REQUIRED',
   RecordOpeningReceivable: 'ONLINE_REQUIRED',
   RecordOpeningPayable: 'ONLINE_REQUIRED',
+  CollectMoney: 'ONLINE_REQUIRED',
+  PaySomeone: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

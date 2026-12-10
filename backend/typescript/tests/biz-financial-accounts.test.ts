@@ -151,13 +151,11 @@ describe('WP-P3.2 financial accounts foundation', () => {
     assert.ok(ok.journalEntryId);
   });
 
-  it('executable command count remains 29; no posting activation', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 31);
+  it('executable command count is 33; sales/purchase engines remain inactive', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 33);
     const banned = [
       'PostOpeningBalance',
       'RecordOpeningBalance',
-      'CollectMoney',
-      'PaySomeone',
       'RecordExpense',
       'RecordSale',
       'RecordPurchase',
@@ -175,6 +173,14 @@ describe('WP-P3.2 financial accounts foundation', () => {
     );
     assert.equal(
       (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('RecordOpeningPayable'),
+      true
+    );
+    assert.equal(
+      (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('CollectMoney'),
+      true
+    );
+    assert.equal(
+      (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('PaySomeone'),
       true
     );
   });
