@@ -142,7 +142,7 @@ bizRouter.get('/foundation', (req, res) => {
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'APPROVAL_READY'
+      ? 'FOUNDATION_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });

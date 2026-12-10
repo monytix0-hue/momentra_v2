@@ -101,11 +101,11 @@ describe('WP-P2.5 Moment lifecycle and setup', () => {
   });
 
   it('foundation advertises lifecycle commands and five Moment types', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.9');
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.10');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.9');
-    assert.equal(res.body.status, 'APPROVAL_READY');
+    assert.equal(res.body.workPackage, 'WP-P2.10');
+    assert.equal(res.body.status, 'FOUNDATION_READY');
     assert.equal(res.body.financialEndpointsRegistered, 0);
     assert.equal(res.body.inventoryEndpointsRegistered, 0);
     assert.equal(res.body.workersRegistered, 0);

@@ -132,13 +132,13 @@ describe('WP-P2.8 shared approval foundation', () => {
     await pool.end();
   });
 
-  it('foundation advertises APPROVAL_READY with 29 executable commands', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.9');
+  it('foundation advertises FOUNDATION_READY with 29 executable commands', async () => {
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.10');
     assert.equal(P28_IMPLEMENTED_COMMANDS.length, 29);
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.9');
-    assert.equal(res.body.status, 'APPROVAL_READY');
+    assert.equal(res.body.workPackage, 'WP-P2.10');
+    assert.equal(res.body.status, 'FOUNDATION_READY');
     assert.equal(res.body.operationalCommandsRegistered, 29);
     assert.deepEqual(res.body.commandRegistration.approvalLifecycleCommands, [
       'ConfigureApprovalPolicy',

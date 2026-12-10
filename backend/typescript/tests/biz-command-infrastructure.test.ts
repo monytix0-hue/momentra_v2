@@ -117,11 +117,11 @@ describe('WP-P2.7 shared command infrastructure', () => {
   });
 
   it('foundation advertises WP-P2.9 registration inventory', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.9');
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.10');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.9');
-    assert.equal(res.body.status, 'APPROVAL_READY');
+    assert.equal(res.body.workPackage, 'WP-P2.10');
+    assert.equal(res.body.status, 'FOUNDATION_READY');
     assert.equal(res.body.operationalCommandsRegistered, 29);
     assert.equal(res.body.commandRegistration.implementedCommandCount, 29);
     assert.equal(res.body.commandRegistration.architecturePersistentCommandCount, 130);
