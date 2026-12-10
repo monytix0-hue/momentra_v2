@@ -153,7 +153,7 @@ describe('WP-P2.1 Business module isolation', () => {
     }
   });
 
-  it('only allows authorized additive biz migrations under frds discovery (V106–V116)', () => {
+  it('only allows authorized additive biz migrations under frds discovery (V106–V118)', () => {
     let names: string[] = [];
     try {
       names = readdirSync(frdsBusinessDir);
@@ -173,6 +173,7 @@ describe('WP-P2.1 Business module isolation', () => {
       'V115__biz_obligation_foundation.sql',
       'V116__biz_opening_accounting_amd_fin_001.sql',
       'V117__biz_settlement_foundation.sql',
+      'V118__biz_amd_fin_002_accounts_opening_cash_bank.sql',
     ]);
     const bizNamed = names.filter((n) => n.toLowerCase().includes('biz') && n.endsWith('.sql'));
     for (const name of bizNamed) {
@@ -225,7 +226,7 @@ describe('WP-P2.1 /v1/biz HTTP surface (isolated router)', () => {
     assert.equal(foundation.status, 200);
     assert.equal(foundation.body.workPackage, 'AMD-D12-001');
     assert.equal(foundation.body.runtimeEnabled, false);
-    assert.equal(foundation.body.operationalCommandsRegistered, 33);
+    assert.equal(foundation.body.operationalCommandsRegistered, 35);
     assert.equal(foundation.body.status, 'INACTIVE_FAIL_CLOSED');
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.emergencyAccessEnabled, false);

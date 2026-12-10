@@ -116,8 +116,8 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     await pool.end();
   });
 
-  it('registry: exact 33-command set equality + aliases', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 33);
+  it('registry: exact 35-command set equality + aliases', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 35);
     const expected = new Set([
       'CreateCompany',
       'UpdateCompanySettings',
@@ -148,6 +148,8 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
       'ApproveRequest',
       'RejectRequest',
       'WithdrawApprovalRequest',
+      'RecordOpeningCash',
+      'RecordOpeningBank',
       'RecordOpeningReceivable',
       'RecordOpeningPayable',
       'CollectMoney',

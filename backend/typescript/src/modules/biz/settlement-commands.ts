@@ -10,7 +10,13 @@ import { assertAuthorized } from './authz/authorize';
 import { loadMomentGrantPermissions } from './authz/moment-access';
 import { normalizeRoleTemplateId } from './authz/role-templates';
 import { assertIsoCurrencyCode, parseMoneyDecimal } from './decimal';
-import { assertJournalAccountEligible, enableCompanyAccounts } from './financial-accounts';
+import {
+  assertCompanyAccountOwned,
+  assertJournalAccountEligible,
+  enableCompanyAccounts,
+  lockCompanyAccountForUpdate,
+} from './financial-accounts';
+import { assertFundingForPaymentRecording } from './funding-integrity';
 import { persistBalancedJournalEntry } from './journal-foundation';
 import { recordBizCommandSideEffects } from './events';
 import { assertActiveCompanyMember, loadCompany } from './membership-authz';
@@ -160,8 +166,53 @@ async function settle(
     accountCodes: [cashAccount, expectedKind === 'RECEIVABLE' ? 'AR' : 'AP'],
     actorUserId: ctx.userId,
   });
-  await assertJournalAccountEligible(client, companyId, cashAccount);
+
+  let resolvedCompanyAccountId: string | null = null;
+  if (cashAccount === 'BANK') {
+    if (!body.companyAccountId) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'companyAccountId is required for BANK settlement (do not resolve from BANK code alone).',
+        400,
+        { reasonCode: 'COMPANY_ACCOUNT_ID_REQUIRED' }
+      );
+    }
+    const acct = await assertCompanyAccountOwned(client, {
+      companyId,
+      companyAccountId: body.companyAccountId,
+      expectedAccountCode: 'BANK',
+      requireEnabled: true,
+    });
+    await lockCompanyAccountForUpdate(client, acct.companyAccountId);
+    resolvedCompanyAccountId = acct.companyAccountId;
+    await assertJournalAccountEligible(client, companyId, 'BANK', {
+      companyAccountId: acct.companyAccountId,
+    });
+  } else {
+    const cash = await client.query<{ company_account_id: string }>(
+      `SELECT company_account_id FROM biz.company_account
+       WHERE company_id = $1 AND account_code = 'CASH' AND account_instance_key = 'DEFAULT'
+       FOR UPDATE`,
+      [companyId]
+    );
+    if (!cash.rows[0]) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'CASH account is not enabled.', 400, {
+        reasonCode: 'COMPANY_ACCOUNT_NOT_ENABLED',
+      });
+    }
+    resolvedCompanyAccountId = cash.rows[0].company_account_id;
+    await assertJournalAccountEligible(client, companyId, 'CASH');
+  }
   await assertJournalAccountEligible(client, companyId, expectedKind === 'RECEIVABLE' ? 'AR' : 'AP');
+
+  if (kind === 'PAYMENT' && resolvedCompanyAccountId) {
+    await assertFundingForPaymentRecording(client, {
+      companyId,
+      companyAccountId: resolvedCompanyAccountId,
+      accountCode: cashAccount as 'CASH' | 'BANK',
+      paymentAmount: amount,
+    });
+  }
 
   const settlementId = randomUUID();
   const sourceCommandId = `${commandId}:${settlementId}`;

@@ -123,11 +123,55 @@ async function setupJournalBackedOpening(owner: string) {
       payload: { amount: '60000.00', currencyCode: 'INR', partyId: supplierId },
     });
   assert.equal(ap.status, 200, JSON.stringify(ap.body));
+
+  // Opening cash funds PaySomeone recording (DEC-FIN-FUND-01 — unknown ≠ zero).
+  const cashOpen = await request(app)
+    .post('/v1/biz/commands')
+    .set(auth(owner))
+    .set(idem())
+    .send({
+      commandType: 'RecordOpeningCash',
+      schemaVersion: 'biz.v1',
+      companyId,
+      momentId,
+      payload: { balanceStatus: 'AMOUNT', amount: '100000.00', currencyCode: 'INR' },
+    });
+  assert.equal(cashOpen.status, 200, JSON.stringify(cashOpen.body));
+
+  const bankRow = await pool.query<{ company_account_id: string }>(
+    `SELECT company_account_id FROM biz.company_account
+     WHERE company_id = $1 AND account_code = 'BANK' AND account_instance_key = 'DEFAULT'`,
+    [companyId]
+  );
+  // Ensure default BANK exists for multi-bank settlement resolution.
+  let bankAccountId = bankRow.rows[0]?.company_account_id as string | undefined;
+  if (!bankAccountId) {
+    const { enableCompanyAccounts } = await import('../src/modules/biz/financial-accounts.ts');
+    const { withTransaction } = await import('../src/platform/database/pool.ts');
+    const actor = (
+      await pool.query<{ user_id: string }>(
+        `SELECT user_id FROM biz.company_membership WHERE company_id=$1 LIMIT 1`,
+        [companyId]
+      )
+    ).rows[0]!.user_id;
+    await withTransaction((c) =>
+      enableCompanyAccounts(c, { companyId, accountCodes: ['BANK'], actorUserId: actor })
+    );
+    bankAccountId = (
+      await pool.query<{ company_account_id: string }>(
+        `SELECT company_account_id FROM biz.company_account
+         WHERE company_id = $1 AND account_code = 'BANK' AND account_instance_key = 'DEFAULT'`,
+        [companyId]
+      )
+    ).rows[0]!.company_account_id;
+  }
+
   return {
     companyId,
     momentId,
     arId: ar.body.data.obligationId as string,
     apId: ap.body.data.obligationId as string,
+    bankAccountId,
   };
 }
 
@@ -141,20 +185,20 @@ describe('WP-P3.4 settlement foundation', () => {
     await closePool();
   });
 
-  it('V117 settlement catalog; executable commands 33', async () => {
+  it('V118 opening cash/bank; executable commands 35', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_type='BASE TABLE'`
     );
     assert.ok(tables.rows[0].n >= 25);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 33);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 35);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CollectMoney'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('PaySomeone'));
   });
 
   it('partial collection/payment; outstanding; no revenue/expense; over-settlement blocked', async () => {
     const owner = `settle-${randomUUID()}`;
-    const { companyId, momentId, arId, apId } = await setupJournalBackedOpening(owner);
+    const { companyId, momentId, arId, apId, bankAccountId } = await setupJournalBackedOpening(owner);
 
     const collect = await request(app)
       .post('/v1/biz/commands')
@@ -170,6 +214,7 @@ describe('WP-P3.4 settlement foundation', () => {
           amount: '30000.00',
           currencyCode: 'INR',
           paymentAccountCode: 'BANK',
+          companyAccountId: bankAccountId,
         },
       });
     assert.equal(collect.status, 200, JSON.stringify(collect.body));

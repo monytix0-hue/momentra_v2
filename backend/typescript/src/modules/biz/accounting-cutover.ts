@@ -41,11 +41,18 @@ export async function companyHasOpeningJournalEvidence(
   const r = await client.query(
     `SELECT 1 FROM biz.journal_entry
      WHERE company_id = $1
-       AND source_document_type IN ('OPENING_RECEIVABLE', 'OPENING_PAYABLE')
+       AND source_document_type IN (
+         'OPENING_RECEIVABLE', 'OPENING_PAYABLE', 'OPENING_CASH', 'OPENING_BANK'
+       )
      LIMIT 1`,
     [companyId]
   );
-  return Boolean(r.rows[0]);
+  if (r.rows[0]) return true;
+  const ev = await client.query(
+    `SELECT 1 FROM biz.opening_account_evidence WHERE company_id = $1 LIMIT 1`,
+    [companyId]
+  );
+  return Boolean(ev.rows[0]);
 }
 
 export async function assertCutoverChangeAllowed(

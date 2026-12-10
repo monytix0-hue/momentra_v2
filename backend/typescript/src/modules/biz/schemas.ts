@@ -501,6 +501,29 @@ export const recordOpeningObligationSchema = z
 
 export type RecordOpeningObligationInput = z.infer<typeof recordOpeningObligationSchema>;
 
+/** AMD-FIN-002 — Opening cash/bank with UNKNOWN | VERIFIED_ZERO | AMOUNT. */
+export const recordOpeningCashBankSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    balanceStatus: z.enum(['UNKNOWN', 'VERIFIED_ZERO', 'AMOUNT']),
+    amount: z
+      .union([z.string().regex(/^-?\d+(\.\d{1,4})?$/), z.number()])
+      .optional()
+      .nullable(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    /** Required for BANK (multi-bank). Optional for CASH (defaults to DEFAULT instance). */
+    companyAccountId: z.string().uuid().optional().nullable(),
+    /** Required when balanceStatus = VERIFIED_ZERO. */
+    verifiedZeroEvidence: z.string().trim().min(1).max(2000).optional().nullable(),
+    memo: z.string().trim().max(500).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordOpeningCashBankInput = z.infer<typeof recordOpeningCashBankSchema>;
+
 /** WP-P3.4 — CollectMoney / PaySomeone against a JOURNAL_BACKED obligation. */
 export const settleObligationSchema = z
   .object({
@@ -510,6 +533,8 @@ export const settleObligationSchema = z
     amount: requiredMoneyDecimal,
     currencyCode: z.string().trim().length(3),
     paymentAccountCode: z.enum(['CASH', 'BANK']).optional().default('CASH'),
+    /** Required when paymentAccountCode = BANK (multi-bank). */
+    companyAccountId: z.string().uuid().optional().nullable(),
     businessEffectiveOn: z.string().date().optional().nullable(),
     memo: z.string().trim().max(500).optional().nullable(),
     ownerUserId: z.string().uuid().optional(),

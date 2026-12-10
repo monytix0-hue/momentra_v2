@@ -10,13 +10,18 @@ import {
   P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS,
 } from './approval-commands';
 import { P26_MASTER_COMMANDS } from './master-commands';
+import { P32_OPENING_CASH_BANK_COMMANDS } from './opening-cash-bank-commands';
 import { P33_OBLIGATION_COMMANDS } from './obligation-commands';
 import { P34_SETTLEMENT_COMMANDS } from './settlement-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
-/** Architecture-wide persistent command count (freeze). UI-only excluded from 130. */
-export const ARCHITECTURE_PERSISTENT_COMMAND_COUNT = 130;
-export const ARCHITECTURE_COMMAND_CATALOG_COUNT = 131; // includes RejectRetailOrderCreation ui_only
+/**
+ * Architecture-wide persistent command count.
+ * Freeze 130 + AMD-FIN-002 additions (RecordOpeningCash, RecordOpeningBank, RecordSupplierAdvance) = 133.
+ * UI-only excluded.
+ */
+export const ARCHITECTURE_PERSISTENT_COMMAND_COUNT = 133;
+export const ARCHITECTURE_COMMAND_CATALOG_COUNT = 134; // includes RejectRetailOrderCreation ui_only
 
 export const BIZ_COMMAND_SCHEMA_VERSION = 'biz.v1' as const;
 
@@ -49,13 +54,14 @@ export const P27_IMPLEMENTED_COMMANDS = [
 export type P27ImplementedCommand = (typeof P27_IMPLEMENTED_COMMANDS)[number];
 
 /**
- * Executable command set through WP-P3.3.
- * Name retains P28_ prefix for call-site stability; includes P2.8 approval lifecycle
- * plus P3.3 opening receivable/payable.
+ * Executable command set through F-P32-OPEN.
+ * Name retains P28_ prefix for call-site stability; includes P2.8 approval lifecycle,
+ * P3.2/AMD-FIN-002 opening cash/bank, P3.3 opening receivable/payable, P3.4 settlement foundation.
  */
 export const P28_IMPLEMENTED_COMMANDS = [
   ...P27_IMPLEMENTED_COMMANDS,
   ...P28_APPROVAL_LIFECYCLE_COMMANDS,
+  ...P32_OPENING_CASH_BANK_COMMANDS,
   ...P33_OBLIGATION_COMMANDS,
   ...P34_SETTLEMENT_COMMANDS,
 ] as const;
@@ -113,6 +119,8 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   ApproveRequest: 'ONLINE_REQUIRED',
   RejectRequest: 'ONLINE_REQUIRED',
   WithdrawApprovalRequest: 'ONLINE_REQUIRED',
+  RecordOpeningCash: 'ONLINE_REQUIRED',
+  RecordOpeningBank: 'ONLINE_REQUIRED',
   RecordOpeningReceivable: 'ONLINE_REQUIRED',
   RecordOpeningPayable: 'ONLINE_REQUIRED',
   CollectMoney: 'ONLINE_REQUIRED',

@@ -122,7 +122,7 @@ describe('AMD-FIN-001 opening accounting', () => {
     await closePool();
   });
 
-  it('V116 cutover column present; opening risk classifier UNAVAILABLE pending class matrix', async () => {
+  it('V116 cutover column present; opening risk requires eligible facts (amd-fin-002.risk.v1)', async () => {
     const col = await pool.query(
       `SELECT 1 FROM information_schema.columns
        WHERE table_schema='biz' AND table_name='company' AND column_name='accounting_cutover_on'`
@@ -134,13 +134,22 @@ describe('AMD-FIN-001 opening accounting', () => {
     });
     assert.equal(risk.status, 'UNAVAILABLE');
     if (risk.status === 'UNAVAILABLE') {
-      assert.equal(risk.reasonCode, 'NO_APPROVED_CLASSIFIER');
+      assert.equal(risk.reasonCode, 'OPENING_AR_EVIDENCE_INCOMPLETE');
     }
     const settleRisk = classifyCommandRisk({
       commandId: 'CollectMoney',
       companyId: randomUUID(),
     });
     assert.equal(settleRisk.status, 'UNAVAILABLE');
+    const classified = classifyCommandRisk({
+      commandId: 'RecordOpeningReceivable',
+      companyId: randomUUID(),
+      facts: { eligibleJournalBackedOpening: true },
+    });
+    assert.equal(classified.status, 'CLASSIFIED');
+    if (classified.status === 'CLASSIFIED') {
+      assert.equal(classified.evidence.result, 'MEDIUM');
+    }
   });
 
   it('JT_OPENING_AR/AP: balanced equity offset; no revenue/expense/cash; JOURNAL_BACKED', async () => {

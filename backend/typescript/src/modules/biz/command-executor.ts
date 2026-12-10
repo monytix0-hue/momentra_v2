@@ -61,6 +61,10 @@ import {
   updateMomentSetupCommand,
 } from './moment-commands';
 import {
+  recordOpeningBankCommand,
+  recordOpeningCashCommand,
+} from './opening-cash-bank-commands';
+import {
   recordOpeningPayableCommand,
   recordOpeningReceivableCommand,
 } from './obligation-commands';
@@ -85,6 +89,7 @@ import {
   createSupplierSchema,
   createUnitConversionSchema,
   inviteMemberSchema,
+  recordOpeningCashBankSchema,
   recordOpeningObligationSchema,
   settleObligationSchema,
   revokeAccessSchema,
@@ -110,6 +115,9 @@ function operationCodeFor(commandType: P28ImplementedCommand): string {
 function resourceTypeFor(commandType: P28ImplementedCommand): string {
   if (commandType === 'CreateCompany' || commandType === 'UpdateCompanySettings') return 'COMPANY';
   if (commandType === 'InviteCompanyMember') return 'COMPANY_INVITE';
+  if (commandType === 'RecordOpeningCash' || commandType === 'RecordOpeningBank') {
+    return 'OPENING_ACCOUNT_EVIDENCE';
+  }
   if (
     commandType === 'RecordOpeningReceivable' ||
     commandType === 'RecordOpeningPayable'
@@ -416,6 +424,44 @@ async function dispatchImplemented(
       const r = await withdrawApprovalRequestCommand(client, ctx, body);
       return { result: r, resourceId: String(r.approvalRequestId) };
     }
+    case 'RecordOpeningCash': {
+      const body = parseStrict(
+        recordOpeningCashBankSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'balanceStatus',
+          'amount',
+          'currencyCode',
+          'companyAccountId',
+          'verifiedZeroEvidence',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordOpeningCashCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.evidenceId };
+    }
+    case 'RecordOpeningBank': {
+      const body = parseStrict(
+        recordOpeningCashBankSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'balanceStatus',
+          'amount',
+          'currencyCode',
+          'companyAccountId',
+          'verifiedZeroEvidence',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordOpeningBankCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.evidenceId };
+    }
     case 'RecordOpeningReceivable': {
       const body = parseStrict(
         recordOpeningObligationSchema,
@@ -464,6 +510,7 @@ async function dispatchImplemented(
           'amount',
           'currencyCode',
           'paymentAccountCode',
+          'companyAccountId',
           'businessEffectiveOn',
           'memo',
           'ownerUserId',
@@ -483,6 +530,7 @@ async function dispatchImplemented(
           'amount',
           'currencyCode',
           'paymentAccountCode',
+          'companyAccountId',
           'businessEffectiveOn',
           'memo',
           'ownerUserId',

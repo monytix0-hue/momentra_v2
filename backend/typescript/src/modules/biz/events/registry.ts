@@ -251,6 +251,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     producers: ['executeApprovedCommand'],
   },
   {
+    eventName: 'OpeningCashRecorded',
+    canonicalEventType: 'biz.v1.finance.OpeningCashRecorded',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['RecordOpeningCash'],
+  },
+  {
+    eventName: 'OpeningBankRecorded',
+    canonicalEventType: 'biz.v1.finance.OpeningBankRecorded',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['RecordOpeningBank'],
+  },
+  {
     eventName: 'OpeningReceivableRecorded',
     canonicalEventType: 'biz.v1.finance.OpeningReceivableRecorded',
     family: 'finance',

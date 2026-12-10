@@ -151,8 +151,8 @@ describe('WP-P3.2 financial accounts foundation', () => {
     assert.ok(ok.journalEntryId);
   });
 
-  it('executable command count is 33; sales/purchase engines remain inactive', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 33);
+  it('executable command count is 35; sales/purchase engines remain inactive', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 35);
     const banned = [
       'PostOpeningBalance',
       'RecordOpeningBalance',
@@ -189,7 +189,7 @@ describe('WP-P3.2 financial accounts foundation', () => {
     const seed = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM biz.system_account`
     );
-    assert.equal(seed.rows[0]!.n, '9');
+    assert.equal(seed.rows[0]!.n, '13');
     const codes = (
       await pool.query<{ account_code: string }>(
         `SELECT account_code FROM biz.system_account ORDER BY 1`
@@ -201,10 +201,14 @@ describe('WP-P3.2 financial accounts foundation', () => {
       'BANK',
       'CASH',
       'COGS',
+      'CUSTOMER_ADVANCE',
       'EQUITY',
       'EXPENSE',
       'SALES',
+      'SUPPLIER_ADVANCE',
       'SUSPENSE',
+      'TAX_PAYABLE',
+      'TAX_RECOVERABLE',
     ]);
 
     const fk = await pool.query(
