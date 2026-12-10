@@ -185,13 +185,13 @@ describe('WP-P3.4 settlement foundation', () => {
     await closePool();
   });
 
-  it('V118 opening cash/bank; executable commands 35', async () => {
+  it('V119 advances; executable commands 38', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_type='BASE TABLE'`
     );
     assert.ok(tables.rows[0].n >= 25);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 35);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 38);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CollectMoney'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('PaySomeone'));
   });
@@ -360,7 +360,7 @@ describe('WP-P3.4 settlement foundation', () => {
     assert.match(JSON.stringify(incomplete.body), /JOURNAL_BACKED|ACCOUNTING_INCOMPLETE/);
   });
 
-  it('full collection settles; identical retry is idempotent; AllocateAdvance remains unavailable', async () => {
+  it('full collection settles; identical retry is idempotent', async () => {
     const owner = `settle-full-${randomUUID()}`;
     const { companyId, momentId, arId } = await setupJournalBackedOpening(owner);
     const key = randomUUID();
@@ -402,20 +402,6 @@ describe('WP-P3.4 settlement foundation', () => {
       });
     assert.equal(replay.status, 200);
     assert.equal(replay.body.data.settlementId, collect.body.data.settlementId);
-
-    const advance = await request(app)
-      .post('/v1/biz/commands')
-      .set(auth(owner))
-      .set(idem())
-      .send({
-        commandType: 'AllocateAdvance',
-        schemaVersion: 'biz.v1',
-        companyId,
-        momentId,
-        payload: { amount: '1.00', currencyCode: 'INR' },
-      });
-    assert.ok(advance.status === 400 || advance.status === 404);
-    assert.match(JSON.stringify(advance.body), /not a persistent executable|UNSUPPORTED|UNKNOWN|executable/i);
   });
 
   it('V117 settlement FKs, amount checks, PUBLIC revoke', async () => {

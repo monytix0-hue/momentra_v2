@@ -143,7 +143,7 @@ describe('AMD-FIN-002 F-P32-OPEN opening cash/bank', () => {
     await closePool();
   });
 
-  it('V118 catalog: 13 system accounts; executable 35; risk matrix amd-fin-002.risk.v1', async () => {
+  it('V118 catalog: 13 system accounts; executable 38; risk matrix amd-fin-002.risk.v1', async () => {
     const col = await pool.query(
       `SELECT 1 FROM information_schema.columns
        WHERE table_schema='biz' AND table_name='company_account' AND column_name='account_instance_key'`
@@ -161,7 +161,7 @@ describe('AMD-FIN-002 F-P32-OPEN opening cash/bank', () => {
       assert.ok(systems.some((a) => a.accountCode === code));
     }
     assert.ok(!systems.some((a) => a.accountCode === 'OVERDRAFT_LIABILITY'));
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 35);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 38);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningCash'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningBank'));
 

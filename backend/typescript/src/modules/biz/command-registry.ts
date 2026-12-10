@@ -10,6 +10,7 @@ import {
   P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS,
 } from './approval-commands';
 import { P26_MASTER_COMMANDS } from './master-commands';
+import { P34_ADVANCE_COMMANDS } from './advance-commands';
 import { P32_OPENING_CASH_BANK_COMMANDS } from './opening-cash-bank-commands';
 import { P33_OBLIGATION_COMMANDS } from './obligation-commands';
 import { P34_SETTLEMENT_COMMANDS } from './settlement-commands';
@@ -64,6 +65,7 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P32_OPENING_CASH_BANK_COMMANDS,
   ...P33_OBLIGATION_COMMANDS,
   ...P34_SETTLEMENT_COMMANDS,
+  ...P34_ADVANCE_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -125,6 +127,9 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   RecordOpeningPayable: 'ONLINE_REQUIRED',
   CollectMoney: 'ONLINE_REQUIRED',
   PaySomeone: 'ONLINE_REQUIRED',
+  RecordCustomerAdvance: 'ONLINE_REQUIRED',
+  RecordSupplierAdvance: 'ONLINE_REQUIRED',
+  AllocateAdvance: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

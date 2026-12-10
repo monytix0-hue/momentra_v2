@@ -292,6 +292,27 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     freezeStatus: 'REGISTERED',
     producers: ['PaySomeone'],
   },
+  {
+    eventName: 'CustomerAdvanceRecorded',
+    canonicalEventType: 'biz.v1.finance.CustomerAdvanceRecorded',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['RecordCustomerAdvance'],
+  },
+  {
+    eventName: 'SupplierAdvanceRecorded',
+    canonicalEventType: 'biz.v1.finance.SupplierAdvanceRecorded',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['RecordSupplierAdvance'],
+  },
+  {
+    eventName: 'AdvanceAllocated',
+    canonicalEventType: 'biz.v1.finance.AdvanceAllocated',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['AllocateAdvance'],
+  },
 ] as const;
 
 const BY_NAME = new Map(BIZ_FOUNDATION_EVENT_DEFINITIONS.map((d) => [d.eventName, d]));

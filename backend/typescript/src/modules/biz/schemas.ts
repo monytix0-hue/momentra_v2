@@ -543,3 +543,52 @@ export const settleObligationSchema = z
   .strict();
 
 export type SettleObligationInput = z.infer<typeof settleObligationSchema>;
+
+/** AMD-FIN-002 — Customer/supplier advances. */
+export const recordAdvanceSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    partyId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    paymentAccountCode: z.enum(['CASH', 'BANK']).optional().default('CASH'),
+    companyAccountId: z.string().uuid().optional().nullable(),
+    taxTreatment: z
+      .enum(['NOT_APPLICABLE', 'NOT_RECORDED', 'TAX_INCLUDED', 'TAX_EXTRA'])
+      .optional()
+      .default('NOT_RECORDED'),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    memo: z.string().trim().max(500).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordCustomerAdvanceInput = z.infer<typeof recordAdvanceSchema>;
+export type RecordSupplierAdvanceInput = z.infer<typeof recordAdvanceSchema>;
+
+export const allocateAdvanceSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    advanceId: z.string().uuid(),
+    currencyCode: z.string().trim().length(3),
+    allocations: z
+      .array(
+        z
+          .object({
+            obligationId: z.string().uuid(),
+            amount: requiredMoneyDecimal,
+          })
+          .strict()
+      )
+      .min(1),
+    /** Explicit excess confirmation — currently blocked pending combined contract. */
+    confirmExcessToAdvance: z.boolean().optional().default(false),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type AllocateAdvanceInput = z.infer<typeof allocateAdvanceSchema>;

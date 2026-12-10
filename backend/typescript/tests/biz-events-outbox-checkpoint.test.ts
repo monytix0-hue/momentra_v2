@@ -109,13 +109,13 @@ describe('WP-P2.9-C event delivery integrity checkpoint', () => {
     await closePool();
   });
 
-  it('exact inventory: 32 REGISTERED + 2 EXTENSION + 1 SECURITY; 35 commands', () => {
+  it('exact inventory: 35 REGISTERED + 2 EXTENSION + 1 SECURITY; 38 commands', () => {
     const inv = bizFoundationEventInventory();
-    assert.equal(inv.freezeRegisteredBridge, 32);
+    assert.equal(inv.freezeRegisteredBridge, 35);
     assert.equal(inv.extensionEvidence, 2);
     assert.equal(inv.securityAudit, 1);
-    assert.equal(inv.foundationDefined, 35);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 35);
+    assert.equal(inv.foundationDefined, 38);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 38);
     assert.equal(
       BIZ_FOUNDATION_EVENT_DEFINITIONS.filter((d) => d.eventName === 'MaterialUpserted').length,
       1

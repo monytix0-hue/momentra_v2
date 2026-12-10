@@ -61,6 +61,11 @@ import {
   updateMomentSetupCommand,
 } from './moment-commands';
 import {
+  allocateAdvanceCommand,
+  recordCustomerAdvanceCommand,
+  recordSupplierAdvanceCommand,
+} from './advance-commands';
+import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
 } from './opening-cash-bank-commands';
@@ -72,6 +77,7 @@ import { collectMoneyCommand, paySomeoneCommand } from './settlement-commands';
 import {
   acceptInviteSchema,
   activateMomentSchema,
+  allocateAdvanceSchema,
   assignRoleSchema,
   type BizCommandRequestInput,
   configureApprovalPolicySchema,
@@ -89,6 +95,7 @@ import {
   createSupplierSchema,
   createUnitConversionSchema,
   inviteMemberSchema,
+  recordAdvanceSchema,
   recordOpeningCashBankSchema,
   recordOpeningObligationSchema,
   settleObligationSchema,
@@ -126,6 +133,13 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
   }
   if (commandType === 'CollectMoney' || commandType === 'PaySomeone') {
     return 'SETTLEMENT';
+  }
+  if (
+    commandType === 'RecordCustomerAdvance' ||
+    commandType === 'RecordSupplierAdvance' ||
+    commandType === 'AllocateAdvance'
+  ) {
+    return 'ADVANCE';
   }
   if (
     commandType === 'RedeemCompanyInvite' ||
@@ -539,6 +553,65 @@ async function dispatchImplemented(
       );
       const r = await paySomeoneCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.settlementId };
+    }
+    case 'RecordCustomerAdvance': {
+      const body = parseStrict(
+        recordAdvanceSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'partyId',
+          'amount',
+          'currencyCode',
+          'paymentAccountCode',
+          'companyAccountId',
+          'taxTreatment',
+          'businessEffectiveOn',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordCustomerAdvanceCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.advanceId };
+    }
+    case 'RecordSupplierAdvance': {
+      const body = parseStrict(
+        recordAdvanceSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'partyId',
+          'amount',
+          'currencyCode',
+          'paymentAccountCode',
+          'companyAccountId',
+          'taxTreatment',
+          'businessEffectiveOn',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordSupplierAdvanceCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.advanceId };
+    }
+    case 'AllocateAdvance': {
+      const body = parseStrict(
+        allocateAdvanceSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'advanceId',
+          'currencyCode',
+          'allocations',
+          'confirmExcessToAdvance',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await allocateAdvanceCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.advanceId };
     }
     default: {
       const _exhaustive: never = commandType;
