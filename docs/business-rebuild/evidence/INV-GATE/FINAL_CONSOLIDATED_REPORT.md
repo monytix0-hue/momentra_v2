@@ -3,7 +3,7 @@
 **Exit classification:** PASS WITH GAPS — FINANCE AND INVENTORY CHECKPOINTED — INTEGRATED DEPENDENCIES REMAIN
 
 **Branch:** `business-v4-clean`  
-**HEAD at report:** `1295df69` (+ INV-I/GATE docs commit)  
+**HEAD at report:** `018206a5`  
 **Original architecture freeze:** `c85b4cda437971cfebe43bf0b93b78fe56e97af2` (`business-v1-architecture-freeze`) — preserved  
 **AMD-INV-001 architecture:** `e030d281` (`business-v1-amd-inv-001-architecture`)
 
@@ -91,8 +91,8 @@ Outstanding mandatory Finance/Inventory acceptance IDs remain BLOCKED/DEFERRED/N
 | INV-F | 7f981088 | business-v1-p4-6-fulfilment-checkpoint |
 | INV-G | 363ca9be | business-v1-p4-7-transfers-checkpoint |
 | INV-H | 1295df69 | business-v1-p4-8-returns-adjust-checkpoint |
-| INV-I | (this commit) | business-v1-p4-wip-boundary-checkpoint |
-| INV-GATE | (this commit) | business-v1-amd-inv-001-integrity-checkpoint |
+| INV-I | 018206a5 | business-v1-p4-wip-boundary-checkpoint |
+| INV-GATE | 018206a5 | business-v1-amd-inv-001-integrity-checkpoint |
 
 ## AC–AF. Remaining dependencies / decisions
 
