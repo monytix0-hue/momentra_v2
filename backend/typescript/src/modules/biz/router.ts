@@ -1,5 +1,5 @@
 /**
- * WP-P2.3 + WP-P2.4 + WP-P2.5 + WP-P2.6 + WP-P2.7 — /v1/biz HTTP surface.
+ * WP-P2.3 + WP-P2.4 + WP-P2.5 + WP-P2.6 + WP-P2.7 + WP-P2.8 — /v1/biz HTTP surface.
  *
  * Authorized here:
  * - GET /foundation
@@ -8,9 +8,10 @@
  * - Moment lifecycle / setup / capability discovery (WP-P2.5)
  * - Shared master data commands + search queries (WP-P2.6)
  * - Shared command gateway + registration (WP-P2.7)
+ * - Shared approval policy / request / decision + queue queries (WP-P2.8)
  * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: approval policy CRUD, finance, inventory, workers.
+ * Not authorized: finance, inventory, industry engines, workers, client UI.
  */
 import { Router } from 'express';
 import { z } from 'zod';
@@ -37,8 +38,13 @@ import { assertBizV1RuntimeActive, bizUnimplementedHttp } from './fail-closed';
 import { bizFeatureGateSnapshot } from './feature-gate';
 import { executeBizCommand } from './command-executor';
 import {
+  listApprovalPoliciesQuery,
+  listApprovalQueueQuery,
+  getApprovalRequestQuery,
+} from './approval-queries';
+import {
   commandRegistrationInventory,
-  P27_IMPLEMENTED_COMMANDS,
+  P28_IMPLEMENTED_COMMANDS,
 } from './command-registry';
 import { parseStrict } from './command-validation';
 import { assertActiveCompanyMember } from './membership-authz';
@@ -91,7 +97,7 @@ import {
 
 export const bizRouter = Router();
 
-const BIZ_COMMAND_OPS = P27_IMPLEMENTED_COMMANDS;
+const BIZ_COMMAND_OPS = P28_IMPLEMENTED_COMMANDS;
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
   const userId = currentRequestUserId();
@@ -136,7 +142,7 @@ bizRouter.get('/foundation', (req, res) => {
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'COMMAND_INFRA_READY'
+      ? 'APPROVAL_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });
@@ -807,6 +813,60 @@ bizRouter.get('/companies/:companyId/uoms', async (req, res, next) => {
         limit: req.query.limit ? Number(req.query.limit) : undefined,
       })
     );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// --- WP-P2.8 approval policy + queue projections --------------------------------
+
+bizRouter.get('/companies/:companyId/approval-policies', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listApprovalPoliciesQuery(client, ctx, companyId, {
+        actionCode: typeof req.query.actionCode === 'string' ? req.query.actionCode : undefined,
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : undefined,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/approval-queue', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listApprovalQueueQuery(client, ctx, companyId, {
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : undefined,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/approval-requests/:approvalRequestId', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const approvalRequestId = param(req.params.approvalRequestId);
+    const data = await withDb((client) =>
+      getApprovalRequestQuery(client, ctx, companyId, approvalRequestId)
+    );
+    if (!data) {
+      throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Approval request not found.', 404);
+    }
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
   } catch (e) {
     next(e);

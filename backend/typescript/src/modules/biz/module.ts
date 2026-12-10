@@ -1,19 +1,19 @@
 /**
- * WP-P2.7 — Business V1 runtime module metadata (shared command infrastructure).
+ * WP-P2.8 — Business V1 runtime module metadata (shared approvals + prior packages).
  *
  * Namespace: /v1/biz (and /api/v1/biz via app compatibility mount).
- * Schema: biz (V106–V110 foundation / tenant / lifecycle / masters / command mirror).
+ * Schema: biz (V106–V111 foundation / tenant / lifecycle / masters / command mirror / approvals).
  * Events: biz.v1.* via platform outbox (workers not activated).
  *
  * Does not restore retired modules/business.
  */
 export const BIZ_MODULE_ID = 'biz' as const;
-export const BIZ_WORK_PACKAGE = 'WP-P2.7' as const;
+export const BIZ_WORK_PACKAGE = 'WP-P2.8' as const;
 export const BIZ_HTTP_NAMESPACE = '/v1/biz' as const;
 export const BIZ_EVENT_NAMESPACE = 'biz.v1' as const;
 export const BIZ_SCHEMA_NAMESPACE = 'biz' as const;
 
-/** Canonical Moment types — discovery + setup; no industry workflows in WP-P2.5. */
+/** Canonical Moment types — discovery + setup; no industry workflows in WP-P2.5–P2.8. */
 export const BIZ_CANONICAL_MOMENT_TYPES = [
   'TRADING_DISTRIBUTION',
   'MANUFACTURING',

@@ -68,12 +68,32 @@ export {
 } from './authz';
 export {
   P27_IMPLEMENTED_COMMANDS,
+  P28_IMPLEMENTED_COMMANDS,
   commandRegistrationInventory,
   assertExecutableCommand,
   classifyCommand,
   BIZ_COMMAND_SCHEMA_VERSION,
 } from './command-registry';
 export { executeBizCommand } from './command-executor';
+export {
+  configureApprovalPolicyCommand,
+  submitApprovalRequestCommand,
+  approveRequestCommand,
+  rejectRequestCommand,
+  withdrawApprovalRequestCommand,
+  P28_APPROVAL_LIFECYCLE_COMMANDS,
+  P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS,
+} from './approval-commands';
+export {
+  evaluateApprovalRequirement,
+  assertApprovalGateOrThrow,
+  APPROVAL_STATE_TO_STATUS,
+} from './approval-policy';
+export {
+  listApprovalPoliciesQuery,
+  listApprovalQueueQuery,
+  getApprovalRequestQuery,
+} from './approval-queries';
 export {
   parseMoneyDecimal,
   parseQuantityDecimal,

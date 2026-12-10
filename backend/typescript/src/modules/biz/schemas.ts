@@ -381,3 +381,61 @@ export type CreateSupplierInput = z.infer<typeof createSupplierSchema>;
 export type CreateLocationInput = z.infer<typeof createLocationSchema>;
 export type CreateChannelInput = z.infer<typeof createChannelSchema>;
 export type CreateUnitConversionInput = z.infer<typeof createUnitConversionSchema>;
+
+/** WP-P2.8 — Approval policy + request lifecycle. */
+export const configureApprovalPolicySchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional().nullable(),
+    actionCode: z.string().trim().min(1).max(128),
+    currencyCode: z.string().trim().length(3),
+    thresholdAmount: moneyDecimal.nullable().optional(),
+    requiresApproval: z.boolean(),
+    effectiveFrom: z.string().date(),
+    effectiveTo: z.string().date().optional().nullable(),
+    ruleId: z.string().uuid().optional().nullable(),
+    expectedVersion: z.number().int().min(1).optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const submitApprovalRequestSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional().nullable(),
+    actionCode: z.string().trim().min(1).max(128),
+    targetCommandId: z.string().trim().min(1).max(128).optional().nullable(),
+    payload: z.record(z.string(), z.unknown()).default({}),
+    currencyCode: z.string().trim().length(3).optional(),
+    amount: moneyDecimal.nullable().optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const decideApprovalSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    approvalRequestId: z.string().uuid(),
+    expectedVersion: z.number().int().min(1),
+    decisionNote: z.string().trim().max(2000).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const withdrawApprovalSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    approvalRequestId: z.string().uuid(),
+    expectedVersion: z.number().int().min(1),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type ConfigureApprovalPolicyInput = z.infer<typeof configureApprovalPolicySchema>;
+export type SubmitApprovalRequestInput = z.infer<typeof submitApprovalRequestSchema>;
+export type DecideApprovalInput = z.infer<typeof decideApprovalSchema>;
+export type WithdrawApprovalInput = z.infer<typeof withdrawApprovalSchema>;

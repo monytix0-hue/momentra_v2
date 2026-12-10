@@ -1,10 +1,14 @@
 /**
- * WP-P2.7 — Canonical command registration.
+ * WP-P2.8 — Canonical command registration (extends WP-P2.7).
  *
  * Distinguishes architecture-defined vs implemented vs registered-handler vs
  * enabled vs executable. Does not register all 130 persistent commands.
  */
 import { AppError, ErrorCode } from '../../platform/errors/errors';
+import {
+  P28_APPROVAL_LIFECYCLE_COMMANDS,
+  P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS,
+} from './approval-commands';
 import { P26_MASTER_COMMANDS } from './master-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
@@ -21,7 +25,7 @@ export type OfflineEligibility =
   | 'ONLINE_REQUIRED'
   | 'NOT_APPLICABLE';
 
-/** Implemented + enabled handlers for WP-P2.7 (resource routes + gateway). */
+/** Implemented + enabled handlers through WP-P2.7 (resource routes + gateway). */
 export const P27_IMPLEMENTED_COMMANDS = [
   'CreateCompany',
   'UpdateCompanySettings',
@@ -42,31 +46,35 @@ export const P27_IMPLEMENTED_COMMANDS = [
 
 export type P27ImplementedCommand = (typeof P27_IMPLEMENTED_COMMANDS)[number];
 
+/** WP-P2.8 — shared approval lifecycle (not deferred domain engines). */
+export const P28_IMPLEMENTED_COMMANDS = [
+  ...P27_IMPLEMENTED_COMMANDS,
+  ...P28_APPROVAL_LIFECYCLE_COMMANDS,
+] as const;
+
+export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
+
 /** Client aliases → registered implemented command id. */
-export const COMMAND_ALIASES: Readonly<Record<string, P27ImplementedCommand>> = {
+export const COMMAND_ALIASES: Readonly<Record<string, P28ImplementedCommand>> = {
   InviteMember: 'InviteCompanyMember',
   AcceptInvite: 'RedeemCompanyInvite',
   AssignMomentRole: 'AssignRole',
+  ConfigureApproval: 'ConfigureApprovalPolicy',
+  SubmitApproval: 'SubmitApprovalRequest',
+  WithdrawApproval: 'WithdrawApprovalRequest',
 };
 
-/** Approval-kind commands — fail closed until WP-P2.8. */
-export const APPROVAL_ENGINE_COMMANDS = [
-  'SubmitApprovalRequest',
-  'ApproveRequest',
-  'RejectRequest',
-  'WithdrawApprovalRequest',
-  'ApproveStockRequest',
-  'ApproveOrReleaseProductionPlan',
-  'SubmitCreativeForApproval',
-  'DecideCreativeApproval',
-  'ConfigureApprovalPolicy',
-] as const;
+/**
+ * Approval-bound domain commands that remain fail-closed until their engines exist.
+ * Lifecycle commands are implemented in WP-P2.8 and are NOT listed here.
+ */
+export const APPROVAL_ENGINE_COMMANDS = [...P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS] as const;
 
 export const UI_ONLY_NONPERSISTENT_COMMANDS = ['RejectRetailOrderCreation'] as const;
 
 /** Compact offline eligibility for implemented commands (server-side metadata only). */
 export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
-  Record<P27ImplementedCommand, OfflineEligibility>
+  Record<P28ImplementedCommand, OfflineEligibility>
 > = {
   CreateCompany: 'ONLINE_REQUIRED',
   UpdateCompanySettings: 'ONLINE_REQUIRED',
@@ -92,6 +100,11 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   CreateLocation: 'OFFLINE_QUEUEABLE',
   CreateChannel: 'OFFLINE_QUEUEABLE',
   CreateUnitConversion: 'OFFLINE_QUEUEABLE',
+  ConfigureApprovalPolicy: 'ONLINE_REQUIRED',
+  SubmitApprovalRequest: 'ONLINE_REQUIRED',
+  ApproveRequest: 'ONLINE_REQUIRED',
+  RejectRequest: 'ONLINE_REQUIRED',
+  WithdrawApprovalRequest: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =
@@ -106,6 +119,10 @@ export type CommandRegistrationState =
 
 export function isP27ImplementedCommand(value: string): value is P27ImplementedCommand {
   return (P27_IMPLEMENTED_COMMANDS as readonly string[]).includes(value);
+}
+
+export function isP28ImplementedCommand(value: string): value is P28ImplementedCommand {
+  return (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes(value);
 }
 
 export function resolveCommandType(raw: string): string {
@@ -136,7 +153,7 @@ export function classifyCommand(commandType: string): {
   if ((APPROVAL_ENGINE_COMMANDS as readonly string[]).includes(resolvedType)) {
     return { resolvedType, state: 'APPROVAL_BOUND_FAIL_CLOSED', offlineEligibility: 'ONLINE_REQUIRED' };
   }
-  if (isP27ImplementedCommand(resolvedType)) {
+  if (isP28ImplementedCommand(resolvedType)) {
     return {
       resolvedType,
       state: 'EXECUTABLE',
@@ -146,7 +163,7 @@ export function classifyCommand(commandType: string): {
   return { resolvedType, state: 'UNSUPPORTED', offlineEligibility: null };
 }
 
-export function assertExecutableCommand(commandType: string): P27ImplementedCommand {
+export function assertExecutableCommand(commandType: string): P28ImplementedCommand {
   const { resolvedType, state } = classifyCommand(commandType);
 
   if (state === 'UI_ONLY_NONPERSISTENT') {
@@ -160,12 +177,12 @@ export function assertExecutableCommand(commandType: string): P27ImplementedComm
   if (state === 'APPROVAL_BOUND_FAIL_CLOSED') {
     throw new AppError(
       ErrorCode.APPROVAL_REQUIRED,
-      `Approval engine is not available for ${resolvedType} (WP-P2.8).`,
+      `Approval-bound domain command ${resolvedType} is not available (deferred engine).`,
       403,
-      { reasonCode: 'APPROVAL_ENGINE_UNAVAILABLE', commandType: resolvedType }
+      { reasonCode: 'APPROVAL_DOMAIN_ENGINE_UNAVAILABLE', commandType: resolvedType }
     );
   }
-  if (state !== 'EXECUTABLE' || !isP27ImplementedCommand(resolvedType)) {
+  if (state !== 'EXECUTABLE' || !isP28ImplementedCommand(resolvedType)) {
     throw new AppError(
       ErrorCode.VALIDATION_FAILED,
       `Command ${resolvedType} is not registered or not implemented.`,
@@ -180,10 +197,11 @@ export function commandRegistrationInventory() {
   return {
     architecturePersistentCommandCount: ARCHITECTURE_PERSISTENT_COMMAND_COUNT,
     architectureCatalogCount: ARCHITECTURE_COMMAND_CATALOG_COUNT,
-    implementedCommandCount: P27_IMPLEMENTED_COMMANDS.length,
-    registeredHandlerCount: P27_IMPLEMENTED_COMMANDS.length,
-    enabledCommandCount: P27_IMPLEMENTED_COMMANDS.length,
-    executableCommands: [...P27_IMPLEMENTED_COMMANDS],
+    implementedCommandCount: P28_IMPLEMENTED_COMMANDS.length,
+    registeredHandlerCount: P28_IMPLEMENTED_COMMANDS.length,
+    enabledCommandCount: P28_IMPLEMENTED_COMMANDS.length,
+    executableCommands: [...P28_IMPLEMENTED_COMMANDS],
+    approvalLifecycleCommands: [...P28_APPROVAL_LIFECYCLE_COMMANDS],
     approvalFailClosedCount: APPROVAL_ENGINE_COMMANDS.length,
     uiOnlyNonpersistent: [...UI_ONLY_NONPERSISTENT_COMMANDS],
     offlineAuthzWindows: { ...OFFLINE_AUTHZ_WINDOWS },
@@ -191,5 +209,5 @@ export function commandRegistrationInventory() {
   };
 }
 
-/** @deprecated Prefer P27_IMPLEMENTED_COMMANDS */
-export const BIZ_COMMAND_OPS = P27_IMPLEMENTED_COMMANDS;
+/** @deprecated Prefer P28_IMPLEMENTED_COMMANDS */
+export const BIZ_COMMAND_OPS = P28_IMPLEMENTED_COMMANDS;

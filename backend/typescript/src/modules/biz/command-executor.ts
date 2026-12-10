@@ -1,5 +1,5 @@
 /**
- * WP-P2.7 — Shared executeBizCommand dispatch.
+ * WP-P2.8 — Shared executeBizCommand dispatch (approval lifecycle + prior packages).
  * Resource routes continue to call domain handlers via runCommand; the gateway
  * uses this module so validation, allowlisting, and idempotency mirroring stay shared.
  */
@@ -8,6 +8,14 @@ import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { hashRequest } from '../../platform/idempotency/store';
 import { runCommand } from '../../platform/transaction/run-command';
+import {
+  approveRequestCommand,
+  configureApprovalPolicyCommand,
+  rejectRequestCommand,
+  submitApprovalRequestCommand,
+  withdrawApprovalRequestCommand,
+} from './approval-commands';
+import { assertApprovalGateOrThrow } from './approval-policy';
 import {
   assignRoleCommand,
   createCompanyCommand,
@@ -24,7 +32,7 @@ import {
   assertExecutableCommand,
   assertSupportedSchemaVersion,
   BIZ_COMMAND_SCHEMA_VERSION,
-  type P27ImplementedCommand,
+  type P28ImplementedCommand,
 } from './command-registry';
 import {
   assertAcknowledgementDoesNotOverrideIntegrity,
@@ -57,7 +65,9 @@ import {
   activateMomentSchema,
   assignRoleSchema,
   type BizCommandRequestInput,
+  configureApprovalPolicySchema,
   configureMomentCapabilitiesSchema,
+  decideApprovalSchema,
   createCategorySchema,
   createChannelSchema,
   createCompanySchema,
@@ -71,11 +81,13 @@ import {
   createUnitConversionSchema,
   inviteMemberSchema,
   revokeAccessSchema,
+  submitApprovalRequestSchema,
   transitionMomentLifecycleSchema,
   updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
   updateMomentSetupSchema,
   updateProductSchema,
+  withdrawApprovalSchema,
 } from './schemas';
 
 export interface ExecuteBizCommandInput {
@@ -84,11 +96,11 @@ export interface ExecuteBizCommandInput {
   ctx: RequestContext;
 }
 
-function operationCodeFor(commandType: P27ImplementedCommand): string {
+function operationCodeFor(commandType: P28ImplementedCommand): string {
   return `BIZ_${commandType.toUpperCase()}`;
 }
 
-function resourceTypeFor(commandType: P27ImplementedCommand): string {
+function resourceTypeFor(commandType: P28ImplementedCommand): string {
   if (commandType === 'CreateCompany' || commandType === 'UpdateCompanySettings') return 'COMPANY';
   if (commandType === 'InviteCompanyMember') return 'COMPANY_INVITE';
   if (
@@ -112,6 +124,15 @@ function resourceTypeFor(commandType: P27ImplementedCommand): string {
     return 'BIZ_MASTER';
   }
   if (commandType === 'UpdateProduct') return 'BIZ_MASTER';
+  if (commandType === 'ConfigureApprovalPolicy') return 'APPROVAL_POLICY';
+  if (
+    commandType === 'SubmitApprovalRequest' ||
+    commandType === 'ApproveRequest' ||
+    commandType === 'RejectRequest' ||
+    commandType === 'WithdrawApprovalRequest'
+  ) {
+    return 'APPROVAL_REQUEST';
+  }
   return 'BUSINESS_MOMENT';
 }
 
@@ -143,7 +164,7 @@ function pick(
 async function dispatchImplemented(
   client: PoolClient,
   ctx: RequestContext,
-  commandType: P27ImplementedCommand,
+  commandType: P28ImplementedCommand,
   merged: Record<string, unknown>
 ): Promise<{ result: Record<string, unknown>; resourceId: string; persistResult?: Record<string, unknown> }> {
   switch (commandType) {
@@ -295,6 +316,81 @@ async function dispatchImplemented(
       );
       return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
     }
+    case 'ConfigureApprovalPolicy': {
+      const body = parseStrict(
+        configureApprovalPolicySchema,
+        pick(merged, [
+          'companyId','momentId','actionCode','currencyCode','thresholdAmount','requiresApproval',
+          'effectiveFrom','effectiveTo','ruleId','expectedVersion','ownerUserId','actorUserId',
+        ])
+      );
+      const r = await configureApprovalPolicyCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.ruleId) };
+    }
+    case 'SubmitApprovalRequest': {
+      const nested =
+        merged.payload && typeof merged.payload === 'object' && !Array.isArray(merged.payload)
+          ? (merged.payload as Record<string, unknown>)
+          : null;
+      const originalPayload =
+        nested && Object.keys(nested).length > 0
+          ? nested
+          : Object.fromEntries(
+              Object.entries(merged).filter(
+                ([k]) =>
+                  ![
+                    'companyId',
+                    'momentId',
+                    'actionCode',
+                    'targetCommandId',
+                    'currencyCode',
+                    'amount',
+                    'ownerUserId',
+                    'actorUserId',
+                    'businessEffectiveOn',
+                    'commandType',
+                    'payload',
+                  ].includes(k)
+              )
+            );
+      const body = parseStrict(submitApprovalRequestSchema, {
+        companyId: merged.companyId,
+        momentId: merged.momentId,
+        actionCode: merged.actionCode,
+        targetCommandId: merged.targetCommandId,
+        payload: originalPayload,
+        currencyCode: merged.currencyCode,
+        amount: merged.amount,
+        ownerUserId: merged.ownerUserId,
+        actorUserId: merged.actorUserId,
+      });
+      const r = await submitApprovalRequestCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.approvalRequestId) };
+    }
+    case 'ApproveRequest': {
+      const body = parseStrict(
+        decideApprovalSchema,
+        pick(merged, ['companyId','approvalRequestId','expectedVersion','decisionNote','ownerUserId','actorUserId'])
+      );
+      const r = await approveRequestCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.approvalRequestId) };
+    }
+    case 'RejectRequest': {
+      const body = parseStrict(
+        decideApprovalSchema,
+        pick(merged, ['companyId','approvalRequestId','expectedVersion','decisionNote','ownerUserId','actorUserId'])
+      );
+      const r = await rejectRequestCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.approvalRequestId) };
+    }
+    case 'WithdrawApprovalRequest': {
+      const body = parseStrict(
+        withdrawApprovalSchema,
+        pick(merged, ['companyId','approvalRequestId','expectedVersion','ownerUserId','actorUserId'])
+      );
+      const r = await withdrawApprovalRequestCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.approvalRequestId) };
+    }
     default: {
       const _exhaustive: never = commandType;
       throw new AppError(ErrorCode.VALIDATION_FAILED, `Unhandled command ${_exhaustive}.`, 400, {
@@ -349,6 +445,34 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
       };
     },
     execute: async (client, _body) => {
+      const isApprovalLifecycle =
+        commandType === 'ConfigureApprovalPolicy' ||
+        commandType === 'SubmitApprovalRequest' ||
+        commandType === 'ApproveRequest' ||
+        commandType === 'RejectRequest' ||
+        commandType === 'WithdrawApprovalRequest';
+      if (!isApprovalLifecycle && envelope.companyId) {
+        const amount =
+          typeof merged.defaultPrice === 'string' || typeof merged.defaultPrice === 'number'
+            ? merged.defaultPrice
+            : typeof merged.amount === 'string' || typeof merged.amount === 'number'
+              ? merged.amount
+              : null;
+        const currency =
+          typeof merged.defaultCurrencyCode === 'string'
+            ? merged.defaultCurrencyCode
+            : typeof merged.currencyCode === 'string'
+              ? merged.currencyCode
+              : 'INR';
+        await assertApprovalGateOrThrow(client, {
+          companyId: envelope.companyId,
+          momentId: envelope.momentId ?? null,
+          actionCode: commandType,
+          currencyCode: currency,
+          amount,
+          businessEffectiveOn: envelope.businessEffectiveOn ?? null,
+        });
+      }
       const dispatched = await dispatchImplemented(client, ctx, commandType, merged);
       const persist = dispatched.persistResult ?? dispatched.result;
       const companyIdForMirror =

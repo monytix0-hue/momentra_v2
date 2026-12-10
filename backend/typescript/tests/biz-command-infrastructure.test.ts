@@ -116,15 +116,17 @@ describe('WP-P2.7 shared command infrastructure', () => {
     await pool.end();
   });
 
-  it('foundation advertises WP-P2.7 registration inventory', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.7');
+  it('foundation advertises WP-P2.8 registration inventory', async () => {
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.8');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.7');
-    assert.equal(res.body.status, 'COMMAND_INFRA_READY');
-    assert.equal(res.body.operationalCommandsRegistered, 24);
-    assert.equal(res.body.commandRegistration.implementedCommandCount, 24);
+    assert.equal(res.body.workPackage, 'WP-P2.8');
+    assert.equal(res.body.status, 'APPROVAL_READY');
+    assert.equal(res.body.operationalCommandsRegistered, 29);
+    assert.equal(res.body.commandRegistration.implementedCommandCount, 29);
     assert.equal(res.body.commandRegistration.architecturePersistentCommandCount, 130);
+    assert.equal(res.body.commandRegistration.approvalLifecycleCommands.length, 5);
+    assert.equal(res.body.commandRegistration.approvalFailClosedCount, 4);
     assert.equal(P27_IMPLEMENTED_COMMANDS.length, 24);
   });
 
@@ -224,7 +226,7 @@ describe('WP-P2.7 shared command infrastructure', () => {
     assert.equal(res.body.details?.reasonCode, 'ACTOR_SPOOF_REJECTED');
   });
 
-  it('gateway: approval-bound commands fail closed (WP-P2.8)', async () => {
+  it('gateway: deferred approval-domain engines remain fail-closed', async () => {
     const owner = `p27-appr-${randomUUID()}`;
     const { companyId } = await createCompany(owner);
     const res = await request(app)
@@ -232,13 +234,14 @@ describe('WP-P2.7 shared command infrastructure', () => {
       .set(auth(owner))
       .set(idem())
       .send({
-        commandType: 'ApproveRequest',
+        commandType: 'ApproveStockRequest',
         schemaVersion: 'biz.v1',
         companyId,
         payload: {},
       });
     assert.equal(res.status, 403);
     assert.equal(res.body.code, 'APPROVAL_REQUIRED');
+    assert.equal(res.body.details?.reasonCode, 'APPROVAL_DOMAIN_ENGINE_UNAVAILABLE');
   });
 
   it('gateway: UI-only RejectRetailOrderCreation rejected as nonpersistent', async () => {
@@ -493,7 +496,8 @@ describe('WP-P2.7 shared command infrastructure', () => {
   it('registry: aliases resolve; classification distinguishes states', () => {
     assert.equal(assertExecutableCommand('AssignMomentRole'), 'AssignRole');
     assert.equal(classifyCommand('RecordSale').state, 'UNSUPPORTED');
-    assert.equal(classifyCommand('ApproveRequest').state, 'APPROVAL_BOUND_FAIL_CLOSED');
+    assert.equal(classifyCommand('ApproveRequest').state, 'EXECUTABLE');
+    assert.equal(classifyCommand('ApproveStockRequest').state, 'APPROVAL_BOUND_FAIL_CLOSED');
     assert.equal(classifyCommand('RejectRetailOrderCreation').state, 'UI_ONLY_NONPERSISTENT');
     assert.equal(classifyCommand('CreateProduct').state, 'EXECUTABLE');
   });
@@ -839,7 +843,7 @@ describe('WP-P2.7 shared command infrastructure', () => {
     assert.equal(persisted.rowCount, 1);
   });
 
-  it('checkpoint: V110 catalog — 9 columns, 16 biz tables, PUBLIC revoked', async () => {
+  it('checkpoint: V111 catalog — 9 columns, 17 biz tables, PUBLIC revoked', async () => {
     const cols = await pool.query(
       `SELECT column_name, data_type, is_nullable, column_default
        FROM information_schema.columns
@@ -863,7 +867,7 @@ describe('WP-P2.7 shared command infrastructure', () => {
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    assert.equal(tables.rows[0].n, 16);
+    assert.equal(tables.rows[0].n, 17);
     const pub = await pool.query(
       `SELECT has_table_privilege('public', 'biz.command_idempotency_extension', 'SELECT') AS can_select`
     );
