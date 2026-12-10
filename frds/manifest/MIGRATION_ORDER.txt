@@ -104,4 +104,5 @@ V104__business_v4_foundations.sql
 V105__business_v4_ledger_integrity.sql
 V106__biz_schema_foundation.sql
 V107__biz_tenant_foundation_tables.sql
+V108__biz_moment_lifecycle_setup.sql
 V103__drop_business_v4_teardown.sql

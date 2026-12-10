@@ -1,19 +1,19 @@
 /**
- * WP-P2.4 — Business V1 runtime module metadata (authorization + company workspace).
+ * WP-P2.5 — Business V1 runtime module metadata (Moment lifecycle + setup + capabilities).
  *
  * Namespace: /v1/biz (and /api/v1/biz via app compatibility mount).
- * Schema: biz (V106/V107 foundation; no new WP-P2.4 tables).
- * Events: biz.v1.company.* via platform outbox (workers not activated).
+ * Schema: biz (V106/V107 foundation + V108 lifecycle columns).
+ * Events: biz.v1.* via platform outbox (workers not activated).
  *
  * Does not restore retired modules/business.
  */
 export const BIZ_MODULE_ID = 'biz' as const;
-export const BIZ_WORK_PACKAGE = 'WP-P2.4' as const;
+export const BIZ_WORK_PACKAGE = 'WP-P2.5' as const;
 export const BIZ_HTTP_NAMESPACE = '/v1/biz' as const;
 export const BIZ_EVENT_NAMESPACE = 'biz.v1' as const;
 export const BIZ_SCHEMA_NAMESPACE = 'biz' as const;
 
-/** Canonical Moment types — discovery only; no industry workflows in WP-P2.1. */
+/** Canonical Moment types — discovery + setup; no industry workflows in WP-P2.5. */
 export const BIZ_CANONICAL_MOMENT_TYPES = [
   'TRADING_DISTRIBUTION',
   'MANUFACTURING',

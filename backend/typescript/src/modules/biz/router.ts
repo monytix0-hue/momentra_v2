@@ -1,13 +1,14 @@
 /**
- * WP-P2.3 + WP-P2.4 — /v1/biz HTTP surface.
+ * WP-P2.3 + WP-P2.4 + WP-P2.5 — /v1/biz HTTP surface.
  *
  * Authorized here:
  * - GET /foundation
  * - Company Workspace + membership (WP-P2.3)
  * - AssignRole (WP-P2.4)
+ * - Moment lifecycle / setup / capability discovery (WP-P2.5)
  * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: approval policy management, Moment lifecycle, finance, inventory, workers.
+ * Not authorized: approval policy management, finance, inventory, workers, master data.
  */
 import { Router } from 'express';
 import { z } from 'zod';
@@ -34,6 +35,21 @@ import {
 import { assertBizV1RuntimeActive, bizUnimplementedHttp } from './fail-closed';
 import { bizFeatureGateSnapshot } from './feature-gate';
 import {
+  activateMomentCommand,
+  configureMomentCapabilitiesCommand,
+  createMomentSetupDraftCommand,
+  transitionMomentLifecycleCommand,
+  updateAuthorizedMomentSettingsCommand,
+  updateMomentSetupCommand,
+} from './moment-commands';
+import {
+  getAvailableActionsQuery,
+  getMomentCapabilitiesQuery,
+  listCompanyMomentsQuery,
+  listMomentTypesQuery,
+  validateMomentSetupQuery,
+} from './moment-queries';
+import {
   BIZ_CANONICAL_MOMENT_TYPES,
   BIZ_EVENT_NAMESPACE,
   BIZ_HTTP_NAMESPACE,
@@ -43,11 +59,17 @@ import {
 } from './module';
 import {
   acceptInviteSchema,
+  activateMomentSchema,
   assignRoleSchema,
+  configureMomentCapabilitiesSchema,
   createCompanySchema,
+  createMomentSetupDraftSchema,
   inviteMemberSchema,
   revokeAccessSchema,
+  transitionMomentLifecycleSchema,
+  updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
+  updateMomentSetupSchema,
 } from './schemas';
 
 export const bizRouter = Router();
@@ -59,6 +81,14 @@ const BIZ_COMMAND_OPS = [
   'RedeemCompanyInvite',
   'RevokeAccess',
   'AssignRole',
+  'CreateMomentSetupDraft',
+  'UpdateMomentSetup',
+  'ConfigureMomentCapabilities',
+  'ActivateMoment',
+  'UpdateAuthorizedMomentSettings',
+  'CloseMoment',
+  'ArchiveMoment',
+  'ReopenMoment',
 ] as const;
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
@@ -107,7 +137,7 @@ bizRouter.get('/foundation', (req, res) => {
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'AUTHORIZATION_READY'
+      ? 'LIFECYCLE_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });
@@ -302,6 +332,269 @@ bizRouter.post('/companies/:companyId/roles', requireIdempotencyKey, async (req,
       },
     });
     res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// ─── WP-P2.5 Moment lifecycle / setup / capabilities ─────────────────────────
+
+bizRouter.get('/moment-types', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const data = await withDb((client) => listMomentTypesQuery(client, ctx));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/moments', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const limit = req.query.limit ? Number(req.query.limit) : undefined;
+    const data = await withDb((client) =>
+      listCompanyMomentsQuery(client, ctx, companyId, { limit })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/companies/:companyId/setup-drafts', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const body = parseBody(createMomentSetupDraftSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_CREATE_MOMENT_SETUP_DRAFT',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, companyId },
+      ctx,
+      resourceType: 'BUSINESS_MOMENT',
+      execute: async (client, b) => {
+        const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
+        const r = await createMomentSetupDraftCommand(client, ctx, companyId, rest);
+        return { result: r, resourceId: r.momentId };
+      },
+    });
+    res.status(201).json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.patch('/moments/:momentId/setup', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const body = parseBody(updateMomentSetupSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_UPDATE_MOMENT_SETUP',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, momentId },
+      ctx,
+      resourceType: 'BUSINESS_MOMENT',
+      execute: async (client, b) => {
+        const parsed = b as typeof body & { momentId: string };
+        const r = await updateMomentSetupCommand(
+          client,
+          ctx,
+          parsed.companyId,
+          parsed.momentId,
+          parsed
+        );
+        return { result: r, resourceId: r.momentId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/moments/:momentId/setup/validate', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId =
+      typeof req.body?.companyId === 'string'
+        ? req.body.companyId
+        : typeof req.query.companyId === 'string'
+          ? req.query.companyId
+          : null;
+    if (!companyId || !z.string().uuid().safeParse(companyId).success) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'companyId is required.', 400);
+    }
+    const data = await withDb((client) =>
+      validateMomentSetupQuery(client, ctx, companyId, momentId)
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/moments/:momentId/activate', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const body = parseBody(activateMomentSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_ACTIVATE_MOMENT',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, momentId },
+      ctx,
+      resourceType: 'BUSINESS_MOMENT',
+      execute: async (client, b) => {
+        const parsed = b as typeof body & { momentId: string };
+        const r = await activateMomentCommand(
+          client,
+          ctx,
+          parsed.companyId,
+          parsed.momentId,
+          parsed
+        );
+        return { result: r, resourceId: r.momentId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.patch('/moments/:momentId/settings', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const body = parseBody(updateAuthorizedMomentSettingsSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_UPDATE_MOMENT_SETTINGS',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, momentId },
+      ctx,
+      resourceType: 'BUSINESS_MOMENT',
+      execute: async (client, b) => {
+        const parsed = b as typeof body & { momentId: string };
+        const r = await updateAuthorizedMomentSettingsCommand(
+          client,
+          ctx,
+          parsed.companyId,
+          parsed.momentId,
+          parsed
+        );
+        return { result: r, resourceId: r.momentId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.put('/moments/:momentId/capabilities', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const body = parseBody(configureMomentCapabilitiesSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_CONFIGURE_MOMENT_CAPABILITIES',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, momentId },
+      ctx,
+      resourceType: 'BUSINESS_MOMENT',
+      execute: async (client, b) => {
+        const parsed = b as typeof body & { momentId: string };
+        const r = await configureMomentCapabilitiesCommand(
+          client,
+          ctx,
+          parsed.companyId,
+          parsed.momentId,
+          parsed
+        );
+        return { result: r, resourceId: r.momentId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/moments/:momentId/capabilities', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId =
+      typeof req.query.companyId === 'string' ? req.query.companyId : null;
+    if (!companyId || !z.string().uuid().safeParse(companyId).success) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'companyId is required.', 400);
+    }
+    const data = await withDb((client) =>
+      getMomentCapabilitiesQuery(client, ctx, companyId, momentId)
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/moments/:momentId/lifecycle', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const body = parseBody(transitionMomentLifecycleSchema, req.body);
+    const result = await runCommand({
+      operationCode: `BIZ_${body.command.toUpperCase()}`,
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, momentId },
+      ctx,
+      resourceType: 'BUSINESS_MOMENT',
+      execute: async (client, b) => {
+        const parsed = b as typeof body & { momentId: string };
+        const r = await transitionMomentLifecycleCommand(
+          client,
+          ctx,
+          parsed.companyId,
+          parsed.momentId,
+          parsed
+        );
+        return { result: r, resourceId: r.momentId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/moments/:momentId/available-actions', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId =
+      typeof req.query.companyId === 'string' ? req.query.companyId : null;
+    if (!companyId || !z.string().uuid().safeParse(companyId).success) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'companyId is required.', 400);
+    }
+    const data = await withDb((client) =>
+      getAvailableActionsQuery(client, ctx, companyId, momentId)
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
   } catch (e) {
     next(e);
   }

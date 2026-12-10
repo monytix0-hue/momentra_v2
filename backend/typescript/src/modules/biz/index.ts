@@ -32,6 +32,28 @@ export {
   hashInviteCode,
 } from './company-commands';
 export {
+  createMomentSetupDraftCommand,
+  updateMomentSetupCommand,
+  configureMomentCapabilitiesCommand,
+  activateMomentCommand,
+  updateAuthorizedMomentSettingsCommand,
+  transitionMomentLifecycleCommand,
+  validateMomentSetupCompleteness,
+  loadBusinessMoment,
+} from './moment-commands';
+export {
+  listMomentTypesQuery,
+  listCompanyMomentsQuery,
+  getMomentCapabilitiesQuery,
+  validateMomentSetupQuery,
+} from './moment-queries';
+export { listSupportedMomentTypes, isCanonicalMomentType } from './moment-types';
+export {
+  resolveCapability,
+  P25_IMPLEMENTED_CAPABILITIES,
+  forbiddenCapabilitiesForType,
+} from './capability-catalog';
+export {
   evaluateAuthorization,
   assertAuthorized,
   canDelegateRole,

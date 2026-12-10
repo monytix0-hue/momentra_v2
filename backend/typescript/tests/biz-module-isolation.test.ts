@@ -49,7 +49,7 @@ function listTsFiles(dir: string, acc: string[] = []): string[] {
 describe('WP-P2.1 Business module isolation', () => {
   it('exposes canonical module metadata without retired Business types', () => {
     assert.equal(BIZ_MODULE_ID, 'biz');
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.4');
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.5');
     assert.equal(BIZ_HTTP_NAMESPACE, '/v1/biz');
     assert.equal(BIZ_EVENT_NAMESPACE, 'biz.v1');
     assert.equal(BIZ_SCHEMA_NAMESPACE, 'biz');
@@ -153,7 +153,7 @@ describe('WP-P2.1 Business module isolation', () => {
     }
   });
 
-  it('only allows authorized WP-P2.2 additive biz migrations under frds discovery', () => {
+  it('only allows authorized additive biz migrations under frds discovery (V106–V108)', () => {
     let names: string[] = [];
     try {
       names = readdirSync(frdsBusinessDir);
@@ -163,6 +163,7 @@ describe('WP-P2.1 Business module isolation', () => {
     const authorizedBiz = new Set([
       'V106__biz_schema_foundation.sql',
       'V107__biz_tenant_foundation_tables.sql',
+      'V108__biz_moment_lifecycle_setup.sql',
     ]);
     const bizNamed = names.filter((n) => n.toLowerCase().includes('biz') && n.endsWith('.sql'));
     for (const name of bizNamed) {
@@ -171,12 +172,15 @@ describe('WP-P2.1 Business module isolation', () => {
     assert.ok(!names.some((n) => n.startsWith('V103') && !n.includes('drop_business')));
   });
 
-  it('company workspace + AssignRole routes are registered; finance/inventory remain fail-closed', () => {
+  it('company workspace + AssignRole + Moment lifecycle routes are registered; finance/inventory remain fail-closed', () => {
     const source = read(bizRouterFile);
     assert.match(source, /bizRouter\.get\('\/foundation'/);
     assert.match(source, /bizRouter\.get\('\/companies'/);
     assert.match(source, /bizRouter\.post\('\/companies'/);
     assert.match(source, /bizRouter\.post\('\/companies\/:companyId\/roles'/);
+    assert.match(source, /bizRouter\.get\('\/moment-types'/);
+    assert.match(source, /bizRouter\.post\('\/companies\/:companyId\/setup-drafts'/);
+    assert.match(source, /bizRouter\.post\('\/moments\/:momentId\/activate'/);
     assert.match(source, /bizUnimplementedHttp/);
     assert.ok(!/bizRouter\.(get|post|patch|put|delete)\('\/(commands|finance|inventory|orders)/.test(source));
     assert.ok(!source.includes('approval-policies'));
@@ -206,9 +210,9 @@ describe('WP-P2.1 /v1/biz HTTP surface (isolated router)', () => {
 
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
-    assert.equal(foundation.body.workPackage, 'WP-P2.4');
+    assert.equal(foundation.body.workPackage, 'WP-P2.5');
     assert.equal(foundation.body.runtimeEnabled, false);
-    assert.equal(foundation.body.operationalCommandsRegistered, 6);
+    assert.equal(foundation.body.operationalCommandsRegistered, 14);
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.emergencyAccessEnabled, false);
 
