@@ -1,19 +1,23 @@
 /**
- * WP-P3.3 — Receivables / payables opening obligation commands.
- * Writes biz.obligation + audit/event/outbox via shared runCommand path.
- * No settlement (P3.4). No invented journal templates (none frozen for opening_ar/ap).
+ * WP-P3.3 + AMD-FIN-001 — Opening receivable/payable with atomic JT_OPENING_* journals.
+ * EQUITY offset with opening_classification=OPENING_BALANCE. No revenue/expense/cash/stock/GST.
  */
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import type { RequestContext } from '../../platform/request-context/context';
+import { requireAccountingCutoverOn } from './accounting-cutover';
 import { assertAuthorized } from './authz/authorize';
 import { loadMomentGrantPermissions } from './authz/moment-access';
 import { normalizeRoleTemplateId } from './authz/role-templates';
 import { assertIsoCurrencyCode, parseMoneyDecimal } from './decimal';
-import { enableCompanyAccounts } from './financial-accounts';
+import {
+  assertJournalAccountEligible,
+  enableCompanyAccounts,
+} from './financial-accounts';
+import { persistBalancedJournalEntry } from './journal-foundation';
 import { recordBizCommandSideEffects } from './events';
-import { assertActiveCompanyMember } from './membership-authz';
+import { assertActiveCompanyMember, loadCompany } from './membership-authz';
 import { loadBusinessMoment } from './moment-commands';
 import type { RecordOpeningObligationInput } from './schemas';
 
@@ -23,6 +27,10 @@ export const P33_OBLIGATION_COMMANDS = [
 ] as const;
 
 export type P33ObligationCommand = (typeof P33_OBLIGATION_COMMANDS)[number];
+
+export const JT_OPENING_AR = 'JT_OPENING_AR';
+export const JT_OPENING_AP = 'JT_OPENING_AP';
+export const OPENING_CLASSIFICATION = 'OPENING_BALANCE' as const;
 
 const DOMAIN = 'BUSINESS';
 
@@ -98,12 +106,11 @@ async function assertOpeningActor(
   return { company, membership, moment };
 }
 
-async function assertOptionalParty(
+async function assertRequiredParty(
   client: PoolClient,
   companyId: string,
-  partyId: string | null | undefined
+  partyId: string
 ): Promise<void> {
-  if (!partyId) return;
   const r = await client.query(
     `SELECT 1 FROM biz.party WHERE company_id = $1 AND party_id = $2 AND status = 'ACTIVE'`,
     [companyId, partyId]
@@ -134,47 +141,145 @@ async function insertOpeningObligation(
   outstandingAmount: string;
   currencyCode: string;
   version: number;
-  journalPosting: 'DEFERRED_NO_FROZEN_TEMPLATE';
+  journalEntryId: string;
+  postingTemplateId: string;
+  accountingCompleteness: 'JOURNAL_BACKED';
+  journalPosting: 'POSTED';
+  settlementEligible: false;
+  accountingCutoverOn: string;
+  openingClassification: typeof OPENING_CLASSIFICATION;
   eventIds: string[];
 }> {
   const companyId = body.companyId;
   const momentId = body.momentId;
   await assertOpeningActor(client, ctx, companyId, momentId);
-  await assertOptionalParty(client, companyId, body.partyId);
+  await assertRequiredParty(client, companyId, body.partyId);
+
+  const cutoverOn = await requireAccountingCutoverOn(client, companyId);
+  const company = await loadCompany(client, companyId);
+  if (!company) {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Company not found.', 404);
+  }
 
   const currencyCode = assertIsoCurrencyCode(body.currencyCode);
+  if (currencyCode !== company.baseCurrencyCode) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Opening balances require company base currency (FX opening blocked).',
+      400,
+      {
+        reasonCode: 'OPENING_CURRENCY_BASE_REQUIRED',
+        currencyCode,
+        baseCurrencyCode: company.baseCurrencyCode,
+      }
+    );
+  }
+
   const amount = parseMoneyDecimal(body.amount, currencyCode, {
     allowZero: false,
     field: 'amount',
   });
 
-  const accountCode = kind === 'RECEIVABLE' ? 'AR' : 'AP';
+  const primaryAccount = kind === 'RECEIVABLE' ? 'AR' : 'AP';
   await enableCompanyAccounts(client, {
     companyId,
-    accountCodes: [accountCode, 'EQUITY'],
+    accountCodes: [primaryAccount, 'EQUITY'],
     actorUserId: ctx.userId,
   });
+  await assertJournalAccountEligible(client, companyId, primaryAccount);
+  await assertJournalAccountEligible(client, companyId, 'EQUITY');
 
   const obligationId = randomUUID();
+  const sourceCommandId = `${commandId}:${obligationId}`;
+  const templateId = kind === 'RECEIVABLE' ? JT_OPENING_AR : JT_OPENING_AP;
+  const sourceDocumentType = kind === 'RECEIVABLE' ? 'OPENING_RECEIVABLE' : 'OPENING_PAYABLE';
+
+  const lines =
+    kind === 'RECEIVABLE'
+      ? [
+          {
+            accountCode: 'AR',
+            debitBase: amount,
+            creditBase: '0',
+            partyId: body.partyId,
+            lineMemo: 'Opening receivable (AR)',
+          },
+          {
+            accountCode: 'EQUITY',
+            debitBase: '0',
+            creditBase: amount,
+            lineMemo: 'Opening balance equity offset',
+          },
+        ]
+      : [
+          {
+            accountCode: 'EQUITY',
+            debitBase: amount,
+            creditBase: '0',
+            lineMemo: 'Opening balance equity offset',
+          },
+          {
+            accountCode: 'AP',
+            debitBase: '0',
+            creditBase: amount,
+            partyId: body.partyId,
+            lineMemo: 'Opening payable (AP)',
+          },
+        ];
+
+  // Guard: never post through SUSPENSE / SALES / EXPENSE for opening.
+  for (const line of lines) {
+    if (line.accountCode === 'SUSPENSE' || line.accountCode === 'SALES' || line.accountCode === 'EXPENSE') {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'Invalid opening account mapping.', 400, {
+        reasonCode: 'OPENING_ACCOUNT_FORBIDDEN',
+        accountCode: line.accountCode,
+      });
+    }
+  }
+
   await client.query(
     `INSERT INTO biz.obligation (
        obligation_id, company_id, moment_id, obligation_kind, party_id,
        currency_code, original_amount, outstanding_amount, status, due_on,
+       original_obligation_on, opening_classification,
        version, created_by_user_id, updated_by_user_id
      ) VALUES (
-       $1,$2,$3,$4,$5,$6,$7::numeric,$7::numeric,'OPEN',$8,1,$9,$9
+       $1,$2,$3,$4,$5,$6,$7::numeric,$7::numeric,'OPEN',$8,$9,$10,1,$11,$11
      )`,
     [
       obligationId,
       companyId,
       momentId,
       kind,
-      body.partyId ?? null,
+      body.partyId,
       currencyCode,
       amount,
       body.dueOn ?? null,
+      body.originalObligationOn ?? null,
+      OPENING_CLASSIFICATION,
       ctx.userId,
     ]
+  );
+
+  const { journalEntryId } = await persistBalancedJournalEntry(client, {
+    companyId,
+    momentId,
+    businessEffectiveOn: cutoverOn,
+    baseCurrencyCode: currencyCode,
+    sourceCommandId,
+    sourceDocumentType,
+    sourceDocumentId: obligationId,
+    memo: `${templateId} ${kind} opening`,
+    lines,
+    actorUserId: ctx.userId,
+    status: 'POSTED',
+  });
+
+  await client.query(
+    `UPDATE biz.obligation
+     SET journal_entry_id = $2, updated_at = now(), updated_by_user_id = $3
+     WHERE obligation_id = $1`,
+    [obligationId, journalEntryId, ctx.userId]
   );
 
   const snapshot = {
@@ -182,14 +287,21 @@ async function insertOpeningObligation(
     companyId,
     momentId,
     obligationKind: kind,
-    partyId: body.partyId ?? null,
+    partyId: body.partyId,
     currencyCode,
     originalAmount: amount,
     outstandingAmount: amount,
     status: 'OPEN',
     dueOn: body.dueOn ?? null,
+    originalObligationOn: body.originalObligationOn ?? null,
+    accountingCutoverOn: cutoverOn,
+    openingClassification: OPENING_CLASSIFICATION,
+    postingTemplateId: templateId,
+    journalEntryId,
+    accountingCompleteness: 'JOURNAL_BACKED' as const,
+    journalPosting: 'POSTED' as const,
+    settlementEligible: false as const,
     memo: body.memo ?? null,
-    journalPosting: 'DEFERRED_NO_FROZEN_TEMPLATE' as const,
     version: 1,
   };
 
@@ -222,7 +334,13 @@ async function insertOpeningObligation(
     outstandingAmount: amount,
     currencyCode,
     version: 1,
-    journalPosting: 'DEFERRED_NO_FROZEN_TEMPLATE',
+    journalEntryId,
+    postingTemplateId: templateId,
+    accountingCompleteness: 'JOURNAL_BACKED',
+    journalPosting: 'POSTED',
+    settlementEligible: false,
+    accountingCutoverOn: cutoverOn,
+    openingClassification: OPENING_CLASSIFICATION,
     eventIds: [domainEventId],
   };
 }

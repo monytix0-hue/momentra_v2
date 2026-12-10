@@ -1,0 +1,38 @@
+{
+  "templates": [
+    {
+      "templateId": "JT_OPENING_AR",
+      "commands": [
+        "RecordOpeningReceivable"
+      ],
+      "lines": [
+        {
+          "account": "AR",
+          "side": "DEBIT"
+        },
+        {
+          "account": "EQUITY",
+          "side": "CREDIT",
+          "classification": "OPENING_BALANCE"
+        }
+      ]
+    },
+    {
+      "templateId": "JT_OPENING_AP",
+      "commands": [
+        "RecordOpeningPayable"
+      ],
+      "lines": [
+        {
+          "account": "EQUITY",
+          "side": "DEBIT",
+          "classification": "OPENING_BALANCE"
+        },
+        {
+          "account": "AP",
+          "side": "CREDIT"
+        }
+      ]
+    }
+  ]
+}

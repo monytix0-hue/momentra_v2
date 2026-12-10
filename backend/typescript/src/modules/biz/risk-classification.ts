@@ -1,6 +1,6 @@
 /**
- * AMD-D12-001 — Deterministic risk classification contract (PD-D12-02).
- * Server-derived vocabulary only. No AI scoring. No client downgrade.
+ * AMD-D12-001 + AMD-FIN-001 — Deterministic risk classification.
+ * Server-derived vocabulary only. No AI scoring. No client downgrade. No monetary thresholds.
  */
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 
@@ -23,15 +23,39 @@ export type RiskClassificationOutcome =
   | { status: 'CLASSIFIED'; evidence: RiskClassificationEvidence }
   | { status: 'UNAVAILABLE'; reasonCode: 'NO_APPROVED_CLASSIFIER' };
 
+const OPENING_COMMANDS = new Set(['RecordOpeningReceivable', 'RecordOpeningPayable']);
+
 /**
- * Foundation commands have no approved product-specific risk rules yet.
- * Returns UNAVAILABLE — callers must fail closed when a policy requires risk.
+ * AMD-FIN-001-RISK-01: Opening AR/AP equity-offset cutover postings classify as MEDIUM.
+ * Integrity failures remain hard rejects (not remapped to risk).
  */
-export function classifyCommandRisk(_input: {
+export function classifyCommandRisk(input: {
   commandId: string;
   companyId: string;
   facts?: Record<string, unknown>;
 }): RiskClassificationOutcome {
+  if (OPENING_COMMANDS.has(input.commandId)) {
+    return {
+      status: 'CLASSIFIED',
+      evidence: {
+        result: 'MEDIUM',
+        classificationVersion: 'amd-fin-001.v1',
+        reasonCodes: ['OPENING_BALANCE_EQUITY_OFFSET'],
+        sourceReferences: [
+          'AMD-FIN-001',
+          'DEC-FIN-RISK-OPEN-01',
+          'DEC-FIN-OPEN-OFFSET-01',
+          'DEC-FIN-OPEN-JT-01',
+        ],
+        inputFacts: {
+          commandId: input.commandId,
+          companyId: input.companyId,
+          ...(input.facts ?? {}),
+        },
+      },
+    };
+  }
+
   return { status: 'UNAVAILABLE', reasonCode: 'NO_APPROVED_CLASSIFIER' };
 }
 

@@ -112,4 +112,5 @@ V112__biz_approval_d12_policy_dimensions.sql
 V113__biz_journal_foundation.sql
 V114__biz_financial_accounts_foundation.sql
 V115__biz_obligation_foundation.sql
+V116__biz_opening_accounting_amd_fin_001.sql
 V103__drop_business_v4_teardown.sql

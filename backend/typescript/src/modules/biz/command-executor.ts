@@ -185,7 +185,7 @@ async function dispatchImplemented(
       return { result: r as unknown as Record<string, unknown>, resourceId: r.companyId };
     }
     case 'UpdateCompanySettings': {
-      const body = parseStrict(updateCompanySettingsSchema, pick(merged, ['displayName','settings','expectedVersion','baseCurrencyCode','status','ownerUserId','actorUserId']));
+      const body = parseStrict(updateCompanySettingsSchema, pick(merged, ['displayName','settings','accountingCutoverOn','expectedVersion','baseCurrencyCode','status','ownerUserId','actorUserId']));
       const companyId = String(merged.companyId);
       const r = await updateCompanySettingsCommand(client, ctx, companyId, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: r.companyId };
@@ -420,6 +420,7 @@ async function dispatchImplemented(
           'amount',
           'currencyCode',
           'partyId',
+          'originalObligationOn',
           'dueOn',
           'memo',
           'ownerUserId',
@@ -438,6 +439,7 @@ async function dispatchImplemented(
           'amount',
           'currencyCode',
           'partyId',
+          'originalObligationOn',
           'dueOn',
           'memo',
           'ownerUserId',

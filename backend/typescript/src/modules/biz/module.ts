@@ -2,7 +2,7 @@
  * AMD-D12-001 + WP-P3.1 scaffold + WP-P3.2 accounts (non-posting).
  *
  * Namespace: /v1/biz (and /api/v1/biz via app compatibility mount).
- * Schema: biz (V106–V115 foundation / D-12 / journal / accounts / obligations).
+ * Schema: biz (V106–V116 foundation / D-12 / journal / accounts / obligations / AMD-FIN-001).
  * Events: biz.v1.* via shared platform outbox (ENG-P14-04); production workers not activated.
  *
  * Does not restore retired modules/business. Does not activate sales/collection/inventory posting engines.

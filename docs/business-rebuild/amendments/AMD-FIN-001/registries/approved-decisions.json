@@ -1,0 +1,12 @@
+{
+  "amendmentId": "AMD-FIN-001",
+  "approvedDecisions": [
+    "DEC-FIN-OPEN-OFFSET-01",
+    "DEC-FIN-OPEN-JT-01",
+    "DEC-FIN-OPEN-TIMING-01",
+    "DEC-FIN-OPEN-DATE-01",
+    "DEC-FIN-RISK-OPEN-01",
+    "DEC-FIN-SETTLE-ELIG-01"
+  ],
+  "decisionCount": 6
+}

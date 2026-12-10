@@ -20,6 +20,7 @@ import {
   throwUnauthorizedCompanyAccess,
   type CompanyRow,
 } from './membership-authz';
+import { assertCutoverChangeAllowed } from './accounting-cutover';
 import { BIZ_ROLE_OWNER, isOwnerRole } from './roles';
 import type {
   AssignRoleInput,
@@ -175,6 +176,7 @@ export interface UpdateCompanySettingsResult {
   version: number;
   displayName: string;
   settings: Record<string, unknown>;
+  accountingCutoverOn: string | null;
   warnings: unknown[];
   eventIds: string[];
 }
@@ -205,19 +207,43 @@ export async function updateCompanySettingsCommand(
   const locked = await lockCompanyMemberships(client, companyId);
   assertLockedActorCanUpdateSettings(locked, ctx);
 
+  await assertCutoverChangeAllowed(
+    client,
+    companyId,
+    body.accountingCutoverOn,
+    company.accountingCutoverOn
+  );
+
   const nextSettings = mergeSettings(company.settingsJson, body.settings);
   const nextName = body.displayName ?? company.displayName;
+  const nextCutover =
+    body.accountingCutoverOn !== undefined
+      ? body.accountingCutoverOn
+      : company.accountingCutoverOn;
 
-  const updated = await client.query<{ version: string; display_name: string; settings_json: Record<string, unknown> }>(
+  const updated = await client.query<{
+    version: string;
+    display_name: string;
+    settings_json: Record<string, unknown>;
+    accounting_cutover_on: string | null;
+  }>(
     `UPDATE biz.company
      SET display_name = $2,
          settings_json = $3::jsonb,
+         accounting_cutover_on = $4::date,
          version = version + 1,
          updated_at = now(),
-         updated_by_user_id = $4
-     WHERE company_id = $1 AND version = $5
-     RETURNING version, display_name, settings_json`,
-    [companyId, nextName, JSON.stringify(nextSettings), ctx.userId, body.expectedVersion]
+         updated_by_user_id = $5
+     WHERE company_id = $1 AND version = $6
+     RETURNING version, display_name, settings_json, accounting_cutover_on::text AS accounting_cutover_on`,
+    [
+      companyId,
+      nextName,
+      JSON.stringify(nextSettings),
+      nextCutover,
+      ctx.userId,
+      body.expectedVersion,
+    ]
   );
   if (!updated.rows[0]) {
     throw new AppError(ErrorCode.VERSION_CONFLICT, 'Company version conflict.', 409);
@@ -232,7 +258,11 @@ export async function updateCompanySettingsCommand(
     aggregateId: companyId,
     scopeType: 'COMPANY',
     scopeId: companyId,
-    payload: { companyId, version: Number(updated.rows[0].version) },
+    payload: {
+      companyId,
+      version: Number(updated.rows[0].version),
+      accountingCutoverOn: updated.rows[0].accounting_cutover_on,
+    },
     auditActionCode: 'BIZ_COMPANY_SETTINGS_UPDATE',
     auditResourceType: 'COMPANY',
     auditResourceId: companyId,
@@ -240,6 +270,7 @@ export async function updateCompanySettingsCommand(
       companyId,
       displayName: updated.rows[0].display_name,
       settings: updated.rows[0].settings_json,
+      accountingCutoverOn: updated.rows[0].accounting_cutover_on,
       version: Number(updated.rows[0].version),
     },
   });
@@ -251,6 +282,7 @@ export async function updateCompanySettingsCommand(
     version: Number(updated.rows[0].version),
     displayName: updated.rows[0].display_name,
     settings: updated.rows[0].settings_json,
+    accountingCutoverOn: updated.rows[0].accounting_cutover_on,
     warnings: [],
     eventIds: [domainEventId],
   };

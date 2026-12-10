@@ -1,0 +1,127 @@
+{
+  "amendmentId": "AMD-FIN-001",
+  "architectureVersion": "momentra-business-v1-architecture",
+  "schemaVersion": "1.0.0-checkpoint",
+  "generatedAt": "2026-12-10T09:15:00Z",
+  "originalFreezeCommit": "c85b4cda437971cfebe43bf0b93b78fe56e97af2",
+  "originalManifestRawSha256": "7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0",
+  "originalManifestSelfChecksumSha256": "fc5bc9b62c9df842235fc36633ab5479ddb62524ff23a498c86cc39fec62d5df",
+  "p33ObligationCheckpoint": "2f281df1858a6e4453fdc4f8ed6f3c8750317985",
+  "approvedDecisions": 6,
+  "files": [
+    {
+      "path": "ACCEPTANCE_MATRIX.md",
+      "sha256": "8a0a8833098e03dfb90d05ce885e6dfaa05cb36942f094e14658f35d2e42d86d",
+      "bytes": 737
+    },
+    {
+      "path": "ACCOUNTING_COMPLETENESS_CONTRACT.md",
+      "sha256": "3d7b091dc4109353a9676b6d768cbf97e0c0782b6c08ad7bb4d42d8028733c9f",
+      "bytes": 525
+    },
+    {
+      "path": "ACCOUNTING_CUTOVER_CONTRACT.md",
+      "sha256": "48788879564aa60000c65c798c66175fab3caa382fb98d517b2cd2484001bf98",
+      "bytes": 491
+    },
+    {
+      "path": "ACCOUNT_MAPPING.md",
+      "sha256": "1197868eb9992c761dbd1f85e74e25e5dff76a17eb4a8c2925bc7a1c892c694e",
+      "bytes": 443
+    },
+    {
+      "path": "APPROVED_DECISIONS.md",
+      "sha256": "7b01d26559110c296be87b4146564428bd5ac534d50bcff5c9222a12588dfe81",
+      "bytes": 1063
+    },
+    {
+      "path": "ARCHITECTURE_SUPPLEMENT.md",
+      "sha256": "3773f870ab42824982defcf48018d623d9b1bc85d729cc99da9757de3ab42c61",
+      "bytes": 1084
+    },
+    {
+      "path": "ATOMICITY_VERIFICATION.md",
+      "sha256": "bfd6e51f9dcb68ef49b1f467af054898f47ed3799cb402d6e0928588ed9f5479",
+      "bytes": 304
+    },
+    {
+      "path": "CHECKPOINT_FILE_INVENTORY.md",
+      "sha256": "3c1ef310da06b53178b8bc3c96e1a41a15675b66aee8753500355cd4ab8c65e7",
+      "bytes": 669
+    },
+    {
+      "path": "CONTRACT_CHANGE_MATRIX.md",
+      "sha256": "07f28354abd18834ab98fdaddea33ae219ea539246103ea2704f04461aa594bb",
+      "bytes": 671
+    },
+    {
+      "path": "DATABASE_AMENDMENT.md",
+      "sha256": "c44309cd5baab1c5d5b785033d2ca4e2b5df54fdd7ffe7c12cc9c070b4167405",
+      "bytes": 484
+    },
+    {
+      "path": "EXIT_GATE.md",
+      "sha256": "74364d6a0c764626911b550b68d5ed134969eb880b45b208bd139c288f74e568",
+      "bytes": 404
+    },
+    {
+      "path": "OPENING_JOURNAL_TEMPLATES.md",
+      "sha256": "42ceb17582c1e659b83e90ae54d854cdda0ce587b3c4f3c2c632ea1978f947f0",
+      "bytes": 502
+    },
+    {
+      "path": "PROPOSAL.md",
+      "sha256": "6e12ae3e60567fda1f6b996809c44b045484915b9b72f2eaac98fd8195a38a1b",
+      "bytes": 1279
+    },
+    {
+      "path": "RECONCILIATION_CONTRACT.md",
+      "sha256": "f182a10784bb1d5f3027a5f367db01597cdf08dac04a376c88b280a2c5adbd7b",
+      "bytes": 444
+    },
+    {
+      "path": "REGRESSION_RECONCILIATION.md",
+      "sha256": "a5ddcb42be49b7a7a87395c9551952e4ecf615d17a671b2805882ecedb5968cf",
+      "bytes": 163
+    },
+    {
+      "path": "RELEASE_GATES.md",
+      "sha256": "1fb87e1b553b8dd3a4fbbbc15bf388ee14bd4dbd0867a6c5ad4f24507ad11369",
+      "bytes": 138
+    },
+    {
+      "path": "RISK_CLASSIFICATION_BOUNDARY.md",
+      "sha256": "6d5d12473e751776f690a0106ae226efeec2300d5a1f9f110329e9b42018b17f",
+      "bytes": 364
+    },
+    {
+      "path": "SECURITY_VERIFICATION.md",
+      "sha256": "d8e3518240cc670ac6b4f3106152dd2461262e73418d855b579ac2a56e1df807",
+      "bytes": 217
+    },
+    {
+      "path": "SETTLEMENT_ELIGIBILITY_CONTRACT.md",
+      "sha256": "32f4cd3d562b059e95369b366a890f927cb6c5ee898126069339eb1f651c5f7a",
+      "bytes": 352
+    },
+    {
+      "path": "registries/approved-decisions.json",
+      "sha256": "00c0dc20d060c77b8667c0261273230230d2e88758998d2816624d07f2a9846a",
+      "bytes": 258
+    },
+    {
+      "path": "registries/opening-journal-templates.json",
+      "sha256": "04589531143360ba7a125a17ec6552906a747513f958e80c4297c54c8cae15cf",
+      "bytes": 695
+    }
+  ],
+  "unauthorizedScopeChanges": 0,
+  "dependencyCycles": 0,
+  "releaseGatesWeakened": false,
+  "businessRegression": "189 PASS / 0 FAIL",
+  "bizTables": 23,
+  "executableCommands": 31,
+  "migration": "V116",
+  "verdict": "PASS \u2014 AMD-FIN-001 OPENING ACCOUNTING IMPLEMENTED AND CHECKPOINTED",
+  "manifestSelfChecksumSha256": "7aca66882b14e2b8ff52cf77eb5f7bb14b8cc7a650d2595c3a76e71c7d7813ac"
+}

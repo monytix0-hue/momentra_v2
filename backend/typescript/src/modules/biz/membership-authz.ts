@@ -25,6 +25,7 @@ export interface CompanyRow {
   baseCurrencyCode: string;
   status: CompanyStatus;
   settingsJson: Record<string, unknown>;
+  accountingCutoverOn: string | null;
   version: number;
   createdAt: string;
   updatedAt: string;
@@ -45,11 +46,13 @@ export async function loadCompany(
     base_currency_code: string;
     status: CompanyStatus;
     settings_json: Record<string, unknown>;
+    accounting_cutover_on: string | null;
     version: string;
     created_at: Date;
     updated_at: Date;
   }>(
-    `SELECT company_id, display_name, base_currency_code, status, settings_json, version,
+    `SELECT company_id, display_name, base_currency_code, status, settings_json,
+            accounting_cutover_on::text AS accounting_cutover_on, version,
             created_at, updated_at
      FROM biz.company
      WHERE company_id = $1`,
@@ -63,6 +66,7 @@ export async function loadCompany(
     baseCurrencyCode: row.base_currency_code,
     status: row.status,
     settingsJson: row.settings_json ?? {},
+    accountingCutoverOn: row.accounting_cutover_on ?? null,
     version: Number(row.version),
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),

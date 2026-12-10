@@ -1,7 +1,5 @@
 /**
- * WP-P3.3 — Tenant-aware obligation queries (operational finance visibility).
- * Does not invent verified zero balances for uninitialized accounts.
- * Does not expose profit statements.
+ * WP-P3.3 + AMD-FIN-001 — Tenant-aware obligation queries with accounting completeness.
  */
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
@@ -10,6 +8,77 @@ import { assertAuthorized } from './authz/authorize';
 import { loadMomentGrantPermissions } from './authz/moment-access';
 import { normalizeRoleTemplateId } from './authz/role-templates';
 import { assertActiveCompanyMember } from './membership-authz';
+
+export type AccountingCompleteness = 'ACCOUNTING_INCOMPLETE' | 'JOURNAL_BACKED';
+
+async function verifyJournalBackedEvidence(
+  client: PoolClient,
+  row: {
+    company_id: string;
+    obligation_id: string;
+    journal_entry_id: string | null;
+    original_amount: string;
+    currency_code: string;
+    obligation_kind: string;
+  }
+): Promise<boolean> {
+  if (!row.journal_entry_id) return false;
+  const je = await client.query<{
+    journal_entry_id: string;
+    company_id: string;
+    source_document_id: string | null;
+    source_document_type: string | null;
+    base_currency_code: string;
+    status: string;
+  }>(
+    `SELECT journal_entry_id, company_id, source_document_id, source_document_type,
+            base_currency_code, status
+     FROM biz.journal_entry
+     WHERE journal_entry_id = $1`,
+    [row.journal_entry_id]
+  );
+  const entry = je.rows[0];
+  if (!entry) return false;
+  if (entry.company_id !== row.company_id) return false;
+  if (entry.source_document_id !== row.obligation_id) return false;
+  if (entry.status !== 'POSTED') return false;
+  const expectedType =
+    row.obligation_kind === 'RECEIVABLE' ? 'OPENING_RECEIVABLE' : 'OPENING_PAYABLE';
+  if (entry.source_document_type !== expectedType) return false;
+  if (entry.base_currency_code.trim() !== row.currency_code.trim()) return false;
+
+  const lines = await client.query<{ account_code: string; debit_base: string; credit_base: string }>(
+    `SELECT account_code, debit_base::text, credit_base::text
+     FROM biz.journal_line WHERE journal_entry_id = $1`,
+    [row.journal_entry_id]
+  );
+  if (lines.rows.length < 2) return false;
+  let debit = 0n;
+  let credit = 0n;
+  let scale = 4;
+  for (const l of lines.rows) {
+    const [dw, df = ''] = l.debit_base.split('.');
+    const [cw, cf = ''] = l.credit_base.split('.');
+    scale = Math.max(scale, df.length, cf.length);
+  }
+  const toInt = (v: string) => {
+    const [w, f = ''] = v.split('.');
+    return BigInt(w + f.padEnd(scale, '0'));
+  };
+  for (const l of lines.rows) {
+    debit += toInt(l.debit_base);
+    credit += toInt(l.credit_base);
+  }
+  if (debit !== credit) return false;
+  if (lines.rows.some((l) => l.account_code === 'SUSPENSE' || l.account_code === 'SALES' || l.account_code === 'EXPENSE')) {
+    return false;
+  }
+  const hasEquity = lines.rows.some((l) => l.account_code === 'EQUITY');
+  const hasPrimary = lines.rows.some((l) =>
+    row.obligation_kind === 'RECEIVABLE' ? l.account_code === 'AR' : l.account_code === 'AP'
+  );
+  return hasEquity && hasPrimary;
+}
 
 export async function listCompanyObligations(
   client: PoolClient,
@@ -32,7 +101,13 @@ export async function listCompanyObligations(
     outstandingAmount: string;
     status: string;
     dueOn: string | null;
+    originalObligationOn: string | null;
+    openingClassification: string | null;
+    journalEntryId: string | null;
     version: number;
+    accountingCompleteness: AccountingCompleteness;
+    journalPosting: 'POSTED' | 'DEFERRED_NO_FROZEN_TEMPLATE';
+    settlementEligible: boolean;
   }>
 > {
   const { company, membership } = await assertActiveCompanyMember(client, ctx, input.companyId);
@@ -80,23 +155,21 @@ export async function listCompanyObligations(
     outstanding_amount: string;
     status: string;
     due_on: string | null;
+    original_obligation_on: string | null;
+    opening_classification: string | null;
+    journal_entry_id: string | null;
     version: string;
-    journal_backed: boolean;
   }>(
-    `SELECT o.obligation_id, o.company_id, o.moment_id, o.obligation_kind, o.party_id,
-            o.currency_code, o.original_amount::text, o.outstanding_amount::text,
-            o.status, o.due_on::text, o.version::text,
-            EXISTS (
-              SELECT 1 FROM biz.journal_entry je
-              WHERE je.company_id = o.company_id
-                AND je.source_document_id = o.obligation_id
-            ) AS journal_backed
-     FROM biz.obligation o
-     WHERE o.company_id = $1
-       AND ($2::uuid IS NULL OR o.moment_id = $2)
-       AND ($3::text IS NULL OR o.obligation_kind = $3)
-       AND ($4::text IS NULL OR o.status = $4)
-     ORDER BY o.created_at DESC
+    `SELECT obligation_id, company_id, moment_id, obligation_kind, party_id,
+            currency_code, original_amount::text, outstanding_amount::text,
+            status, due_on::text, original_obligation_on::text,
+            opening_classification, journal_entry_id, version::text
+     FROM biz.obligation
+     WHERE company_id = $1
+       AND ($2::uuid IS NULL OR moment_id = $2)
+       AND ($3::text IS NULL OR obligation_kind = $3)
+       AND ($4::text IS NULL OR status = $4)
+     ORDER BY created_at DESC
      LIMIT 200`,
     [
       input.companyId,
@@ -106,9 +179,10 @@ export async function listCompanyObligations(
     ]
   );
 
-  return rows.rows.map((r) => {
-    const journalBacked = Boolean(r.journal_backed);
-    return {
+  const out = [];
+  for (const r of rows.rows) {
+    const journalBacked = await verifyJournalBackedEvidence(client, r);
+    out.push({
       obligationId: r.obligation_id,
       companyId: r.company_id,
       momentId: r.moment_id,
@@ -119,12 +193,19 @@ export async function listCompanyObligations(
       outstandingAmount: r.outstanding_amount,
       status: r.status,
       dueOn: r.due_on,
+      originalObligationOn: r.original_obligation_on,
+      openingClassification: r.opening_classification,
+      journalEntryId: r.journal_entry_id,
       version: Number(r.version),
-      // Durable derived evidence (no schema amendment): journal presence is authoritative.
-      // Incomplete opening obligations must not be treated as journal-backed balances.
-      accountingCompleteness: journalBacked ? 'JOURNAL_BACKED' : 'ACCOUNTING_INCOMPLETE',
-      journalPosting: journalBacked ? 'POSTED' : 'DEFERRED_NO_FROZEN_TEMPLATE',
-      settlementEligible: false, // P3.4 fail-closed until journal-backed + settlement engine
-    };
-  });
+      accountingCompleteness: journalBacked
+        ? ('JOURNAL_BACKED' as const)
+        : ('ACCOUNTING_INCOMPLETE' as const),
+      journalPosting: journalBacked
+        ? ('POSTED' as const)
+        : ('DEFERRED_NO_FROZEN_TEMPLATE' as const),
+      // JOURNAL_BACKED necessary but not sufficient — settlement engine is WP-P3.4.
+      settlementEligible: false,
+    });
+  }
+  return out;
 }

@@ -1,5 +1,5 @@
 /**
- * WP-P3.3 — Receivables/payables obligation foundation (disposable DB).
+ * WP-P3.3 + AMD-FIN-001 — Obligation foundation with journal-backed openings.
  */
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -43,14 +43,27 @@ async function setupOpeningMoment(owner: string) {
     .send({ displayName: 'Obligation Co', baseCurrencyCode: 'INR' });
   assert.equal(created.status, 201, JSON.stringify(created.body));
   const companyId = created.body.data.companyId as string;
+
+  const cutover = await request(app)
+    .post('/v1/biz/commands')
+    .set(auth(owner))
+    .set(idem())
+    .send({
+      commandType: 'UpdateCompanySettings',
+      schemaVersion: 'biz.v1',
+      companyId,
+      payload: {
+        accountingCutoverOn: '2024-04-01',
+        expectedVersion: created.body.data.version,
+      },
+    });
+  assert.equal(cutover.status, 200, JSON.stringify(cutover.body));
+
   const draft = await request(app)
     .post(`/v1/biz/companies/${companyId}/setup-drafts`)
     .set(auth(owner))
     .set(idem())
-    .send({
-      momentType: 'TRADING_DISTRIBUTION',
-      displayName: 'Trading',
-    });
+    .send({ momentType: 'TRADING_DISTRIBUTION', displayName: 'Trading' });
   assert.equal(draft.status, 201, JSON.stringify(draft.body));
   const momentId = draft.body.data.momentId as string;
   const caps = await request(app)
@@ -69,7 +82,21 @@ async function setupOpeningMoment(owner: string) {
     .set(idem())
     .send({ companyId, expectedVersion: caps.body.data.version });
   assert.equal(act.status, 200, JSON.stringify(act.body));
-  return { companyId, momentId };
+
+  const customer = await request(app)
+    .post('/v1/biz/commands')
+    .set(auth(owner))
+    .set(idem())
+    .send({
+      commandType: 'CreateCustomer',
+      schemaVersion: 'biz.v1',
+      companyId,
+      payload: { displayName: 'Party' },
+    });
+  assert.equal(customer.status, 200, JSON.stringify(customer.body));
+  const partyId = customer.body.data.resource.partyId as string;
+
+  return { companyId, momentId, partyId };
 }
 
 describe('WP-P3.3 obligation foundation', () => {
@@ -82,7 +109,7 @@ describe('WP-P3.3 obligation foundation', () => {
     await closePool();
   });
 
-  it('V115 obligation catalog present; PUBLIC revoked; executable count 31', async () => {
+  it('V115/V116 obligation catalog present; PUBLIC revoked; executable count 31', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema='biz' AND table_type='BASE TABLE'`
@@ -100,9 +127,9 @@ describe('WP-P3.3 obligation foundation', () => {
     assert.equal(P28_IMPLEMENTED_COMMANDS.length, 31);
   });
 
-  it('AT-CMD-RecordOpeningReceivable/Payable: commit obligation; list; reject without capability', async () => {
+  it('AT-CMD-RecordOpeningReceivable/Payable: journal-backed; list completeness', async () => {
     const owner = `obl-${randomUUID()}`;
-    const { companyId, momentId } = await setupOpeningMoment(owner);
+    const { companyId, momentId, partyId } = await setupOpeningMoment(owner);
 
     const ar = await request(app)
       .post('/v1/biz/commands')
@@ -113,12 +140,25 @@ describe('WP-P3.3 obligation foundation', () => {
         schemaVersion: 'biz.v1',
         companyId,
         momentId,
-        payload: { amount: '1500.50', currencyCode: 'INR' },
+        payload: { amount: '1500.50', currencyCode: 'INR', partyId },
       });
     assert.equal(ar.status, 200, JSON.stringify(ar.body));
     assert.equal(ar.body.data.status, 'COMMITTED');
     assert.equal(ar.body.data.obligationKind, 'RECEIVABLE');
-    assert.equal(ar.body.data.journalPosting, 'DEFERRED_NO_FROZEN_TEMPLATE');
+    assert.equal(ar.body.data.journalPosting, 'POSTED');
+    assert.equal(ar.body.data.accountingCompleteness, 'JOURNAL_BACKED');
+
+    const supplier = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(owner))
+      .set(idem())
+      .send({
+        commandType: 'CreateSupplier',
+        schemaVersion: 'biz.v1',
+        companyId,
+        payload: { displayName: 'Supplier' },
+      });
+    const supplierId = supplier.body.data.resource.partyId as string;
 
     const ap = await request(app)
       .post('/v1/biz/commands')
@@ -129,7 +169,7 @@ describe('WP-P3.3 obligation foundation', () => {
         schemaVersion: 'biz.v1',
         companyId,
         momentId,
-        payload: { amount: '200.00', currencyCode: 'INR' },
+        payload: { amount: '200.00', currencyCode: 'INR', partyId: supplierId },
       });
     assert.equal(ap.status, 200, JSON.stringify(ap.body));
     assert.equal(ap.body.data.obligationKind, 'PAYABLE');
@@ -143,19 +183,19 @@ describe('WP-P3.3 obligation foundation', () => {
       (i: { obligationId: string }) => i.obligationId === ar.body.data.obligationId
     );
     assert.ok(listedAr);
-    assert.equal(listedAr.accountingCompleteness, 'ACCOUNTING_INCOMPLETE');
-    assert.equal(listedAr.journalPosting, 'DEFERRED_NO_FROZEN_TEMPLATE');
+    assert.equal(listedAr.accountingCompleteness, 'JOURNAL_BACKED');
+    assert.equal(listedAr.journalPosting, 'POSTED');
     assert.equal(listedAr.settlementEligible, false);
 
     const arRows = await pool.query(
-      `SELECT outstanding_amount::text AS amt, status FROM biz.obligation
-       WHERE obligation_id = $1`,
+      `SELECT outstanding_amount::text AS amt, status, journal_entry_id IS NOT NULL AS has_je
+       FROM biz.obligation WHERE obligation_id = $1`,
       [ar.body.data.obligationId]
     );
     assert.equal(arRows.rows[0]!.status, 'OPEN');
     assert.match(arRows.rows[0]!.amt, /^1500\.5000$/);
+    assert.equal(arRows.rows[0]!.has_je, true);
 
-    // Capability required: create second moment without SETUP_OPENING_BALANCES
     const draft2 = await request(app)
       .post(`/v1/biz/companies/${companyId}/setup-drafts`)
       .set(auth(owner))
@@ -178,15 +218,15 @@ describe('WP-P3.3 obligation foundation', () => {
         schemaVersion: 'biz.v1',
         companyId,
         momentId: moment2,
-        payload: { amount: '10.00', currencyCode: 'INR' },
+        payload: { amount: '10.00', currencyCode: 'INR', partyId },
       });
     assert.equal(denied.status, 400);
     assert.match(JSON.stringify(denied.body), /CAPABILITY_NOT_AVAILABLE|SETUP_OPENING_BALANCES/i);
   });
 
-  it('rejects invalid amount, cross-company party, and blocked operational engines', async () => {
+  it('rejects invalid amount and blocked operational engines', async () => {
     const owner = `obl-bad-${randomUUID()}`;
-    const { companyId, momentId } = await setupOpeningMoment(owner);
+    const { companyId, momentId, partyId } = await setupOpeningMoment(owner);
 
     const zero = await request(app)
       .post('/v1/biz/commands')
@@ -197,7 +237,7 @@ describe('WP-P3.3 obligation foundation', () => {
         schemaVersion: 'biz.v1',
         companyId,
         momentId,
-        payload: { amount: '0', currencyCode: 'INR' },
+        payload: { amount: '0', currencyCode: 'INR', partyId },
       });
     assert.ok([400, 422].includes(zero.status));
 
@@ -213,11 +253,5 @@ describe('WP-P3.3 obligation foundation', () => {
         payload: { amount: '10.00', currencyCode: 'INR' },
       });
     assert.ok([400, 403, 501].includes(blocked.status));
-
-    const journals = await pool.query(
-      `SELECT count(*)::int AS n FROM biz.journal_entry WHERE company_id = $1`,
-      [companyId]
-    );
-    assert.equal(journals.rows[0]!.n, 0, 'opening obligation must not invent journal without template');
   });
 });

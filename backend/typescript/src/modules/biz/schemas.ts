@@ -52,6 +52,8 @@ export const updateCompanySettingsSchema = z
   .object({
     displayName: z.string().trim().min(1).max(200).optional(),
     settings: companySettingsSchema.optional(),
+    /** AMD-FIN-001 — explicit accounting cutover (ISO date). Null clears only if unlocked. */
+    accountingCutoverOn: z.string().date().nullable().optional(),
     expectedVersion: z.number().int().min(1),
     baseCurrencyCode: currencyCode.optional(),
     status: z.enum(['ACTIVE', 'SUSPENDED', 'CLOSED']).optional(),
@@ -59,9 +61,15 @@ export const updateCompanySettingsSchema = z
     actorUserId: z.string().uuid().optional(),
   })
   .strict()
-  .refine((b) => b.displayName !== undefined || b.settings !== undefined, {
-    message: 'At least one of displayName or settings is required.',
-  });
+  .refine(
+    (b) =>
+      b.displayName !== undefined ||
+      b.settings !== undefined ||
+      b.accountingCutoverOn !== undefined,
+    {
+      message: 'At least one of displayName, settings, or accountingCutoverOn is required.',
+    }
+  );
 
 export const inviteMemberSchema = z
   .object({
@@ -468,7 +476,7 @@ export type SubmitApprovalRequestInput = z.infer<typeof submitApprovalRequestSch
 export type DecideApprovalInput = z.infer<typeof decideApprovalSchema>;
 export type WithdrawApprovalInput = z.infer<typeof withdrawApprovalSchema>;
 
-/** WP-P3.3 — Opening receivable/payable obligation (amount-only; no inventory). */
+/** WP-P3.3 + AMD-FIN-001 — Opening receivable/payable with journal-backed EQUITY offset. */
 const requiredMoneyDecimal = z.union([
   z.string().regex(/^\d+(\.\d{1,4})?$/),
   z.number().int().positive(),
@@ -480,7 +488,10 @@ export const recordOpeningObligationSchema = z
     momentId: z.string().uuid(),
     amount: requiredMoneyDecimal,
     currencyCode: z.string().trim().length(3),
-    partyId: z.string().uuid().optional().nullable(),
+    /** Required party identity for opening AR/AP evidence. */
+    partyId: z.string().uuid(),
+    /** Original historical obligation date (distinct from cutover / due). */
+    originalObligationOn: z.string().date().optional().nullable(),
     dueOn: z.string().date().optional().nullable(),
     memo: z.string().trim().max(500).optional().nullable(),
     ownerUserId: z.string().uuid().optional(),

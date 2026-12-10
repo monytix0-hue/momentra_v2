@@ -153,7 +153,7 @@ describe('WP-P2.1 Business module isolation', () => {
     }
   });
 
-  it('only allows authorized additive biz migrations under frds discovery (V106–V115)', () => {
+  it('only allows authorized additive biz migrations under frds discovery (V106–V116)', () => {
     let names: string[] = [];
     try {
       names = readdirSync(frdsBusinessDir);
@@ -171,6 +171,7 @@ describe('WP-P2.1 Business module isolation', () => {
       'V113__biz_journal_foundation.sql',
       'V114__biz_financial_accounts_foundation.sql',
       'V115__biz_obligation_foundation.sql',
+      'V116__biz_opening_accounting_amd_fin_001.sql',
     ]);
     const bizNamed = names.filter((n) => n.toLowerCase().includes('biz') && n.endsWith('.sql'));
     for (const name of bizNamed) {
