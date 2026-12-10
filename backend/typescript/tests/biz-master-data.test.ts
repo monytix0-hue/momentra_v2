@@ -125,11 +125,11 @@ describe('WP-P2.6 Shared master data', () => {
     await pool.end();
   });
 
-  it('foundation advertises WP-P2.8 command infrastructure with master commands', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.8');
+  it('foundation advertises WP-P2.9 command infrastructure with master commands', async () => {
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.9');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.8');
+    assert.equal(res.body.workPackage, 'WP-P2.9');
     assert.equal(res.body.status, 'APPROVAL_READY');
     assert.ok(res.body.operationalCommands.includes('CreateProduct'));
     assert.ok(res.body.operationalCommands.includes('CreateCustomer'));
@@ -552,10 +552,11 @@ describe('WP-P2.6 Shared master data', () => {
 
     const events = await pool.query(
       `SELECT event_name FROM events.domain_event
-       WHERE aggregate_id = $1 AND event_name = 'ProductUpserted'`,
+       WHERE aggregate_id = $1 AND event_name IN ('MaterialUpserted', 'ProductUpserted')`,
       [productId]
     );
     assert.ok(events.rowCount && events.rowCount >= 1);
+    assert.equal(events.rows[0]!.event_name, 'MaterialUpserted');
 
     const outbox = await pool.query(
       `SELECT 1 FROM events.outbox_event o
@@ -567,7 +568,7 @@ describe('WP-P2.6 Shared master data', () => {
 
     const audit = await pool.query(
       `SELECT 1 FROM audit.audit_record
-       WHERE resource_id = $1 AND action_code = 'BIZ_PRODUCT_CREATE'`,
+       WHERE resource_id = $1 AND action_code IN ('BIZ_MATERIAL_CREATE', 'BIZ_PRODUCT_CREATE')`,
       [productId]
     );
     assert.ok(audit.rowCount && audit.rowCount >= 1);

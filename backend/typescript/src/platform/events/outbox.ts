@@ -11,6 +11,20 @@ export interface DomainEventInput {
   scopeId?: string;
   payload: Record<string, unknown>;
   idempotencyKey?: string;
+  /** Optional aggregate monotonic version (ordering contracts). */
+  aggregateVersion?: number | null;
+  causationId?: string | null;
+  dedupeKey?: string | null;
+  eventVersion?: number;
+  /** Extra durable envelope metadata (canonical type, schema version, etc.). */
+  metadata?: Record<string, unknown>;
+  /**
+   * Outbox topic override. Must satisfy events.outbox_event topic CHECK
+   * (`^[A-Z][A-Z0-9_.-]*$`). Defaults to `eventName.toUpperCase()`.
+   */
+  topicCode?: string;
+  /** Outbox partition key override. Defaults to scopeId ?? actor userId. */
+  partitionKey?: string;
 }
 
 export interface CommandSideEffectsInput extends DomainEventInput {
@@ -28,6 +42,14 @@ export interface CommandSideEffectsInput extends DomainEventInput {
   };
 }
 
+function resolveTopicCode(input: DomainEventInput): string {
+  return (input.topicCode ?? input.eventName).toUpperCase();
+}
+
+function resolvePartitionKey(ctx: RequestContext, input: DomainEventInput): string {
+  return input.partitionKey ?? input.scopeId ?? ctx.userId;
+}
+
 /** Event + outbox in one RTT (CTE). */
 export async function insertDomainEventAndOutbox(
   client: PoolClient,
@@ -39,14 +61,18 @@ export async function insertDomainEventAndOutbox(
     `WITH ev AS (
        INSERT INTO events.domain_event (
          event_name, domain_code, aggregate_type, aggregate_id,
-         scope_type, scope_id, actor_user_id, correlation_id,
-         idempotency_key, payload
-       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)
+         aggregate_version, scope_type, scope_id, actor_user_id, correlation_id,
+         causation_id, idempotency_key, dedupe_key, event_version, payload, metadata
+       ) VALUES (
+         $1, $2, $3, $4,
+         $5, $6, $7, $8, $9,
+         $10, $11, $12, $13, $14::jsonb, $15::jsonb
+       )
        RETURNING domain_event_id
      ),
      ob AS (
        INSERT INTO events.outbox_event (domain_event_id, topic_code, partition_key)
-       SELECT domain_event_id, $11, $12 FROM ev
+       SELECT domain_event_id, $16, $17 FROM ev
        RETURNING outbox_event_id, domain_event_id
      )
      SELECT domain_event_id, outbox_event_id FROM ob`,
@@ -55,14 +81,19 @@ export async function insertDomainEventAndOutbox(
       input.domainCode,
       input.aggregateType,
       input.aggregateId,
+      input.aggregateVersion ?? null,
       input.scopeType ?? 'USER',
       input.scopeId ?? ctx.userId,
       ctx.userId,
       correlationId,
+      input.causationId ?? null,
       input.idempotencyKey ?? null,
+      input.dedupeKey ?? null,
+      input.eventVersion ?? 1,
       JSON.stringify(input.payload),
-      input.eventName.toUpperCase(),
-      ctx.userId,
+      JSON.stringify(input.metadata ?? {}),
+      resolveTopicCode(input),
+      resolvePartitionKey(ctx, input),
     ]
   );
 
@@ -87,14 +118,18 @@ export async function recordCommandSideEffects(
     `WITH ev AS (
        INSERT INTO events.domain_event (
          event_name, domain_code, aggregate_type, aggregate_id,
-         scope_type, scope_id, actor_user_id, correlation_id,
-         idempotency_key, payload
-       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb)
+         aggregate_version, scope_type, scope_id, actor_user_id, correlation_id,
+         causation_id, idempotency_key, dedupe_key, event_version, payload, metadata
+       ) VALUES (
+         $1, $2, $3, $4,
+         $5, $6, $7, $8, $9,
+         $10, $11, $12, $13, $14::jsonb, $15::jsonb
+       )
        RETURNING domain_event_id
      ),
      ob AS (
        INSERT INTO events.outbox_event (domain_event_id, topic_code, partition_key)
-       SELECT domain_event_id, $11, $12 FROM ev
+       SELECT domain_event_id, $16, $17 FROM ev
        RETURNING outbox_event_id, domain_event_id
      ),
      aud AS (
@@ -103,7 +138,7 @@ export async function recordCommandSideEffects(
          scope_type, scope_id, domain_event_id, correlation_id, outcome,
          after_snapshot, snapshot_schema_version
        )
-       SELECT 'USER', $7, $13, $14, $15, 'USER', $7, domain_event_id, $8, 'SUCCEEDED', $16::jsonb, 1
+       SELECT 'USER', $8, $18, $19, $20, 'USER', $8, domain_event_id, $9, 'SUCCEEDED', $21::jsonb, 1
        FROM ev
      ),
      act AS (
@@ -111,9 +146,9 @@ export async function recordCommandSideEffects(
          user_id, source_event_id, domain_code, scope_type, scope_id,
          activity_code, title, occurred_at, activity_payload, projection_version
        )
-       SELECT $7, domain_event_id, $17, 'MOMENT', $18::uuid, $19, $20, now(), $21::jsonb, 1
+       SELECT $8, domain_event_id, $22, 'MOMENT', $23::uuid, $24, $25, now(), $26::jsonb, 1
        FROM ev
-       WHERE $22::boolean
+       WHERE $27::boolean
        ON CONFLICT (user_id, source_event_id) DO NOTHING
      )
      SELECT domain_event_id, outbox_event_id FROM ob`,
@@ -122,14 +157,19 @@ export async function recordCommandSideEffects(
       input.domainCode,
       input.aggregateType,
       input.aggregateId,
+      input.aggregateVersion ?? null,
       input.scopeType ?? 'USER',
       input.scopeId ?? ctx.userId,
       ctx.userId,
       correlationId,
+      input.causationId ?? null,
       input.idempotencyKey ?? null,
+      input.dedupeKey ?? null,
+      input.eventVersion ?? 1,
       JSON.stringify(input.payload),
-      input.eventName.toUpperCase(),
-      ctx.userId,
+      JSON.stringify(input.metadata ?? {}),
+      resolveTopicCode(input),
+      resolvePartitionKey(ctx, input),
       input.auditActionCode,
       input.auditResourceType,
       input.auditResourceId,

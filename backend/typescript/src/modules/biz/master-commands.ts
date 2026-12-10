@@ -5,7 +5,7 @@
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
-import { recordCommandSideEffects } from '../../platform/events/outbox';
+import { recordBizCommandSideEffects } from './events';
 import type { RequestContext } from '../../platform/request-context/context';
 import { assertAuthorized } from './authz/authorize';
 import { loadMomentGrantPermissions } from './authz/moment-access';
@@ -223,7 +223,8 @@ function committedResponse(params: {
 export async function createProductCommand(
   client: PoolClient,
   ctx: RequestContext,
-  body: CreateProductInput
+  body: CreateProductInput,
+  opts?: { producerCommandId?: 'CreateProduct' | 'CreateMaterial' }
 ) {
   rejectClientActorSpoof(body, ctx);
   await assertMasterWriteActor(client, ctx, body.companyId, { momentId: body.momentId });
@@ -274,11 +275,18 @@ export async function createProductCommand(
     throw e;
   }
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
-    eventName: 'ProductUpserted',
+  // Material kind uses freeze MaterialUpserted; CreateProduct may still create MATERIAL SKUs.
+  const isMaterial = productKind === 'MATERIAL';
+  const producerCommandId = opts?.producerCommandId ?? 'CreateProduct';
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
+    eventName: isMaterial ? 'MaterialUpserted' : 'ProductUpserted',
+    commandId: producerCommandId,
+    companyId: body.companyId,
+    momentId: body.momentId ?? null,
     domainCode: DOMAIN,
     aggregateType: 'PRODUCT',
     aggregateId: productId,
+    aggregateVersion: 1,
     scopeType: 'COMPANY',
     scopeId: body.companyId,
     payload: {
@@ -289,14 +297,14 @@ export async function createProductCommand(
       productKind,
       version: 1,
     },
-    auditActionCode: 'BIZ_PRODUCT_CREATE',
+    auditActionCode: isMaterial ? 'BIZ_MATERIAL_CREATE' : 'BIZ_PRODUCT_CREATE',
     auditResourceType: 'PRODUCT',
     auditResourceId: productId,
     afterSnapshot: { productId, companyId: body.companyId, skuCode: sku, productKind, version: 1 },
   });
 
   return committedResponse({
-    commandId: 'CreateProduct',
+    commandId: producerCommandId,
     ids: [productId],
     eventIds: [domainEventId],
     version: 1,
@@ -319,17 +327,15 @@ export async function createMaterialCommand(
   ctx: RequestContext,
   body: CreateMaterialInput
 ) {
-  const result = await createProductCommand(client, ctx, {
-    ...body,
-    productKind: 'MATERIAL',
-  });
-  // Re-emit MaterialUpserted as the command-specific event (createProduct already wrote ProductUpserted).
-  // Replace commandId in response; keep ProductUpserted as identity event — Material is product_kind.
-  return {
-    ...result,
-    commandId: 'CreateMaterial',
-    resource: { ...result.resource, productKind: 'MATERIAL' },
-  };
+  return createProductCommand(
+    client,
+    ctx,
+    {
+      ...body,
+      productKind: 'MATERIAL',
+    },
+    { producerCommandId: 'CreateMaterial' }
+  );
 }
 
 export async function updateProductCommand(
@@ -434,8 +440,10 @@ export async function updateProductCommand(
   }
   const version = Number(updated.rows[0].version);
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ProductUpserted',
+    commandId: 'UpdateProduct',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'PRODUCT',
     aggregateId: body.productId,
@@ -503,8 +511,10 @@ export async function createCategoryCommand(
     [categoryId, body.companyId, body.displayName.trim(), ctx.userId]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'CategoryUpserted',
+    commandId: 'CreateCategory',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'CATEGORY',
     aggregateId: categoryId,
@@ -565,8 +575,10 @@ export async function createSubcategoryCommand(
     throw e;
   }
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'CategoryUpserted',
+    commandId: 'CreateSubcategory',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'CATEGORY',
     aggregateId: categoryId,
@@ -658,11 +670,14 @@ async function createOrExtendParty(
     }
     const version = Number(upd.rows[0].version);
 
-    const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+    const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
       eventName: 'PartyUpserted',
+      commandId,
+      companyId: body.companyId,
       domainCode: DOMAIN,
       aggregateType: 'PARTY',
       aggregateId: body.existingPartyId,
+      aggregateVersion: version,
       scopeType: 'COMPANY',
       scopeId: body.companyId,
       payload: {
@@ -712,11 +727,14 @@ async function createOrExtendParty(
     [partyId, body.companyId, role, body.displayName.trim(), JSON.stringify(tax), ctx.userId]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'PartyUpserted',
+    commandId,
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'PARTY',
     aggregateId: partyId,
+    aggregateVersion: 1,
     scopeType: 'COMPANY',
     scopeId: body.companyId,
     payload: { companyId: body.companyId, partyId, partyKind: role, version: 1 },
@@ -801,8 +819,10 @@ export async function createLocationCommand(
     ]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'LocationUpserted',
+    commandId: 'CreateLocation',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'LOCATION',
     aggregateId: locationId,
@@ -869,8 +889,10 @@ export async function createChannelCommand(
     [channelId, body.companyId, body.momentId ?? null, body.displayName.trim(), ctx.userId]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ChannelUpserted',
+    commandId: 'CreateChannel',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'CHANNEL',
     aggregateId: channelId,
@@ -974,8 +996,10 @@ export async function createUnitConversionCommand(
     throw e;
   }
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'UnitConversionConfigured',
+    commandId: 'CreateUnitConversion',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'UNIT_CONVERSION',
     aggregateId: conversionId,

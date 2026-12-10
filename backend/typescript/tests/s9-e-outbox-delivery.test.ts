@@ -84,12 +84,15 @@ describe('S9-E outbox delivery semantics', () => {
       [outboxEventId]
     );
 
-    const result = await dispatchOneOutboxEvent({
-      outbox_event_id: outboxEventId,
-      domain_event_id: domainEventId,
-      topic_code: 'S9ENOREDISPROBE',
-      partition_key: ctx.userId,
-    });
+    const result = await dispatchOneOutboxEvent(
+      {
+        outbox_event_id: outboxEventId,
+        domain_event_id: domainEventId,
+        topic_code: 'S9ENOREDISPROBE',
+        partition_key: ctx.userId,
+      },
+      { workerId: 's9e-test' }
+    );
     assert.equal(result.outcome, 'pending_no_redis');
 
     const st = await getPool().query<{ status: string }>(
@@ -386,7 +389,7 @@ describe('S9-E chaos mini-batch (50 events)', () => {
       const claimed = await claimOutboxBatch(10, `chaos-${round}`);
       for (const row of claimed) {
         if (ids.includes(row.outbox_event_id)) {
-          await dispatchOneOutboxEvent(row);
+          await dispatchOneOutboxEvent(row, { workerId: `chaos-${round}` });
         }
       }
     }

@@ -24,7 +24,10 @@ async function dispatchBatch(): Promise<number> {
   const rows = await claimOutboxBatch(BATCH_SIZE, WORKER_ID);
   let published = 0;
   for (const row of rows) {
-    const result = await dispatchOneOutboxEvent(row, { analyticsFailCountRef: analyticsFailRef });
+    const result = await dispatchOneOutboxEvent(row, {
+      workerId: WORKER_ID,
+      analyticsFailCountRef: analyticsFailRef,
+    });
     if (result.outcome === 'published') {
       published += 1;
       if (result.analyticsFailed) {

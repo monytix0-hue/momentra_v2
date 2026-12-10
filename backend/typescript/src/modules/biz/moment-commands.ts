@@ -5,7 +5,7 @@
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
-import { recordCommandSideEffects } from '../../platform/events/outbox';
+import { recordBizCommandSideEffects } from './events';
 import type { RequestContext } from '../../platform/request-context/context';
 import { assertAuthorized } from './authz/authorize';
 import { invalidateCompanyAuthzCache } from './authz/cache';
@@ -260,8 +260,10 @@ export async function createMomentSetupDraftCommand(
 
   const moment = (await loadBusinessMoment(client, companyId, momentId))!;
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'SetupDraftCreated',
+    commandId: 'CreateMomentSetupDraft',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'BUSINESS_MOMENT',
     aggregateId: momentId,
@@ -350,8 +352,10 @@ export async function updateMomentSetupCommand(
   }
   const moment = mapMoment(updated.rows[0]);
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'SetupUpdated',
+    commandId: 'UpdateMomentSetup',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'BUSINESS_MOMENT',
     aggregateId: momentId,
@@ -444,8 +448,10 @@ export async function configureMomentCapabilitiesCommand(
   );
   const moment = mapMoment(bumped.rows[0]!);
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'CapabilitiesConfigured',
+    commandId: 'ConfigureMomentCapabilities',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'BUSINESS_MOMENT',
     aggregateId: momentId,
@@ -574,8 +580,10 @@ export async function activateMomentCommand(
   }
   const moment = mapMoment(updated.rows[0]);
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'MomentActivated',
+    commandId: 'ActivateMoment',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'BUSINESS_MOMENT',
     aggregateId: momentId,
@@ -647,8 +655,10 @@ export async function updateAuthorizedMomentSettingsCommand(
   }
   const moment = mapMoment(updated.rows[0]);
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'MomentSettingsUpdated',
+    commandId: 'UpdateAuthorizedMomentSettings',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'BUSINESS_MOMENT',
     aggregateId: momentId,
@@ -730,11 +740,15 @@ export async function transitionMomentLifecycleCommand(
     ArchiveMoment: 'MomentArchived',
     ReopenMoment: 'MomentReopened',
   };
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: eventByCommand[body.command]!,
+    commandId: body.command,
+    companyId,
+    momentId,
     domainCode: DOMAIN,
     aggregateType: 'BUSINESS_MOMENT',
     aggregateId: momentId,
+    aggregateVersion: moment.version,
     scopeType: 'COMPANY',
     scopeId: companyId,
     payload: {
@@ -743,6 +757,7 @@ export async function transitionMomentLifecycleCommand(
       from: existing.lifecycleStatus,
       to: next,
       command: body.command,
+      version: moment.version,
     },
     auditActionCode: `BIZ_MOMENT_${body.command.replace(/Moment$/, '').toUpperCase()}`,
     auditResourceType: 'BUSINESS_MOMENT',

@@ -95,6 +95,15 @@ export {
   getApprovalRequestQuery,
 } from './approval-queries';
 export {
+  BIZ_FOUNDATION_EVENT_DEFINITIONS,
+  bizFoundationEventInventory,
+  recordBizCommandSideEffects,
+  bizWorkerActivationStatus,
+  BIZ_BOUNDED_CONSUMER_CODE,
+  processBizBoundedEvent,
+  BIZ_SERVICE_IDENTITY,
+} from './events';
+export {
   parseMoneyDecimal,
   parseQuantityDecimal,
   allocateLargestRemainder,

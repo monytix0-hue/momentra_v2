@@ -4,7 +4,7 @@
 import { createHash, randomBytes, randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
-import { recordCommandSideEffects } from '../../platform/events/outbox';
+import { recordBizCommandSideEffects } from './events';
 import type { RequestContext } from '../../platform/request-context/context';
 import { canDelegateRole } from './authz/authorize';
 import { invalidateCompanyAuthzCache } from './authz/cache';
@@ -124,8 +124,10 @@ export async function createCompanyCommand(
     [membershipId, companyId, ctx.userId, BIZ_ROLE_OWNER]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'CompanyCreated',
+    commandId: 'CreateCompany',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'COMPANY',
     aggregateId: companyId,
@@ -221,8 +223,10 @@ export async function updateCompanySettingsCommand(
     throw new AppError(ErrorCode.VERSION_CONFLICT, 'Company version conflict.', 409);
   }
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'CompanySettingsUpdated',
+    commandId: 'UpdateCompanySettings',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'COMPANY',
     aggregateId: companyId,
@@ -304,8 +308,10 @@ export async function inviteCompanyMemberCommand(
     [inviteId, companyId, hash, targetRole, expiresAt.toISOString(), ctx.userId]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'MemberInvited',
+    commandId: 'InviteCompanyMember',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'COMPANY_INVITE',
     aggregateId: inviteId,
@@ -450,8 +456,10 @@ export async function redeemCompanyInviteCommand(
     [row.invite_id, ctx.userId]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'MemberJoined',
+    commandId: 'RedeemCompanyInvite',
+    companyId: row.company_id,
     domainCode: DOMAIN,
     aggregateType: 'COMPANY_MEMBERSHIP',
     aggregateId: membershipId,
@@ -534,8 +542,10 @@ export async function revokeAccessCommand(
     throw new AppError(ErrorCode.VERSION_CONFLICT, 'Membership revoke conflict.', 409);
   }
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'AccessRevoked',
+    commandId: 'RevokeAccess',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'COMPANY_MEMBERSHIP',
     aggregateId: body.membershipId,
@@ -646,8 +656,10 @@ export async function assignRoleCommand(
     throw new AppError(ErrorCode.VERSION_CONFLICT, 'Role assignment conflict.', 409);
   }
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'RoleAssigned',
+    commandId: 'AssignRole',
+    companyId: companyId,
     domainCode: DOMAIN,
     aggregateType: 'COMPANY_MEMBERSHIP',
     aggregateId: body.membershipId,

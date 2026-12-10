@@ -4,7 +4,7 @@
  */
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../../platform/errors/errors';
-import { recordCommandSideEffects } from '../../../platform/events/outbox';
+import { recordBizCommandSideEffects } from '../events';
 import type { RequestContext } from '../../../platform/request-context/context';
 import { evaluateAuthorization, type AuthzResult, type MomentAccessMode } from './authorize';
 import { AUTHZ_POLICY_VERSION } from './permissions';
@@ -84,8 +84,10 @@ export async function evaluateMomentAccess(params: {
     result.privilegedBypassUsed &&
     result.decision === 'Allow'
   ) {
-    await recordCommandSideEffects(params.client, params.ctx, {
+    await recordBizCommandSideEffects(params.client, params.ctx, {
       eventName: 'RestrictedMomentOwnerAdminBypass',
+      commandId: 'RestrictedMomentAccess',
+      companyId: params.fixture.companyId,
       domainCode: 'BUSINESS',
       aggregateType: 'BUSINESS_MOMENT',
       aggregateId: params.fixture.momentId,

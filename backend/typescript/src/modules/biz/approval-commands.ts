@@ -6,7 +6,7 @@
 import { randomUUID, createHash } from 'crypto';
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
-import { recordCommandSideEffects } from '../../platform/events/outbox';
+import { recordBizCommandSideEffects } from './events';
 import type { RequestContext } from '../../platform/request-context/context';
 import { assertAuthorized } from './authz/authorize';
 import { assertIndependentApprover } from './authz/approval-independence';
@@ -225,8 +225,10 @@ export async function configureApprovalPolicyCommand(
     ctx.userId
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ApprovalPolicyConfigured',
+    commandId: 'ConfigureApprovalPolicy',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'APPROVAL_POLICY',
     aggregateId: ruleId,
@@ -260,8 +262,10 @@ export async function configureApprovalPolicyCommand(
   });
 
   if (expired.expiredRequestIds.length > 0) {
-    await recordCommandSideEffects(client, ctx, {
+    await recordBizCommandSideEffects(client, ctx, {
       eventName: 'ApprovalRequestsStaled',
+    commandId: 'ConfigureApprovalPolicy',
+    companyId: body.companyId,
       domainCode: DOMAIN,
       aggregateType: 'APPROVAL_REQUEST',
       aggregateId: expired.expiredRequestIds[0]!,
@@ -383,8 +387,10 @@ export async function submitApprovalRequestCommand(
     ]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ApprovalSubmitted',
+    commandId: 'SubmitApprovalRequest',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'APPROVAL_REQUEST',
     aggregateId: approvalRequestId,
@@ -497,8 +503,10 @@ export async function approveRequestCommand(
     [row.approvalRequestId, ctx.userId, version]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ApprovalApproved',
+    commandId: 'ApproveRequest',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'APPROVAL_REQUEST',
     aggregateId: row.approvalRequestId,
@@ -573,8 +581,10 @@ export async function rejectRequestCommand(
     [row.approvalRequestId, ctx.userId, version]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ApprovalRejected',
+    commandId: 'RejectRequest',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'APPROVAL_REQUEST',
     aggregateId: row.approvalRequestId,
@@ -646,8 +656,10 @@ export async function withdrawApprovalRequestCommand(
     [row.approvalRequestId, version, ctx.userId]
   );
 
-  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
     eventName: 'ApprovalWithdrawn',
+    commandId: 'WithdrawApprovalRequest',
+    companyId: body.companyId,
     domainCode: DOMAIN,
     aggregateType: 'APPROVAL_REQUEST',
     aggregateId: row.approvalRequestId,

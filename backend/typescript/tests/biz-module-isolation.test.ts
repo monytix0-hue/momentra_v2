@@ -49,7 +49,7 @@ function listTsFiles(dir: string, acc: string[] = []): string[] {
 describe('WP-P2.1 Business module isolation', () => {
   it('exposes canonical module metadata without retired Business types', () => {
     assert.equal(BIZ_MODULE_ID, 'biz');
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.8');
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.9');
     assert.equal(BIZ_HTTP_NAMESPACE, '/v1/biz');
     assert.equal(BIZ_EVENT_NAMESPACE, 'biz.v1');
     assert.equal(BIZ_SCHEMA_NAMESPACE, 'biz');
@@ -217,7 +217,7 @@ describe('WP-P2.1 /v1/biz HTTP surface (isolated router)', () => {
 
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
-    assert.equal(foundation.body.workPackage, 'WP-P2.8');
+    assert.equal(foundation.body.workPackage, 'WP-P2.9');
     assert.equal(foundation.body.runtimeEnabled, false);
     assert.equal(foundation.body.operationalCommandsRegistered, 29);
     assert.equal(foundation.body.status, 'INACTIVE_FAIL_CLOSED');

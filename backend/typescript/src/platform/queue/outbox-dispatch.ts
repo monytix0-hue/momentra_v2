@@ -127,21 +127,34 @@ export async function claimOutboxBatch(
   });
 }
 
-export async function markOutboxPublished(outboxEventId: string): Promise<void> {
-  await getPool().query(
+/**
+ * Acknowledge publish only while this worker still owns the PROCESSING claim.
+ * Stale claimants after reclaim must not finalize another dispatcher's ownership.
+ */
+export async function markOutboxPublished(
+  outboxEventId: string,
+  lockedBy: string
+): Promise<{ acknowledged: boolean }> {
+  const r = await getPool().query(
     `UPDATE events.outbox_event
      SET status = 'PUBLISHED',
          published_at = now(),
          locked_by = NULL,
          locked_at = NULL,
          updated_at = now()
-     WHERE outbox_event_id = $1`,
-    [outboxEventId]
+     WHERE outbox_event_id = $1
+       AND status = 'PROCESSING'
+       AND locked_by = $2`,
+    [outboxEventId, lockedBy]
   );
+  return { acknowledged: (r.rowCount ?? 0) > 0 };
 }
 
-export async function releaseOutboxToPendingNoRedis(outboxEventId: string): Promise<void> {
-  await getPool().query(
+export async function releaseOutboxToPendingNoRedis(
+  outboxEventId: string,
+  lockedBy: string
+): Promise<{ released: boolean }> {
+  const r = await getPool().query(
     `UPDATE events.outbox_event
      SET status = 'PENDING',
          locked_by = NULL,
@@ -151,18 +164,25 @@ export async function releaseOutboxToPendingNoRedis(outboxEventId: string): Prom
          updated_at = now(),
          last_error_code = 'REDIS_UNSET',
          last_error_message = 'REDIS_URL unset — enqueue skipped; left PENDING'
-     WHERE outbox_event_id = $1`,
-    [outboxEventId]
+     WHERE outbox_event_id = $1
+       AND status = 'PROCESSING'
+       AND locked_by = $2`,
+    [outboxEventId, lockedBy]
   );
+  return { released: (r.rowCount ?? 0) > 0 };
 }
 
-export async function markOutboxFailed(outboxEventId: string, err: unknown): Promise<void> {
+export async function markOutboxFailed(
+  outboxEventId: string,
+  lockedBy: string,
+  err: unknown
+): Promise<{ acknowledged: boolean }> {
   const msg = String(err).slice(0, 500);
-  await getPool().query(
+  const r = await getPool().query(
     `UPDATE events.outbox_event
      SET status = CASE WHEN attempt_count >= max_attempts THEN 'DEAD_LETTER' ELSE 'FAILED' END,
          last_error_code = 'DISPATCH_FAILED',
-         last_error_message = $2,
+         last_error_message = $3,
          locked_by = NULL,
          locked_at = NULL,
          available_at = CASE
@@ -170,9 +190,12 @@ export async function markOutboxFailed(outboxEventId: string, err: unknown): Pro
            ELSE now() + make_interval(secs => LEAST(300, (POWER(2, GREATEST(attempt_count, 1))::int * 2)))
          END,
          updated_at = now()
-     WHERE outbox_event_id = $1`,
-    [outboxEventId, msg]
+     WHERE outbox_event_id = $1
+       AND status = 'PROCESSING'
+       AND locked_by = $2`,
+    [outboxEventId, lockedBy, msg]
   );
+  return { acknowledged: (r.rowCount ?? 0) > 0 };
 }
 
 function mapAnalyticsContext(domainCode: string | null): 'PERSONAL' | 'GROUP' | 'BUSINESS' | null {
@@ -255,11 +278,15 @@ export type DispatchOneResult = {
  */
 export async function dispatchOneOutboxEvent(
   row: OutboxClaimedRow,
-  opts?: {
+  opts: {
+    workerId: string;
     analyticsFailCountRef?: { value: number };
     notificationFailCountRef?: { value: number };
+    /** Test hook: enqueue then skip DB acknowledgement (crash-after-publish). */
+    skipPublishAck?: boolean;
   }
 ): Promise<DispatchOneResult> {
+  const workerId = opts.workerId;
   try {
     const enqueued = await enqueueOutboxJob({
       outboxEventId: row.outbox_event_id,
@@ -269,8 +296,13 @@ export async function dispatchOneOutboxEvent(
     });
 
     if (!enqueued) {
-      await releaseOutboxToPendingNoRedis(row.outbox_event_id);
+      await releaseOutboxToPendingNoRedis(row.outbox_event_id, workerId);
       return { outcome: 'pending_no_redis' };
+    }
+
+    if (opts.skipPublishAck) {
+      // Leave PROCESSING under workerId — simulates crash before acknowledgement.
+      return { outcome: 'published', analytics: false, notification: false };
     }
 
     let analytics = false;
@@ -279,7 +311,7 @@ export async function dispatchOneOutboxEvent(
       analytics = await maybeEnqueueAnalyticsForOutbox(row);
     } catch {
       analyticsFailed = true;
-      if (opts?.analyticsFailCountRef) {
+      if (opts.analyticsFailCountRef) {
         opts.analyticsFailCountRef.value += 1;
       }
     }
@@ -290,15 +322,19 @@ export async function dispatchOneOutboxEvent(
       notification = await maybeEnqueueNotificationForOutbox(row);
     } catch {
       notificationFailed = true;
-      if (opts?.notificationFailCountRef) {
+      if (opts.notificationFailCountRef) {
         opts.notificationFailCountRef.value += 1;
       }
     }
 
-    await markOutboxPublished(row.outbox_event_id);
+    const ack = await markOutboxPublished(row.outbox_event_id, workerId);
+    if (!ack.acknowledged) {
+      // Ownership lost (reclaimed) — do not treat as successful finalize.
+      return { outcome: 'failed' };
+    }
     return { outcome: 'published', analytics, analyticsFailed, notification, notificationFailed };
   } catch (e) {
-    await markOutboxFailed(row.outbox_event_id, e);
+    await markOutboxFailed(row.outbox_event_id, workerId, e);
     return { outcome: 'failed' };
   }
 }

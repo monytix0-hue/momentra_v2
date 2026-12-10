@@ -1,4 +1,5 @@
 import { Queue, Worker, type Job, type ConnectionOptions } from 'bullmq';
+import { redisConfigured } from '../redis/client';
 
 export const OUTBOX_QUEUE_NAME = 'momentra-outbox';
 
@@ -10,6 +11,8 @@ export interface OutboxJobPayload {
 }
 
 function redisConnection(): ConnectionOptions | null {
+  // Honor test disable flag + REDIS_URL presence (shared with redisConfigured).
+  if (!redisConfigured()) return null;
   const url = process.env.REDIS_URL?.trim();
   if (!url) return null;
   return { url };
