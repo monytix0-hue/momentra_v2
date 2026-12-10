@@ -1,0 +1,22 @@
+{
+  "amendmentId": "AMD-INV-001",
+  "add": [
+    {
+      "templateId": "JT_OPENING_STOCK",
+      "lines": [
+        {"side": "DR", "role": "INVENTORY"},
+        {"side": "CR", "role": "EQUITY"}
+      ],
+      "sourceClassification": "OPENING_BALANCE",
+      "authority": "DEC-INV-OPEN-ACCT-01"
+    }
+  ],
+  "reconcile": [
+    "JT_COGS_FIFO",
+    "JT_PURCHASE_ACCRUAL",
+    "JT_PRODUCTION_COST",
+    "JT_COLLECTION",
+    "JT_PAYMENT"
+  ],
+  "blockedInventions": ["GRNI_CLEARING", "ZERO_VALUE_OPENING_JOURNAL", "SHRINKAGE_ACCOUNTS"]
+}

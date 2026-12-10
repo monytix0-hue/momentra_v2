@@ -1,0 +1,18 @@
+{
+  "amendmentId": "AMD-INV-001",
+  "existingCodes": [
+    "CASH", "BANK", "AR", "AP", "SALES", "COGS", "EXPENSE", "EQUITY",
+    "SUSPENSE", "CUSTOMER_ADVANCE", "SUPPLIER_ADVANCE", "TAX_PAYABLE", "TAX_RECOVERABLE"
+  ],
+  "additions": [
+    {"code": "INVENTORY", "classification": "asset", "provisioning": "AUTHORIZED"},
+    {"code": "WIP", "classification": "asset", "provisioning": "AUTHORIZED_SHARED_ROLE"},
+    {
+      "code": "EXPENSE_CLEARING",
+      "classification": "restricted_clearing",
+      "provisioning": "BLOCKED_UNTIL_LIFECYCLE_COMPLETE"
+    }
+  ],
+  "expectedAmendedCountSubjectToReconciliation": 16,
+  "roleResolutions": ["EXPENSE_OR_INVENTORY", "WIP_OR_INVENTORY"]
+}

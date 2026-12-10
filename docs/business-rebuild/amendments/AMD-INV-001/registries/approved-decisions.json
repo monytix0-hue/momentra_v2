@@ -1,0 +1,15 @@
+{
+  "amendmentId": "AMD-INV-001",
+  "decisions": [
+    {"id": "DEC-INV-OPEN-ACCT-01", "status": "APPROVED"},
+    {"id": "DEC-INV-ACCT-CATALOG-01", "status": "APPROVED"},
+    {"id": "DEC-INV-POSTING-MAP-01", "status": "APPROVED"},
+    {"id": "DEC-INV-P38-GATE-01", "status": "APPROVED"},
+    {"id": "DEC-INV-STOCK-STATE-01", "status": "APPROVED"},
+    {"id": "DEC-INV-FIFO-BACKDATE-01", "status": "APPROVED"},
+    {"id": "DEC-INV-WIP-BOUNDARY-01", "status": "APPROVED"},
+    {"id": "DEC-INV-RISK-MATRIX-01", "status": "APPROVED_SUBJECT_TO_PREDICATE_RECONCILIATION"},
+    {"id": "DEC-FIN-OVERPAY-01", "status": "APPROVED"}
+  ],
+  "decisionCount": 9
+}

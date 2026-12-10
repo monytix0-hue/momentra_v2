@@ -1,0 +1,25 @@
+{
+  "amendmentId": "AMD-INV-001",
+  "classifierVersion": "amd-inv-001.risk.v1",
+  "financeClassifierUnchanged": "amd-fin-002.risk.v1",
+  "operationClasses": [
+    {"operation": "RecordOpeningStock", "eligibleClass": "MEDIUM"},
+    {"operation": "ReserveStock", "eligibleClass": "LOW"},
+    {"operation": "ReleaseReservation", "eligibleClass": "LOW"},
+    {"operation": "ReceiveGoods", "eligibleClass": "MEDIUM"},
+    {"operation": "DispatchGoods", "eligibleClass": "MEDIUM"},
+    {"operation": "CompleteHandover", "eligibleClass": "MEDIUM"},
+    {"operation": "AdjustStock", "eligibleClass": "HIGH"},
+    {"operation": "RequestStockTransfer", "eligibleClass": "MEDIUM"},
+    {"operation": "SetStockOwnershipTag", "eligibleClass": "HIGH"},
+    {"operation": "UnknownCostAffectedExecution", "eligibleClass": "HIGH"},
+    {"operation": "SourceLinkedInventoryReversal", "eligibleClass": "HIGH"},
+    {"operation": "MissingAuthoritativeEvidence", "eligibleClass": "UNAVAILABLE"}
+  ],
+  "forbidden": [
+    "ARBITRARY_THRESHOLDS",
+    "CLIENT_AUTHORITATIVE_CLASSIFICATION",
+    "AI_RISK_SCORING",
+    "FALLBACK_LOW_OR_MEDIUM"
+  ]
+}
