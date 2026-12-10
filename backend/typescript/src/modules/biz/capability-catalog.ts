@@ -5,11 +5,13 @@
  */
 import type { BizCanonicalMomentType } from './module';
 
-/** Capabilities that WP-P2.5 makes executable as setup foundations only. */
+/** Capabilities that WP-P2.5 / WP-P3.3 make executable as setup foundations. */
 export const P25_IMPLEMENTED_CAPABILITIES = [
   'SETUP_GUIDED',
   'SETUP_CAPABILITY_MULTISELECT',
   'SETUP_CAMPAIGN_MODE',
+  /** WP-P3.3 — amount-only opening AR/AP (no inventory opening stock). */
+  'SETUP_OPENING_BALANCES',
 ] as const;
 
 export type P25ImplementedCapability = (typeof P25_IMPLEMENTED_CAPABILITIES)[number];
@@ -31,7 +33,6 @@ export const DEFERRED_OPERATIONAL_CAPABILITIES = [
   'QA_QUICK_PURCHASE',
   'QA_ITEMIZED_PURCHASE',
   'SETUP_GST',
-  'SETUP_OPENING_BALANCES',
 ] as const;
 
 const ALL_KNOWN = new Set<string>([

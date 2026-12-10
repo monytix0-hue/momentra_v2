@@ -10,6 +10,7 @@ import {
   P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS,
 } from './approval-commands';
 import { P26_MASTER_COMMANDS } from './master-commands';
+import { P33_OBLIGATION_COMMANDS } from './obligation-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /** Architecture-wide persistent command count (freeze). UI-only excluded from 130. */
@@ -46,10 +47,15 @@ export const P27_IMPLEMENTED_COMMANDS = [
 
 export type P27ImplementedCommand = (typeof P27_IMPLEMENTED_COMMANDS)[number];
 
-/** WP-P2.8 — shared approval lifecycle (not deferred domain engines). */
+/**
+ * Executable command set through WP-P3.3.
+ * Name retains P28_ prefix for call-site stability; includes P2.8 approval lifecycle
+ * plus P3.3 opening receivable/payable.
+ */
 export const P28_IMPLEMENTED_COMMANDS = [
   ...P27_IMPLEMENTED_COMMANDS,
   ...P28_APPROVAL_LIFECYCLE_COMMANDS,
+  ...P33_OBLIGATION_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -105,6 +111,8 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   ApproveRequest: 'ONLINE_REQUIRED',
   RejectRequest: 'ONLINE_REQUIRED',
   WithdrawApprovalRequest: 'ONLINE_REQUIRED',
+  RecordOpeningReceivable: 'ONLINE_REQUIRED',
+  RecordOpeningPayable: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

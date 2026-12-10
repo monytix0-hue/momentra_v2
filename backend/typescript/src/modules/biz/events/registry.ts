@@ -17,7 +17,8 @@ export type BizEventFamily =
   | 'approvals'
   | 'drafts'
   | 'activity'
-  | 'governance';
+  | 'governance'
+  | 'finance';
 
 export interface BizEventDefinition {
   /** Stored PascalCase event_name (DB). */
@@ -248,6 +249,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     family: 'approvals',
     freezeStatus: 'EXTENSION_EVIDENCE',
     producers: ['executeApprovedCommand'],
+  },
+  {
+    eventName: 'OpeningReceivableRecorded',
+    canonicalEventType: 'biz.v1.finance.OpeningReceivableRecorded',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['RecordOpeningReceivable'],
+  },
+  {
+    eventName: 'OpeningPayableRecorded',
+    canonicalEventType: 'biz.v1.finance.OpeningPayableRecorded',
+    family: 'finance',
+    freezeStatus: 'REGISTERED',
+    producers: ['RecordOpeningPayable'],
   },
 ] as const;
 

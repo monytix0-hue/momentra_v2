@@ -152,7 +152,7 @@ describe('WP-P3.2 financial accounts foundation', () => {
   });
 
   it('executable command count remains 29; no posting activation', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 29);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 31);
     const banned = [
       'PostOpeningBalance',
       'RecordOpeningBalance',
@@ -161,8 +161,6 @@ describe('WP-P3.2 financial accounts foundation', () => {
       'RecordExpense',
       'RecordSale',
       'RecordPurchase',
-      'RecordOpeningReceivable',
-      'RecordOpeningPayable',
     ];
     for (const b of banned) {
       assert.equal(
@@ -171,6 +169,14 @@ describe('WP-P3.2 financial accounts foundation', () => {
         b
       );
     }
+    assert.equal(
+      (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('RecordOpeningReceivable'),
+      true
+    );
+    assert.equal(
+      (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('RecordOpeningPayable'),
+      true
+    );
   });
 
   it('V114 catalog seed, FK, privileges; cross-company ownership rejected; no fabricated balances', async () => {

@@ -134,12 +134,12 @@ describe('WP-P2.8 shared approval foundation', () => {
 
   it('foundation advertises D12_JOURNAL_SCAFFOLDING with 29 executable commands', async () => {
     assert.equal(BIZ_WORK_PACKAGE, 'AMD-D12-001');
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 29);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 31);
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
     assert.equal(res.body.workPackage, 'AMD-D12-001');
     assert.equal(res.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(res.body.operationalCommandsRegistered, 29);
+    assert.equal(res.body.operationalCommandsRegistered, 31);
     assert.deepEqual(res.body.commandRegistration.approvalLifecycleCommands, [
       'ConfigureApprovalPolicy',
       'SubmitApprovalRequest',

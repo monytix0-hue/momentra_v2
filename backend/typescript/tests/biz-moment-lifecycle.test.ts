@@ -112,7 +112,7 @@ describe('WP-P2.5 Moment lifecycle and setup', () => {
     assert.deepEqual(res.body.canonicalMomentTypes, [...BIZ_CANONICAL_MOMENT_TYPES]);
     assert.ok(res.body.operationalCommands.includes('CreateMomentSetupDraft'));
     assert.ok(res.body.operationalCommands.includes('ActivateMoment'));
-    assert.equal(res.body.operationalCommandsRegistered, 29);
+    assert.equal(res.body.operationalCommandsRegistered, 31);
   });
 
   it('AT-CMD type discovery: exactly five canonical supported types', async () => {
@@ -292,7 +292,7 @@ describe('WP-P2.5 Moment lifecycle and setup', () => {
     assert.equal(forbidden.status, 'FORBIDDEN_FOR_TYPE');
     assert.equal(forbidden.executable, false);
 
-    assert.equal(P25_IMPLEMENTED_CAPABILITIES.length, 3);
+    assert.equal(P25_IMPLEMENTED_CAPABILITIES.length, 4);
   });
 
   it('AT-CMD-ActivateMoment: valid activation, incomplete rejection, idempotent retry', async () => {

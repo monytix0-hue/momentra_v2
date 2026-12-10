@@ -9,9 +9,10 @@
  * - Shared master data commands + search queries (WP-P2.6)
  * - Shared command gateway + registration (WP-P2.7)
  * - Shared approval policy / request / decision + queue queries (WP-P2.8)
+ * - Opening obligation commands via /commands + obligation list query (WP-P3.3)
  * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: finance, inventory, industry engines, workers, client UI.
+ * Not authorized: sales/collection engines, inventory, industry engines, workers.
  */
 import { Router } from 'express';
 import { z } from 'zod';
@@ -42,6 +43,7 @@ import {
   listApprovalQueueQuery,
   getApprovalRequestQuery,
 } from './approval-queries';
+import { listCompanyObligations } from './obligation-queries';
 import {
   commandRegistrationInventory,
   P28_IMPLEMENTED_COMMANDS,
@@ -868,6 +870,30 @@ bizRouter.get('/companies/:companyId/approval-requests/:approvalRequestId', asyn
       throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Approval request not found.', 404);
     }
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// --- WP-P3.3 obligation projections (operational finance; no profit statements) ---
+
+bizRouter.get('/companies/:companyId/obligations', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const kindRaw = typeof req.query.obligationKind === 'string' ? req.query.obligationKind : null;
+    const kind =
+      kindRaw === 'RECEIVABLE' || kindRaw === 'PAYABLE' ? kindRaw : null;
+    const data = await withDb((client) =>
+      listCompanyObligations(client, ctx, {
+        companyId,
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+        obligationKind: kind,
+        status: typeof req.query.status === 'string' ? req.query.status : null,
+      })
+    );
+    res.json(projectionEnvelope({ items: data }, ctx.correlationId, { status: 'OK' }));
   } catch (e) {
     next(e);
   }

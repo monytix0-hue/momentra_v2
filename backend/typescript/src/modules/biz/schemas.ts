@@ -467,3 +467,25 @@ export type ConfigureApprovalPolicyInput = z.infer<typeof configureApprovalPolic
 export type SubmitApprovalRequestInput = z.infer<typeof submitApprovalRequestSchema>;
 export type DecideApprovalInput = z.infer<typeof decideApprovalSchema>;
 export type WithdrawApprovalInput = z.infer<typeof withdrawApprovalSchema>;
+
+/** WP-P3.3 — Opening receivable/payable obligation (amount-only; no inventory). */
+const requiredMoneyDecimal = z.union([
+  z.string().regex(/^\d+(\.\d{1,4})?$/),
+  z.number().int().positive(),
+]);
+
+export const recordOpeningObligationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    partyId: z.string().uuid().optional().nullable(),
+    dueOn: z.string().date().optional().nullable(),
+    memo: z.string().trim().max(500).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordOpeningObligationInput = z.infer<typeof recordOpeningObligationSchema>;

@@ -61,6 +61,10 @@ import {
   updateMomentSetupCommand,
 } from './moment-commands';
 import {
+  recordOpeningPayableCommand,
+  recordOpeningReceivableCommand,
+} from './obligation-commands';
+import {
   acceptInviteSchema,
   activateMomentSchema,
   assignRoleSchema,
@@ -80,6 +84,7 @@ import {
   createSupplierSchema,
   createUnitConversionSchema,
   inviteMemberSchema,
+  recordOpeningObligationSchema,
   revokeAccessSchema,
   submitApprovalRequestSchema,
   transitionMomentLifecycleSchema,
@@ -103,6 +108,12 @@ function operationCodeFor(commandType: P28ImplementedCommand): string {
 function resourceTypeFor(commandType: P28ImplementedCommand): string {
   if (commandType === 'CreateCompany' || commandType === 'UpdateCompanySettings') return 'COMPANY';
   if (commandType === 'InviteCompanyMember') return 'COMPANY_INVITE';
+  if (
+    commandType === 'RecordOpeningReceivable' ||
+    commandType === 'RecordOpeningPayable'
+  ) {
+    return 'OBLIGATION';
+  }
   if (
     commandType === 'RedeemCompanyInvite' ||
     commandType === 'RevokeAccess' ||
@@ -399,6 +410,42 @@ async function dispatchImplemented(
       );
       const r = await withdrawApprovalRequestCommand(client, ctx, body);
       return { result: r, resourceId: String(r.approvalRequestId) };
+    }
+    case 'RecordOpeningReceivable': {
+      const body = parseStrict(
+        recordOpeningObligationSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'amount',
+          'currencyCode',
+          'partyId',
+          'dueOn',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordOpeningReceivableCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.obligationId };
+    }
+    case 'RecordOpeningPayable': {
+      const body = parseStrict(
+        recordOpeningObligationSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'amount',
+          'currencyCode',
+          'partyId',
+          'dueOn',
+          'memo',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordOpeningPayableCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.obligationId };
     }
     default: {
       const _exhaustive: never = commandType;

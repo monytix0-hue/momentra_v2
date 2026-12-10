@@ -116,8 +116,8 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     await pool.end();
   });
 
-  it('registry: exact 29-command set equality + aliases', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 29);
+  it('registry: exact 31-command set equality + aliases', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 31);
     const expected = new Set([
       'CreateCompany',
       'UpdateCompanySettings',
@@ -148,6 +148,8 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
       'ApproveRequest',
       'RejectRequest',
       'WithdrawApprovalRequest',
+      'RecordOpeningReceivable',
+      'RecordOpeningPayable',
     ]);
     assert.deepEqual(new Set(P28_IMPLEMENTED_COMMANDS), expected);
     assert.equal(assertExecutableCommand('ConfigureApproval'), 'ConfigureApprovalPolicy');
@@ -172,13 +174,13 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     assert.equal(APPROVAL_STATE_TO_STATUS.executed, 'APPROVED');
   });
 
-  it('V111+/V112+/V113/V114 catalog: ≥22 biz tables; approval columns/indexes/check; PUBLIC revoked', async () => {
+  it('V111+/V112+/V113/V114/V115 catalog: ≥23 biz tables; approval columns/indexes/check; PUBLIC revoked', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
     // V113 → 20; V114 +system_account/company_account → 22.
-    assert.ok(tables.rows[0].n >= 22);
+    assert.ok(tables.rows[0].n >= 23);
 
     const ruleCols = await pool.query(
       `SELECT column_name FROM information_schema.columns
