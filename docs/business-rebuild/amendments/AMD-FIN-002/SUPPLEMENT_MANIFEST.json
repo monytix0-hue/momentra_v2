@@ -1,0 +1,81 @@
+{
+  "amdFin001Commit": "6ce24faf081c29a9ab76483f48d6c4ab7ec7f896",
+  "amendmentId": "AMD-FIN-002",
+  "approvedDecisionGroups": 18,
+  "architectureVersion": "momentra-business-v1-architecture",
+  "files": [
+    {
+      "bytes": 774,
+      "path": "ACCOUNT_CATALOG_DELTA.md",
+      "sha256": "61bd2b29f2dc00c3628a270f32aa4b5b78ed6dd808d543d22e0bcc6ebf3bf7a5"
+    },
+    {
+      "bytes": 2205,
+      "path": "APPROVED_DECISIONS.md",
+      "sha256": "d4f2a3c1e8a71ea7f0704482d8e8a1965c201dbfacb598278388955063a12eb1"
+    },
+    {
+      "bytes": 1982,
+      "path": "ARCHITECTURE_SUPPLEMENT.md",
+      "sha256": "01a68a54c9be7a24a5a909ce4708aa9e8a4f78fd79e40b5117cc75ae21915f91"
+    },
+    {
+      "bytes": 757,
+      "path": "COMMAND_REGISTRY_DELTA.md",
+      "sha256": "71acf99ae8300fde1397be98368fbea08dbb3cbfd524cce79fea41f8f4fa3238"
+    },
+    {
+      "bytes": 916,
+      "path": "DATABASE_AMENDMENT.md",
+      "sha256": "d608d702bbfd491a31b7c260772efcb7c5bdf3f3bee212bb6ba940bf497ce3c1"
+    },
+    {
+      "bytes": 397,
+      "path": "DEFERRED_STATUTORY.md",
+      "sha256": "7e05f4d1bccc22cd67f63b9abaabd3365e2013ed9b6993fc3bc271683ae29569"
+    },
+    {
+      "bytes": 313,
+      "path": "EXIT_GATE.md",
+      "sha256": "bbf58d3596d1ef6778a5bed9642359020a8b03f669733cad4ec0061c932c1483"
+    },
+    {
+      "bytes": 638,
+      "path": "FUNDING_POLICY.md",
+      "sha256": "29bf7ff0b9f62e63e3afa2beba63c177c9cc08df018e7e5c1385113e5fe8812b"
+    },
+    {
+      "bytes": 851,
+      "path": "JOURNAL_TEMPLATE_DELTA.md",
+      "sha256": "d9c4d5e013831348eeb0b3b8eee2fbdedbc438df9beb5f27b3be307493ea3627"
+    },
+    {
+      "bytes": 25621,
+      "path": "PRODUCT_APPROVAL_PACKAGE.md",
+      "sha256": "96851c189ea710f5c563b34b29ca55ec11864ae427bbdced510e8a87ee142052"
+    },
+    {
+      "bytes": 760,
+      "path": "PROPOSAL.md",
+      "sha256": "dd213ba0a6d85d13faf24caf81011186cb8aa93d8fd2d763336b5bc9bc2cd2a5"
+    },
+    {
+      "bytes": 437,
+      "path": "RELEASE_GATES.md",
+      "sha256": "d6ba78629772512a0009403efa8235ead14e95e5cd9803c5e1031ad41d04eac0"
+    },
+    {
+      "bytes": 1910,
+      "path": "RISK_CLASSIFIER_CONTRACT.md",
+      "sha256": "0ec0aa52aa6bc3926fc84ed45ba1ccc062084ab508263182886225ee8a3f1ab1"
+    }
+  ],
+  "generatedAt": "2026-12-10T13:09:09Z",
+  "manifestRawSha256": "71f828c7de1e4e03cabec93af7442dc05f13d1d8ca9b210aa01f953135429b31",
+  "manifestSelfChecksumSha256": "71f828c7de1e4e03cabec93af7442dc05f13d1d8ca9b210aa01f953135429b31",
+  "originalFreezeCommit": "c85b4cda437971cfebe43bf0b93b78fe56e97af2",
+  "originalManifestRawSha256": "7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0",
+  "originalManifestSelfChecksumSha256": "fc5bc9b62c9df842235fc36633ab5479ddb62524ff23a498c86cc39fec62d5df",
+  "schemaVersion": "1.0.0-architecture",
+  "settlementFoundationCommit": "619f1513b214094364e43f71d77c95c847e2a772"
+}
