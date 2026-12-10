@@ -144,7 +144,7 @@ describe('INV-F WP-P4.6 fulfilment', () => {
   });
 
   it('commands include Receive/Dispatch/Handover (54)', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 58);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReceiveGoods'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('DispatchGoods'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CompleteHandover'));

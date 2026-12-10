@@ -98,6 +98,7 @@ import {
   receiveTransferCommand,
   requestStockTransferCommand,
 } from './transfer-commands';
+import { adjustStockCommand, returnGoodsCommand } from './return-adjust-commands';
 import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
@@ -133,6 +134,8 @@ import {
   approveStockRequestSchema,
   dispatchTransferSchema,
   receiveTransferSchema,
+  returnGoodsSchema,
+  adjustStockSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -990,6 +993,45 @@ export async function dispatchBizDomainCommand(
       );
       const r = await receiveTransferCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.transferId) };
+    }
+    case 'ReturnGoods': {
+      const body = parseStrict(
+        returnGoodsSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'sourceMovementId',
+          'quantity',
+          'conditionCode',
+          'locationId',
+          'unknownCostAcknowledged',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await returnGoodsCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
+    }
+    case 'AdjustStock': {
+      const body = parseStrict(
+        adjustStockSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'productId',
+          'locationId',
+          'quantityDelta',
+          'uomId',
+          'reasonCode',
+          'conditionCode',
+          'unknownCostAcknowledged',
+          'postFinancialWriteOff',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await adjustStockCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
     }
     default: {
       const _exhaustive: never = commandType;

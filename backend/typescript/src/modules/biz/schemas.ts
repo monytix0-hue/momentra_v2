@@ -482,6 +482,11 @@ const requiredMoneyDecimal = z.union([
   z.number().int().positive(),
 ]);
 
+const signedQuantityDecimal = z.union([
+  z.string().regex(/^-?\d+(\.\d{1,6})?$/),
+  z.number().refine((n) => Number.isFinite(n) && n !== 0, 'quantity must be non-zero'),
+]);
+
 export const recordOpeningObligationSchema = z
   .object({
     companyId: z.string().uuid(),
@@ -880,6 +885,37 @@ export const receiveTransferSchema = z
     companyId: z.string().uuid(),
     transferId: z.string().uuid(),
     quantity: requiredMoneyDecimal.optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const returnGoodsSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    sourceMovementId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    conditionCode: z.enum(['USABLE', 'DAMAGED', 'REJECTED']).optional(),
+    locationId: z.string().uuid().optional(),
+    unknownCostAcknowledged: z.boolean().optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const adjustStockSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    productId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    quantityDelta: signedQuantityDecimal,
+    uomId: z.string().uuid(),
+    reasonCode: z.string().trim().min(1).max(100),
+    conditionCode: z.enum(['USABLE', 'DAMAGED', 'REJECTED']).optional(),
+    unknownCostAcknowledged: z.boolean().optional(),
+    postFinancialWriteOff: z.boolean().optional(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })

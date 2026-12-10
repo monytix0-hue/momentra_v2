@@ -174,8 +174,8 @@ describe('INV-G WP-P4.7 stock transfers', () => {
     await closePool().catch(() => undefined);
   });
 
-  it('commands include transfer set (58); ApproveStockRequest executable', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 58);
+  it('commands include transfer set (60); ApproveStockRequest executable', () => {
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
     for (const c of [
       'RequestStockTransfer',
       'ApproveStockRequest',

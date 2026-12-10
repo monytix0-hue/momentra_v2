@@ -366,6 +366,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     producers: ['ReceiveTransfer'],
   },
   {
+    eventName: 'GoodsReturned',
+    canonicalEventType: 'biz.v1.inventory.GoodsReturned',
+    family: 'inventory',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['ReturnGoods'],
+  },
+  {
+    eventName: 'StockAdjusted',
+    canonicalEventType: 'biz.v1.inventory.StockAdjusted',
+    family: 'inventory',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['AdjustStock'],
+  },
+  {
     eventName: 'OpeningCashRecorded',
     canonicalEventType: 'biz.v1.finance.OpeningCashRecorded',
     family: 'finance',
