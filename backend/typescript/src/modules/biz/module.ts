@@ -1,14 +1,14 @@
 /**
- * WP-P2.5 — Business V1 runtime module metadata (Moment lifecycle + setup + capabilities).
+ * WP-P2.6 — Business V1 runtime module metadata (shared master data + prior packages).
  *
  * Namespace: /v1/biz (and /api/v1/biz via app compatibility mount).
- * Schema: biz (V106/V107 foundation + V108 lifecycle columns).
+ * Schema: biz (V106–V109 foundation / tenant / lifecycle / masters).
  * Events: biz.v1.* via platform outbox (workers not activated).
  *
  * Does not restore retired modules/business.
  */
 export const BIZ_MODULE_ID = 'biz' as const;
-export const BIZ_WORK_PACKAGE = 'WP-P2.5' as const;
+export const BIZ_WORK_PACKAGE = 'WP-P2.6' as const;
 export const BIZ_HTTP_NAMESPACE = '/v1/biz' as const;
 export const BIZ_EVENT_NAMESPACE = 'biz.v1' as const;
 export const BIZ_SCHEMA_NAMESPACE = 'biz' as const;

@@ -1,14 +1,15 @@
 /**
- * WP-P2.3 + WP-P2.4 + WP-P2.5 — /v1/biz HTTP surface.
+ * WP-P2.3 + WP-P2.4 + WP-P2.5 + WP-P2.6 — /v1/biz HTTP surface.
  *
  * Authorized here:
  * - GET /foundation
  * - Company Workspace + membership (WP-P2.3)
  * - AssignRole (WP-P2.4)
  * - Moment lifecycle / setup / capability discovery (WP-P2.5)
+ * - Shared master data commands + search queries (WP-P2.6)
  * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: approval policy management, finance, inventory, workers, master data.
+ * Not authorized: approval policy management, finance, inventory, workers.
  */
 import { Router } from 'express';
 import { z } from 'zod';
@@ -34,6 +35,28 @@ import {
 } from './company-queries';
 import { assertBizV1RuntimeActive, bizUnimplementedHttp } from './fail-closed';
 import { bizFeatureGateSnapshot } from './feature-gate';
+import {
+  createCategoryCommand,
+  createChannelCommand,
+  createCustomerCommand,
+  createLocationCommand,
+  createMaterialCommand,
+  createProductCommand,
+  createSubcategoryCommand,
+  createSupplierCommand,
+  createUnitConversionCommand,
+  isP26MasterCommand,
+  P26_MASTER_COMMANDS,
+  updateProductCommand,
+} from './master-commands';
+import {
+  listChannelsQuery,
+  listUomsQuery,
+  searchCategoriesQuery,
+  searchLocationsQuery,
+  searchPartiesQuery,
+  searchProductsQuery,
+} from './master-queries';
 import {
   activateMomentCommand,
   configureMomentCapabilitiesCommand,
@@ -61,15 +84,26 @@ import {
   acceptInviteSchema,
   activateMomentSchema,
   assignRoleSchema,
+  bizCommandRequestSchema,
   configureMomentCapabilitiesSchema,
+  createCategorySchema,
+  createChannelSchema,
   createCompanySchema,
+  createCustomerSchema,
+  createLocationSchema,
+  createMaterialSchema,
   createMomentSetupDraftSchema,
+  createProductSchema,
+  createSubcategorySchema,
+  createSupplierSchema,
+  createUnitConversionSchema,
   inviteMemberSchema,
   revokeAccessSchema,
   transitionMomentLifecycleSchema,
   updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
   updateMomentSetupSchema,
+  updateProductSchema,
 } from './schemas';
 
 export const bizRouter = Router();
@@ -89,6 +123,7 @@ const BIZ_COMMAND_OPS = [
   'CloseMoment',
   'ArchiveMoment',
   'ReopenMoment',
+  ...P26_MASTER_COMMANDS,
 ] as const;
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
@@ -137,7 +172,7 @@ bizRouter.get('/foundation', (req, res) => {
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'LIFECYCLE_READY'
+      ? 'MASTER_DATA_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });
@@ -593,6 +628,253 @@ bizRouter.get('/moments/:momentId/available-actions', async (req, res, next) => 
     }
     const data = await withDb((client) =>
       getAvailableActionsQuery(client, ctx, companyId, momentId)
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// --- WP-P2.6 shared master data -------------------------------------------------
+
+bizRouter.post('/commands', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const envelope = parseBody(bizCommandRequestSchema, req.body);
+    if (!isP26MasterCommand(envelope.commandType)) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        `Command ${envelope.commandType} is not registered for WP-P2.6.`,
+        400
+      );
+    }
+
+    const mergedPayload = {
+      ...envelope.payload,
+      companyId: envelope.companyId,
+      ...(envelope.momentId ? { momentId: envelope.momentId } : {}),
+      ...(envelope.expectedSourceVersion !== undefined
+        ? { expectedVersion: envelope.expectedSourceVersion }
+        : {}),
+      ...(envelope.ownerUserId ? { ownerUserId: envelope.ownerUserId } : {}),
+      ...(envelope.actorUserId ? { actorUserId: envelope.actorUserId } : {}),
+    };
+
+    const result = await runCommand({
+      operationCode: `BIZ_${envelope.commandType.toUpperCase()}`,
+      idempotencyKey: req.idempotencyKey!,
+      body: { commandType: envelope.commandType, ...mergedPayload },
+      ctx,
+      resourceType: 'BIZ_MASTER',
+      execute: async (client, b) => {
+        const commandType = (b as { commandType: string }).commandType;
+        let r;
+        switch (commandType) {
+          case 'CreateProduct':
+            r = await createProductCommand(client, ctx, parseBody(createProductSchema, mergedPayload));
+            break;
+          case 'UpdateProduct':
+            r = await updateProductCommand(client, ctx, parseBody(updateProductSchema, mergedPayload));
+            break;
+          case 'CreateMaterial':
+            r = await createMaterialCommand(client, ctx, parseBody(createMaterialSchema, mergedPayload));
+            break;
+          case 'CreateCategory':
+            r = await createCategoryCommand(client, ctx, parseBody(createCategorySchema, mergedPayload));
+            break;
+          case 'CreateSubcategory':
+            r = await createSubcategoryCommand(
+              client,
+              ctx,
+              parseBody(createSubcategorySchema, mergedPayload)
+            );
+            break;
+          case 'CreateCustomer':
+            r = await createCustomerCommand(client, ctx, parseBody(createCustomerSchema, mergedPayload));
+            break;
+          case 'CreateSupplier':
+            r = await createSupplierCommand(client, ctx, parseBody(createSupplierSchema, mergedPayload));
+            break;
+          case 'CreateLocation':
+            r = await createLocationCommand(client, ctx, parseBody(createLocationSchema, mergedPayload));
+            break;
+          case 'CreateChannel':
+            r = await createChannelCommand(client, ctx, parseBody(createChannelSchema, mergedPayload));
+            break;
+          case 'CreateUnitConversion':
+            r = await createUnitConversionCommand(
+              client,
+              ctx,
+              parseBody(createUnitConversionSchema, mergedPayload)
+            );
+            break;
+          default:
+            throw new AppError(ErrorCode.VALIDATION_FAILED, 'Unsupported master command.', 400);
+        }
+        const resourceId = r.committedRecordIds[0] ?? envelope.companyId;
+        return {
+          result: { ...r, correlationId: ctx.correlationId, schemaVersion: envelope.schemaVersion },
+          resourceId,
+        };
+      },
+    });
+    res.status(200).json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+function requireCompanyIdQuery(req: { query: Record<string, unknown> }): string {
+  const companyId = typeof req.query.companyId === 'string' ? req.query.companyId : null;
+  if (!companyId || !z.string().uuid().safeParse(companyId).success) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'companyId is required.', 400);
+  }
+  return companyId;
+}
+
+bizRouter.get('/moments/:momentId/products', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId = requireCompanyIdQuery(req);
+    const data = await withDb((client) =>
+      searchProductsQuery(client, ctx, companyId, momentId, {
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+        q: typeof req.query.q === 'string' ? req.query.q : undefined,
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+        categoryId: typeof req.query.categoryId === 'string' ? req.query.categoryId : undefined,
+        productKind: typeof req.query.productKind === 'string' ? req.query.productKind : undefined,
+        eligibleOnly: req.query.eligibleOnly === 'false' ? false : true,
+      })
+    );
+    res.json(
+      projectionEnvelope(data, ctx.correlationId, {
+        status: 'OK',
+        nextCursor: data.nextCursor,
+      })
+    );
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/moments/:momentId/categories', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId = requireCompanyIdQuery(req);
+    const parentRaw = req.query.parentCategoryId;
+    const data = await withDb((client) =>
+      searchCategoriesQuery(client, ctx, companyId, momentId, {
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+        q: typeof req.query.q === 'string' ? req.query.q : undefined,
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+        parentCategoryId:
+          parentRaw === 'null'
+            ? null
+            : typeof parentRaw === 'string'
+              ? parentRaw
+              : undefined,
+      })
+    );
+    res.json(
+      projectionEnvelope(data, ctx.correlationId, {
+        status: 'OK',
+        nextCursor: data.nextCursor,
+      })
+    );
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/moments/:momentId/parties', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId = requireCompanyIdQuery(req);
+    const data = await withDb((client) =>
+      searchPartiesQuery(client, ctx, companyId, momentId, {
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+        q: typeof req.query.q === 'string' ? req.query.q : undefined,
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+        partyKind: typeof req.query.partyKind === 'string' ? req.query.partyKind : undefined,
+        role: typeof req.query.role === 'string' ? req.query.role : undefined,
+      })
+    );
+    res.json(
+      projectionEnvelope(data, ctx.correlationId, {
+        status: 'OK',
+        nextCursor: data.nextCursor,
+      })
+    );
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/moments/:momentId/locations', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId = requireCompanyIdQuery(req);
+    const data = await withDb((client) =>
+      searchLocationsQuery(client, ctx, companyId, momentId, {
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+        q: typeof req.query.q === 'string' ? req.query.q : undefined,
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+        locationKind: typeof req.query.locationKind === 'string' ? req.query.locationKind : undefined,
+        eligibleOnly: req.query.eligibleOnly === 'false' ? false : true,
+      })
+    );
+    res.json(
+      projectionEnvelope(data, ctx.correlationId, {
+        status: 'OK',
+        nextCursor: data.nextCursor,
+      })
+    );
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/moments/:momentId/channels', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const momentId = param(req.params.momentId);
+    const companyId = requireCompanyIdQuery(req);
+    const data = await withDb((client) =>
+      listChannelsQuery(client, ctx, companyId, momentId, {
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+        status: typeof req.query.status === 'string' ? req.query.status : undefined,
+      })
+    );
+    res.json(
+      projectionEnvelope(data, ctx.correlationId, {
+        status: 'OK',
+        nextCursor: data.nextCursor,
+      })
+    );
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/uoms', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listUomsQuery(client, ctx, companyId, {
+        limit: req.query.limit ? Number(req.query.limit) : undefined,
+      })
     );
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
   } catch (e) {

@@ -71,24 +71,24 @@ describe('WP-P2.2 biz database foundation', () => {
     );
   });
 
-  it('assigned M2 tables/columns exist (7 tables)', async () => {
+  it('assigned M2 tables/columns exist (7 tables; M3+ may add more)', async () => {
     const tables = await client.query<{ table_name: string }>(
       `SELECT table_name FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'
        ORDER BY 1`
     );
-    assert.deepEqual(
-      tables.rows.map((r) => r.table_name),
-      [
-        'approval_threshold_rule',
-        'business_moment',
-        'company',
-        'company_invite',
-        'company_membership',
-        'moment_capability',
-        'moment_grant',
-      ]
-    );
+    const names = new Set(tables.rows.map((r) => r.table_name));
+    for (const required of [
+      'approval_threshold_rule',
+      'business_moment',
+      'company',
+      'company_invite',
+      'company_membership',
+      'moment_capability',
+      'moment_grant',
+    ]) {
+      assert.ok(names.has(required), `missing M2 table ${required}`);
+    }
   });
 
   it('DB-ATC-003: foundation money column is NUMERIC (not float)', async () => {

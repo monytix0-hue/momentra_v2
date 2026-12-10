@@ -100,19 +100,19 @@ describe('WP-P2.5 Moment lifecycle and setup', () => {
     // pools closed by process exit (--test-force-exit in CI scripts)
   });
 
-  it('foundation advertises WP-P2.5 lifecycle commands and five Moment types', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.5');
+  it('foundation advertises lifecycle commands and five Moment types', async () => {
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.6');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.5');
-    assert.equal(res.body.status, 'LIFECYCLE_READY');
+    assert.equal(res.body.workPackage, 'WP-P2.6');
+    assert.equal(res.body.status, 'MASTER_DATA_READY');
     assert.equal(res.body.financialEndpointsRegistered, 0);
     assert.equal(res.body.inventoryEndpointsRegistered, 0);
     assert.equal(res.body.workersRegistered, 0);
     assert.deepEqual(res.body.canonicalMomentTypes, [...BIZ_CANONICAL_MOMENT_TYPES]);
     assert.ok(res.body.operationalCommands.includes('CreateMomentSetupDraft'));
     assert.ok(res.body.operationalCommands.includes('ActivateMoment'));
-    assert.equal(res.body.operationalCommandsRegistered, 14);
+    assert.equal(res.body.operationalCommandsRegistered, 24);
   });
 
   it('AT-CMD type discovery: exactly five canonical supported types', async () => {

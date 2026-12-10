@@ -181,6 +181,171 @@ export const momentCompanyScopeSchema = z
   })
   .strict();
 
+/** WP-P2.6 — executeBizCommand envelope */
+export const bizCommandRequestSchema = z
+  .object({
+    commandType: z.string().trim().min(1).max(128),
+    schemaVersion: z.string().trim().min(1).max(32).default('biz.v1'),
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    businessEffectiveOn: z.string().date().optional(),
+    expectedSourceVersion: z.number().int().min(1).optional(),
+    payload: z.record(z.string(), z.unknown()).default({}),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+const moneyDecimal = z
+  .union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number().nonnegative().finite()])
+  .optional();
+
+export const createProductSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    displayName: z.string().trim().min(1).max(200),
+    skuCode: z.string().trim().min(1).max(64).optional().nullable(),
+    productKind: z
+      .enum(['FINISHED', 'MATERIAL', 'SERVICE', 'SEMI_FINISHED', 'OTHER'])
+      .optional(),
+    categoryId: z.string().uuid().optional().nullable(),
+    baseUomId: z.string().uuid(),
+    defaultPrice: moneyDecimal,
+    defaultCurrencyCode: z.string().length(3).optional().nullable(),
+    hsnSacCode: z.string().trim().min(1).max(16).optional().nullable(),
+    taxClassificationCode: z.string().trim().min(1).max(64).optional().nullable(),
+    attributesJson: z.record(z.string(), z.unknown()).optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict()
+  .refine(
+    (b) =>
+      (b.defaultPrice === undefined && (b.defaultCurrencyCode === undefined || b.defaultCurrencyCode === null)) ||
+      (b.defaultPrice !== undefined && b.defaultCurrencyCode != null && b.defaultCurrencyCode.length === 3),
+    { message: 'defaultPrice requires ISO currency code.' }
+  );
+
+export const createMaterialSchema = createProductSchema;
+
+export const updateProductSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    productId: z.string().uuid(),
+    displayName: z.string().trim().min(1).max(200).optional(),
+    skuCode: z.string().trim().min(1).max(64).optional().nullable(),
+    productKind: z
+      .enum(['FINISHED', 'MATERIAL', 'SERVICE', 'SEMI_FINISHED', 'OTHER'])
+      .optional(),
+    categoryId: z.string().uuid().optional().nullable(),
+    baseUomId: z.string().uuid().optional(),
+    status: z.enum(['ACTIVE', 'ARCHIVED']).optional(),
+    defaultPrice: moneyDecimal,
+    defaultCurrencyCode: z.string().length(3).optional().nullable(),
+    hsnSacCode: z.string().trim().min(1).max(16).optional().nullable(),
+    attributesJson: z.record(z.string(), z.unknown()).optional(),
+    expectedVersion: z.number().int().min(1).optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const createCategorySchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    displayName: z.string().trim().min(1).max(200),
+    parentCategoryId: z.string().uuid().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const createSubcategorySchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    displayName: z.string().trim().min(1).max(200),
+    parentCategoryId: z.string().uuid(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+const partyContactSchema = z
+  .object({
+    phone: z.string().trim().max(32).optional(),
+    email: z.string().trim().email().max(200).optional(),
+    addressLine: z.string().trim().max(500).optional(),
+    countryCode: z.string().trim().min(2).max(3).optional(),
+    stateCode: z.string().trim().max(16).optional(),
+  })
+  .strict()
+  .optional();
+
+export const createCustomerSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    displayName: z.string().trim().min(1).max(200),
+    existingPartyId: z.string().uuid().optional(),
+    contact: partyContactSchema,
+    taxIds: z.record(z.string(), z.unknown()).optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const createSupplierSchema = createCustomerSchema;
+
+export const createLocationSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    displayName: z.string().trim().min(1).max(200),
+    locationKind: z.enum(['STORE', 'WAREHOUSE', 'FACTORY', 'OFFICE', 'YARD', 'OTHER']),
+    taxRegistrationId: z.string().uuid().optional().nullable(),
+    address: z
+      .object({
+        line1: z.string().trim().max(200).optional(),
+        city: z.string().trim().max(100).optional(),
+        stateCode: z.string().trim().max(16).optional(),
+        countryCode: z.string().trim().min(2).max(3).optional(),
+        postalCode: z.string().trim().max(20).optional(),
+      })
+      .strict()
+      .optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const createChannelSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    displayName: z.string().trim().min(1).max(200),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const createUnitConversionSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid().optional(),
+    fromUomId: z.string().uuid(),
+    toUomId: z.string().uuid(),
+    factor: z.union([z.string().regex(/^\d+(\.\d+)?$/), z.number().positive().finite()]),
+    effectiveFrom: z.string().date(),
+    effectiveTo: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
 export type CreateCompanyInput = z.infer<typeof createCompanySchema>;
 export type UpdateCompanySettingsInput = z.infer<typeof updateCompanySettingsSchema>;
 export type InviteMemberInput = z.infer<typeof inviteMemberSchema>;
@@ -193,3 +358,14 @@ export type ConfigureMomentCapabilitiesInput = z.infer<typeof configureMomentCap
 export type ActivateMomentInput = z.infer<typeof activateMomentSchema>;
 export type UpdateAuthorizedMomentSettingsInput = z.infer<typeof updateAuthorizedMomentSettingsSchema>;
 export type TransitionMomentLifecycleInput = z.infer<typeof transitionMomentLifecycleSchema>;
+export type BizCommandRequestInput = z.infer<typeof bizCommandRequestSchema>;
+export type CreateProductInput = z.infer<typeof createProductSchema>;
+export type CreateMaterialInput = z.infer<typeof createMaterialSchema>;
+export type UpdateProductInput = z.infer<typeof updateProductSchema>;
+export type CreateCategoryInput = z.infer<typeof createCategorySchema>;
+export type CreateSubcategoryInput = z.infer<typeof createSubcategorySchema>;
+export type CreateCustomerInput = z.infer<typeof createCustomerSchema>;
+export type CreateSupplierInput = z.infer<typeof createSupplierSchema>;
+export type CreateLocationInput = z.infer<typeof createLocationSchema>;
+export type CreateChannelInput = z.infer<typeof createChannelSchema>;
+export type CreateUnitConversionInput = z.infer<typeof createUnitConversionSchema>;
