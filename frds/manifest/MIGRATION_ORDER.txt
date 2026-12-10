@@ -106,4 +106,5 @@ V106__biz_schema_foundation.sql
 V107__biz_tenant_foundation_tables.sql
 V108__biz_moment_lifecycle_setup.sql
 V109__biz_master_data_foundation.sql
+V110__biz_command_idempotency_extension.sql
 V103__drop_business_v4_teardown.sql

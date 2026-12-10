@@ -66,3 +66,16 @@ export {
   APPROVAL_INDEPENDENCE,
   OFFLINE_AUTHZ_WINDOWS,
 } from './authz';
+export {
+  P27_IMPLEMENTED_COMMANDS,
+  commandRegistrationInventory,
+  assertExecutableCommand,
+  classifyCommand,
+  BIZ_COMMAND_SCHEMA_VERSION,
+} from './command-registry';
+export { executeBizCommand } from './command-executor';
+export {
+  parseMoneyDecimal,
+  parseQuantityDecimal,
+  allocateLargestRemainder,
+} from './decimal';

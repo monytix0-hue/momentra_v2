@@ -125,12 +125,12 @@ describe('WP-P2.6 Shared master data', () => {
     await pool.end();
   });
 
-  it('foundation advertises WP-P2.6 master commands', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.6');
+  it('foundation advertises WP-P2.7 command infrastructure with master commands', async () => {
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.7');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.6');
-    assert.equal(res.body.status, 'MASTER_DATA_READY');
+    assert.equal(res.body.workPackage, 'WP-P2.7');
+    assert.equal(res.body.status, 'COMMAND_INFRA_READY');
     assert.ok(res.body.operationalCommands.includes('CreateProduct'));
     assert.ok(res.body.operationalCommands.includes('CreateCustomer'));
     assert.equal(res.body.financialEndpointsRegistered, 0);

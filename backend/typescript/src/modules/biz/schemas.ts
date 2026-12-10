@@ -181,7 +181,7 @@ export const momentCompanyScopeSchema = z
   })
   .strict();
 
-/** WP-P2.6 — executeBizCommand envelope */
+/** WP-P2.7 — executeBizCommand envelope (frozen field set + approved offline evidence). */
 export const bizCommandRequestSchema = z
   .object({
     commandType: z.string().trim().min(1).max(128),
@@ -191,13 +191,22 @@ export const bizCommandRequestSchema = z
     businessEffectiveOn: z.string().date().optional(),
     expectedSourceVersion: z.number().int().min(1).optional(),
     payload: z.record(z.string(), z.unknown()).default({}),
+    correlationId: z.string().trim().min(1).max(128).optional(),
+    acknowledgements: z.record(z.string(), z.unknown()).optional(),
+    /** Offline evidence is accepted for compatibility; never replaces server authorization. */
+    offlineOrigin: z.record(z.string(), z.unknown()).optional(),
+    clientCommandId: z.string().trim().min(1).max(128).optional(),
+    payloadHash: z.string().trim().min(1).max(128).optional(),
+    cachedEvidenceVersions: z.record(z.string(), z.unknown()).optional(),
+    acknowledgementEvidence: z.record(z.string(), z.unknown()).optional(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })
   .strict();
 
+/** Decimal-safe: string decimals or integer major units — no binary float money. */
 const moneyDecimal = z
-  .union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number().nonnegative().finite()])
+  .union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number().int().nonnegative()])
   .optional();
 
 export const createProductSchema = z
@@ -338,7 +347,10 @@ export const createUnitConversionSchema = z
     momentId: z.string().uuid().optional(),
     fromUomId: z.string().uuid(),
     toUomId: z.string().uuid(),
-    factor: z.union([z.string().regex(/^\d+(\.\d+)?$/), z.number().positive().finite()]),
+    factor: z.union([
+      z.string().regex(/^\d+(\.\d+)?$/),
+      z.number().int().positive(),
+    ]),
     effectiveFrom: z.string().date(),
     effectiveTo: z.string().date().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),

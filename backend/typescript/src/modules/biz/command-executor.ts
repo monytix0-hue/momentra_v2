@@ -1,0 +1,381 @@
+/**
+ * WP-P2.7 — Shared executeBizCommand dispatch.
+ * Resource routes continue to call domain handlers via runCommand; the gateway
+ * uses this module so validation, allowlisting, and idempotency mirroring stay shared.
+ */
+import type { PoolClient } from 'pg';
+import type { RequestContext } from '../../platform/request-context/context';
+import { AppError, ErrorCode } from '../../platform/errors/errors';
+import { hashRequest } from '../../platform/idempotency/store';
+import { runCommand } from '../../platform/transaction/run-command';
+import {
+  assignRoleCommand,
+  createCompanyCommand,
+  inviteCompanyMemberCommand,
+  redeemCompanyInviteCommand,
+  revokeAccessCommand,
+  updateCompanySettingsCommand,
+} from './company-commands';
+import {
+  assertBizIdempotencyTenantIsolation,
+  mirrorBizIdempotencyExtension,
+} from './command-idempotency-extension';
+import {
+  assertExecutableCommand,
+  assertSupportedSchemaVersion,
+  BIZ_COMMAND_SCHEMA_VERSION,
+  type P27ImplementedCommand,
+} from './command-registry';
+import {
+  assertAcknowledgementDoesNotOverrideIntegrity,
+  parseStrict,
+  rejectUntrustedActorClaims,
+} from './command-validation';
+import { assertActiveCompanyMember } from './membership-authz';
+import {
+  createCategoryCommand,
+  createChannelCommand,
+  createCustomerCommand,
+  createLocationCommand,
+  createMaterialCommand,
+  createProductCommand,
+  createSubcategoryCommand,
+  createSupplierCommand,
+  createUnitConversionCommand,
+  updateProductCommand,
+} from './master-commands';
+import {
+  activateMomentCommand,
+  configureMomentCapabilitiesCommand,
+  createMomentSetupDraftCommand,
+  transitionMomentLifecycleCommand,
+  updateAuthorizedMomentSettingsCommand,
+  updateMomentSetupCommand,
+} from './moment-commands';
+import {
+  acceptInviteSchema,
+  activateMomentSchema,
+  assignRoleSchema,
+  type BizCommandRequestInput,
+  configureMomentCapabilitiesSchema,
+  createCategorySchema,
+  createChannelSchema,
+  createCompanySchema,
+  createCustomerSchema,
+  createLocationSchema,
+  createMaterialSchema,
+  createMomentSetupDraftSchema,
+  createProductSchema,
+  createSubcategorySchema,
+  createSupplierSchema,
+  createUnitConversionSchema,
+  inviteMemberSchema,
+  revokeAccessSchema,
+  transitionMomentLifecycleSchema,
+  updateAuthorizedMomentSettingsSchema,
+  updateCompanySettingsSchema,
+  updateMomentSetupSchema,
+  updateProductSchema,
+} from './schemas';
+
+export interface ExecuteBizCommandInput {
+  envelope: BizCommandRequestInput;
+  idempotencyKey: string;
+  ctx: RequestContext;
+}
+
+function operationCodeFor(commandType: P27ImplementedCommand): string {
+  return `BIZ_${commandType.toUpperCase()}`;
+}
+
+function resourceTypeFor(commandType: P27ImplementedCommand): string {
+  if (commandType === 'CreateCompany' || commandType === 'UpdateCompanySettings') return 'COMPANY';
+  if (commandType === 'InviteCompanyMember') return 'COMPANY_INVITE';
+  if (
+    commandType === 'RedeemCompanyInvite' ||
+    commandType === 'RevokeAccess' ||
+    commandType === 'AssignRole'
+  ) {
+    return 'COMPANY_MEMBERSHIP';
+  }
+  if (
+    commandType.startsWith('Create') &&
+    (commandType.includes('Product') ||
+      commandType.includes('Material') ||
+      commandType.includes('Category') ||
+      commandType.includes('Customer') ||
+      commandType.includes('Supplier') ||
+      commandType.includes('Location') ||
+      commandType.includes('Channel') ||
+      commandType.includes('Unit'))
+  ) {
+    return 'BIZ_MASTER';
+  }
+  if (commandType === 'UpdateProduct') return 'BIZ_MASTER';
+  return 'BUSINESS_MOMENT';
+}
+
+function mergeEnvelopePayload(envelope: BizCommandRequestInput): Record<string, unknown> {
+  return {
+    ...envelope.payload,
+    companyId: envelope.companyId,
+    ...(envelope.momentId ? { momentId: envelope.momentId } : {}),
+    ...(envelope.expectedSourceVersion !== undefined
+      ? { expectedVersion: envelope.expectedSourceVersion }
+      : {}),
+    ...(envelope.ownerUserId ? { ownerUserId: envelope.ownerUserId } : {}),
+    ...(envelope.actorUserId ? { actorUserId: envelope.actorUserId } : {}),
+  };
+}
+
+/** Keep only listed keys so envelope merges do not break `.strict()` command schemas. */
+function pick(
+  data: Record<string, unknown>,
+  keys: readonly string[]
+): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of keys) {
+    if (data[key] !== undefined) out[key] = data[key];
+  }
+  return out;
+}
+
+async function dispatchImplemented(
+  client: PoolClient,
+  ctx: RequestContext,
+  commandType: P27ImplementedCommand,
+  merged: Record<string, unknown>
+): Promise<{ result: Record<string, unknown>; resourceId: string; persistResult?: Record<string, unknown> }> {
+  switch (commandType) {
+    case 'CreateCompany': {
+      const body = parseStrict(createCompanySchema, pick(merged, ['displayName','baseCurrencyCode','settings','ownerUserId','actorUserId','companyId']));
+      const r = await createCompanyCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.companyId };
+    }
+    case 'UpdateCompanySettings': {
+      const body = parseStrict(updateCompanySettingsSchema, pick(merged, ['displayName','settings','expectedVersion','baseCurrencyCode','status','ownerUserId','actorUserId']));
+      const companyId = String(merged.companyId);
+      const r = await updateCompanySettingsCommand(client, ctx, companyId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.companyId };
+    }
+    case 'InviteCompanyMember': {
+      const body = parseStrict(inviteMemberSchema, pick(merged, ['roleCode','expiresInHours','actorUserId']));
+      const companyId = String(merged.companyId);
+      const r = await inviteCompanyMemberCommand(client, ctx, companyId, body);
+      return {
+        result: r as unknown as Record<string, unknown>,
+        resourceId: r.inviteId,
+        persistResult: { ...(r as unknown as Record<string, unknown>), inviteCode: null, invitePath: null },
+      };
+    }
+    case 'RedeemCompanyInvite': {
+      const code =
+        typeof merged.code === 'string'
+          ? merged.code
+          : typeof merged.inviteCode === 'string'
+            ? merged.inviteCode
+            : null;
+      if (!code) {
+        throw new AppError(ErrorCode.VALIDATION_FAILED, 'invite code is required.', 400, {
+          reasonCode: 'INVALID_TYPED_PAYLOAD',
+        });
+      }
+      const body = parseStrict(acceptInviteSchema, pick(merged, ['actorUserId']));
+      const r = await redeemCompanyInviteCommand(client, ctx, code, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.membershipId };
+    }
+    case 'RevokeAccess': {
+      const body = parseStrict(revokeAccessSchema, pick(merged, ['membershipId','expectedVersion','actorUserId']));
+      const companyId = String(merged.companyId);
+      const r = await revokeAccessCommand(client, ctx, companyId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.membershipId };
+    }
+    case 'AssignRole': {
+      const body = parseStrict(assignRoleSchema, pick(merged, ['membershipId','roleCode','expectedVersion','actorUserId','permissions','roleId']));
+      const companyId = String(merged.companyId);
+      const r = await assignRoleCommand(client, ctx, companyId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.membershipId };
+    }
+    case 'CreateMomentSetupDraft': {
+      const body = parseStrict(createMomentSetupDraftSchema, pick(merged, ['momentType','displayName','description','operatingModel','accessMode','setupConfig','startsAt','endsAt','companyId','momentId','ownerUserId','actorUserId']));
+      const companyId = String(merged.companyId);
+      const r = await createMomentSetupDraftCommand(client, ctx, companyId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.momentId };
+    }
+    case 'UpdateMomentSetup': {
+      const body = parseStrict(updateMomentSetupSchema, pick(merged, ['companyId','displayName','description','operatingModel','accessMode','setupConfig','startsAt','endsAt','expectedVersion','ownerUserId','actorUserId']));
+      const companyId = String(merged.companyId);
+      const momentId = typeof merged.momentId === 'string' ? merged.momentId : null;
+      if (!momentId) {
+        throw new AppError(ErrorCode.VALIDATION_FAILED, 'momentId is required.', 400);
+      }
+      const r = await updateMomentSetupCommand(client, ctx, companyId, momentId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.momentId };
+    }
+    case 'ConfigureMomentCapabilities': {
+      const body = parseStrict(configureMomentCapabilitiesSchema, pick(merged, ['companyId','capabilityCodes','expectedVersion','ownerUserId','actorUserId']));
+      const companyId = String(merged.companyId);
+      const momentId = String(merged.momentId);
+      const r = await configureMomentCapabilitiesCommand(client, ctx, companyId, momentId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.momentId };
+    }
+    case 'ActivateMoment': {
+      const body = parseStrict(activateMomentSchema, pick(merged, ['companyId','expectedVersion','ownerUserId','actorUserId']));
+      const companyId = String(merged.companyId);
+      const momentId = String(merged.momentId);
+      const r = await activateMomentCommand(client, ctx, companyId, momentId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.momentId };
+    }
+    case 'UpdateAuthorizedMomentSettings': {
+      const body = parseStrict(updateAuthorizedMomentSettingsSchema, pick(merged, ['companyId','displayName','description','expectedVersion','ownerUserId','actorUserId']));
+      const companyId = String(merged.companyId);
+      const momentId = String(merged.momentId);
+      const r = await updateAuthorizedMomentSettingsCommand(client, ctx, companyId, momentId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.momentId };
+    }
+    case 'CloseMoment':
+    case 'ArchiveMoment':
+    case 'ReopenMoment': {
+      const body = parseStrict(
+        transitionMomentLifecycleSchema,
+        pick({ ...merged, command: commandType }, [
+          'companyId',
+          'command',
+          'expectedVersion',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const companyId = String(merged.companyId);
+      const momentId = String(merged.momentId);
+      const r = await transitionMomentLifecycleCommand(client, ctx, companyId, momentId, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.momentId };
+    }
+    case 'CreateProduct': {
+      const r = await createProductCommand(client, ctx, parseStrict(createProductSchema, pick(merged, ['companyId','momentId','displayName','skuCode','productKind','categoryId','baseUomId','defaultPrice','defaultCurrencyCode','hsnSacCode','taxClassificationCode','attributesJson','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'UpdateProduct': {
+      const r = await updateProductCommand(client, ctx, parseStrict(updateProductSchema, pick(merged, ['companyId','momentId','productId','displayName','skuCode','productKind','categoryId','baseUomId','status','defaultPrice','defaultCurrencyCode','hsnSacCode','attributesJson','expectedVersion','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateMaterial': {
+      const r = await createMaterialCommand(client, ctx, parseStrict(createMaterialSchema, pick(merged, ['companyId','momentId','displayName','skuCode','productKind','categoryId','baseUomId','defaultPrice','defaultCurrencyCode','hsnSacCode','taxClassificationCode','attributesJson','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateCategory': {
+      const r = await createCategoryCommand(client, ctx, parseStrict(createCategorySchema, pick(merged, ['companyId','momentId','displayName','parentCategoryId','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateSubcategory': {
+      const r = await createSubcategoryCommand(client, ctx, parseStrict(createSubcategorySchema, pick(merged, ['companyId','momentId','displayName','parentCategoryId','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateCustomer': {
+      const r = await createCustomerCommand(client, ctx, parseStrict(createCustomerSchema, pick(merged, ['companyId','momentId','displayName','existingPartyId','contact','taxIds','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateSupplier': {
+      const r = await createSupplierCommand(client, ctx, parseStrict(createSupplierSchema, pick(merged, ['companyId','momentId','displayName','existingPartyId','contact','taxIds','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateLocation': {
+      const r = await createLocationCommand(client, ctx, parseStrict(createLocationSchema, pick(merged, ['companyId','momentId','displayName','locationKind','taxRegistrationId','address','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateChannel': {
+      const r = await createChannelCommand(client, ctx, parseStrict(createChannelSchema, pick(merged, ['companyId','momentId','displayName','ownerUserId','actorUserId'])));
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    case 'CreateUnitConversion': {
+      const r = await createUnitConversionCommand(
+        client,
+        ctx,
+        parseStrict(createUnitConversionSchema, pick(merged, ['companyId','momentId','fromUomId','toUomId','factor','effectiveFrom','effectiveTo','ownerUserId','actorUserId']))
+      );
+      return { result: r as unknown as Record<string, unknown>, resourceId: r.committedRecordIds[0]! };
+    }
+    default: {
+      const _exhaustive: never = commandType;
+      throw new AppError(ErrorCode.VALIDATION_FAILED, `Unhandled command ${_exhaustive}.`, 400, {
+        reasonCode: 'UNSUPPORTED_COMMAND',
+      });
+    }
+  }
+}
+
+export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<Record<string, unknown>> {
+  const { envelope, idempotencyKey, ctx } = input;
+  assertSupportedSchemaVersion(envelope.schemaVersion ?? BIZ_COMMAND_SCHEMA_VERSION);
+  assertAcknowledgementDoesNotOverrideIntegrity(
+    (envelope as { acknowledgements?: unknown }).acknowledgements
+  );
+  rejectUntrustedActorClaims(envelope, ctx.userId);
+
+  const commandType = assertExecutableCommand(envelope.commandType);
+  const merged = mergeEnvelopePayload({ ...envelope, commandType });
+  const op = operationCodeFor(commandType);
+  const requestHash = hashRequest({ commandType, ...merged });
+
+  return runCommand({
+    operationCode: op,
+    idempotencyKey,
+    body: { commandType, ...merged },
+    ctx,
+    resourceType: resourceTypeFor(commandType),
+    onReplay: async (client, payload) => {
+      // Revalidate current membership before disclosing a stored result.
+      // Does not re-run the original mutation.
+      const companyIdForAuth =
+        envelope.companyId ??
+        (typeof payload.companyId === 'string' ? payload.companyId : null);
+      if (!companyIdForAuth) {
+        throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Replay authorization context missing.', 403, {
+          reasonCode: 'REPLAY_AUTHZ_CONTEXT_MISSING',
+        });
+      }
+      await assertActiveCompanyMember(client, ctx, companyIdForAuth);
+      await assertBizIdempotencyTenantIsolation(client, op, idempotencyKey, companyIdForAuth);
+    },
+    mapReplay: (payload) => {
+      const redacted = { ...payload };
+      if ('inviteCode' in redacted) redacted.inviteCode = null;
+      if ('invitePath' in redacted) redacted.invitePath = null;
+      return {
+        ...redacted,
+        commandId: commandType,
+        correlationId: ctx.correlationId,
+        schemaVersion: envelope.schemaVersion ?? BIZ_COMMAND_SCHEMA_VERSION,
+      };
+    },
+    execute: async (client, _body) => {
+      const dispatched = await dispatchImplemented(client, ctx, commandType, merged);
+      const persist = dispatched.persistResult ?? dispatched.result;
+      const companyIdForMirror =
+        envelope.companyId ??
+        (typeof persist.companyId === 'string' ? persist.companyId : dispatched.resourceId);
+
+      await mirrorBizIdempotencyExtension(client, {
+        operationCode: op,
+        idempotencyKey,
+        companyId: companyIdForMirror,
+        momentId: envelope.momentId ?? null,
+        requestHash,
+        resourceType: resourceTypeFor(commandType),
+        resourceId: dispatched.resourceId,
+        resultJson: persist,
+      });
+
+      return {
+        result: {
+          ...dispatched.result,
+          commandId: commandType,
+          correlationId: ctx.correlationId,
+          schemaVersion: envelope.schemaVersion ?? BIZ_COMMAND_SCHEMA_VERSION,
+        },
+        resourceId: dispatched.resourceId,
+        persistResult: persist,
+      };
+    },
+  });
+}

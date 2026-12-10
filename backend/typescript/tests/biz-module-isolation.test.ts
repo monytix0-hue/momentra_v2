@@ -49,7 +49,7 @@ function listTsFiles(dir: string, acc: string[] = []): string[] {
 describe('WP-P2.1 Business module isolation', () => {
   it('exposes canonical module metadata without retired Business types', () => {
     assert.equal(BIZ_MODULE_ID, 'biz');
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.6');
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.7');
     assert.equal(BIZ_HTTP_NAMESPACE, '/v1/biz');
     assert.equal(BIZ_EVENT_NAMESPACE, 'biz.v1');
     assert.equal(BIZ_SCHEMA_NAMESPACE, 'biz');
@@ -153,7 +153,7 @@ describe('WP-P2.1 Business module isolation', () => {
     }
   });
 
-  it('only allows authorized additive biz migrations under frds discovery (V106–V109)', () => {
+  it('only allows authorized additive biz migrations under frds discovery (V106–V110)', () => {
     let names: string[] = [];
     try {
       names = readdirSync(frdsBusinessDir);
@@ -165,6 +165,7 @@ describe('WP-P2.1 Business module isolation', () => {
       'V107__biz_tenant_foundation_tables.sql',
       'V108__biz_moment_lifecycle_setup.sql',
       'V109__biz_master_data_foundation.sql',
+      'V110__biz_command_idempotency_extension.sql',
     ]);
     const bizNamed = names.filter((n) => n.toLowerCase().includes('biz') && n.endsWith('.sql'));
     for (const name of bizNamed) {
@@ -214,9 +215,10 @@ describe('WP-P2.1 /v1/biz HTTP surface (isolated router)', () => {
 
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
-    assert.equal(foundation.body.workPackage, 'WP-P2.6');
+    assert.equal(foundation.body.workPackage, 'WP-P2.7');
     assert.equal(foundation.body.runtimeEnabled, false);
     assert.equal(foundation.body.operationalCommandsRegistered, 24);
+    assert.equal(foundation.body.status, 'INACTIVE_FAIL_CLOSED');
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.emergencyAccessEnabled, false);
 

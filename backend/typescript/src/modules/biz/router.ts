@@ -1,5 +1,5 @@
 /**
- * WP-P2.3 + WP-P2.4 + WP-P2.5 + WP-P2.6 — /v1/biz HTTP surface.
+ * WP-P2.3 + WP-P2.4 + WP-P2.5 + WP-P2.6 + WP-P2.7 — /v1/biz HTTP surface.
  *
  * Authorized here:
  * - GET /foundation
@@ -7,16 +7,16 @@
  * - AssignRole (WP-P2.4)
  * - Moment lifecycle / setup / capability discovery (WP-P2.5)
  * - Shared master data commands + search queries (WP-P2.6)
+ * - Shared command gateway + registration (WP-P2.7)
  * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: approval policy management, finance, inventory, workers.
+ * Not authorized: approval policy CRUD, finance, inventory, workers.
  */
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireIdempotencyKey } from '../../api/middleware/auth';
 import { getPool, withUserConnection } from '../../platform/database/pool';
 import { AppError, ErrorCode, commandEnvelope, projectionEnvelope } from '../../platform/errors/errors';
-import { formatZodError } from '../../platform/errors/zod-message';
 import { currentRequestUserId } from '../../platform/request-context/store';
 import { runCommand } from '../../platform/transaction/run-command';
 import {
@@ -35,20 +35,13 @@ import {
 } from './company-queries';
 import { assertBizV1RuntimeActive, bizUnimplementedHttp } from './fail-closed';
 import { bizFeatureGateSnapshot } from './feature-gate';
+import { executeBizCommand } from './command-executor';
 import {
-  createCategoryCommand,
-  createChannelCommand,
-  createCustomerCommand,
-  createLocationCommand,
-  createMaterialCommand,
-  createProductCommand,
-  createSubcategoryCommand,
-  createSupplierCommand,
-  createUnitConversionCommand,
-  isP26MasterCommand,
-  P26_MASTER_COMMANDS,
-  updateProductCommand,
-} from './master-commands';
+  commandRegistrationInventory,
+  P27_IMPLEMENTED_COMMANDS,
+} from './command-registry';
+import { parseStrict } from './command-validation';
+import { assertActiveCompanyMember } from './membership-authz';
 import {
   listChannelsQuery,
   listUomsQuery,
@@ -86,45 +79,19 @@ import {
   assignRoleSchema,
   bizCommandRequestSchema,
   configureMomentCapabilitiesSchema,
-  createCategorySchema,
-  createChannelSchema,
   createCompanySchema,
-  createCustomerSchema,
-  createLocationSchema,
-  createMaterialSchema,
   createMomentSetupDraftSchema,
-  createProductSchema,
-  createSubcategorySchema,
-  createSupplierSchema,
-  createUnitConversionSchema,
   inviteMemberSchema,
   revokeAccessSchema,
   transitionMomentLifecycleSchema,
   updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
   updateMomentSetupSchema,
-  updateProductSchema,
 } from './schemas';
 
 export const bizRouter = Router();
 
-const BIZ_COMMAND_OPS = [
-  'CreateCompany',
-  'UpdateCompanySettings',
-  'InviteCompanyMember',
-  'RedeemCompanyInvite',
-  'RevokeAccess',
-  'AssignRole',
-  'CreateMomentSetupDraft',
-  'UpdateMomentSetup',
-  'ConfigureMomentCapabilities',
-  'ActivateMoment',
-  'UpdateAuthorizedMomentSettings',
-  'CloseMoment',
-  'ArchiveMoment',
-  'ReopenMoment',
-  ...P26_MASTER_COMMANDS,
-] as const;
+const BIZ_COMMAND_OPS = P27_IMPLEMENTED_COMMANDS;
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
   const userId = currentRequestUserId();
@@ -140,11 +107,7 @@ async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): P
 }
 
 function parseBody<T>(schema: z.ZodSchema<T>, body: unknown): T {
-  const parsed = schema.safeParse(body ?? {});
-  if (!parsed.success) {
-    throw new AppError(ErrorCode.VALIDATION_FAILED, formatZodError(parsed.error), 400);
-  }
-  return parsed.data;
+  return parseStrict(schema, body);
 }
 
 function param(value: string | string[]): string {
@@ -165,6 +128,7 @@ bizRouter.get('/foundation', (req, res) => {
     emergencyExportDatasets: gate.emergencyExportDatasets,
     operationalCommandsRegistered: BIZ_COMMAND_OPS.length,
     operationalCommands: [...BIZ_COMMAND_OPS],
+    commandRegistration: commandRegistrationInventory(),
     financialEndpointsRegistered: 0,
     inventoryEndpointsRegistered: 0,
     workersRegistered: 0,
@@ -172,7 +136,7 @@ bizRouter.get('/foundation', (req, res) => {
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'MASTER_DATA_READY'
+      ? 'COMMAND_INFRA_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });
@@ -200,6 +164,9 @@ bizRouter.post('/companies', requireIdempotencyKey, async (req, res, next) => {
       body,
       ctx,
       resourceType: 'COMPANY',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, payload.companyId);
+      },
       execute: async (client, b) => {
         const r = await createCompanyCommand(client, ctx, b);
         return { result: r, resourceId: r.companyId };
@@ -247,6 +214,9 @@ bizRouter.patch('/companies/:companyId/settings', requireIdempotencyKey, async (
       body: { ...body, companyId },
       ctx,
       resourceType: 'COMPANY',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, companyId);
+      },
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await updateCompanySettingsCommand(client, ctx, companyId, rest);
@@ -283,6 +253,11 @@ bizRouter.post('/companies/:companyId/invites', requireIdempotencyKey, async (re
       body: { ...body, companyId },
       ctx,
       resourceType: 'COMPANY_INVITE',
+      onReplay: async (client, _payload) => {
+        await assertActiveCompanyMember(client, ctx, companyId);
+      },
+      mapReplay: (payload) =>
+        Object.assign({}, payload, { inviteCode: null as string | null, invitePath: null as string | null }),
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await inviteCompanyMemberCommand(client, ctx, companyId, rest);
@@ -336,6 +311,9 @@ bizRouter.post('/companies/:companyId/access/revoke', requireIdempotencyKey, asy
       body: { ...body, companyId },
       ctx,
       resourceType: 'COMPANY_MEMBERSHIP',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, companyId);
+      },
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await revokeAccessCommand(client, ctx, companyId, rest);
@@ -360,6 +338,9 @@ bizRouter.post('/companies/:companyId/roles', requireIdempotencyKey, async (req,
       body: { ...body, companyId },
       ctx,
       resourceType: 'COMPANY_MEMBERSHIP',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, companyId);
+      },
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await assignRoleCommand(client, ctx, companyId, rest);
@@ -412,6 +393,9 @@ bizRouter.post('/companies/:companyId/setup-drafts', requireIdempotencyKey, asyn
       body: { ...body, companyId },
       ctx,
       resourceType: 'BUSINESS_MOMENT',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, companyId);
+      },
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await createMomentSetupDraftCommand(client, ctx, companyId, rest);
@@ -436,6 +420,9 @@ bizRouter.patch('/moments/:momentId/setup', requireIdempotencyKey, async (req, r
       body: { ...body, momentId },
       ctx,
       resourceType: 'BUSINESS_MOMENT',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, body.companyId);
+      },
       execute: async (client, b) => {
         const parsed = b as typeof body & { momentId: string };
         const r = await updateMomentSetupCommand(
@@ -489,6 +476,9 @@ bizRouter.post('/moments/:momentId/activate', requireIdempotencyKey, async (req,
       body: { ...body, momentId },
       ctx,
       resourceType: 'BUSINESS_MOMENT',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, body.companyId);
+      },
       execute: async (client, b) => {
         const parsed = b as typeof body & { momentId: string };
         const r = await activateMomentCommand(
@@ -519,6 +509,9 @@ bizRouter.patch('/moments/:momentId/settings', requireIdempotencyKey, async (req
       body: { ...body, momentId },
       ctx,
       resourceType: 'BUSINESS_MOMENT',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, body.companyId);
+      },
       execute: async (client, b) => {
         const parsed = b as typeof body & { momentId: string };
         const r = await updateAuthorizedMomentSettingsCommand(
@@ -549,6 +542,9 @@ bizRouter.put('/moments/:momentId/capabilities', requireIdempotencyKey, async (r
       body: { ...body, momentId },
       ctx,
       resourceType: 'BUSINESS_MOMENT',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, body.companyId);
+      },
       execute: async (client, b) => {
         const parsed = b as typeof body & { momentId: string };
         const r = await configureMomentCapabilitiesCommand(
@@ -598,6 +594,9 @@ bizRouter.post('/moments/:momentId/lifecycle', requireIdempotencyKey, async (req
       body: { ...body, momentId },
       ctx,
       resourceType: 'BUSINESS_MOMENT',
+      onReplay: async (client, payload) => {
+        await assertActiveCompanyMember(client, ctx, body.companyId);
+      },
       execute: async (client, b) => {
         const parsed = b as typeof body & { momentId: string };
         const r = await transitionMomentLifecycleCommand(
@@ -635,91 +634,23 @@ bizRouter.get('/moments/:momentId/available-actions', async (req, res, next) => 
   }
 });
 
-// --- WP-P2.6 shared master data -------------------------------------------------
+// --- WP-P2.7 shared command gateway (all implemented handlers) -----------------
 
 bizRouter.post('/commands', requireIdempotencyKey, async (req, res, next) => {
   try {
     assertBizV1RuntimeActive();
     const ctx = req.requestContext!;
     const envelope = parseBody(bizCommandRequestSchema, req.body);
-    if (!isP26MasterCommand(envelope.commandType)) {
-      throw new AppError(
-        ErrorCode.VALIDATION_FAILED,
-        `Command ${envelope.commandType} is not registered for WP-P2.6.`,
-        400
-      );
-    }
-
-    const mergedPayload = {
-      ...envelope.payload,
-      companyId: envelope.companyId,
-      ...(envelope.momentId ? { momentId: envelope.momentId } : {}),
-      ...(envelope.expectedSourceVersion !== undefined
-        ? { expectedVersion: envelope.expectedSourceVersion }
-        : {}),
-      ...(envelope.ownerUserId ? { ownerUserId: envelope.ownerUserId } : {}),
-      ...(envelope.actorUserId ? { actorUserId: envelope.actorUserId } : {}),
-    };
-
-    const result = await runCommand({
-      operationCode: `BIZ_${envelope.commandType.toUpperCase()}`,
+    const result = await executeBizCommand({
+      envelope,
       idempotencyKey: req.idempotencyKey!,
-      body: { commandType: envelope.commandType, ...mergedPayload },
       ctx,
-      resourceType: 'BIZ_MASTER',
-      execute: async (client, b) => {
-        const commandType = (b as { commandType: string }).commandType;
-        let r;
-        switch (commandType) {
-          case 'CreateProduct':
-            r = await createProductCommand(client, ctx, parseBody(createProductSchema, mergedPayload));
-            break;
-          case 'UpdateProduct':
-            r = await updateProductCommand(client, ctx, parseBody(updateProductSchema, mergedPayload));
-            break;
-          case 'CreateMaterial':
-            r = await createMaterialCommand(client, ctx, parseBody(createMaterialSchema, mergedPayload));
-            break;
-          case 'CreateCategory':
-            r = await createCategoryCommand(client, ctx, parseBody(createCategorySchema, mergedPayload));
-            break;
-          case 'CreateSubcategory':
-            r = await createSubcategoryCommand(
-              client,
-              ctx,
-              parseBody(createSubcategorySchema, mergedPayload)
-            );
-            break;
-          case 'CreateCustomer':
-            r = await createCustomerCommand(client, ctx, parseBody(createCustomerSchema, mergedPayload));
-            break;
-          case 'CreateSupplier':
-            r = await createSupplierCommand(client, ctx, parseBody(createSupplierSchema, mergedPayload));
-            break;
-          case 'CreateLocation':
-            r = await createLocationCommand(client, ctx, parseBody(createLocationSchema, mergedPayload));
-            break;
-          case 'CreateChannel':
-            r = await createChannelCommand(client, ctx, parseBody(createChannelSchema, mergedPayload));
-            break;
-          case 'CreateUnitConversion':
-            r = await createUnitConversionCommand(
-              client,
-              ctx,
-              parseBody(createUnitConversionSchema, mergedPayload)
-            );
-            break;
-          default:
-            throw new AppError(ErrorCode.VALIDATION_FAILED, 'Unsupported master command.', 400);
-        }
-        const resourceId = r.committedRecordIds[0] ?? envelope.companyId;
-        return {
-          result: { ...r, correlationId: ctx.correlationId, schemaVersion: envelope.schemaVersion },
-          resourceId,
-        };
-      },
     });
-    res.status(200).json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+    const version =
+      typeof (result as { version?: unknown }).version === 'number'
+        ? ((result as { version: number }).version)
+        : undefined;
+    res.status(200).json(commandEnvelope(result, ctx.correlationId, { resourceVersion: version }));
   } catch (e) {
     next(e);
   }
