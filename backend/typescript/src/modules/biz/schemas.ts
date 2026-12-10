@@ -1,9 +1,8 @@
 /**
- * WP-P2.3 — Zod request schemas aligned to biz.company / membership / invite columns.
- * Frozen OpenAPI payloads are sparse; fields limited to V107 + approved settings_json.
+ * WP-P2.3/P2.4 — Zod request schemas for company workspace + AssignRole.
  */
 import { z } from 'zod';
-import { BIZ_COMPANY_ROLE_CODES, BIZ_ROLE_MEMBER } from './roles';
+import { CANONICAL_ROLE_TEMPLATE_IDS, normalizeRoleTemplateId } from './authz/role-templates';
 
 const currencyCode = z
   .string()
@@ -16,6 +15,11 @@ const countryCode = z
   .trim()
   .length(2)
   .regex(/^[A-Z]{2}$/, 'countryCode must be ISO 3166-1 alpha-2 uppercase');
+
+const roleCodeSchema = z.preprocess((value) => {
+  if (typeof value !== 'string') return value;
+  return normalizeRoleTemplateId(value) ?? value;
+}, z.enum(CANONICAL_ROLE_TEMPLATE_IDS));
 
 export const companySettingsSchema = z
   .object({
@@ -37,7 +41,6 @@ export const createCompanySchema = z
     displayName: z.string().trim().min(1).max(200),
     baseCurrencyCode: currencyCode.optional().default('INR'),
     settings: companySettingsSchema.optional().default({}),
-    // Client-supplied actor / owner / company identity is never authoritative.
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
     companyId: z.string().uuid().optional(),
@@ -49,7 +52,6 @@ export const updateCompanySettingsSchema = z
     displayName: z.string().trim().min(1).max(200).optional(),
     settings: companySettingsSchema.optional(),
     expectedVersion: z.number().int().min(1),
-    // Rejected if present — immutable after create.
     baseCurrencyCode: currencyCode.optional(),
     status: z.enum(['ACTIVE', 'SUSPENDED', 'CLOSED']).optional(),
     ownerUserId: z.string().uuid().optional(),
@@ -62,7 +64,7 @@ export const updateCompanySettingsSchema = z
 
 export const inviteMemberSchema = z
   .object({
-    roleCode: z.enum(BIZ_COMPANY_ROLE_CODES).default(BIZ_ROLE_MEMBER),
+    roleCode: roleCodeSchema.default('ROLE-TPL-VIEWER'),
     expiresInHours: z.number().int().min(1).max(24 * 30).optional().default(168),
     actorUserId: z.string().uuid().optional(),
   })
@@ -84,8 +86,21 @@ export const revokeAccessSchema = z
   })
   .strict();
 
+export const assignRoleSchema = z
+  .object({
+    membershipId: z.string().uuid(),
+    roleCode: roleCodeSchema,
+    expectedVersion: z.number().int().min(1).optional(),
+    actorUserId: z.string().uuid().optional(),
+    // Never trusted — rejected if used as authority.
+    permissions: z.array(z.string()).optional(),
+    roleId: z.string().optional(),
+  })
+  .strict();
+
 export type CreateCompanyInput = z.infer<typeof createCompanySchema>;
 export type UpdateCompanySettingsInput = z.infer<typeof updateCompanySettingsSchema>;
 export type InviteMemberInput = z.infer<typeof inviteMemberSchema>;
 export type RevokeAccessInput = z.infer<typeof revokeAccessSchema>;
+export type AssignRoleInput = z.infer<typeof assignRoleSchema>;
 export type CompanySettings = z.infer<typeof companySettingsSchema>;

@@ -1,12 +1,13 @@
 /**
- * WP-P2.3 — /v1/biz HTTP surface.
+ * WP-P2.3 + WP-P2.4 — /v1/biz HTTP surface.
  *
  * Authorized here:
  * - GET /foundation
- * - Company Workspace + membership commands/queries assigned to WP-P2.3
+ * - Company Workspace + membership (WP-P2.3)
+ * - AssignRole (WP-P2.4)
  * - Catch-all fail-closed for every other method/path
  *
- * Not authorized: AssignRole, approval policies, moments, finance, inventory, workers.
+ * Not authorized: approval policy management, Moment lifecycle, finance, inventory, workers.
  */
 import { Router } from 'express';
 import { z } from 'zod';
@@ -17,6 +18,7 @@ import { formatZodError } from '../../platform/errors/zod-message';
 import { currentRequestUserId } from '../../platform/request-context/store';
 import { runCommand } from '../../platform/transaction/run-command';
 import {
+  assignRoleCommand,
   createCompanyCommand,
   inviteCompanyMemberCommand,
   redeemCompanyInviteCommand,
@@ -41,6 +43,7 @@ import {
 } from './module';
 import {
   acceptInviteSchema,
+  assignRoleSchema,
   createCompanySchema,
   inviteMemberSchema,
   revokeAccessSchema,
@@ -49,12 +52,13 @@ import {
 
 export const bizRouter = Router();
 
-const P23_COMMAND_OPS = [
+const BIZ_COMMAND_OPS = [
   'CreateCompany',
   'UpdateCompanySettings',
   'InviteCompanyMember',
   'RedeemCompanyInvite',
   'RevokeAccess',
+  'AssignRole',
 ] as const;
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
@@ -94,8 +98,8 @@ bizRouter.get('/foundation', (req, res) => {
     featureFlagIsAuthorization: gate.isAuthorization,
     emergencyAccessEnabled: gate.emergencyAccessEnabled,
     emergencyExportDatasets: gate.emergencyExportDatasets,
-    operationalCommandsRegistered: P23_COMMAND_OPS.length,
-    operationalCommands: [...P23_COMMAND_OPS],
+    operationalCommandsRegistered: BIZ_COMMAND_OPS.length,
+    operationalCommands: [...BIZ_COMMAND_OPS],
     financialEndpointsRegistered: 0,
     inventoryEndpointsRegistered: 0,
     workersRegistered: 0,
@@ -103,7 +107,7 @@ bizRouter.get('/foundation', (req, res) => {
     canonicalMomentTypes: [...BIZ_CANONICAL_MOMENT_TYPES],
     legacyBusinessQuarantine: '/v1/business/*',
     status: gate.runtimeEnabled
-      ? 'COMPANY_WORKSPACE_READY'
+      ? 'AUTHORIZATION_READY'
       : 'INACTIVE_FAIL_CLOSED',
     correlationId: req.headers['x-correlation-id'] ?? null,
   });
@@ -270,6 +274,30 @@ bizRouter.post('/companies/:companyId/access/revoke', requireIdempotencyKey, asy
       execute: async (client, b) => {
         const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
         const r = await revokeAccessCommand(client, ctx, companyId, rest);
+        return { result: r, resourceId: r.membershipId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.post('/companies/:companyId/roles', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const body = parseBody(assignRoleSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'BIZ_ASSIGN_ROLE',
+      idempotencyKey: req.idempotencyKey!,
+      body: { ...body, companyId },
+      ctx,
+      resourceType: 'COMPANY_MEMBERSHIP',
+      execute: async (client, b) => {
+        const { companyId: _cid, ...rest } = b as typeof body & { companyId: string };
+        const r = await assignRoleCommand(client, ctx, companyId, rest);
         return { result: r, resourceId: r.membershipId };
       },
     });

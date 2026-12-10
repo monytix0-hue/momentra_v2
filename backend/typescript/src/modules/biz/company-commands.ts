@@ -6,6 +6,9 @@ import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { recordCommandSideEffects } from '../../platform/events/outbox';
 import type { RequestContext } from '../../platform/request-context/context';
+import { canDelegateRole } from './authz/authorize';
+import { invalidateCompanyAuthzCache } from './authz/cache';
+import { normalizeRoleTemplateId } from './authz/role-templates';
 import {
   assertCanManageMembers,
   assertCanUpdateSettings,
@@ -19,6 +22,7 @@ import {
 } from './membership-authz';
 import { BIZ_ROLE_OWNER, isOwnerRole } from './roles';
 import type {
+  AssignRoleInput,
   CompanySettings,
   CreateCompanyInput,
   InviteMemberInput,
@@ -145,6 +149,8 @@ export async function createCompanyCommand(
       roleCode: BIZ_ROLE_OWNER,
     },
   });
+
+  invalidateCompanyAuthzCache(companyId);
 
   return {
     commandId: 'CreateCompany',
@@ -273,8 +279,17 @@ export async function inviteCompanyMemberCommand(
   const locked = await lockCompanyMemberships(client, companyId);
   const membership = assertLockedActorCanManageMembers(locked, ctx);
 
-  if (isOwnerRole(body.roleCode) && !isOwnerRole(membership.roleCode)) {
-    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Only an Owner may invite another Owner.', 403);
+  const actorRole = normalizeRoleTemplateId(membership.roleCode);
+  const targetRole = normalizeRoleTemplateId(body.roleCode);
+  if (!actorRole || !targetRole) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Invalid role.', 400);
+  }
+  if (!canDelegateRole(actorRole, targetRole)) {
+    throw new AppError(
+      ErrorCode.GOVERNANCE_DENIED,
+      'Insufficient delegation authority for the requested role.',
+      403
+    );
   }
 
   const inviteId = randomUUID();
@@ -286,7 +301,7 @@ export async function inviteCompanyMemberCommand(
        invite_id, company_id, code, role_code, expires_at, status,
        created_by_user_id, updated_by_user_id
      ) VALUES ($1, $2, $3, $4, $5, 'OPEN', $6, $6)`,
-    [inviteId, companyId, hash, body.roleCode, expiresAt.toISOString(), ctx.userId]
+    [inviteId, companyId, hash, targetRole, expiresAt.toISOString(), ctx.userId]
   );
 
   const { domainEventId } = await recordCommandSideEffects(client, ctx, {
@@ -296,26 +311,28 @@ export async function inviteCompanyMemberCommand(
     aggregateId: inviteId,
     scopeType: 'COMPANY',
     scopeId: companyId,
-    payload: { inviteId, companyId, roleCode: body.roleCode, expiresAt: expiresAt.toISOString() },
+    payload: { inviteId, companyId, roleCode: targetRole, expiresAt: expiresAt.toISOString() },
     auditActionCode: 'BIZ_COMPANY_INVITE_CREATE',
     auditResourceType: 'COMPANY_INVITE',
     auditResourceId: inviteId,
     afterSnapshot: {
       inviteId,
       companyId,
-      roleCode: body.roleCode,
+      roleCode: targetRole,
       status: 'OPEN',
       expiresAt: expiresAt.toISOString(),
       // raw code intentionally omitted from audit
     },
   });
 
+  invalidateCompanyAuthzCache(companyId);
+
   return {
     commandId: 'InviteCompanyMember',
     status: 'COMMITTED',
     inviteId,
     companyId,
-    roleCode: body.roleCode,
+    roleCode: targetRole,
     expiresAt: expiresAt.toISOString(),
     invitePath: `/c/${raw}`,
     inviteCode: raw,
@@ -380,6 +397,11 @@ export async function redeemCompanyInviteCommand(
 
   await lockCompanyMemberships(client, row.company_id);
 
+  const inviteRole = normalizeRoleTemplateId(row.role_code);
+  if (!inviteRole) {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Invitation role is not canonical.', 403);
+  }
+
   const existing = await client.query<{ membership_id: string; status: string; role_code: string; version: string }>(
     `SELECT membership_id, status, role_code, version
      FROM biz.company_membership
@@ -389,14 +411,14 @@ export async function redeemCompanyInviteCommand(
   );
 
   let membershipId: string;
-  let roleCode = row.role_code;
+  let roleCode = inviteRole;
 
   if (existing.rows[0]) {
     const m = existing.rows[0];
     if (m.status === 'ACTIVE') {
       // Idempotent redeem for already-active member.
       membershipId = m.membership_id;
-      roleCode = m.role_code;
+      roleCode = normalizeRoleTemplateId(m.role_code) ?? inviteRole;
     } else if (m.status === 'REVOKED') {
       throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Revoked membership cannot be restored via invite.', 403);
     } else {
@@ -406,7 +428,7 @@ export async function redeemCompanyInviteCommand(
              updated_at = now(), updated_by_user_id = $2
          WHERE membership_id = $1
          RETURNING membership_id`,
-        [m.membership_id, ctx.userId, row.role_code]
+        [m.membership_id, ctx.userId, inviteRole]
       );
       membershipId = updated.rows[0]!.membership_id;
     }
@@ -417,7 +439,7 @@ export async function redeemCompanyInviteCommand(
          membership_id, company_id, user_id, role_code, status, version,
          created_by_user_id, updated_by_user_id
        ) VALUES ($1, $2, $3, $4, 'ACTIVE', 1, $3, $3)`,
-      [membershipId, row.company_id, ctx.userId, row.role_code]
+      [membershipId, row.company_id, ctx.userId, inviteRole]
     );
   }
 
@@ -441,6 +463,8 @@ export async function redeemCompanyInviteCommand(
     auditResourceId: membershipId,
     afterSnapshot: { membershipId, companyId: row.company_id, roleCode, status: 'ACTIVE' },
   });
+
+  invalidateCompanyAuthzCache(row.company_id);
 
   return {
     commandId: 'RedeemCompanyInvite',
@@ -489,15 +513,8 @@ export async function revokeAccessCommand(
   }
 
   if (target.status === 'ACTIVE' && isOwnerRole(target.roleCode)) {
-    // Re-count under the row locks (do not trust a pre-lock snapshot).
-    const ownerCount = await client.query<{ n: number }>(
-      `SELECT count(*)::int AS n
-       FROM biz.company_membership
-       WHERE company_id = $1 AND status = 'ACTIVE' AND role_code = $2`,
-      [companyId, BIZ_ROLE_OWNER]
-    );
-    const owners = ownerCount.rows[0]?.n ?? countActiveOwners(locked);
-    if (owners <= 1) {
+    // Count only from the locked membership set (consistent lock ordering; no unlocked recount).
+    if (countActiveOwners(locked) <= 1) {
       throw new AppError(
         ErrorCode.GOVERNANCE_DENIED,
         'Cannot revoke the last eligible Owner without a valid ownership transfer.',
@@ -536,11 +553,131 @@ export async function revokeAccessCommand(
     },
   });
 
+  invalidateCompanyAuthzCache(companyId);
+
   return {
     commandId: 'RevokeAccess',
     status: 'COMMITTED',
     companyId,
     membershipId: body.membershipId,
+    version: Number(updated.rows[0].version),
+    warnings: [],
+    eventIds: [domainEventId],
+  };
+}
+
+export interface AssignRoleResult {
+  commandId: 'AssignRole';
+  status: 'COMMITTED';
+  companyId: string;
+  membershipId: string;
+  roleCode: string;
+  version: number;
+  warnings: unknown[];
+  eventIds: string[];
+}
+
+export async function assignRoleCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  companyId: string,
+  body: AssignRoleInput
+): Promise<AssignRoleResult> {
+  rejectClientActorSpoof(body, ctx);
+  if (body.permissions?.length || body.roleId) {
+    throw new AppError(
+      ErrorCode.GOVERNANCE_DENIED,
+      'Client-supplied role or permission claims are not authoritative.',
+      403
+    );
+  }
+
+  await assertCanManageMembers(client, ctx, companyId);
+
+  const locked = await lockCompanyMemberships(client, companyId);
+  const actorMembership = assertLockedActorCanManageMembers(locked, ctx);
+  const actorRole = normalizeRoleTemplateId(actorMembership.roleCode);
+  const targetRole = normalizeRoleTemplateId(String(body.roleCode));
+  if (!actorRole || !targetRole) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Invalid role.', 400);
+  }
+  if (!canDelegateRole(actorRole, targetRole)) {
+    throw new AppError(
+      ErrorCode.GOVERNANCE_DENIED,
+      'Insufficient delegation authority for the requested role.',
+      403
+    );
+  }
+
+  const target = locked.find((m) => m.membershipId === body.membershipId);
+  if (!target || target.companyId !== companyId) {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Membership not found.', 404);
+  }
+  if (target.status !== 'ACTIVE') {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Membership is not active.', 400);
+  }
+  if (target.userId === ctx.userId) {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Self role assignment is not permitted.', 403);
+  }
+  if (body.expectedVersion !== undefined && target.version !== body.expectedVersion) {
+    throw new AppError(ErrorCode.VERSION_CONFLICT, 'Membership version conflict.', 409);
+  }
+
+  const previousRole = normalizeRoleTemplateId(target.roleCode);
+  if (previousRole && isOwnerRole(previousRole) && !isOwnerRole(targetRole)) {
+    // Count only from the locked membership set (consistent lock ordering; no unlocked recount).
+    if (countActiveOwners(locked) <= 1) {
+      throw new AppError(
+        ErrorCode.GOVERNANCE_DENIED,
+        'Cannot revoke the last eligible Owner without a valid ownership transfer.',
+        403
+      );
+    }
+  }
+
+  const updated = await client.query<{ version: string; role_code: string }>(
+    `UPDATE biz.company_membership
+     SET role_code = $2, version = version + 1, updated_at = now(), updated_by_user_id = $3
+     WHERE membership_id = $1 AND company_id = $4 AND status = 'ACTIVE'
+     RETURNING version, role_code`,
+    [body.membershipId, targetRole, ctx.userId, companyId]
+  );
+  if (!updated.rows[0]) {
+    throw new AppError(ErrorCode.VERSION_CONFLICT, 'Role assignment conflict.', 409);
+  }
+
+  const { domainEventId } = await recordCommandSideEffects(client, ctx, {
+    eventName: 'RoleAssigned',
+    domainCode: DOMAIN,
+    aggregateType: 'COMPANY_MEMBERSHIP',
+    aggregateId: body.membershipId,
+    scopeType: 'COMPANY',
+    scopeId: companyId,
+    payload: {
+      companyId,
+      membershipId: body.membershipId,
+      previousRoleCode: previousRole,
+      roleCode: targetRole,
+    },
+    auditActionCode: 'BIZ_COMPANY_ROLE_ASSIGN',
+    auditResourceType: 'COMPANY_MEMBERSHIP',
+    auditResourceId: body.membershipId,
+    afterSnapshot: {
+      membershipId: body.membershipId,
+      companyId,
+      roleCode: targetRole,
+      version: Number(updated.rows[0].version),
+    },
+  });
+
+  invalidateCompanyAuthzCache(companyId);
+
+  return {
+    commandId: 'AssignRole',
+    status: 'COMMITTED',
+    companyId,
+    membershipId: body.membershipId,
+    roleCode: targetRole,
     version: Number(updated.rows[0].version),
     warnings: [],
     eventIds: [domainEventId],

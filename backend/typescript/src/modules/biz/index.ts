@@ -28,5 +28,19 @@ export {
   inviteCompanyMemberCommand,
   redeemCompanyInviteCommand,
   revokeAccessCommand,
+  assignRoleCommand,
   hashInviteCode,
 } from './company-commands';
+export {
+  evaluateAuthorization,
+  assertAuthorized,
+  canDelegateRole,
+  AUTHZ_POLICY_ID,
+  AUTHZ_POLICY_VERSION,
+  CANONICAL_PERMISSION_IDS,
+  CANONICAL_ROLE_TEMPLATE_IDS,
+  FINANCIAL_VISIBILITY_LEVELS,
+  EMERGENCY_ACCESS,
+  APPROVAL_INDEPENDENCE,
+  OFFLINE_AUTHZ_WINDOWS,
+} from './authz';

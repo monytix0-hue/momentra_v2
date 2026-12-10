@@ -120,7 +120,7 @@ describe('WP-P2.3 Company Workspace', () => {
         [res.body.data.companyId]
       );
       assert.equal(byCompany.rows.length, 1);
-      assert.equal(byCompany.rows[0].role_code, 'OWNER');
+      assert.equal(byCompany.rows[0].role_code, 'ROLE-TPL-OWNER');
       assert.equal(byCompany.rows[0].status, 'ACTIVE');
       assert.equal(byCompany.rows[0].user_id, userIdFor(uid));
     } finally {
@@ -177,15 +177,15 @@ describe('WP-P2.3 Company Workspace', () => {
 
   it('transaction rollback leaves no orphan company without Owner', async () => {
     const firebaseUid = `p23-rb-${randomUUID()}`;
+    const displayName = `Rollback Co ${randomUUID()}`;
     await request(app).get('/v1/biz/companies').set(auth(firebaseUid));
     const userId = userIdFor(firebaseUid);
 
-    const before = await pool.query(`SELECT count(*)::int AS n FROM biz.company`);
     await assert.rejects(
       async () =>
         withTransaction(async (client) => {
           await createCompanyCommand(client, ctxFor(firebaseUid), {
-            displayName: 'Rollback Co',
+            displayName,
             baseCurrencyCode: 'INR',
             settings: {},
           });
@@ -193,8 +193,25 @@ describe('WP-P2.3 Company Workspace', () => {
         }, userId),
       /controlled_failure/
     );
-    const after = await pool.query(`SELECT count(*)::int AS n FROM biz.company`);
-    assert.equal(after.rows[0].n, before.rows[0].n);
+    // Scope to this attempt — global company counts race under parallel test files.
+    const orphan = await pool.query(
+      `SELECT c.company_id
+       FROM biz.company c
+       WHERE c.display_name = $1`,
+      [displayName]
+    );
+    assert.equal(orphan.rowCount, 0);
+    const orphanMembership = await pool.query(
+      `SELECT m.membership_id
+       FROM biz.company_membership m
+       WHERE m.user_id = $1 AND m.role_code IN ('ROLE-TPL-OWNER', 'OWNER')
+         AND m.created_at > now() - interval '1 minute'
+         AND NOT EXISTS (
+           SELECT 1 FROM biz.company c WHERE c.company_id = m.company_id
+         )`,
+      [userId]
+    );
+    assert.equal(orphanMembership.rowCount, 0);
   });
 
   it('SEC-P16-ATC-007 / multi-company: list only returns authorized companies', async () => {
@@ -259,7 +276,7 @@ describe('WP-P2.3 Company Workspace', () => {
     const ok = await request(app).post(`/v1/biz/companies/${companyId}/context`).set(auth(owner));
     assert.equal(ok.status, 200);
     assert.equal(ok.body.data.companyId, companyId);
-    assert.equal(ok.body.data.viewerRoleCode, 'OWNER');
+    assert.equal(ok.body.data.viewerRoleCode, 'ROLE-TPL-OWNER');
 
     const stranger = `p23-ctx-x-${randomUUID()}`;
     const bad = await request(app).post(`/v1/biz/companies/${companyId}/context`).set(auth(stranger));
@@ -331,7 +348,7 @@ describe('WP-P2.3 Company Workspace', () => {
       .send({});
     assert.equal(accept.status, 200, JSON.stringify(accept.body));
     assert.equal(accept.body.data.companyId, companyId);
-    assert.equal(accept.body.data.roleCode, BIZ_ROLE_MEMBER);
+    assert.equal(accept.body.data.roleCode, 'ROLE-TPL-VIEWER');
 
     const dup = await request(app)
       .post(`/v1/biz/company-invites/${rawCode}/accept`)
@@ -433,7 +450,7 @@ describe('WP-P2.3 Company Workspace', () => {
 
     const members = await request(app).get(`/v1/biz/companies/${companyId}/memberships`).set(auth(owner));
     const memberRow = members.body.data.items.find(
-      (m: { roleCode: string; status: string }) => m.roleCode === 'MEMBER' && m.status === 'ACTIVE'
+      (m: { roleCode: string; status: string }) => m.roleCode === 'ROLE-TPL-VIEWER' && m.status === 'ACTIVE'
     );
     assert.ok(memberRow);
 
@@ -515,7 +532,7 @@ describe('WP-P2.3 Company Workspace', () => {
     try {
       const rows = await membersClient.query<{ membership_id: string; user_id: string }>(
         `SELECT membership_id, user_id FROM biz.company_membership
-         WHERE company_id = $1 AND status = 'ACTIVE' AND role_code = 'OWNER'`,
+         WHERE company_id = $1 AND status = 'ACTIVE' AND role_code IN ('ROLE-TPL-OWNER', 'OWNER')`,
         [created.companyId]
       );
       assert.equal(rows.rows.length, 2);
@@ -583,7 +600,7 @@ describe('WP-P2.3 Company Workspace', () => {
 
     const ownersLeft = await pool.query(
       `SELECT count(*)::int AS n FROM biz.company_membership
-       WHERE company_id = $1 AND status = 'ACTIVE' AND role_code = 'OWNER'`,
+       WHERE company_id = $1 AND status = 'ACTIVE' AND role_code IN ('ROLE-TPL-OWNER', 'OWNER')`,
       [created.companyId]
     );
     assert.ok(ownersLeft.rows[0].n >= 1, 'company must retain an eligible Owner');
@@ -602,12 +619,13 @@ describe('WP-P2.3 Company Workspace', () => {
     const finance = await request(app).get('/v1/biz/finance/profit').set(auth(`p23-fin-${randomUUID()}`));
     assert.equal(finance.status, 501);
 
+    // AssignRole is WP-P2.4 — unauthorized company yields masked 404 (not 501).
     const roles = await request(app)
       .post(`/v1/biz/companies/${randomUUID()}/roles`)
       .set(auth(`p23-role-${randomUUID()}`))
       .set(idem())
-      .send({});
-    assert.equal(roles.status, 501);
+      .send({ membershipId: randomUUID(), roleCode: 'ROLE-TPL-VIEWER' });
+    assert.equal(roles.status, 404);
 
     const legacy = await request(app).get('/v1/business/companies').set(auth(`p23-leg-${randomUUID()}`));
     assert.equal(legacy.status, 501);

@@ -49,7 +49,7 @@ function listTsFiles(dir: string, acc: string[] = []): string[] {
 describe('WP-P2.1 Business module isolation', () => {
   it('exposes canonical module metadata without retired Business types', () => {
     assert.equal(BIZ_MODULE_ID, 'biz');
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.3');
+    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.4');
     assert.equal(BIZ_HTTP_NAMESPACE, '/v1/biz');
     assert.equal(BIZ_EVENT_NAMESPACE, 'biz.v1');
     assert.equal(BIZ_SCHEMA_NAMESPACE, 'biz');
@@ -171,14 +171,14 @@ describe('WP-P2.1 Business module isolation', () => {
     assert.ok(!names.some((n) => n.startsWith('V103') && !n.includes('drop_business')));
   });
 
-  it('company workspace routes are registered; finance/inventory/roles remain fail-closed', () => {
+  it('company workspace + AssignRole routes are registered; finance/inventory remain fail-closed', () => {
     const source = read(bizRouterFile);
     assert.match(source, /bizRouter\.get\('\/foundation'/);
     assert.match(source, /bizRouter\.get\('\/companies'/);
     assert.match(source, /bizRouter\.post\('\/companies'/);
+    assert.match(source, /bizRouter\.post\('\/companies\/:companyId\/roles'/);
     assert.match(source, /bizUnimplementedHttp/);
     assert.ok(!/bizRouter\.(get|post|patch|put|delete)\('\/(commands|finance|inventory|orders)/.test(source));
-    assert.ok(!source.includes("/companies/:companyId/roles"));
     assert.ok(!source.includes('approval-policies'));
   });
 
@@ -206,9 +206,9 @@ describe('WP-P2.1 /v1/biz HTTP surface (isolated router)', () => {
 
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
-    assert.equal(foundation.body.workPackage, 'WP-P2.3');
+    assert.equal(foundation.body.workPackage, 'WP-P2.4');
     assert.equal(foundation.body.runtimeEnabled, false);
-    assert.equal(foundation.body.operationalCommandsRegistered, 5);
+    assert.equal(foundation.body.operationalCommandsRegistered, 6);
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.emergencyAccessEnabled, false);
 
