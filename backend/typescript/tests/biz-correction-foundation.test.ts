@@ -113,7 +113,7 @@ describe('AMD-FIN-002 F-P37 corrections', () => {
        WHERE table_schema='biz' AND table_name='correction_record'`
     );
     assert.equal(tables.rows[0].n, 1);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 54);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 58);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CorrectOrReversePostedRecord'));
 
     const risk = classifyCommandRisk({

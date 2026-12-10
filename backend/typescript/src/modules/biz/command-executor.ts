@@ -93,6 +93,12 @@ import {
   receiveGoodsCommand,
 } from './fulfilment-commands';
 import {
+  approveStockRequestCommand,
+  dispatchTransferCommand,
+  receiveTransferCommand,
+  requestStockTransferCommand,
+} from './transfer-commands';
+import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
 } from './opening-cash-bank-commands';
@@ -123,6 +129,10 @@ import {
   receiveGoodsSchema,
   dispatchGoodsSchema,
   completeHandoverSchema,
+  requestStockTransferSchema,
+  approveStockRequestSchema,
+  dispatchTransferSchema,
+  receiveTransferSchema,
   resolveIncompleteTaxClassificationSchema,
   decideApprovalSchema,
   createCategorySchema,
@@ -930,6 +940,56 @@ export async function dispatchBizDomainCommand(
       );
       const r = await completeHandoverCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
+    }
+    case 'RequestStockTransfer': {
+      const body = parseStrict(
+        requestStockTransferSchema,
+        pick(merged, [
+          'companyId',
+          'sourceMomentId',
+          'destinationMomentId',
+          'productId',
+          'sourceLocationId',
+          'destinationLocationId',
+          'quantity',
+          'uomId',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await requestStockTransferCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.transferId) };
+    }
+    case 'ApproveStockRequest': {
+      const body = parseStrict(
+        approveStockRequestSchema,
+        pick(merged, ['companyId', 'transferId', 'ownerUserId', 'actorUserId'])
+      );
+      const r = await approveStockRequestCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.transferId) };
+    }
+    case 'DispatchTransfer': {
+      const body = parseStrict(
+        dispatchTransferSchema,
+        pick(merged, [
+          'companyId',
+          'transferId',
+          'quantity',
+          'unknownCostAcknowledged',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await dispatchTransferCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.transferId) };
+    }
+    case 'ReceiveTransfer': {
+      const body = parseStrict(
+        receiveTransferSchema,
+        pick(merged, ['companyId', 'transferId', 'quantity', 'ownerUserId', 'actorUserId'])
+      );
+      const r = await receiveTransferCommand(client, ctx, body);
+      return { result: r as unknown as Record<string, unknown>, resourceId: String(r.transferId) };
     }
     default: {
       const _exhaustive: never = commandType;

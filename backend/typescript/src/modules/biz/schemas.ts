@@ -839,3 +839,48 @@ export const completeHandoverSchema = z
     actorUserId: z.string().uuid().optional(),
   })
   .strict();
+
+export const requestStockTransferSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    sourceMomentId: z.string().uuid(),
+    destinationMomentId: z.string().uuid(),
+    productId: z.string().uuid(),
+    sourceLocationId: z.string().uuid(),
+    destinationLocationId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const approveStockRequestSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    transferId: z.string().uuid(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const dispatchTransferSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    transferId: z.string().uuid(),
+    quantity: requiredMoneyDecimal.optional().nullable(),
+    unknownCostAcknowledged: z.boolean().optional(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const receiveTransferSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    transferId: z.string().uuid(),
+    quantity: requiredMoneyDecimal.optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();

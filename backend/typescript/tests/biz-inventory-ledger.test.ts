@@ -129,7 +129,7 @@ describe('INV-B inventory ledger + opening stock (quantity)', () => {
 
   it('V123/V124 tables exist; 18 movement types; commands 54; P2.6 master reused', async () => {
     assert.equal(INVENTORY_MOVEMENT_TYPES.length, 18);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 54);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 58);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningStock'));
     const tables = await pool.query(
       `SELECT tablename FROM pg_tables

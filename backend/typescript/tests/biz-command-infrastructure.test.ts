@@ -122,11 +122,11 @@ describe('WP-P2.7 shared command infrastructure', () => {
     assert.equal(res.status, 200);
     assert.equal(res.body.workPackage, 'AMD-D12-001');
     assert.equal(res.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(res.body.operationalCommandsRegistered, 54);
-    assert.equal(res.body.commandRegistration.implementedCommandCount, 54);
+    assert.equal(res.body.operationalCommandsRegistered, 58);
+    assert.equal(res.body.commandRegistration.implementedCommandCount, 58);
     assert.equal(res.body.commandRegistration.architecturePersistentCommandCount, 133);
     assert.equal(res.body.commandRegistration.approvalLifecycleCommands.length, 5);
-    assert.equal(res.body.commandRegistration.approvalFailClosedCount, 4);
+    assert.equal(res.body.commandRegistration.approvalFailClosedCount, 3);
     assert.equal(P27_IMPLEMENTED_COMMANDS.length, 24);
   });
 
@@ -234,7 +234,7 @@ describe('WP-P2.7 shared command infrastructure', () => {
       .set(auth(owner))
       .set(idem())
       .send({
-        commandType: 'ApproveStockRequest',
+        commandType: 'ApproveOrReleaseProductionPlan',
         schemaVersion: 'biz.v1',
         companyId,
         payload: {},
@@ -497,7 +497,8 @@ describe('WP-P2.7 shared command infrastructure', () => {
     assert.equal(assertExecutableCommand('AssignMomentRole'), 'AssignRole');
     assert.equal(classifyCommand('RecordSale').state, 'UNSUPPORTED');
     assert.equal(classifyCommand('ApproveRequest').state, 'EXECUTABLE');
-    assert.equal(classifyCommand('ApproveStockRequest').state, 'APPROVAL_BOUND_FAIL_CLOSED');
+    assert.equal(classifyCommand('ApproveStockRequest').state, 'EXECUTABLE');
+    assert.equal(classifyCommand('ApproveOrReleaseProductionPlan').state, 'APPROVAL_BOUND_FAIL_CLOSED');
     assert.equal(classifyCommand('RejectRetailOrderCreation').state, 'UI_ONLY_NONPERSISTENT');
     assert.equal(classifyCommand('CreateProduct').state, 'EXECUTABLE');
   });

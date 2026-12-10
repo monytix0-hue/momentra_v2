@@ -39,7 +39,6 @@ export type P28ApprovalLifecycleCommand = (typeof P28_APPROVAL_LIFECYCLE_COMMAND
 
 /** Domain-gated approval commands — remain unavailable until their engines ship. */
 export const P28_DEFERRED_APPROVAL_DOMAIN_COMMANDS = [
-  'ApproveStockRequest',
   'ApproveOrReleaseProductionPlan',
   'SubmitCreativeForApproval',
   'DecideCreativeApproval',
