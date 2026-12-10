@@ -98,7 +98,7 @@ describe('WP-P2.10 foundation integration gate', () => {
     assertTestDatabaseSafe(resolveTestDatabaseUrl());
     await assertConnectedTestDatabaseIdentity(pool);
     enableRedisForTests();
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.10');
+    assert.equal(BIZ_WORK_PACKAGE, 'AMD-D12-001');
     assert.equal(OUTBOX_QUEUE_NAME, 'momentra-outbox');
   });
 
@@ -111,8 +111,8 @@ describe('WP-P2.10 foundation integration gate', () => {
   it('INT inventory: 29 commands, 26+1+1 events, 11 roles, 48 perms, workers off', async () => {
     const foundation = await request(app).get('/v1/biz/foundation');
     assert.equal(foundation.status, 200);
-    assert.equal(foundation.body.workPackage, 'WP-P2.10');
-    assert.equal(foundation.body.status, 'FOUNDATION_READY');
+    assert.equal(foundation.body.workPackage, 'AMD-D12-001');
+    assert.equal(foundation.body.status, 'D12_JOURNAL_SCAFFOLDING');
     assert.equal(foundation.body.operationalCommandsRegistered, 29);
     assert.equal(P28_IMPLEMENTED_COMMANDS.length, 29);
     assert.deepEqual(foundation.body.operationalCommands, [...P28_IMPLEMENTED_COMMANDS]);
@@ -125,7 +125,7 @@ describe('WP-P2.10 foundation integration gate', () => {
 
     const inv = bizFoundationEventInventory();
     assert.equal(inv.freezeRegisteredBridge, 26);
-    assert.equal(inv.extensionEvidence, 1);
+    assert.equal(inv.extensionEvidence, 2);
     assert.equal(inv.securityAudit, 1);
     assert.equal(CANONICAL_ROLE_TEMPLATE_IDS.length, 11);
     assert.equal(CANONICAL_PERMISSION_IDS.length, 48);
@@ -594,12 +594,12 @@ describe('WP-P2.10 foundation integration gate', () => {
     );
   });
 
-  it('database catalog: 17 biz tables; V103=0; PUBLIC revoke; V106–V111 present', async () => {
+  it('database catalog: 20 biz tables; V103=0; PUBLIC revoke; V106–V113 present', async () => {
     const tables = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    assert.equal(tables.rows[0]!.n, '17');
+    assert.equal(tables.rows[0]!.n, '20');
 
     const v103 = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM momentra_migration_ledger
@@ -609,7 +609,7 @@ describe('WP-P2.10 foundation integration gate', () => {
 
     const migs = await pool.query<{ migration_file: string }>(
       `SELECT migration_file FROM momentra_migration_ledger
-       WHERE migration_file ~ 'V10[6-9]|V11[01]'
+       WHERE migration_file ~ 'V10[6-9]|V11[0-3]'
        ORDER BY migration_file`
     );
     const names = migs.rows.map((r) => r.migration_file);
@@ -620,17 +620,19 @@ describe('WP-P2.10 foundation integration gate', () => {
       'V109__biz_master_data_foundation.sql',
       'V110__biz_command_idempotency_extension.sql',
       'V111__biz_approval_foundation.sql',
+      'V112__biz_approval_d12_policy_dimensions.sql',
+      'V113__biz_journal_foundation.sql',
     ]) {
       assert.ok(names.some((n) => n.includes(need.replace('.sql', '')) || n === need), need);
     }
 
-    // D-12 dimension columns absent on approval_threshold_rule (deferred)
+    // AMD-D12-001 typed dimension columns present
     const d12 = await pool.query<{ column_name: string }>(
       `SELECT column_name FROM information_schema.columns
        WHERE table_schema='biz' AND table_name='approval_threshold_rule'
-         AND column_name IN ('quantity_threshold','role_code','location_id','risk_level','unit_of_measure')`
+         AND column_name IN ('threshold_quantity','quantity_uom_id','role_template_id','location_id','risk_class')`
     );
-    assert.equal(d12.rows.length, 0);
+    assert.equal(d12.rows.length, 5);
   });
 
   it('API surface: /v1/biz + /api/v1/biz; legacy /v1/business quarantined', async () => {

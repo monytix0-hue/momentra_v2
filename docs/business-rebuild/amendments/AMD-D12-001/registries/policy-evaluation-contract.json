@@ -1,0 +1,16 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "nullDimension": "UNCONSTRAINED",
+  "quantityOperator": ">=",
+  "quantityPrecision": {
+    "pgType": "NUMERIC(18,6)",
+    "justification": "Canonical inventory/quantity precision in p13; parseQuantityDecimal maxScale default 6"
+  },
+  "currencyMatch": "EXACT",
+  "automaticFx": false,
+  "precedence": "ANY_MATCHING_REQUIREMENT_WINS",
+  "permissiveCannotSuppress": true,
+  "conditionsJsonEnabled": false,
+  "roleTemplatesOnly": true,
+  "uomQualifierRequiredWithQuantity": true
+}

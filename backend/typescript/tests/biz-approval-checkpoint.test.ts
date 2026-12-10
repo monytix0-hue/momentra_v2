@@ -172,14 +172,13 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     assert.equal(APPROVAL_STATE_TO_STATUS.executed, 'APPROVED');
   });
 
-  it('V111 catalog: 17 biz tables; approval columns/indexes/check; PUBLIC revoked', async () => {
+  it('V111+/V112+/V113 catalog: ≥20 biz tables; approval columns/indexes/check; PUBLIC revoked', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    // V107 created approval_threshold_rule; V110 +idempotency → 16; V111 +approval_request → 17.
-    // Claim of 18 assumed both approval tables were new — incorrect.
-    assert.equal(tables.rows[0].n, 17);
+    // V111 → 17; V112 +approved_command_execution → 18; V113 +journal_entry/line → 20.
+    assert.ok(tables.rows[0].n >= 20);
 
     const ruleCols = await pool.query(
       `SELECT column_name FROM information_schema.columns
@@ -202,6 +201,11 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
         'updated_at',
         'created_by_user_id',
         'updated_by_user_id',
+        'threshold_quantity',
+        'quantity_uom_id',
+        'role_template_id',
+        'location_id',
+        'risk_class',
       ]
     );
     const reqCols = await pool.query(
@@ -589,9 +593,13 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
           defaultCurrencyCode: 'INR',
         },
       });
+    // PD-D12-06: any matching requirement wins (15 >= 10 triggers; 15 < 20 does not suppress).
     assert.equal(blocked.status, 403, JSON.stringify(blocked.body));
     assert.equal(blocked.body.code, 'APPROVAL_REQUIRED');
-    assert.equal(blocked.body.details?.reasonCode, 'AMBIGUOUS_APPROVAL_POLICY');
+    assert.ok(
+      ['THRESHOLD_MET', 'ALWAYS_REQUIRED'].includes(String(blocked.body.details?.reasonCode)),
+      JSON.stringify(blocked.body.details)
+    );
   });
 
   it('concurrent ApproveRequest vs RejectRequest: one wins, one conflicts/invalid', async () => {

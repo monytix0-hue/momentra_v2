@@ -1,0 +1,84 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "architectureVersion": "momentra-business-v1-architecture",
+  "originalFreezeCommit": "c85b4cda437971cfebe43bf0b93b78fe56e97af2",
+  "originalFreezeTag": "business-v1-architecture-freeze",
+  "p2CheckpointCommit": "8ed198873517f8a6dcb1fc53c767b8b276da2456",
+  "p2CheckpointTag": "business-v1-p2-10-complete",
+  "proposalDocCommit": "6132d61688bbebf1530171f62a58b65f82af59ec",
+  "decisionCount": 12,
+  "decisions": [
+    {
+      "id": "PD-D12-01",
+      "title": "UOM required as quantity qualifier",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "UOM is required qualifier of quantity, not independent dimension."
+    },
+    {
+      "id": "PD-D12-02",
+      "title": "Closed risk vocabulary server-derived",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "LOW|MEDIUM|HIGH|CRITICAL; server-derived; no client downgrade; no AI scoring."
+    },
+    {
+      "id": "PD-D12-03",
+      "title": "Canonical role templates only",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "ROLE-TPL-* only; never trust client role identity."
+    },
+    {
+      "id": "PD-D12-04",
+      "title": "NULL policy dimension unconstrained",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "NULL means unconstrained, not auto-approve or zero."
+    },
+    {
+      "id": "PD-D12-05",
+      "title": "Quantity threshold >= only",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "Single >= comparison; no bands in amendment v1."
+    },
+    {
+      "id": "PD-D12-06",
+      "title": "Any matching approval requirement wins",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "Evaluate all applicable policies; any requires_approval=true that is satisfied requires approval; permissive rules cannot suppress."
+    },
+    {
+      "id": "PD-D12-07",
+      "title": "Exact currency; no automatic FX",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "Confirm existing D-12/currency exact match."
+    },
+    {
+      "id": "PD-D12-08",
+      "title": "Preserve invalidation and revalidation",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "Confirm P2.8 invalidation semantics; extend to new dims."
+    },
+    {
+      "id": "PD-D12-09",
+      "title": "Independent approval; no exceptions",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "SEC-P16-05 absolute; no single-owner exception."
+    },
+    {
+      "id": "PD-D12-10",
+      "title": "Command-specific activation gates",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "Activation per command; do not invent domain semantics."
+    },
+    {
+      "id": "ED-D12-01",
+      "title": "Alternative C via typed A columns",
+      "status": "ENGINEERING_APPROVED",
+      "summary": "Typed columns only; conditions_json disabled."
+    },
+    {
+      "id": "P3.1-PARALLEL",
+      "title": "Conditional parallel journal scaffolding",
+      "status": "PRODUCT_OWNER_APPROVED",
+      "summary": "WP-P3.1 scaffolding allowed with fail-closed posting."
+    }
+  ]
+}

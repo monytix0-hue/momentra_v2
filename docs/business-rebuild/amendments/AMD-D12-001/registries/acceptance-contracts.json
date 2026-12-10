@@ -1,0 +1,133 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "contracts": [
+    {
+      "id": "AMD-D12-ATC-001",
+      "scenario": "NULL dimensions retain behaviour"
+    },
+    {
+      "id": "AMD-D12-ATC-002",
+      "scenario": "qty without UOM rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-003",
+      "scenario": "UOM without qty rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-004",
+      "scenario": "incompatible UOM cannot bypass"
+    },
+    {
+      "id": "AMD-D12-ATC-005",
+      "scenario": "exact qty threshold triggers"
+    },
+    {
+      "id": "AMD-D12-ATC-006",
+      "scenario": ">= only below threshold not trigger"
+    },
+    {
+      "id": "AMD-D12-ATC-007",
+      "scenario": "authorized conversion deterministic"
+    },
+    {
+      "id": "AMD-D12-ATC-008",
+      "scenario": "missing qty evidence blocks"
+    },
+    {
+      "id": "AMD-D12-ATC-009",
+      "scenario": "cross-company UOM rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-010",
+      "scenario": "cross-company location rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-011",
+      "scenario": "invalid role template rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-012",
+      "scenario": "client role cannot override"
+    },
+    {
+      "id": "AMD-D12-ATC-013",
+      "scenario": "unknown risk rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-014",
+      "scenario": "client risk cannot downgrade"
+    },
+    {
+      "id": "AMD-D12-ATC-015",
+      "scenario": "missing risk blocks when required"
+    },
+    {
+      "id": "AMD-D12-ATC-016",
+      "scenario": "company-wide cannot be suppressed by permissive specific"
+    },
+    {
+      "id": "AMD-D12-ATC-017",
+      "scenario": "multiple triggering policies deterministic evidence"
+    },
+    {
+      "id": "AMD-D12-ATC-018",
+      "scenario": "requires_approval=false cannot suppress"
+    },
+    {
+      "id": "AMD-D12-ATC-019",
+      "scenario": "exact currency"
+    },
+    {
+      "id": "AMD-D12-ATC-020",
+      "scenario": "no automatic FX"
+    },
+    {
+      "id": "AMD-D12-ATC-021",
+      "scenario": "relevant policy change invalidates"
+    },
+    {
+      "id": "AMD-D12-ATC-022",
+      "scenario": "unrelated policy change preserves"
+    },
+    {
+      "id": "AMD-D12-ATC-023",
+      "scenario": "pending re-evaluation"
+    },
+    {
+      "id": "AMD-D12-ATC-024",
+      "scenario": "self-approval denied"
+    },
+    {
+      "id": "AMD-D12-ATC-025",
+      "scenario": "single-owner exception denied"
+    },
+    {
+      "id": "AMD-D12-ATC-026",
+      "scenario": "revoked requester cannot execute via other"
+    },
+    {
+      "id": "AMD-D12-ATC-027",
+      "scenario": "stale approval cannot execute"
+    },
+    {
+      "id": "AMD-D12-ATC-028",
+      "scenario": "payload mismatch rejected"
+    },
+    {
+      "id": "AMD-D12-ATC-029",
+      "scenario": "concurrent execution once"
+    },
+    {
+      "id": "AMD-D12-ATC-030",
+      "scenario": "failed execution not EXECUTED"
+    },
+    {
+      "id": "AMD-D12-ATC-031",
+      "scenario": "missing handler fail-closed"
+    },
+    {
+      "id": "AMD-D12-ATC-032",
+      "scenario": "future fin/inv unavailable"
+    }
+  ]
+}

@@ -238,6 +238,17 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     freezeStatus: 'SECURITY_AUDIT',
     producers: ['authz.moment-access'],
   },
+  /**
+   * AMD-D12-001 — approved-command execution evidence (synthetic/test or future wired handlers).
+   * Extension evidence — not a freeze-registered finance posting event.
+   */
+  {
+    eventName: 'ApprovedCommandExecuted',
+    canonicalEventType: null,
+    family: 'approvals',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['executeApprovedCommand'],
+  },
 ] as const;
 
 const BY_NAME = new Map(BIZ_FOUNDATION_EVENT_DEFINITIONS.map((d) => [d.eventName, d]));

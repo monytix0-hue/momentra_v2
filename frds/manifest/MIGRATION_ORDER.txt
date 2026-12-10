@@ -108,4 +108,6 @@ V108__biz_moment_lifecycle_setup.sql
 V109__biz_master_data_foundation.sql
 V110__biz_command_idempotency_extension.sql
 V111__biz_approval_foundation.sql
+V112__biz_approval_d12_policy_dimensions.sql
+V113__biz_journal_foundation.sql
 V103__drop_business_v4_teardown.sql

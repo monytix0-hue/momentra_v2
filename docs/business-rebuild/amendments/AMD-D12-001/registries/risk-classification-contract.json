@@ -1,0 +1,16 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "vocabulary": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "authority": "server_derived",
+  "clientSupplyForbidden": true,
+  "downgradeForbidden": true,
+  "aiScoringForbidden": true,
+  "numericScoresForbidden": true,
+  "missingClassification": "EVALUATION_BLOCKED",
+  "noAutomaticLowFallback": true
+}

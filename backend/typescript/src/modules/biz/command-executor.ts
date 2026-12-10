@@ -320,7 +320,8 @@ async function dispatchImplemented(
       const body = parseStrict(
         configureApprovalPolicySchema,
         pick(merged, [
-          'companyId','momentId','actionCode','currencyCode','thresholdAmount','requiresApproval',
+          'companyId','momentId','actionCode','currencyCode','thresholdAmount','thresholdQuantity',
+          'quantityUomId','roleTemplateId','locationId','riskClass','requiresApproval',
           'effectiveFrom','effectiveTo','ruleId','expectedVersion','ownerUserId','actorUserId',
         ])
       );
@@ -345,6 +346,10 @@ async function dispatchImplemented(
                     'targetCommandId',
                     'currencyCode',
                     'amount',
+                    'quantity',
+                    'quantityUomId',
+                    'locationId',
+                    'riskClass',
                     'ownerUserId',
                     'actorUserId',
                     'businessEffectiveOn',
@@ -361,6 +366,10 @@ async function dispatchImplemented(
         payload: originalPayload,
         currencyCode: merged.currencyCode,
         amount: merged.amount,
+        quantity: merged.quantity,
+        quantityUomId: merged.quantityUomId,
+        locationId: merged.locationId,
+        riskClass: merged.riskClass,
         ownerUserId: merged.ownerUserId,
         actorUserId: merged.actorUserId,
       });

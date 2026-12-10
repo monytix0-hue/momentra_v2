@@ -1,0 +1,172 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "architectureVersion": "momentra-business-v1-architecture",
+  "schemaVersion": "1.0.1-checkpoint",
+  "generatedAt": "2026-12-10T08:12:47Z",
+  "originalFreezeCommit": "c85b4cda437971cfebe43bf0b93b78fe56e97af2",
+  "originalManifestRawSha256": "7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0",
+  "originalManifestSelfChecksumSha256": "fc5bc9b62c9df842235fc36633ab5479ddb62524ff23a498c86cc39fec62d5df",
+  "p2CheckpointCommit": "8ed198873517f8a6dcb1fc53c767b8b276da2456",
+  "proposalDocsCommit": "6132d61688bbebf1530171f62a58b65f82af59ec",
+  "approvedDecisions": 12,
+  "files": [
+    {
+      "path": "ACCEPTANCE_MATRIX.md",
+      "sha256": "9d5d05cbdf8eb0ed5f2b83376787010a8be84f84437853bbb51ea8941bad0ba3",
+      "bytes": 643
+    },
+    {
+      "path": "ACCEPTANCE_RECONCILIATION.md",
+      "sha256": "4d4411849197d1e28961fc20a0ef5c2a9ed02ab399d48104a292d272dbbd5935",
+      "bytes": 3068
+    },
+    {
+      "path": "APPROVED_DECISIONS.md",
+      "sha256": "3694dbe5400653c73bbc6a112cae70b360e19765d248a28d4a4d9c98cc1e7176",
+      "bytes": 1351
+    },
+    {
+      "path": "APPROVED_EXECUTION_CONTRACT.md",
+      "sha256": "e7c43691ad369d73fcf641d7150b99aaef87f3fcdc8de9117f12c8de9298b579",
+      "bytes": 980
+    },
+    {
+      "path": "ARCHITECTURE_SUPPLEMENT.md",
+      "sha256": "a6ced79692ba7b832501ae27aa7d9dc6588268b4db7a6690526e6423d2bf96ba",
+      "bytes": 1791
+    },
+    {
+      "path": "CHANGED_FILE_INVENTORY.md",
+      "sha256": "c54fa1c71e1195fde7228dc70348bc82b773ff7c7d16f1fab2e4a4be513ba64b",
+      "bytes": 1127
+    },
+    {
+      "path": "CHECKPOINT_EXIT_GATE.md",
+      "sha256": "ae87c473b2bf95e46f625b8d842635eafdb2304f0b7da22c05aeb7b32b227171",
+      "bytes": 698
+    },
+    {
+      "path": "CHECKPOINT_FILE_INVENTORY.md",
+      "sha256": "023084080137d52fd29dd86c562bf632c5b5522af666332a40cc7e2bcefb06e6",
+      "bytes": 846
+    },
+    {
+      "path": "COMMAND_ACTIVATION_MATRIX.md",
+      "sha256": "74aac46b9acea7036c4ca75d48b835765b012accba8bd64b847bdd9393421d92",
+      "bytes": 522
+    },
+    {
+      "path": "CONTRACT_CHANGE_MATRIX.md",
+      "sha256": "afdddb6c93c6d84b7f9b20237ac879224e8af59ae0f71223fb5dfdb944d65d97",
+      "bytes": 1380
+    },
+    {
+      "path": "DATABASE_AMENDMENT.md",
+      "sha256": "80f9b3c6773ce3352fa9fad539658445e4648c48844c8b840a74923b859e2403",
+      "bytes": 1310
+    },
+    {
+      "path": "EVENT_INVENTORY_RECONCILIATION.md",
+      "sha256": "f09d80c7cc7294a94a66ac23ae6f523ba5beb67b04241b5baa6e25d493ff8142",
+      "bytes": 890
+    },
+    {
+      "path": "EXECUTION_TABLE_AUTHORITY.md",
+      "sha256": "8a8b3482b920cbbc98fa018b2ac558ade6bd7fd19aebb6a66fac9201d2304728",
+      "bytes": 1234
+    },
+    {
+      "path": "EXIT_GATE.md",
+      "sha256": "9777b5bbb8d8b4194d46c1f331511942f74a9472da12a7baefae24e3465f1bfc",
+      "bytes": 1551
+    },
+    {
+      "path": "MIGRATION_VERIFICATION.md",
+      "sha256": "5ec1fec19ce0e76c4471ffef3279b457f7498e060b754502b896a96947d98c1b",
+      "bytes": 399
+    },
+    {
+      "path": "POLICY_EVALUATION_CONTRACT.md",
+      "sha256": "414384209290d323d91fbfcb9e37e295d65ef5b786106d3accca578c8f5da12d",
+      "bytes": 1046
+    },
+    {
+      "path": "REGRESSION_RECONCILIATION.md",
+      "sha256": "e69099a81f4aeaf42c5a1b7811579f9dbc69962ed1f94e4d8bd79dc18e0d9bff",
+      "bytes": 1074
+    },
+    {
+      "path": "RELEASE_GATES.md",
+      "sha256": "6d361b6cdf1fb4a06503d15473c56a7c8749881b6c04832a0a24a621c33a8ce7",
+      "bytes": 425
+    },
+    {
+      "path": "RISK_CLASSIFICATION_CONTRACT.md",
+      "sha256": "205f2e7dd98ed96567570d5cc40956b22a5b712b839be0297fad1fec0cf35374",
+      "bytes": 504
+    },
+    {
+      "path": "SECURITY_VERIFICATION.md",
+      "sha256": "ffc69cf0d9988f8dc97e304b05e3c4e981775e70b8d55129ff6eee6026703ee6",
+      "bytes": 535
+    },
+    {
+      "path": "registries/acceptance-contracts.json",
+      "sha256": "a193f632b940e6347c68cfdf88d0ff20bde0c749c7e742f9498d971d0350cf93",
+      "bytes": 3082
+    },
+    {
+      "path": "registries/approved-decisions.json",
+      "sha256": "31b128b7626233f05496aefb5dec197cbb298a8262f8a95e9bb1aae9074b24cb",
+      "bytes": 3014
+    },
+    {
+      "path": "registries/command-activation-matrix.json",
+      "sha256": "996119dafdcb7d478049371145fe97b5e6de801f8fc7a3d6cbf8338c75189830",
+      "bytes": 89176
+    },
+    {
+      "path": "registries/contract-change-matrix.json",
+      "sha256": "e6ec8d095b08ad7f13a568575c44302eabc034d1ba0bddf411b85f4fb3c8a780",
+      "bytes": 1201
+    },
+    {
+      "path": "registries/database-amendment.json",
+      "sha256": "42d23568ff2a205ce4963c55e1e4318217170573011edc5e8fbf0938e5f510f7",
+      "bytes": 1379
+    },
+    {
+      "path": "registries/policy-evaluation-contract.json",
+      "sha256": "68b4bc23bf5515ea05e7e2467311d4bdec05ad38e9d6d01205a1e74030b57f22",
+      "bytes": 514
+    },
+    {
+      "path": "registries/release-gates-snapshot.json",
+      "sha256": "0eb570c06acb217e4d115e5c06cd63274f51695a5d7f30702dbb59ca91fd2a29",
+      "bytes": 3079
+    },
+    {
+      "path": "registries/risk-classification-contract.json",
+      "sha256": "92b5222673b634e9cb2126b34d94146034f5b2094722c27f0d6e3150351d8dad",
+      "bytes": 353
+    }
+  ],
+  "unauthorizedScopeChanges": 0,
+  "dependencyCycles": 0,
+  "releaseGatesWeakened": 0,
+  "conditionsJsonEnabled": false,
+  "businessRegression": {
+    "pass": 179,
+    "fail": 0,
+    "baselineP2": 169
+  },
+  "bizTables": 20,
+  "executableCommands": 29,
+  "events": {
+    "registered": 26,
+    "extensionEvidence": 2,
+    "securityAudit": 1
+  },
+  "verdict": "CHECKPOINT_READY",
+  "manifestSelfChecksumSha256": "dba9040cc83ccc9293c4c89e933d9be5bb306c2a779afac790ac28afcc562f99"
+}

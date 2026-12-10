@@ -109,12 +109,12 @@ describe('WP-P2.9-C event delivery integrity checkpoint', () => {
     await closePool();
   });
 
-  it('exact inventory: 26 REGISTERED + 1 EXTENSION + 1 SECURITY; 29 commands', () => {
+  it('exact inventory: 26 REGISTERED + 2 EXTENSION + 1 SECURITY; 29 commands', () => {
     const inv = bizFoundationEventInventory();
     assert.equal(inv.freezeRegisteredBridge, 26);
-    assert.equal(inv.extensionEvidence, 1);
+    assert.equal(inv.extensionEvidence, 2);
     assert.equal(inv.securityAudit, 1);
-    assert.equal(inv.foundationDefined, 28);
+    assert.equal(inv.foundationDefined, 29);
     assert.equal(P28_IMPLEMENTED_COMMANDS.length, 29);
     assert.equal(
       BIZ_FOUNDATION_EVENT_DEFINITIONS.filter((d) => d.eventName === 'MaterialUpserted').length,
@@ -122,6 +122,11 @@ describe('WP-P2.9-C event delivery integrity checkpoint', () => {
     );
     assert.equal(
       BIZ_FOUNDATION_EVENT_DEFINITIONS.find((d) => d.eventName === 'ApprovalRequestsStaled')
+        ?.freezeStatus,
+      'EXTENSION_EVIDENCE'
+    );
+    assert.equal(
+      BIZ_FOUNDATION_EVENT_DEFINITIONS.find((d) => d.eventName === 'ApprovedCommandExecuted')
         ?.freezeStatus,
       'EXTENSION_EVIDENCE'
     );

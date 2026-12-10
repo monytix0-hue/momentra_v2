@@ -209,6 +209,13 @@ const moneyDecimal = z
   .union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number().int().nonnegative()])
   .optional();
 
+/** Canonical quantity precision NUMERIC(18,6) / parseQuantityDecimal maxScale 6. */
+const quantityDecimal = z
+  .union([z.string().regex(/^\d+(\.\d{1,6})?$/), z.number().int().nonnegative()])
+  .optional();
+
+const riskClassSchema = z.enum(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']);
+
 export const createProductSchema = z
   .object({
     companyId: z.string().uuid(),
@@ -390,6 +397,11 @@ export const configureApprovalPolicySchema = z
     actionCode: z.string().trim().min(1).max(128),
     currencyCode: z.string().trim().length(3),
     thresholdAmount: moneyDecimal.nullable().optional(),
+    thresholdQuantity: quantityDecimal.nullable().optional(),
+    quantityUomId: z.string().uuid().nullable().optional(),
+    roleTemplateId: z.string().trim().min(1).max(64).nullable().optional(),
+    locationId: z.string().uuid().nullable().optional(),
+    riskClass: riskClassSchema.nullable().optional(),
     requiresApproval: z.boolean(),
     effectiveFrom: z.string().date(),
     effectiveTo: z.string().date().optional().nullable(),
@@ -398,7 +410,18 @@ export const configureApprovalPolicySchema = z
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((v, ctx) => {
+    const hasQty = v.thresholdQuantity !== null && v.thresholdQuantity !== undefined && v.thresholdQuantity !== '';
+    const hasUom = v.quantityUomId != null && v.quantityUomId !== '';
+    if (hasQty !== hasUom) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'thresholdQuantity and quantityUomId must be configured together.',
+        path: hasQty ? ['quantityUomId'] : ['thresholdQuantity'],
+      });
+    }
+  });
 
 export const submitApprovalRequestSchema = z
   .object({
@@ -409,6 +432,11 @@ export const submitApprovalRequestSchema = z
     payload: z.record(z.string(), z.unknown()).default({}),
     currencyCode: z.string().trim().length(3).optional(),
     amount: moneyDecimal.nullable().optional(),
+    quantity: quantityDecimal.nullable().optional(),
+    quantityUomId: z.string().uuid().nullable().optional(),
+    locationId: z.string().uuid().nullable().optional(),
+    // Client risk is rejected in command handler (PD-D12-02).
+    riskClass: z.unknown().optional(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })

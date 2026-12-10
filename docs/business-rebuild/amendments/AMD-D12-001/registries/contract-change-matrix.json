@@ -1,0 +1,42 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "changes": [
+    {
+      "contractId": "D-12/REQ-P11A-D-12",
+      "original": "dims listed; schema partial",
+      "amended": "typed qty/uom/role/location/risk columns",
+      "authority": "PD-D12-01..05,ED-D12-01",
+      "packages": [
+        "AMD-D12-001",
+        "WP-P2.8+"
+      ]
+    },
+    {
+      "contractId": "approval-policy-evaluation",
+      "original": "ambiguous fail-closed / single top rule",
+      "amended": "ANY_MATCHING_REQUIREMENT_WINS; permissive cannot suppress",
+      "authority": "PD-D12-06",
+      "packages": [
+        "AMD-D12-001"
+      ]
+    },
+    {
+      "contractId": "approval-state-machine",
+      "original": "PENDING/APPROVED/REJECTED/WITHDRAWN/EXPIRED",
+      "amended": "unchanged; execution evidence table separate",
+      "authority": "PD-D12-08 + SEC-P16-05",
+      "packages": [
+        "AMD-D12-001"
+      ]
+    },
+    {
+      "contractId": "approved-execution",
+      "original": "fail-closed missing handlers",
+      "amended": "shared executeApprovedCommand infra + synthetic test handlers only",
+      "authority": "execution proposal + PD-D12-09/10",
+      "packages": [
+        "AMD-D12-001"
+      ]
+    }
+  ]
+}

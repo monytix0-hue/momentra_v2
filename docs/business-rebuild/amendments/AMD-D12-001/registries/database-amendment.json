@@ -1,0 +1,50 @@
+{
+  "amendmentId": "AMD-D12-001",
+  "migrationId": "V112__biz_approval_d12_policy_dimensions.sql",
+  "table": "biz.approval_threshold_rule",
+  "additiveColumns": [
+    {
+      "name": "threshold_quantity",
+      "type": "NUMERIC(18,6)",
+      "nullable": true
+    },
+    {
+      "name": "quantity_uom_id",
+      "type": "UUID",
+      "nullable": true,
+      "fk": "biz.unit_of_measure(uom_id)"
+    },
+    {
+      "name": "role_template_id",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "location_id",
+      "type": "UUID",
+      "nullable": true,
+      "fk": "biz.location(location_id)"
+    },
+    {
+      "name": "risk_class",
+      "type": "TEXT",
+      "nullable": true
+    }
+  ],
+  "checks": [
+    "threshold_quantity IS NULL OR threshold_quantity > 0",
+    "(threshold_quantity IS NULL) = (quantity_uom_id IS NULL)",
+    "risk_class IS NULL OR risk_class IN ('LOW','MEDIUM','HIGH','CRITICAL')",
+    "role_template_id IS NULL OR role_template_id LIKE 'ROLE-TPL-%'"
+  ],
+  "executionEvidenceTable": {
+    "migrationId": "V112 (same file) or paired",
+    "table": "biz.approved_command_execution",
+    "note": "Execution evidence separate from approval_request status vocabulary (no EXECUTED state invented)."
+  },
+  "journalMigrationId": "V113__biz_journal_foundation.sql",
+  "journalTables": [
+    "biz.journal_entry",
+    "biz.journal_line"
+  ]
+}

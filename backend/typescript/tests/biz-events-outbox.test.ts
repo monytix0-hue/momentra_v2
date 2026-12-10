@@ -94,7 +94,7 @@ describe('WP-P2.9 events / outbox / consumer foundation', () => {
     assert.equal(redisHost, '127.0.0.1');
     assert.equal(redisPort, '56379');
     assert.equal(OUTBOX_QUEUE_NAME, 'momentra-outbox');
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.10');
+    assert.equal(BIZ_WORK_PACKAGE, 'AMD-D12-001');
   });
 
   after(async () => {

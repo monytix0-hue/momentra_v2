@@ -11,8 +11,13 @@ import type { RequestContext } from '../../platform/request-context/context';
 import { assertAuthorized } from './authz/authorize';
 import { assertIndependentApprover } from './authz/approval-independence';
 import { normalizeRoleTemplateId } from './authz/role-templates';
-import { evaluateApprovalRequirement } from './approval-policy';
-import { assertIsoCurrencyCode, parseMoneyDecimal } from './decimal';
+import {
+  assertValidRiskClassOrThrow,
+  assertValidRoleTemplateOrThrow,
+  evaluateApprovalRequirement,
+} from './approval-policy';
+import { assertIsoCurrencyCode, parseMoneyDecimal, parseQuantityDecimal } from './decimal';
+import { rejectClientRiskSupply, classifyCommandRisk } from './risk-classification';
 import { assertActiveCompanyMember } from './membership-authz';
 
 const DOMAIN = 'BUSINESS';
@@ -41,6 +46,11 @@ export interface ConfigureApprovalPolicyInput {
   actionCode: string;
   currencyCode: string;
   thresholdAmount?: string | number | null;
+  thresholdQuantity?: string | number | null;
+  quantityUomId?: string | null;
+  roleTemplateId?: string | null;
+  locationId?: string | null;
+  riskClass?: string | null;
   requiresApproval: boolean;
   effectiveFrom: string;
   effectiveTo?: string | null;
@@ -58,6 +68,10 @@ export interface SubmitApprovalRequestInput {
   payload: Record<string, unknown>;
   currencyCode?: string;
   amount?: string | number | null;
+  quantity?: string | number | null;
+  quantityUomId?: string | null;
+  locationId?: string | null;
+  riskClass?: unknown;
   actorUserId?: string;
 }
 
@@ -152,6 +166,61 @@ export async function configureApprovalPolicyCommand(
       field: 'thresholdAmount',
     });
   }
+
+  let thresholdQuantity: string | null = null;
+  let quantityUomId: string | null = body.quantityUomId ?? null;
+  const hasQty =
+    body.thresholdQuantity !== null &&
+    body.thresholdQuantity !== undefined &&
+    body.thresholdQuantity !== '';
+  if (hasQty !== Boolean(quantityUomId)) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'thresholdQuantity and quantityUomId must be configured together.',
+      400,
+      { reasonCode: 'QTY_UOM_PAIR_REQUIRED' }
+    );
+  }
+  if (hasQty) {
+    thresholdQuantity = parseQuantityDecimal(body.thresholdQuantity as string | number, {
+      maxScale: 6,
+      field: 'thresholdQuantity',
+    });
+    if (!(Number(thresholdQuantity) > 0)) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'thresholdQuantity must be positive.', 400);
+    }
+    const uom = await client.query<{ uom_id: string; company_id: string | null }>(
+      `SELECT uom_id, company_id FROM biz.unit_of_measure WHERE uom_id = $1`,
+      [quantityUomId]
+    );
+    if (!uom.rows[0] || (uom.rows[0].company_id && uom.rows[0].company_id !== body.companyId)) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'quantityUomId is not valid for this company.', 400, {
+        reasonCode: 'INVALID_QUANTITY_UOM',
+      });
+    }
+  }
+
+  let roleTemplateId: string | null = body.roleTemplateId ?? null;
+  if (roleTemplateId) {
+    roleTemplateId = normalizeRoleTemplateId(roleTemplateId) ?? roleTemplateId;
+    assertValidRoleTemplateOrThrow(roleTemplateId);
+  }
+  assertValidRiskClassOrThrow(body.riskClass ?? null);
+  const riskClass = body.riskClass ?? null;
+
+  let locationId: string | null = body.locationId ?? null;
+  if (locationId) {
+    const loc = await client.query<{ location_id: string; company_id: string }>(
+      `SELECT location_id, company_id FROM biz.location WHERE location_id = $1`,
+      [locationId]
+    );
+    if (!loc.rows[0] || loc.rows[0].company_id !== body.companyId) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'locationId is not valid for this company.', 400, {
+        reasonCode: 'INVALID_LOCATION',
+      });
+    }
+  }
+
   const effectiveFrom = body.effectiveFrom;
   const effectiveTo = body.effectiveTo ?? null;
   if (effectiveTo && effectiveTo < effectiveFrom) {
@@ -178,8 +247,10 @@ export async function configureApprovalPolicyCommand(
     await client.query(
       `UPDATE biz.approval_threshold_rule SET
          moment_id = $2, action_code = $3, currency_code = $4, threshold_amount = $5,
-         requires_approval = $6, effective_from = $7::date, effective_to = $8::date,
-         version = $9, updated_at = now(), updated_by_user_id = $10
+         threshold_quantity = $6, quantity_uom_id = $7, role_template_id = $8, location_id = $9,
+         risk_class = $10,
+         requires_approval = $11, effective_from = $12::date, effective_to = $13::date,
+         version = $14, updated_at = now(), updated_by_user_id = $15
        WHERE rule_id = $1`,
       [
         ruleId,
@@ -187,6 +258,11 @@ export async function configureApprovalPolicyCommand(
         actionCode,
         currency,
         threshold,
+        thresholdQuantity,
+        quantityUomId,
+        roleTemplateId,
+        locationId,
+        riskClass,
         body.requiresApproval,
         effectiveFrom,
         effectiveTo,
@@ -199,9 +275,10 @@ export async function configureApprovalPolicyCommand(
     await client.query(
       `INSERT INTO biz.approval_threshold_rule (
          rule_id, company_id, moment_id, action_code, currency_code, threshold_amount,
+         threshold_quantity, quantity_uom_id, role_template_id, location_id, risk_class,
          requires_approval, effective_from, effective_to, version,
          created_by_user_id, updated_by_user_id
-       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8::date,$9::date,1,$10,$10)`,
+       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::date,$14::date,1,$15,$15)`,
       [
         ruleId,
         body.companyId,
@@ -209,6 +286,11 @@ export async function configureApprovalPolicyCommand(
         actionCode,
         currency,
         threshold,
+        thresholdQuantity,
+        quantityUomId,
+        roleTemplateId,
+        locationId,
+        riskClass,
         body.requiresApproval,
         effectiveFrom,
         effectiveTo,
@@ -241,6 +323,11 @@ export async function configureApprovalPolicyCommand(
       actionCode,
       currencyCode: currency,
       thresholdAmount: threshold,
+      thresholdQuantity,
+      quantityUomId,
+      roleTemplateId,
+      locationId,
+      riskClass,
       requiresApproval: body.requiresApproval,
       version,
       expiredApprovedCount: expired.count,
@@ -299,6 +386,11 @@ export async function configureApprovalPolicyCommand(
     actionCode,
     currencyCode: currency,
     thresholdAmount: threshold,
+    thresholdQuantity,
+    quantityUomId,
+    roleTemplateId,
+    locationId,
+    riskClass,
     requiresApproval: body.requiresApproval,
     effectiveFrom,
     effectiveTo,
@@ -337,14 +429,37 @@ export async function submitApprovalRequestCommand(
   const approvalRequestId = randomUUID();
 
   // Snapshot policy + original command evidence into payload_json (immutable after insert).
+  rejectClientRiskSupply(body.riskClass);
   const currency = body.currencyCode ? assertIsoCurrencyCode(body.currencyCode) : access.company.baseCurrencyCode;
+  const riskOutcome = classifyCommandRisk({
+    commandId: body.targetCommandId ?? actionCode,
+    companyId: body.companyId,
+  });
   const evaluation = await evaluateApprovalRequirement(client, {
     companyId: body.companyId,
     momentId: body.momentId ?? null,
     actionCode,
     currencyCode: currency,
     amount: body.amount ?? null,
+    quantity: body.quantity ?? null,
+    quantityUomId: body.quantityUomId ?? null,
+    locationId: body.locationId ?? null,
+    requesterRoleTemplateId: roleId,
+    riskClass: riskOutcome.status === 'CLASSIFIED' ? riskOutcome.evidence.result : null,
+    riskClassificationAvailable: riskOutcome.status === 'CLASSIFIED',
+    failClosedOnUnresolvedEvidence: true,
   });
+  if (evaluation.outcome === 'EVALUATION_BLOCKED') {
+    throw new AppError(
+      ErrorCode.APPROVAL_REQUIRED,
+      'Approval policy cannot be evaluated because required evidence is unresolved.',
+      403,
+      {
+        reasonCode: 'APPROVAL_EVALUATION_BLOCKED',
+        unresolvedEvidence: evaluation.unresolvedEvidence,
+      }
+    );
+  }
   const snapPayload = {
     originalCommand: {
       commandId: body.targetCommandId ?? actionCode,
@@ -361,9 +476,15 @@ export async function submitApprovalRequestCommand(
       requesterUserId: ctx.userId,
       policyCurrencyCode: currency,
       amount: body.amount ?? null,
+      quantity: body.quantity ?? null,
+      quantityUomId: body.quantityUomId ?? null,
+      locationId: body.locationId ?? null,
+      requesterRoleTemplateId: roleId,
       evaluationReasonCode: evaluation.reasonCode,
-      policyRuleId: evaluation.matchedRule?.ruleId ?? null,
-      policyVersion: evaluation.matchedRule?.version ?? null,
+      evaluationOutcome: evaluation.outcome,
+      policyRuleId: evaluation.triggeringRules[0]?.ruleId ?? evaluation.matchedRules[0]?.ruleId ?? null,
+      policyVersion: evaluation.triggeringRules[0]?.version ?? evaluation.matchedRules[0]?.version ?? null,
+      triggeringRuleIds: evaluation.triggeringRules.map((r) => r.ruleId),
       approvalRequiredAtSubmit: evaluation.required,
     },
   };

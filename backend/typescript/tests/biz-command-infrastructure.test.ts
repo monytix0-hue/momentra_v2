@@ -117,11 +117,11 @@ describe('WP-P2.7 shared command infrastructure', () => {
   });
 
   it('foundation advertises WP-P2.9 registration inventory', async () => {
-    assert.equal(BIZ_WORK_PACKAGE, 'WP-P2.10');
+    assert.equal(BIZ_WORK_PACKAGE, 'AMD-D12-001');
     const res = await request(app).get('/v1/biz/foundation');
     assert.equal(res.status, 200);
-    assert.equal(res.body.workPackage, 'WP-P2.10');
-    assert.equal(res.body.status, 'FOUNDATION_READY');
+    assert.equal(res.body.workPackage, 'AMD-D12-001');
+    assert.equal(res.body.status, 'D12_JOURNAL_SCAFFOLDING');
     assert.equal(res.body.operationalCommandsRegistered, 29);
     assert.equal(res.body.commandRegistration.implementedCommandCount, 29);
     assert.equal(res.body.commandRegistration.architecturePersistentCommandCount, 130);
@@ -843,7 +843,7 @@ describe('WP-P2.7 shared command infrastructure', () => {
     assert.equal(persisted.rowCount, 1);
   });
 
-  it('checkpoint: V111 catalog — 9 columns, 17 biz tables, PUBLIC revoked', async () => {
+  it('checkpoint: V110 idempotency catalog — 9 columns; biz tables ≥17; PUBLIC revoked', async () => {
     const cols = await pool.query(
       `SELECT column_name, data_type, is_nullable, column_default
        FROM information_schema.columns
@@ -867,7 +867,7 @@ describe('WP-P2.7 shared command infrastructure', () => {
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    assert.equal(tables.rows[0].n, 17);
+    assert.ok(tables.rows[0].n >= 17);
     const pub = await pool.query(
       `SELECT has_table_privilege('public', 'biz.command_idempotency_extension', 'SELECT') AS can_select`
     );

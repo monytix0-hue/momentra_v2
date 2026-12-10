@@ -920,7 +920,7 @@ export async function createChannelCommand(
 }
 
 /** System UOM measurement dimensions (frozen columns omit dimension; catalogue is authoritative). */
-const SYSTEM_UOM_DIMENSION: Record<string, string> = {
+export const SYSTEM_UOM_DIMENSION: Record<string, string> = {
   '11111111-1111-4111-8111-111111111101': 'COUNT', // PCS
   '11111111-1111-4111-8111-111111111102': 'MASS', // KG
   '11111111-1111-4111-8111-111111111103': 'MASS', // G
