@@ -1,11 +1,11 @@
 /**
- * AMD-D12-001 + WP-P3.1 — D-12 approval hardening + journal scaffolding.
+ * AMD-D12-001 + WP-P3.1 scaffold + WP-P3.2 accounts (non-posting).
  *
  * Namespace: /v1/biz (and /api/v1/biz via app compatibility mount).
- * Schema: biz (V106–V113 foundation / D-12 dims / journal scaffolding).
+ * Schema: biz (V106–V114 foundation / D-12 dims / journal / system+company accounts).
  * Events: biz.v1.* via shared platform outbox (ENG-P14-04); production workers not activated.
  *
- * Does not restore retired modules/business. Does not implement WP-P3.2+ posting engines.
+ * Does not restore retired modules/business. Does not activate financial/inventory posting.
  */
 export const BIZ_MODULE_ID = 'biz' as const;
 export const BIZ_WORK_PACKAGE = 'AMD-D12-001' as const;

@@ -172,13 +172,13 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
     assert.equal(APPROVAL_STATE_TO_STATUS.executed, 'APPROVED');
   });
 
-  it('V111+/V112+/V113 catalog: ≥20 biz tables; approval columns/indexes/check; PUBLIC revoked', async () => {
+  it('V111+/V112+/V113/V114 catalog: ≥22 biz tables; approval columns/indexes/check; PUBLIC revoked', async () => {
     const tables = await pool.query(
       `SELECT count(*)::int AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    // V111 → 17; V112 +approved_command_execution → 18; V113 +journal_entry/line → 20.
-    assert.ok(tables.rows[0].n >= 20);
+    // V113 → 20; V114 +system_account/company_account → 22.
+    assert.ok(tables.rows[0].n >= 22);
 
     const ruleCols = await pool.query(
       `SELECT column_name FROM information_schema.columns

@@ -6,5 +6,5 @@
 | Unbalanced reject | PASS |
 | Duplicate source reject | PASS |
 | No public journal write | PASS |
-| Operational posting | DEFERRED / BLOCKED |
-| Account master FK | BLOCKED (WP-P3.2) |
+| Account master FK | **PASS** (V114 `fk_journal_line__account_code`) |
+| Operational posting | DEFERRED / BLOCKED (not P3.1 mandatory) |

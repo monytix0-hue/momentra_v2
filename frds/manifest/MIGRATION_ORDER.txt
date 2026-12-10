@@ -110,4 +110,5 @@ V110__biz_command_idempotency_extension.sql
 V111__biz_approval_foundation.sql
 V112__biz_approval_d12_policy_dimensions.sql
 V113__biz_journal_foundation.sql
+V114__biz_financial_accounts_foundation.sql
 V103__drop_business_v4_teardown.sql

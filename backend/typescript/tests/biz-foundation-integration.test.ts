@@ -594,12 +594,12 @@ describe('WP-P2.10 foundation integration gate', () => {
     );
   });
 
-  it('database catalog: 20 biz tables; V103=0; PUBLIC revoke; V106–V113 present', async () => {
+  it('database catalog: 22 biz tables; V103=0; PUBLIC revoke; V106–V114 present', async () => {
     const tables = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM information_schema.tables
        WHERE table_schema = 'biz' AND table_type = 'BASE TABLE'`
     );
-    assert.equal(tables.rows[0]!.n, '20');
+    assert.equal(tables.rows[0]!.n, '22');
 
     const v103 = await pool.query<{ n: string }>(
       `SELECT COUNT(*)::text AS n FROM momentra_migration_ledger
@@ -609,7 +609,7 @@ describe('WP-P2.10 foundation integration gate', () => {
 
     const migs = await pool.query<{ migration_file: string }>(
       `SELECT migration_file FROM momentra_migration_ledger
-       WHERE migration_file ~ 'V10[6-9]|V11[0-3]'
+       WHERE migration_file ~ 'V10[6-9]|V11[0-4]'
        ORDER BY migration_file`
     );
     const names = migs.rows.map((r) => r.migration_file);
@@ -622,6 +622,7 @@ describe('WP-P2.10 foundation integration gate', () => {
       'V111__biz_approval_foundation.sql',
       'V112__biz_approval_d12_policy_dimensions.sql',
       'V113__biz_journal_foundation.sql',
+      'V114__biz_financial_accounts_foundation.sql',
     ]) {
       assert.ok(names.some((n) => n.includes(need.replace('.sql', '')) || n === need), need);
     }
