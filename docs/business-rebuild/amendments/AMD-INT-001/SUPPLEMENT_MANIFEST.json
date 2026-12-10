@@ -1,0 +1,139 @@
+{
+  "amdD12Commit": "50e92b0430bb535d7939755f7454583ded06dc3c",
+  "amdFin001Commit": "6ce24faf081c29a9ab76483f48d6c4ab7ec7f896",
+  "amdFin002ArchitectureCommit": "0645d0ba927d0ac2bc53c6430e0d582f18ed34cb",
+  "amdInv001IntegrityCommit": "018206a577e890d18e9e5794ef156a01e9bcda2c",
+  "amendmentId": "AMD-INT-001",
+  "approvedDecisionCount": 7,
+  "architectureVersion": "momentra-business-v1-architecture",
+  "baselineHeadAtAuthorization": "70d67a46ae622ec368900df8eb05a152e5d6e014",
+  "files": [
+    {
+      "bytes": 1066,
+      "path": "ACCEPTANCE_REGISTRY_DELTA.md",
+      "sha256": "4ac41013a8f645cd1131855d182ebde0ab522d65f524e835ff4bc5993dc59257"
+    },
+    {
+      "bytes": 1568,
+      "path": "ACCOUNT_CATALOG_DELTA.md",
+      "sha256": "4c10470307ed3123a8385dd7bcc9da9726237679f851239ba3b3aba676da382d"
+    },
+    {
+      "bytes": 1702,
+      "path": "ACQUISITION_MATCHING_LIFECYCLE.md",
+      "sha256": "3e99f80b2971263d2afb64d5096125f612f410dab907ed259fae48e5a2ff96ae"
+    },
+    {
+      "bytes": 2702,
+      "path": "APPROVED_DECISIONS.md",
+      "sha256": "e9a44a99ea823b629b51a51d5e637db0fa223741b37ebffd1eb48990556599ea"
+    },
+    {
+      "bytes": 1750,
+      "path": "ARCHITECTURE_SUPPLEMENT.md",
+      "sha256": "467a08d345de9462d85f5d10569e7389ab7f681871d62ce81213520d0a33bd95"
+    },
+    {
+      "bytes": 565,
+      "path": "AUTHORIZATION_CAPABILITY_DELTA.md",
+      "sha256": "48717b244c3aac48eee8371550136a8ef7d4aba14d2aa8a7f57e7916be82566a"
+    },
+    {
+      "bytes": 536,
+      "path": "COMBINED_SETTLEMENT_ADVANCE.md",
+      "sha256": "c6b246d8a0d494b62b9a516877e704d333a0b7c62c74ef6c1f98fb9aab9c48f2"
+    },
+    {
+      "bytes": 1337,
+      "path": "COMMAND_REGISTRY_DELTA.md",
+      "sha256": "9b6bc67ade0796f6d7f2c4c7dbedebcc6905c51e037f065dc9e49f804d193f5e"
+    },
+    {
+      "bytes": 1109,
+      "path": "DEPENDENCY_GRAPH_SUPPLEMENT.md",
+      "sha256": "ebd975b258d33983a7c911572073f015619787a874d31a40fbf39f0243c3b194"
+    },
+    {
+      "bytes": 999,
+      "path": "ENTITY_DATABASE_DELTA.md",
+      "sha256": "b3d767a0d3aad283ff36b63a5a64114a586ae8c3b591557763b6d28c8e60f6ba"
+    },
+    {
+      "bytes": 827,
+      "path": "EXIT_GATE.md",
+      "sha256": "2920ba43a8c725104b38dce4a30bf254551a788259e4bae4a81a8ee3b8a58c8b"
+    },
+    {
+      "bytes": 904,
+      "path": "EXPENSE_CLEARING_CONTRACT.md",
+      "sha256": "e2726818e130216b8c5a7dc2cd4754dddb47b252199ae58dbb5008a3c71abf0c"
+    },
+    {
+      "bytes": 749,
+      "path": "FINANCE_INVENTORY_TX_BOUNDARIES.md",
+      "sha256": "addc06fc2722bf65591e593c5af197a3ee4ba8dcd0d399e93aa717a32a4318e7"
+    },
+    {
+      "bytes": 456,
+      "path": "FINANCIAL_VISIBILITY.md",
+      "sha256": "116658e09d819e8fe9929173a748adbd0069653799192d316b44b116253ff27c"
+    },
+    {
+      "bytes": 875,
+      "path": "INVENTORY_GAIN_LOSS_CONTRACT.md",
+      "sha256": "a3329230a29cf89a2141fea1b8c59c7bebfd9f8c991b726703fd236a8b0a46f0"
+    },
+    {
+      "bytes": 1362,
+      "path": "JOURNAL_TEMPLATE_DELTA.md",
+      "sha256": "1d37096114cf6b85590d72dc6ea103a38a2c2680d9871aec5b7bc557b5c97887"
+    },
+    {
+      "bytes": 1004,
+      "path": "PHYSICAL_CORRECTION_CONTRACT.md",
+      "sha256": "94c5096706f0330fc6401cd7e1e20b7c5da47b04a865da46c25927b41b991f22"
+    },
+    {
+      "bytes": 478,
+      "path": "PROPOSAL.md",
+      "sha256": "60d0aaa6c609925a682cd2e4d714486a82d26b5a6adf88ca928c2c2c8ca1b90c"
+    },
+    {
+      "bytes": 811,
+      "path": "QUERY_API_EVENT_DELTA.md",
+      "sha256": "afd67b15cc8206d94dbe84985a99b5a5aebe1fc1f659ea0e8842d630f01407a0"
+    },
+    {
+      "bytes": 494,
+      "path": "RELEASE_GATE_PRESERVATION.md",
+      "sha256": "8d25730ea4ccfef7ca8d81186e9c6ca7c19215afd980e7624cb49428d4959e82"
+    },
+    {
+      "bytes": 1023,
+      "path": "RISK_AND_APPROVAL.md",
+      "sha256": "62e9e221a3a9a07d0db7aa41e6bb104aecc162f48fd463bec5ea42dc26fc4d58"
+    },
+    {
+      "bytes": 846,
+      "path": "SOURCE_AUTHORITY.md",
+      "sha256": "f070300fab2723136b47b6335031f830482f33b2de0be212ce3db63de2bcb6dc"
+    },
+    {
+      "bytes": 872,
+      "path": "STATUTORY_DEPENDENCY_ISOLATION.md",
+      "sha256": "e65068e1e2d97c62ce46d6ec82bf8522b541f75a686e5ee590fd9e2e58f468ba"
+    },
+    {
+      "bytes": 695,
+      "path": "WORK_PACKAGE_IMPACT.md",
+      "sha256": "8564d5924b3dc155a2db753d2a85b2821a155938ccb83e1fa81e0345097d3858"
+    }
+  ],
+  "generatedAt": "2026-12-10T15:56:03Z",
+  "manifestRawSha256": "ddfe858bd9cffce453dde1c2b2bce379b70d63bca37ce5bf5872c35d8adaaad7",
+  "manifestSelfChecksumSha256": "c60091c3a81957a693c75bc6cc7c68dd8b64b7de4db9577150605994ee66941e",
+  "originalFreezeCommit": "c85b4cda437971cfebe43bf0b93b78fe56e97af2",
+  "originalManifestRawSha256": "7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0",
+  "originalManifestSelfChecksumSha256": "fc5bc9b62c9df842235fc36633ab5479ddb62524ff23a498c86cc39fec62d5df",
+  "schemaVersion": 1
+}
