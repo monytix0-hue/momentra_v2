@@ -14,7 +14,8 @@
 | Raw manifest SHA-256 | `7ae0b8bd25bdd91df1bf31042b4fdeb6dfc5490e886b72cd60b206ef2f30fdf0` |
 | WP-P2.7 feat | `ab940d70860dcd6c0dee50477ed4e9379e6c2008` |
 | WP-P2.7 tag | `business-v1-p2-7-complete` → `7439df049a37485d8e11691a34466724d2abb649` |
-| WP-P2.8 tag | `business-v1-p2-8-complete` → this checkpoint |
+| WP-P2.8 implementation commit | `d666d6a6b3a47867173f6f256bfe81ce2b5257df` |
+| WP-P2.8 tag | `business-v1-p2-8-complete` → this exit-gate commit |
 | Architecture deviations | 0 |
 
 ## Checklist
