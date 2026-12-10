@@ -18,6 +18,11 @@ import {
 } from './approval-policy';
 import { assertIsoCurrencyCode, parseMoneyDecimal, parseQuantityDecimal } from './decimal';
 import { rejectClientRiskSupply, classifyCommandRisk } from './risk-classification';
+import {
+  resolveAuthoritativeRiskFacts,
+  rejectClientRiskFactSupply,
+  isFinanceRiskCommand,
+} from './risk-facts';
 import { assertActiveCompanyMember } from './membership-authz';
 
 const DOMAIN = 'BUSINESS';
@@ -430,10 +435,25 @@ export async function submitApprovalRequestCommand(
 
   // Snapshot policy + original command evidence into payload_json (immutable after insert).
   rejectClientRiskSupply(body.riskClass);
+  rejectClientRiskFactSupply(payload);
   const currency = body.currencyCode ? assertIsoCurrencyCode(body.currencyCode) : access.company.baseCurrencyCode;
+  const targetCommandId = body.targetCommandId ?? actionCode;
+  const riskFacts = isFinanceRiskCommand(targetCommandId)
+    ? await resolveAuthoritativeRiskFacts(client, ctx, {
+        commandId: targetCommandId,
+        companyId: body.companyId,
+        payload,
+      })
+    : {
+        facts: {},
+        evidenceRefs: [],
+        evidenceVersion: null as string | null,
+        reasonCode: 'NO_FINANCE_RISK_RESOLVER',
+      };
   const riskOutcome = classifyCommandRisk({
-    commandId: body.targetCommandId ?? actionCode,
+    commandId: targetCommandId,
     companyId: body.companyId,
+    facts: riskFacts.facts,
   });
   const evaluation = await evaluateApprovalRequirement(client, {
     companyId: body.companyId,
@@ -457,12 +477,14 @@ export async function submitApprovalRequestCommand(
       {
         reasonCode: 'APPROVAL_EVALUATION_BLOCKED',
         unresolvedEvidence: evaluation.unresolvedEvidence,
+        riskUnavailableReason:
+          riskOutcome.status === 'UNAVAILABLE' ? riskOutcome.reasonCode : riskFacts.reasonCode ?? null,
       }
     );
   }
   const snapPayload = {
     originalCommand: {
-      commandId: body.targetCommandId ?? actionCode,
+      commandId: targetCommandId,
       actionCode,
       payload,
       businessPayloadHash,
@@ -486,6 +508,21 @@ export async function submitApprovalRequestCommand(
       policyVersion: evaluation.triggeringRules[0]?.version ?? evaluation.matchedRules[0]?.version ?? null,
       triggeringRuleIds: evaluation.triggeringRules.map((r) => r.ruleId),
       approvalRequiredAtSubmit: evaluation.required,
+      riskClassification: {
+        status: riskOutcome.status,
+        result: riskOutcome.status === 'CLASSIFIED' ? riskOutcome.evidence.result : null,
+        classificationVersion:
+          riskOutcome.status === 'CLASSIFIED'
+            ? riskOutcome.evidence.classificationVersion
+            : riskFacts.evidenceVersion,
+        reasonCodes:
+          riskOutcome.status === 'CLASSIFIED'
+            ? riskOutcome.evidence.reasonCodes
+            : [riskOutcome.status === 'UNAVAILABLE' ? riskOutcome.reasonCode : 'UNAVAILABLE'],
+        evidenceRefs: riskFacts.evidenceRefs,
+        inputFacts: riskOutcome.status === 'CLASSIFIED' ? riskOutcome.evidence.inputFacts : riskFacts.facts,
+        resolveReasonCode: riskFacts.reasonCode ?? null,
+      },
     },
   };
   const snapHash = hashPayload(snapPayload);

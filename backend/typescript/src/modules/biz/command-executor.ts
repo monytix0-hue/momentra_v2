@@ -16,6 +16,12 @@ import {
   withdrawApprovalRequestCommand,
 } from './approval-commands';
 import { assertApprovalGateOrThrow } from './approval-policy';
+import { classifyCommandRisk } from './risk-classification';
+import {
+  isFinanceRiskCommand,
+  rejectClientRiskFactSupply,
+  resolveAuthoritativeRiskFacts,
+} from './risk-facts';
 import {
   assignRoleCommand,
   createCompanyCommand,
@@ -221,7 +227,8 @@ function pick(
   return out;
 }
 
-async function dispatchImplemented(
+/** Shared domain dispatch for gateway and approved-execution boundary. */
+export async function dispatchBizDomainCommand(
   client: PoolClient,
   ctx: RequestContext,
   commandType: P28ImplementedCommand,
@@ -779,6 +786,25 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
             : typeof merged.currencyCode === 'string'
               ? merged.currencyCode
               : 'INR';
+        let riskClass: import('./risk-classification').RiskClass | null = null;
+        let riskClassificationAvailable = false;
+        if (isFinanceRiskCommand(commandType)) {
+          rejectClientRiskFactSupply(merged);
+          const riskFacts = await resolveAuthoritativeRiskFacts(client, ctx, {
+            commandId: commandType,
+            companyId: envelope.companyId,
+            payload: merged,
+          });
+          const riskOutcome = classifyCommandRisk({
+            commandId: commandType,
+            companyId: envelope.companyId,
+            facts: riskFacts.facts,
+          });
+          if (riskOutcome.status === 'CLASSIFIED') {
+            riskClass = riskOutcome.evidence.result;
+            riskClassificationAvailable = true;
+          }
+        }
         await assertApprovalGateOrThrow(client, {
           companyId: envelope.companyId,
           momentId: envelope.momentId ?? null,
@@ -786,9 +812,12 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
           currencyCode: currency,
           amount,
           businessEffectiveOn: envelope.businessEffectiveOn ?? null,
+          riskClass,
+          riskClassificationAvailable,
+          failClosedOnUnresolvedEvidence: isFinanceRiskCommand(commandType),
         });
       }
-      const dispatched = await dispatchImplemented(client, ctx, commandType, merged);
+      const dispatched = await dispatchBizDomainCommand(client, ctx, commandType, merged);
       const persist = dispatched.persistResult ?? dispatched.result;
       const companyIdForMirror =
         envelope.companyId ??

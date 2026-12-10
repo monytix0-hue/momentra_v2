@@ -11,7 +11,15 @@ import { assertActiveCompanyMember } from './membership-authz';
 import { normalizeRoleTemplateId } from './authz/role-templates';
 import { assertAuthorized } from './authz/authorize';
 import { recordBizCommandSideEffects } from './events';
-import { assertExecutableCommand } from './command-registry';
+import { assertExecutableCommand, type P28ImplementedCommand } from './command-registry';
+import { classifyCommandRisk } from './risk-classification';
+import {
+  isFinanceRiskCommand,
+  rejectClientRiskFactSupply,
+  resolveAuthoritativeRiskFacts,
+} from './risk-facts';
+import { dispatchBizDomainCommand } from './command-executor';
+import { evaluateApprovalRequirement } from './approval-policy';
 
 const DOMAIN = 'BUSINESS';
 
@@ -164,6 +172,139 @@ export async function executeApprovedCommand(
       ? [String(meta.policyRuleId)]
       : [];
 
+  // Re-resolve Finance risk facts and revalidate approval applicability at execution.
+  if (isFinanceRiskCommand(targetCommandId)) {
+    rejectClientRiskFactSupply(immutablePayload);
+    const riskFacts = await resolveAuthoritativeRiskFacts(client, ctx, {
+      commandId: targetCommandId,
+      companyId: input.companyId,
+      payload: { ...immutablePayload, companyId: input.companyId },
+    });
+    const riskOutcome = classifyCommandRisk({
+      commandId: targetCommandId,
+      companyId: input.companyId,
+      facts: riskFacts.facts,
+    });
+    const submitRisk = (meta.riskClassification ?? {}) as Record<string, unknown>;
+    if (riskOutcome.status === 'UNAVAILABLE') {
+      await insertExecution(client, {
+        companyId: input.companyId,
+        approvalRequestId: input.approvalRequestId,
+        targetCommandId,
+        payloadHash,
+        requesterUserId: requesterId,
+        approverUserId: approverId,
+        executorUserId: ctx.userId,
+        status: 'REJECTED_PRECHECK',
+        errorCode: 'RISK_FACTS_UNAVAILABLE',
+        policyRuleIds,
+      });
+      throw new AppError(
+        ErrorCode.GOVERNANCE_DENIED,
+        'Authoritative risk facts are unavailable at execution; approved command blocked.',
+        403,
+        { reasonCode: 'RISK_FACTS_UNAVAILABLE', detail: riskOutcome.reasonCode }
+      );
+    }
+    if (
+      submitRisk.status === 'CLASSIFIED' &&
+      submitRisk.result &&
+      riskOutcome.evidence.result !== submitRisk.result
+    ) {
+      await insertExecution(client, {
+        companyId: input.companyId,
+        approvalRequestId: input.approvalRequestId,
+        targetCommandId,
+        payloadHash,
+        requesterUserId: requesterId,
+        approverUserId: approverId,
+        executorUserId: ctx.userId,
+        status: 'REJECTED_PRECHECK',
+        errorCode: 'RISK_EVIDENCE_CHANGED',
+        policyRuleIds,
+      });
+      throw new AppError(
+        ErrorCode.GOVERNANCE_DENIED,
+        'Risk classification changed since approval; execution blocked.',
+        403,
+        {
+          reasonCode: 'RISK_EVIDENCE_CHANGED',
+          submitted: submitRisk.result,
+          current: riskOutcome.evidence.result,
+        }
+      );
+    }
+
+    const currency =
+      typeof meta.policyCurrencyCode === 'string'
+        ? meta.policyCurrencyCode
+        : typeof immutablePayload.currencyCode === 'string'
+          ? immutablePayload.currencyCode
+          : access.company.baseCurrencyCode;
+    const reEval = await evaluateApprovalRequirement(client, {
+      companyId: input.companyId,
+      momentId: row.moment_id,
+      actionCode: String(original.actionCode ?? row.action_code),
+      currencyCode: currency,
+      amount: (meta.amount as string | number | null | undefined) ?? null,
+      quantity: (meta.quantity as string | number | null | undefined) ?? null,
+      quantityUomId: (meta.quantityUomId as string | null | undefined) ?? null,
+      locationId: (meta.locationId as string | null | undefined) ?? null,
+      requesterRoleTemplateId:
+        typeof meta.requesterRoleTemplateId === 'string'
+          ? meta.requesterRoleTemplateId
+          : normalizeRoleTemplateId(access.membership.roleCode),
+      riskClass: riskOutcome.evidence.result,
+      riskClassificationAvailable: true,
+      failClosedOnUnresolvedEvidence: true,
+    });
+    if (reEval.outcome === 'EVALUATION_BLOCKED' || reEval.required) {
+      // Still required is expected — approval already granted. Block only on evaluation failure or rule-id drift.
+      if (reEval.outcome === 'EVALUATION_BLOCKED') {
+        await insertExecution(client, {
+          companyId: input.companyId,
+          approvalRequestId: input.approvalRequestId,
+          targetCommandId,
+          payloadHash,
+          requesterUserId: requesterId,
+          approverUserId: approverId,
+          executorUserId: ctx.userId,
+          status: 'REJECTED_PRECHECK',
+          errorCode: 'POLICY_EVIDENCE_UNRESOLVED',
+          policyRuleIds,
+        });
+        throw new AppError(
+          ErrorCode.GOVERNANCE_DENIED,
+          'Approval policy evidence unresolved at execution.',
+          403,
+          { reasonCode: 'POLICY_EVIDENCE_UNRESOLVED', unresolvedEvidence: reEval.unresolvedEvidence }
+        );
+      }
+      const currentRuleIds = new Set(reEval.triggeringRules.map((r) => r.ruleId));
+      const priorIds = policyRuleIds.filter(Boolean);
+      if (priorIds.length > 0 && priorIds.some((id) => !currentRuleIds.has(id))) {
+        await insertExecution(client, {
+          companyId: input.companyId,
+          approvalRequestId: input.approvalRequestId,
+          targetCommandId,
+          payloadHash,
+          requesterUserId: requesterId,
+          approverUserId: approverId,
+          executorUserId: ctx.userId,
+          status: 'REJECTED_PRECHECK',
+          errorCode: 'POLICY_CHANGED',
+          policyRuleIds,
+        });
+        throw new AppError(
+          ErrorCode.GOVERNANCE_DENIED,
+          'Approval policy changed since decision; execution blocked.',
+          403,
+          { reasonCode: 'POLICY_CHANGED' }
+        );
+      }
+    }
+  }
+
   // Synthetic test handler path
   const synthetic = SYNTHETIC_TEST_HANDLERS.get(targetCommandId);
   if (synthetic) {
@@ -210,9 +351,10 @@ export async function executeApprovedCommand(
     };
   }
 
-  // Production path: only executable registered commands — still typically fail-closed for posting.
+  // Production path: dispatch through shared domain handlers (Finance + other wired commands).
+  let resolvedType: P28ImplementedCommand;
   try {
-    assertExecutableCommand(targetCommandId);
+    resolvedType = assertExecutableCommand(targetCommandId) as P28ImplementedCommand;
   } catch {
     await insertExecution(client, {
       companyId: input.companyId,
@@ -234,25 +376,75 @@ export async function executeApprovedCommand(
     );
   }
 
-  // Implemented foundation commands are not auto-executed via this boundary without explicit wiring.
-  await insertExecution(client, {
-    companyId: input.companyId,
-    approvalRequestId: input.approvalRequestId,
-    targetCommandId,
-    payloadHash,
-    requesterUserId: requesterId,
-    approverUserId: approverId,
-    executorUserId: ctx.userId,
-    status: 'REJECTED_PRECHECK',
-    errorCode: 'EXECUTION_NOT_WIRED',
-    policyRuleIds,
-  });
-  throw new AppError(
-    ErrorCode.VALIDATION_FAILED,
-    `Approved execution is not wired for ${targetCommandId}; no domain mutation performed.`,
-    400,
-    { reasonCode: 'EXECUTION_NOT_WIRED', targetCommandId }
-  );
+  try {
+    const merged = {
+      ...immutablePayload,
+      companyId: input.companyId,
+      ...(row.moment_id ? { momentId: immutablePayload.momentId ?? row.moment_id } : {}),
+    };
+    const dispatched = await dispatchBizDomainCommand(client, ctx, resolvedType, merged);
+    const executionId = await insertExecution(client, {
+      companyId: input.companyId,
+      approvalRequestId: input.approvalRequestId,
+      targetCommandId,
+      payloadHash,
+      requesterUserId: requesterId,
+      approverUserId: approverId,
+      executorUserId: ctx.userId,
+      status: 'COMMITTED',
+      resourceId: dispatched.resourceId,
+      policyRuleIds,
+    });
+    await recordBizCommandSideEffects(client, ctx, {
+      eventName: 'ApprovedCommandExecuted',
+      commandId: 'executeApprovedCommand',
+      companyId: input.companyId,
+      domainCode: DOMAIN,
+      aggregateType: 'APPROVAL_REQUEST',
+      aggregateId: input.approvalRequestId,
+      scopeType: 'COMPANY',
+      scopeId: input.companyId,
+      payload: {
+        executionId,
+        approvalRequestId: input.approvalRequestId,
+        targetCommandId,
+        resourceId: dispatched.resourceId,
+      },
+      auditActionCode: 'BIZ_APPROVED_COMMAND_EXECUTE',
+      auditResourceType: 'APPROVAL_EXECUTION',
+      auditResourceId: executionId,
+      afterSnapshot: { status: 'COMMITTED', targetCommandId, resourceId: dispatched.resourceId },
+    });
+    return {
+      commandId: 'executeApprovedCommand',
+      executionId,
+      status: 'COMMITTED',
+      targetCommandId,
+      resourceId: dispatched.resourceId,
+      domainResult: dispatched.result,
+    };
+  } catch (err) {
+    const details = err instanceof AppError ? (err.details as { reasonCode?: string } | undefined) : undefined;
+    const errorCode =
+      typeof details?.reasonCode === 'string'
+        ? details.reasonCode
+        : err instanceof AppError
+          ? err.code
+          : 'DOMAIN_EXECUTION_FAILED';
+    await insertExecution(client, {
+      companyId: input.companyId,
+      approvalRequestId: input.approvalRequestId,
+      targetCommandId,
+      payloadHash,
+      requesterUserId: requesterId,
+      approverUserId: approverId,
+      executorUserId: ctx.userId,
+      status: 'REJECTED_PRECHECK',
+      errorCode,
+      policyRuleIds,
+    });
+    throw err;
+  }
 }
 
 async function insertExecution(
