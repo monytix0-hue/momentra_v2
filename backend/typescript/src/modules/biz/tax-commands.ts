@@ -62,7 +62,17 @@ export async function configureTaxProfileCommand(
   });
 
   const adapterCode = (body.adapterCode ?? 'MANUAL_EVIDENCE').toUpperCase();
+  const jurisdictionUpper = body.jurisdictionCode.trim().toUpperCase();
   if (adapterCode === 'INDIA_GST' || adapterCode === INDIA_GST_ADAPTER) {
+    // C7 / REL-STAT-01: Do not reuse India GST adapter rules on non-India jurisdictions.
+    if (jurisdictionUpper !== 'IN' && !jurisdictionUpper.startsWith('IN-') && !jurisdictionUpper.startsWith('IN_')) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'INDIA_GST adapter cannot be applied to non-India jurisdictions; international statutory rules remain unavailable.',
+        400,
+        { reasonCode: 'INTERNATIONAL_INDIA_GST_MISUSE_BLOCKED', jurisdictionCode: jurisdictionUpper }
+      );
+    }
     // Adapter scaffold only — statutory POS/CGST/SGST/IGST decisions remain review-required.
   } else if (adapterCode !== 'MANUAL_EVIDENCE') {
     throw new AppError(

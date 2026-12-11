@@ -68,9 +68,9 @@ async function assertLocationInCompany(
   client: PoolClient,
   companyId: string,
   locationId: string
-): Promise<void> {
-  const r = await client.query<{ company_id: string; status: string }>(
-    `SELECT company_id, status FROM biz.location WHERE location_id=$1`,
+): Promise<{ taxRegistrationId: string | null }> {
+  const r = await client.query<{ company_id: string; status: string; tax_registration_id: string | null }>(
+    `SELECT company_id, status, tax_registration_id::text FROM biz.location WHERE location_id=$1`,
     [locationId]
   );
   if (!r.rows[0] || r.rows[0].company_id !== companyId || r.rows[0].status !== 'ACTIVE') {
@@ -78,6 +78,7 @@ async function assertLocationInCompany(
       reasonCode: 'LOCATION_NOT_FOUND',
     });
   }
+  return { taxRegistrationId: r.rows[0].tax_registration_id };
 }
 
 export async function requestStockTransferCommand(
@@ -106,8 +107,23 @@ export async function requestStockTransferCommand(
   }
   await assertMomentInCompany(client, body.companyId, body.sourceMomentId);
   await assertMomentInCompany(client, body.companyId, body.destinationMomentId);
-  await assertLocationInCompany(client, body.companyId, body.sourceLocationId);
-  await assertLocationInCompany(client, body.companyId, body.destinationLocationId);
+  const srcLoc = await assertLocationInCompany(client, body.companyId, body.sourceLocationId);
+  const dstLoc = await assertLocationInCompany(client, body.companyId, body.destinationLocationId);
+
+  // C7 / REL-STAT-01: registration-sensitive transfers (distinct tax registrations across branches/states)
+  // fail closed while statutory treatment is not verified.
+  if (srcLoc.taxRegistrationId !== dstLoc.taxRegistrationId) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Registration-sensitive stock transfer between differing tax registrations remains fail-closed while REL-STAT-01 is OPEN.',
+      400,
+      {
+        reasonCode: 'REGISTRATION_SENSITIVE_TRANSFER_BLOCKED',
+        sourceTaxRegistrationId: srcLoc.taxRegistrationId,
+        destinationTaxRegistrationId: dstLoc.taxRegistrationId,
+      }
+    );
+  }
 
   // Destination authorization cannot be inferred from source access alone —
   // re-evaluate with destination moment resource binding.
