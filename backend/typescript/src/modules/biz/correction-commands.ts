@@ -283,12 +283,68 @@ export async function correctOrReversePostedRecordCommand(
       });
     }
 
+    // DEC-FIN-OVERPAY-01: check if this settlement created an advance; block if downstream advance allocations exist.
+    const linkedAdvances = await client.query<{
+      advance_id: string;
+      original_amount: string;
+      remaining_amount: string;
+      status: string;
+      version: string;
+    }>(
+      `SELECT advance_id::text, original_amount::text, remaining_amount::text, status, version::text
+       FROM biz.advance
+       WHERE company_id = $1 AND journal_entry_id = $2
+       FOR UPDATE`,
+      [body.companyId, originalJournalEntryId]
+    );
+    for (const adv of linkedAdvances.rows) {
+      const advAllocs = await client.query(
+        `SELECT 1 FROM biz.advance_allocation WHERE company_id = $1 AND advance_id = $2 LIMIT 1`,
+        [body.companyId, adv.advance_id]
+      );
+      if (
+        advAllocs.rows[0] ||
+        adv.status !== 'OPEN' ||
+        compareMoney(adv.remaining_amount, adv.original_amount) !== 0
+      ) {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'Downstream advance allocation dependency blocks reversal of combined settlement.',
+          400,
+          {
+            reasonCode: 'DOWNSTREAM_ADVANCE_DEPENDENCY',
+            advanceId: adv.advance_id,
+            advanceStatus: adv.status,
+          }
+        );
+      }
+    }
+
     const reversalJournalEntryId = await reverseJournalEntry(client, ctx, {
       companyId: body.companyId,
       originalJournalEntryId,
       correctionId,
       reason,
     });
+
+    for (const adv of linkedAdvances.rows) {
+      const advUpd = await client.query(
+        `UPDATE biz.advance
+         SET remaining_amount = 0,
+             status = 'REVERSED',
+             version = version + 1,
+             updated_at = now(),
+             updated_by_user_id = $2
+         WHERE advance_id = $1 AND version = $3
+         RETURNING advance_id`,
+        [adv.advance_id, ctx.userId, adv.version]
+      );
+      if (!advUpd.rows[0]) {
+        throw new AppError(ErrorCode.VERSION_CONFLICT, 'Advance version conflict during reversal.', 409, {
+          reasonCode: 'ADVANCE_VERSION_CONFLICT',
+        });
+      }
+    }
 
     for (const row of allocs.rows) {
       const nextOutstanding = addMoney(row.outstanding_amount, row.allocated_amount);

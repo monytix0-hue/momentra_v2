@@ -530,22 +530,54 @@ export const recordOpeningCashBankSchema = z
 export type RecordOpeningCashBankInput = z.infer<typeof recordOpeningCashBankSchema>;
 
 /** WP-P3.4 — CollectMoney / PaySomeone against a JOURNAL_BACKED obligation. */
+export const settlementAllocationLineSchema = z
+  .object({
+    obligationId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+  })
+  .strict();
+
 export const settleObligationSchema = z
   .object({
     companyId: z.string().uuid(),
     momentId: z.string().uuid(),
-    obligationId: z.string().uuid(),
+    /** Single-obligation target (mutually exclusive with explicit multi-obligation allocations). */
+    obligationId: z.string().uuid().optional(),
+    /** DEC-FIN-OVERPAY-01: explicit obligation allocation lines (no automatic oldest-first allocation). */
+    allocations: z.array(settlementAllocationLineSchema).min(1).max(100).optional(),
     amount: requiredMoneyDecimal,
     currencyCode: z.string().trim().length(3),
     paymentAccountCode: z.enum(['CASH', 'BANK']).optional().default('CASH'),
     /** Required when paymentAccountCode = BANK (multi-bank). */
     companyAccountId: z.string().uuid().optional().nullable(),
+    /** DEC-FIN-OVERPAY-01: excess becomes an advance ONLY when explicitly confirmed (never silently defaulted true). */
+    confirmExcessToAdvance: z.boolean().optional(),
+    /** Operational tax treatment; statutory/exempt/tax-bearing advance paths fail closed while REL-STAT-01 is OPEN. */
+    taxTreatment: z
+      .enum(['NOT_APPLICABLE', 'NOT_RECORDED', 'TAX_INCLUDED', 'TAX_EXTRA', 'EXEMPT', 'STATUTORY_GST'])
+      .optional(),
     businessEffectiveOn: z.string().date().optional().nullable(),
     memo: z.string().trim().max(500).optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })
-  .strict();
+  .strict()
+  .superRefine((val, ctx) => {
+    const hasSingle = Boolean(val.obligationId);
+    const hasMulti = Boolean(val.allocations && val.allocations.length > 0);
+    if (!hasSingle && !hasMulti) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Explicit obligationId or allocations array is required (no automatic allocation).',
+      });
+    }
+    if (hasSingle && hasMulti) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Provide either obligationId or allocations, not both.',
+      });
+    }
+  });
 
 export type SettleObligationInput = z.infer<typeof settleObligationSchema>;
 

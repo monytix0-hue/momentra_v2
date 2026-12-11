@@ -597,10 +597,13 @@ export async function dispatchBizDomainCommand(
           'companyId',
           'momentId',
           'obligationId',
+          'allocations',
           'amount',
           'currencyCode',
           'paymentAccountCode',
           'companyAccountId',
+          'confirmExcessToAdvance',
+          'taxTreatment',
           'businessEffectiveOn',
           'memo',
           'ownerUserId',
@@ -617,10 +620,13 @@ export async function dispatchBizDomainCommand(
           'companyId',
           'momentId',
           'obligationId',
+          'allocations',
           'amount',
           'currencyCode',
           'paymentAccountCode',
           'companyAccountId',
+          'confirmExcessToAdvance',
+          'taxTreatment',
           'businessEffectiveOn',
           'memo',
           'ownerUserId',
@@ -1192,6 +1198,7 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
               : 'INR';
         let riskClass: import('./risk-classification').RiskClass | null = null;
         let riskClassificationAvailable = false;
+        let resolvedFacts: Record<string, unknown> = {};
         if (isFinanceRiskCommand(commandType)) {
           rejectClientRiskFactSupply(merged);
           const riskFacts = await resolveAuthoritativeRiskFacts(client, ctx, {
@@ -1199,6 +1206,7 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
             companyId: envelope.companyId,
             payload: merged,
           });
+          resolvedFacts = riskFacts.facts;
           const riskOutcome = classifyCommandRisk({
             commandId: commandType,
             companyId: envelope.companyId,
@@ -1209,6 +1217,7 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
             riskClassificationAvailable = true;
           }
         }
+        // Whole-command D-12 approval evaluation (highest component risk + full command total)
         await assertApprovalGateOrThrow(client, {
           companyId: envelope.companyId,
           momentId: envelope.momentId ?? null,
@@ -1220,6 +1229,44 @@ export async function executeBizCommand(input: ExecuteBizCommandInput): Promise<
           riskClassificationAvailable,
           failClosedOnUnresolvedEvidence: isFinanceRiskCommand(commandType),
         });
+        // DEC-FIN-OVERPAY-01: evaluate settlement component AND advance component D-12 policies;
+        // any matching approval requirement wins.
+        if (
+          (commandType === 'CollectMoney' || commandType === 'PaySomeone') &&
+          resolvedFacts.combinedOverpayConfirmed === true
+        ) {
+          const allocatedTotal =
+            typeof resolvedFacts.allocatedTotal === 'string' ? resolvedFacts.allocatedTotal : null;
+          const excessAmount =
+            typeof resolvedFacts.excessAmount === 'string' ? resolvedFacts.excessAmount : null;
+          const settlementComponentRisk: import('./risk-classification').RiskClass =
+            commandType === 'CollectMoney' ? 'LOW' : 'MEDIUM';
+          const advanceActionCode =
+            commandType === 'CollectMoney' ? 'RecordCustomerAdvance' : 'RecordSupplierAdvance';
+
+          await assertApprovalGateOrThrow(client, {
+            companyId: envelope.companyId,
+            momentId: envelope.momentId ?? null,
+            actionCode: commandType,
+            currencyCode: currency,
+            amount: allocatedTotal,
+            businessEffectiveOn: envelope.businessEffectiveOn ?? null,
+            riskClass: settlementComponentRisk,
+            riskClassificationAvailable: true,
+            failClosedOnUnresolvedEvidence: true,
+          });
+          await assertApprovalGateOrThrow(client, {
+            companyId: envelope.companyId,
+            momentId: envelope.momentId ?? null,
+            actionCode: advanceActionCode,
+            currencyCode: currency,
+            amount: excessAmount,
+            businessEffectiveOn: envelope.businessEffectiveOn ?? null,
+            riskClass: 'MEDIUM',
+            riskClassificationAvailable: true,
+            failClosedOnUnresolvedEvidence: true,
+          });
+        }
       }
       const dispatched = await dispatchBizDomainCommand(client, ctx, commandType, merged);
       const persist = dispatched.persistResult ?? dispatched.result;

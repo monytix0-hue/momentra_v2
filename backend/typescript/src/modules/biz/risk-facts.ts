@@ -6,7 +6,13 @@ import type { PoolClient } from 'pg';
 import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { assertObligationSettlementEligible } from './settlement-eligibility';
-import { assertFundingForPaymentRecording, loadOpeningEvidenceStatus } from './funding-integrity';
+import { assertFundingForPaymentRecording, compareMoney, loadOpeningEvidenceStatus } from './funding-integrity';
+import {
+  minorUnitsToMoney,
+  moneyToMinorUnits,
+  normalizeStoredMoneyDecimal,
+  parseMoneyDecimal,
+} from './decimal';
 import { RISK_CLASSIFIER_VERSION } from './risk-classification';
 
 export const FINANCE_RISK_COMMAND_IDS = [
@@ -157,9 +163,25 @@ async function resolveSettlement(
 ): Promise<AuthoritativeRiskFactsResult> {
   const refs = [`biz.company:${companyId}`, RISK_CLASSIFIER_VERSION];
   const obligationId = str(payload.obligationId);
+  const rawAllocs = Array.isArray(payload.allocations)
+    ? (payload.allocations as Array<Record<string, unknown>>)
+    : null;
   const currency = str(payload.currencyCode);
-  if (!obligationId || !currency || !moneyPositive(payload.amount)) {
-    return { facts: {}, evidenceRefs: refs, evidenceVersion: RISK_CLASSIFIER_VERSION, reasonCode: 'SETTLEMENT_PAYLOAD_INCOMPLETE' };
+  if ((!obligationId && (!rawAllocs || rawAllocs.length === 0)) || !currency || !moneyPositive(payload.amount)) {
+    return {
+      facts: {},
+      evidenceRefs: refs,
+      evidenceVersion: RISK_CLASSIFIER_VERSION,
+      reasonCode: 'SETTLEMENT_PAYLOAD_INCOMPLETE',
+    };
+  }
+  if (obligationId && rawAllocs && rawAllocs.length > 0) {
+    return {
+      facts: {},
+      evidenceRefs: refs,
+      evidenceVersion: RISK_CLASSIFIER_VERSION,
+      reasonCode: 'AMBIGUOUS_ALLOCATION_INPUT',
+    };
   }
 
   if (payload.paymentInitiationRequested === true && commandId === 'PaySomeone') {
@@ -172,22 +194,158 @@ async function resolveSettlement(
 
   try {
     const kind = commandId === 'CollectMoney' ? 'RECEIVABLE' : 'PAYABLE';
-    const obl = await assertObligationSettlementEligible(client, {
-      companyId,
-      obligationId,
-      expectedKind: kind,
-      currencyCode: currency,
+    const totalAmt = parseMoneyDecimal(payload.amount as string | number, currency, {
+      allowZero: false,
+      field: 'amount',
     });
-    refs.push(`biz.obligation:${obligationId}`, `biz.journal_entry:${obl.journalEntryId}`);
+    const totalMinor = moneyToMinorUnits(totalAmt, currency);
+
+    let allocatedTotalMinor = 0n;
+    let excessMinor = 0n;
+    let primaryOblId = '';
+    let primaryOblVersion = 0;
+    let primaryJeId = '';
+    let totalOutstandingMinor = 0n;
+
+    if (rawAllocs && rawAllocs.length > 0) {
+      const seen = new Set<string>();
+      let partyId: string | null = null;
+      const ordered = [...rawAllocs].sort((a, b) => String(a.obligationId ?? '').localeCompare(String(b.obligationId ?? '')));
+      for (const item of ordered) {
+        const oid = str(item.obligationId);
+        if (!oid || seen.has(oid) || !moneyPositive(item.amount)) {
+          return {
+            facts: {},
+            evidenceRefs: refs,
+            evidenceVersion: RISK_CLASSIFIER_VERSION,
+            reasonCode: 'INVALID_ALLOCATION_LINE',
+          };
+        }
+        seen.add(oid);
+        const lineAmt = parseMoneyDecimal(item.amount as string | number, currency, {
+          allowZero: false,
+          field: 'allocations.amount',
+        });
+        const lineMinor = moneyToMinorUnits(lineAmt, currency);
+        const obl = await assertObligationSettlementEligible(client, {
+          companyId,
+          obligationId: oid,
+          expectedKind: kind,
+          currencyCode: currency,
+        });
+        refs.push(`biz.obligation:${oid}`, `biz.journal_entry:${obl.journalEntryId}`);
+        if (partyId === null) {
+          partyId = obl.partyId;
+          primaryOblId = obl.obligationId;
+          primaryOblVersion = obl.version;
+          primaryJeId = obl.journalEntryId;
+        } else if (partyId !== obl.partyId) {
+          return {
+            facts: {},
+            evidenceRefs: refs,
+            evidenceVersion: RISK_CLASSIFIER_VERSION,
+            reasonCode: 'CROSS_PARTY_ALLOCATION_BLOCKED',
+          };
+        }
+        const outNorm = normalizeStoredMoneyDecimal(obl.outstandingAmount, currency, {
+          allowZero: true,
+          field: 'outstandingAmount',
+        });
+        const outMinor = moneyToMinorUnits(outNorm, currency);
+        if (lineMinor > outMinor) {
+          return {
+            facts: {},
+            evidenceRefs: refs,
+            evidenceVersion: RISK_CLASSIFIER_VERSION,
+            reasonCode: 'OVER_ALLOCATION',
+          };
+        }
+        allocatedTotalMinor += lineMinor;
+        totalOutstandingMinor += outMinor;
+      }
+      if (allocatedTotalMinor > totalMinor) {
+        return {
+          facts: {},
+          evidenceRefs: refs,
+          evidenceVersion: RISK_CLASSIFIER_VERSION,
+          reasonCode: 'ALLOCATION_EXCEEDS_TOTAL',
+        };
+      }
+      excessMinor = totalMinor - allocatedTotalMinor;
+    } else {
+      const obl = await assertObligationSettlementEligible(client, {
+        companyId,
+        obligationId: obligationId!,
+        expectedKind: kind,
+        currencyCode: currency,
+      });
+      refs.push(`biz.obligation:${obligationId}`, `biz.journal_entry:${obl.journalEntryId}`);
+      primaryOblId = obl.obligationId;
+      primaryOblVersion = obl.version;
+      primaryJeId = obl.journalEntryId;
+      const outNorm = normalizeStoredMoneyDecimal(obl.outstandingAmount, currency, {
+        allowZero: true,
+        field: 'outstandingAmount',
+      });
+      const outMinor = moneyToMinorUnits(outNorm, currency);
+      totalOutstandingMinor = outMinor;
+      if (totalMinor > outMinor) {
+        allocatedTotalMinor = outMinor;
+        excessMinor = totalMinor - outMinor;
+      } else {
+        allocatedTotalMinor = totalMinor;
+        excessMinor = 0n;
+      }
+    }
+
+    const hasExcess = excessMinor > 0n;
+    if (hasExcess && payload.confirmExcessToAdvance !== true) {
+      return {
+        facts: {},
+        evidenceRefs: refs,
+        evidenceVersion: RISK_CLASSIFIER_VERSION,
+        reasonCode: 'OVER_SETTLEMENT_UNCONFIRMED',
+      };
+    }
+    const blockedTax = new Set(['TAX_INCLUDED', 'TAX_EXTRA', 'EXEMPT', 'STATUTORY_GST']);
+    if (hasExcess && typeof payload.taxTreatment === 'string' && blockedTax.has(payload.taxTreatment)) {
+      return {
+        facts: {},
+        evidenceRefs: refs,
+        evidenceVersion: RISK_CLASSIFIER_VERSION,
+        reasonCode: 'ADVANCE_TAX_PATH_BLOCKED_UNTIL_P35',
+      };
+    }
+
+    const allocatedTotal = minorUnitsToMoney(allocatedTotalMinor, currency);
+    const excessAmount = hasExcess ? minorUnitsToMoney(excessMinor, currency) : '0';
+    const combinedFacts = hasExcess
+      ? {
+          combinedOverpayConfirmed: true,
+          excessToAdvance: true,
+          advanceComponent: commandId === 'CollectMoney' ? 'CUSTOMER_ADVANCE' : 'SUPPLIER_ADVANCE',
+          advanceActionCode: commandId === 'CollectMoney' ? 'RecordCustomerAdvance' : 'RecordSupplierAdvance',
+          settlementComponent: commandId === 'CollectMoney' ? 'AR' : 'AP',
+          allocatedTotal,
+          excessAmount,
+          outstandingAmount: minorUnitsToMoney(totalOutstandingMinor, currency),
+          allocationCount: rawAllocs ? rawAllocs.length : 1,
+        }
+      : {
+          allocatedTotal,
+          excessAmount: '0',
+          outstandingAmount: minorUnitsToMoney(totalOutstandingMinor, currency),
+          allocationCount: rawAllocs ? rawAllocs.length : 1,
+        };
 
     if (commandId === 'CollectMoney') {
       return {
         facts: {
           validJournalBackedCollection: true,
-          obligationId,
-          obligationVersion: obl.version,
-          journalEntryId: obl.journalEntryId,
-          outstandingAmount: obl.outstandingAmount,
+          obligationId: primaryOblId,
+          obligationVersion: primaryOblVersion,
+          journalEntryId: primaryJeId,
+          ...combinedFacts,
         },
         evidenceRefs: refs,
         evidenceVersion: RISK_CLASSIFIER_VERSION,
@@ -205,7 +363,6 @@ async function resolveSettlement(
       };
     }
 
-    // Resolve cash/bank company account for funding check when known.
     let fundingAccountId = companyAccountId;
     if (!fundingAccountId && accountCode === 'CASH') {
       const cash = await client.query<{ company_account_id: string }>(
@@ -229,7 +386,7 @@ async function resolveSettlement(
       companyId,
       companyAccountId: fundingAccountId,
       accountCode,
-      paymentAmount: String(payload.amount),
+      paymentAmount: totalAmt,
     });
     const opening = await loadOpeningEvidenceStatus(client, fundingAccountId);
     refs.push(`biz.company_account:${fundingAccountId}`, `opening:${opening}`);
@@ -238,11 +395,12 @@ async function resolveSettlement(
       facts: {
         paymentInitiationRequested: false,
         eligibleCompletedPaymentRecording: true,
-        obligationId,
-        obligationVersion: obl.version,
-        journalEntryId: obl.journalEntryId,
+        obligationId: primaryOblId,
+        obligationVersion: primaryOblVersion,
+        journalEntryId: primaryJeId,
         fundingAccountId,
         openingEvidenceStatus: opening,
+        ...combinedFacts,
       },
       evidenceRefs: refs,
       evidenceVersion: RISK_CLASSIFIER_VERSION,
@@ -344,7 +502,7 @@ async function resolveAllocateAdvance(
   payload: Record<string, unknown>
 ): Promise<AuthoritativeRiskFactsResult> {
   const refs = [`biz.company:${companyId}`, RISK_CLASSIFIER_VERSION];
-  // Combined excess→advance remains UNAVAILABLE until DEC-FIN-OVERPAY-01 runtime contract is fully wired.
+  // DEC-FIN-OVERPAY-01 is CollectMoney/PaySomeone. AllocateAdvance does not create excess.
   if (payload.confirmExcessToAdvance === true) {
     return {
       facts: {},
@@ -547,6 +705,10 @@ export function rejectClientRiskFactSupply(payload: Record<string, unknown>): vo
     'eligibleAuthorizedResolution',
     'eligibleManualImmutableFxEvidence',
     'eligibleFinanceOnlyCorrection',
+    'riskClass',
+    'riskScore',
+    'combinedOverpayConfirmed',
+    'excessToAdvance',
   ];
   for (const key of forbidden) {
     if (Object.prototype.hasOwnProperty.call(payload, key)) {

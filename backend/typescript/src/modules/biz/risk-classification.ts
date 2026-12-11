@@ -107,6 +107,9 @@ export function classifyCommandRisk(input: {
       return unavailable('OPENING_AP_EVIDENCE_INCOMPLETE');
     }
     case 'CollectMoney': {
+      if (facts.combinedOverpayConfirmed === true && facts.validJournalBackedCollection === true) {
+        return classified('MEDIUM', 'COMBINED_COLLECTION_ADVANCE', { ...facts, commandId: cmd });
+      }
       if (facts.validJournalBackedCollection === true) {
         return classified('LOW', 'SETTLEMENT_COLLECTION', { ...facts, commandId: cmd });
       }
@@ -115,6 +118,9 @@ export function classifyCommandRisk(input: {
     case 'PaySomeone': {
       if (facts.paymentInitiationRequested === true) {
         return unavailable('PAYMENT_INITIATION_UNAVAILABLE');
+      }
+      if (facts.combinedOverpayConfirmed === true && facts.eligibleCompletedPaymentRecording === true) {
+        return classified('MEDIUM', 'COMBINED_PAYMENT_ADVANCE', { ...facts, commandId: cmd });
       }
       if (facts.eligibleCompletedPaymentRecording === true) {
         return classified('MEDIUM', 'SETTLEMENT_PAYMENT_RECORD', { ...facts, commandId: cmd });
