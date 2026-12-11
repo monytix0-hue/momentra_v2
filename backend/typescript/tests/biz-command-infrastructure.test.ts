@@ -35,7 +35,9 @@ import { AppError, ErrorCode } from '../src/platform/errors/errors';
 import { hashRequest } from '../src/platform/idempotency/store';
 import { runCommand } from '../src/platform/transaction/run-command';
 import { firebaseUserId } from '../src/platform/auth/uuid';
-import { getPool } from '../src/platform/database/pool';
+import { closePool, getPool } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import {
   assertConnectedTestDatabaseIdentity,
   assertTestDatabaseSafe,
@@ -113,7 +115,9 @@ describe('WP-P2.7 shared command infrastructure', () => {
   });
 
   after(async () => {
-    await pool.end();
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('foundation advertises WP-P2.9 registration inventory', async () => {

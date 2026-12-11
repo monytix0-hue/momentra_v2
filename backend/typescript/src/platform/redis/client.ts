@@ -123,19 +123,28 @@ export function redisConfigured(): boolean {
 /** Test helper — force Redis off without mutating env permanently. */
 export function disableRedisForTests(): void {
   redisDisabled = true;
-  redis = null;
+  if (redis) {
+    redis.disconnect();
+    redis = null;
+  }
 }
 
 /** Test helper — re-enable Redis client construction. */
 export function enableRedisForTests(): void {
   redisDisabled = false;
-  redis = null;
+  if (redis) {
+    redis.disconnect();
+    redis = null;
+  }
 }
 
 export async function closeRedis(): Promise<void> {
   if (redis) {
-    await redis.quit().catch(() => undefined);
+    const client = redis;
     redis = null;
+    await client.quit().catch(() => {
+      client.disconnect();
+    });
   }
 }
 

@@ -232,3 +232,52 @@ export function resolveTestDatabaseUrl(env: NodeJS.ProcessEnv = process.env): st
   resolveApprovedTestInstanceId(env);
   return url;
 }
+
+/**
+ * True whenever the caller signaled disposable test-DB targeting (via flag or env).
+ * When true, migration/reset scripts MUST NOT load production `.env` files and MUST
+ * never fall back to DATABASE_URL / DATABASE_URL_DIRECT.
+ */
+export function isExplicitTestTargetMode(
+  env: NodeJS.ProcessEnv = process.env,
+  argv: readonly string[] = []
+): boolean {
+  return (
+    isTestDatabaseModeRequested(env) ||
+    Boolean(env.MOMENTRA_TEST_DATABASE_URL?.trim()) ||
+    Boolean(env.MOMENTRA_TEST_DB_INSTANCE_ID?.trim()) ||
+    argv.includes('--test-db')
+  );
+}
+
+/**
+ * Resolve migration/reset connection target with fail-closed test isolation.
+ * - Explicit disposable test URL takes precedence over DATABASE_URL / DATABASE_URL_DIRECT.
+ * - Missing test config fails closed (never falls back to remote/production URL).
+ * - ALLOW_DESTRUCTIVE_V103=1 is always refused.
+ * - Production mode (no test flags/vars) preserves DATABASE_URL_DIRECT ?? DATABASE_URL.
+ */
+export function resolveMigratorTarget(
+  env: NodeJS.ProcessEnv = process.env,
+  argv: readonly string[] = []
+): { testMode: boolean; dbUrl: string } {
+  if (env.ALLOW_DESTRUCTIVE_V103 === '1') {
+    throw new Error('Refusing migrations while ALLOW_DESTRUCTIVE_V103=1 (V103 forbidden)');
+  }
+  if (isExplicitTestTargetMode(env, argv)) {
+    const url = env.MOMENTRA_TEST_DATABASE_URL?.trim();
+    if (!url) {
+      throw new Error(
+        'Test database mode requires explicit MOMENTRA_TEST_DATABASE_URL (remote/DATABASE_URL fallback prohibited)'
+      );
+    }
+    assertTestDatabaseSafe(url);
+    resolveApprovedTestInstanceId(env);
+    return { testMode: true, dbUrl: url };
+  }
+  const dbUrl = env.DATABASE_URL_DIRECT?.trim() || env.DATABASE_URL?.trim();
+  if (!dbUrl) {
+    throw new Error('DATABASE_URL_DIRECT or DATABASE_URL required');
+  }
+  return { testMode: false, dbUrl };
+}

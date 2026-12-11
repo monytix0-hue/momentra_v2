@@ -18,11 +18,15 @@ import { Pool, PoolClient } from 'pg';
 import dotenv from 'dotenv';
 import {
   assertConnectedTestDatabaseIdentity,
-  isTestDatabaseModeRequested,
-  resolveTestDatabaseUrl,
+  isExplicitTestTargetMode,
+  resolveMigratorTarget,
 } from '../src/platform/database/test-database-safety';
 
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+// Never load backend/.env when targeting a disposable test DB so production env files
+// cannot inject or override test credentials/URLs.
+if (!isExplicitTestTargetMode(process.env, process.argv)) {
+  dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+}
 
 const FRDS = path.resolve(__dirname, '../../../frds');
 const MIGRATIONS = path.join(FRDS, 'migrations');
@@ -187,10 +191,10 @@ async function runMigrationFile(client: PoolClient, file: string, opts?: { skipL
   try {
     await client.query('BEGIN');
     await client.query(sql);
-    await client.query('COMMIT');
     if (!opts?.skipLedger && !isValidation) {
       await markApplied(client, file);
     }
+    await client.query('COMMIT');
     console.log('OK', file);
     return 'ok';
   } catch (e) {
@@ -210,11 +214,6 @@ async function main(): Promise<void> {
   const validationOnly = process.argv.includes('--validation-only');
   const repairLegacy = process.argv.includes('--repair-legacy') || process.env.REPAIR_LEGACY_SCHEMAS === '1';
   const checkOnly = process.argv.includes('--check-order');
-  // WP-P2.1A: never migrate the ordinary/remote DATABASE_URL when test mode is required.
-  const dbUrl = isTestDatabaseModeRequested()
-    ? resolveTestDatabaseUrl()
-    : process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL;
-
   const order = fs.readFileSync(MANIFEST, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
   assertOrderCoversDisk(order);
 
@@ -223,12 +222,9 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (!dbUrl) throw new Error('DATABASE_URL_DIRECT or DATABASE_URL required');
-
-  // Refuse accidental V103 opt-in (WP-P2.1A / WP-P2.2 — V103 remains forbidden on this path).
-  if (process.env.ALLOW_DESTRUCTIVE_V103 === '1') {
-    throw new Error('Refusing migrations while ALLOW_DESTRUCTIVE_V103=1 (V103 forbidden)');
-  }
+  // AMD-INT-001 / WP-P2.1A: explicit disposable test DB URL takes precedence;
+  // production .env cannot override; missing test config fails closed; V103 forbidden.
+  const { testMode, dbUrl } = resolveMigratorTarget(process.env, process.argv);
 
   console.log('Connecting for migrations...');
 
@@ -253,7 +249,7 @@ async function main(): Promise<void> {
   const client = await pool.connect();
 
   try {
-    if (isTestDatabaseModeRequested()) {
+    if (testMode) {
       await assertConnectedTestDatabaseIdentity(client);
     }
     await ensureLedger(client);

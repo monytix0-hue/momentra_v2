@@ -25,7 +25,9 @@ import request from 'supertest';
 import { createApp } from '../src/app';
 import { BIZ_WORK_PACKAGE } from '../src/modules/biz/module';
 import { firebaseUserId } from '../src/platform/auth/uuid';
-import { getPool } from '../src/platform/database/pool';
+import { closePool, getPool } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import {
   assertConnectedTestDatabaseIdentity,
   assertTestDatabaseSafe,
@@ -122,7 +124,9 @@ describe('WP-P2.6 Shared master data', () => {
   });
 
   after(async () => {
-    await pool.end();
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('foundation advertises WP-P2.9 command infrastructure with master commands', async () => {

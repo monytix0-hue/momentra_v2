@@ -8,8 +8,12 @@ import { AppError, ErrorCode } from '../../platform/errors/errors';
 function compareMoney(a: string, b: string): number {
   const scale = Math.max((a.split('.')[1] ?? '').length, (b.split('.')[1] ?? '').length, 4);
   const toInt = (v: string) => {
-    const [w, f = ''] = v.split('.');
-    return BigInt(w + f.padEnd(scale, '0'));
+    const trimmed = v.trim();
+    const neg = trimmed.startsWith('-');
+    const raw = neg ? trimmed.slice(1) : trimmed;
+    const [w, f = ''] = raw.split('.');
+    const n = BigInt(w + f.padEnd(scale, '0'));
+    return neg ? -n : n;
   };
   const d = toInt(a) - toInt(b);
   return d === 0n ? 0 : d > 0n ? 1 : -1;
@@ -18,8 +22,12 @@ function compareMoney(a: string, b: string): number {
 function subtractMoney(a: string, b: string): string {
   const scale = Math.max((a.split('.')[1] ?? '').length, (b.split('.')[1] ?? '').length, 4);
   const toInt = (v: string) => {
-    const [w, f = ''] = v.split('.');
-    return BigInt(w + f.padEnd(scale, '0'));
+    const trimmed = v.trim();
+    const neg = trimmed.startsWith('-');
+    const raw = neg ? trimmed.slice(1) : trimmed;
+    const [w, f = ''] = raw.split('.');
+    const n = BigInt(w + f.padEnd(scale, '0'));
+    return neg ? -n : n;
   };
   const diff = toInt(a) - toInt(b);
   const neg = diff < 0n;

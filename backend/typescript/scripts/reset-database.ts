@@ -9,11 +9,13 @@ import dotenv from 'dotenv';
 import path from 'path';
 import {
   assertConnectedTestDatabaseIdentity,
-  isTestDatabaseModeRequested,
-  resolveTestDatabaseUrl,
+  isExplicitTestTargetMode,
+  resolveMigratorTarget,
 } from '../src/platform/database/test-database-safety';
 
-dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+if (!isExplicitTestTargetMode(process.env, process.argv)) {
+  dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+}
 
 const SCHEMAS = [
   'shared',
@@ -41,20 +43,14 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  // WP-P2.1A: when test mode is requested, never reset ordinary/remote DATABASE_URL.
-  const dbUrl = isTestDatabaseModeRequested()
-    ? resolveTestDatabaseUrl()
-    : process.env.DATABASE_URL_DIRECT ?? process.env.DATABASE_URL;
-  if (!dbUrl) throw new Error('DATABASE_URL_DIRECT or DATABASE_URL required');
-  if (isTestDatabaseModeRequested() && process.env.ALLOW_DESTRUCTIVE_V103 === '1') {
-    throw new Error('Refusing reset while ALLOW_DESTRUCTIVE_V103=1');
-  }
+  // WP-P2.1A / AMD-INT-001: fail-closed target resolution (no .env override in test mode).
+  const { testMode, dbUrl } = resolveMigratorTarget(process.env, process.argv);
 
   const pool = new Pool({ connectionString: dbUrl });
   const client = await pool.connect();
 
   try {
-    if (isTestDatabaseModeRequested()) {
+    if (testMode) {
       await assertConnectedTestDatabaseIdentity(client);
     }
     console.log('Resetting Momentra schemas...');

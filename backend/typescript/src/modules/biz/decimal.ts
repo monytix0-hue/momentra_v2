@@ -118,6 +118,124 @@ export function parseMoneyDecimal(
   return frac.length ? `${BigInt(whole).toString()}.${frac}` : BigInt(whole).toString();
 }
 
+/**
+ * Normalize a stored PostgreSQL NUMERIC(19,4)::text value into canonical currency precision
+ * by stripping ONLY trailing fractional zeros.
+ * NEVER rounds: any nonzero digit beyond currency minor units is rejected with INVALID_DECIMAL_PRECISION.
+ */
+export function normalizeStoredMoneyDecimal(
+  raw: string,
+  currencyCode: string,
+  opts?: { allowZero?: boolean; allowNegative?: boolean; field?: string }
+): string {
+  const field = opts?.field ?? 'amount';
+  const trimmed = raw.trim();
+  if (!DECIMAL_RE.test(trimmed)) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, `${field} must be a decimal string.`, 400, {
+      reasonCode: 'INVALID_DECIMAL',
+      field,
+    });
+  }
+  const neg = trimmed.startsWith('-');
+  if (neg && !opts?.allowNegative) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, `${field} must be non-negative.`, 400, {
+      reasonCode: 'INVALID_DECIMAL',
+      field,
+    });
+  }
+  const unsigned = neg ? trimmed.slice(1) : trimmed;
+  let compact = unsigned;
+  if (unsigned.includes('.')) {
+    const [whole, frac = ''] = unsigned.split('.');
+    const stripped = frac.replace(/0+$/, '');
+    compact = stripped.length ? `${whole}.${stripped}` : whole;
+  }
+  const parsed = parseMoneyDecimal(compact, currencyCode, {
+    allowZero: opts?.allowZero ?? true,
+    field,
+  });
+  if (neg && !/^0(\.0+)?$/.test(parsed)) {
+    return `-${parsed}`;
+  }
+  return parsed;
+}
+
+/**
+ * Parse a signed monetary amount (positive, negative, or optionally zero) for authorized
+ * adjustment paths (e.g. negative invoice price variance). Rejects floats & excess precision.
+ */
+export function parseSignedMoneyDecimal(
+  value: string | number,
+  currencyCode: string,
+  opts?: { allowZero?: boolean; field?: string }
+): string {
+  const field = opts?.field ?? 'amount';
+  let raw: string;
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value) || Number.isNaN(value) || !Number.isInteger(value)) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, `${field} must be a decimal string or integer.`, 400, {
+        reasonCode: 'INVALID_DECIMAL',
+        field,
+      });
+    }
+    raw = String(value);
+  } else {
+    raw = value.trim();
+  }
+  if (!DECIMAL_RE.test(raw)) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, `${field} must be a decimal string.`, 400, {
+      reasonCode: 'INVALID_DECIMAL',
+      field,
+    });
+  }
+  const neg = raw.startsWith('-');
+  const unsigned = neg ? raw.slice(1) : raw;
+  const parsed = parseMoneyDecimal(unsigned, currencyCode, {
+    allowZero: opts?.allowZero ?? false,
+    field,
+  });
+  if (neg && !/^0(\.0+)?$/.test(parsed)) {
+    return `-${parsed}`;
+  }
+  return parsed;
+}
+
+/** Convert canonical (or signed) decimal string to exact integer minor units (no IEEE float). */
+export function moneyToMinorUnits(
+  value: string,
+  currencyCode: string,
+  opts?: { allowNegative?: boolean; allowZero?: boolean; field?: string }
+): bigint {
+  const scale = minorUnitsForCurrency(currencyCode);
+  const canonical = opts?.allowNegative
+    ? parseSignedMoneyDecimal(value, currencyCode, {
+        allowZero: opts?.allowZero ?? true,
+        field: opts?.field,
+      })
+    : parseMoneyDecimal(value, currencyCode, {
+        allowZero: opts?.allowZero ?? true,
+        field: opts?.field,
+      });
+  const neg = canonical.startsWith('-');
+  const unsigned = neg ? canonical.slice(1) : canonical;
+  const [whole, frac = ''] = unsigned.split('.');
+  const minor = BigInt(whole + frac.padEnd(scale, '0'));
+  return neg ? -minor : minor;
+}
+
+/** Convert exact integer minor units back to canonical decimal string at currency scale. */
+export function minorUnitsToMoney(minor: bigint, currencyCode: string): string {
+  const scale = minorUnitsForCurrency(currencyCode);
+  const neg = minor < 0n;
+  const abs = neg ? -minor : minor;
+  if (scale === 0) {
+    return neg && abs > 0n ? `-${abs.toString()}` : abs.toString();
+  }
+  const s = abs.toString().padStart(scale + 1, '0');
+  const formatted = `${s.slice(0, -scale)}.${s.slice(-scale)}`;
+  return neg && abs > 0n ? `-${formatted}` : formatted;
+}
+
 export function parseQuantityDecimal(
   value: string | number,
   opts?: { maxScale?: number; field?: string; allowZero?: boolean }

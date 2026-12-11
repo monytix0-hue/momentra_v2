@@ -24,7 +24,9 @@ import {
 import { APPROVAL_STATE_TO_STATUS } from '../src/modules/biz/approval-policy';
 import { AppError, ErrorCode } from '../src/platform/errors/errors';
 import { firebaseUserId } from '../src/platform/auth/uuid';
-import { getPool } from '../src/platform/database/pool';
+import { closePool, getPool } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import { hashRequest } from '../src/platform/idempotency/store';
 import { runCommand } from '../src/platform/transaction/run-command';
 import {
@@ -113,7 +115,9 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
   });
 
   after(async () => {
-    await pool.end();
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('registry: exact 60-command set equality + aliases', () => {

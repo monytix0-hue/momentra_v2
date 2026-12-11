@@ -33,7 +33,9 @@ import {
 import { listSupportedMomentTypes } from '../src/modules/biz/moment-types';
 import { BIZ_CANONICAL_MOMENT_TYPES, BIZ_WORK_PACKAGE } from '../src/modules/biz/module';
 import { firebaseUserId } from '../src/platform/auth/uuid';
-import { getPool } from '../src/platform/database/pool';
+import { closePool, getPool } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import {
   assertConnectedTestDatabaseIdentity,
   assertTestDatabaseSafe,
@@ -97,7 +99,9 @@ describe('WP-P2.5 Moment lifecycle and setup', () => {
   });
 
   after(async () => {
-    // pools closed by process exit (--test-force-exit in CI scripts)
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('foundation advertises lifecycle commands and five Moment types', async () => {

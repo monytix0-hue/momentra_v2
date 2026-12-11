@@ -43,7 +43,9 @@ import {
   isTestDatabaseModeRequested,
   resolveTestDatabaseUrl,
 } from '../src/platform/database/test-database-safety';
-import { getPool, withTransaction } from '../src/platform/database/pool';
+import { closePool, getPool, withTransaction } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import { firebaseUserId } from '../src/platform/auth/uuid';
 import { AppError, ErrorCode } from '../src/platform/errors/errors';
 import type { RequestContext } from '../src/platform/request-context/context';
@@ -93,7 +95,9 @@ describe('WP-P2.3 Company Workspace', () => {
   });
 
   after(async () => {
-    // Pool is process-shared; do not end it (other suites may run).
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('AT-CMD-CreateCompany: valid create + atomic Owner membership', async () => {

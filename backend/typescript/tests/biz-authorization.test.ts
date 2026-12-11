@@ -40,7 +40,9 @@ import {
 import { assignRoleCommand } from '../src/modules/biz/company-commands';
 import { runCommand } from '../src/platform/transaction/run-command';
 import { firebaseUserId } from '../src/platform/auth/uuid';
-import { getPool } from '../src/platform/database/pool';
+import { closePool, getPool } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import {
   assertConnectedTestDatabaseIdentity,
   assertTestDatabaseSafe,
@@ -96,8 +98,11 @@ describe('WP-P2.4 central authorization', () => {
     }
     clearAuthzCacheForTests();
   });
-  after(() => {
+  after(async () => {
     clearAuthzCacheForTests();
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('catalogs match frozen baselines (11 roles, 48 permissions, 5 fin levels)', () => {

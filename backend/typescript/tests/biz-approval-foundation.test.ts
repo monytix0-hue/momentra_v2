@@ -25,7 +25,9 @@ import {
   classifyCommand,
 } from '../src/modules/biz/command-registry';
 import { firebaseUserId } from '../src/platform/auth/uuid';
-import { getPool } from '../src/platform/database/pool';
+import { closePool, getPool } from '../src/platform/database/pool';
+import { closeQueues } from '../src/platform/queue/outbox-queue';
+import { closeRedis } from '../src/platform/redis/client';
 import {
   assertConnectedTestDatabaseIdentity,
   assertTestDatabaseSafe,
@@ -129,7 +131,9 @@ describe('WP-P2.8 shared approval foundation', () => {
   });
 
   after(async () => {
-    await pool.end();
+    await closeQueues().catch(() => undefined);
+    await closeRedis().catch(() => undefined);
+    await closePool().catch(() => undefined);
   });
 
   it('foundation advertises D12_JOURNAL_SCAFFOLDING with 60 executable commands', async () => {
