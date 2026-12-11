@@ -10,14 +10,18 @@ import type { RequestContext } from '../../platform/request-context/context';
 import { assertAuthorized } from './authz/authorize';
 import { normalizeRoleTemplateId } from './authz/role-templates';
 import {
+  allocateLargestRemainder,
   assertIsoCurrencyCode,
   minorUnitsForCurrency,
+  minorUnitsToMoney,
+  moneyToMinorUnits,
+  normalizeStoredMoneyDecimal,
   parseMoneyDecimal,
   parseQuantityDecimal,
 } from './decimal';
 import { enableCompanyAccounts, assertJournalAccountEligible } from './financial-accounts';
 import { compareMoney } from './funding-integrity';
-import { persistBalancedJournalEntry } from './journal-foundation';
+import { persistBalancedJournalEntry, type JournalLineInput } from './journal-foundation';
 import { appendInventoryMovement } from './inventory-ledger';
 import { recordBizCommandSideEffects } from './events';
 import { assertActiveCompanyMember, loadCompany } from './membership-authz';
@@ -30,6 +34,8 @@ export const JT_GRNI_MATCH_INVOICE = 'JT_GRNI_MATCH_INVOICE' as const;
 export const JT_IBR_RECOGNIZE = 'JT_IBR_RECOGNIZE' as const;
 export const JT_IBR_RECEIVE = 'JT_IBR_RECEIVE' as const;
 export const JT_ACQ_DIRECT = 'JT_ACQ_DIRECT' as const;
+export const JT_ACQ_PRICE_ADJ_HELD = 'JT_ACQ_PRICE_ADJ_HELD' as const;
+export const JT_ACQ_PRICE_ADJ_ISSUED = 'JT_ACQ_PRICE_ADJ_ISSUED' as const;
 
 export const P_ACQUISITION_COMMANDS = ['RecordPurchase', 'LinkInvoiceToSourceLines'] as const;
 export type PAcquisitionCommand = (typeof P_ACQUISITION_COMMANDS)[number];
@@ -52,6 +58,7 @@ export interface RecordPurchaseInput {
   invoiceLineId?: string | null;
   taxTreatment?: 'NOT_APPLICABLE' | 'NOT_RECORDED' | 'TAX_INCLUDED' | 'TAX_EXTRA' | null;
   businessEffectiveOn?: string | null;
+  allowPriceAdjustment?: boolean | null;
 }
 
 export interface LinkInvoiceInput {
@@ -66,6 +73,7 @@ export interface LinkInvoiceInput {
   partyId: string;
   taxTreatment?: 'NOT_APPLICABLE' | 'NOT_RECORDED' | 'TAX_INCLUDED' | 'TAX_EXTRA' | null;
   businessEffectiveOn?: string | null;
+  allowPriceAdjustment?: boolean | null;
 }
 
 function assertOperationalTax(
@@ -159,6 +167,16 @@ async function assertProduct(
   }
 }
 
+function qtyToMicroUnits(raw: string): bigint {
+  const s = raw.trim();
+  const neg = s.startsWith('-');
+  const u = neg ? s.slice(1) : s;
+  const [w, f = ''] = u.split('.');
+  const frac6 = (f + '000000').slice(0, 6);
+  const v = BigInt(w + frac6);
+  return neg ? -v : v;
+}
+
 async function proportionalAmount(
   client: PoolClient,
   remainingAmount: string,
@@ -166,6 +184,20 @@ async function proportionalAmount(
   qty: string,
   currency: string
 ): Promise<string> {
+  const remQ = qtyToMicroUnits(remainingQty);
+  const takeQ = qtyToMicroUnits(qty);
+  if (remQ <= 0n || takeQ <= 0n) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Recognition has no remaining quantity.', 400, {
+      reasonCode: 'RECOGNITION_EXHAUSTED',
+    });
+  }
+  // Exact full-remaining match: preserve exact stored value with zero rounding drift.
+  if (takeQ === remQ) {
+    return normalizeStoredMoneyDecimal(remainingAmount, currency, {
+      allowZero: false,
+      field: 'amount',
+    });
+  }
   // Round to the currency's minor units (not 4dp storage scale) so the result is a valid money value.
   const r = await client.query<{ amt: string }>(
     `SELECT round(($1::numeric * $2::numeric) / NULLIF($3::numeric, 0), $4::int)::text AS amt`,
@@ -177,6 +209,292 @@ async function proportionalAmount(
     });
   }
   return parseMoneyDecimal(r.rows[0].amt, currency, { allowZero: false, field: 'amount' });
+}
+
+type PriceAdjDestination = 'INVENTORY' | 'COGS' | 'WIP' | 'INVENTORY_LOSS';
+
+interface LineageBucket {
+  id: string;
+  destination: PriceAdjDestination;
+  qtyMicro: bigint;
+}
+
+async function assertAccountingPeriodOpenForPriceAdj(
+  client: PoolClient,
+  companyId: string,
+  businessEffectiveOn: string,
+  issuedEffectiveDates: readonly string[]
+): Promise<void> {
+  const r = await client.query<{
+    accounting_cutover_on: string | null;
+    cost_period_closed_on: string | null;
+  }>(
+    `SELECT accounting_cutover_on::text AS accounting_cutover_on,
+            cost_period_closed_on::text AS cost_period_closed_on
+     FROM biz.company WHERE company_id = $1`,
+    [companyId]
+  );
+  const cutover = r.rows[0]?.accounting_cutover_on ?? null;
+  const closedOn = r.rows[0]?.cost_period_closed_on ?? null;
+  if (cutover && businessEffectiveOn < cutover) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Price adjustment effective date precedes company accounting cutover.',
+      400,
+      { reasonCode: 'ACCOUNTING_PERIOD_RESTRICTED', businessEffectiveOn, accountingCutoverOn: cutover }
+    );
+  }
+  if (closedOn && businessEffectiveOn <= closedOn) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Price adjustment effective date falls in a closed accounting cost period.',
+      400,
+      { reasonCode: 'ACCOUNTING_PERIOD_CLOSED', businessEffectiveOn, costPeriodClosedOn: closedOn }
+    );
+  }
+  if (closedOn) {
+    for (const d of issuedEffectiveDates) {
+      if (d <= closedOn) {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'Issued stock belongs to a closed cost period; prior-period cost adjustment is blocked.',
+          400,
+          { reasonCode: 'CLOSED_PERIOD_ISSUED_PRICE_ADJ_BLOCKED', issuedEffectiveOn: d, costPeriodClosedOn: closedOn }
+        );
+      }
+    }
+  }
+}
+
+async function resolveCostLayerLineage(
+  client: PoolClient,
+  companyId: string,
+  rootLayerId: string,
+  currencyCode: string
+): Promise<{
+  buckets: LineageBucket[];
+  heldValueMinor: bigint;
+  issuedEffectiveDates: string[];
+}> {
+  const scale = minorUnitsForCurrency(currencyCode);
+  const visited = new Set<string>();
+  const queue: string[] = [rootLayerId];
+  const buckets: LineageBucket[] = [];
+  const issuedEffectiveDates: string[] = [];
+  let heldValueMinor = 0n;
+
+  while (queue.length > 0) {
+    const layerId = queue.shift()!;
+    if (visited.has(layerId)) continue;
+    visited.add(layerId);
+
+    const lr = await client.query<{
+      cost_layer_id: string;
+      product_id: string;
+      remaining_qty: string;
+      unit_cost_base: string | null;
+      currency_code: string | null;
+      cost_status: string;
+      remaining_val: string | null;
+    }>(
+      `SELECT cost_layer_id::text, product_id::text, remaining_qty::text, unit_cost_base::text,
+              currency_code, cost_status,
+              CASE WHEN unit_cost_base IS NOT NULL
+                   THEN round(remaining_qty * unit_cost_base, $3::int)::text
+                   ELSE NULL END AS remaining_val
+       FROM biz.cost_layer
+       WHERE cost_layer_id = $1 AND company_id = $2
+       FOR UPDATE`,
+      [layerId, companyId, scale]
+    );
+    const layer = lr.rows[0];
+    if (!layer || layer.cost_status !== 'KNOWN' || !layer.unit_cost_base || !layer.currency_code) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'Unknown-cost layer cannot receive a financial price adjustment.',
+        400,
+        { reasonCode: 'UNKNOWN_COST_PRICE_ADJ_BLOCKED', costLayerId: layerId }
+      );
+    }
+
+    const remMicro = qtyToMicroUnits(layer.remaining_qty);
+    if (remMicro > 0n) {
+      buckets.push({
+        id: `HELD:${layer.cost_layer_id}`,
+        destination: 'INVENTORY',
+        qtyMicro: remMicro,
+      });
+      if (layer.remaining_val) {
+        heldValueMinor += moneyToMinorUnits(layer.remaining_val, currencyCode, { allowZero: true });
+      }
+    }
+
+    // Check customer returns referencing this layer (restored into child return layers)
+    const retLayers = await client.query<{
+      cost_layer_id: string;
+      original_qty: string;
+    }>(
+      `SELECT cost_layer_id::text, original_qty::text
+       FROM biz.cost_layer
+       WHERE company_id = $1 AND return_of_cost_layer_id = $2
+       ORDER BY created_at ASC, cost_layer_id ASC`,
+      [companyId, layer.cost_layer_id]
+    );
+    let returnedFromSaleMicro = 0n;
+    for (const rl of retLayers.rows) {
+      returnedFromSaleMicro += qtyToMicroUnits(rl.original_qty);
+      if (!visited.has(rl.cost_layer_id)) {
+        queue.push(rl.cost_layer_id);
+      }
+    }
+
+    // Inspect all FIFO consumptions of this layer
+    const cons = await client.query<{
+      cost_consumption_id: string;
+      movement_id: string;
+      quantity: string;
+      cost_base: string | null;
+      movement_type: string;
+      source_document_type: string | null;
+      source_document_id: string | null;
+      business_effective_on: string;
+    }>(
+      `SELECT cc.cost_consumption_id::text, cc.movement_id::text, cc.quantity::text, cc.cost_base::text,
+              m.movement_type, m.source_document_type, m.source_document_id::text,
+              m.business_effective_on::text AS business_effective_on
+       FROM biz.cost_consumption cc
+       JOIN biz.inventory_movement m ON m.movement_id = cc.movement_id
+       WHERE cc.company_id = $1 AND cc.cost_layer_id = $2
+       ORDER BY cc.created_at ASC, cc.cost_consumption_id ASC`,
+      [companyId, layer.cost_layer_id]
+    );
+
+    for (const c of cons.rows) {
+      const qMicro = qtyToMicroUnits(c.quantity);
+      if (qMicro <= 0n) continue;
+
+      if (c.movement_type === 'SALE_ISSUE') {
+        let netSaleMicro = qMicro;
+        if (returnedFromSaleMicro > 0n) {
+          const offset = returnedFromSaleMicro < netSaleMicro ? returnedFromSaleMicro : netSaleMicro;
+          netSaleMicro -= offset;
+          returnedFromSaleMicro -= offset;
+        }
+        if (netSaleMicro > 0n) {
+          buckets.push({
+            id: `COGS:${c.cost_consumption_id}`,
+            destination: 'COGS',
+            qtyMicro: netSaleMicro,
+          });
+          issuedEffectiveDates.push(c.business_effective_on);
+        }
+        continue;
+      }
+
+      if (c.movement_type === 'TRANSFER_OUT') {
+        const xferLayers = c.source_document_id
+          ? await client.query<{ cost_layer_id: string }>(
+              `SELECT cost_layer_id::text
+               FROM biz.cost_layer
+               WHERE company_id = $1 AND product_id = $2 AND source_transfer_id = $3
+               ORDER BY created_at ASC, cost_layer_id ASC`,
+              [companyId, layer.product_id, c.source_document_id]
+            )
+          : { rows: [] };
+        if (xferLayers.rows.length > 0) {
+          for (const xl of xferLayers.rows) {
+            if (!visited.has(xl.cost_layer_id)) {
+              queue.push(xl.cost_layer_id);
+            }
+          }
+        } else {
+          // Transfer dispatched and still in transit — company-owned inventory
+          buckets.push({
+            id: `INTRANSIT:${c.cost_consumption_id}`,
+            destination: 'INVENTORY',
+            qtyMicro: qMicro,
+          });
+          if (c.cost_base) {
+            const norm = normalizeStoredMoneyDecimal(c.cost_base, currencyCode, { allowZero: true });
+            heldValueMinor += moneyToMinorUnits(norm, currencyCode, { allowZero: true });
+          }
+        }
+        continue;
+      }
+
+      if (
+        c.movement_type === 'PRODUCTION_ISSUE' ||
+        c.movement_type === 'WIP_ISSUE' ||
+        c.source_document_type === 'PRODUCTION_ISSUE' ||
+        c.source_document_type === 'WIP_ISSUE' ||
+        c.source_document_type === 'PRODUCTION_ORDER'
+      ) {
+        buckets.push({
+          id: `WIP:${c.cost_consumption_id}`,
+          destination: 'WIP',
+          qtyMicro: qMicro,
+        });
+        issuedEffectiveDates.push(c.business_effective_on);
+        continue;
+      }
+
+      if (c.movement_type === 'RETURN_OUT') {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'Supplier-returned stock blocks automatic price adjustment; supplier credit/debit note alignment required.',
+          400,
+          { reasonCode: 'PRICE_ADJ_SUPPLIER_RETURN_BLOCKED', movementId: c.movement_id }
+        );
+      }
+
+      if (c.movement_type === 'ADJUSTMENT') {
+        const lossJe = await client.query<{ journal_entry_id: string }>(
+          `SELECT je.journal_entry_id::text
+           FROM biz.journal_entry je
+           JOIN biz.journal_line jl ON jl.journal_entry_id = je.journal_entry_id
+           WHERE je.company_id = $1
+             AND je.source_document_type = 'STOCK_ADJUSTMENT'
+             AND je.source_document_id = $2
+             AND je.status = 'POSTED'
+             AND jl.account_code = 'INVENTORY_LOSS'
+           LIMIT 1`,
+          [companyId, c.movement_id]
+        );
+        if (lossJe.rows.length > 0) {
+          buckets.push({
+            id: `LOSS:${c.cost_consumption_id}`,
+            destination: 'INVENTORY_LOSS',
+            qtyMicro: qMicro,
+          });
+          issuedEffectiveDates.push(c.business_effective_on);
+          continue;
+        }
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'Non-financial inventory adjustment has no authorized price-adjustment destination.',
+          400,
+          { reasonCode: 'PRICE_ADJ_UNRESOLVED_DESTINATION', movementId: c.movement_id }
+        );
+      }
+
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        `Unsupported downstream movement type (${c.movement_type}) for price adjustment.`,
+        400,
+        { reasonCode: 'PRICE_ADJ_UNRESOLVED_DESTINATION', movementType: c.movement_type }
+      );
+    }
+  }
+
+  if (buckets.length === 0) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'No authorized lineage buckets resolved for price adjustment.',
+      400,
+      { reasonCode: 'PRICE_ADJ_UNRESOLVED_DESTINATION' }
+    );
+  }
+  return { buckets, heldValueMinor, issuedEffectiveDates };
 }
 
 async function insertPayable(
@@ -437,6 +755,7 @@ async function matchGrni(
     partyId: string;
     businessEffectiveOn: string;
     commandId: string;
+    allowPriceAdjustment?: boolean | null;
   }
 ) {
   const rec = await client.query<{
@@ -448,9 +767,12 @@ async function matchGrni(
     status: string;
     moment_id: string;
     product_id: string | null;
+    cost_layer_id: string | null;
+    source_movement_id: string | null;
   }>(
     `SELECT recognition_kind, supplier_party_id::text, currency_code, remaining_qty::text,
-            remaining_amount::text, status, moment_id::text, product_id::text
+            remaining_amount::text, status, moment_id::text, product_id::text,
+            cost_layer_id::text, source_movement_id::text
      FROM biz.acquisition_recognition
      WHERE recognition_id = $1 AND company_id = $2
      FOR UPDATE`,
@@ -477,7 +799,7 @@ async function matchGrni(
       reasonCode: 'CURRENCY_MISMATCH',
     });
   }
-  if (Number(input.matchedQty) > Number(row.remaining_qty) + 1e-9) {
+  if (qtyToMicroUnits(input.matchedQty) > qtyToMicroUnits(row.remaining_qty)) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Match quantity exceeds remaining GRNI.', 400, {
       reasonCode: 'MATCH_QTY_EXCEEDED',
     });
@@ -489,13 +811,102 @@ async function matchGrni(
     input.matchedQty,
     input.currencyCode
   );
-  if (compareMoney(input.matchedAmount, expected) !== 0) {
+  const expectedMinor = moneyToMinorUnits(expected, input.currencyCode);
+  const matchedMinor = moneyToMinorUnits(input.matchedAmount, input.currencyCode);
+  const diffMinor = matchedMinor - expectedMinor;
+
+  if (diffMinor !== 0n && input.allowPriceAdjustment === false) {
     throw new AppError(
       ErrorCode.VALIDATION_FAILED,
-      'Invoice amount does not match GRNI layer. Price variance is blocked.',
+      'Invoice amount does not match GRNI layer and caller disallowed price adjustment.',
       400,
       { reasonCode: 'PRICE_VARIANCE_BLOCKED', expectedAmount: expected, amount: input.matchedAmount }
     );
+  }
+
+  // DEC-INT-PRICE-VAR-01: resolve lineage & validate accounting period before posting anything.
+  let priceAdjPlan: {
+    diffMinor: bigint;
+    heldMinor: bigint;
+    cogsMinor: bigint;
+    wipMinor: bigint;
+    lossMinor: bigint;
+    issuedDestination: string | null;
+    templates: string[];
+  } | null = null;
+
+  if (diffMinor !== 0n) {
+    if (!row.cost_layer_id) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'Unknown-cost or unlayered receipt cannot receive a price adjustment.',
+        400,
+        { reasonCode: 'UNKNOWN_COST_PRICE_ADJ_BLOCKED' }
+      );
+    }
+    const lineage = await resolveCostLayerLineage(
+      client,
+      input.companyId,
+      row.cost_layer_id,
+      input.currencyCode
+    );
+    await assertAccountingPeriodOpenForPriceAdj(
+      client,
+      input.companyId,
+      input.businessEffectiveOn,
+      lineage.issuedEffectiveDates
+    );
+
+    const absDiffMinor = diffMinor < 0n ? -diffMinor : diffMinor;
+    const shares = allocateLargestRemainder(
+      absDiffMinor,
+      lineage.buckets.map((b) => b.qtyMicro),
+      { tieBreakIds: lineage.buckets.map((b) => b.id) }
+    );
+
+    let heldMinor = 0n;
+    let cogsMinor = 0n;
+    let wipMinor = 0n;
+    let lossMinor = 0n;
+    for (let i = 0; i < lineage.buckets.length; i++) {
+      const dest = lineage.buckets[i]!.destination;
+      const s = shares[i]!;
+      if (dest === 'INVENTORY') heldMinor += s;
+      else if (dest === 'COGS') cogsMinor += s;
+      else if (dest === 'WIP') wipMinor += s;
+      else if (dest === 'INVENTORY_LOSS') lossMinor += s;
+    }
+
+    if (diffMinor < 0n && heldMinor > lineage.heldValueMinor) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'Negative price adjustment exceeds remaining held inventory valuation.',
+        400,
+        {
+          reasonCode: 'NEGATIVE_INVENTORY_VALUATION_BLOCKED',
+          heldAdjustment: minorUnitsToMoney(heldMinor, input.currencyCode),
+          heldValuation: minorUnitsToMoney(lineage.heldValueMinor, input.currencyCode),
+        }
+      );
+    }
+
+    const issuedDestParts: string[] = [];
+    if (cogsMinor > 0n) issuedDestParts.push('COGS');
+    if (wipMinor > 0n) issuedDestParts.push('WIP');
+    if (lossMinor > 0n) issuedDestParts.push('INVENTORY_LOSS');
+    const templates: string[] = [];
+    if (heldMinor > 0n) templates.push(JT_ACQ_PRICE_ADJ_HELD);
+    if (cogsMinor > 0n || wipMinor > 0n || lossMinor > 0n) templates.push(JT_ACQ_PRICE_ADJ_ISSUED);
+
+    priceAdjPlan = {
+      diffMinor,
+      heldMinor,
+      cogsMinor,
+      wipMinor,
+      lossMinor,
+      issuedDestination: issuedDestParts.length ? issuedDestParts.join('+') : null,
+      templates,
+    };
   }
 
   await enableCompanyAccounts(client, {
@@ -519,7 +930,7 @@ async function matchGrni(
     lines: [
       {
         accountCode: 'GRNI',
-        debitBase: input.matchedAmount,
+        debitBase: expected,
         creditBase: '0',
         partyId: input.partyId,
         lineMemo: 'Clear GRNI',
@@ -527,13 +938,127 @@ async function matchGrni(
       {
         accountCode: 'AP',
         debitBase: '0',
-        creditBase: input.matchedAmount,
+        creditBase: expected,
         partyId: input.partyId,
-        lineMemo: 'Supplier invoice payable',
+        lineMemo: 'Supplier invoice payable (GRNI base)',
       },
     ],
     actorUserId: ctx.userId,
   });
+
+  let priceAdjustmentId: string | null = null;
+  let priceAdjustmentJournalEntryId: string | null = null;
+  let priceAdjustmentSummary: Record<string, unknown> | null = null;
+
+  if (priceAdjPlan) {
+    const absDiff = minorUnitsToMoney(
+      priceAdjPlan.diffMinor < 0n ? -priceAdjPlan.diffMinor : priceAdjPlan.diffMinor,
+      input.currencyCode
+    );
+    const positive = priceAdjPlan.diffMinor > 0n;
+    const neededAccounts: string[] = ['AP'];
+    if (priceAdjPlan.heldMinor > 0n) neededAccounts.push('INVENTORY');
+    if (priceAdjPlan.cogsMinor > 0n) neededAccounts.push('COGS');
+    if (priceAdjPlan.wipMinor > 0n) neededAccounts.push('WIP');
+    if (priceAdjPlan.lossMinor > 0n) neededAccounts.push('INVENTORY_LOSS');
+
+    await enableCompanyAccounts(client, {
+      companyId: input.companyId,
+      accountCodes: neededAccounts,
+      actorUserId: ctx.userId,
+    });
+    for (const code of neededAccounts) {
+      await assertJournalAccountEligible(client, input.companyId, code);
+    }
+
+    const adjLines: JournalLineInput[] = [];
+    const pushDest = (accountCode: PriceAdjDestination, amtMinor: bigint, memo: string) => {
+      if (amtMinor <= 0n) return;
+      const amt = minorUnitsToMoney(amtMinor, input.currencyCode);
+      adjLines.push({
+        accountCode,
+        debitBase: positive ? amt : '0',
+        creditBase: positive ? '0' : amt,
+        lineMemo: memo,
+      });
+    };
+    pushDest('INVENTORY', priceAdjPlan.heldMinor, 'Acquisition price adjustment (held inventory)');
+    pushDest('COGS', priceAdjPlan.cogsMinor, 'Acquisition price adjustment (issued COGS)');
+    pushDest('WIP', priceAdjPlan.wipMinor, 'Acquisition price adjustment (issued WIP)');
+    pushDest('INVENTORY_LOSS', priceAdjPlan.lossMinor, 'Acquisition price adjustment (written-off loss)');
+    adjLines.push({
+      accountCode: 'AP',
+      debitBase: positive ? '0' : absDiff,
+      creditBase: positive ? absDiff : '0',
+      partyId: input.partyId,
+      lineMemo: positive ? 'Supplier invoice price increase' : 'Supplier invoice price reduction',
+    });
+
+    priceAdjustmentId = randomUUID();
+    const adjJournal = await persistBalancedJournalEntry(client, {
+      companyId: input.companyId,
+      momentId: input.momentId,
+      businessEffectiveOn: input.businessEffectiveOn,
+      baseCurrencyCode: input.currencyCode,
+      sourceCommandId: `${input.commandId}:${matchLineId}:PRICE_ADJ`,
+      sourceDocumentType: 'ACQUISITION_PRICE_ADJUSTMENT',
+      sourceDocumentId: priceAdjustmentId,
+      memo: `${priceAdjPlan.templates.join('+')} source-linked price adjustment`,
+      lines: adjLines,
+      actorUserId: ctx.userId,
+    });
+    priceAdjustmentJournalEntryId = adjJournal.journalEntryId;
+
+    const sign = positive ? 1n : -1n;
+    const signedDiff = minorUnitsToMoney(priceAdjPlan.diffMinor, input.currencyCode);
+    const signedHeld = minorUnitsToMoney(sign * priceAdjPlan.heldMinor, input.currencyCode);
+    const signedIssued = minorUnitsToMoney(sign * priceAdjPlan.cogsMinor, input.currencyCode);
+    const signedOther = minorUnitsToMoney(
+      sign * (priceAdjPlan.wipMinor + priceAdjPlan.lossMinor),
+      input.currencyCode
+    );
+
+    await client.query(
+      `INSERT INTO biz.acquisition_price_adjustment (
+         price_adjustment_id, company_id, recognition_id, invoice_document_id, source_movement_id,
+         original_amount, final_amount, difference_amount, held_amount, issued_amount, other_amount,
+         issued_destination, journal_entry_id, status, created_by_user_id
+       ) VALUES (
+         $1,$2,$3,$4,$5,$6::numeric,$7::numeric,$8::numeric,$9::numeric,$10::numeric,$11::numeric,
+         $12,$13,'POSTED',$14
+       )`,
+      [
+        priceAdjustmentId,
+        input.companyId,
+        input.recognitionId,
+        input.invoiceDocumentId,
+        row.source_movement_id,
+        expected,
+        input.matchedAmount,
+        signedDiff,
+        signedHeld,
+        signedIssued,
+        signedOther,
+        priceAdjPlan.issuedDestination,
+        priceAdjustmentJournalEntryId,
+        ctx.userId,
+      ]
+    );
+
+    priceAdjustmentSummary = {
+      priceAdjustmentId,
+      journalEntryId: priceAdjustmentJournalEntryId,
+      originalAmount: expected,
+      finalAmount: input.matchedAmount,
+      differenceAmount: signedDiff,
+      heldAmount: signedHeld,
+      issuedAmount: signedIssued,
+      wipAmount: minorUnitsToMoney(sign * priceAdjPlan.wipMinor, input.currencyCode),
+      lossAmount: minorUnitsToMoney(sign * priceAdjPlan.lossMinor, input.currencyCode),
+      issuedDestination: priceAdjPlan.issuedDestination,
+      templates: priceAdjPlan.templates,
+    };
+  }
 
   const obligationId = await insertPayable(client, {
     companyId: input.companyId,
@@ -546,24 +1071,38 @@ async function matchGrni(
     actorUserId: ctx.userId,
   });
 
-  await client.query(
-    `INSERT INTO biz.acquisition_match_line (
-       match_line_id, company_id, recognition_id, invoice_document_id, invoice_line_id,
-       matched_qty, matched_amount, journal_entry_id, status, created_by_user_id
-     ) VALUES ($1,$2,$3,$4,$5,$6::numeric,$7::numeric,$8,'POSTED',$9)`,
-    [
-      matchLineId,
-      input.companyId,
-      input.recognitionId,
-      input.invoiceDocumentId,
-      input.invoiceLineId,
-      input.matchedQty,
-      input.matchedAmount,
-      journalEntryId,
-      ctx.userId,
-    ]
-  );
+  try {
+    await client.query(
+      `INSERT INTO biz.acquisition_match_line (
+         match_line_id, company_id, recognition_id, invoice_document_id, invoice_line_id,
+         matched_qty, matched_amount, journal_entry_id, status, created_by_user_id
+       ) VALUES ($1,$2,$3,$4,$5,$6::numeric,$7::numeric,$8,'POSTED',$9)`,
+      [
+        matchLineId,
+        input.companyId,
+        input.recognitionId,
+        input.invoiceDocumentId,
+        input.invoiceLineId,
+        input.matchedQty,
+        input.matchedAmount,
+        journalEntryId,
+        ctx.userId,
+      ]
+    );
+  } catch (err: unknown) {
+    const pgErr = err as { code?: string };
+    if (pgErr?.code === '23505') {
+      throw new AppError(
+        ErrorCode.VERSION_CONFLICT,
+        'Invoice line is already matched to this recognition.',
+        409,
+        { reasonCode: 'DUPLICATE_INVOICE_LINE_MATCH' }
+      );
+    }
+    throw err;
+  }
 
+  // Clear the GRNI layer by the exact GRNI base value (expected), NOT the adjusted invoice total.
   await client.query(
     `UPDATE biz.acquisition_recognition
      SET matched_qty = matched_qty + $2::numeric,
@@ -575,7 +1114,7 @@ async function matchGrni(
          updated_at = now(),
          updated_by_user_id = $4
      WHERE recognition_id = $1`,
-    [input.recognitionId, input.matchedQty, input.matchedAmount, ctx.userId]
+    [input.recognitionId, input.matchedQty, expected, ctx.userId]
   );
 
   return {
@@ -584,6 +1123,7 @@ async function matchGrni(
     obligationId,
     postingTemplateId: JT_GRNI_MATCH_INVOICE,
     productId: row.product_id,
+    priceAdjustment: priceAdjustmentSummary,
   };
 }
 
@@ -831,6 +1371,7 @@ export async function recordPurchaseCommand(
       partyId: body.partyId,
       businessEffectiveOn: effectiveOn,
       commandId: 'RecordPurchase',
+      allowPriceAdjustment: body.allowPriceAdjustment ?? true,
     });
     const snapshot = {
       commandId: 'RecordPurchase',
@@ -961,6 +1502,7 @@ export async function linkInvoiceToSourceLinesCommand(
     partyId: body.partyId,
     businessEffectiveOn: effectiveOn,
     commandId: 'LinkInvoiceToSourceLines',
+    allowPriceAdjustment: body.allowPriceAdjustment ?? true,
   });
   const snapshot = {
     commandId: 'LinkInvoiceToSourceLines',

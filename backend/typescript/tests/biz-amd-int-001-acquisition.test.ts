@@ -348,7 +348,7 @@ describe('AMD-INT-001 C2 acquisition accounting', () => {
     assert.equal(exceed.body.details?.reasonCode, 'MATCH_QTY_EXCEEDED');
   });
 
-  it('GRNI match with a price variance is blocked (no silent price change)', async () => {
+  it('GRNI match with price variance blocked when allowPriceAdjustment=false (no silent price change)', async () => {
     const owner = `acq-${randomUUID()}`;
     const ctx = await setupTrading(owner);
     const recv = await receiveKnownCost(owner, ctx, '10', '200.00');
@@ -372,6 +372,7 @@ describe('AMD-INT-001 C2 acquisition accounting', () => {
           invoiceDocumentId: randomUUID(),
           invoiceLineId: randomUUID(),
           taxTreatment: 'NOT_RECORDED',
+          allowPriceAdjustment: false,
         },
       });
     assert.equal(variance.status, 400, JSON.stringify(variance.body));

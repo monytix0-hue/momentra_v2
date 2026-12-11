@@ -949,6 +949,7 @@ export const recordPurchaseSchema = z
     invoiceLineId: z.string().uuid().optional().nullable(),
     taxTreatment: acquisitionTax,
     businessEffectiveOn: z.string().date().optional().nullable(),
+    allowPriceAdjustment: z.boolean().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })
@@ -969,6 +970,7 @@ export const linkInvoiceToSourceLinesSchema = z
     partyId: z.string().uuid(),
     taxTreatment: acquisitionTax,
     businessEffectiveOn: z.string().date().optional().nullable(),
+    allowPriceAdjustment: z.boolean().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })

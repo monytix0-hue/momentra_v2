@@ -1065,6 +1065,7 @@ export async function dispatchBizDomainCommand(
           'invoiceLineId',
           'taxTreatment',
           'businessEffectiveOn',
+          'allowPriceAdjustment',
           'ownerUserId',
           'actorUserId',
         ])
@@ -1090,6 +1091,7 @@ export async function dispatchBizDomainCommand(
           'partyId',
           'taxTreatment',
           'businessEffectiveOn',
+          'allowPriceAdjustment',
           'ownerUserId',
           'actorUserId',
         ])
