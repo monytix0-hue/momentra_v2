@@ -1,7 +1,8 @@
 # AMD-INT-001 — C2–C5 checkpoint status (uncommitted working tree)
 
 Status: **PARTIAL — not a checkpoint PASS.** C2/C3/C4/C5 are partially implemented and
-partially verified. C6, C7 and C8 are not started. Nothing is committed or tagged in this pass.
+partially verified. C6, C7 and C8 are not started. Commit `b0e798c5` holds the C1–C5 partial
+work. No tag is issued. C6 overpay hunks remain uncommitted in the working tree.
 
 ## Environment (disposable only)
 
@@ -69,9 +70,12 @@ Single combined `tsx --test tests/biz-*.test.ts` hangs after `biz-authorization.
 
 ## Not authorized to be treated as done
 
-- Nothing is committed. The working tree contains roughly 670 dirty entries, including biz
-  source and test files modified before this pass and unrelated docs, `.trail` and `apk`
-  changes. Staging must be explicit and reviewed.
+- The working tree still has unrelated dirty entries (`.trail`, `docs/qa`, `apk`, `graft`,
+  and other untracked docs). They are not part of this work. C6 overpay hunks in
+  `settlement-commands.ts`, `risk-facts.ts`, `risk-classification.ts`, and the
+  `confirmExcessToAdvance`/`taxTreatment` pick and schema additions are uncommitted and
+  unverified.
+- Staged-tree verification for `b0e798c5`: `tsc --noEmit` clean; biz suite 237 PASS / 0 FAIL.
 - Earlier subagent runs hit usage limits. Their partial edits (acquisition, production-cost and
   correction modules, executor and registry wiring) were found on disk, type-checked, and then
   verified here. They were not produced by a clean delegation run.
