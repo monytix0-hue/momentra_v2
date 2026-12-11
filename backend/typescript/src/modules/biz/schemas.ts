@@ -1001,6 +1001,7 @@ export const correctPhysicalMovementSchema = z
     replacementQuantity: requiredMoneyDecimal,
     replacementAmount: z.union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number()]).optional().nullable(),
     currencyCode: z.string().trim().length(3).optional().nullable(),
+    expectedSourceVersion: z.number().int().positive().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })

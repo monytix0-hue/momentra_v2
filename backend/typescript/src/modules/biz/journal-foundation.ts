@@ -5,7 +5,7 @@
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
-import { assertIsoCurrencyCode, parseMoneyDecimal } from './decimal';
+import { assertIsoCurrencyCode, moneyToMinorUnits, parseMoneyDecimal } from './decimal';
 
 export interface JournalLineInput {
   accountCode: string;
@@ -47,12 +47,14 @@ function lineAmounts(
     allowZero: true,
     field: 'creditBase',
   });
-  if (Number(debit) > 0 && Number(credit) > 0) {
+  const debitMinor = moneyToMinorUnits(debit, baseCurrency);
+  const creditMinor = moneyToMinorUnits(credit, baseCurrency);
+  if (debitMinor > 0n && creditMinor > 0n) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Journal line cannot have both debit and credit.', 400, {
       reasonCode: 'JOURNAL_LINE_BOTH_SIDES',
     });
   }
-  if (Number(debit) < 0 || Number(credit) < 0) {
+  if (debitMinor < 0n || creditMinor < 0n) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Journal line amounts must be non-negative.', 400, {
       reasonCode: 'JOURNAL_NEGATIVE_AMOUNT',
     });
@@ -95,8 +97,21 @@ export async function persistBalancedJournalEntry(
     if (!l.accountCode?.trim()) {
       throw new AppError(ErrorCode.VALIDATION_FAILED, 'accountCode is required.', 400);
     }
+    const code = l.accountCode.trim();
+    if (code === 'EXPENSE_CLEARING') {
+      const allowedDocTypes = new Set(['PRODUCTION_COST_CLEARING', 'PRODUCTION_COST_WIP']);
+      const isReversal = Boolean(input.reversalOfJournalEntryId);
+      if (!allowedDocTypes.has(input.sourceDocumentType ?? '') && !isReversal) {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'EXPENSE_CLEARING is restricted to JT_PRODUCTION_COST lifecycle only (DEC-INT-EXP-CLEAR-01).',
+          400,
+          { reasonCode: 'EXPENSE_CLEARING_RESTRICTED', sourceDocumentType: input.sourceDocumentType ?? null }
+        );
+      }
+    }
     const { debit, credit } = lineAmounts(l, baseCurrency);
-    return { ...l, debit, credit, accountCode: l.accountCode.trim() };
+    return { ...l, debit, credit, accountCode: code };
   });
 
   const debitSum = sumDecimal(normalized.map((l) => l.debit));

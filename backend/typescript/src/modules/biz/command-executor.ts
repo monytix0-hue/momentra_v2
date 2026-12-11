@@ -1109,6 +1109,7 @@ export async function dispatchBizDomainCommand(
           'replacementQuantity',
           'replacementAmount',
           'currencyCode',
+          'expectedSourceVersion',
           'ownerUserId',
           'actorUserId',
         ])

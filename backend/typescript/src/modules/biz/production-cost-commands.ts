@@ -76,34 +76,37 @@ export async function allocateProductionCostCommand(
     field: 'amount',
   });
 
-  const source = await client.query<{
+  const sourceEntry = await client.query<{
     journal_entry_id: string;
     company_id: string;
     status: string;
     base_currency_code: string;
-    expense_amount: string;
   }>(
-    `SELECT je.journal_entry_id, je.company_id, je.status, je.base_currency_code,
-            COALESCE(SUM(jl.debit_base) FILTER (WHERE jl.account_code = 'EXPENSE'), 0)::text AS expense_amount
-     FROM biz.journal_entry je
-     LEFT JOIN biz.journal_line jl ON jl.journal_entry_id = je.journal_entry_id
-     WHERE je.journal_entry_id = $1
-     GROUP BY je.journal_entry_id
-     FOR UPDATE OF je`,
+    `SELECT journal_entry_id, company_id, status, base_currency_code
+     FROM biz.journal_entry
+     WHERE journal_entry_id = $1
+     FOR UPDATE`,
     [body.sourceJournalEntryId]
   );
-  const row = source.rows[0];
-  if (!row || row.company_id !== body.companyId || row.status !== 'POSTED') {
+  const entry = sourceEntry.rows[0];
+  if (!entry || entry.company_id !== body.companyId || entry.status !== 'POSTED') {
     throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Posted expense journal not found.', 404, {
       reasonCode: 'SOURCE_EXPENSE_NOT_FOUND',
     });
   }
-  if (row.base_currency_code.trim() !== currencyCode) {
+  if (entry.base_currency_code.trim() !== currencyCode) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Expense currency mismatch.', 400, {
       reasonCode: 'CURRENCY_MISMATCH',
     });
   }
-  if (compareMoney(row.expense_amount, '0') <= 0) {
+  const expenseAgg = await client.query<{ expense_amount: string }>(
+    `SELECT COALESCE(SUM(debit_base) FILTER (WHERE account_code = 'EXPENSE'), 0)::text AS expense_amount
+     FROM biz.journal_line
+     WHERE journal_entry_id = $1`,
+    [body.sourceJournalEntryId]
+  );
+  const expenseAmount = expenseAgg.rows[0]?.expense_amount ?? '0';
+  if (compareMoney(expenseAmount, '0') <= 0) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Source journal has no allocatable expense.', 400, {
       reasonCode: 'SOURCE_EXPENSE_INELIGIBLE',
     });
@@ -116,7 +119,7 @@ export async function allocateProductionCostCommand(
     [body.companyId, body.sourceJournalEntryId]
   );
   const previously = prior.rows[0]?.allocated ?? '0';
-  const remainingBefore = subtractMoney(row.expense_amount, previously);
+  const remainingBefore = subtractMoney(expenseAmount, previously);
   if (compareMoney(allocationAmount, remainingBefore) > 0) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Allocation exceeds remaining expense.', 400, {
       reasonCode: 'ALLOCATION_EXCEEDS_REMAINING',
@@ -201,7 +204,7 @@ export async function allocateProductionCostCommand(
       body.companyId,
       body.momentId,
       body.sourceJournalEntryId,
-      row.expense_amount,
+      expenseAmount,
       previously,
       allocationAmount,
       remainingAfter,
