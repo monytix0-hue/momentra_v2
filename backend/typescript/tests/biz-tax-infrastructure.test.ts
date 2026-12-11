@@ -50,7 +50,7 @@ describe('AMD-FIN-002 F-P35-TAX infrastructure', () => {
        WHERE table_schema='biz' AND table_name LIKE 'tax_%'`
     );
     assert.ok(tables.rows[0].n >= 6);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ConfigureTaxProfile'));
 
     const risk = classifyCommandRisk({

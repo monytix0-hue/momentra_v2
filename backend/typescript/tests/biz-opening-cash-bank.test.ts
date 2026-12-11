@@ -156,7 +156,7 @@ describe('AMD-FIN-002 F-P32-OPEN opening cash/bank', () => {
     assert.equal(evidence.rows.length, 1);
 
     const systems = await withTransaction((c) => listSystemAccounts(c));
-    assert.equal(systems.length, 15);
+    assert.equal(systems.length, 20);
     for (const code of [
       'CUSTOMER_ADVANCE',
       'SUPPLIER_ADVANCE',
@@ -168,8 +168,8 @@ describe('AMD-FIN-002 F-P32-OPEN opening cash/bank', () => {
       assert.ok(systems.some((a) => a.accountCode === code), `missing ${code}`);
     }
     assert.ok(!systems.some((a) => a.accountCode === 'OVERDRAFT_LIABILITY'));
-    assert.ok(!systems.some((a) => a.accountCode === 'EXPENSE_CLEARING'));
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
+    assert.ok(systems.some((a) => a.accountCode === 'EXPENSE_CLEARING'));
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningCash'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningBank'));
 

@@ -144,7 +144,7 @@ describe('INV-F WP-P4.6 fulfilment', () => {
   });
 
   it('commands include Receive/Dispatch/Handover (54)', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReceiveGoods'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('DispatchGoods'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CompleteHandover'));
@@ -189,8 +189,9 @@ describe('INV-F WP-P4.6 fulfilment', () => {
         },
       });
     assert.equal(recv.status, 200, JSON.stringify(recv.body));
-    assert.equal(recv.body.data.postsFinancial, false);
-    assert.equal(recv.body.data.apJournal, 'BLOCKED_NO_GRNI_CONTRACT');
+    assert.equal(recv.body.data.postsFinancial, true);
+    assert.equal(recv.body.data.postingTemplateId, 'JT_GRNI_RECEIPT');
+    assert.equal(recv.body.data.apJournal, 'JT_GRNI_RECEIPT');
 
     const over = await request(app)
       .post('/v1/biz/commands')

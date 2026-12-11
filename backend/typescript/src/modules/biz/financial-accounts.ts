@@ -40,8 +40,17 @@ export const AMD_FIN_002_ACCOUNT_CODES = [
   'TAX_RECOVERABLE',
 ] as const;
 
-/** AMD-INV-001 inventory roles (seeded in V124; EXPENSE_CLEARING not seeded). */
+/** AMD-INV-001 inventory roles (seeded in V124). */
 export const AMD_INV_001_ACCOUNT_CODES = ['INVENTORY', 'WIP'] as const;
+
+/** AMD-INT-001 shared-engine roles (seeded in V128). Enable on demand. No free posting. */
+export const AMD_INT_001_ACCOUNT_CODES = [
+  'GRNI',
+  'INVENTORY_PENDING_RECEIPT',
+  'INVENTORY_LOSS',
+  'INVENTORY_GAIN',
+  'EXPENSE_CLEARING',
+] as const;
 
 export const DEFAULT_ACCOUNT_INSTANCE_KEY = 'DEFAULT';
 

@@ -175,7 +175,7 @@ describe('INV-G WP-P4.7 stock transfers', () => {
   });
 
   it('commands include transfer set (60); ApproveStockRequest executable', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
     for (const c of [
       'RequestStockTransfer',
       'ApproveStockRequest',

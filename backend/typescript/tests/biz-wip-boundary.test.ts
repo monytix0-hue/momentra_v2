@@ -20,7 +20,7 @@ describe('INV-I WIP / P7 boundary', () => {
     await closePool().catch(() => undefined);
   });
 
-  it('INVENTORY+WIP system accounts present; EXPENSE_CLEARING not seeded', async () => {
+  it('INVENTORY+WIP+EXPENSE_CLEARING system accounts are seeded', async () => {
     const sa = await pool.query<{ account_code: string }>(
       `SELECT account_code FROM biz.system_account
        WHERE account_code IN ('WIP','INVENTORY','EXPENSE_CLEARING')
@@ -28,7 +28,7 @@ describe('INV-I WIP / P7 boundary', () => {
     );
     assert.deepEqual(
       sa.rows.map((r) => r.account_code),
-      ['INVENTORY', 'WIP']
+      ['EXPENSE_CLEARING', 'INVENTORY', 'WIP']
     );
   });
 

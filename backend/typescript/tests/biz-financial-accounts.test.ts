@@ -152,13 +152,12 @@ describe('WP-P3.2 financial accounts foundation', () => {
   });
 
   it('executable command count is 42; sales/purchase engines remain inactive', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
     const banned = [
       'PostOpeningBalance',
       'RecordOpeningBalance',
       'RecordExpense',
       'RecordSale',
-      'RecordPurchase',
     ];
     for (const b of banned) {
       assert.equal(
@@ -189,7 +188,7 @@ describe('WP-P3.2 financial accounts foundation', () => {
     const seed = await pool.query<{ n: string }>(
       `SELECT count(*)::text AS n FROM biz.system_account`
     );
-    assert.equal(seed.rows[0]!.n, '15');
+    assert.equal(seed.rows[0]!.n, '20');
     const codes = (
       await pool.query<{ account_code: string }>(
         `SELECT account_code FROM biz.system_account ORDER BY 1`
@@ -204,7 +203,12 @@ describe('WP-P3.2 financial accounts foundation', () => {
       'CUSTOMER_ADVANCE',
       'EQUITY',
       'EXPENSE',
+      'EXPENSE_CLEARING',
+      'GRNI',
       'INVENTORY',
+      'INVENTORY_GAIN',
+      'INVENTORY_LOSS',
+      'INVENTORY_PENDING_RECEIPT',
       'SALES',
       'SUPPLIER_ADVANCE',
       'SUSPENSE',
@@ -212,7 +216,8 @@ describe('WP-P3.2 financial accounts foundation', () => {
       'TAX_RECOVERABLE',
       'WIP',
     ]);
-    assert.ok(!codes.includes('EXPENSE_CLEARING'));
+    assert.ok(codes.includes('EXPENSE_CLEARING'));
+    assert.ok(codes.includes('GRNI'));
 
     const fk = await pool.query(
       `SELECT 1 FROM pg_constraint WHERE conname = 'fk_journal_line__account_code'`

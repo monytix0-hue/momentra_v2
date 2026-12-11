@@ -470,6 +470,34 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     freezeStatus: 'REGISTERED',
     producers: ['CorrectOrReversePostedRecord'],
   },
+  {
+    eventName: 'PurchaseRecorded',
+    canonicalEventType: 'biz.v1.finance.PurchaseRecorded',
+    family: 'finance',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['RecordPurchase'],
+  },
+  {
+    eventName: 'InvoiceSourceLinesLinked',
+    canonicalEventType: 'biz.v1.finance.InvoiceSourceLinesLinked',
+    family: 'finance',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['LinkInvoiceToSourceLines'],
+  },
+  {
+    eventName: 'ProductionCostAllocated',
+    canonicalEventType: 'biz.v1.finance.ProductionCostAllocated',
+    family: 'finance',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['AllocateProductionCost'],
+  },
+  {
+    eventName: 'PhysicalMovementCorrected',
+    canonicalEventType: 'biz.v1.inventory.PhysicalMovementCorrected',
+    family: 'inventory',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['CorrectPhysicalMovement'],
+  },
 ] as const;
 
 const BY_NAME = new Map(BIZ_FOUNDATION_EVENT_DEFINITIONS.map((d) => [d.eventName, d]));

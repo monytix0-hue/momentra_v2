@@ -1,7 +1,7 @@
 /**
  * AMD-INV-001 / WP-P4.6 — ReceiveGoods / DispatchGoods / CompleteHandover.
  * Physical fulfilment independent of commercial recognition.
- * Receipt: stock + optional FIFO layer; no AP/GRNI invention.
+ * Known-cost receipt posts JT_GRNI_RECEIPT (Dr INVENTORY / Cr GRNI) or JT_IBR_RECEIVE.
  * Dispatch/handover: stock issue + FIFO + JT_COGS_FIFO when fully known-cost.
  */
 import { randomUUID } from 'crypto';
@@ -17,6 +17,7 @@ import { consumeFifoLayers } from './fifo-allocation';
 import { enableCompanyAccounts, assertJournalAccountEligible } from './financial-accounts';
 import { persistBalancedJournalEntry } from './journal-foundation';
 import { recordBizCommandSideEffects } from './events';
+import { postGrniReceipt, receiveAgainstPendingRecognition } from './acquisition-commands';
 
 const DOMAIN = 'BUSINESS';
 export const JT_COGS_FIFO = 'JT_COGS_FIFO' as const;
@@ -63,6 +64,7 @@ async function loadOrderLine(
     company_id: string;
     moment_id: string;
     order_side: string;
+    party_id: string;
     product_id: string;
     uom_id: string;
     ordered_qty: string;
@@ -72,7 +74,7 @@ async function loadOrderLine(
     cancelled_qty: string;
     status: string;
   }>(
-    `SELECT ol.order_line_id, ol.order_id, ol.company_id, o.moment_id, o.order_side,
+    `SELECT ol.order_line_id, ol.order_id, ol.company_id, o.moment_id, o.order_side, o.party_id::text,
             ol.product_id, ol.uom_id::text, ol.ordered_qty::text, ol.received_qty::text,
             ol.dispatched_qty::text, ol.delivered_qty::text, ol.cancelled_qty::text, o.status
      FROM biz.order_line ol
@@ -112,6 +114,7 @@ export async function receiveGoodsCommand(
     costStatus?: 'KNOWN' | 'UNKNOWN';
     amount?: string | number | null;
     currencyCode?: string | null;
+    pendingRecognitionId?: string | null;
     businessEffectiveOn?: string | null;
     idempotencyKey?: string | null;
   }
@@ -121,7 +124,24 @@ export async function receiveGoodsCommand(
   if (!roleId) throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Invalid role.', 403);
 
   const line = await loadOrderLine(client, body.companyId, body.orderLineId, 'SUPPLIER');
-  authz(ctx, body.companyId, roleId, 'ReceiveGoods', line.moment_id);
+  const costStatus = body.costStatus ?? 'UNKNOWN';
+  const isKnown = costStatus === 'KNOWN';
+  const postsValue = isKnown || Boolean(body.pendingRecognitionId);
+  assertAuthorized({
+    actorUserId: ctx.userId,
+    companyId: body.companyId,
+    membershipStatus: 'ACTIVE',
+    roleId,
+    action: 'ReceiveGoods',
+    requiredPermissions: postsValue ? ['PERM-INV-MOVE', 'PERM-FIN-POST'] : ['PERM-INV-MOVE'],
+    resource: {
+      companyId: body.companyId,
+      momentId: line.moment_id,
+      financialSensitivity: 'operational',
+      capabilityAvailable: true,
+      state: 'ACTIVE',
+    },
+  });
 
   const qty = parseQuantityDecimal(body.quantity, { field: 'quantity' });
   const remaining =
@@ -143,8 +163,6 @@ export async function receiveGoodsCommand(
     });
   }
 
-  const costStatus = body.costStatus ?? 'UNKNOWN';
-  const isKnown = costStatus === 'KNOWN';
   let inventoryValue: string | null = null;
   let currencyCode: string | null = null;
   if (isKnown) {
@@ -176,7 +194,6 @@ export async function receiveGoodsCommand(
     sourceDocumentId: body.orderLineId,
     sourceLineId: sourceId,
     valuationStatus: isKnown ? 'JOURNAL_BACKED' : 'UNKNOWN_COST',
-    // Note: JOURNAL_BACKED here means layer-backed receipt value evidence; AP journal deferred (no GRNI).
     idempotencyKey: body.idempotencyKey ?? `recv:${body.orderLineId}:${qty}:${sourceId}`,
   });
 
@@ -242,6 +259,52 @@ export async function receiveGoodsCommand(
     [line.order_id, ctx.userId]
   );
 
+  let journalEntryId: string | null = null;
+  let recognitionId: string | null = body.pendingRecognitionId ?? null;
+  let postingTemplateId: string | null = null;
+  if (body.pendingRecognitionId) {
+    if (!isKnown || !inventoryValue || !currencyCode) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'Clearing a pending receipt requires a known amount.',
+        400,
+        { reasonCode: 'IBR_RECEIPT_REQUIRES_KNOWN_COST' }
+      );
+    }
+    const cleared = await receiveAgainstPendingRecognition(client, {
+      companyId: body.companyId,
+      momentId: line.moment_id,
+      movementId: moved.movementId,
+      recognitionId: body.pendingRecognitionId,
+      productId: line.product_id,
+      quantity: qty,
+      amount: inventoryValue,
+      currencyCode,
+      businessEffectiveOn: effectiveOn,
+      actorUserId: ctx.userId,
+    });
+    journalEntryId = cleared.journalEntryId;
+    postingTemplateId = cleared.postingTemplateId;
+  } else if (isKnown && inventoryValue && currencyCode) {
+    const grni = await postGrniReceipt(client, {
+      companyId: body.companyId,
+      momentId: line.moment_id,
+      movementId: moved.movementId,
+      supplierPartyId: line.party_id,
+      productId: line.product_id,
+      uomId: line.uom_id,
+      quantity: qty,
+      amount: inventoryValue,
+      currencyCode,
+      businessEffectiveOn: effectiveOn,
+      costLayerId,
+      actorUserId: ctx.userId,
+    });
+    journalEntryId = grni.journalEntryId;
+    recognitionId = grni.recognitionId;
+    postingTemplateId = grni.postingTemplateId;
+  }
+
   const snapshot = {
     movementId: moved.movementId,
     costLayerId,
@@ -255,8 +318,11 @@ export async function receiveGoodsCommand(
     costStatus: isKnown ? 'KNOWN' : 'UNKNOWN',
     amount: inventoryValue,
     currencyCode,
-    apJournal: 'BLOCKED_NO_GRNI_CONTRACT' as const,
-    postsFinancial: false,
+    journalEntryId,
+    recognitionId,
+    postingTemplateId,
+    apJournal: postingTemplateId ?? ('NONE' as const),
+    postsFinancial: Boolean(journalEntryId),
     postsInventory: true,
   };
   const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {

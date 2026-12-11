@@ -99,6 +99,8 @@ import {
   requestStockTransferCommand,
 } from './transfer-commands';
 import { adjustStockCommand, returnGoodsCommand } from './return-adjust-commands';
+import { linkInvoiceToSourceLinesCommand, recordPurchaseCommand } from './acquisition-commands';
+import { correctPhysicalMovementCommand } from './physical-correction-commands';
 import {
   recordOpeningBankCommand,
   recordOpeningCashCommand,
@@ -157,6 +159,9 @@ import {
   revokeAccessSchema,
   submitApprovalRequestSchema,
   transitionMomentLifecycleSchema,
+  correctPhysicalMovementSchema,
+  linkInvoiceToSourceLinesSchema,
+  recordPurchaseSchema,
   updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
   updateMomentSetupSchema,
@@ -205,8 +210,11 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
   if (commandType === 'CaptureFxSnapshot') {
     return 'FX_SNAPSHOT';
   }
-  if (commandType === 'CorrectOrReversePostedRecord') {
+  if (commandType === 'CorrectOrReversePostedRecord' || commandType === 'CorrectPhysicalMovement') {
     return 'CORRECTION';
+  }
+  if (commandType === 'RecordPurchase' || commandType === 'LinkInvoiceToSourceLines') {
+    return 'ACQUISITION';
   }
   if (
     commandType === 'RedeemCompanyInvite' ||
@@ -897,6 +905,7 @@ export async function dispatchBizDomainCommand(
           'costStatus',
           'amount',
           'currencyCode',
+          'pendingRecognitionId',
           'businessEffectiveOn',
           'idempotencyKey',
           'ownerUserId',
@@ -1026,12 +1035,84 @@ export async function dispatchBizDomainCommand(
           'conditionCode',
           'unknownCostAcknowledged',
           'postFinancialWriteOff',
+          'postFinancialGain',
+          'gainAmount',
+          'gainCurrencyCode',
+          'gainEvidence',
           'ownerUserId',
           'actorUserId',
         ])
       );
       const r = await adjustStockCommand(client, ctx, body);
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
+    }
+    case 'RecordPurchase': {
+      const body = parseStrict(
+        recordPurchaseSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'mode',
+          'partyId',
+          'productId',
+          'uomId',
+          'locationId',
+          'quantity',
+          'amount',
+          'currencyCode',
+          'recognitionId',
+          'invoiceDocumentId',
+          'invoiceLineId',
+          'taxTreatment',
+          'businessEffectiveOn',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordPurchaseCommand(client, ctx, body);
+      return {
+        result: r,
+        resourceId: String(r.obligationId ?? r.matchLineId ?? r.movementId ?? r.recognitionId),
+      };
+    }
+    case 'LinkInvoiceToSourceLines': {
+      const body = parseStrict(
+        linkInvoiceToSourceLinesSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'recognitionId',
+          'invoiceDocumentId',
+          'invoiceLineId',
+          'matchedQty',
+          'matchedAmount',
+          'currencyCode',
+          'partyId',
+          'taxTreatment',
+          'businessEffectiveOn',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await linkInvoiceToSourceLinesCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.matchLineId) };
+    }
+    case 'CorrectPhysicalMovement': {
+      const body = parseStrict(
+        correctPhysicalMovementSchema,
+        pick(merged, [
+          'companyId',
+          'movementId',
+          'reasonCode',
+          'replacementQuantity',
+          'replacementAmount',
+          'currencyCode',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await correctPhysicalMovementCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.correctionId) };
     }
     default: {
       const _exhaustive: never = commandType;

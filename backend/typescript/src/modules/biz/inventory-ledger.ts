@@ -55,6 +55,7 @@ export interface AppendInventoryMovementInput {
   valuationStatus?: ValuationStatus;
   idempotencyKey?: string | null;
   conversionSnapshotJson?: Record<string, unknown> | null;
+  correctionOfMovementId?: string | null;
 }
 
 function compareQty(a: string, b: string): number {
@@ -271,10 +272,11 @@ export async function appendInventoryMovement(
          owner_kind, owner_party_id, custodian_kind, custodian_party_id, condition_code,
          lot_code, quantity, uom_id, conversion_snapshot_json,
          source_document_type, source_document_id, source_line_id,
-         valuation_status, idempotency_key, business_effective_on, created_by_user_id
+         valuation_status, idempotency_key, business_effective_on, created_by_user_id,
+         correction_of_movement_id
        ) VALUES (
          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::numeric,$14,$15::jsonb,
-         $16,$17,$18,$19,$20,$21::date,$22
+         $16,$17,$18,$19,$20,$21::date,$22,$23
        )`,
       [
         movementId,
@@ -299,6 +301,7 @@ export async function appendInventoryMovement(
         input.idempotencyKey ?? null,
         input.businessEffectiveOn,
         input.actorUserId,
+        input.correctionOfMovementId ?? null,
       ]
     );
   } catch (err: unknown) {

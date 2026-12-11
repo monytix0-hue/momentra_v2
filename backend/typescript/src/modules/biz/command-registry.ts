@@ -23,6 +23,8 @@ import { P45_ORDER_COMMANDS } from './order-commands';
 import { P46_FULFILMENT_COMMANDS } from './fulfilment-commands';
 import { P47_TRANSFER_COMMANDS } from './transfer-commands';
 import { P48_RETURN_ADJUST_COMMANDS } from './return-adjust-commands';
+import { P_ACQUISITION_COMMANDS } from './acquisition-commands';
+import { P_PHYSICAL_CORRECTION_COMMANDS } from './physical-correction-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /**
@@ -84,6 +86,10 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P46_FULFILMENT_COMMANDS,
   ...P47_TRANSFER_COMMANDS,
   ...P48_RETURN_ADJUST_COMMANDS,
+  ...P_ACQUISITION_COMMANDS,
+  // AllocateProductionCost is NOT activated: its source-expense dependency (a posted EXPENSE
+  // journal produced by an approved command) does not exist yet. See AMD-INT-001 C4 evidence.
+  ...P_PHYSICAL_CORRECTION_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -170,6 +176,9 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   ReceiveTransfer: 'ONLINE_REQUIRED',
   ReturnGoods: 'ONLINE_REQUIRED',
   AdjustStock: 'ONLINE_REQUIRED',
+  RecordPurchase: 'ONLINE_REQUIRED',
+  LinkInvoiceToSourceLines: 'ONLINE_REQUIRED',
+  CorrectPhysicalMovement: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =

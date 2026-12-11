@@ -137,16 +137,16 @@ describe('INV-H WP-P4.8 returns and AdjustStock', () => {
   });
 
   it('commands include ReturnGoods and AdjustStock (60)', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 60);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReturnGoods'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('AdjustStock'));
   });
 
-  it('AdjustStock quantity down consumes FIFO; financial write-off blocked; negative stock blocked', async () => {
+  it('AdjustStock quantity down consumes FIFO; known-cost write-off posts INVENTORY_LOSS; negative stock blocked', async () => {
     const owner = `ra-${randomUUID()}`;
     const ctx = await setup(owner);
 
-    const blocked = await request(app)
+    const loss = await request(app)
       .post('/v1/biz/commands')
       .set(auth(owner))
       .set(idem())
@@ -164,8 +164,9 @@ describe('INV-H WP-P4.8 returns and AdjustStock', () => {
           postFinancialWriteOff: true,
         },
       });
-    assert.equal(blocked.status, 400);
-    assert.equal(blocked.body.details?.reasonCode, 'BLOCKED_NO_WRITEOFF_ACCOUNT_MAPPING');
+    assert.equal(loss.status, 200, JSON.stringify(loss.body));
+    assert.equal(loss.body.data.postingTemplateId, 'JT_INV_LOSS');
+    assert.equal(loss.body.data.postsFinancial, true);
 
     const adj = await request(app)
       .post('/v1/biz/commands')
@@ -193,7 +194,7 @@ describe('INV-H WP-P4.8 returns and AdjustStock', () => {
        WHERE company_id=$1 AND product_id=$2 AND location_id=$3`,
       [ctx.companyId, ctx.productId, ctx.locationId]
     );
-    assert.equal(Number(bal.rows[0]!.on_hand_qty), 7);
+    assert.equal(Number(bal.rows[0]!.on_hand_qty), 6);
 
     const over = await request(app)
       .post('/v1/biz/commands')

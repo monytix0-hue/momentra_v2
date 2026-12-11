@@ -808,6 +808,7 @@ export const receiveGoodsSchema = z
     costStatus: z.enum(['KNOWN', 'UNKNOWN']).optional().default('UNKNOWN'),
     amount: z.union([z.string().regex(/^-?\d+(\.\d{1,4})?$/), z.number()]).optional().nullable(),
     currencyCode: z.string().trim().length(3).optional().nullable(),
+    pendingRecognitionId: z.string().uuid().optional().nullable(),
     businessEffectiveOn: z.string().date().optional().nullable(),
     idempotencyKey: z.string().trim().min(1).max(200).optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
@@ -916,7 +917,91 @@ export const adjustStockSchema = z
     conditionCode: z.enum(['USABLE', 'DAMAGED', 'REJECTED']).optional(),
     unknownCostAcknowledged: z.boolean().optional(),
     postFinancialWriteOff: z.boolean().optional(),
+    postFinancialGain: z.boolean().optional(),
+    gainAmount: z.union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number()]).optional().nullable(),
+    gainCurrencyCode: z.string().trim().length(3).optional().nullable(),
+    gainEvidence: z.string().trim().min(3).max(500).optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })
   .strict();
+
+const acquisitionTax = z
+  .enum(['NOT_APPLICABLE', 'NOT_RECORDED', 'TAX_INCLUDED', 'TAX_EXTRA'])
+  .optional()
+  .default('NOT_RECORDED');
+
+/** AMD-INT-001 — RecordPurchase acquisition modes. */
+export const recordPurchaseSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    mode: z.enum(['PENDING_RECEIPT', 'MATCH_GRNI', 'DIRECT_ACQUIRE']),
+    partyId: z.string().uuid(),
+    productId: z.string().uuid().optional().nullable(),
+    uomId: z.string().uuid().optional().nullable(),
+    locationId: z.string().uuid().optional().nullable(),
+    quantity: requiredMoneyDecimal.optional().nullable(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    recognitionId: z.string().uuid().optional().nullable(),
+    invoiceDocumentId: z.string().uuid().optional().nullable(),
+    invoiceLineId: z.string().uuid().optional().nullable(),
+    taxTreatment: acquisitionTax,
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordPurchaseSchemaInput = z.infer<typeof recordPurchaseSchema>;
+
+export const linkInvoiceToSourceLinesSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    recognitionId: z.string().uuid(),
+    invoiceDocumentId: z.string().uuid(),
+    invoiceLineId: z.string().uuid(),
+    matchedQty: requiredMoneyDecimal,
+    matchedAmount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    partyId: z.string().uuid(),
+    taxTreatment: acquisitionTax,
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type LinkInvoiceToSourceLinesSchemaInput = z.infer<typeof linkInvoiceToSourceLinesSchema>;
+
+export const allocateProductionCostSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    sourceJournalEntryId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type AllocateProductionCostSchemaInput = z.infer<typeof allocateProductionCostSchema>;
+
+export const correctPhysicalMovementSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    movementId: z.string().uuid(),
+    reasonCode: z.string().trim().min(1).max(200),
+    replacementQuantity: requiredMoneyDecimal,
+    replacementAmount: z.union([z.string().regex(/^\d+(\.\d{1,4})?$/), z.number()]).optional().nullable(),
+    currencyCode: z.string().trim().length(3).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type CorrectPhysicalMovementSchemaInput = z.infer<typeof correctPhysicalMovementSchema>;
