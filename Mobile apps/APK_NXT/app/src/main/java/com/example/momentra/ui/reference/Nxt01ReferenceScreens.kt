@@ -166,11 +166,7 @@ private fun Nxt01ReferenceDetail(
                 )
                 Nxt01ReferenceId.ContextSwitcher -> ContextSwitcherDemo()
                 Nxt01ReferenceId.PersonalPulse -> DesignSystemTheme(DesignSystemThemeId.PERSONAL) {
-                    PulsePreview(
-                        contextLabel = "Personal",
-                        accent = MomentraTokens.Personal,
-                        fixtureNote = "PREVIEW_FIXTURE · no live balances",
-                    )
+                    PersonalPulseScreen()
                 }
                 Nxt01ReferenceId.GroupPulse -> DesignSystemTheme(DesignSystemThemeId.GROUP) {
                     PulsePreview(

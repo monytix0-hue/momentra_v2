@@ -1,0 +1,90 @@
+{
+  "chrome": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/tools/browsers/chrome/linux-159.0.8154.59/chrome-linux64/chrome",
+  "viewport": "390x844",
+  "results": [
+    {
+      "id": "01_splash",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/01_splash_390x844.png",
+      "bytes": 324494,
+      "note": "Global splash/welcome authority"
+    },
+    {
+      "id": "02_onboarding",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/02_onboarding_390x844.png",
+      "bytes": 324494,
+      "note": "Global onboarding authority"
+    },
+    {
+      "id": "03_context_switcher",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/03_context_switcher_390x844.png",
+      "bytes": 132454,
+      "note": "Master chrome switcher"
+    },
+    {
+      "id": "04_personal_pulse",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/04_personal_pulse_390x844.png",
+      "bytes": 128808,
+      "note": "Personal V4.5 Pulse"
+    },
+    {
+      "id": "05_group_pulse",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/05_group_pulse_390x844.png",
+      "bytes": 346004,
+      "note": "Group/Community"
+    },
+    {
+      "id": "06_business_pulse",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/06_business_pulse_390x844.png",
+      "bytes": 91287,
+      "note": "Business V6"
+    },
+    {
+      "id": "07_quick_add_hub",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/07_quick_add_hub_390x844.png",
+      "bytes": 140502,
+      "note": "Personal Add hub"
+    },
+    {
+      "id": "08_expense_qa",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/08_expense_qa_390x844.png",
+      "bytes": 118134,
+      "note": "Expense QA attempt"
+    },
+    {
+      "id": "09_nested_sheet",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/09_nested_sheet_390x844.png",
+      "bytes": 118134,
+      "note": "Sheet/nested state if openable"
+    },
+    {
+      "id": "10_activity",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/10_activity_390x844.png",
+      "bytes": 150814,
+      "note": "Activity"
+    },
+    {
+      "id": "11_memory",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/11_memory_390x844.png",
+      "bytes": 142904,
+      "note": "Memory"
+    },
+    {
+      "id": "12_empty",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01.1/evidence/visual/html/12_empty_390x844.png",
+      "bytes": 324494,
+      "note": "Empty/global states"
+    }
+  ]
+}

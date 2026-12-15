@@ -124,7 +124,7 @@ private struct Nxt01ReferenceDetail: View {
                 case .onboarding: OnboardingPreview(onFinished: onBack)
                 case .contextSwitcher: ContextSwitcherDemo()
                 case .personalPulse:
-                    PulsePreview(label: "Personal", accent: MomentraTokens.personal, note: "PREVIEW_FIXTURE · no live balances")
+                    PersonalPulseScreen()
                 case .groupPulse:
                     PulsePreview(label: "Group", accent: MomentraTokens.group, note: "PREVIEW_FIXTURE · sample Moment chrome only")
                 case .businessPulse:
