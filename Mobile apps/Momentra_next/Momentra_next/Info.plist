@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.315259659778-mdc1l1fo69l2vitvk2c7tp5ak36bn34i</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>app.momentra.join</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>momentra</string>
+			</array>
+		</dict>
+	</array>
+	<key>MomentraAPIBaseURL</key>
+	<string>https://api.momentra.tech/</string>
+	<key>GOOGLE_WEB_CLIENT_ID</key>
+	<string>315259659778-vhau66jfi22k27rc8lbgueo3os92knrl.apps.googleusercontent.com</string>
+	<key>SENTRY_DSN</key>
+	<string></string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>whatsapp</string>
+		<string>sms</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

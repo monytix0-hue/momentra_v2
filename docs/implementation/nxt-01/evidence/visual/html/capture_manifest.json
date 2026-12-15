@@ -1,0 +1,35 @@
+{
+  "chrome": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/tools/browsers/chrome/linux-159.0.8154.59/chrome-linux64/chrome",
+  "results": [
+    {
+      "name": "master",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/visual/html/master_390x844.png",
+      "bytes": 132454
+    },
+    {
+      "name": "global",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/visual/html/global_390x844.png",
+      "bytes": 324494
+    },
+    {
+      "name": "personal",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/visual/html/personal_390x844.png",
+      "bytes": 128808
+    },
+    {
+      "name": "business",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/visual/html/business_390x844.png",
+      "bytes": 91287
+    },
+    {
+      "name": "group_community",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/visual/html/group_community_390x844.png",
+      "bytes": 346004
+    }
+  ]
+}

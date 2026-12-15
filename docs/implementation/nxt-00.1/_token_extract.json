@@ -1,0 +1,1208 @@
+{
+  "Master_V1_7": {
+    "size": 6886560,
+    "css_var_count": 36,
+    "var_samples": {
+      "--surface": "#16283d",
+      "--master-header-accent": "#76d9fa",
+      "--master-header-ink": "#122c38\\\">\\u003cdiv class=\\\"master-chrome\\\">\\u003cspan class=\\\"master-no-qr\\\" aria-hidden=\\\"true\\\">\\u003c/span>\\u003cimg alt=\\\"Momentra\\\" src=\\\"data:image/png",
+      "--tone": "'+c+'\\\">\\u003cspan class=\\\"w41-tileicon\\\">'+vi(Wschema40[ks[0]].icon)+'\\u003c/span>\\u003cstrong>'+t+'\\u003c/strong>\\u003csmall>'+s+'\\u003c/small>\\u003cb>'+ks.filter(Wallowed41).reduce((n,k)=>n+W40()[k].filter(x=>Wread40(k,x)).length,0)+' records \\u203a\\u003c/b>\\u003c/button>').join('')+'\\u003c/div>'+btn(vi('document')+' Documents & contracts',\\\"Wlist40('documents')\\\",'full')+btn(vi('activity')+' Activity & changes','Wactivity40()','full')+btn(vi('people')+' Team & permissions','Wteam41()','full')+btn(vi('calendar')+' Wedding day','Wday40()','primary full')",
+      "--bg": "#0b1525",
+      "--line": "#2b4055",
+      "--text": "#f4f7fc",
+      "--muted": "#b6c6d8",
+      "--accent": "#BCA8FA",
+      "--mint": "#A6EDCE",
+      "--peach": "#ffcc9e",
+      "--cp": "#cabbff",
+      "--ct": "#17273d",
+      "--cl": "#34445e",
+      "--cm": "#b8c6d9",
+      "--cg": "#9de8c4",
+      "--cy": "#ffcf9f",
+      "--p80-ink": "#211a36",
+      "--p80-lv": "#bca8fa",
+      "--p80-mint": "#8de6c0",
+      "--p80-panel": "#18293d",
+      "--goal-accent": "#c6b4fb",
+      "--goal-mint": "#8de6c0",
+      "--goal-surface": "#17283b",
+      "--c88-accent": "#bda8f8",
+      "--c88-ink": "#211a36",
+      "--c88-border": "#334961",
+      "--c88-card": "#182a3c",
+      "--c88-muted": "#afc0d4",
+      "--violet": "#C8B5FF",
+      "--orange": "#ffc488",
+      "--member-tone": "'+tone21[i%6]+'\\\">'+(x.guest?vi('guest'):esc(x.name.slice(0,2).toUpperCase()))+'\\u003c/span>'",
+      "--tile": "'+c+'\\\" onclick=\\\"'+call+'\\\">'+C50art(a)+'\\u003cstrong>'+esc(t)+'\\u003c/strong>\\u003csmall>'+esc(sub)+'\\u003c/small>\\u003c/button>'",
+      "--pct": "'+Math.min(100,n/Math.max(1,x.capacity)*100)+'%\\\">\\u003cspan>'+n+'/'+x.capacity+'\\u003c/span>\\u003c/span>\\u003cstrong>'+esc(x.title)+'\\u003c/strong>\\u003csmall>'+esc(Wname40('ceremonies',x.ceremony))+'\\u003c/small>\\u003c/button>'",
+      "--t": "'+t+'\\\"':'')+'>'+C50ico(k)+'\\u003c/span>'",
+      "--p": "'+p+'%\\\">\\u003cspan>'+esc(m.target?m.pct+'%':'\\u2014')+'\\u003c/span>\\u003c/span>\\u003c/div>\\u003cdiv class=\\\"p80-progress-track\\\">\\u003ci style=\\\"width:'+p+'%\\\">\\u003c/i>\\u003c/div>\\u003cdiv class=\\\"g85-inline\\\">\\u003cspan>\\u003csmall>Remaining\\u003c/small>\\u003cstrong>'+esc(G85fmt(m.left,m,g))+'\\u003c/strong>\\u003c/span>\\u003cspan>\\u003csmall>Time\\u003c/small>\\u003cstrong>'+esc(G85deadline(d))+'\\u003c/strong>\\u003c/span>\\u003c/div>\\u003c/div>'"
+    },
+    "top_hex": [
+      [
+        "#BCA8FA",
+        95
+      ],
+      [
+        "#C8B5FF",
+        61
+      ],
+      [
+        "#211A36",
+        49
+      ],
+      [
+        "#8DE6C0",
+        39
+      ],
+      [
+        "#A6EDCE",
+        30
+      ],
+      [
+        "#76D9FA",
+        24
+      ],
+      [
+        "#14121B",
+        23
+      ],
+      [
+        "#D5C5F5",
+        20
+      ],
+      [
+        "#30264B",
+        19
+      ],
+      [
+        "#34475F",
+        19
+      ],
+      [
+        "#101B2B",
+        18
+      ],
+      [
+        "#17283B",
+        18
+      ],
+      [
+        "#C7B7F4",
+        18
+      ],
+      [
+        "#A8E6C7",
+        17
+      ],
+      [
+        "#FFF",
+        17
+      ],
+      [
+        "#304D64",
+        16
+      ],
+      [
+        "#142438",
+        16
+      ],
+      [
+        "#A9DCF4",
+        15
+      ],
+      [
+        "#182B40",
+        15
+      ],
+      [
+        "#B4C2D7",
+        15
+      ],
+      [
+        "#FBBF24",
+        15
+      ],
+      [
+        "#19354B",
+        13
+      ],
+      [
+        "#F4D8AC",
+        13
+      ],
+      [
+        "#F8D3A1",
+        13
+      ],
+      [
+        "#F1F5F9",
+        11
+      ]
+    ],
+    "fonts": [
+      [
+        "Georgia,serif",
+        1
+      ],
+      [
+        "system-ui,-apple-system,BlinkMacSystemFont,sans-serif",
+        1
+      ]
+    ],
+    "radii": [
+      [
+        "12px",
+        59
+      ],
+      [
+        "14px",
+        45
+      ],
+      [
+        "50%",
+        45
+      ],
+      [
+        "13px",
+        44
+      ],
+      [
+        "16px",
+        36
+      ],
+      [
+        "15px",
+        30
+      ],
+      [
+        "20px",
+        29
+      ],
+      [
+        "10px",
+        28
+      ],
+      [
+        "11px",
+        21
+      ],
+      [
+        "18px",
+        17
+      ],
+      [
+        "17px",
+        17
+      ],
+      [
+        "9px",
+        14
+      ],
+      [
+        "0",
+        14
+      ],
+      [
+        "22px",
+        13
+      ],
+      [
+        "30px",
+        12
+      ]
+    ],
+    "anim_snippets": 40,
+    "screen_id_count": 37,
+    "screen_id_sample": [
+      "DEMO_",
+      "Fund",
+      "b86-demo-sofa",
+      "budget",
+      "celebration-",
+      "event",
+      "finance",
+      "fund",
+      "general",
+      "guest-card",
+      "invitation",
+      "invite",
+      "l70-",
+      "living-",
+      "loading",
+      "master-index-trigger",
+      "master-payload",
+      "o10-",
+      "office",
+      "offsite-",
+      "owner",
+      "p80-",
+      "p83-demo-",
+      "policy-",
+      "profile",
+      "series",
+      "stage",
+      "status",
+      "story44",
+      "storyOverlay44"
+    ],
+    "sheet_hits": 3
+  },
+  "Global_V1_4": {
+    "size": 191284,
+    "css_var_count": 23,
+    "var_samples": {
+      "--canvas": "#070e19",
+      "--bg": "#0b1525",
+      "--panel": "#111e30",
+      "--card": "#17283c",
+      "--line": "#293e53",
+      "--text": "#f0f5fc",
+      "--muted": "#a7bbcf",
+      "--mint": "#8de6c0",
+      "--purple": "#bca8fa",
+      "--cyan": "#76d9fa",
+      "--amber": "#ffcf91",
+      "--red": "#ffb0b5",
+      "--accent": "var(--brand-gold)",
+      "--ink": "var(--brand-ink)",
+      "--brand-orange": "#ED801E",
+      "--brand-gold": "#F5A623",
+      "--brand-light": "#FFD59A",
+      "--brand-ink": "#291B0D",
+      "--context-accent": "#BCA8FA",
+      "--be-gold": "#f5a623",
+      "--be-light": "#ffdcaa",
+      "--be-muted": "#a7bbcf",
+      "--tour-accent": "'+a+'\">'+head('MEMORY \u00b7 EXAMPLE','Your month in moments','memory')+'<div class=\"tour-mini-grid two\"><div>'+icon('goal')+'<strong>Goal reached</strong><small>Your savings milestone</small></div><div>'+icon('people')+'<strong>Trip highlights</strong><small>Shared plans & memories</small></div></div><div class=\"tour-mini-footer\">'+icon('secure')+'<span>Keep each context\u2019s records within its own access boundary.</span></div></div>'"
+    },
+    "top_hex": [
+      [
+        "#8DE6C0",
+        48
+      ],
+      [
+        "#B99469",
+        22
+      ],
+      [
+        "#FFE3AE",
+        22
+      ],
+      [
+        "#F8D3A1",
+        20
+      ],
+      [
+        "#F5A623",
+        18
+      ],
+      [
+        "#FFE3B6",
+        10
+      ],
+      [
+        "#17283C",
+        6
+      ],
+      [
+        "#F0F5FC",
+        6
+      ],
+      [
+        "#BCA8FA",
+        5
+      ],
+      [
+        "#76D9FA",
+        5
+      ],
+      [
+        "#0B1525",
+        4
+      ],
+      [
+        "#FFCF91",
+        4
+      ],
+      [
+        "#142438",
+        3
+      ],
+      [
+        "#291B0D",
+        3
+      ],
+      [
+        "#263C50",
+        3
+      ],
+      [
+        "#65452E",
+        3
+      ],
+      [
+        "#7D6BB4",
+        3
+      ],
+      [
+        "#F5AE49",
+        3
+      ],
+      [
+        "#293E53",
+        2
+      ],
+      [
+        "#A7BBCF",
+        2
+      ],
+      [
+        "#FFB0B5",
+        2
+      ],
+      [
+        "#1B3045",
+        2
+      ],
+      [
+        "#9DEBC9",
+        2
+      ],
+      [
+        "#0006",
+        2
+      ],
+      [
+        "#251C3D",
+        2
+      ]
+    ],
+    "fonts": [],
+    "radii": [
+      [
+        "12px",
+        9
+      ],
+      [
+        "10px",
+        8
+      ],
+      [
+        "50%",
+        6
+      ],
+      [
+        "15px",
+        6
+      ],
+      [
+        "14px",
+        5
+      ],
+      [
+        "22px",
+        4
+      ],
+      [
+        "16px",
+        4
+      ],
+      [
+        "20px",
+        4
+      ],
+      [
+        "4px",
+        3
+      ],
+      [
+        "0",
+        3
+      ],
+      [
+        "18px",
+        2
+      ],
+      [
+        "5px",
+        2
+      ],
+      [
+        "8px",
+        1
+      ],
+      [
+        "21px",
+        1
+      ],
+      [
+        "100%",
+        1
+      ]
+    ],
+    "anim_snippets": 14,
+    "screen_id_count": 36,
+    "screen_id_sample": [
+      "appHeader",
+      "assets",
+      "bizMode",
+      "bottomNav",
+      "catalog",
+      "catalogList",
+      "celebration",
+      "coliving",
+      "community",
+      "consent",
+      "consentError",
+      "content",
+      "customliving",
+      "err-",
+      "family",
+      "flatmates",
+      "goals",
+      "inspector",
+      "offsite",
+      "overlay",
+      "phone",
+      "progressBar",
+      "progressLabel",
+      "purchase",
+      "screenCount",
+      "search",
+      "searchIcon",
+      "sheetContent",
+      "sheetTitle",
+      "shell"
+    ],
+    "sheet_hits": 0
+  },
+  "Personal_V4_5": {
+    "size": 167812,
+    "css_var_count": 2,
+    "var_samples": {
+      "--surface": "#19354b",
+      "--tone": "$"
+    },
+    "top_hex": [
+      [
+        "#76D9FA",
+        24
+      ],
+      [
+        "#D5C5F5",
+        19
+      ],
+      [
+        "#A8E6C7",
+        17
+      ],
+      [
+        "#304D64",
+        16
+      ],
+      [
+        "#A9DCF4",
+        14
+      ],
+      [
+        "#F4D8AC",
+        13
+      ],
+      [
+        "#F1F5F9",
+        10
+      ],
+      [
+        "#19354B",
+        10
+      ],
+      [
+        "#FFC3AD",
+        10
+      ],
+      [
+        "#081426",
+        9
+      ],
+      [
+        "#30264B",
+        9
+      ],
+      [
+        "#AABDD0",
+        9
+      ],
+      [
+        "#142438",
+        8
+      ],
+      [
+        "#10243A",
+        7
+      ],
+      [
+        "#79E9BC",
+        6
+      ],
+      [
+        "#C5E88C",
+        6
+      ],
+      [
+        "#EBA7BB",
+        5
+      ],
+      [
+        "#3A3023",
+        4
+      ],
+      [
+        "#0B1525",
+        4
+      ],
+      [
+        "#594578",
+        4
+      ],
+      [
+        "#101B2B",
+        4
+      ],
+      [
+        "#FFCF71",
+        4
+      ],
+      [
+        "#91A8FF",
+        4
+      ],
+      [
+        "#203C51",
+        3
+      ],
+      [
+        "#0009",
+        3
+      ]
+    ],
+    "fonts": [],
+    "radii": [
+      [
+        "16px",
+        8
+      ],
+      [
+        "20px",
+        3
+      ],
+      [
+        "10px",
+        3
+      ],
+      [
+        "50%",
+        3
+      ],
+      [
+        "12px",
+        3
+      ],
+      [
+        "14px",
+        2
+      ],
+      [
+        "26px 26px 0 0",
+        1
+      ],
+      [
+        "9px",
+        1
+      ],
+      [
+        "24px 24px 0 0",
+        1
+      ],
+      [
+        "28px",
+        1
+      ],
+      [
+        "24px",
+        1
+      ],
+      [
+        "22px",
+        1
+      ],
+      [
+        "11px",
+        1
+      ],
+      [
+        "0",
+        1
+      ],
+      [
+        "12px 12px 0 0",
+        1
+      ]
+    ],
+    "anim_snippets": 10,
+    "screen_id_count": 77,
+    "screen_id_sample": [
+      "ab",
+      "abal",
+      "accountnew",
+      "adate",
+      "aerr",
+      "alimit",
+      "already",
+      "amount",
+      "an",
+      "aname",
+      "atype",
+      "bed",
+      "cat",
+      "catsearch",
+      "cost",
+      "country4",
+      "creditextra",
+      "cur",
+      "cur4",
+      "date",
+      "desc",
+      "details",
+      "dt4",
+      "duration",
+      "err",
+      "eventtime",
+      "hours",
+      "impact",
+      "lang4",
+      "m4amount"
+    ],
+    "sheet_hits": 0
+  },
+  "Group_V9": {
+    "size": 1810912,
+    "css_var_count": 34,
+    "var_samples": {
+      "--bg": "#0b1525",
+      "--surface": "#16283d",
+      "--line": "#2b4055",
+      "--text": "#f4f7fc",
+      "--muted": "#b6c6d8",
+      "--accent": "#BCA8FA",
+      "--mint": "#A6EDCE",
+      "--peach": "#ffcc9e",
+      "--cp": "#cabbff",
+      "--ct": "#17273d",
+      "--cl": "#34445e",
+      "--cm": "#b8c6d9",
+      "--cg": "#9de8c4",
+      "--cy": "#ffcf9f",
+      "--p80-ink": "#211a36",
+      "--p80-lv": "#bca8fa",
+      "--p80-mint": "#8de6c0",
+      "--p80-panel": "#18293d",
+      "--goal-accent": "#c6b4fb",
+      "--goal-mint": "#8de6c0",
+      "--goal-surface": "#17283b",
+      "--tone": "'+c+'\"><span class=\"w41-tileicon\">'+vi(Wschema40[ks[0]].icon)+'</span><strong>'+t+'</strong><small>'+s+'</small><b>'+ks.filter(Wallowed41).reduce((n,k)=>n+W40()[k].filter(x=>Wread40(k,x)).length,0)+' records \u203a</b></button>').join('')+'</div>'+btn(vi('document')+' Documents & contracts',\"Wlist40('documents')\",'full')+btn(vi('activity')+' Activity & changes','Wactivity40()','full')+btn(vi('people')+' Team & permissions','Wteam41()','full')+btn(vi('calendar')+' Wedding day','Wday40()','primary full')",
+      "--c88-accent": "#bda8f8",
+      "--c88-ink": "#211a36",
+      "--c88-border": "#334961",
+      "--c88-card": "#182a3c",
+      "--c88-muted": "#afc0d4",
+      "--violet": "#C8B5FF",
+      "--orange": "#ffc488",
+      "--member-tone": "'+tone21[i%6]+'\">'+(x.guest?vi('guest'):esc(x.name.slice(0,2).toUpperCase()))+'</span>'",
+      "--tile": "'+c+'\" onclick=\"'+call+'\">'+C50art(a)+'<strong>'+esc(t)+'</strong><small>'+esc(sub)+'</small></button>'",
+      "--pct": "'+Math.min(100,n/Math.max(1,x.capacity)*100)+'%\"><span>'+n+'/'+x.capacity+'</span></span><strong>'+esc(x.title)+'</strong><small>'+esc(Wname40('ceremonies',x.ceremony))+'</small></button>'",
+      "--t": "'+t+'\"':'')+'>'+C50ico(k)+'</span>'",
+      "--p": "'+p+'%\"><span>'+esc(m.target?m.pct+'%':'\u2014')+'</span></span></div><div class=\"p80-progress-track\"><i style=\"width:'+p+'%\"></i></div><div class=\"g85-inline\"><span><small>Remaining</small><strong>'+esc(G85fmt(m.left,m,g))+'</strong></span><span><small>Time</small><strong>'+esc(G85deadline(d))+'</strong></span></div></div>'"
+    },
+    "top_hex": [
+      [
+        "#BCA8FA",
+        93
+      ],
+      [
+        "#C8B5FF",
+        61
+      ],
+      [
+        "#211A36",
+        49
+      ],
+      [
+        "#8DE6C0",
+        39
+      ],
+      [
+        "#A6EDCE",
+        30
+      ],
+      [
+        "#14121B",
+        23
+      ],
+      [
+        "#34475F",
+        19
+      ],
+      [
+        "#C7B7F4",
+        18
+      ],
+      [
+        "#FFF",
+        17
+      ],
+      [
+        "#17283B",
+        17
+      ],
+      [
+        "#182B40",
+        15
+      ],
+      [
+        "#B4C2D7",
+        15
+      ],
+      [
+        "#FBBF24",
+        15
+      ],
+      [
+        "#101B2B",
+        14
+      ],
+      [
+        "#F8D3A1",
+        13
+      ],
+      [
+        "#0A0909",
+        11
+      ],
+      [
+        "#E5E2E1",
+        11
+      ],
+      [
+        "#1C1A24",
+        11
+      ],
+      [
+        "#252332",
+        11
+      ],
+      [
+        "#323042",
+        11
+      ],
+      [
+        "#22C55E",
+        11
+      ],
+      [
+        "#192A3D",
+        10
+      ],
+      [
+        "#30264B",
+        10
+      ],
+      [
+        "#FFC488",
+        10
+      ],
+      [
+        "#A8A19E",
+        10
+      ]
+    ],
+    "fonts": [
+      [
+        "Georgia,serif",
+        1
+      ],
+      [
+        "system-ui,-apple-system,BlinkMacSystemFont,sans-serif",
+        1
+      ]
+    ],
+    "radii": [
+      [
+        "12px",
+        53
+      ],
+      [
+        "13px",
+        44
+      ],
+      [
+        "14px",
+        42
+      ],
+      [
+        "50%",
+        42
+      ],
+      [
+        "15px",
+        30
+      ],
+      [
+        "16px",
+        28
+      ],
+      [
+        "20px",
+        26
+      ],
+      [
+        "10px",
+        24
+      ],
+      [
+        "11px",
+        20
+      ],
+      [
+        "17px",
+        17
+      ],
+      [
+        "18px",
+        16
+      ],
+      [
+        "0",
+        13
+      ],
+      [
+        "9px",
+        13
+      ],
+      [
+        "30px",
+        12
+      ],
+      [
+        "22px",
+        12
+      ]
+    ],
+    "anim_snippets": 40,
+    "screen_id_count": 306,
+    "screen_id_sample": [
+      "DEMO_",
+      "Fund",
+      "ageBand37",
+      "airlineUrl34",
+      "amount24",
+      "apply33",
+      "attachBookings34",
+      "attendeeApply37",
+      "attendees37",
+      "auditActions28",
+      "auditCats28",
+      "auditResults28",
+      "b23_",
+      "b86-demo-sofa",
+      "b86-error",
+      "b86-price-preview",
+      "b86-split-setup",
+      "bg",
+      "bookingList25",
+      "brightPass34",
+      "budget",
+      "c50-audit",
+      "c50-budget",
+      "c50-budget-",
+      "c50-check",
+      "c50-cohost",
+      "c50-dress",
+      "c50-ed",
+      "c50-ee",
+      "c50-ef"
+    ],
+    "sheet_hits": 3
+  },
+  "Business_V6": {
+    "size": 4084972,
+    "css_var_count": 40,
+    "var_samples": {
+      "--canvas": "#0b1627",
+      "--panel": "#10243a",
+      "--card": "#193448",
+      "--border": "#385167",
+      "--mint": "#79e9bc",
+      "--action": "#00dca0",
+      "--text": "#f4f8fc",
+      "--muted": "#a5bed2",
+      "--brand-orange": "#ff9b32",
+      "--brand-gold": "#ffcf71",
+      "--personal": "#76d9fa",
+      "--group": "#bca8fa",
+      "--business": "#00dca0",
+      "--accent": "var(--business)",
+      "--story-canvas": "#100f20",
+      "--story-panel": "#29203e",
+      "--success": "#79e9bc",
+      "--warning": "#ffcf71",
+      "--error": "#ff9cae",
+      "--info": "#76d9fa",
+      "--surface": "#13283a",
+      "--lavender": "#d4c5ff",
+      "--cyan": "#a3e8fa",
+      "--amber": "#ffdc91",
+      "--peach": "#ffc6af",
+      "--radius": "20px",
+      "--business-canvas": "#081426",
+      "--business-panel": "#10243a",
+      "--business-card": "#19354b",
+      "--business-border": "#304d64",
+      "--business-mint": "#79e9bc",
+      "--business-action": "#36e5a7",
+      "--business-muted": "#9eb5cc",
+      "--business-violet": "#bba0ff",
+      "--td-bg": "#081426",
+      "--td-surface": "#10243a",
+      "--td-card": "#19354b",
+      "--td-mint": "#79e9bc",
+      "--td-text": "#f4f7fc",
+      "--td-muted": "#a9bed1"
+    },
+    "top_hex": [
+      [
+        "#79E9BC",
+        120
+      ],
+      [
+        "#10243A",
+        55
+      ],
+      [
+        "#19354B",
+        55
+      ],
+      [
+        "#F4F7FC",
+        41
+      ],
+      [
+        "#123D35",
+        38
+      ],
+      [
+        "#A9BED1",
+        32
+      ],
+      [
+        "#081426",
+        27
+      ],
+      [
+        "#304D64",
+        27
+      ],
+      [
+        "#385167",
+        22
+      ],
+      [
+        "#BCA8FA",
+        20
+      ],
+      [
+        "#20473F",
+        19
+      ],
+      [
+        "#76D9FA",
+        17
+      ],
+      [
+        "#FFCF71",
+        15
+      ],
+      [
+        "#36E5A7",
+        14
+      ],
+      [
+        "#9EB5CC",
+        13
+      ],
+      [
+        "#FFC1A2",
+        10
+      ],
+      [
+        "#00DCA0",
+        8
+      ],
+      [
+        "#D4C5FF",
+        8
+      ],
+      [
+        "#123C32",
+        8
+      ],
+      [
+        "#94A3B8",
+        7
+      ],
+      [
+        "#292E4E",
+        7
+      ],
+      [
+        "#0009",
+        6
+      ],
+      [
+        "#1E293B",
+        6
+      ],
+      [
+        "#FFDC91",
+        6
+      ],
+      [
+        "#FFC6AF",
+        6
+      ]
+    ],
+    "fonts": [
+      [
+        "Inter,Arial,sans-serif",
+        8
+      ],
+      [
+        "'Plus Jakarta Sans','Inter',Arial,sans-serif",
+        8
+      ],
+      [
+        "'Plus Jakarta Sans', sans-serif",
+        2
+      ],
+      [
+        "'Plus Jakarta Sans',Inter,system-ui,sans-serif",
+        1
+      ],
+      [
+        "'Plus Jakarta Sans',Arial,sans-serif",
+        1
+      ],
+      [
+        "'Plus Jakarta Sans',Inter,Arial,sans-serif",
+        1
+      ]
+    ],
+    "radii": [
+      [
+        "12px",
+        28
+      ],
+      [
+        "14px",
+        17
+      ],
+      [
+        "16px",
+        16
+      ],
+      [
+        "13px",
+        14
+      ],
+      [
+        "15px",
+        13
+      ],
+      [
+        "50%",
+        12
+      ],
+      [
+        "18px",
+        12
+      ],
+      [
+        "10px",
+        10
+      ],
+      [
+        "8px",
+        10
+      ],
+      [
+        "20px",
+        10
+      ],
+      [
+        "4px",
+        9
+      ],
+      [
+        "0",
+        8
+      ],
+      [
+        "28px",
+        7
+      ],
+      [
+        "9px",
+        7
+      ],
+      [
+        "30px",
+        7
+      ]
+    ],
+    "anim_snippets": 21,
+    "screen_id_count": 28,
+    "screen_id_sample": [
+      "JW-",
+      "PB-",
+      "PLAN-",
+      "PO-0031",
+      "SO-0042",
+      "TR-",
+      "a1",
+      "a2",
+      "a3",
+      "client",
+      "co1",
+      "co2",
+      "cr1",
+      "cr2",
+      "cr3",
+      "engagement",
+      "invoiceSummary81",
+      "leads",
+      "opening",
+      "own",
+      "quickAmount8",
+      "reach",
+      "retention",
+      "sales",
+      "setup72",
+      "traffic",
+      "txForm",
+      "v8InvoiceTotal"
+    ],
+    "sheet_hits": 177
+  }
+}

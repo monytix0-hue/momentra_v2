@@ -1,0 +1,20 @@
+
+> Task :app:compileDebugKotlin
+w: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/designsystem/MomentraDesignComponents.kt:213:77 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/designsystem/MomentraDesignComponents.kt:410:48 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/designsystem/MomentraIconRegistry.kt:21:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/designsystem/MomentraDesignComponents.kt:213:77 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/designsystem/MomentraDesignComponents.kt:410:48 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/designsystem/MomentraIconRegistry.kt:21:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+
+BUILD SUCCESSFUL in 19s
+8 actionable tasks: 1 executed, 7 up-to-date
+Configuration cache entry reused.

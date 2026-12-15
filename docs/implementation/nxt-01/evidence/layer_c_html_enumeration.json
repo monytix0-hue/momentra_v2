@@ -1,0 +1,29 @@
+{
+  "csv_baseline_count": 191,
+  "html_explicit_ids": [],
+  "html_explicit_count": 0,
+  "state_keyword_hits": {
+    "loading": 71,
+    "error": 672,
+    "empty": 487,
+    "sheet": 2228,
+    "modal": 152,
+    "story": 537,
+    "confirm": 298,
+    "picker": 258,
+    "nested": 877,
+    "offline": 126,
+    "success": 110,
+    "drilldown": 88,
+    "skeleton": 40,
+    "deferred": 2
+  },
+  "sources": [
+    "complete/Momentra_Master_Unified_V1_7_Complete.html",
+    "complete/Momentra_Global_App_States_V1_4_Complete.html",
+    "personal/Momentra_Personal_Unified_V4_5.html",
+    "momentra business screens/momentra_business_unified_v6.html",
+    "group/commnunity/Momentra_Group_Unified_V9_0_Community_V2_3_Roles.html"
+  ],
+  "note": "IDs extracted from HTML attributes/JS navigators only \u2014 not invented"
+}
