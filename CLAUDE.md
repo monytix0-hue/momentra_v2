@@ -9,9 +9,9 @@ Deeper architecture: docs/architecture/ARCHITECTURE.md and docs/architecture/BUS
 
 Directory map
 Path	What it is
-backend/typescript/	Live API (momentra-api): Express, /v1 + /admin/api. Entry: src/index.ts, src/app.ts. Modules under src/modules/ (account, ai, analytics, business, collaboration, device, finance, governance, media, memory, moment, notifications, personal, projection, story, telemetry, work). Platform kit: src/platform/. Tests: tests/.
-backend/workers/	BullMQ workers: outbox-dispatcher, projection, notification, scheduler, memory, analytics. Run via npm scripts in backend/typescript.
-backend/python/fastapi-ai/	Optional FastAPI compute plane (narrative/forecast). No CRUD, no unrestricted DB. Internal key: MOMENTRA_AI_INTERNAL_KEY.
+backend/api/	Live API (momentra-api): Express, /v1 + /admin/api. Entry: src/index.ts, src/app.ts. Modules under src/modules/ (account, ai, analytics, business, collaboration, device, finance, governance, media, memory, moment, notifications, personal, projection, story, telemetry, work). Platform kit: src/platform/. Tests: tests/.
+backend/workers/	BullMQ workers: outbox-dispatcher, projection, notification, scheduler, memory, analytics. Run via npm scripts in backend/api.
+backend/intelligence-api/	Optional FastAPI compute plane (narrative/forecast). No CRUD, no unrestricted DB. Internal key: MOMENTRA_AI_INTERNAL_KEY.
 backend/deploy/dokploy/	VPS Compose notes. Root docker-compose.yml + root Dockerfile are what Dokploy uses.
 frds/migrations/	Postgres schema source of truth (V001–V105+), buckets personal/, group/, business/, shared/. Apply order: frds/manifest/MIGRATION_ORDER.txt.
 momentra/	iOS SwiftUI app (momentra.xcodeproj). App code: momentra/momentra/ (momentraApp.swift, API/APIClient.swift, Shell/). Widget: MomentraWidgetExtension/. Tests: momentraTests/.
@@ -24,7 +24,7 @@ reference/	Product RFC/docx/xlsx source docs. Read only when a requirement is un
 scripts/	QA/Figma helper scripts (scripts/qa/, scripts/figma/).
 firestore.rules, firebase.json	Firebase project momentra-v2. Apps also have GoogleService-Info.plist / google-services.json (tracked client config).
 Commands
-API (from backend/typescript/; loads backend/.env):
+API (from backend/api/; loads backend/.env):
 
 
 npm install
@@ -56,7 +56,7 @@ Do not hand-edit generated design files (**/Design/Generated/**, apk/.../ui/them
 Keep iOS and Android shells in parity when you change a user-facing surface. Figma file: see figma.config.json.
 Prefer git commit only when asked. Do not force-push, and do not schedule/deploy.
 Env files (names only)
-Local .env files exist at backend/.env, backend/typescript/.env, and admin-dashboard/.env (all gitignored). Typical names:
+Local .env files exist at backend/.env, backend/api/.env, and admin-dashboard/.env (all gitignored). Typical names:
 
 PORT, NODE_ENV, MOMENTRA_ENV, DATABASE_URL, DATABASE_URL_DIRECT, DB_POOL_*, SUPABASE_URL, SUPABASE_SECRET_KEY, MEDIA_BUCKET, REDIS_URL, FIREBASE_PROJECT_ID, FIREBASE_SERVICE_ACCOUNT_JSON, FIREBASE_WEB_API_KEY, ALLOW_DEV_AUTH, CORS_ORIGINS, ADMIN_API_KEY, ADMIN_CORS_ORIGINS, SCHEMA_RELEASE, FEATURE_FLAGS, SENTRY_DSN, GOVERNANCE_FAIL_OPEN, MOMENTRA_AI_INTERNAL_KEY, MOMENTRA_IDENTITY_NAMESPACE / MOMENTRA_UUID_NAMESPACE, PUBLIC_APP_ORIGIN, INVITE_DISPLAY_ORIGIN.
 

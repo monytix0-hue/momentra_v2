@@ -30,7 +30,7 @@ FIREBASE_PROJECT_ID=momentra-v2
 FIREBASE_SERVICE_ACCOUNT_JSON=...
 # FCM: paste service account JSON as one line. Restart notification-worker only.
 # Verify: worker log should include "fcm":true / outcome fcm_ready
-# Ops scripts (from backend/typescript): check-fcm-activation.mjs, fcm-smoke-send.mjs
+# Ops scripts (from backend/api): check-fcm-activation.mjs, fcm-smoke-send.mjs
 ALLOW_DEV_AUTH=0
 GOVERNANCE_FAIL_OPEN=0
 SUPABASE_URL=...

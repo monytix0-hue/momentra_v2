@@ -22,7 +22,7 @@ services:
       retries: 20
     volumes:
       - momentra_wp_p21_test_pgdata:/var/lib/postgresql/data
-      - ./backend/typescript/scripts/wp-p21a-test-db-init.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+      - ./backend/api/scripts/wp-p21a-test-db-init.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
 
 volumes:
   momentra_wp_p21_test_pgdata:

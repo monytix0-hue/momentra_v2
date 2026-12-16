@@ -137,7 +137,7 @@ services:
 
   fastapi-ai:
     build:
-      context: ../../python/fastapi-ai
+      context: ../../intelligence-api
       dockerfile: Dockerfile
     restart: unless-stopped
     env_file:

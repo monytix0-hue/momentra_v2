@@ -23,8 +23,8 @@ import { config } from '../src/platform/config';
 import { insertDomainEventAndOutbox } from '../src/platform/events/outbox';
 import type { RequestContext } from '../src/platform/request-context/context';
 import {
-  claimOutboxBatch,
   dispatchOneOutboxEvent,
+  type OutboxClaimedRow,
 } from '../src/platform/queue/outbox-dispatch';
 import { closeQueues, enqueueOutboxJob, startOutboxWorker } from '../src/platform/queue/outbox-queue';
 import { closeRedis, getRedis } from '../src/platform/redis/client';
@@ -89,6 +89,34 @@ async function createPersonalMoment(uid: string, momentTypeCode: string): Promis
 
 async function createLifeOpsMoment(uid: string): Promise<string> {
   return createPersonalMoment(uid, 'LIFE_RHYTHM');
+}
+
+async function outboxForDomainEvent(domainEventId: string): Promise<OutboxClaimedRow | undefined> {
+  const found = await getPool().query<OutboxClaimedRow>(
+    `SELECT outbox_event_id, domain_event_id, topic_code, partition_key
+     FROM events.outbox_event
+     WHERE domain_event_id = $1
+     ORDER BY created_at ASC
+     LIMIT 1`,
+    [domainEventId]
+  );
+  return found.rows[0];
+}
+
+async function claimOutboxById(outboxEventId: string, workerId: string): Promise<OutboxClaimedRow | undefined> {
+  const claimed = await getPool().query<OutboxClaimedRow>(
+    `UPDATE events.outbox_event
+     SET status = 'PROCESSING',
+         locked_by = $2,
+         locked_at = now(),
+         attempt_count = attempt_count + 1,
+         updated_at = now()
+     WHERE outbox_event_id = $1
+       AND status IN ('PENDING', 'FAILED')
+     RETURNING outbox_event_id, domain_event_id, topic_code, partition_key`,
+    [outboxEventId, workerId]
+  );
+  return claimed.rows[0];
 }
 
 async function activityRows(userId: string, expenseId?: string) {
@@ -282,21 +310,22 @@ describe('NXT-03.2D Personal Activity', { skip: !isolation }, () => {
     assert.equal(afterRetry.rowCount, 1);
 
     const domainEventId = rows.rows[0]!.source_event_id;
-    const claimed = await claimOutboxBatch(50, 'nxt032d-dup');
-    const mine = claimed.filter((row) => row.domain_event_id === domainEventId);
-    assert.ok(mine[0], 'expense outbox row missing');
-    await dispatchOneOutboxEvent(mine[0]!, { workerId: 'nxt032d-dup' });
+    const found = await outboxForDomainEvent(domainEventId);
+    assert.ok(found, 'expense outbox row missing');
+    const mine = await claimOutboxById(found!.outbox_event_id, 'nxt032d-dup');
+    assert.ok(mine, 'expense outbox row could not be claimed by id');
+    await dispatchOneOutboxEvent(mine!, { workerId: 'nxt032d-dup' });
     await enqueueOutboxJob({
-      outboxEventId: mine[0]!.outbox_event_id,
+      outboxEventId: mine!.outbox_event_id,
       domainEventId,
-      topicCode: mine[0]!.topic_code,
-      partitionKey: mine[0]!.partition_key,
+      topicCode: mine!.topic_code,
+      partitionKey: mine!.partition_key,
     });
     await enqueueOutboxJob({
-      outboxEventId: mine[0]!.outbox_event_id,
+      outboxEventId: mine!.outbox_event_id,
       domainEventId,
-      topicCode: mine[0]!.topic_code,
-      partitionKey: mine[0]!.partition_key,
+      topicCode: mine!.topic_code,
+      partitionKey: mine!.partition_key,
     });
 
     let acked = 0;
@@ -701,9 +730,11 @@ describe('NXT-03.2D Personal Activity', { skip: !isolation }, () => {
     );
     assert.equal(beforeUnsupported.rows[0]?.n, '0');
 
-    const claimed = await claimOutboxBatch(50, 'nxt032d-unsup');
-    const row = claimed.find((item) => item.outbox_event_id === synthetic.outboxEventId);
-    assert.ok(row, 'unsupported event was not claimed');
+    const found = await outboxForDomainEvent(synthetic.domainEventId);
+    assert.ok(found, 'unsupported event was not found by domain event id');
+    assert.equal(found!.outbox_event_id, synthetic.outboxEventId);
+    const row = await claimOutboxById(found!.outbox_event_id, 'nxt032d-unsup');
+    assert.ok(row, 'unsupported event could not be claimed by id');
     const published = await dispatchOneOutboxEvent(row!, { workerId: 'nxt032d-unsup' });
     assert.equal(published.outcome, 'published');
     await enqueueOutboxJob({

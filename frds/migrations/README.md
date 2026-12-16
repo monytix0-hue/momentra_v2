@@ -10,11 +10,11 @@ Files are grouped for browsing:
 | shared | `shared/` | Core platform, finance kernel, seeds, analytics, mixed files |
 
 **Apply order** is still `../manifest/MIGRATION_ORDER.txt` (basenames only).  
-Runner: `backend/typescript/scripts/migrate.ts` (resolves basename under these buckets).  
+Runner: `backend/api/scripts/migrate.ts` (resolves basename under these buckets).  
 Ledger: `public.momentra_migration_ledger` keys on basename — moving files does not re-apply.
 
 ```bash
-cd backend/typescript
+cd backend/api
 npx tsx scripts/migrate.ts --check-order   # CI guard
 npx tsx scripts/migrate.ts --install-only  # apply pending
 ```
