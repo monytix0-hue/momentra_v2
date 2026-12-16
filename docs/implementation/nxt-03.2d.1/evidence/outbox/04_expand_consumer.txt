@@ -1,0 +1,5 @@
+   consumer_code   |  status   | count 
+-------------------+-----------+-------
+ PROJECTION_WORKER | SUCCEEDED |   490
+(1 row)
+

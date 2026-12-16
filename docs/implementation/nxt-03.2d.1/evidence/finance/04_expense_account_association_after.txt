@@ -1,0 +1,5 @@
+ posted_personal_without_account 
+---------------------------------
+                               0
+(1 row)
+

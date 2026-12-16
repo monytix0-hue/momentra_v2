@@ -1,0 +1,5 @@
+ attempt_count |  status   
+---------------+-----------
+             1 | SUCCEEDED
+(1 row)
+

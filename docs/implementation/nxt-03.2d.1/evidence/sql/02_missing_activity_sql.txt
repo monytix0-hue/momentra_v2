@@ -1,0 +1,12 @@
+           domain_event_id            |          event_name           |              expense_id              | payload_status | expense_status |         financial_account_id         |         reversed_expense_id          | by_source | by_expense 
+--------------------------------------+-------------------------------+--------------------------------------+----------------+----------------+--------------------------------------+--------------------------------------+-----------+------------
+ 46da5ac6-773e-4225-b1cd-257c4b6bec91 | PersonalExpenseContextChanged | 0787cdaa-3f72-464f-afc5-7e63dfc35191 |                | VOIDED         | 1699b1f9-22fc-454f-96e9-8f42a6f4249e |                                      |         0 |          1
+ 7c6064e5-2204-49f6-9d91-73495463cdd1 | PersonalExpenseCreated        | 08c394d2-78f4-4e76-92e9-396cb705e136 |                | VOIDED         | 1699b1f9-22fc-454f-96e9-8f42a6f4249e | 0787cdaa-3f72-464f-afc5-7e63dfc35191 |         0 |          0
+ 462ed34c-d838-49a7-a430-259771ce3186 | PersonalExpenseCreated        | 3e6a6333-f8b2-45ec-998c-54a3ee532cef |                | POSTED         | e225295c-237c-4eca-8a19-c4635f04d9cd |                                      |         0 |          0
+ 82dbd11e-0806-41d1-bc10-d5d6e73f8aa2 | PersonalExpenseContextChanged | 3e6a6333-f8b2-45ec-998c-54a3ee532cef |                | POSTED         | e225295c-237c-4eca-8a19-c4635f04d9cd |                                      |         0 |          0
+ 75059b10-f499-404c-b128-909b4f650055 | PersonalExpenseCreated        | 50f52e17-7cbc-4600-a544-b11064b94105 |                | POSTED         | e225295c-237c-4eca-8a19-c4635f04d9cd |                                      |         0 |          0
+ c0fec0ea-0527-46cc-85a8-f6eb9b587b24 | PersonalExpenseCreated        | 1c1fe2d8-d394-4900-98eb-a6aeb35c0716 |                | POSTED         | e225295c-237c-4eca-8a19-c4635f04d9cd | 50f52e17-7cbc-4600-a544-b11064b94105 |         0 |          0
+ fa5873e1-cefd-48c1-a6d4-9e0f663184ac | PersonalExpenseCreated        | 12728515-467a-4fc1-b4e1-0d9fe0619f2c |                | VOIDED         | e225295c-237c-4eca-8a19-c4635f04d9cd |                                      |         0 |          0
+ daa953dc-2c75-405d-a274-a8180409f677 | PersonalExpenseVoided         | 12728515-467a-4fc1-b4e1-0d9fe0619f2c |                | VOIDED         | e225295c-237c-4eca-8a19-c4635f04d9cd |                                      |         0 |          0
+(8 rows)
+

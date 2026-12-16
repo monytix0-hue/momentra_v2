@@ -1,0 +1,1 @@
+/momentra-test-postgres running ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55432"}]}

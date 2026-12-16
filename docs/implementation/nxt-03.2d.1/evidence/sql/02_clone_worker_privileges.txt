@@ -1,0 +1,5 @@
+ outbox_select | consumer_insert | activity_select | superuser 
+---------------+-----------------+-----------------+-----------
+ t             | t               | t               | on
+(1 row)
+

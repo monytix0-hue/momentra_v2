@@ -1,0 +1,7 @@
+{"level":"info","worker":"projection-worker","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56382,"queue":"momentra-outbox"}
+{"level":"info","worker":"projection-worker","msg":"started"}
+{"level":"info","worker":"projection-worker","outboxEventId":"58383d1b-6271-4d50-9577-ed45cdd2145b","domainEventId":"4114bf12-6ad9-40c7-a58e-c37df78cc538","topic":"PERSONALEXPENSECREATED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"58383d1b-6271-4d50-9577-ed45cdd2145b","domainEventId":"4114bf12-6ad9-40c7-a58e-c37df78cc538","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"error","worker":"projection-worker","jobId":"b07f4f8e-b19b-4ae1-b26a-65a880d60f49:missing-retry:4e2ea694","err":"Error: activity_projection_incomplete: PERSONALEXPENSECREATED missing recent_activity for 7c6064e5-2204-49f6-9d91-73495463cdd1"}
+{"level":"info","worker":"projection-worker","outboxEventId":"aafbca3f-bbbc-40f8-9c88-ae9eb18e6679","domainEventId":"99dd0e1b-9459-46bb-996a-baee1d03c7d1","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"shutdown","signal":"SIGTERM"}

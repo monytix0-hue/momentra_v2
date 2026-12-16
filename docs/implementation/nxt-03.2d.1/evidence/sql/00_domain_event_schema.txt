@@ -1,0 +1,80 @@
+                                  Table "events.domain_event"
+         Column          |           Type           | Collation | Nullable |      Default      
+-------------------------+--------------------------+-----------+----------+-------------------
+ domain_event_id         | uuid                     |           | not null | gen_random_uuid()
+ event_name              | text                     |           | not null | 
+ event_version           | integer                  |           | not null | 1
+ domain_code             | text                     |           | not null | 
+ aggregate_type          | text                     |           | not null | 
+ aggregate_id            | uuid                     |           | not null | 
+ aggregate_version       | bigint                   |           |          | 
+ scope_type              | text                     |           |          | 
+ scope_id                | uuid                     |           |          | 
+ actor_user_id           | uuid                     |           |          | 
+ correlation_id          | uuid                     |           | not null | 
+ causation_id            | uuid                     |           |          | 
+ idempotency_key         | text                     |           |          | 
+ dedupe_key              | text                     |           |          | 
+ occurred_at             | timestamp with time zone |           | not null | now()
+ recorded_at             | timestamp with time zone |           | not null | now()
+ payload                 | jsonb                    |           | not null | '{}'::jsonb
+ payload_schema_version  | integer                  |           | not null | 1
+ metadata                | jsonb                    |           | not null | '{}'::jsonb
+ metadata_schema_version | integer                  |           | not null | 1
+ trace_id                | text                     |           |          | 
+ created_at              | timestamp with time zone |           | not null | now()
+Indexes:
+    "domain_event_pkey" PRIMARY KEY, btree (domain_event_id)
+    "ix_domain_event__aggregate_time" btree (aggregate_type, aggregate_id, occurred_at DESC)
+    "ix_domain_event__correlation_time" btree (correlation_id, occurred_at)
+    "ix_domain_event__name_time" btree (event_name, occurred_at DESC)
+    "ix_domain_event__scope_time" btree (scope_type, scope_id, occurred_at DESC) WHERE scope_type IS NOT NULL
+    "uq_domain_event__dedupe" UNIQUE, btree (dedupe_key) WHERE dedupe_key IS NOT NULL
+Check constraints:
+    "ck_domain_event__aggregate_version" CHECK (aggregate_version IS NULL OR aggregate_version > 0)
+    "ck_domain_event__domain" CHECK (domain_code = ANY (ARRAY['PERSONAL'::text, 'GROUP'::text, 'BUSINESS'::text, 'SHARED'::text, 'PLATFORM'::text]))
+    "ck_domain_event__event_version" CHECK (event_version > 0)
+    "ck_domain_event__metadata_schema" CHECK (metadata_schema_version > 0)
+    "ck_domain_event__name" CHECK (event_name ~ '^[A-Z][A-Za-z0-9]+$'::text)
+    "ck_domain_event__payload_schema" CHECK (payload_schema_version > 0)
+    "ck_domain_event__scope" CHECK (scope_type IS NULL OR (scope_type = ANY (ARRAY['USER'::text, 'MOMENT'::text, 'COMPANY'::text, 'PARTICIPANT'::text, 'TEAM'::text, 'RESOURCE'::text, 'GLOBAL'::text])))
+    "ck_domain_event__scope_id" CHECK (scope_type IS NULL AND scope_id IS NULL OR scope_type = 'GLOBAL'::text AND scope_id IS NULL OR scope_type IS NOT NULL AND scope_type <> 'GLOBAL'::text AND scope_id IS NOT NULL)
+Foreign-key constraints:
+    "fk_domain_event__actor" FOREIGN KEY (actor_user_id) REFERENCES core.user_profile(user_id) ON DELETE RESTRICT
+    "fk_domain_event__causation" FOREIGN KEY (causation_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+Referenced by:
+    TABLE "projection.attention_summary" CONSTRAINT "fk_attention_summary__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "audit.audit_record" CONSTRAINT "fk_audit_record__domain_event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.available_action" CONSTRAINT "fk_available_action__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.business_finance_snapshot" CONSTRAINT "fk_business_finance_snapshot__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.business_life" CONSTRAINT "fk_business_life__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.business_memory" CONSTRAINT "fk_business_memory__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.business_moments" CONSTRAINT "fk_business_moments__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.business_pulse" CONSTRAINT "fk_business_pulse__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "analytics.calculation_run" CONSTRAINT "fk_calculation_run__trigger_event" FOREIGN KEY (trigger_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "events.dead_letter_event" CONSTRAINT "fk_dead_letter_event__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE RESTRICT
+    TABLE "events.domain_event" CONSTRAINT "fk_domain_event__causation" FOREIGN KEY (causation_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "events.event_consumer_state" CONSTRAINT "fk_event_consumer_state__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE RESTRICT
+    TABLE "projection.group_finance_position" CONSTRAINT "fk_group_finance_position__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.group_finance_snapshot" CONSTRAINT "fk_group_finance_snapshot__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.group_life" CONSTRAINT "fk_group_life__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.group_memory" CONSTRAINT "fk_group_memory__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.group_moments" CONSTRAINT "fk_group_moments__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.group_pulse" CONSTRAINT "fk_group_pulse__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.life360" CONSTRAINT "fk_life360__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.moment_summary" CONSTRAINT "fk_moment_summary__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "platform.notification_decision_audit" CONSTRAINT "fk_notification_decision_audit__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "platform.notification_dispatch" CONSTRAINT "fk_notification_dispatch__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE CASCADE
+    TABLE "events.outbox_event" CONSTRAINT "fk_outbox_event__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE RESTRICT
+    TABLE "projection.pending_approval_summary" CONSTRAINT "fk_pending_approval_summary__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.personal_finance_snapshot" CONSTRAINT "fk_personal_finance_snapshot__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.personal_life" CONSTRAINT "fk_personal_life__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.personal_memory" CONSTRAINT "fk_personal_memory__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.personal_moments" CONSTRAINT "fk_personal_moments__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.personal_pulse" CONSTRAINT "fk_personal_pulse__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "platform.processing_checkpoint" CONSTRAINT "fk_processing_checkpoint__event" FOREIGN KEY (checkpoint_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.projection_state" CONSTRAINT "fk_projection_state__last_event" FOREIGN KEY (last_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "projection.recent_activity" CONSTRAINT "fk_recent_activity__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE RESTRICT
+    TABLE "projection.user_company_access" CONSTRAINT "fk_user_company_access__source_event" FOREIGN KEY (source_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+    TABLE "platform.user_notification" CONSTRAINT "fk_user_notification__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE SET NULL
+

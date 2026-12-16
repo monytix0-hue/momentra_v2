@@ -1,0 +1,54 @@
+           outbox_event_id            |          topic_code           |   status   | attempt_count | consumer_status 
+--------------------------------------+-------------------------------+------------+---------------+-----------------
+ aafbca3f-bbbc-40f8-9c88-ae9eb18e6679 | GROUPINVITEMINTED             | PUBLISHED  |             1 | SUCCEEDED
+ 58383d1b-6271-4d50-9577-ed45cdd2145b | PERSONALEXPENSECREATED        | PUBLISHED  |             1 | SUCCEEDED
+ 5b602690-c38d-4da8-8de3-655f1e2f4798 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 41e94532-76dc-498d-8301-bc14945860b8 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 77e4c14b-37cc-41ab-a181-c874db996b05 | PERSONALEXPENSECREATED        | PUBLISHED  |             1 | SUCCEEDED
+ 42e31062-6983-49a6-9340-f0eac311f70a | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 550fe392-b59b-481f-b5b6-1a50a3a018f3 | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ 57aa85d7-6441-4057-bad7-bc986538482a | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 6046d692-fd53-44dc-ab81-5d4aa5097b2e | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ ce5678da-0fd9-4cae-b94a-583a6e4500e5 | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ ddf872c2-0047-4d78-9310-01ff185c8df9 | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ e54256bf-42f8-4fba-92ca-ff304d9db69f | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ f7e70354-af2e-48cf-8cdb-2729e59ff960 | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ 70cc0da8-9255-42c3-a870-18acb98d427b | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 4c6e3def-2b08-4a4f-b216-8b89c688c904 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ af7d8f81-b0e7-4120-a8e3-1ea3f6f35df2 | PERSONALEXPENSECREATED        | PUBLISHED  |             1 | SUCCEEDED
+ f13478e4-741c-4942-af36-a4bd0bcfc6a8 | GROUPINVITEREDEEMED           | PUBLISHED  |             1 | SUCCEEDED
+ 97191f80-6d59-44f6-a6e5-736538ae8d18 | GROUPEXPENSERECORDED          | PUBLISHED  |             1 | SUCCEEDED
+ 34c97975-9cde-42eb-9f52-db86696df8a8 | PERSONALEXPENSECREATED        | PUBLISHED  |             1 | SUCCEEDED
+ 886da9e3-2cdf-4ac3-a93e-a27a964e85b8 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 1df99f1a-8c40-4fbf-a0aa-e52597a114ec | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 32760ebf-7336-4286-9c60-26658f1e8a32 | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ 369b6235-e178-46cb-b4dc-0112a318d1c5 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 47fefe50-89f7-459c-b0d2-17fb41261fed | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 52e1ac29-af9a-4133-a387-bc1e4611a566 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 882126a1-5002-4517-a660-93828bd6e61d | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ 95485eae-92e9-4d20-97ed-e1495e6cb72b | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ ca260e83-6e27-4615-a741-6bdf1a9c150a | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ 629e8329-ad5e-43dc-9ca3-fa935523109a | PERSONALEXPENSEMOODSET        | PUBLISHED  |             1 | SUCCEEDED
+ d097e8b1-15e8-4821-aa76-5b1e043542c8 | PERSONALEXPENSECONTEXTCHANGED | PUBLISHED  |             1 | 
+ a199ed26-3967-418f-baa5-8d4b5e72f485 | GROUPINVITEMINTED             | PUBLISHED  |             1 | SUCCEEDED
+ 6fe7a47d-7947-457a-9889-464d8d3e780f | PERSONALEXPENSEVOIDED         | PUBLISHED  |             1 | SUCCEEDED
+ b07f4f8e-b19b-4ae1-b26a-65a880d60f49 | PERSONALEXPENSECREATED        | PUBLISHED  |             1 | 
+ 666c24c4-8f3b-4b44-b8a2-52bd1433a2eb | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 0c46795b-b741-4981-87f4-f5ac5572bd23 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ c9f414a1-2b6e-440c-9352-10ef79ae5e89 | PERSONALEXPENSECREATED        | PUBLISHED  |             1 | SUCCEEDED
+ a3ef6c1b-699f-4f28-bc98-a496134d9373 | PERSONALEXPENSEVOIDED         | PUBLISHED  |             1 | SUCCEEDED
+ 9c563440-166b-4554-95b0-1cae5ab96da0 | GROUPINVITEREDEEMED           | PUBLISHED  |             1 | SUCCEEDED
+ 8c315eb6-3c45-455a-b999-a3a31fa41a89 | GROUPEXPENSERECORDED          | PUBLISHED  |             1 | SUCCEEDED
+ 47649d3c-523f-443d-8b0c-ee48e5792673 | MOMENTCREATED                 | PUBLISHED  |             1 | SUCCEEDED
+ 5c7dd689-6bba-4fd6-ad11-791fed63efb9 | PERSONALSETUPACTIVATED        | PUBLISHED  |             1 | SUCCEEDED
+ 83c0b1df-05cb-4c87-bb7f-d874b8a75ce1 | PERSONALEXPENSECREATED        | PROCESSING |             1 | 
+ b45cdaca-0e59-4b97-81de-00707546a701 | MOMENTCREATED                 | PROCESSING |             1 | 
+ 0fdf2bce-120e-4edc-b675-ba8f89068988 | MOMENTCREATED                 | PROCESSING |             1 | 
+ 5eb63588-4f71-4405-96ef-d5d9fb03924b | PERSONALSETUPACTIVATED        | PROCESSING |             1 | 
+ 670d7ead-bfc5-4460-9621-c4315e3501e1 | PERSONALSETUPACTIVATED        | PROCESSING |             1 | 
+ 85ae6dc8-d23d-43b5-8534-9cc0466412d8 | MOMENTCREATED                 | PROCESSING |             1 | 
+ b554069e-51a5-444b-9954-8a2458bf6c02 | MOMENTCREATED                 | PROCESSING |             1 | 
+ f3dec2f9-547d-4d6b-9d95-c9c51978620b | PERSONALSETUPACTIVATED        | PROCESSING |             1 | 
+ fc20bf7f-9954-4e54-9a1f-38654de88f15 | PERSONALSETUPACTIVATED        | PROCESSING |             1 | 
+(50 rows)
+

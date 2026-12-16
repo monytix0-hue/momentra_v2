@@ -1,0 +1,37 @@
+                         List of relations
+ Schema  |              Name               | Type  |     Owner     
+---------+---------------------------------+-------+---------------
+ finance | budget                          | table | momentra_test
+ finance | budget_revision                 | table | momentra_test
+ finance | business_expense_context        | table | momentra_test
+ finance | contribution                    | table | momentra_test
+ finance | contribution_attachment         | table | momentra_test
+ finance | expense                         | table | momentra_test
+ finance | expense_category                | table | momentra_test
+ finance | expense_dimension_contribution  | table | momentra_test
+ finance | expense_resource_link           | table | momentra_test
+ finance | expense_share                   | table | momentra_test
+ finance | expense_split                   | table | momentra_test
+ finance | expense_subcategory             | table | momentra_test
+ finance | expense_tag                     | table | momentra_test
+ finance | financial_account               | table | momentra_test
+ finance | financial_account_preference    | table | momentra_test
+ finance | financial_movement              | table | momentra_test
+ finance | financial_movement_link         | table | momentra_test
+ finance | forecast_line                   | table | momentra_test
+ finance | forecast_scenario               | table | momentra_test
+ finance | group_expense_context           | table | momentra_test
+ finance | invoice                         | table | momentra_test
+ finance | invoice_line                    | table | momentra_test
+ finance | invoice_payment                 | table | momentra_test
+ finance | participant_obligation          | table | momentra_test
+ finance | personal_expense_context        | table | momentra_test
+ finance | recurring_financial_instruction | table | momentra_test
+ finance | recurring_schedule              | table | momentra_test
+ finance | recurring_schedule_link         | table | momentra_test
+ finance | revenue                         | table | momentra_test
+ finance | settlement                      | table | momentra_test
+ finance | settlement_allocation           | table | momentra_test
+ finance | tax_obligation                  | table | momentra_test
+(32 rows)
+

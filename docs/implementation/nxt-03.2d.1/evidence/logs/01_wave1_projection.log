@@ -1,0 +1,100 @@
+◇ injected env (1) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (11) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{"level":"info","worker":"projection-worker","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56382,"queue":"momentra-outbox"}
+{"level":"info","worker":"projection-worker","msg":"started"}
+{"level":"info","worker":"projection-worker","outboxEventId":"aafbca3f-bbbc-40f8-9c88-ae9eb18e6679","domainEventId":"99dd0e1b-9459-46bb-996a-baee1d03c7d1","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":6,"topic":"GROUPINVITEMINTED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"5b602690-c38d-4da8-8de3-655f1e2f4798","domainEventId":"afb1eacd-5076-48d2-8136-c4a29c2fb43c","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":3,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"41e94532-76dc-498d-8301-bc14945860b8","domainEventId":"57c454f5-a57c-49b0-b486-04702db0bbb9","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":3,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"58383d1b-6271-4d50-9577-ed45cdd2145b","domainEventId":"4114bf12-6ad9-40c7-a58e-c37df78cc538","topic":"PERSONALEXPENSECREATED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"e54256bf-42f8-4fba-92ca-ff304d9db69f","domainEventId":"eeb58537-80ce-473f-9810-87bd7d97384b","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"58383d1b-6271-4d50-9577-ed45cdd2145b","domainEventId":"4114bf12-6ad9-40c7-a58e-c37df78cc538","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","outboxEventId":"57aa85d7-6441-4057-bad7-bc986538482a","domainEventId":"e3260cae-9702-48de-a2b4-876eb1ae41bb","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":16,"topic":"PERSONALEXPENSECREATED"}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"ce5678da-0fd9-4cae-b94a-583a6e4500e5","domainEventId":"a89e3383-332d-4b41-8ba9-bcb4ff0b7241","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"77e4c14b-37cc-41ab-a181-c874db996b05","domainEventId":"f947573e-8e21-4ce3-ab94-99cceda1eef2","topic":"PERSONALEXPENSECREATED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"77e4c14b-37cc-41ab-a181-c874db996b05","domainEventId":"f947573e-8e21-4ce3-ab94-99cceda1eef2","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","outboxEventId":"6046d692-fd53-44dc-ab81-5d4aa5097b2e","domainEventId":"c7b9dfba-0888-4305-baf3-6607db6cdfff","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":15,"topic":"PERSONALEXPENSECREATED"}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":11,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"550fe392-b59b-481f-b5b6-1a50a3a018f3","domainEventId":"3a09809e-4382-48b2-bafe-dd0b0c3d2d68","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":10,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"ddf872c2-0047-4d78-9310-01ff185c8df9","domainEventId":"ff6ad458-db9c-4e06-b70b-9c015d3268ba","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"42e31062-6983-49a6-9340-f0eac311f70a","domainEventId":"79e9ca59-944f-4337-90bf-fe2fa2c5d0a7","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"f7e70354-af2e-48cf-8cdb-2729e59ff960","domainEventId":"8a71731c-7c2a-4374-acf1-53cdfad9fc0a","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"70cc0da8-9255-42c3-a870-18acb98d427b","domainEventId":"aedb3c4f-5a59-4e31-87be-59376027072a","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"af7d8f81-b0e7-4120-a8e3-1ea3f6f35df2","domainEventId":"3e9b3ecd-94e0-48f2-9af2-73b01829cfc1","topic":"PERSONALEXPENSECREATED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"af7d8f81-b0e7-4120-a8e3-1ea3f6f35df2","domainEventId":"3e9b3ecd-94e0-48f2-9af2-73b01829cfc1","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":3,"topic":"PERSONALEXPENSECREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"4c6e3def-2b08-4a4f-b216-8b89c688c904","domainEventId":"ca61c535-a54b-4ae4-99c1-fdc476816f8d","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"f13478e4-741c-4942-af36-a4bd0bcfc6a8","domainEventId":"e36429a6-d0e6-4f41-87ca-71727ce23cd1","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"GROUPINVITEREDEEMED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"97191f80-6d59-44f6-a6e5-736538ae8d18","domainEventId":"17e4eece-7411-4a61-a0be-d39f3474b94e","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"GROUPEXPENSERECORDED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"886da9e3-2cdf-4ac3-a93e-a27a964e85b8","domainEventId":"555a330e-36f4-40f0-812b-6692b4526e73","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"34c97975-9cde-42eb-9f52-db86696df8a8","domainEventId":"ff7dcb16-9678-4554-927c-654062edf69f","topic":"PERSONALEXPENSECREATED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"34c97975-9cde-42eb-9f52-db86696df8a8","domainEventId":"ff7dcb16-9678-4554-927c-654062edf69f","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":3,"topic":"PERSONALEXPENSECREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"32760ebf-7336-4286-9c60-26658f1e8a32","domainEventId":"d18cc343-658d-4fd4-ad71-85548f4665a1","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"95485eae-92e9-4d20-97ed-e1495e6cb72b","domainEventId":"04ca506a-8784-4b9d-8ad5-0967685cfd68","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"1df99f1a-8c40-4fbf-a0aa-e52597a114ec","domainEventId":"60255d61-58e3-4797-bbf4-2a27565ceb2b","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"ca260e83-6e27-4615-a741-6bdf1a9c150a","domainEventId":"a94784d2-4a5a-4ecd-aff1-a2b673acb29c","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"52e1ac29-af9a-4133-a387-bc1e4611a566","domainEventId":"d93f5e4d-f539-4b8a-8958-bbe22fd5e858","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"882126a1-5002-4517-a660-93828bd6e61d","domainEventId":"f3932c25-ed94-42ef-b061-19b31edd5167","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"47fefe50-89f7-459c-b0d2-17fb41261fed","domainEventId":"3bac2702-5b6e-4413-a1cd-4c50149eedec","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"369b6235-e178-46cb-b4dc-0112a318d1c5","domainEventId":"cfe47550-181e-45a5-92c5-b6aae4f65f58","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"error","worker":"projection-worker","jobId":"d097e8b1-15e8-4821-aa76-5b1e043542c8","err":"Error: activity_projection_incomplete: expense correction Activity missing for 0787cdaa-3f72-464f-afc5-7e63dfc35191"}
+{"level":"info","worker":"projection-worker","outboxEventId":"629e8329-ad5e-43dc-9ca3-fa935523109a","domainEventId":"0d066dfd-d436-45e9-b808-ac17439b9da8","topic":"PERSONALEXPENSEMOODSET","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"629e8329-ad5e-43dc-9ca3-fa935523109a","domainEventId":"0d066dfd-d436-45e9-b808-ac17439b9da8","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALEXPENSEMOODSET"}
+{"level":"info","worker":"projection-worker","outboxEventId":"a199ed26-3967-418f-baa5-8d4b5e72f485","domainEventId":"699f0cce-a013-447f-95c5-e4bbeeb9422c","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"GROUPINVITEMINTED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"6fe7a47d-7947-457a-9889-464d8d3e780f","domainEventId":"ce039a5b-3a58-4c9a-9c6a-ad5b8c52053b","topic":"PERSONALEXPENSEVOIDED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"6fe7a47d-7947-457a-9889-464d8d3e780f","domainEventId":"ce039a5b-3a58-4c9a-9c6a-ad5b8c52053b","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALEXPENSEVOIDED"}
+{"level":"error","worker":"projection-worker","jobId":"b07f4f8e-b19b-4ae1-b26a-65a880d60f49","err":"Error: activity_projection_incomplete: PERSONALEXPENSECREATED missing recent_activity for 7c6064e5-2204-49f6-9d91-73495463cdd1"}
+{"level":"info","worker":"projection-worker","outboxEventId":"666c24c4-8f3b-4b44-b8a2-52bd1433a2eb","domainEventId":"bc1e228c-ad35-4ca8-a49d-3ad1a8d37e26","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"0c46795b-b741-4981-87f4-f5ac5572bd23","domainEventId":"ed911785-cc9e-4e4c-a4c0-2a64100075e5","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"c9f414a1-2b6e-440c-9352-10ef79ae5e89","domainEventId":"dd917079-b1e9-4d3f-907b-9b54c5c2abd2","topic":"PERSONALEXPENSECREATED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"c9f414a1-2b6e-440c-9352-10ef79ae5e89","domainEventId":"dd917079-b1e9-4d3f-907b-9b54c5c2abd2","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALEXPENSECREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"a3ef6c1b-699f-4f28-bc98-a496134d9373","domainEventId":"9245bb52-6341-47ec-b507-e0c22cb712c6","topic":"PERSONALEXPENSEVOIDED","msg":"activity_projection_verified"}
+{"level":"info","worker":"projection-worker","outboxEventId":"a3ef6c1b-699f-4f28-bc98-a496134d9373","domainEventId":"9245bb52-6341-47ec-b507-e0c22cb712c6","msg":"consumer_ack_bounded","activityVerified":true}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":3,"topic":"PERSONALEXPENSEVOIDED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"9c563440-166b-4554-95b0-1cae5ab96da0","domainEventId":"5e3f3324-6d31-477f-8dc8-ffd294b9ef05","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"GROUPINVITEREDEEMED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"8c315eb6-3c45-455a-b999-a3a31fa41a89","domainEventId":"b6b110a6-eb38-4010-8c34-47f0309ed3ae","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"GROUPEXPENSERECORDED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"47649d3c-523f-443d-8b0c-ee48e5792673","domainEventId":"2ea061bf-ba0f-4eb8-91c5-0fe3819adfa0","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":1,"topic":"MOMENTCREATED"}
+{"level":"info","worker":"projection-worker","outboxEventId":"5c7dd689-6bba-4fd6-ad11-791fed63efb9","domainEventId":"23fa33a6-928e-40de-941f-3fd2b040d030","msg":"consumer_ack_bounded","activityVerified":false}
+{"level":"info","worker":"projection-worker","msg":"job_done","durationMs":2,"topic":"PERSONALSETUPACTIVATED"}
+{"level":"error","worker":"projection-worker","jobId":"d097e8b1-15e8-4821-aa76-5b1e043542c8","err":"Error: activity_projection_incomplete: expense correction Activity missing for 0787cdaa-3f72-464f-afc5-7e63dfc35191"}
+{"level":"error","worker":"projection-worker","jobId":"b07f4f8e-b19b-4ae1-b26a-65a880d60f49","err":"Error: activity_projection_incomplete: PERSONALEXPENSECREATED missing recent_activity for 7c6064e5-2204-49f6-9d91-73495463cdd1"}
+{"level":"error","worker":"projection-worker","jobId":"d097e8b1-15e8-4821-aa76-5b1e043542c8","err":"Error: activity_projection_incomplete: expense correction Activity missing for 0787cdaa-3f72-464f-afc5-7e63dfc35191"}
+{"level":"error","worker":"projection-worker","jobId":"b07f4f8e-b19b-4ae1-b26a-65a880d60f49","err":"Error: activity_projection_incomplete: PERSONALEXPENSECREATED missing recent_activity for 7c6064e5-2204-49f6-9d91-73495463cdd1"}
+{"level":"error","worker":"projection-worker","jobId":"d097e8b1-15e8-4821-aa76-5b1e043542c8","err":"Error: activity_projection_incomplete: expense correction Activity missing for 0787cdaa-3f72-464f-afc5-7e63dfc35191"}
+{"level":"error","worker":"projection-worker","jobId":"b07f4f8e-b19b-4ae1-b26a-65a880d60f49","err":"Error: activity_projection_incomplete: PERSONALEXPENSECREATED missing recent_activity for 7c6064e5-2204-49f6-9d91-73495463cdd1"}
+{"level":"info","worker":"projection-worker","msg":"shutdown","signal":"SIGTERM"}

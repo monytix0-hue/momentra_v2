@@ -1,0 +1,13 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (11) from ../.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (15) from ../.env // tip: ⌘ enable debugging { debug: true }
+{"level":"info","msg":"momentra-api listening","host":"0.0.0.0","port":3000,"nodeEnv":"development","schemaRelease":"V001-V035","dbPoolMax":10,"dbPoolMin":2}
+{"level":"warn","msg":"db_role_bypasses_rls","detail":"Database role bypasses row-level security (superuser or BYPASSRLS)."}
+{"level":"info","msg":"pg_pool_prewarm","warmed":2,"durationMs":25,"totalCount":3,"idleCount":3,"waitingCount":0,"max":10,"min":2}
+{"timestamp":"2026-12-16T08:59:53.624Z","level":"info","requestId":"f19716e5-e4a2-4396-95b9-296c536529ae","correlationId":"f19716e5-e4a2-4396-95b9-296c536529ae","route":"/health/live","method":"GET","status":200,"durationMs":3}
+{"timestamp":"2026-12-16T08:59:53.630Z","level":"info","requestId":"a80f4cbc-fc2b-44b7-a1d3-5a626bce2953","correlationId":"a80f4cbc-fc2b-44b7-a1d3-5a626bce2953","route":"/health/live","method":"GET","status":200,"durationMs":0}
+{"timestamp":"2026-12-16T08:59:53.637Z","level":"info","requestId":"1b9795ab-b4d7-4a6a-a7ff-b242a9431e01","correlationId":"1b9795ab-b4d7-4a6a-a7ff-b242a9431e01","route":"/health/ready","method":"GET","status":200,"durationMs":1}
+{"timestamp":"2026-12-16T08:59:53.653Z","level":"error","requestId":"34428bdb-4ee4-4054-8b5a-44b46ede1b8e","correlationId":"34428bdb-4ee4-4054-8b5a-44b46ede1b8e","route":"/companies","method":"GET","status":501,"durationMs":10,"canonicalUserId":"a7e331cd-8e0d-53bd-8ad5-9822e8b29474"}
+{"timestamp":"2026-12-16T08:59:53.670Z","level":"error","requestId":"3300d81e-a656-4ede-b31d-a3f688112362","correlationId":"3300d81e-a656-4ede-b31d-a3f688112362","route":"/commands","method":"POST","status":501,"durationMs":3,"canonicalUserId":"a7e331cd-8e0d-53bd-8ad5-9822e8b29474"}
+{"level":"info","msg":"graceful shutdown"}

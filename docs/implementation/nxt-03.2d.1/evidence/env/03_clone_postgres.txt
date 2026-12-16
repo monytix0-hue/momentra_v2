@@ -1,0 +1,1 @@
+name=/momentra-nxt032d1-postgres status=running volume=momentra_nxt032d1_pgdata  ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55432"}]} image=postgres:16-alpine

@@ -1,0 +1,4 @@
+ user_id | source_event_id | count 
+---------+-----------------+-------
+(0 rows)
+

@@ -1,0 +1,1 @@
+name=/momentra-nxt032d1-redis status=running ports={"6379/tcp":[{"HostIp":"127.0.0.1","HostPort":"56382"}]} image=redis:7-alpine

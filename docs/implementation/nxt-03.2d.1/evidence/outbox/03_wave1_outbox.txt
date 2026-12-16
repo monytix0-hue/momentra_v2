@@ -1,0 +1,7 @@
+   status   | count | sum 
+------------+-------+-----
+ PENDING    |   448 |   0
+ PROCESSING |     9 |   9
+ PUBLISHED  |    41 |  41
+(3 rows)
+

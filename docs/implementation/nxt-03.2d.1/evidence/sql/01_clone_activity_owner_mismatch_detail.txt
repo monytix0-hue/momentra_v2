@@ -1,0 +1,5 @@
+ domain_code |     event_name      |    activity_code    | count 
+-------------+---------------------+---------------------+-------
+ GROUP       | GroupInviteRedeemed | GROUP_MEMBER_JOINED |    50
+(1 row)
+

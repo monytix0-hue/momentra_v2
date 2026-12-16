@@ -1,0 +1,9 @@
+unique_verified=56
+unique_acked=490
+unique_transport_acked=434
+unique_failed_jobs=8
+eligible_verified=56
+eligible_acked=56
+missing_acked=0
+missing_failed=8
+unsupported_acked=434

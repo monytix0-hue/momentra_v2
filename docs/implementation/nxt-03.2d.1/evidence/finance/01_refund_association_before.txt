@@ -1,0 +1,5 @@
+ refunds_missing_original 
+--------------------------
+                        0
+(1 row)
+

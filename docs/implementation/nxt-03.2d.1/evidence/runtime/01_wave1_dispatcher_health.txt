@@ -1,0 +1,1 @@
+{"level":"info","worker":"outbox-dispatcher","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56382,"workerId":"nxt032d1-wave1","queue":"momentra-outbox"}

@@ -1,0 +1,7 @@
+           outbox_event_id            |       topic_code       | consumer  | attempt_count 
+--------------------------------------+------------------------+-----------+---------------
+ aafbca3f-bbbc-40f8-9c88-ae9eb18e6679 | GROUPINVITEMINTED      | SUCCEEDED |             2
+ 58383d1b-6271-4d50-9577-ed45cdd2145b | PERSONALEXPENSECREATED | SUCCEEDED |             3
+ b07f4f8e-b19b-4ae1-b26a-65a880d60f49 | PERSONALEXPENSECREATED | NONE      |              
+(3 rows)
+

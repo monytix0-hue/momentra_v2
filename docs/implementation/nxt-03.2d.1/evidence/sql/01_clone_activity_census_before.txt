@@ -1,0 +1,29 @@
+        activity_code         | count 
+------------------------------+-------
+ ATTENTION_CAPTURED           |     2
+ EXPENSE_RECORDED             |    39
+ GROUP_BOOKING_CANCELLED      |     3
+ GROUP_BOOKING_CREATED        |     4
+ GROUP_BOOKING_UPDATED        |     3
+ GROUP_CHECKLIST_ITEM_CREATED |     3
+ GROUP_CHECKLIST_ITEM_UPDATED |     3
+ GROUP_DELIVERY_PLANNED       |     1
+ GROUP_EXPENSE_RECORDED       |    24
+ GROUP_EXPENSE_UPDATED        |     2
+ GROUP_EXPENSE_VOIDED         |     1
+ GROUP_MEMBER_JOINED          |   100
+ GROUP_MEMORY_CREATED         |     1
+ GROUP_OWNERSHIP_TRANSFERRED  |     1
+ GROUP_PLANNING_ITEM_CREATED  |     5
+ GROUP_POLL_CREATED           |     2
+ GROUP_PURCHASE_ITEM_ADDED    |     2
+ GROUP_RESIDENT_ADDED         |     2
+ GROUP_SETTLEMENT_RECORDED    |     7
+ GROUP_UPDATE_POSTED          |     2
+ INCOME_RECORDED              |     1
+ MOOD_RECORDED                |     1
+ RECOVERY_RECORDED            |     3
+ REFUND_RECORDED              |     6
+ RELATIONSHIP_SUPPORT         |     3
+(25 rows)
+

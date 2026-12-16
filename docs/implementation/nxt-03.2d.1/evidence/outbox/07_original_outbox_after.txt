@@ -1,0 +1,5 @@
+ status  | count | attempt_sum 
+---------+-------+-------------
+ PENDING |   498 |           0
+(1 row)
+

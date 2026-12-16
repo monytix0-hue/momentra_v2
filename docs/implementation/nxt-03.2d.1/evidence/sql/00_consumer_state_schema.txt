@@ -1,0 +1,28 @@
+                              Table "events.event_consumer_state"
+         Column          |           Type           | Collation | Nullable |      Default      
+-------------------------+--------------------------+-----------+----------+-------------------
+ event_consumer_state_id | uuid                     |           | not null | gen_random_uuid()
+ consumer_code           | text                     |           | not null | 
+ domain_event_id         | uuid                     |           | not null | 
+ status                  | text                     |           | not null | 'PENDING'::text
+ started_at              | timestamp with time zone |           |          | 
+ completed_at            | timestamp with time zone |           |          | 
+ attempt_count           | integer                  |           | not null | 0
+ last_error_code         | text                     |           |          | 
+ last_error_message      | text                     |           |          | 
+ created_at              | timestamp with time zone |           | not null | now()
+ updated_at              | timestamp with time zone |           | not null | now()
+Indexes:
+    "event_consumer_state_pkey" PRIMARY KEY, btree (event_consumer_state_id)
+    "ix_event_consumer_state__consumer_status" btree (consumer_code, status, updated_at)
+    "uq_event_consumer_state__consumer_event" UNIQUE CONSTRAINT, btree (consumer_code, domain_event_id)
+Check constraints:
+    "ck_event_consumer_state__attempts" CHECK (attempt_count >= 0)
+    "ck_event_consumer_state__completed" CHECK ((status <> ALL (ARRAY['SUCCEEDED'::text, 'SKIPPED'::text, 'DEAD_LETTER'::text])) OR completed_at IS NOT NULL)
+    "ck_event_consumer_state__consumer" CHECK (consumer_code ~ '^[A-Z][A-Z0-9_.-]*$'::text)
+    "ck_event_consumer_state__status" CHECK (status = ANY (ARRAY['PENDING'::text, 'PROCESSING'::text, 'SUCCEEDED'::text, 'FAILED'::text, 'SKIPPED'::text, 'DEAD_LETTER'::text]))
+Foreign-key constraints:
+    "fk_event_consumer_state__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE RESTRICT
+Triggers:
+    trg_event_consumer_state__updated_at BEFORE UPDATE ON events.event_consumer_state FOR EACH ROW EXECUTE FUNCTION platform.set_updated_at()
+

@@ -1,0 +1,132 @@
+commit e16ab56cd1a63af25135cc20a0835117cb07a67e
+Author: resolvingpoint-dot <resolvingpoint@gmail.com>
+Date:   Wed Dec 16 14:23:55 2026 +0530
+
+    fix(personal): verify authoritative Activity writes before worker acknowledgement
+    
+    Command-side Personal Activity remains authoritative; the projection worker now verifies expected Activity outcomes before consumer acknowledgement and does not write recent_activity.
+    
+    Co-authored-by: Grok Build <cursoragent@cursor.com>
+
+ ...is-command-side-authoritative-resolvingpoint.md |  21 +
+ ...ery-is-independently-verified-resolvingpoint.md |  30 +
+ backend/api/src/modules/work/service.ts            | 275 ++++++++
+ .../api/tests/nxt-03.2d-personal-activity.test.ts  | 746 +++++++++++++++++++++
+ backend/workers/projection-worker/src/index.ts     | 176 ++++-
+ .../nxt-03.2d/ACTIVITY_API_VERIFICATION_REPORT.md  |  72 ++
+ .../nxt-03.2d/ACTIVITY_ARCHITECTURE_DECISION.md    | 147 ++++
+ .../nxt-03.2d/ACTIVITY_EVENT_HANDLER_MATRIX.md     |  52 ++
+ .../nxt-03.2d/ACTIVITY_IDEMPOTENCY_REPORT.md       |  57 ++
+ .../nxt-03.2d/ACTIVITY_IMPLEMENTATION_REPORT.md    | 112 ++++
+ .../ACTIVITY_SOURCE_DISCREPANCY_REPORT.md          |  39 ++
+ .../nxt-03.2d/BACKEND_WRITE_ALLOWLIST.md           |  64 ++
+ docs/implementation/nxt-03.2d/CHECKPOINT_REPORT.md |  81 +++
+ .../nxt-03.2d/CROSS_CONTEXT_REGRESSION_REPORT.md   |  72 ++
+ .../FINANCIAL_SIDE_EFFECT_PROTECTION_REPORT.md     |  46 ++
+ .../nxt-03.2d/NATIVE_ACTIVITY_CONTRACT_REPORT.md   |  50 ++
+ .../nxt-03.2d/NXT_03_2D_EXIT_REPORT.md             | 118 ++++
+ .../nxt-03.2d/OUTBOX_RECOVERY_APPROVAL_PACKAGE.md  |  55 ++
+ .../evidence/api/01_personal_activity_get.json     | 142 ++++
+ .../nxt-03.2d/evidence/checkpoint/00_head.txt      |   1 +
+ .../evidence/checkpoint/01_commit_stat.txt         |  75 +++
+ .../nxt-03.2d/evidence/checkpoint/02_checksums.txt |   6 +
+ .../03_head_life_expense_activity_writes.txt       |   7 +
+ .../checkpoint/04_initial_commit_life_expense.txt  |   1 +
+ .../05_typescript_life_expense_history.txt         |   9 +
+ .../checkpoint/06_head_after_03_2d_uncommitted.txt |   1 +
+ .../nxt-03.2d/evidence/env/01_api_paused.txt       |   2 +
+ .../evidence/env/01_original_container_stopped.txt |   1 +
+ .../evidence/env/02_isolated_postgres.txt          |   1 +
+ .../evidence/env/03_isolated_identity.txt          |   5 +
+ .../evidence/env/03_original_still_stopped.txt     |   1 +
+ .../nxt-03.2d/evidence/env/04_isolated_volume.txt  |   1 +
+ .../env/05_isolated_identity_after_tests.txt       |   5 +
+ .../env/05_isolated_identity_after_tests_stamp.txt |   1 +
+ .../evidence/env/05_original_still_stopped.txt     |   1 +
+ .../env/06_identity_before_worker_logs.txt         |   2 +
+ ...6_isolated_identity_after_container_restart.txt |   5 +
+ .../env/07_isolated_identity_before_regression.txt |   5 +
+ .../env/08_isolated_identity_after_regression.txt  |   5 +
+ .../nxt-03.2d/evidence/env/09_isolated_stopped.txt |   2 +
+ .../evidence/env/10_original_container_after.txt   |   1 +
+ .../env/11_isolated_still_stopped_after_api.txt    |   1 +
+ .../nxt-03.2d/evidence/migrate/00_v133_held.txt    |   1 +
+ .../nxt-03.2d/evidence/migrate/01_check_order.txt  |   6 +
+ .../evidence/migrate/02_fresh_install.log          | 264 ++++++++
+ .../nxt-03.2d/evidence/migrate/03_ledger_count.txt |   1 +
+ .../nxt-03.2d/evidence/migrate/03_ledger_files.txt | 127 ++++
+ .../nxt-03.2d/evidence/migrate/03_ledger_tail.txt  |  12 +
+ .../evidence/migrate/03_v129_v130_checksums.txt    |   2 +
+ .../evidence/migrate/03_v131_v133_absent.txt       |   1 +
+ .../evidence/migrate/04_v133_still_held.txt        |   1 +
+ .../evidence/migrate/05_v133_recovered_hold.txt    |   2 +
+ .../evidence/migrate/06_v129_v130_after.txt        |   2 +
+ .../evidence/migrate/06_v133_restored.txt          |   1 +
+ .../outbox/00_original_identity_before.txt         |   5 +
+ .../evidence/outbox/00_original_outbox_before.txt  |   5 +
+ .../00_original_outbox_fingerprint_before.txt      |   5 +
+ .../outbox/00_original_outbox_hash_before.txt      |   1 +
+ .../outbox/01_isolated_outbox_before_tests.txt     |   4 +
+ .../evidence/outbox/02_isolated_consumer_state.txt |   5 +
+ .../02_isolated_outbox_after_activity_tests.txt    |   6 +
+ .../outbox/02_isolated_processing_locks.txt        |   6 +
+ .../evidence/outbox/04_isolated_consumer_state.txt |   5 +
+ .../04_isolated_outbox_after_worker_logs.txt       |   5 +
+ .../outbox/05_isolated_outbox_after_regression.txt |   6 +
+ ...05_isolated_pending_topics_after_regression.txt |  20 +
+ .../evidence/outbox/06_original_identity_after.txt |   5 +
+ .../evidence/outbox/06_original_outbox_after.txt   |   5 +
+ .../06_original_outbox_fingerprint_after.txt       |   1 +
+ .../outbox/06_original_outbox_hash_after.txt       |   1 +
+ .../outbox/07_original_hash_after_api_restart.txt  |   1 +
+ .../evidence/redis/00_isolated_redis_container.txt |   1 +
+ .../evidence/redis/00_isolated_redis_info.txt      |   3 +
+ .../evidence/redis/00_isolated_redis_ping.txt      |   1 +
+ .../evidence/redis/01_leftover_56379_still_up.txt  |   2 +
+ .../redis/02_isolated_redis_ping_after_tests.txt   |   1 +
+ .../03_isolated_redis_ping_before_regression.txt   |   1 +
+ .../evidence/regression/nxt-03.2a-acceptance.log   |  68 ++
+ .../regression/personal-group-regression.log       | 288 ++++++++
+ .../evidence/runtime/02_nxt032d_activity.log       |  78 +++
+ .../nxt-03.2d/evidence/runtime/03_api_tsc.txt      |   1 +
+ .../evidence/runtime/03_nxt032d_activity.log       |  83 +++
+ .../evidence/runtime/04_nxt032d_activity.log       |  64 ++
+ .../evidence/runtime/05_post_impl_checksums.txt    |   9 +
+ .../nxt-03.2d/evidence/runtime/06_dispatcher.log   |   9 +
+ .../nxt-03.2d/evidence/runtime/06_projection.log   | Bin 0 -> 8708 bytes
+ .../nxt-03.2d/evidence/runtime/06_worker_pids.txt  |   1 +
+ .../nxt-03.2d/evidence/runtime/07_dispatcher.log   |  15 +
+ .../nxt-03.2d/evidence/runtime/07_projection.log   |  15 +
+ .../evidence/runtime/07_projection_restart.log     |  33 +
+ .../nxt-03.2d/evidence/runtime/07_worker_pids.txt  |   2 +
+ .../nxt-03.2d/evidence/runtime/07_worker_seed.json |  60 ++
+ .../nxt-03.2d/evidence/runtime/08_dispatcher.log   |  11 +
+ .../nxt-03.2d/evidence/runtime/08_projection.log   |  14 +
+ .../evidence/runtime/08_projection_restart.log     |   6 +
+ .../nxt-03.2d/evidence/runtime/08_worker_pids.txt  |   2 +
+ .../nxt-03.2d/evidence/runtime/08_worker_seed.json |  22 +
+ .../08_workers_stopped_before_regression.txt       |   1 +
+ .../evidence/runtime/09_api_tsc_after_impl.txt     |   1 +
+ .../evidence/runtime/10_api_env_identity.txt       |   8 +
+ .../nxt-03.2d/evidence/runtime/10_api_listener.txt |   1 +
+ .../nxt-03.2d/evidence/runtime/10_api_pid.txt      |   1 +
+ .../nxt-03.2d/evidence/runtime/10_api_restart.log  |  16 +
+ .../nxt-03.2d/evidence/runtime/10_health_live.json |   1 +
+ .../evidence/runtime/10_health_ready.json          |   1 +
+ .../runtime/11_forbidden_files_diffstat.txt        |   0
+ .../evidence/runtime/11_post_restore_checksums.txt |  10 +
+ .../evidence/sql/01_recent_activity_indexes.txt    |   7 +
+ .../evidence/sql/02_activity_code_census.txt       |  11 +
+ .../evidence/sql/02_duplicate_user_event.txt       |   4 +
+ .../evidence/sql/02_expense_refund_activity.txt    |  24 +
+ .../evidence/sql/02_isolated_expenses.txt          |  24 +
+ .../evidence/sql/02_isolated_finance_by_user.txt   |  20 +
+ .../nxt-03.2d/evidence/sql/02_ops_activity.txt     |  24 +
+ .../evidence/sql/02_recent_activity_indexes.txt    |   7 +
+ .../evidence/sql/02_worker_user_finance_counts.txt |   5 +
+ .../sql/04_worker_verify_activity_count.txt        |   5 +
+ .../05_activity_code_census_after_regression.txt   |  15 +
+ .../05_duplicate_user_event_after_regression.txt   |   4 +
+ .../evidence/sql/05_milestone_capabilities.txt     |   7 +
+ .../05_worker_user_finance_after_regression.txt    |   8 +
+ 121 files changed, 3991 insertions(+), 4 deletions(-)

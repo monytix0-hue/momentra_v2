@@ -1,0 +1,13 @@
+           outbox_event_id            |       topic_code       |   status   | attempt_count |   locked_by    |           locked_at           
+--------------------------------------+------------------------+------------+---------------+----------------+-------------------------------
+ b45cdaca-0e59-4b97-81de-00707546a701 | MOMENTCREATED          | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ 83c0b1df-05cb-4c87-bb7f-d874b8a75ce1 | PERSONALEXPENSECREATED | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ b554069e-51a5-444b-9954-8a2458bf6c02 | MOMENTCREATED          | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ 85ae6dc8-d23d-43b5-8534-9cc0466412d8 | MOMENTCREATED          | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ 5eb63588-4f71-4405-96ef-d5d9fb03924b | PERSONALSETUPACTIVATED | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ fc20bf7f-9954-4e54-9a1f-38654de88f15 | PERSONALSETUPACTIVATED | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ 670d7ead-bfc5-4460-9621-c4315e3501e1 | PERSONALSETUPACTIVATED | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ 0fdf2bce-120e-4edc-b675-ba8f89068988 | MOMENTCREATED          | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+ f3dec2f9-547d-4d6b-9d95-c9c51978620b | PERSONALSETUPACTIVATED | PROCESSING |             1 | nxt032d1-wave1 | 2026-12-16 08:56:30.644704+00
+(9 rows)
+

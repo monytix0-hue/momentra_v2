@@ -1,0 +1,5 @@
+ expenses | non_refund_expenses | refund_rows | voided_expenses 
+----------+---------------------+-------------+-----------------
+       74 |                  66 |           8 |              13
+(1 row)
+

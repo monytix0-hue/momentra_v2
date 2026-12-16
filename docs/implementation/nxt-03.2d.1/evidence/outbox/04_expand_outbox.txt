@@ -1,0 +1,5 @@
+  status   | count | sum 
+-----------+-------+-----
+ PUBLISHED |   498 | 498
+(1 row)
+

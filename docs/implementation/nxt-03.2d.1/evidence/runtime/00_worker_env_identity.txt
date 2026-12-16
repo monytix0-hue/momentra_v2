@@ -1,0 +1,15 @@
+worker_isolation=1
+require_test_db=1
+test_db_instance=momentra-local-disposable-wp-p21
+database_host=127.0.0.1
+database_port=55432
+database_name=momentra_wp_p21_test
+database_user=momentra_test
+redis_host=127.0.0.1
+redis_port=56382
+queue=momentra-outbox
+outbox_batch_size_wave1=10
+outbox_poll_ms=500
+node_path=backend/api/node_modules
+original_postgres=stopped
+api_port_3000=free

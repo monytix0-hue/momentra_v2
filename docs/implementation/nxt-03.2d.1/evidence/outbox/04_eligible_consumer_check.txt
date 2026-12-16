@@ -1,0 +1,5 @@
+ eligible_succeeded 
+--------------------
+                 56
+(1 row)
+
