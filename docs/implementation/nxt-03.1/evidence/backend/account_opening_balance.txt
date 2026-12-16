@@ -1,0 +1,6 @@
+         financial_account_id         | account_name | opening_balance 
+--------------------------------------+--------------+-----------------
+ 008e7b98-49cf-4c3d-a582-78a16028a9d5 | NXT03 Bank   |          0.0000
+ e225295c-237c-4eca-8a19-c4635f04d9cd | Primary Cash |          0.0000
+(2 rows)
+

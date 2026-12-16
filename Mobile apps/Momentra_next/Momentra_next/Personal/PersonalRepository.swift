@@ -132,13 +132,16 @@ final class PersonalRepository: ObservableObject {
         ]
         if !description.isEmpty { body["merchantName"] = String(description.prefix(500)) }
         if let paymentSource, !paymentSource.isEmpty { body["paymentSource"] = String(paymentSource.prefix(80)) }
-        if let accountId, accountId.count >= 32 { body["financialAccountId"] = accountId }
+        guard let accountId, accountId.count >= 32 else {
+            return .failed("Select an account before saving this expense.")
+        }
+        body["financialAccountId"] = accountId
         if let note, !note.isEmpty { body["note"] = String(note.prefix(2000)) }
         do {
             let data = try await PersonalAPI.postJSON("v1/personal/expenses", body: body, idempotencyKey: idem)
             return PersonalAPI.confirm(data, label: "expense")
         } catch {
-            return .failed("expense could not be saved")
+            return .failed(PersonalAPI.writeMessage(error, label: "expense"))
         }
     }
 
@@ -156,23 +159,27 @@ final class PersonalRepository: ObservableObject {
     }
 
     func createIncome(momentId: String, amount: String, description: String, accountId: String?, idem: String) async -> PersonalWriteResult {
-        var body: [String: Any] = ["amount": amount, "currencyCode": "INR"]
+        guard let accountId, accountId.count >= 32 else {
+            return .failed("Select an account before saving this income.")
+        }
+        var body: [String: Any] = ["amount": amount, "currencyCode": "INR", "financialAccountId": accountId]
         if !description.isEmpty { body["description"] = description }
-        if let accountId, accountId.count >= 32 { body["financialAccountId"] = accountId }
         do {
             let data = try await PersonalAPI.postJSON("v1/moments/\(momentId)/income", body: body, idempotencyKey: idem)
             return PersonalAPI.confirm(data, label: "income")
-        } catch { return .failed("income could not be saved") }
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "income")) }
     }
 
     func createMovement(momentId: String, type: String, amount: String, accountId: String?, description: String, idem: String) async -> PersonalWriteResult {
-        var body: [String: Any] = ["movementType": type, "amount": amount, "currencyCode": "INR"]
-        if let accountId, accountId.count >= 32 { body["accountId"] = accountId }
+        guard let accountId, accountId.count >= 32 else {
+            return .failed("Select an account before saving this movement.")
+        }
+        var body: [String: Any] = ["movementType": type, "amount": amount, "currencyCode": "INR", "accountId": accountId]
         if !description.isEmpty { body["description"] = description }
         do {
             let data = try await PersonalAPI.postJSON("v1/moments/\(momentId)/movements", body: body, idempotencyKey: idem)
             return PersonalAPI.confirm(data, label: "movement")
-        } catch { return .failed("movement could not be saved") }
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "movement")) }
     }
 
     func createObservation(momentId: String, observationType: String, activityTypeCode: String?, durationMinutes: Int?, feelingStateCode: String?, note: String?, idem: String) async -> PersonalWriteResult {

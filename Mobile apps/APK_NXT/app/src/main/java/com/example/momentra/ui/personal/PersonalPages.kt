@@ -68,12 +68,12 @@ fun PersonalMomentsPage(
                     PersonalCard(onClick = { onOpen(m) }) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             PersonalFloatIllustration(
-                                if (m.title.contains("fit", true) || m.title.contains("workout", true) || m.typeCode.contains("LIFE", true)) "fitness"
-                                else if (m.title.contains("holiday", true) || m.title.contains("travel", true) || m.typeCode.contains("LIFE", true).not() && m.typeCode.contains("LIFE", true)) "travel"
-                                else if (m.typeCode.contains("LIFESTYLE", true)) "travel"
-                                else if (m.typeCode.contains("FUTURE", true)) "book"
-                                else if (m.typeCode.contains("RELATION", true)) "heart"
-                                else "sun",
+                                when {
+                                    m.typeCode.contains("LIFESTYLE", true) -> "travel"
+                                    m.typeCode.contains("FUTURE", true) -> "book"
+                                    m.typeCode.contains("RELATION", true) -> "heart"
+                                    else -> "sun"
+                                },
                                 null,
                                 Modifier.size(56.dp),
                             )
@@ -353,7 +353,7 @@ fun PersonalMemoryPage(
                                 "Recovery" -> "moon"
                                 "Experiences" -> "travel"
                                 "People" -> "heart"
-                                "Growth" -> "book"
+                                "Growth" -> "fitness"
                                 "Time" -> "sun"
                                 "Future" -> "book"
                                 else -> "book"
@@ -476,25 +476,25 @@ fun PersonalActivityPage(
         grouped.forEach { (label, items) ->
             PersonalH2(label)
             items.forEach { row ->
-                PersonalCard {
+                PersonalCard(onClick = { onOpen(row) }) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f).clickable { onOpen(row) }) {
+                        PersonalFloatIllustration(personalSceneFor(row.typeLabel.ifBlank { row.title }), row.title, Modifier.size(36.dp))
+                        Column(Modifier.weight(1f).padding(start = 10.dp)) {
                             Text(row.title, color = MomentraTokens.Text, fontWeight = FontWeight.SemiBold)
                             PersonalMuted("${PersonalActivityFilters.typeOf(row)} · ${row.occurredAt.take(10)}")
-                            row.amountLabel?.let { Text(it, color = MomentraTokens.Personal) }
                         }
+                        row.amountLabel?.let { Text(it, color = MomentraTokens.Text, modifier = Modifier.padding(end = 8.dp)) }
                         Box(
                             Modifier
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(MomentraTokens.Card)
-                                .clickable { onOpen(row) }
                                 .padding(horizontal = 12.dp, vertical = 8.dp),
                         ) {
                             Text("View", color = MomentraTokens.Text, fontSize = 12.sp)
                         }
                     }
                 }
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(8.dp))
             }
         }
     }

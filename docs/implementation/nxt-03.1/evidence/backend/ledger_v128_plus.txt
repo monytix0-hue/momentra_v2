@@ -1,0 +1,17 @@
+                      migration_file                      |          applied_at           
+----------------------------------------------------------+-------------------------------
+ V120__biz_tax_infrastructure.sql                         | 2026-12-15 14:14:20.311229+00
+ V121__biz_fx_snapshot.sql                                | 2026-12-15 14:14:20.345108+00
+ V122__biz_correction_foundation.sql                      | 2026-12-15 14:14:20.352233+00
+ V123__biz_inventory_movement_ledger.sql                  | 2026-12-15 14:14:20.363882+00
+ V124__biz_cost_layer_and_inventory_accounts.sql          | 2026-12-15 14:14:20.390847+00
+ V125__biz_stock_reservation.sql                          | 2026-12-15 14:14:20.411197+00
+ V126__biz_order_quotation_commitments.sql                | 2026-12-15 14:14:20.426798+00
+ V127__biz_stock_transfer.sql                             | 2026-12-15 14:14:20.462633+00
+ V128__biz_amd_int_001_shared_engine_accounts.sql         | 2026-12-15 14:14:20.475534+00
+ V129__user_profile_account_fields.sql                    | 2026-12-15 14:14:20.505811+00
+ V130__personal_money_goal_target_and_bill.sql            | 2026-12-15 14:14:20.518143+00
+ V131__personal_movement_metrics_and_observation_void.sql | 2026-12-15 14:14:20.527769+00
+ V132__attention_capture_duration_minutes.sql             | 2026-12-15 14:14:20.530663+00
+(13 rows)
+

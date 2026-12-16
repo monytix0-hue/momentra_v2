@@ -51,7 +51,7 @@ enum PersonalAPI {
         let request = try await authorizedRequest(path: path, method: "POST", body: data, idempotencyKey: idempotencyKey)
         let (resp, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw NSError(domain: "MomentraNext", code: (response as? HTTPURLResponse)?.statusCode ?? -1, userInfo: [NSLocalizedDescriptionKey: "PERSONAL_WRITE_HTTP"])
+            throw writeError(resp, status: (response as? HTTPURLResponse)?.statusCode ?? -1)
         }
         let obj = try JSONSerialization.jsonObject(with: resp) as? [String: Any]
         return obj?["data"] as? [String: Any] ?? [:]
@@ -62,7 +62,7 @@ enum PersonalAPI {
         let request = try await authorizedRequest(path: path, method: "PATCH", body: data, idempotencyKey: idempotencyKey)
         let (resp, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw NSError(domain: "MomentraNext", code: (response as? HTTPURLResponse)?.statusCode ?? -1, userInfo: [NSLocalizedDescriptionKey: "PERSONAL_WRITE_HTTP"])
+            throw writeError(resp, status: (response as? HTTPURLResponse)?.statusCode ?? -1)
         }
         let obj = try JSONSerialization.jsonObject(with: resp) as? [String: Any]
         return obj?["data"] as? [String: Any] ?? [:]
@@ -73,6 +73,18 @@ enum PersonalAPI {
             if let value = data[key] as? String, !value.isEmpty { return value }
         }
         return nil
+    }
+
+    static func writeError(_ data: Data, status: Int) -> NSError {
+        let message = ((try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["message"] as? String)
+            ?? "PERSONAL_WRITE_HTTP"
+        return NSError(domain: "MomentraNext", code: status, userInfo: [NSLocalizedDescriptionKey: message])
+    }
+
+    static func writeMessage(_ error: Error, label: String) -> String {
+        let text = (error as NSError).localizedDescription
+        if text.isEmpty || text == "PERSONAL_WRITE_HTTP" { return "\(label) could not be saved" }
+        return text
     }
 
     static func confirm(_ data: [String: Any], label: String) -> PersonalWriteResult {

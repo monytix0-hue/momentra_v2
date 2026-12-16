@@ -1,0 +1,31 @@
+          event_name           | count 
+-------------------------------+-------
+ MomentCreated                 |    59
+ PersonalSetupActivated        |    41
+ PersonalExpenseCreated        |    14
+ GroupInviteMinted             |     6
+ GroupExpenseRecorded          |     6
+ GroupInviteRedeemed           |     6
+ LifeObservationRecorded       |     4
+ PersonalExpenseVoided         |     3
+ AttentionCaptured             |     2
+ GroupExpenseUpdated           |     2
+ PersonalExpenseContextChanged |     2
+ PersonalBillCreated           |     2
+ MovementRecorded              |     2
+ GoalCreated                   |     1
+ ExpenseVoided                 |     1
+ ExpenseRecorded               |     1
+ TaskCreated                   |     1
+ SettlementRecorded            |     1
+ TaskCompleted                 |     1
+ LifeObservationVoided         |     1
+ IncomeRecorded                |     1
+ ExpenseUpdated                |     1
+ PersonalBudgetCreated         |     1
+ PersonalBillPaid              |     1
+ PersonalExpenseMoodSet        |     1
+ GroupExpenseVoided            |     1
+ PersonalBillDueReminder       |     1
+(27 rows)
+

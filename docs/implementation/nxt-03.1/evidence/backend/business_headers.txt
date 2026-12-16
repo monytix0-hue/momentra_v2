@@ -1,0 +1,23 @@
+HTTP/1.1 501 Not Implemented
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' data:;form-action 'self';frame-ancestors 'none';img-src 'self' data: https:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' 'unsafe-inline';upgrade-insecure-requests;connect-src 'self'
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: cross-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=15552000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: DENY
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin
+Access-Control-Allow-Credentials: true
+x-correlation-id: 03d8d47f-fbe8-4b99-a320-7e8f66a768bb
+Content-Type: application/json; charset=utf-8
+Content-Length: 158
+ETag: W/"9e-vX2kzonC44jedX5wGvea3lzl0XE"
+Date: Wed, 16 Dec 2026 06:12:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

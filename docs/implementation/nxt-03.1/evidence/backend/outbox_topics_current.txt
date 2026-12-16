@@ -1,0 +1,46 @@
+          topic_code           | status  | count 
+-------------------------------+---------+-------
+ MOMENTCREATED                 | PENDING |    77
+ PERSONALSETUPACTIVATED        | PENDING |    41
+ GROUPINVITEMINTED             | PENDING |    17
+ GROUPINVITEREDEEMED           | PENDING |    16
+ PERSONALEXPENSECREATED        | PENDING |    14
+ GROUPBUDGETSEEDED             | PENDING |     8
+ PLANNINGITEMCREATED           | PENDING |     8
+ GROUPEXPENSERECORDED          | PENDING |     6
+ LIFEOBSERVATIONRECORDED       | PENDING |     4
+ PERSONALEXPENSEVOIDED         | PENDING |     3
+ BOOKINGCREATED                | PENDING |     3
+ GROUPUPDATEPOSTED             | PENDING |     3
+ PLANNINGITEMUPDATED           | PENDING |     2
+ PURCHASEITEMADDED             | PENDING |     2
+ ATTENTIONCAPTURED             | PENDING |     2
+ GROUPEXPENSEUPDATED           | PENDING |     2
+ MEMORYCREATED                 | PENDING |     2
+ BOOKINGUPDATED                | PENDING |     2
+ MOVEMENTRECORDED              | PENDING |     2
+ BOOKINGCANCELLED              | PENDING |     2
+ RESIDENTADDED                 | PENDING |     2
+ PERSONALBILLCREATED           | PENDING |     2
+ POLLCLOSED                    | PENDING |     2
+ PERSONALEXPENSECONTEXTCHANGED | PENDING |     2
+ POLLCREATED                   | PENDING |     2
+ POLLVOTED                     | PENDING |     1
+ TASKCREATED                   | PENDING |     1
+ EXPENSERECORDED               | PENDING |     1
+ EXPENSEUPDATED                | PENDING |     1
+ PERSONALBUDGETCREATED         | PENDING |     1
+ TASKCOMPLETED                 | PENDING |     1
+ SETTLEMENTRECORDED            | PENDING |     1
+ PERSONALBILLDUEREMINDER       | PENDING |     1
+ LIFEOBSERVATIONVOIDED         | PENDING |     1
+ OWNERSHIPRECORDCREATED        | PENDING |     1
+ DELIVERYHANDOVERPLANNED       | PENDING |     1
+ EXPENSEVOIDED                 | PENDING |     1
+ INCOMERECORDED                | PENDING |     1
+ PERSONALBILLPAID              | PENDING |     1
+ GROUPEXPENSEVOIDED            | PENDING |     1
+ PERSONALEXPENSEMOODSET        | PENDING |     1
+ GOALCREATED                   | PENDING |     1
+(42 rows)
+

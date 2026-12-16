@@ -1,0 +1,38 @@
+                               Table "events.outbox_event"
+       Column       |           Type           | Collation | Nullable |      Default      
+--------------------+--------------------------+-----------+----------+-------------------
+ outbox_event_id    | uuid                     |           | not null | gen_random_uuid()
+ domain_event_id    | uuid                     |           | not null | 
+ topic_code         | text                     |           | not null | 
+ partition_key      | text                     |           |          | 
+ status             | text                     |           | not null | 'PENDING'::text
+ available_at       | timestamp with time zone |           | not null | now()
+ locked_by          | text                     |           |          | 
+ locked_at          | timestamp with time zone |           |          | 
+ attempt_count      | integer                  |           | not null | 0
+ max_attempts       | integer                  |           | not null | 10
+ last_error_code    | text                     |           |          | 
+ last_error_message | text                     |           |          | 
+ published_at       | timestamp with time zone |           |          | 
+ created_at         | timestamp with time zone |           | not null | now()
+ updated_at         | timestamp with time zone |           | not null | now()
+Indexes:
+    "outbox_event_pkey" PRIMARY KEY, btree (outbox_event_id)
+    "ix_outbox_event__pending" btree (available_at, created_at) WHERE status = ANY (ARRAY['PENDING'::text, 'FAILED'::text])
+    "ix_outbox_event__processing_lock" btree (locked_at) WHERE status = 'PROCESSING'::text
+    "ix_outbox_event__topic_status_available" btree (topic_code, status, available_at)
+    "uq_outbox_event__event_topic" UNIQUE CONSTRAINT, btree (domain_event_id, topic_code)
+Check constraints:
+    "ck_outbox_event__attempts" CHECK (attempt_count >= 0 AND max_attempts > 0 AND attempt_count <= max_attempts)
+    "ck_outbox_event__processing_lock" CHECK (status <> 'PROCESSING'::text OR locked_by IS NOT NULL AND locked_at IS NOT NULL)
+    "ck_outbox_event__published" CHECK (status <> 'PUBLISHED'::text OR published_at IS NOT NULL)
+    "ck_outbox_event__status" CHECK (status = ANY (ARRAY['PENDING'::text, 'PROCESSING'::text, 'PUBLISHED'::text, 'FAILED'::text, 'DEAD_LETTER'::text, 'CANCELLED'::text]))
+    "ck_outbox_event__topic" CHECK (topic_code ~ '^[A-Z][A-Z0-9_.-]*$'::text)
+Foreign-key constraints:
+    "fk_outbox_event__event" FOREIGN KEY (domain_event_id) REFERENCES events.domain_event(domain_event_id) ON DELETE RESTRICT
+Referenced by:
+    TABLE "events.dead_letter_event" CONSTRAINT "fk_dead_letter_event__outbox" FOREIGN KEY (outbox_event_id) REFERENCES events.outbox_event(outbox_event_id) ON DELETE RESTRICT
+    TABLE "events.event_delivery_attempt" CONSTRAINT "fk_event_delivery_attempt__outbox" FOREIGN KEY (outbox_event_id) REFERENCES events.outbox_event(outbox_event_id) ON DELETE RESTRICT
+Triggers:
+    trg_outbox_event__updated_at BEFORE UPDATE ON events.outbox_event FOR EACH ROW EXECUTE FUNCTION platform.set_updated_at()
+

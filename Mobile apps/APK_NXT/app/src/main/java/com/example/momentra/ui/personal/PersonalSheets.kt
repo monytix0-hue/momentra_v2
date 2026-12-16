@@ -606,3 +606,5 @@ fun amountOk(amount: String, allowZero: Boolean): Boolean {
     val n = amount.toDoubleOrNull() ?: return false
     return if (allowZero) n >= 0 else n > 0
 }
+
+fun accountUuidOk(accountId: String?): Boolean = !accountId.isNullOrBlank() && accountId.length >= 32

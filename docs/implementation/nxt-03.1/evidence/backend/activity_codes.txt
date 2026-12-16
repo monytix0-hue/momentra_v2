@@ -1,0 +1,14 @@
+       activity_code       | domain_code | count 
+---------------------------+-------------+-------
+ GROUP_MEMBER_JOINED       | GROUP       |    12
+ EXPENSE_RECORDED          | PERSONAL    |    10
+ GROUP_EXPENSE_RECORDED    | GROUP       |     6
+ RECOVERY_RECORDED         | PERSONAL    |     3
+ GROUP_EXPENSE_UPDATED     | GROUP       |     2
+ ATTENTION_CAPTURED        | PERSONAL    |     2
+ GROUP_EXPENSE_VOIDED      | GROUP       |     1
+ INCOME_RECORDED           | PERSONAL    |     1
+ GROUP_SETTLEMENT_RECORDED | GROUP       |     1
+ MOOD_RECORDED             | PERSONAL    |     1
+(10 rows)
+

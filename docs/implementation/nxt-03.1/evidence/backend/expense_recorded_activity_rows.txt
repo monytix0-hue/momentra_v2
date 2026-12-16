@@ -1,0 +1,14 @@
+  activity_code   |               user_id                |      title       
+------------------+--------------------------------------+------------------
+ EXPENSE_RECORDED | 897467b1-e9d3-510b-88b0-5267b0bd590d | P02 Life Shop
+ EXPENSE_RECORDED | ce8f181b-fe7f-503d-8e46-44395fb34b5c | P01 Market
+ EXPENSE_RECORDED | 0f813fea-8310-529b-b1ad-38f6e6291439 | ME01 Merchant
+ EXPENSE_RECORDED | 8e5da9de-5651-5b27-a7d7-e98f5792ddc3 | ME01 Merchant
+ EXPENSE_RECORDED | 1ca82ec4-506f-5771-901b-39ea68a62d43 | ME01 Merchant
+ EXPENSE_RECORDED | 7948476f-f04b-59df-9bf5-5223e51edaa0 | ME01 Merchant
+ EXPENSE_RECORDED | e5ba0786-be3c-59fd-9d32-f0bed5774aaa | ME01-RB-6c5abc68
+ EXPENSE_RECORDED | 18bbc63f-9113-53df-8b14-0b5f212d5527 | Expense
+ EXPENSE_RECORDED | 8f9087f2-12dd-54ae-af4c-b61bb8ba81ab | Electricity
+ EXPENSE_RECORDED | 002c9782-cd54-5e48-8a80-87dc828b1451 | P02 Master Cafe
+(10 rows)
+

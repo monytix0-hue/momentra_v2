@@ -1,0 +1,3 @@
+ERROR:  relation "events.event_delivery" does not exist
+LINE 1: SELECT count(*) AS delivery FROM events.event_delivery;
+                                         ^

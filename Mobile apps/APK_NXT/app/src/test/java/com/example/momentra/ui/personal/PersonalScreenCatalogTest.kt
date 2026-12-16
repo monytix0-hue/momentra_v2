@@ -69,5 +69,9 @@ class PersonalWriteGuardsTest {
         assertTrue(amountOk("0", true))
         assertTrue(amountOk("12.50", false))
         assertTrue(!amountOk("12.50000", false))
+        assertTrue(!accountUuidOk(null))
+        assertTrue(!accountUuidOk(""))
+        assertTrue(!accountUuidOk("fx-bank"))
+        assertTrue(accountUuidOk("008e7b98-49cf-4c3d-a582-78a16028a9d5"))
     }
 }

@@ -1,0 +1,18 @@
+     column_name      
+----------------------
+ financial_account_id
+ owner_scope_type
+ owner_scope_id
+ owner_user_id
+ owner_company_id
+ account_type
+ account_name
+ institution_name
+ currency_code
+ opening_balance
+ status
+ version
+ created_at
+ updated_at
+(14 rows)
+

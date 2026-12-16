@@ -1,0 +1,18 @@
+     column_name      
+----------------------
+ bill_id
+ moment_id
+ user_id
+ title
+ amount
+ currency_code
+ due_at
+ status
+ financial_account_id
+ last_paid_at
+ payment_expense_id
+ version
+ created_at
+ updated_at
+(14 rows)
+

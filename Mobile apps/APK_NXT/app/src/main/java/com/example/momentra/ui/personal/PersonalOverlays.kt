@@ -175,31 +175,49 @@ fun PersonalDecisionSheet(available: String, onClose: () -> Unit) {
 fun PersonalMomentSheet(
     name: String,
     template: String,
+    target: String,
+    targetDate: String,
     review: Boolean,
     error: String?,
     success: String?,
     onName: (String) -> Unit,
     onTemplate: (String) -> Unit,
+    onTarget: (String) -> Unit,
+    onTargetDate: (String) -> Unit,
     onReview: () -> Unit,
     onActivate: () -> Unit,
     onBack: () -> Unit,
     onClose: () -> Unit,
 ) {
     val templates = listOf("Get healthier", "Plan a trip", "Manage money", "Learn something", "Relationships", "Career", "Personal challenge", "Custom")
-    PersonalSheet(if (review) "Review your Moment" else "Create a Moment", onClose, scene = "travel") {
+    PersonalSheet(
+        if (review) "Review your Moment" else "Create a Moment",
+        onClose,
+        scene = "travel",
+        footer = {
+            if (!review) PersonalGhostButton("Review", onReview) else {
+                PersonalGhostButton("Activate", onActivate)
+                Spacer(Modifier.height(8.dp))
+                PersonalGhostButton("Back", onBack)
+            }
+        },
+    ) {
         if (!review) {
-            PersonalField("What matters to you?", name, onName)
+            PersonalField("Name", name, onName)
+            PersonalMuted("Template")
+            PersonalSelector("Template", template) { }
             PersonalChipRow(templates, template, onTemplate)
-            PersonalGhostButton("Review", onReview)
+            PersonalField("Target (optional)", target, onTarget)
+            PersonalField("Target date", targetDate, onTargetDate, "mm/dd/yyyy")
         } else {
             PersonalCard {
                 Text(name.ifBlank { "Untitled" }, color = MomentraTokens.Text)
                 PersonalMuted(template)
+                if (target.isNotBlank()) PersonalMuted(target)
+                if (targetDate.isNotBlank()) PersonalMuted(targetDate)
             }
             error?.let { PersonalStatusBanner(it) }
             success?.let { PersonalStatusBanner(it) }
-            PersonalGhostButton("Activate", onActivate)
-            PersonalGhostButton("Back", onBack)
         }
     }
 }

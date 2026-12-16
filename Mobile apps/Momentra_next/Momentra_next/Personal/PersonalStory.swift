@@ -24,50 +24,44 @@ struct PersonalStoryPlayer: View {
 
     var body: some View {
         let chapter = chapters.indices.contains(index) ? chapters[index] : PersonalStoryChapter(title: "No chapters yet", body: "Capture records for this period and theme to relive a Story.")
-        ZStack {
-            Color(hex: 0x081426).ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 4) {
-                    ForEach(Array(chapters.enumerated()), id: \.offset) { i, _ in
-                        GeometryReader { geo in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(Color(hex: 0x304D64))
-                                Capsule().fill(MomentraTokens.personal).frame(width: geo.size.width * (i < index ? 1 : (i == index ? fill : 0)))
-                            }
-                        }
-                        .frame(height: 4)
-                    }
+        PersonalSheet(title: "Your story", scene: "book", onClose: onClose) {
+            PersonalCard {
+                VStack(alignment: .leading, spacing: 8) {
+                    PersonalFloatIllustration(id: "book").frame(height: 120)
+                    Text(chapter.title.isEmpty ? "Your captured journey" : chapter.title)
+                        .font(.jakarta(28, weight: .bold))
+                        .foregroundStyle(Color(hex: 0x15171C))
+                    Text(chapter.metric.isEmpty ? chapter.body : chapter.metric)
+                        .font(.jakarta(14))
+                        .foregroundStyle(Color(hex: 0x15171C))
                 }
-                Text("PERSONAL / MOMENTRA").font(.jakarta(11)).foregroundStyle(MomentraTokens.muted)
-                PersonalFloatIllustration(id: personalSceneFor(chapter.title)).frame(height: 140)
-                Text(chapter.title).font(.jakarta(28, weight: .bold)).foregroundStyle(MomentraTokens.text)
-                Text(chapter.body).font(.jakarta(16)).foregroundStyle(MomentraTokens.muted)
-                if !chapter.metric.isEmpty {
-                    Text(chapter.metric).font(.jakarta(18, weight: .semibold)).foregroundStyle(MomentraTokens.personal)
-                }
-                Spacer()
-                HStack {
-                    Button("◀") { index = max(0, index - 1) }
-                    Button("▶") { index = min(max(chapters.count, 1) - 1, index + 1) }
-                }
-                HStack {
-                    Button(playing && !reduce ? "Pause" : "Play") { playing.toggle() }
-                    Button("Details") { overlay = .details }
-                    Button("Save") { overlay = .save }
-                    Button("Share") { overlay = .share }
-                    Button("Close", action: onClose)
-                }
-                .foregroundStyle(MomentraTokens.text)
+                .padding(8)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color(hex: 0xD5C5F5))
+                .clipShape(RoundedRectangle(cornerRadius: 22))
             }
-            .padding(20)
-            .contentShape(Rectangle())
-            .gesture(DragGesture().onEnded { value in
-                if value.translation.height > 80 { onClose() }
-                if value.translation.width < -40 { index = min(max(chapters.count, 1) - 1, index + 1) }
-                if value.translation.width > 40 { index = max(0, index - 1) }
-            })
-            .onTapGesture { /* left/right handled via gesture overlay */ }
+            HStack {
+                Button(playing && !reduce ? "Pause" : "Play") { playing.toggle() }
+                Spacer()
+                Button("Details") { overlay = .details }
+                Button("Save") { overlay = .save }
+                Button("Share") { overlay = .share }
+            }
+            .foregroundStyle(MomentraTokens.text)
+            HStack {
+                Button("Previous") { index = max(0, index - 1) }
+                Spacer()
+                Text("\(index + 1)/\(max(chapters.count, 1))").foregroundStyle(MomentraTokens.muted)
+                Spacer()
+                Button("Next") { index = min(max(chapters.count, 1) - 1, index + 1) }
+            }
+            .foregroundStyle(MomentraTokens.text)
         }
+        .gesture(DragGesture().onEnded { value in
+            if value.translation.height > 80 { onClose() }
+            if value.translation.width < -40 { index = min(max(chapters.count, 1) - 1, index + 1) }
+            if value.translation.width > 40 { index = max(0, index - 1) }
+        })
         .onAppear {
             playing = !reduce
             animateChapter()

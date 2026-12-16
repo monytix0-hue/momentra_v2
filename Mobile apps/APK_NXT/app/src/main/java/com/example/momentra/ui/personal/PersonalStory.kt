@@ -73,7 +73,6 @@ fun PersonalStoryPlayer(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Color(0xFF081426))
             .pointerInput(index, chapters.size) {
                 detectHorizontalDragGestures { _, drag ->
                     if (drag < -40) onIndex((index + 1).coerceAtMost(chapters.lastIndex.coerceAtLeast(0)))
@@ -84,54 +83,72 @@ fun PersonalStoryPlayer(
                 detectVerticalDragGestures { _, drag ->
                     if (drag > 80) onClose()
                 }
-            }
-            .pointerInput(index) {
-                detectTapGestures { offset ->
-                    if (offset.x < size.width / 2f) onIndex((index - 1).coerceAtLeast(0))
-                    else onIndex((index + 1).coerceAtMost(chapters.lastIndex.coerceAtLeast(0)))
-                }
             },
     ) {
-        Column(Modifier.fillMaxSize().padding(20.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                chapters.ifEmpty { listOf(chapter) }.forEachIndexed { i, _ ->
-                    Box(
-                        Modifier
-                            .weight(1f)
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(99.dp))
-                            .background(Color(0xFF304D64)),
-                    ) {
-                        val w = when {
-                            i < index -> 1f
-                            i == index -> fill
-                            else -> 0f
-                        }
-                        Box(
-                            Modifier
-                                .fillMaxWidth(w)
-                                .height(4.dp)
-                                .background(MomentraTokens.Personal),
+        PersonalSheet(
+            "Your story",
+            onClose,
+            scene = "book",
+            footer = {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        "Previous",
+                        color = MomentraTokens.Text,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(MomentraTokens.Card)
+                            .clickable { onIndex((index - 1).coerceAtLeast(0)) }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    )
+                    Text("${index + 1}/${chapters.size.coerceAtLeast(1)}", color = MomentraTokens.Muted)
+                    Text(
+                        "Next",
+                        color = MomentraTokens.Text,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(Color(0xFF19354B))
+                            .clickable { onIndex((index + 1).coerceAtMost(chapters.lastIndex.coerceAtLeast(0))) }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    )
+                }
+            },
+        ) {
+            PersonalCard {
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Color(0xFFD5C5F5))
+                        .padding(20.dp),
+                ) {
+                    Column {
+                        PersonalFloatIllustration("book", chapter.title, Modifier.fillMaxWidth().height(120.dp))
+                        Text(
+                            if (chapter.title.isBlank()) "Your captured journey" else chapter.title,
+                            color = Color(0xFF15171C),
+                            fontFamily = PlusJakartaSans,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 28.sp,
+                        )
+                        Text(
+                            chapter.metric.ifBlank { chapter.body },
+                            color = Color(0xFF15171C),
+                            fontFamily = PlusJakartaSans,
+                            fontSize = 14.sp,
                         )
                     }
                 }
             }
-            Spacer(Modifier.height(16.dp))
-            Text("PERSONAL / MOMENTRA", color = MomentraTokens.Muted, fontFamily = PlusJakartaSans, fontSize = 11.sp)
-            PersonalFloatIllustration(personalSceneFor(chapter.title), chapter.title, Modifier.fillMaxWidth().height(140.dp))
-            Text(chapter.title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 28.sp)
-            Spacer(Modifier.height(8.dp))
-            Text(chapter.body, color = MomentraTokens.Muted, fontFamily = PlusJakartaSans, fontSize = 16.sp)
-            if (chapter.metric.isNotBlank()) {
-                Text(chapter.metric, color = MomentraTokens.Personal, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-            }
-            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(if (playing && !reduce) "Pause" else "Play", color = MomentraTokens.Text, modifier = Modifier.clickable { playing = !playing }.padding(8.dp))
                 Text("Details", color = MomentraTokens.Text, modifier = Modifier.clickable { onOverlay(StoryOverlay.Details) }.padding(8.dp))
                 Text("Save", color = MomentraTokens.Text, modifier = Modifier.clickable { onOverlay(StoryOverlay.Save) }.padding(8.dp))
                 Text("Share", color = MomentraTokens.Text, modifier = Modifier.clickable { onOverlay(StoryOverlay.Share) }.padding(8.dp))
-                Text("Close", color = MomentraTokens.Muted, modifier = Modifier.clickable(onClick = onClose).padding(8.dp))
             }
         }
         when (overlay) {

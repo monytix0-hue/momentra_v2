@@ -1,0 +1,7 @@
+       column_name        
+--------------------------
+ birth_year
+ location_consent_granted
+ location_text
+(3 rows)
+

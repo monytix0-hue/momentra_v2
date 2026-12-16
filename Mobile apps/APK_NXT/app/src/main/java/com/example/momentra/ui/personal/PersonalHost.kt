@@ -90,6 +90,8 @@ fun PersonalHost(
     var accCur by rememberSaveable { mutableStateOf("INR") }
     var momentName by rememberSaveable { mutableStateOf("") }
     var momentTemplate by rememberSaveable { mutableStateOf("Get healthier") }
+    var momentTarget by rememberSaveable { mutableStateOf("") }
+    var momentTargetDate by rememberSaveable { mutableStateOf("") }
     var momentReview by rememberSaveable { mutableStateOf(false) }
     var wishes by remember { mutableStateOf(listOf<String>()) }
     var wishDraft by rememberSaveable { mutableStateOf("") }
@@ -304,8 +306,8 @@ fun PersonalHost(
                 onManage = { },
             )
             overlay is Overlay.NewMoment -> PersonalMomentSheet(
-                momentName, momentTemplate, momentReview, writeError, successId,
-                { momentName = it }, { momentTemplate = it }, { momentReview = true },
+                momentName, momentTemplate, momentTarget, momentTargetDate, momentReview, writeError, successId,
+                { momentName = it }, { momentTemplate = it }, { momentTarget = it }, { momentTargetDate = it }, { momentReview = true },
                 {
                     startWrite()
                     scope.launch {
@@ -437,6 +439,10 @@ fun PersonalHost(
                             writeError = "Money posting requires an eligible account. Add an account first."
                             return@PersonalExpenseSheet
                         }
+                        if (!accountUuidOk(expense.accountId)) {
+                            writeError = "Choose the account this expense belongs to"
+                            return@PersonalExpenseSheet
+                        }
                         startWrite()
                         scope.launch {
                             finish(
@@ -447,10 +453,10 @@ fun PersonalHost(
                                     area = expense.categoryCode,
                                     subcategory = expense.subcategoryCode,
                                     effectiveAt = isoDate(expense.date),
-                                    paymentSource = expense.accountId.ifBlank { expense.accountLabel }.ifBlank { null },
+                                    paymentSource = expense.accountId,
                                     note = expense.notes.ifBlank { null },
                                     idempotencyKey = idem,
-                                    accountId = expense.accountId.ifBlank { null },
+                                    accountId = expense.accountId,
                                 ),
                             )
                         }

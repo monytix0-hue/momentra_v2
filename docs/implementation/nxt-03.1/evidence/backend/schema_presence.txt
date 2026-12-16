@@ -1,0 +1,5 @@
+ personal_bill | work_goal 
+---------------+-----------
+ personal.bill | work.goal
+(1 row)
+

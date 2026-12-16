@@ -1,0 +1,23 @@
+HTTP/1.1 400 Bad Request
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' data:;form-action 'self';frame-ancestors 'none';img-src 'self' data: https:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' 'unsafe-inline';upgrade-insecure-requests;connect-src 'self'
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: cross-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=15552000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: DENY
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Vary: Origin
+Access-Control-Allow-Credentials: true
+x-correlation-id: 48c5a03e-bda7-4c19-94b1-e6d248248e12
+Content-Type: application/json; charset=utf-8
+Content-Length: 165
+ETag: W/"a5-5UkzpoqsIAQif4daXnxwahCH4Yc"
+Date: Wed, 16 Dec 2026 06:12:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

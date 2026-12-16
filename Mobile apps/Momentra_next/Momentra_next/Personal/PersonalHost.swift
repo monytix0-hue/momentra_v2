@@ -56,6 +56,8 @@ struct PersonalHost: View {
     @State private var accCur = "INR"
     @State private var momentName = ""
     @State private var momentTemplate = "Get healthier"
+    @State private var momentTarget = ""
+    @State private var momentTargetDate = ""
     @State private var momentReview = false
     @State private var wishes: [String] = []
     @State private var wishDraft = ""
@@ -296,11 +298,19 @@ struct PersonalHost: View {
         case .newMoment:
             PersonalSheet(title: momentReview ? "Review your Moment" : "Create a Moment", scene: "travel", onClose: { overlay = .none }) {
                 if !momentReview {
-                    PersonalField(label: "What matters to you?", value: $momentName)
+                    PersonalField(label: "Name", value: $momentName)
+                    PersonalMuted(text: "Template")
                     PersonalChipRow(labels: ["Get healthier", "Plan a trip", "Manage money", "Learn something", "Relationships", "Career", "Personal challenge", "Custom"], selected: momentTemplate) { momentTemplate = $0 }
+                    PersonalField(label: "Target (optional)", value: $momentTarget)
+                    PersonalField(label: "Target date", value: $momentTargetDate, placeholder: "mm/dd/yyyy")
                     PersonalGhostButton(label: "Review") { momentReview = true }
                 } else {
-                    PersonalCard { Text(momentName.isEmpty ? "Untitled" : momentName).foregroundStyle(MomentraTokens.text); PersonalMuted(text: momentTemplate) }
+                    PersonalCard {
+                        Text(momentName.isEmpty ? "Untitled" : momentName).foregroundStyle(MomentraTokens.text)
+                        PersonalMuted(text: momentTemplate)
+                        if !momentTarget.isEmpty { PersonalMuted(text: momentTarget) }
+                        if !momentTargetDate.isEmpty { PersonalMuted(text: momentTargetDate) }
+                    }
                     if let writeError { Text(writeError).foregroundStyle(MomentraTokens.text) }
                     if let successId { Text(successId).foregroundStyle(MomentraTokens.personal) }
                     PersonalGhostButton(label: "Activate") {
@@ -448,9 +458,10 @@ struct PersonalHost: View {
         if !personalAmountOk(expense.amount, allowZero: false) { writeError = "Enter a valid amount"; return }
         if expense.categoryCode.isEmpty || expense.subcategoryCode.isEmpty { writeError = "Choose category and subcategory"; return }
         if accounts.isEmpty { writeError = "Money posting requires an eligible account. Add an account first."; return }
+        if expense.accountId.count < 32 { writeError = "Choose the account this expense belongs to"; return }
         saving = true; writeError = nil; successId = nil
         Task {
-            await finish(repo.createExpense(amount: expense.amount, currency: expense.currency, description: expense.description, area: expense.categoryCode, subcategory: expense.subcategoryCode, effectiveAt: personalIsoDate(expense.date), paymentSource: expense.accountId.isEmpty ? expense.accountLabel : expense.accountId, note: expense.notes, idem: idem, accountId: expense.accountId))
+            await finish(repo.createExpense(amount: expense.amount, currency: expense.currency, description: expense.description, area: expense.categoryCode, subcategory: expense.subcategoryCode, effectiveAt: personalIsoDate(expense.date), paymentSource: expense.accountId, note: expense.notes, idem: idem, accountId: expense.accountId))
         }
     }
 

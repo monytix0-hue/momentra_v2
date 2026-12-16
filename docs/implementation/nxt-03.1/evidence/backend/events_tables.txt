@@ -1,0 +1,9 @@
+           ?column?            
+-------------------------------
+ events.dead_letter_event
+ events.domain_event
+ events.event_consumer_state
+ events.event_delivery_attempt
+ events.outbox_event
+(5 rows)
+

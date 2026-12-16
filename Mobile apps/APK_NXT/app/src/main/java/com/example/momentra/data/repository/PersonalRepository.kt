@@ -5,9 +5,11 @@ import com.example.momentra.ui.personal.PersonalActivityRow
 import com.example.momentra.ui.personal.PersonalCategory
 import com.example.momentra.ui.personal.PersonalSubcategory
 import com.example.momentra.ui.personal.PersonalTaxonomy
+import com.example.momentra.ui.personal.accountUuidOk
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -135,6 +137,10 @@ class PersonalRepository {
         idempotencyKey: String,
         accountId: String? = null,
     ): PersonalWriteResult = withContext(Dispatchers.IO) {
+        val selectedAccountId = accountId.orEmpty()
+        if (!accountUuidOk(selectedAccountId)) {
+            return@withContext PersonalWriteResult.Failed("Select an account before saving this expense.", false)
+        }
         val body = JsonObject().apply {
             addProperty("amount", amount)
             addProperty("currencyCode", currency.uppercase())
@@ -145,7 +151,7 @@ class PersonalRepository {
             addProperty("origin", "QUICK_ADD")
             addProperty("classificationSource", "manual")
             if (!paymentSource.isNullOrBlank()) addProperty("paymentSource", paymentSource.take(80))
-            if (!accountId.isNullOrBlank() && accountId.length >= 32) addProperty("financialAccountId", accountId)
+            addProperty("financialAccountId", selectedAccountId)
             if (!note.isNullOrBlank()) addProperty("note", note.take(2000))
         }
         post("expense") { ApiClient.personalApi.postExpense(idempotencyKey, body).data }
@@ -173,11 +179,15 @@ class PersonalRepository {
         accountId: String?,
         idempotencyKey: String,
     ): PersonalWriteResult = withContext(Dispatchers.IO) {
+        val selectedAccountId = accountId.orEmpty()
+        if (!accountUuidOk(selectedAccountId)) {
+            return@withContext PersonalWriteResult.Failed("Select an account before saving this income.", false)
+        }
         val body = JsonObject().apply {
             addProperty("amount", amount)
             addProperty("currencyCode", currency.uppercase())
             if (description.isNotBlank()) addProperty("description", description.take(500))
-            if (!accountId.isNullOrBlank() && accountId.length >= 32) addProperty("financialAccountId", accountId)
+            addProperty("financialAccountId", selectedAccountId)
         }
         post("income") { ApiClient.personalApi.postIncome(momentId, idempotencyKey, body).data }
     }
@@ -191,11 +201,15 @@ class PersonalRepository {
         description: String,
         idempotencyKey: String,
     ): PersonalWriteResult = withContext(Dispatchers.IO) {
+        val selectedAccountId = accountId.orEmpty()
+        if (!accountUuidOk(selectedAccountId)) {
+            return@withContext PersonalWriteResult.Failed("Select an account before saving this movement.", false)
+        }
         val body = JsonObject().apply {
             addProperty("movementType", type)
             addProperty("amount", amount)
             addProperty("currencyCode", currency.uppercase())
-            if (!accountId.isNullOrBlank() && accountId.length >= 32) addProperty("accountId", accountId)
+            addProperty("accountId", selectedAccountId)
             if (description.isNotBlank()) addProperty("description", description.take(2000))
         }
         post("movement") { ApiClient.personalApi.postMovement(momentId, idempotencyKey, body).data }
@@ -329,7 +343,13 @@ class PersonalRepository {
             PersonalWriteResult.Confirmed(id, data)
         }
     } catch (e: HttpException) {
-        PersonalWriteResult.Failed("$label HTTP ${e.code()}", e.code() >= 500 || e.code() == 429)
+        val raw = e.response()?.errorBody()?.string().orEmpty()
+        val message = runCatching {
+            JsonParser.parseString(raw).asJsonObject.get("message")?.asString
+        }.getOrNull()
+        PersonalWriteResult.Failed(message?.takeIf { it.isNotBlank() } ?: "$label HTTP ${e.code()}", e.code() >= 500 || e.code() == 429)
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: IOException) {
         PersonalWriteResult.Failed("$label could not reach the API", true)
     } catch (e: Exception) {

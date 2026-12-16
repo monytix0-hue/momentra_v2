@@ -1,0 +1,3 @@
+List of devices attached
+00158357G000049        device usb:1-9 product:AsteroidsIND model:A059 device:Asteroids transport_id:8
+

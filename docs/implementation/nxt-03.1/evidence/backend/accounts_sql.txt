@@ -1,0 +1,6 @@
+         financial_account_id         | account_name | account_type |            owner_user_id             | status 
+--------------------------------------+--------------+--------------+--------------------------------------+--------
+ 008e7b98-49cf-4c3d-a582-78a16028a9d5 | NXT03 Bank   | BANK         | 5dca226f-6b98-5b0d-919a-9cb2aa7306f7 | ACTIVE
+ e225295c-237c-4eca-8a19-c4635f04d9cd | Primary Cash | CASH         | 5dca226f-6b98-5b0d-919a-9cb2aa7306f7 | ACTIVE
+(2 rows)
+

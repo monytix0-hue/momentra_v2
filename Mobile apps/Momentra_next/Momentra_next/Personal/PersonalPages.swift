@@ -30,7 +30,7 @@ struct PersonalMomentsPage: View {
                     ForEach(moments) { m in
                         PersonalCard(action: { onOpen(m) }) {
                             HStack {
-                                PersonalFloatIllustration(id: m.typeCode.localizedCaseInsensitiveContains("LIFESTYLE") ? "travel" : (m.typeCode.localizedCaseInsensitiveContains("FUTURE") ? "book" : "fitness"))
+                                PersonalFloatIllustration(id: m.typeCode.localizedCaseInsensitiveContains("LIFESTYLE") ? "travel" : (m.typeCode.localizedCaseInsensitiveContains("FUTURE") ? "book" : (m.typeCode.localizedCaseInsensitiveContains("RELATION") ? "heart" : "sun")))
                                     .frame(width: 56, height: 56)
                                 VStack(alignment: .leading) {
                                     Text("YOUR JOURNEY").font(.jakarta(11)).foregroundStyle(MomentraTokens.personal)
@@ -353,12 +353,17 @@ struct PersonalActivityPage: View {
                 ForEach(grouped[label] ?? []) { row in
                     PersonalCard(action: { onOpen(row) }) {
                         HStack {
+                            PersonalFloatIllustration(id: personalSceneFor(row.typeLabel.isEmpty ? row.title : row.typeLabel)).frame(width: 36, height: 36)
                             VStack(alignment: .leading) {
                                 Text(row.title).font(.jakarta(16, weight: .semibold)).foregroundStyle(MomentraTokens.text)
-                                PersonalMuted(text: "\(PersonalActivityFilters.typeOf(row)) · \(row.occurredAt)")
+                                PersonalMuted(text: "\(PersonalActivityFilters.typeOf(row)) · \(row.occurredAt.prefix(10))")
                             }
                             Spacer()
+                            if let amount = row.amountLabel { Text(amount).foregroundStyle(MomentraTokens.text) }
                             Text("View").font(.jakarta(12)).foregroundStyle(MomentraTokens.text)
+                                .padding(.horizontal, 12).padding(.vertical, 8)
+                                .background(MomentraTokens.card)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
                     }
                 }

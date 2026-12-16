@@ -1,0 +1,1 @@
+{"code":"BIZ_RUNTIME_INACTIVE","message":"Business V1 runtime is inactive. Incomplete capabilities fail closed.","workPackage":"WP-P2.3","path":"/","correlationId":"1123ca2e-2e5f-495d-bf6a-c33ab2a71e33"}
