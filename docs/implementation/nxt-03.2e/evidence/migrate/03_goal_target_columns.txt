@@ -1,0 +1,8 @@
+   column_name    
+------------------
+ currency_code
+ progress_percent
+ target_amount
+ target_date
+(4 rows)
+

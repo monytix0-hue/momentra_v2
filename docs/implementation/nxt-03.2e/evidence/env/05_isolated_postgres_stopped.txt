@@ -1,0 +1,1 @@
+/momentra-nxt032e-postgres exited

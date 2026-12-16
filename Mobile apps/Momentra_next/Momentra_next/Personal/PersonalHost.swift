@@ -239,11 +239,24 @@ struct PersonalHost: View {
                 PersonalGhostButton(label: "Add account") { overlay = .qa("Add account") }
             }
         case .master(let kind):
-            PersonalSheet(title: kind == "Reports" ? "Money reports" : kind, scene: "money", onClose: { overlay = .money }) {
-                PersonalMuted(text: "No \(kind.lowercased()) yet")
-                PersonalMuted(text: "Create is gated until the matching HEAD route is verified.")
-                PersonalGhostButton(label: "Save") {}
-            }
+            PersonalMasterPlanningSheet(
+                kind: kind,
+                records: previewFixture ? [] : (kind == "Budgets" ? repo.bundle.budgets : (kind == "Bills" ? repo.bundle.bills : [])),
+                previewFixture: previewFixture,
+                saving: saving,
+                error: writeError,
+                successId: successId,
+                momentId: repo.bundle.setupMomentId,
+                onSave: { name, amount, date in
+                    if previewFixture { return }
+                    Task { await saveMaster(kind: kind, name: name, amount: amount, date: date) }
+                },
+                onArchive: { id in
+                    if previewFixture { return }
+                    Task { await archiveMaster(kind: kind, id: id) }
+                },
+                onClose: { overlay = .money }
+            )
         case .activity:
             PersonalActivityPage(rows: activityRows, search: $search, typeSelect: $typeSelect, domain: $domain, date: $dateFilter, kind: $kind, onOpen: { overlay = .activityDetail($0); detailDesc = $0.title; confirmDelete = false }, onClose: { overlay = .none })
         case .activityDetail(let row):
@@ -514,8 +527,14 @@ struct PersonalHost: View {
                 result = momentId == nil ? .failed("Activate Future Building before posting learning.") : await repo.createFutureItem(momentId: momentId!, kind: "LEARNING", title: generic.description, note: generic.notes, idem: idem)
             case "Milestone":
                 result = momentId == nil ? .failed("Activate a Personal moment before posting a milestone.") : await repo.createMilestone(momentId: momentId!, title: generic.description, idem: idem)
+            case "Pay bill":
+                if previewFixture { result = .failed("Preview fixtures stay isolated from production writes.") }
+                else if momentId == nil { result = .failed("Activate a Personal moment before paying a bill.") }
+                else if !personalAmountOk(generic.amount, allowZero: false) { result = .failed("Enter a valid bill amount.") }
+                else if generic.accountId.count < 32 { result = .failed("Select an account before paying this bill.") }
+                else { result = await repo.payBill(momentId: momentId!, title: generic.description, amount: generic.amount, currency: "INR", accountId: generic.accountId, dueAt: personalIsoDate(Date()), idem: idem) }
             case "New goal":
-                result = momentId == nil ? .failed("Activate a Personal moment before posting a goal.") : await repo.createGoal(momentId: momentId!, title: generic.description, note: generic.notes, idem: idem)
+                result = momentId == nil ? .failed("Activate a Personal moment before posting a goal.") : await repo.createGoal(momentId: momentId!, title: generic.description, note: generic.notes, idem: idem, targetAt: personalIsoDate(Date()), targetAmount: generic.intensity.caseInsensitiveCompare("Amount") == .orderedSame ? generic.duration : nil)
             default:
                 result = .failed(gated(type) ?? "This Quick Add is composed from V4.5. No verified write route is mounted for it on HEAD.")
             }
@@ -525,7 +544,6 @@ struct PersonalHost: View {
 
     private func gated(_ type: String) -> String? {
         switch type {
-        case "Pay bill": return "Bill create is gated: HEAD has no /v1/personal/bills. V130 is on the approval package."
         case "Refund": return repo.bundle.setupMomentId == nil
             ? "Refund posts against a recorded expense id after the live activity feed returns one."
             : "Refund uses POST /v1/personal/expenses/:id/refund after a recorded expense exists."
@@ -545,6 +563,93 @@ struct PersonalHost: View {
             await repo.reload()
         case .failed(let message):
             writeError = message
+        }
+    }
+
+    @MainActor private func saveMaster(kind: String, name: String, amount: String, date: String) async {
+        if saving { return }
+        saving = true
+        writeError = nil
+        successId = nil
+        let result: PersonalWriteResult
+        if kind == "Budgets" {
+            if !personalAmountOk(amount, allowZero: false) { result = .failed("Enter a valid budget amount.") }
+            else { result = await repo.createBudget(name: name, amount: amount, currency: "INR", periodStart: date.count == 10 ? date : nil, periodEnd: nil, idem: idem) }
+        } else if kind == "Bills" {
+            if repo.bundle.setupMomentId == nil { result = .failed("Activate a Personal moment before saving a bill.") }
+            else if !personalAmountOk(amount, allowZero: false) { result = .failed("Enter a valid bill amount.") }
+            else {
+                let due = date.isEmpty ? nil : (date.contains("T") ? date : "\(date)T00:00:00.000Z")
+                result = await repo.createBill(momentId: repo.bundle.setupMomentId!, title: name, amount: amount, currency: "INR", dueAt: due, accountId: repo.bundle.accounts.first?.id, idem: idem)
+            }
+        } else {
+            result = .failed("Create is gated until the matching HEAD route is verified.")
+        }
+        await finish(result)
+    }
+
+    @MainActor private func archiveMaster(kind: String, id: String) async {
+        if saving { return }
+        saving = true
+        writeError = nil
+        successId = nil
+        let result: PersonalWriteResult
+        if kind == "Budgets" { result = await repo.archiveBudget(id, idem: idem) }
+        else if kind == "Bills" { result = await repo.cancelBill(id, idem: idem) }
+        else { result = .failed("This collection stays fail-closed.") }
+        await finish(result)
+    }
+}
+
+private struct PersonalMasterPlanningSheet: View {
+    let kind: String
+    let records: [PersonalPlanningRecord]
+    var previewFixture: Bool
+    var saving: Bool
+    var error: String?
+    var successId: String?
+    var momentId: String?
+    var onSave: (String, String, String) -> Void
+    var onArchive: (String) -> Void
+    var onClose: () -> Void
+    @State private var name = ""
+    @State private var amount = ""
+    @State private var date = ""
+
+    var body: some View {
+        PersonalSheet(title: kind == "Reports" ? "Money reports" : kind, scene: "money", onClose: onClose) {
+            if previewFixture { PersonalMuted(text: "PREVIEW_FIXTURE · gallery composition, not production planning records") }
+            if kind != "Budgets" && kind != "Bills" {
+                PersonalMuted(text: "No \(kind.lowercased()) yet")
+                PersonalField(label: "Name", value: $name)
+                PersonalField(label: "Amount", value: $amount)
+                PersonalField(label: "Due / target date", value: $date)
+                PersonalMuted(text: "Create is gated until the matching HEAD route is verified.")
+                PersonalGhostButton(label: "Save") {}
+            } else {
+                if records.isEmpty {
+                    PersonalMuted(text: kind == "Bills" ? "No upcoming bills" : "No spending plan")
+                } else {
+                    ForEach(records) { row in
+                        PersonalCard {
+                            Text(row.title).foregroundStyle(MomentraTokens.text)
+                            PersonalMuted(text: "\(row.amountLabel) · \(row.detail.isEmpty ? row.status : row.detail)")
+                            if !previewFixture && !["ARCHIVED", "CANCELLED", "PAID", "VOIDED"].contains(row.status) {
+                                PersonalGhostButton(label: kind == "Budgets" ? "Archive" : "Cancel") { onArchive(row.id) }
+                            }
+                        }
+                    }
+                }
+                PersonalField(label: "Name", value: $name)
+                PersonalField(label: "Amount", value: $amount)
+                PersonalField(label: "Due / target date", value: $date)
+                if kind == "Bills" && momentId == nil { PersonalMuted(text: "Activate a Personal moment before saving a bill.") }
+                if let error { PersonalMuted(text: error) }
+                if let successId { PersonalMuted(text: "Saved \(successId)") }
+                PersonalGhostButton(label: saving ? "Saving…" : "Save") {
+                    if !previewFixture && !saving { onSave(name, amount, date) }
+                }
+            }
         }
     }
 }

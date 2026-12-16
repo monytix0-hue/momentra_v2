@@ -1,0 +1,5 @@
+ pending | processing | published | total 
+---------+------------+-----------+-------
+     275 |          4 |       157 |   436
+(1 row)
+

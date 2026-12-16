@@ -1,0 +1,45 @@
+feature,operation,screen,api,schema,classification,notes
+budget,create,MyMoney master4 Budgets; Budget preferences,POST /v1/personal/budgets,finance.budget V007,IMPLEMENTED_AND_VERIFIED,Isolated 03.2E suite created Food plan ACTIVE; dump POST 201 remaining 1000.0000
+budget,read,MyMoney master4 Budgets,GET /v1/personal/budgets and GET /v1/personal/budgets/:budgetId,finance.budget,IMPLEMENTED_AND_VERIFIED,Owner scoped; DTO includes actualSpend remainingAmount utilizationPercent overspent
+budget,edit,master4 Budgets,PATCH /v1/personal/budgets/:budgetId,finance.budget,IMPLEMENTED_AND_VERIFIED,Name and amount edit verified; currency change blocked while posted spend exists
+budget,archive,master4 Budgets,PATCH status ARCHIVED,finance.budget.ck_budget__status,IMPLEMENTED_AND_VERIFIED,Archive verified; no separate delete command
+budget,period,master4 Budgets,create periodStart/periodEnd,finance.budget.period_start/period_end,IMPLEMENTED_AND_VERIFIED,actualSpend window uses period
+budget,category,none approved on budget row,none,finance.budget has no category columns,MISSING_SCHEMA,No migration authored in this package
+budget,amount_currency,master4 Budgets,create amount/currencyCode,finance.budget,IMPLEMENTED_AND_VERIFIED,USD expense did not change INR actualSpend
+budget,actual_spend,Pulse money; MyMoney spending plan,GET budget actualSpend,finance.expense + personal_expense_context,IMPLEMENTED_AND_VERIFIED,POSTED EXPENSE minus POSTED REFUND; VOIDED excluded; floored at 0
+budget,remaining_utilization,Pulse Budget remaining; MyMoney Room in spending plan,derived remaining/utilization/overspend,finance.budget.amount vs actualSpend,IMPLEMENTED_AND_VERIFIED,Dump after 80 spend and 30 refund: actual 50 remaining 950 utilization 5
+budget,history,none dedicated V4.5 history chrome,GET /v1/personal/budgets/:budgetId/history,finance.budget_revision,IMPLEMENTED_AND_VERIFIED,Create writes CREATED revision; amount edit writes another revision
+budget,pulse,Personal Pulse money card,GET /v1/personal/pulse widgetPayload.planningBudgets,projection.personal_pulse,IMPLEMENTED_AND_VERIFIED,Read-time attach; dump remaining 908 after refund-netted spend plus bill payment
+bill,create,MyMoney master4 Bills,POST /v1/personal/bills,personal.bill V130,IMPLEMENTED_AND_VERIFIED,Create may omit financialAccountId
+bill,read,master4 Bills,GET /v1/personal/bills,personal.bill,IMPLEMENTED_AND_VERIFIED,Owner scoped
+bill,edit,master4 Bills,PATCH /v1/personal/bills/:billId,personal.bill,IMPLEMENTED_AND_VERIFIED,Title edit verified; paid bills cannot be patched
+bill,cancel,master4 Bills,PATCH status CANCELLED or VOIDED,personal.bill,IMPLEMENTED_AND_VERIFIED,Cancel verified; cancelled bills cannot be paid
+bill,due_date,master4 Bills date field,dueAt,personal.bill.due_at,IMPLEMENTED_AND_VERIFIED,Optional due date
+bill,amount_currency,master4 Bills,amount/currencyCode,personal.bill,IMPLEMENTED_AND_VERIFIED,Payment expense uses bill amount and selected account currency
+bill,recurrence,none on V4.5 Pay bill sheet,none,no bill recurrence columns,MISSING_SCHEMA,Expense recurring schedules are not bill schema
+bill,upcoming,Master empty state No upcoming bills; MyMoney Bills,GET list derived upcoming,personal.bill.due_at,IMPLEMENTED_AND_VERIFIED,Dump create upcoming true; native empty copy No upcoming bills
+bill,overdue,master4 Bills,derived overdue,due_at + unpaid status,IMPLEMENTED_AND_VERIFIED,Yesterday due date returned overdue true
+bill,mark_paid,Quick Add Pay bill; master4 Bills,POST /v1/personal/bills/:billId/mark-paid,personal.bill.payment_expense_id + finance.expense,IMPLEMENTED_AND_VERIFIED,Requires selected or stored account; missing account 400; origin BILL_PAYMENT
+bill,payment_history,master4 Bills,GET bill paymentHistory,personal.bill payment_expense_id/last_paid_at,IMPLEMENTED_AND_VERIFIED,Single payment association; second mark-paid returned the same paymentExpenseId
+bill,coming_up,Personal Pulse Coming up,none for bills,activity Plan/Important date,DEFERRED_BY_APPROVED_CONTRACT,V4.5 Coming Up is not a bill list
+bill,reminders,none on V4.5 Pay bill,none,no reminder columns,MISSING_SCHEMA,Isolated tests did not send notifications
+goal,create,Quick Add New goal,POST /v1/moments/:momentId/goals,work.goal V006 + V130 targets,IMPLEMENTED_AND_VERIFIED,FUTURE_GOAL required GOAL_CREATE; V130 target_amount/currency persisted
+goal,read,Moments Plans and aspirations; Pulse journeys,GET /v1/personal/goals and GET /v1/personal/goals/:goalId,work.goal,IMPLEMENTED_AND_VERIFIED,Owner scoped list and get
+goal,edit,New goal sheet,PATCH /v1/personal/goals/:goalId,work.goal,IMPLEMENTED_AND_VERIFIED,Title edit verified after $2 owner bind
+goal,target_amount,New goal Target unit Amount,create/list targetAmount,work.goal.target_amount V130,IMPLEMENTED_AND_VERIFIED,Dump GET targetAmount 100000.0000 currency INR
+goal,target_date,New goal Date,targetAt / target_date,work.goal.target_date,IMPLEMENTED_AND_VERIFIED,Dump GET targetDate 2027-12-31
+goal,milestone,Quick Add Milestone,POST /v1/moments/:momentId/milestones,work.milestone,IMPLEMENTED_AND_VERIFIED,One completed milestone produced GET progressPercent 100
+goal,contributions,Save money Saving towards,none Personal goal contribution,no Personal contribution table,DEFERRED_BY_APPROVED_CONTRACT,Progress is INFORMATIONAL_CHECKIN; no financial transfer
+goal,progress,Moments/Pulse progress,GET progressPercent,work.milestone completed/total,IMPLEMENTED_AND_VERIFIED,GET recomputes from milestones; stored progress_percent remained 0.0000 after first check-in
+goal,complete_archive,master/API status commands,PATCH status COMPLETED/ARCHIVED/CANCELLED,work.goal.ck_goal__status,IMPLEMENTED_AND_VERIFIED,Complete and archive verified
+goal,pulse,Personal Pulse journeys,GET pulse planningGoals,work.goal,IMPLEMENTED_AND_VERIFIED,Pulse GET attached persisted goal with milestone progress
+pulse,money_widget,Personal Pulse money,GET /v1/personal/pulse,projection.personal_pulse planningBudgets,IMPLEMENTED_AND_VERIFIED,Isolated Pulse remaining followed persisted budget remaining
+pulse,coming_up,Personal Pulse Coming up,GET activity,projection.recent_activity,IMPLEMENTED_AND_VERIFIED,Native Coming Up stayed Make a little plan / Nothing scheduled
+quick_add,pay_bill,Quick Add Pay bill,POST bill then mark-paid,personal.bill + finance.expense,IMPLEMENTED_AND_VERIFIED,Native source ungated; device sheet captured; production HTTPS still 404 so native write E2E remains 03.2F
+quick_add,new_goal,Quick Add New goal,POST /moments/:id/goals,work.goal,IMPLEMENTED_AND_VERIFIED,Native source sends target fields when Target unit is Amount; device sheet captured
+quick_add,save_money,Quick Add Save money,POST movements SAVINGS_DEPOSIT,finance movement,IMPLEMENTED_NOT_VERIFIED,Existing savings movement; not a goal contribution ledger; not re-executed as a planning contribution
+activity,expense_refund_void,Activity,command-side recent_activity,projection.recent_activity,IMPLEMENTED_AND_VERIFIED,03.2D 6/6; dump EXPENSE_RECORDED and REFUND_RECORDED
+activity,milestone,Activity,MILESTONE_RECORDED,projection.recent_activity,IMPLEMENTED_AND_VERIFIED,Dump MILESTONE_RECORDED for completed check-in
+security,owner_isolation,all planning reads/writes,404 on other user,owner_user_id / user_id,IMPLEMENTED_AND_VERIFIED,Cross-user budget bill and goal GET returned 404
+security,deleted_account,authenticated /v1,401 Account deleted,core.user_profile.status DELETED,IMPLEMENTED_AND_VERIFIED,Deleted account GET budgets 401; tombstone DELETED; 03.2B.2 16/16
+business,fail_closed,/v1/business and /v1/biz,501 BUSINESS_UNAVAILABLE,none,IMPLEMENTED_AND_VERIFIED,03.2E suite and isolation 2/2

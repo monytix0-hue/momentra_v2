@@ -1,0 +1,495 @@
+{
+  "budgetCreate": {
+    "status": 201,
+    "body": {
+      "data": {
+        "budgetId": "a42cda1e-054b-407e-b820-63bd9c9eb04a",
+        "name": "Dump plan",
+        "amount": "1000.0000",
+        "currencyCode": "INR",
+        "periodStart": "2000-01-01",
+        "periodEnd": "2100-01-01",
+        "status": "ACTIVE",
+        "version": 1,
+        "actualSpend": "0.0000",
+        "remainingAmount": "1000.0000",
+        "utilizationPercent": "0.0000",
+        "overspent": false
+      },
+      "correlationId": "a99e3af2-8c25-4907-8017-7772170d4e5b",
+      "resourceVersion": 1
+    }
+  },
+  "expense": {
+    "status": 201,
+    "body": {
+      "data": {
+        "expenseId": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+        "momentId": "849dc447-4122-4fde-9175-5579c3e87235",
+        "amount": "80.00",
+        "currencyCode": "INR",
+        "merchantName": "DumpSpend",
+        "effectiveAt": "2026-12-16T09:33:45.322Z",
+        "lifeAreaCode": "P1",
+        "lifeSubcategoryCode": "P1.1",
+        "moodCode": null,
+        "version": 1,
+        "photoUploadId": null,
+        "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694",
+        "lifeAreaLabel": "Home & Daily Life",
+        "lifeSubcategoryLabel": "Home & Housing",
+        "layer": "NOW",
+        "moodLabel": null,
+        "monthTotal": "80.00",
+        "monthExpenseCount": 1,
+        "areaMonthTotal": "80.00",
+        "areaMonthCount": 1,
+        "moodResponses": 0,
+        "moodCoverage": 0
+      },
+      "correlationId": "c4d1cecd-a09d-4376-a231-43a8c19670a7",
+      "resourceVersion": 1
+    }
+  },
+  "refund": {
+    "status": 201,
+    "body": {
+      "data": {
+        "expenseId": "cc7c074b-6def-4531-bf73-35fdbaa37720",
+        "reversedExpenseId": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+        "amount": "30.00"
+      },
+      "correlationId": "8860d3c6-5107-4434-ad47-322726ffaf1b"
+    }
+  },
+  "budgetAfterRefund": {
+    "status": 200,
+    "body": {
+      "data": {
+        "budgetId": "a42cda1e-054b-407e-b820-63bd9c9eb04a",
+        "name": "Dump plan",
+        "amount": "1000.0000",
+        "currencyCode": "INR",
+        "periodStart": "2000-01-01",
+        "periodEnd": "2100-01-01",
+        "status": "ACTIVE",
+        "version": 1,
+        "actualSpend": "50.0000",
+        "remainingAmount": "950.0000",
+        "utilizationPercent": "5.0000",
+        "overspent": false
+      },
+      "correlationId": "87b7d64e-4362-470c-a063-f692165a07e7",
+      "status": "OK"
+    }
+  },
+  "budgetHistory": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "budgetRevisionId": "89a8cf72-cb3c-44f3-b342-205adcab7682",
+          "revisionNumber": 1,
+          "amount": "1000.0000",
+          "reason": "CREATED",
+          "effectiveAt": "2026-12-16T09:33:45.305Z",
+          "createdByUserId": "58c6888b-28ed-5305-99be-41ceb1a28d10"
+        }
+      ],
+      "correlationId": "89bd0668-c15b-4e5e-9c18-3a614b8aba05",
+      "status": "OK"
+    }
+  },
+  "billCreate": {
+    "status": 201,
+    "body": {
+      "data": {
+        "billId": "3c84378b-010a-4e5a-a8de-1f43c60c4273",
+        "momentId": "849dc447-4122-4fde-9175-5579c3e87235",
+        "title": "Dump power",
+        "amount": "42.0000",
+        "currencyCode": "INR",
+        "dueAt": "2026-12-17T21:33:45.375Z",
+        "status": "ACTIVE",
+        "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694",
+        "lastPaidAt": null,
+        "paymentExpenseId": null,
+        "version": 1,
+        "overdue": false,
+        "upcoming": true,
+        "paymentHistory": []
+      },
+      "correlationId": "bb61566a-a829-4029-b8ff-bce9ebe76110",
+      "resourceVersion": 1
+    }
+  },
+  "billPaid": {
+    "status": 201,
+    "body": {
+      "data": {
+        "billId": "3c84378b-010a-4e5a-a8de-1f43c60c4273",
+        "momentId": "849dc447-4122-4fde-9175-5579c3e87235",
+        "title": "Dump power",
+        "amount": "42.0000",
+        "currencyCode": "INR",
+        "dueAt": "2026-12-17T21:33:45.375Z",
+        "status": "PAID",
+        "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694",
+        "lastPaidAt": "2026-12-16T09:33:45.391Z",
+        "paymentExpenseId": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+        "version": 2,
+        "overdue": false,
+        "upcoming": false,
+        "paymentHistory": [
+          {
+            "paymentExpenseId": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+            "paidAt": "2026-12-16T09:33:45.391Z",
+            "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694",
+            "amount": "42.0000",
+            "currencyCode": "INR"
+          }
+        ]
+      },
+      "correlationId": "870bd5ae-1fd5-4f77-b889-416842f17e86",
+      "resourceVersion": 2
+    }
+  },
+  "billPaidAgain": {
+    "status": 201,
+    "body": {
+      "data": {
+        "billId": "3c84378b-010a-4e5a-a8de-1f43c60c4273",
+        "momentId": "849dc447-4122-4fde-9175-5579c3e87235",
+        "title": "Dump power",
+        "amount": "42.0000",
+        "currencyCode": "INR",
+        "dueAt": "2026-12-17T21:33:45.375Z",
+        "status": "PAID",
+        "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694",
+        "lastPaidAt": "2026-12-16T09:33:45.391Z",
+        "paymentExpenseId": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+        "version": 2,
+        "overdue": false,
+        "upcoming": false,
+        "paymentHistory": [
+          {
+            "paymentExpenseId": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+            "paidAt": "2026-12-16T09:33:45.391Z",
+            "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694",
+            "amount": "42.0000",
+            "currencyCode": "INR"
+          }
+        ]
+      },
+      "correlationId": "dbcd09ee-0539-4c1a-89e0-1436abc5094a",
+      "resourceVersion": 2
+    }
+  },
+  "goalCreate": {
+    "status": 201,
+    "body": {
+      "data": {
+        "goalId": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+        "momentId": "849dc447-4122-4fde-9175-5579c3e87235",
+        "title": "Dump goal",
+        "version": 1
+      },
+      "correlationId": "95ba500b-2fbd-4622-ac7b-42a571936efb",
+      "resourceVersion": 1
+    }
+  },
+  "milestone": {
+    "status": 201,
+    "body": {
+      "data": {
+        "milestoneId": "45a3340f-6b15-47a9-8617-820f915284b7",
+        "goalId": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+        "title": "Dump check-in",
+        "version": 1
+      },
+      "correlationId": "0886ebd7-0cd1-456e-8eb6-75fed57b07d8",
+      "resourceVersion": 1
+    }
+  },
+  "goalAfter": {
+    "status": 200,
+    "body": {
+      "data": {
+        "goalId": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+        "momentId": "849dc447-4122-4fde-9175-5579c3e87235",
+        "title": "Dump goal",
+        "description": null,
+        "targetDate": "2027-12-31",
+        "targetAmount": "100000.0000",
+        "currencyCode": "INR",
+        "progressPercent": "100.0000",
+        "status": "ACTIVE",
+        "version": 1,
+        "milestoneCount": 1,
+        "completedMilestoneCount": 1,
+        "contributionKind": "INFORMATIONAL_CHECKIN"
+      },
+      "correlationId": "aa111304-fee8-4745-95a6-6583f13808db",
+      "status": "OK"
+    }
+  },
+  "pulse": {
+    "status": 200,
+    "body": {
+      "data": {
+        "userId": "58c6888b-28ed-5305-99be-41ceb1a28d10",
+        "attentionCount": 0,
+        "activeMomentCount": 1,
+        "recoveryScore": null,
+        "moodState": null,
+        "rhythmScore": null,
+        "wellbeingScore": null,
+        "widgetPayload": {
+          "lastExpenseAt": "2026-12-16T09:33:45.399Z",
+          "spendByCurrency": {
+            "INR": "92.0000"
+          },
+          "lifeOpsSpendByCurrency": {
+            "INR": "92.0000"
+          },
+          "planningBudgets": [
+            {
+              "budgetId": "a42cda1e-054b-407e-b820-63bd9c9eb04a",
+              "name": "Dump plan",
+              "amount": "1000.0000",
+              "currencyCode": "INR",
+              "actualSpend": "92.0000",
+              "remainingAmount": "908.0000",
+              "overspent": false,
+              "status": "ACTIVE"
+            }
+          ],
+          "planningBills": [],
+          "planningGoals": [
+            {
+              "goalId": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+              "title": "Dump goal",
+              "targetAmount": "100000.0000",
+              "currencyCode": "INR",
+              "targetDate": "2027-12-31",
+              "progressPercent": "100.0000",
+              "status": "ACTIVE",
+              "contributionKind": "INFORMATIONAL_CHECKIN"
+            }
+          ]
+        },
+        "projectionVersion": 4,
+        "updatedAt": "2026-12-16T09:33:45.391Z"
+      },
+      "correlationId": "52dc072c-f972-4f2f-b90d-3844b5d7e70e",
+      "projectionVersion": 4,
+      "updatedAt": "2026-12-16T09:33:45.391Z",
+      "status": "OK"
+    }
+  },
+  "activity": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "recentActivityId": "65b99b94-f7b8-4038-896d-64ba42d1ae6e",
+            "activityCode": "MILESTONE_RECORDED",
+            "title": "Dump check-in",
+            "occurredAt": "2026-12-16T09:33:45.436Z",
+            "activityPayload": {
+              "title": "Dump check-in",
+              "goalId": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+              "status": "COMPLETED",
+              "targetAt": null,
+              "milestoneId": "45a3340f-6b15-47a9-8617-820f915284b7"
+            }
+          },
+          {
+            "recentActivityId": "7b62c416-36e4-4fc4-a949-bcc2b16de411",
+            "activityCode": "EXPENSE_RECORDED",
+            "title": "Dump power",
+            "occurredAt": "2026-12-16T09:33:45.391Z",
+            "activityPayload": {
+              "amount": "42.0000",
+              "status": "POSTED",
+              "expenseId": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+              "description": "Bill payment 3c84378b-010a-4e5a-a8de-1f43c60c4273",
+              "effectiveAt": "2026-12-16T09:33:45.391Z",
+              "categoryCode": "P1",
+              "currencyCode": "INR",
+              "merchantName": "Dump power",
+              "subcategoryCode": "P1.1",
+              "paymentMethodCode": "BANK_TRANSFER",
+              "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694"
+            }
+          },
+          {
+            "recentActivityId": "48c14c14-c1c3-414c-a06d-beab23ec6eeb",
+            "activityCode": "REFUND_RECORDED",
+            "title": "DumpSpend",
+            "occurredAt": "2026-12-16T09:33:45.356Z",
+            "activityPayload": {
+              "amount": "30.0000",
+              "status": "POSTED",
+              "expenseId": "cc7c074b-6def-4531-bf73-35fdbaa37720",
+              "effectiveAt": "2026-12-16T09:33:45.356Z",
+              "currencyCode": "INR",
+              "economicKind": "REFUND",
+              "reversedExpenseId": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+              "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694"
+            }
+          },
+          {
+            "recentActivityId": "31c31624-d1d8-47de-8ff6-dc9bf4bfa9b2",
+            "activityCode": "EXPENSE_RECORDED",
+            "title": "DumpSpend",
+            "occurredAt": "2026-12-16T09:33:45.322Z",
+            "activityPayload": {
+              "amount": "80.0000",
+              "status": "POSTED",
+              "expenseId": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+              "description": null,
+              "effectiveAt": "2026-12-16T09:33:45.322Z",
+              "categoryCode": "P1",
+              "currencyCode": "INR",
+              "merchantName": "DumpSpend",
+              "subcategoryCode": "P1.1",
+              "paymentMethodCode": "BANK_TRANSFER",
+              "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694"
+            }
+          }
+        ],
+        "nextCursor": null
+      },
+      "correlationId": "51aa5f71-83ad-4b23-8aa3-37a62499918c",
+      "status": "OK",
+      "nextCursor": null
+    }
+  },
+  "db": {
+    "budget": [
+      {
+        "budget_id": "a42cda1e-054b-407e-b820-63bd9c9eb04a",
+        "name": "Dump plan",
+        "amount": "1000.0000",
+        "currency_code": "INR",
+        "status": "ACTIVE",
+        "version": "1"
+      }
+    ],
+    "expenses": [
+      {
+        "expense_id": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+        "amount": "80.0000",
+        "economic_kind": "EXPENSE",
+        "status": "POSTED",
+        "origin": "QUICK_ADD",
+        "financial_account_id": "5b4c5211-720f-4d03-b055-73961582b694"
+      },
+      {
+        "expense_id": "cc7c074b-6def-4531-bf73-35fdbaa37720",
+        "amount": "30.0000",
+        "economic_kind": "REFUND",
+        "status": "POSTED",
+        "origin": "REFUND",
+        "financial_account_id": "5b4c5211-720f-4d03-b055-73961582b694"
+      },
+      {
+        "expense_id": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+        "amount": "42.0000",
+        "economic_kind": "EXPENSE",
+        "status": "POSTED",
+        "origin": "BILL_PAYMENT",
+        "financial_account_id": "5b4c5211-720f-4d03-b055-73961582b694"
+      }
+    ],
+    "bill": [
+      {
+        "bill_id": "3c84378b-010a-4e5a-a8de-1f43c60c4273",
+        "status": "PAID",
+        "payment_expense_id": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+        "financial_account_id": "5b4c5211-720f-4d03-b055-73961582b694",
+        "last_paid_at": "2026-12-16T09:33:45.391Z"
+      }
+    ],
+    "paymentCount": {
+      "n": "1"
+    },
+    "goal": [
+      {
+        "goal_id": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+        "title": "Dump goal",
+        "target_amount": "100000.0000",
+        "currency_code": "INR",
+        "target_date": "2027-12-31",
+        "progress_percent": "0.0000",
+        "status": "ACTIVE"
+      }
+    ],
+    "milestone": [
+      {
+        "milestone_id": "45a3340f-6b15-47a9-8617-820f915284b7",
+        "goal_id": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+        "status": "COMPLETED"
+      }
+    ],
+    "activity": [
+      {
+        "activity_code": "EXPENSE_RECORDED",
+        "activity_payload": {
+          "amount": "80.0000",
+          "status": "POSTED",
+          "expenseId": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+          "description": null,
+          "effectiveAt": "2026-12-16T09:33:45.322Z",
+          "categoryCode": "P1",
+          "currencyCode": "INR",
+          "merchantName": "DumpSpend",
+          "subcategoryCode": "P1.1",
+          "paymentMethodCode": "BANK_TRANSFER",
+          "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694"
+        }
+      },
+      {
+        "activity_code": "REFUND_RECORDED",
+        "activity_payload": {
+          "amount": "30.0000",
+          "status": "POSTED",
+          "expenseId": "cc7c074b-6def-4531-bf73-35fdbaa37720",
+          "effectiveAt": "2026-12-16T09:33:45.356Z",
+          "currencyCode": "INR",
+          "economicKind": "REFUND",
+          "reversedExpenseId": "d13496d0-4ec4-450c-beb9-0fccbf96dc74",
+          "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694"
+        }
+      },
+      {
+        "activity_code": "EXPENSE_RECORDED",
+        "activity_payload": {
+          "amount": "42.0000",
+          "status": "POSTED",
+          "expenseId": "5397285f-dd69-4de3-8c9b-d6bd1021923a",
+          "description": "Bill payment 3c84378b-010a-4e5a-a8de-1f43c60c4273",
+          "effectiveAt": "2026-12-16T09:33:45.391Z",
+          "categoryCode": "P1",
+          "currencyCode": "INR",
+          "merchantName": "Dump power",
+          "subcategoryCode": "P1.1",
+          "paymentMethodCode": "BANK_TRANSFER",
+          "financialAccountId": "5b4c5211-720f-4d03-b055-73961582b694"
+        }
+      },
+      {
+        "activity_code": "MILESTONE_RECORDED",
+        "activity_payload": {
+          "title": "Dump check-in",
+          "goalId": "9ee7a335-19c4-4beb-966a-ca2710cc3b8b",
+          "status": "COMPLETED",
+          "targetAt": null,
+          "milestoneId": "45a3340f-6b15-47a9-8617-820f915284b7"
+        }
+      }
+    ]
+  }
+}

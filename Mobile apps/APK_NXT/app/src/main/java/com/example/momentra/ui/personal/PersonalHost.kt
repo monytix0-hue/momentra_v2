@@ -141,6 +141,7 @@ fun PersonalHost(
         moodState = null,
         projectionVersion = 0,
         spendLabel = "—",
+        remainingLabel = "—",
         moneyHint = "Room in your spending plan — loading or empty",
         workoutMinutes = 0,
         sleepMinutes = null,
@@ -182,7 +183,7 @@ fun PersonalHost(
     val activityRows = if (previewFixture) previewFixtureActivity() else bundle?.activity.orEmpty()
     val viewBundle = if (previewFixture) {
         (bundle ?: PersonalLoadBundle(pulse, activityRows, accounts, categories, null, null, moments, null, emptyList(), emptyList()))
-            .copy(pulse = pulse, activity = activityRows, accounts = accounts, moments = moments)
+            .copy(pulse = pulse, activity = activityRows, accounts = accounts, moments = moments, budgets = emptyList(), bills = emptyList(), goals = emptyList())
     } else bundle
     val inboxItems = bundle?.attentionItems.orEmpty().filter { it !in dismissedInbox }
     val hide = hideLocal
@@ -237,7 +238,57 @@ fun PersonalHost(
                 }
             }, { overlay = Overlay.Qa("Expense") }, { overlay = Overlay.None })
             overlay is Overlay.Accounts -> PersonalAccountsSheet(accounts, hide, { overlay = Overlay.Qa("Add account") }, { overlay = Overlay.Money })
-            overlay is Overlay.Master -> PersonalMasterSheet((overlay as Overlay.Master).kind) { overlay = Overlay.Money }
+            overlay is Overlay.Master -> {
+                val kind = (overlay as Overlay.Master).kind
+                PersonalMasterSheet(
+                    kind = kind,
+                    records = if (previewFixture) emptyList() else when (kind) {
+                        "Budgets" -> bundle?.budgets.orEmpty()
+                        "Bills" -> bundle?.bills.orEmpty()
+                        else -> emptyList()
+                    },
+                    previewFixture = previewFixture,
+                    saving = saving,
+                    error = writeError,
+                    successId = successId,
+                    momentId = bundle?.setupMomentId,
+                    onSave = { name, amount, date ->
+                        if (previewFixture) return@PersonalMasterSheet
+                        if (saving) return@PersonalMasterSheet
+                        startWrite()
+                        scope.launch {
+                            val result = when (kind) {
+                                "Budgets" -> {
+                                    if (amount.filter { it.isDigit() || it == '.' }.isBlank()) {
+                                        PersonalWriteResult.Failed("Enter a valid budget amount.", true)
+                                    } else repo.createBudget(name, amount, "INR", date.takeIf { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }, null, idem)
+                                }
+                                "Bills" -> {
+                                    val momentId = bundle?.setupMomentId
+                                    if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before saving a bill.", true)
+                                    else if (amount.filter { it.isDigit() || it == '.' }.isBlank()) PersonalWriteResult.Failed("Enter a valid bill amount.", true)
+                                    else repo.createBill(momentId, name, amount, "INR", date.takeIf { it.isNotBlank() }?.let { if (it.contains("T")) it else "${it}T00:00:00.000Z" }, accounts.firstOrNull()?.id, idem)
+                                }
+                                else -> PersonalWriteResult.Failed("Create is gated until the matching HEAD route is verified.", true)
+                            }
+                            finish(result)
+                        }
+                    },
+                    onArchive = { id ->
+                        if (previewFixture || saving) return@PersonalMasterSheet
+                        startWrite()
+                        scope.launch {
+                            val result = when (kind) {
+                                "Budgets" -> repo.archiveBudget(id, idem)
+                                "Bills" -> repo.cancelBill(id, idem)
+                                else -> PersonalWriteResult.Failed("This collection stays fail-closed.", true)
+                            }
+                            finish(result)
+                        }
+                    },
+                    onClose = { overlay = Overlay.Money },
+                )
+            }
             overlay is Overlay.Activity -> PersonalActivityPage(
                 rows = activityRows,
                 search = search,
@@ -275,7 +326,9 @@ fun PersonalHost(
                     val row = (overlay as Overlay.ActivityDetail).row
                     if (row.activityCode.contains("EXPENSE", true)) {
                         startWrite()
-                        scope.launch { finish(repo.voidExpense(row.id, idem)) }
+                        scope.launch {
+                            finish(repo.voidExpense(row.payload["expenseId"] ?: row.id, idem))
+                        }
                     } else {
                         writeError = "Delete is gated for this activity kind until a verified void route exists."
                     }
@@ -580,9 +633,31 @@ fun PersonalHost(
                                         if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before posting a milestone.", true)
                                         else repo.createMilestone(momentId, generic.description, idem)
                                     }
+                                    "Pay bill" -> {
+                                        if (previewFixture) PersonalWriteResult.Failed("Preview fixtures stay isolated from production writes.", true)
+                                        else if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before paying a bill.", true)
+                                        else if (!amountOk(generic.amount, false)) PersonalWriteResult.Failed("Enter a valid bill amount.", true)
+                                        else if (generic.accountId.isBlank()) PersonalWriteResult.Failed("Select an account before paying this bill.", true)
+                                        else repo.payBill(
+                                            momentId,
+                                            generic.description,
+                                            generic.amount,
+                                            "INR",
+                                            generic.accountId,
+                                            isoDate(generic.date),
+                                            idem,
+                                        )
+                                    }
                                     "New goal" -> {
                                         if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before posting a goal.", true)
-                                        else repo.createGoal(momentId, generic.description, generic.notes.ifBlank { generic.extra }, idem)
+                                        else repo.createGoal(
+                                            momentId,
+                                            generic.description,
+                                            generic.notes.ifBlank { generic.extra },
+                                            idem,
+                                            targetAt = isoDate(generic.date),
+                                            targetAmount = generic.duration.takeIf { generic.intensity.equals("Amount", true) && it.isNotBlank() },
+                                        )
                                     }
                                     else -> PersonalWriteResult.Failed(
                                         gated ?: "This Quick Add is composed from V4.5. No verified write route is mounted for it on HEAD.",
@@ -603,7 +678,6 @@ fun PersonalHost(
 }
 
 private fun gatedReason(type: String, momentId: String?): String? = when (type) {
-    "Pay bill" -> "Bill create is gated: HEAD has no /v1/personal/bills. V130 is on the approval package."
     "Refund" -> if (momentId == null) "Refund posts against a recorded expense id after the live activity feed returns one." else "Refund uses POST /v1/personal/expenses/:id/refund after a recorded expense exists."
     "Investment", "Adjust balance" -> "No investment-movement or balance-adjust command on HEAD. PRODUCT_DECISION_REQUIRED / MISSING."
     "Habit", "Plan", "Challenge", "Important date", "Memory", "Gift", "Travel", "Hobby" ->

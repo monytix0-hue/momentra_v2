@@ -1,0 +1,17 @@
+momentra-nxt032e-redis Exited (0) 1 second ago 
+momentra-nxt032e-postgres Exited (0) 1 second ago 
+momentra-nxt032b2-postgres Exited (0) 31 minutes ago 
+momentra-nxt032b2-redis Exited (0) 31 minutes ago 
+momentra-nxt032d1-redis Exited (0) 52 minutes ago 
+momentra-nxt032d1-postgres Exited (128) 51 minutes ago 
+momentra-nxt032d-redis Exited (0) About an hour ago 
+momentra-nxt032d-postgres Exited (0) About an hour ago 
+momentra-nxt032c-redis Exited (0) 2 hours ago 
+momentra-nxt032c-postgres Exited (0) 2 hours ago 
+momentra-nxt032b1-postgres Exited (0) 2 hours ago 
+momentra-nxt032-redis Exited (0) About an hour ago 
+momentra-test-postgres Up 1 second (health: starting) 
+omniroute Up About an hour (healthy) 127.0.0.1:20128-20129->20128-20129/tcp, 127.0.0.1:20132->20132/tcp
+momentra-wp-p29-redis Exited (255) 5 days ago 127.0.0.1:56379->6379/tcp
+colibri-omni-proxy Up About an hour 20128/tcp
+omniroute-redis Up About an hour (healthy) 6379/tcp

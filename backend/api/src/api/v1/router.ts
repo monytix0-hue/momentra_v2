@@ -36,6 +36,7 @@ import * as personalService from '../../modules/personal/service';
 import * as personalLifeExpense from '../../modules/personal/life-expense';
 import * as personalBudgetService from '../../modules/finance/personal-budget';
 import * as personalBillService from '../../modules/finance/personal-bill';
+import * as personalGoalService from '../../modules/personal/personal-goal';
 import * as personalSetupService from '../../modules/personal/setup-service';
 import * as lifeOpsPrecision from '../../modules/personal/life-ops-precision';
 import * as futurePrecision from '../../modules/personal/future-precision';
@@ -1664,6 +1665,18 @@ v1Router.post('/personal/budgets', requireIdempotencyKey, async (req, res, next)
   }
 });
 
+v1Router.get('/personal/budgets/:budgetId/history', async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const data = await withDb((client) =>
+      personalBudgetService.listPersonalBudgetHistory(client, ctx, param(req.params.budgetId))
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
 v1Router.get('/personal/budgets/:budgetId', async (req, res, next) => {
   try {
     const ctx = req.requestContext!;
@@ -1671,6 +1684,80 @@ v1Router.get('/personal/budgets/:budgetId', async (req, res, next) => {
       personalBudgetService.getPersonalBudget(client, ctx, param(req.params.budgetId))
     );
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.patch('/personal/budgets/:budgetId', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(personalBudgetService.patchPersonalBudgetSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'PERSONAL_BUDGET_PATCH',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'BUDGET',
+      execute: async (client, b) => {
+        const r = await personalBudgetService.patchPersonalBudget(
+          client,
+          ctx,
+          param(req.params.budgetId),
+          b as z.infer<typeof personalBudgetService.patchPersonalBudgetSchema>
+        );
+        return { result: r, resourceId: r.budgetId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.get('/personal/goals', async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const data = await withDb((client) => personalGoalService.listPersonalGoals(client, ctx));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.get('/personal/goals/:goalId', async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const data = await withDb((client) =>
+      personalGoalService.getPersonalGoal(client, ctx, param(req.params.goalId))
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.patch('/personal/goals/:goalId', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(personalGoalService.patchPersonalGoalSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'PERSONAL_GOAL_PATCH',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'GOAL',
+      execute: async (client, b) => {
+        const r = await personalGoalService.patchPersonalGoal(
+          client,
+          ctx,
+          param(req.params.goalId),
+          b as z.infer<typeof personalGoalService.patchPersonalGoalSchema>
+        );
+        return { result: r, resourceId: r.goalId };
+      },
+    });
+    res.json(commandEnvelope(result, ctx.correlationId, { resourceVersion: result.version }));
   } catch (e) {
     next(e);
   }

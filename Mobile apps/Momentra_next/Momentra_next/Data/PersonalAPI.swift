@@ -69,7 +69,7 @@ enum PersonalAPI {
     }
 
     static func resourceId(from data: [String: Any]) -> String? {
-        for key in ["expenseId", "financialAccountId", "incomeId", "movementId", "observationId", "setupId", "momentId", "activityId", "itemId", "goalId", "milestoneId"] {
+        for key in ["expenseId", "financialAccountId", "incomeId", "movementId", "observationId", "setupId", "momentId", "activityId", "itemId", "goalId", "milestoneId", "budgetId", "billId"] {
             if let value = data[key] as? String, !value.isEmpty { return value }
         }
         return nil

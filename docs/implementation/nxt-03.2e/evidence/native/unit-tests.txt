@@ -1,0 +1,11 @@
+com.example.momentra.ExampleUnitTest: tests=1 failures=0 errors=0 skipped=0
+com.example.momentra.ui.global.GlobalScreenCatalogTest: tests=3 failures=0 errors=0 skipped=0
+com.example.momentra.ui.group.GroupMasterCatalogTest: tests=1 failures=0 errors=0 skipped=0
+com.example.momentra.ui.group.GroupScreenCatalogTest: tests=1 failures=0 errors=0 skipped=0
+com.example.momentra.ui.group.WeddingScreenCatalogTest: tests=1 failures=0 errors=0 skipped=0
+com.example.momentra.ui.money.MoneyFormatTest: tests=1 failures=0 errors=0 skipped=0
+com.example.momentra.ui.personal.PersonalActivityFiltersTest: tests=2 failures=0 errors=0 skipped=0
+com.example.momentra.ui.personal.PersonalPulseMapperTest: tests=6 failures=0 errors=0 skipped=0
+com.example.momentra.ui.personal.PersonalScreenCatalogTest: tests=1 failures=0 errors=0 skipped=0
+com.example.momentra.ui.personal.PersonalWriteGuardsTest: tests=1 failures=0 errors=0 skipped=0
+TOTAL tests=18 failures=0 errors=0 skipped=0

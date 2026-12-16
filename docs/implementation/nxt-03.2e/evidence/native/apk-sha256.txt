@@ -1,0 +1,1 @@
+7df38d39cae153de693346856c1a31a27ef1ada7a61b3f0ae9ec533e1bdb0753  /mnt/Coding/momentra/Mobile apps/APK_NXT/app/build/outputs/apk/debug/app-debug.apk

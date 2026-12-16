@@ -1,0 +1,9 @@
+                  Table "public.momentra_migration_ledger"
+     Column     |           Type           | Collation | Nullable | Default 
+----------------+--------------------------+-----------+----------+---------
+ migration_file | text                     |           | not null | 
+ applied_at     | timestamp with time zone |           | not null | now()
+ checksum       | text                     |           |          | 
+Indexes:
+    "momentra_migration_ledger_pkey" PRIMARY KEY, btree (migration_file)
+

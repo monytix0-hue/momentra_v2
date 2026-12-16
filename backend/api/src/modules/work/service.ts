@@ -10,6 +10,12 @@ export const createGoalSchema = z
     title: z.string().min(1).max(500),
     description: z.string().max(5000).optional(),
     targetAt: z.string().datetime().optional(),
+    targetAmount: z.string().regex(/^\d+(\.\d{1,4})?$/).optional(),
+    currencyCode: z
+      .string()
+      .regex(/^[A-Za-z]{3}$/)
+      .transform((value) => value.toUpperCase())
+      .optional(),
     expectedVersion: z.number().int().positive().optional(),
   })
   .strict();
@@ -55,19 +61,43 @@ export async function createGoal(
 ): Promise<{ goalId: string; momentId: string; title: string; version: number }> {
   await assertGovernanceAllowed(client, ctx, { actionCode: 'GOAL_CREATE', resourceType: 'GOAL', momentId });
   const domainCode = await momentDomain(client, momentId);
-  const inserted = await client.query<{ goal_id: string; version: string }>(
-    `INSERT INTO work.goal (moment_id, domain_code, title, description, owner_user_id, target_date, status, version)
-     VALUES ($1, $2, $3, $4, $5, $6::date, 'ACTIVE', 1)
-     RETURNING goal_id, version`,
-    [
-      momentId,
-      domainCode,
-      body.title,
-      body.description ?? null,
-      ctx.userId,
-      body.targetAt ? body.targetAt.slice(0, 10) : null,
-    ]
+  const targetCols = await client.query<{ present: boolean }>(
+    `SELECT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'work' AND table_name = 'goal' AND column_name = 'target_amount'
+     ) AS present`
   );
+  const inserted = targetCols.rows[0]?.present
+    ? await client.query<{ goal_id: string; version: string }>(
+        `INSERT INTO work.goal (
+           moment_id, domain_code, title, description, owner_user_id, target_date,
+           target_amount, currency_code, status, version
+         ) VALUES ($1, $2, $3, $4, $5, $6::date, $7::numeric, $8, 'ACTIVE', 1)
+         RETURNING goal_id, version`,
+        [
+          momentId,
+          domainCode,
+          body.title,
+          body.description ?? null,
+          ctx.userId,
+          body.targetAt ? body.targetAt.slice(0, 10) : null,
+          body.targetAmount ?? null,
+          body.currencyCode ?? null,
+        ]
+      )
+    : await client.query<{ goal_id: string; version: string }>(
+        `INSERT INTO work.goal (moment_id, domain_code, title, description, owner_user_id, target_date, status, version)
+         VALUES ($1, $2, $3, $4, $5, $6::date, 'ACTIVE', 1)
+         RETURNING goal_id, version`,
+        [
+          momentId,
+          domainCode,
+          body.title,
+          body.description ?? null,
+          ctx.userId,
+          body.targetAt ? body.targetAt.slice(0, 10) : null,
+        ]
+      );
   const goalId = inserted.rows[0]!.goal_id;
   const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {
     eventName: 'GoalCreated',

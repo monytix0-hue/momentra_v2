@@ -203,10 +203,10 @@ fun PersonalLifePage(
         .sortedByDescending { it.second }
         .take(7)
     val totalNum = grouped.sumOf { it.second }
-    val total = if (hideBalances) "••••" else if (totalNum == 0.0) "—" else "₹${totalNum.toInt()}"
+    val total = if (hideBalances) "••••" else if (totalNum == 0.0) "—" else com.example.momentra.ui.money.formatGroupedAmount(totalNum)
     val liveBalances = bundle?.accounts.orEmpty().mapNotNull { it.balanceLabel?.filter { ch -> ch.isDigit() || ch == '.' || ch == '-' }?.toDoubleOrNull() }
     val accountsNet = when {
-        liveBalances.isNotEmpty() -> "₹${liveBalances.sum().toInt()}"
+        liveBalances.isNotEmpty() -> com.example.momentra.ui.money.formatGroupedAmount(liveBalances.sum())
         bundle?.accounts.isNullOrEmpty() -> "—"
         else -> "${bundle?.accounts?.size} accounts"
     }
@@ -517,13 +517,13 @@ fun PersonalMoneyHome(
     val balances = bundle?.accounts.orEmpty().mapNotNull { it.balanceLabel?.filter { ch -> ch.isDigit() || ch == '.' || ch == '-' }?.toDoubleOrNull() }
     val net = when {
         hideBalances -> "••••"
-        balances.isNotEmpty() -> "₹${balances.sum().toInt()}"
+        balances.isNotEmpty() -> com.example.momentra.ui.money.formatGroupedAmount(balances.sum())
         bundle?.accounts.isNullOrEmpty() -> "—"
         else -> "${bundle?.accounts?.size} accounts"
     }
-    val income = if (hideBalances) "••••" else if (incomeAmt == 0.0) "—" else "₹${incomeAmt.toInt()}"
-    val spent = if (hideBalances) "••••" else if (spentAmt == 0.0) (monthRows.firstOrNull { PersonalActivityFilters.typeOf(it) == "Expense" }?.amountLabel ?: "—") else "₹${spentAmt.toInt()}"
-    val plan = if (hideBalances) "••••" else (bundle?.pulse?.spendLabel ?: "—")
+    val income = if (hideBalances) "••••" else if (incomeAmt == 0.0) "—" else com.example.momentra.ui.money.formatGroupedAmount(incomeAmt)
+    val spent = if (hideBalances) "••••" else if (spentAmt == 0.0) (monthRows.firstOrNull { PersonalActivityFilters.typeOf(it) == "Expense" }?.amountLabel ?: "—") else com.example.momentra.ui.money.formatGroupedAmount(spentAmt)
+    val plan = if (hideBalances) "••••" else (bundle?.pulse?.remainingLabel?.takeIf { it != "—" } ?: bundle?.pulse?.spendLabel ?: "—")
     if (previewFixture) PersonalMuted("PREVIEW_FIXTURE · gallery composition, not production balances")
     PersonalPage {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

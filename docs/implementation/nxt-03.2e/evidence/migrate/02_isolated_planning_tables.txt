@@ -1,0 +1,5 @@
+     bill      |     budget     |   goal    
+---------------+----------------+-----------
+ personal.bill | finance.budget | work.goal
+(1 row)
+

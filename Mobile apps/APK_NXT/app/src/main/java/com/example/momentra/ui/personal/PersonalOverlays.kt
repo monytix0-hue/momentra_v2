@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.momentra.data.repository.PersonalAccount
 import com.example.momentra.data.repository.PersonalMomentCard
+import com.example.momentra.data.repository.PersonalPlanningRecord
 import com.example.momentra.ui.theme.MomentraTokens
 
 @Composable
@@ -140,15 +141,56 @@ fun PersonalInboxReviewSheet(
 }
 
 @Composable
-fun PersonalMasterSheet(kind: String, onClose: () -> Unit) {
+fun PersonalMasterSheet(
+    kind: String,
+    records: List<PersonalPlanningRecord> = emptyList(),
+    previewFixture: Boolean = false,
+    saving: Boolean = false,
+    error: String? = null,
+    successId: String? = null,
+    momentId: String? = null,
+    onSave: (String, String, String) -> Unit = { _, _, _ -> },
+    onArchive: (String) -> Unit = {},
+    onClose: () -> Unit,
+) {
+    var name by remember { mutableStateOf("") }
+    var amount by remember { mutableStateOf("") }
+    var date by remember { mutableStateOf("") }
+    val liveKind = kind == "Budgets" || kind == "Bills"
     PersonalSheet(if (kind == "Reports") "Money reports" else kind, onClose, scene = "money") {
-        PersonalMuted("No ${kind.lowercase()} yet")
-        PersonalField("Name", "", {})
-        PersonalField("Amount", "", {})
-        PersonalField("Due / target date", "", {})
-        PersonalMuted("Create is gated until the matching HEAD route is verified.")
-        PersonalGhostButton("Save") {}
-        PersonalMuted("Save stays fail-closed while /v1/personal/bills and budgets return 404.")
+        if (previewFixture) PersonalMuted("PREVIEW_FIXTURE · gallery composition, not production planning records")
+        if (!liveKind) {
+            PersonalMuted("No ${kind.lowercase()} yet")
+            PersonalField("Name", name, { name = it })
+            PersonalField("Amount", amount, { amount = it })
+            PersonalField("Due / target date", date, { date = it })
+            PersonalMuted("Create is gated until the matching HEAD route is verified.")
+            PersonalGhostButton("Save") {}
+            return@PersonalSheet
+        }
+        if (records.isEmpty()) {
+            PersonalMuted(if (kind == "Bills") "No upcoming bills" else "No spending plan")
+        } else {
+            records.forEach { row ->
+                PersonalCard {
+                    Text(row.title, color = MomentraTokens.Text)
+                    PersonalMuted("${row.amountLabel} · ${row.detail.ifBlank { row.status }}")
+                    if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED")) {
+                        PersonalGhostButton(if (kind == "Budgets") "Archive" else "Cancel") { onArchive(row.id) }
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+            }
+        }
+        PersonalField("Name", name, { name = it })
+        PersonalField("Amount", amount, { amount = it.filter { ch -> ch.isDigit() || ch == '.' } })
+        PersonalField("Due / target date", date, { date = it })
+        if (kind == "Bills" && momentId == null) PersonalMuted("Activate a Personal moment before saving a bill.")
+        if (error != null) PersonalMuted(error)
+        if (successId != null) PersonalMuted("Saved $successId")
+        PersonalGhostButton(if (saving) "Saving…" else "Save") {
+            if (!previewFixture && !saving) onSave(name, amount, date)
+        }
     }
 }
 

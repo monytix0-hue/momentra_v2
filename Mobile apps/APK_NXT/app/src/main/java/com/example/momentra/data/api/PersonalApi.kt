@@ -12,7 +12,7 @@ import retrofit2.http.Query
 
 /**
  * Verified HEAD Personal routes. Locators in HTML are not routes (R02).
- * Budgets/bills are not mounted on current HEAD — those stay gated in UI.
+ * Budgets, bills and Personal goals are mounted on this tree.
  */
 interface PersonalApiService {
     @GET("v1/personal/pulse")
@@ -141,6 +141,55 @@ interface PersonalApiService {
     @POST("v1/moments/{momentId}/milestones")
     suspend fun postMilestone(
         @Path("momentId") momentId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/personal/budgets")
+    suspend fun getBudgets(): SuccessEnvelope<JsonElement>
+
+    @POST("v1/personal/budgets")
+    suspend fun postBudget(
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @PATCH("v1/personal/budgets/{budgetId}")
+    suspend fun patchBudget(
+        @Path("budgetId") budgetId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/personal/bills")
+    suspend fun getBills(): SuccessEnvelope<JsonElement>
+
+    @POST("v1/personal/bills")
+    suspend fun postBill(
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @PATCH("v1/personal/bills/{billId}")
+    suspend fun patchBill(
+        @Path("billId") billId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @POST("v1/personal/bills/{billId}/mark-paid")
+    suspend fun markBillPaid(
+        @Path("billId") billId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/personal/goals")
+    suspend fun getGoals(): SuccessEnvelope<JsonElement>
+
+    @PATCH("v1/personal/goals/{goalId}")
+    suspend fun patchGoal(
+        @Path("goalId") goalId: String,
         @Header("Idempotency-Key") idempotencyKey: String,
         @Body body: JsonObject,
     ): SuccessEnvelope<JsonObject>
