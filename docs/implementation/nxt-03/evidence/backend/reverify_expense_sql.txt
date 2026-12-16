@@ -1,0 +1,8 @@
+              expense_id              |  merchant_name   |  amount  | status |            payment_source            |         financial_account_id         
+--------------------------------------+------------------+----------+--------+--------------------------------------+--------------------------------------
+ 3e6a6333-f8b2-45ec-998c-54a3ee532cef | Coffee corrected | 180.0000 | POSTED | 008e7b98-49cf-4c3d-a582-78a16028a9d5 | e225295c-237c-4eca-8a19-c4635f04d9cd
+ 50f52e17-7cbc-4600-a544-b11064b94105 | RefundLunch      |  90.0000 | POSTED |                                      | e225295c-237c-4eca-8a19-c4635f04d9cd
+ 1c1fe2d8-d394-4900-98eb-a6aeb35c0716 | RefundLunch      |  90.0000 | POSTED |                                      | e225295c-237c-4eca-8a19-c4635f04d9cd
+ 12728515-467a-4fc1-b4e1-0d9fe0619f2c | VoidTaxi         |  40.0000 | VOIDED |                                      | e225295c-237c-4eca-8a19-c4635f04d9cd
+(4 rows)
+

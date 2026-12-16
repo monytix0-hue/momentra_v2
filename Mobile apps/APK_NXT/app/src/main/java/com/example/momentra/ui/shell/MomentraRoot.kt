@@ -1,15 +1,10 @@
 package com.example.momentra.ui.shell
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -18,9 +13,9 @@ import com.example.momentra.data.preferences.LocalSecurityPreferences
 import com.example.momentra.data.preferences.OnboardingPreferences
 import com.example.momentra.ui.auth.AuthPhase
 import com.example.momentra.ui.auth.AuthViewModel
-import com.example.momentra.ui.global.GlobalDeviceLockScreen
 import com.example.momentra.ui.global.GlobalPostAuthSetupHost
 import com.example.momentra.ui.global.GlobalSignedOutHost
+import com.example.momentra.ui.global.GlobalV11Host
 import com.example.momentra.ui.theme.MomentraTokens
 
 @Composable
@@ -44,14 +39,11 @@ fun MomentraRoot(
         AuthPhase.Authenticating,
         AuthPhase.AuthenticatedBootstrapping,
         -> {
-            Box(
-                modifier = modifier
-                    .fillMaxSize()
-                    .background(MomentraTokens.Canvas),
-                contentAlignment = Alignment.Center,
-            ) {
-                CircularProgressIndicator(color = MomentraTokens.GlobalPrimary)
-            }
+            GlobalV11Host(
+                initialId = "state-splash",
+                preview = false,
+                modifier = modifier,
+            )
         }
 
         AuthPhase.SignedOut -> {
@@ -98,11 +90,15 @@ fun MomentraRoot(
 
         AuthPhase.Authenticated -> {
             if (locked) {
-                GlobalDeviceLockScreen(
-                    pin = pinInput,
-                    onPin = { pinInput = it },
-                    onUnlock = {
-                        if (pinInput == security.localPin) {
+                GlobalV11Host(
+                    initialId = "state-deviceLock",
+                    preview = false,
+                    productionError = pinError,
+                    productionPin = pinInput,
+                    biometricAvailable = false,
+                    onUnlockPin = { entered ->
+                        pinInput = entered
+                        if (entered == security.localPin) {
                             locked = false
                             pinError = null
                             pinInput = ""
@@ -110,13 +106,6 @@ fun MomentraRoot(
                             pinError = "Incorrect PIN"
                         }
                     },
-                    onUseBiometric = {
-                        // OS biometric prompt ships with platform BiometricPrompt; unlock only when OS confirms.
-                        // Until wired, keep PIN path authoritative — do not fake success.
-                        pinError = "Use PIN unlock on this build."
-                    },
-                    biometricAvailable = false,
-                    error = pinError,
                     modifier = modifier,
                 )
             } else {

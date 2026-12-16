@@ -8,8 +8,11 @@ enum MomentraTokens {
     static let canvasDeep = Color(hex: 0x070E19)
     static let sheet = Color(hex: 0x10243A)
     static let card = Color(hex: 0x19354B)
+    static let sheetFill = Color(hex: 0x101B2B)
+    static let qaChoice = Color(hex: 0x223346)
+    static let qaChoiceOn = Color(hex: 0x193B50)
     static let border = Color(hex: 0x304D64)
-    static let overlay = Color(hex: 0x070E19).opacity(0.72)
+    static let overlay = Color.black.opacity(0.6)
 
     // Ink
     static let text = Color(hex: 0xF4F7FC)
@@ -25,8 +28,8 @@ enum MomentraTokens {
     static let business = Color(hex: 0x00DCA0)
     static let businessSoft = Color(hex: 0x8DE6C0)
     static let businessMint = Color(hex: 0x79E9BC)
-    static let globalPrimary = Color(hex: 0xFF9B32)
-    static let globalSoft = Color(hex: 0xFFC488)
+    static let globalPrimary = Color(hex: 0xF5A623)
+    static let globalSoft = Color(hex: 0xFFD59A)
     static let brandGold = Color(hex: 0xFFCF71)
 
     // Signals

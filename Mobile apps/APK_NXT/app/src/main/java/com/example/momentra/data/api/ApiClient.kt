@@ -71,10 +71,13 @@ object ApiClient {
 
     private val baseUrl = BuildConfig.API_BASE_URL.let { if (it.endsWith("/")) it else "$it/" }
 
-    val apiService: ApiService = Retrofit.Builder()
+    private val retrofit: Retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
         .client(okHttp)
         .addConverterFactory(GsonConverterFactory.create(Gson()))
         .build()
-        .create(ApiService::class.java)
+
+    val apiService: ApiService = retrofit.create(ApiService::class.java)
+
+    val personalApi: PersonalApiService = retrofit.create(PersonalApiService::class.java)
 }

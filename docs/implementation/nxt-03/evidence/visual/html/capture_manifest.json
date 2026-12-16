@@ -1,0 +1,104 @@
+{
+  "viewport": "390x844",
+  "html": "/mnt/Coding/momentra/momentra screens/personal/Momentra_Personal_Unified_V4_5.html",
+  "results": [
+    {
+      "id": "01_pulse",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/01_pulse_390x844.png",
+      "bytes": 129393,
+      "eval": "try { go('Pulse'); } catch(e) {}"
+    },
+    {
+      "id": "02_moments",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/02_moments_390x844.png",
+      "bytes": 138554,
+      "eval": "try { go('Moments'); } catch(e) {}"
+    },
+    {
+      "id": "03_add",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/03_add_390x844.png",
+      "bytes": 140502,
+      "eval": "try { go('Add'); } catch(e) {}"
+    },
+    {
+      "id": "04_life",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/04_life_390x844.png",
+      "bytes": 111855,
+      "eval": "try { go('Life'); } catch(e) {}"
+    },
+    {
+      "id": "05_memory",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/05_memory_390x844.png",
+      "bytes": 142955,
+      "eval": "try { go('Memory'); } catch(e) {}"
+    },
+    {
+      "id": "06_expense",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/06_expense_390x844.png",
+      "bytes": 118134,
+      "eval": "try { go('Add'); entry('Expense'); } catch(e) {}"
+    },
+    {
+      "id": "07_nested_category",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/07_nested_category_390x844.png",
+      "bytes": 102243,
+      "eval": "try { go('Add'); entry('Expense'); if (typeof picker34==='function') picker34('cat'); else if (typeof chooseTax==='function') chooseTax(); } catch(e) {}"
+    },
+    {
+      "id": "08_add_account",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/08_add_account_390x844.png",
+      "bytes": 87063,
+      "eval": "try { go('Add'); entry('Add account'); } catch(e) {}"
+    },
+    {
+      "id": "09_workout",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/09_workout_390x844.png",
+      "bytes": 108927,
+      "eval": "try { go('Add'); entry('Workout'); } catch(e) {}"
+    },
+    {
+      "id": "10_mood",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/10_mood_390x844.png",
+      "bytes": 133733,
+      "eval": "try { go('Add'); entry('Mood'); } catch(e) {}"
+    },
+    {
+      "id": "11_mymoney",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/11_mymoney_390x844.png",
+      "bytes": 119676,
+      "eval": "try { myMoney(); } catch(e) {}"
+    },
+    {
+      "id": "12_activity",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/12_activity_390x844.png",
+      "bytes": 151416,
+      "eval": "try { activity(); } catch(e) {}"
+    },
+    {
+      "id": "13_story",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/13_story_390x844.png",
+      "bytes": 114062,
+      "eval": "try { go('Memory'); if (typeof story==='function') story(); } catch(e) {}"
+    },
+    {
+      "id": "14_new_moment",
+      "ok": true,
+      "out": "/mnt/Coding/momentra/docs/implementation/nxt-03/evidence/visual/html/14_new_moment_390x844.png",
+      "bytes": 98689,
+      "eval": "try { go('Moments'); if (typeof newMoment==='function') newMoment(); } catch(e) {}"
+    }
+  ]
+}

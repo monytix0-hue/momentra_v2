@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340.0 145.0" fill="none">
+<g transform="rotate(-9.0 170.0 80.0)">
+<path d="M87.0,38.0 H233.0 Q255.0,38.0 255.0,60.0 V110.0 Q255.0,132.0 233.0,132.0 H87.0 Q65.0,132.0 65.0,110.0 V60.0 Q65.0,38.0 87.0,38.0 Z" fill="#367D9B" fill-opacity="1" stroke="none"/>
+</g>
+<g transform="rotate(-9.0 170.0 80.0)">
+<path d="M89.0,22.0 H206.0 Q215.0,22.0 215.0,31.0 V78.0 Q215.0,87.0 206.0,87.0 H89.0 Q80.0,87.0 80.0,78.0 V31.0 Q80.0,22.0 89.0,22.0 Z" fill="#EAF5E4" fill-opacity="1" stroke="none"/>
+</g>
+<g transform="rotate(-9.0 170.0 80.0)">
+<path d="M96 40h70m-70 15h42" fill="#000000" fill-opacity="0" stroke="#79B9A0" stroke-opacity="1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="rotate(-9.0 170.0 80.0)">
+<path d="M84.0,60.0 H236.0 Q255.0,60.0 255.0,79.0 V113.0 Q255.0,132.0 236.0,132.0 H84.0 Q65.0,132.0 65.0,113.0 V79.0 Q65.0,60.0 84.0,60.0 Z" fill="#28647E" fill-opacity="1" stroke="none"/>
+</g>
+<g transform="rotate(-9.0 170.0 80.0)">
+<path d="M212.0,78.0 H256.0 Q266.0,78.0 266.0,88.0 V98.0 Q266.0,108.0 256.0,108.0 H212.0 Q202.0,108.0 202.0,98.0 V88.0 Q202.0,78.0 212.0,78.0 Z" fill="#A9DCF4" fill-opacity="1" stroke="none"/>
+</g>
+<g transform="rotate(-9.0 170.0 80.0)">
+<path d="M211.0,93.0 a5.0,5.0 0 1,0 10.0,0 a5.0,5.0 0 1,0 -10.0,0" fill="#28647E" fill-opacity="1" stroke="none"/>
+</g>
+<path d="M240.0,31.0 a25.0,25.0 0 1,0 50.0,0 a25.0,25.0 0 1,0 -50.0,0" fill="#F4A34C" fill-opacity="1" stroke="none"/>
+<path d="M248.0,31.0 a17.0,17.0 0 1,0 34.0,0 a17.0,17.0 0 1,0 -34.0,0" fill="#000000" fill-opacity="0" stroke="#FFF0B6" stroke-opacity="1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

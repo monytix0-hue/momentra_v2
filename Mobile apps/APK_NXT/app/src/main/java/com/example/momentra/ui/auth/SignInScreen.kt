@@ -48,6 +48,7 @@ import com.example.momentra.ui.designsystem.MomentraPrimaryButton
 import com.example.momentra.ui.designsystem.MomentraSecondaryButton
 import com.example.momentra.ui.reference.Nxt01ReferenceHost
 import com.example.momentra.ui.reference.Nxt02GlobalReferenceHost
+import com.example.momentra.ui.reference.Nxt03PersonalReferenceHost
 import com.example.momentra.ui.theme.MomentraTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
 
@@ -65,6 +66,15 @@ fun SignInScreen(
     val context = LocalContext.current
     var showNxt01References by remember { mutableStateOf(false) }
     var showNxt02Global by remember { mutableStateOf(false) }
+    var showNxt03Personal by remember { mutableStateOf(false) }
+
+    if (BuildConfig.DEBUG && showNxt03Personal) {
+        Nxt03PersonalReferenceHost(
+            onClose = { showNxt03Personal = false },
+            modifier = modifier,
+        )
+        return
+    }
 
     if (BuildConfig.DEBUG && showNxt02Global) {
         Nxt02GlobalReferenceHost(
@@ -180,6 +190,14 @@ fun SignInScreen(
 
             if (BuildConfig.DEBUG) {
                 Spacer(Modifier.height(16.dp))
+                TextButton(onClick = { showNxt03Personal = true }) {
+                    Text(
+                        "NXT-03 Personal gallery (DEBUG · PREVIEW_FIXTURE)",
+                        color = MomentraTokens.Muted,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = 12.sp,
+                    )
+                }
                 TextButton(onClick = { showNxt02Global = true }) {
                     Text(
                         "NXT-02 Global gallery (DEBUG · PREVIEW_FIXTURE)",

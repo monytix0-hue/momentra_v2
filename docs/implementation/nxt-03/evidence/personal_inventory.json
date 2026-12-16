@@ -1,0 +1,1348 @@
+{
+  "authority": {
+    "html": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html",
+    "html_bytes": 167569,
+    "master": "momentra screens/complete/Momentra_Master_Unified_V1_7_Complete.html",
+    "doctrine_life_label": "Life (HTML/doctrine); NXT-03 brief Live maps to Life composition",
+    "registry_191_personal_rows": 18,
+    "layer_c_personal_related_rows": 61,
+    "layer_c_expanded_rows_total": 420,
+    "counts_not_additive": true
+  },
+  "html_functions": [
+    {
+      "name": "accountInline",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function accountInline"
+    },
+    {
+      "name": "accountPick34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function accountPick34"
+    },
+    {
+      "name": "accounts4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function accounts4"
+    },
+    {
+      "name": "actions4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function actions4"
+    },
+    {
+      "name": "activity",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function activity"
+    },
+    {
+      "name": "add",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function add"
+    },
+    {
+      "name": "addAccount",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function addAccount"
+    },
+    {
+      "name": "addPage",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function addPage"
+    },
+    {
+      "name": "ask",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function ask"
+    },
+    {
+      "name": "back42",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function back42"
+    },
+    {
+      "name": "build44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function build44"
+    },
+    {
+      "name": "calc",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function calc"
+    },
+    {
+      "name": "captureDraft",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function captureDraft"
+    },
+    {
+      "name": "catIcon",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function catIcon"
+    },
+    {
+      "name": "chips",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function chips"
+    },
+    {
+      "name": "choose",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function choose"
+    },
+    {
+      "name": "chooseTax",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function chooseTax"
+    },
+    {
+      "name": "chosen",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function chosen"
+    },
+    {
+      "name": "closeAll34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function closeAll34"
+    },
+    {
+      "name": "closeSheet",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function closeSheet"
+    },
+    {
+      "name": "commitAccount",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function commitAccount"
+    },
+    {
+      "name": "commitTax",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function commitTax"
+    },
+    {
+      "name": "confirmRecord",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function confirmRecord"
+    },
+    {
+      "name": "connections4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function connections4"
+    },
+    {
+      "name": "contextPreview",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function contextPreview"
+    },
+    {
+      "name": "copy44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function copy44"
+    },
+    {
+      "name": "create34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function create34"
+    },
+    {
+      "name": "decision",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function decision"
+    },
+    {
+      "name": "detail",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function detail"
+    },
+    {
+      "name": "dismissRecord",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function dismissRecord"
+    },
+    {
+      "name": "domain35",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function domain35"
+    },
+    {
+      "name": "draw",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function draw"
+    },
+    {
+      "name": "drawTax",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function drawTax"
+    },
+    {
+      "name": "entry",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function entry"
+    },
+    {
+      "name": "evidence44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function evidence44"
+    },
+    {
+      "name": "exit44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function exit44"
+    },
+    {
+      "name": "extraPreview",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function extraPreview"
+    },
+    {
+      "name": "field",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function field"
+    },
+    {
+      "name": "filter4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function filter4"
+    },
+    {
+      "name": "globalForm41",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function globalForm41"
+    },
+    {
+      "name": "go",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function go"
+    },
+    {
+      "name": "icon",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function icon"
+    },
+    {
+      "name": "ill",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function ill"
+    },
+    {
+      "name": "impact",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function impact"
+    },
+    {
+      "name": "inbox",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function inbox"
+    },
+    {
+      "name": "info41",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function info41"
+    },
+    {
+      "name": "jump44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function jump44"
+    },
+    {
+      "name": "life",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function life"
+    },
+    {
+      "name": "manage44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function manage44"
+    },
+    {
+      "name": "mapIcon",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function mapIcon"
+    },
+    {
+      "name": "master4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function master4"
+    },
+    {
+      "name": "memory",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function memory"
+    },
+    {
+      "name": "modal",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function modal"
+    },
+    {
+      "name": "module42",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function module42"
+    },
+    {
+      "name": "momentCards",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function momentCards"
+    },
+    {
+      "name": "momentPage",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function momentPage"
+    },
+    {
+      "name": "myMoney",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function myMoney"
+    },
+    {
+      "name": "newMoment",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function newMoment"
+    },
+    {
+      "name": "newTax",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function newTax"
+    },
+    {
+      "name": "onboard4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function onboard4"
+    },
+    {
+      "name": "open35",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function open35"
+    },
+    {
+      "name": "open42",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function open42"
+    },
+    {
+      "name": "openFamily",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function openFamily"
+    },
+    {
+      "name": "opts",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function opts"
+    },
+    {
+      "name": "overlay44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function overlay44"
+    },
+    {
+      "name": "pause44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function pause44"
+    },
+    {
+      "name": "persist",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function persist"
+    },
+    {
+      "name": "personalSettings41",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function personalSettings41"
+    },
+    {
+      "name": "pickChip",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function pickChip"
+    },
+    {
+      "name": "picker34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function picker34"
+    },
+    {
+      "name": "pop34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function pop34"
+    },
+    {
+      "name": "prefs4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function prefs4"
+    },
+    {
+      "name": "privacy4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function privacy4"
+    },
+    {
+      "name": "pulse",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function pulse"
+    },
+    {
+      "name": "push34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function push34"
+    },
+    {
+      "name": "qaTile",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function qaTile"
+    },
+    {
+      "name": "range36",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function range36"
+    },
+    {
+      "name": "record4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function record4"
+    },
+    {
+      "name": "refresh",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function refresh"
+    },
+    {
+      "name": "render",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function render"
+    },
+    {
+      "name": "replay44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function replay44"
+    },
+    {
+      "name": "report4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function report4"
+    },
+    {
+      "name": "resetDemo",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function resetDemo"
+    },
+    {
+      "name": "review32",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function review32"
+    },
+    {
+      "name": "reviewMoment4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function reviewMoment4"
+    },
+    {
+      "name": "save44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function save44"
+    },
+    {
+      "name": "saveEntry",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function saveEntry"
+    },
+    {
+      "name": "saveGlobal41",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function saveGlobal41"
+    },
+    {
+      "name": "saveMaster4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function saveMaster4"
+    },
+    {
+      "name": "saveMenu44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function saveMenu44"
+    },
+    {
+      "name": "scene",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function scene"
+    },
+    {
+      "name": "sceneKey",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function sceneKey"
+    },
+    {
+      "name": "section35",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function section35"
+    },
+    {
+      "name": "section4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function section4"
+    },
+    {
+      "name": "seed39",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function seed39"
+    },
+    {
+      "name": "select",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function select"
+    },
+    {
+      "name": "sem",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function sem"
+    },
+    {
+      "name": "settings",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function settings"
+    },
+    {
+      "name": "share44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function share44"
+    },
+    {
+      "name": "show44",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function show44"
+    },
+    {
+      "name": "smart",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function smart"
+    },
+    {
+      "name": "story",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function story"
+    },
+    {
+      "name": "story35",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function story35"
+    },
+    {
+      "name": "storyOpen42",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function storyOpen42"
+    },
+    {
+      "name": "storyPage",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function storyPage"
+    },
+    {
+      "name": "storyRows42",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function storyRows42"
+    },
+    {
+      "name": "storyView42",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function storyView42"
+    },
+    {
+      "name": "studio4",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function studio4"
+    },
+    {
+      "name": "switchMode",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function switchMode"
+    },
+    {
+      "name": "taxPick34",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function taxPick34"
+    },
+    {
+      "name": "taxSave",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function taxSave"
+    },
+    {
+      "name": "taxUI",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function taxUI"
+    },
+    {
+      "name": "toast",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function toast"
+    },
+    {
+      "name": "toggles41",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function toggles41"
+    },
+    {
+      "name": "updateSub",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function updateSub"
+    },
+    {
+      "name": "vaccounts",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function vaccounts"
+    },
+    {
+      "name": "vchoices",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function vchoices"
+    },
+    {
+      "name": "vdate",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function vdate"
+    },
+    {
+      "name": "vduration",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function vduration"
+    },
+    {
+      "name": "vicon",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function vicon"
+    },
+    {
+      "name": "vset",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function vset"
+    },
+    {
+      "name": "wish",
+      "locator": "momentra screens/personal/Momentra_Personal_Unified_V4_5.html function wish"
+    }
+  ],
+  "pages": [
+    {
+      "id": "PG-01",
+      "locator": "pulse= wrap37",
+      "offset": 122481,
+      "title": "Life in motion."
+    },
+    {
+      "id": "PG-02",
+      "locator": "momentPage",
+      "offset": 128425,
+      "title": "Things worth living for."
+    },
+    {
+      "id": "PG-03",
+      "locator": "addPage qaGroups",
+      "offset": 74187,
+      "title": "Capture your life."
+    },
+    {
+      "id": "PG-04",
+      "locator": "life= wrap37 period Today/Week/Month/Year",
+      "offset": 125173,
+      "title": "Your Life"
+    },
+    {
+      "id": "PG-05",
+      "locator": "memory= wrap37",
+      "offset": 127279,
+      "title": "Memory"
+    }
+  ],
+  "qa_groups": [
+    {
+      "family": "Money",
+      "subtitle": "Spend, receive and save",
+      "actions": [
+        "Expense",
+        "Income",
+        "Transfer",
+        "Save money",
+        "Pay bill",
+        "Refund",
+        "Investment",
+        "Add account",
+        "Adjust balance"
+      ],
+      "locator": "qaGroups"
+    },
+    {
+      "family": "My day",
+      "subtitle": "Move, rest and reflect",
+      "actions": [
+        "Workout",
+        "Mood",
+        "Sleep",
+        "Habit",
+        "Recovery",
+        "Meditation"
+      ],
+      "locator": "qaGroups"
+    },
+    {
+      "family": "Make a plan",
+      "subtitle": "Things you want to do",
+      "actions": [
+        "Plan",
+        "Wishlist",
+        "New goal",
+        "Challenge",
+        "Important date"
+      ],
+      "locator": "qaGroups"
+    },
+    {
+      "family": "Life & memories",
+      "subtitle": "Things worth remembering",
+      "actions": [
+        "Experience",
+        "Memory",
+        "Connection",
+        "Learning",
+        "Milestone",
+        "Reflection",
+        "Gift",
+        "Travel",
+        "Hobby"
+      ],
+      "locator": "qaGroups"
+    }
+  ],
+  "shortcuts": [
+    "Expense",
+    "Workout",
+    "Add account"
+  ],
+  "smart_capture": {
+    "placeholder": "Spent 450 on dinner",
+    "action": "Interpret & review",
+    "auto_post": false
+  },
+  "sheets": [
+    {
+      "id": "SH-expense",
+      "fn": "entry Expense",
+      "offset": 60962
+    },
+    {
+      "id": "SH-addAccount",
+      "fn": "addAccount A place for your money",
+      "offset": 81871
+    },
+    {
+      "id": "SH-picker34",
+      "fn": "picker34",
+      "offset": 104839
+    },
+    {
+      "id": "SH-myMoney",
+      "fn": "myMoney / module42 Money",
+      "offset": 148381
+    },
+    {
+      "id": "SH-activity",
+      "fn": "activity Activity center search4+type4",
+      "offset": 133548
+    },
+    {
+      "id": "SH-record4",
+      "fn": "record4 Activity details",
+      "offset": 132818
+    },
+    {
+      "id": "SH-accounts4",
+      "fn": "accounts4",
+      "offset": 134825
+    },
+    {
+      "id": "SH-master4",
+      "fn": "master4 Budgets/Bills/Subscriptions/Loans",
+      "offset": 135178
+    },
+    {
+      "id": "SH-report4",
+      "fn": "report4",
+      "offset": 135983
+    },
+    {
+      "id": "SH-inbox",
+      "fn": "inbox Money inbox",
+      "offset": 90967
+    },
+    {
+      "id": "SH-decision",
+      "fn": "decision Can I make this happen?",
+      "offset": 49934
+    },
+    {
+      "id": "SH-story",
+      "fn": "story",
+      "offset": 65878
+    },
+    {
+      "id": "SH-newMoment",
+      "fn": "newMoment Create a Moment",
+      "offset": 136634
+    },
+    {
+      "id": "SH-reviewMoment4",
+      "fn": "reviewMoment4",
+      "offset": 137204
+    },
+    {
+      "id": "SH-detail",
+      "fn": "detail",
+      "offset": 113564
+    },
+    {
+      "id": "SH-wish",
+      "fn": "wish",
+      "offset": 53206
+    },
+    {
+      "id": "SH-domain35",
+      "fn": "domain35 / open42",
+      "offset": 112117
+    },
+    {
+      "id": "SH-prefs4",
+      "fn": "prefs4",
+      "offset": 138888
+    },
+    {
+      "id": "SH-privacy4",
+      "fn": "privacy4",
+      "offset": 139532
+    },
+    {
+      "id": "SH-connections4",
+      "fn": "connections4",
+      "offset": 138272
+    },
+    {
+      "id": "SH-actions4",
+      "fn": "actions4",
+      "offset": 138642
+    }
+  ],
+  "activity_html": {
+    "search": "search4",
+    "type_select": "type4 All + recorded types",
+    "memory_chips": [
+      "All",
+      "Money",
+      "Fitness",
+      "Recovery",
+      "Time",
+      "Growth",
+      "People",
+      "Experiences",
+      "Future"
+    ],
+    "locator": "activity=function Activity center"
+  },
+  "activity_docx_ch26_proposed": {
+    "domain": [
+      "All",
+      "Money",
+      "Lifestyle",
+      "Relationships",
+      "Future"
+    ],
+    "date": [
+      "Today",
+      "Yesterday",
+      "Week",
+      "Month",
+      "Year"
+    ],
+    "kind": [
+      "Expenses",
+      "Experiences",
+      "Mood",
+      "Learning",
+      "Investments",
+      "Milestones"
+    ],
+    "binding": "PMA C-07: proposal, not already on V4.5 Activity center. NXT-03 item 10 requests this taxonomy; implemented as additional filters without removing HTML search+type select."
+  },
+  "expense_sequence_html": [
+    "What did you buy? (optional)",
+    "Amount +100/+200/+500/+1000 Clear",
+    "Account",
+    "Category picker34",
+    "Subcategory",
+    "Date Today/Yesterday/Custom",
+    "impact card",
+    "More details Link to Moment + Notes",
+    "Save Expense"
+  ],
+  "expense_sequence_nxt03_labels": [
+    "Description",
+    "Amount",
+    "Category",
+    "Subcategory",
+    "Paid from (HTML Account)",
+    "When (HTML Date)",
+    "Compact impact",
+    "More details"
+  ],
+  "html_expense_cats": true,
+  "registry_191_personal": [
+    {
+      "category": "Personal \u00b7 First use",
+      "title": "Pulse \u00b7 First use",
+      "screenId": "personal-empty-Pulse",
+      "whenShown": "Personal workspace has no records for this surface",
+      "primaryAction": "Capture a first record or set up money",
+      "functionalRule": "Personal Quick Adds do not require a Moment; money posting requires an eligible account. No demo metrics."
+    },
+    {
+      "category": "Personal \u00b7 First use",
+      "title": "Moments \u00b7 First use",
+      "screenId": "personal-empty-Moments",
+      "whenShown": "Personal workspace has no records for this surface",
+      "primaryAction": "Capture a first record or set up money",
+      "functionalRule": "Personal Quick Adds do not require a Moment; money posting requires an eligible account. No demo metrics."
+    },
+    {
+      "category": "Personal \u00b7 First use",
+      "title": "Quick Adds \u00b7 First use",
+      "screenId": "personal-empty-Add",
+      "whenShown": "Personal workspace has no records for this surface",
+      "primaryAction": "Capture a first record or set up money",
+      "functionalRule": "Personal Quick Adds do not require a Moment; money posting requires an eligible account. No demo metrics."
+    },
+    {
+      "category": "Personal \u00b7 First use",
+      "title": "Life \u00b7 First use",
+      "screenId": "personal-empty-Life",
+      "whenShown": "Personal workspace has no records for this surface",
+      "primaryAction": "Capture a first record or set up money",
+      "functionalRule": "Personal Quick Adds do not require a Moment; money posting requires an eligible account. No demo metrics."
+    },
+    {
+      "category": "Personal \u00b7 First use",
+      "title": "Memory \u00b7 First use",
+      "screenId": "personal-empty-Memory",
+      "whenShown": "Personal workspace has no records for this surface",
+      "primaryAction": "Capture a first record or set up money",
+      "functionalRule": "Personal Quick Adds do not require a Moment; money posting requires an eligible account. No demo metrics."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No accounts yet",
+      "screenId": "personal-record-accounts",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add account",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No expenses recorded",
+      "screenId": "personal-record-expenses",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Log expense",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No income recorded",
+      "screenId": "personal-record-income",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Log income",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No upcoming bills",
+      "screenId": "personal-record-bills",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add bill",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No spending plan",
+      "screenId": "personal-record-budgets",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add budget",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No personal goals",
+      "screenId": "personal-record-goals",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "New goal",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No upcoming plans",
+      "screenId": "personal-record-plans",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add plan",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No habits tracked",
+      "screenId": "personal-record-habits",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add habit",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No activity recorded",
+      "screenId": "personal-record-activity",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Log activity",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No workouts recorded",
+      "screenId": "personal-record-workouts",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Log workout",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No sleep history",
+      "screenId": "personal-record-sleep",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Log sleep",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "No memories saved",
+      "screenId": "personal-record-memories",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add memory",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    },
+    {
+      "category": "Personal \u00b7 Record states",
+      "title": "Your wishlist is empty",
+      "screenId": "personal-record-wishlist",
+      "whenShown": "Authorized Personal collection is empty",
+      "primaryAction": "Add wish",
+      "functionalRule": "First-entry guidance, no fabricated values; retain existing context and validate the appropriate form."
+    }
+  ],
+  "layer_c_personal_rows": [
+    {
+      "screenId": "onIntroPersonal",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "02 \u00b7 Your everyday life",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-empty-Pulse",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "Pulse \u00b7 First use",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-empty-Pulse",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "Pulse \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Pulse",
+      "state_kind": "sheet",
+      "prototype_source": "Personal V4.5",
+      "title": "Pulse \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Pulse",
+      "state_kind": "nested",
+      "prototype_source": "Personal V4.5",
+      "title": "Pulse \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Pulse",
+      "state_kind": "modal",
+      "prototype_source": "Personal V4.5",
+      "title": "Pulse \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Pulse",
+      "state_kind": "picker",
+      "prototype_source": "Personal V4.5",
+      "title": "Pulse \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Moments",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "Moments \u00b7 First use",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-empty-Moments",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "Moments \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Moments",
+      "state_kind": "sheet",
+      "prototype_source": "Personal V4.5",
+      "title": "Moments \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Moments",
+      "state_kind": "nested",
+      "prototype_source": "Personal V4.5",
+      "title": "Moments \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Moments",
+      "state_kind": "modal",
+      "prototype_source": "Personal V4.5",
+      "title": "Moments \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Moments",
+      "state_kind": "picker",
+      "prototype_source": "Personal V4.5",
+      "title": "Moments \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Add",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "Quick Adds \u00b7 First use",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-empty-Add",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "Quick Adds \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Add",
+      "state_kind": "sheet",
+      "prototype_source": "Personal V4.5",
+      "title": "Quick Adds \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Add",
+      "state_kind": "nested",
+      "prototype_source": "Personal V4.5",
+      "title": "Quick Adds \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Add",
+      "state_kind": "modal",
+      "prototype_source": "Personal V4.5",
+      "title": "Quick Adds \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Add",
+      "state_kind": "picker",
+      "prototype_source": "Personal V4.5",
+      "title": "Quick Adds \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Life",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "Life \u00b7 First use",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-empty-Life",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "Life \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Life",
+      "state_kind": "sheet",
+      "prototype_source": "Personal V4.5",
+      "title": "Life \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Life",
+      "state_kind": "nested",
+      "prototype_source": "Personal V4.5",
+      "title": "Life \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Life",
+      "state_kind": "modal",
+      "prototype_source": "Personal V4.5",
+      "title": "Life \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Life",
+      "state_kind": "picker",
+      "prototype_source": "Personal V4.5",
+      "title": "Life \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Memory",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "Memory \u00b7 First use",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-empty-Memory",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "Memory \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Memory",
+      "state_kind": "sheet",
+      "prototype_source": "Personal V4.5",
+      "title": "Memory \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Memory",
+      "state_kind": "nested",
+      "prototype_source": "Personal V4.5",
+      "title": "Memory \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Memory",
+      "state_kind": "modal",
+      "prototype_source": "Personal V4.5",
+      "title": "Memory \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-empty-Memory",
+      "state_kind": "picker",
+      "prototype_source": "Personal V4.5",
+      "title": "Memory \u00b7 First use",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-accounts",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No accounts yet",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-accounts",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No accounts yet",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-expenses",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No expenses recorded",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-expenses",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No expenses recorded",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-income",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No income recorded",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-income",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No income recorded",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-bills",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No upcoming bills",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-bills",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No upcoming bills",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-budgets",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No spending plan",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-budgets",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No spending plan",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-goals",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No personal goals",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-goals",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No personal goals",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-plans",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No upcoming plans",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-plans",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No upcoming plans",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-habits",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No habits tracked",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-habits",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No habits tracked",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-activity",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No activity recorded",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-activity",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No activity recorded",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-workouts",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No workouts recorded",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-workouts",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No workouts recorded",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-sleep",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No sleep history",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-sleep",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No sleep history",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-sleep",
+      "state_kind": "story",
+      "prototype_source": "Personal V4.5",
+      "title": "No sleep history",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-memories",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "No memories saved",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-memories",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "No memories saved",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "personal-record-wishlist",
+      "state_kind": "screen",
+      "prototype_source": "Personal V4.5",
+      "title": "Your wishlist is empty",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "personal-record-wishlist",
+      "state_kind": "empty",
+      "prototype_source": "Personal V4.5",
+      "title": "Your wishlist is empty",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-loadPersonal",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Personal loading skeleton",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-loadPersonal",
+      "state_kind": "loading",
+      "prototype_source": "Master V1.7",
+      "title": "Personal loading skeleton",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-loadPersonal",
+      "state_kind": "skeleton",
+      "prototype_source": "Master V1.7",
+      "title": "Personal loading skeleton",
+      "from": "html_keyword+csv"
+    }
+  ]
+}

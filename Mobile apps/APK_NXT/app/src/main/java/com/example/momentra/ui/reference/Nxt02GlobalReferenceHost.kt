@@ -21,36 +21,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.ui.designsystem.MomentraSecondaryButton
-import com.example.momentra.ui.global.GlobalAppStateScreen
-import com.example.momentra.ui.global.GlobalAuthExpiredScreen
-import com.example.momentra.ui.global.GlobalAuthInvalidScreen
-import com.example.momentra.ui.global.GlobalAuthLockedScreen
-import com.example.momentra.ui.global.GlobalAuthSuccessScreen
-import com.example.momentra.ui.global.GlobalBannersScreen
-import com.example.momentra.ui.global.GlobalDialogConfirmScreen
-import com.example.momentra.ui.global.GlobalForgotPasswordScreen
-import com.example.momentra.ui.global.GlobalResetPasswordScreen
-import com.example.momentra.ui.global.GlobalResetSentScreen
 import com.example.momentra.ui.global.GlobalScreenCatalog
-import com.example.momentra.ui.global.GlobalSettingsHost
-import com.example.momentra.ui.global.GlobalSettingsPage
-import com.example.momentra.ui.global.GlobalSignUpScreen
-import com.example.momentra.ui.global.GlobalToastsScreen
-import com.example.momentra.ui.global.GlobalVerifyEmailScreen
-import com.example.momentra.ui.global.GlobalWelcomeScreen
-import com.example.momentra.ui.global.OnboardingContextScreen
-import com.example.momentra.ui.global.OnboardingDoneScreen
-import com.example.momentra.ui.global.OnboardingNoticeScreen
-import com.example.momentra.ui.global.OnboardingProfileScreen
-import com.example.momentra.ui.global.OnboardingRegionScreen
-import com.example.momentra.ui.global.OnboardingSecurityScreen
-import com.example.momentra.ui.global.OnboardingTourScreen
-import com.example.momentra.ui.global.SplashBrandScreen
-import com.example.momentra.ui.shell.AppContext
-import com.example.momentra.ui.theme.MomentraTokens
+import com.example.momentra.ui.global.GlobalV11Host
+import com.example.momentra.ui.global.GlobalV11Tokens
 import com.example.momentra.ui.theme.PlusJakartaSans
 
-/** DEBUG-only gallery of all Global catalogue screens for visual verification. */
+/** DEBUG-only gallery of all Global V1.1 catalogue screens for visual verification. */
 @Composable
 fun Nxt02GlobalReferenceHost(
     onClose: () -> Unit,
@@ -61,20 +37,20 @@ fun Nxt02GlobalReferenceHost(
         Column(
             modifier = modifier
                 .fillMaxSize()
-                .background(MomentraTokens.Canvas)
+                .background(GlobalV11Tokens.Canvas)
                 .safeDrawingPadding()
                 .padding(16.dp),
         ) {
             Text(
-                "NXT-02 Global references",
-                color = MomentraTokens.Text,
+                "Global V1.1 references",
+                color = GlobalV11Tokens.Text,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.Bold,
                 fontSize = 22.sp,
             )
             Text(
-                "${GlobalScreenCatalog.screens.size} Master Global screens · DEBUG · PREVIEW_FIXTURE",
-                color = MomentraTokens.Muted,
+                "${GlobalScreenCatalog.screens.size} V1.1 Global screens · DEBUG · PREVIEW_FIXTURE",
+                color = GlobalV11Tokens.Muted,
                 fontFamily = PlusJakartaSans,
                 fontSize = 13.sp,
                 modifier = Modifier.padding(bottom = 12.dp),
@@ -87,10 +63,10 @@ fun Nxt02GlobalReferenceHost(
                             .clickable { selected = entry.screenId }
                             .padding(vertical = 10.dp),
                     ) {
-                        Text(entry.title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold)
+                        Text(entry.title, color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold)
                         Text(
                             "${entry.category} · ${entry.screenId}",
-                            color = MomentraTokens.Muted,
+                            color = GlobalV11Tokens.Muted,
                             fontFamily = PlusJakartaSans,
                             fontSize = 12.sp,
                         )
@@ -100,93 +76,23 @@ fun Nxt02GlobalReferenceHost(
             MomentraSecondaryButton(label = "Close", onClick = onClose)
         }
     } else {
-        Column(modifier.fillMaxSize()) {
-            TextButton(onClick = { selected = null }) {
-                Text("← Gallery", color = MomentraTokens.GlobalPrimary, fontFamily = PlusJakartaSans)
+        Column(
+            modifier
+                .fillMaxSize()
+                .background(GlobalV11Tokens.Canvas),
+        ) {
+            TextButton(
+                onClick = { selected = null },
+                modifier = Modifier.safeDrawingPadding(),
+            ) {
+                Text("← Gallery", color = GlobalV11Tokens.Gold, fontFamily = PlusJakartaSans)
             }
-            GlobalReferenceScreen(screenId = selected!!, onBack = { selected = null }, modifier = Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-private fun GlobalReferenceScreen(
-    screenId: String,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    when {
-        screenId == "welcome" -> GlobalWelcomeScreen(onDiscover = onBack, onCreateAccount = onBack, onSignIn = onBack, modifier = modifier)
-        screenId == "signin" -> Text("Use production Sign-in path", color = MomentraTokens.Muted, modifier = modifier.padding(24.dp))
-        screenId == "signup" -> GlobalSignUpScreen(
-            fullName = "Preview User",
-            email = "preview@example.com",
-            password = "",
-            confirmPassword = "",
-            consent = true,
-            error = null,
-            loading = false,
-            onFullName = {},
-            onEmail = {},
-            onPassword = {},
-            onConfirmPassword = {},
-            onConsent = {},
-            onSubmit = onBack,
-            onGoogle = onBack,
-            onSignIn = onBack,
-            modifier = modifier,
-        )
-        screenId == "verify" -> GlobalVerifyEmailScreen("preview@example.com", onBack, onBack, onBack, modifier)
-        screenId == "forgot" -> GlobalForgotPasswordScreen("preview@example.com", null, false, {}, onBack, onBack, modifier)
-        screenId == "resetSent" -> GlobalResetSentScreen(onBack, onBack, modifier)
-        screenId == "resetPassword" -> GlobalResetPasswordScreen("", "", null, false, {}, {}, onBack, modifier)
-        screenId == "authSuccess" -> GlobalAuthSuccessScreen(onBack, modifier)
-        screenId == "authInvalid" -> GlobalAuthInvalidScreen(onBack, onBack, modifier)
-        screenId == "authExpired" -> GlobalAuthExpiredScreen(onBack, modifier)
-        screenId == "authLocked" -> GlobalAuthLockedScreen(onBack, modifier)
-        screenId.startsWith("onIntro") || screenId == "onIntro" -> OnboardingTourScreen(onFinished = onBack, onSignIn = onBack, modifier = modifier)
-        screenId == "onProfile" -> OnboardingProfileScreen("Preview", {}, onBack, onBack, modifier)
-        screenId == "onRegion" -> OnboardingRegionScreen("India", "INR", {}, {}, onBack, modifier)
-        screenId == "onContext" -> OnboardingContextScreen(AppContext.Personal, {}, onBack, modifier)
-        screenId == "onNotice" -> OnboardingNoticeScreen(onBack, onBack, modifier)
-        screenId == "onSecurity" -> OnboardingSecurityScreen(onBack, onBack, modifier)
-        screenId == "onDone" -> OnboardingDoneScreen(AppContext.Personal, onBack, modifier)
-        screenId == "toasts" -> GlobalToastsScreen(onBack, modifier)
-        screenId == "banners" -> GlobalBannersScreen(onBack, modifier)
-        screenId == "dialogConfirm" -> GlobalDialogConfirmScreen(onBack, onBack, modifier)
-        screenId.startsWith("settings-") || screenId == "settings-settings" -> {
-            val page = when (screenId.removePrefix("settings-")) {
-                "settings", "" -> GlobalSettingsPage.Hub
-                "profile" -> GlobalSettingsPage.Profile
-                "preferences" -> GlobalSettingsPage.Preferences
-                "appearance" -> GlobalSettingsPage.Appearance
-                "security" -> GlobalSettingsPage.Security
-                "notificationSettings" -> GlobalSettingsPage.Notifications
-                "connections" -> GlobalSettingsPage.Connections
-                "data" -> GlobalSettingsPage.Data
-                "help" -> GlobalSettingsPage.Help
-                else -> GlobalSettingsPage.Hub
-            }
-            GlobalSettingsHost(
-                page = page,
-                displayName = "Preview User",
-                email = "preview@example.com",
-                appLockEnabled = false,
-                hideBalances = false,
-                onOpen = {},
-                onBack = onBack,
-                onAppLock = {},
-                onHideBalances = {},
-                onSignOut = onBack,
-                modifier = modifier,
+            GlobalV11Host(
+                initialId = selected!!,
+                preview = true,
+                onClose = { selected = null },
+                modifier = Modifier.weight(1f),
             )
         }
-        screenId.startsWith("state-") -> GlobalAppStateScreen(
-            stateId = screenId.removePrefix("state-"),
-            onAction = onBack,
-            modifier = modifier,
-        )
-        screenId == "master-index" -> SplashBrandScreen(modifier)
-        else -> Text("No composer for $screenId", color = MomentraTokens.Muted, modifier = modifier.padding(24.dp))
     }
 }

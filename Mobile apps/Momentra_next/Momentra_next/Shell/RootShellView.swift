@@ -1,14 +1,20 @@
 import SwiftUI
+import UIKit
 
 struct RootShellView: View {
     let identity: BootstrapIdentity?
     let onSignOut: () -> Void
     var onOpenSettings: () -> Void = {}
+    var hideBalances: Bool = false
+    var initialContext: AppContextKind = .personal
 
     @State private var context: AppContextKind = .personal
+    @State private var didApplyInitialContext = false
     @State private var destination: ShellDestination = .pulse
     @State private var headerAction: String?
     @State private var showNxt01References = false
+    @State private var headerAdd = false
+    @StateObject private var personalRepo = PersonalRepository()
 
     private var accent: Color {
         switch context {
@@ -22,64 +28,87 @@ struct RootShellView: View {
         Group {
             if showNxt01References {
                 Nxt01ReferenceHost(onClose: { showNxt01References = false })
+            } else if context == .group {
+                GlobalV11Host(
+                    initialId: "noGroups",
+                    preview: false,
+                    onContextSwitch: { next in
+                        context = AppContextKind(rawValue: next) ?? .group
+                    },
+                    settingsName: identity?.displayName ?? "",
+                    settingsEmail: identity?.email ?? ""
+                )
             } else {
-                VStack(spacing: 0) {
-                    header
-                    ContextSwitcher(selected: $context)
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 8)
-                        .onChange(of: context) { _, _ in
-                            ShellSession.nextGeneration() // cancel stale context loads
-                            destination = .pulse
-                            headerAction = nil
-                        }
-
-                    content
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .padding(.horizontal, 16)
-
-                    ShellBottomNav(selected: $destination, accent: accent)
-                        .onChange(of: destination) { _, _ in
-                            headerAction = nil
-                        }
+                TabView(selection: $destination) {
+                    ForEach(ShellDestination.allCases) { dest in
+                        tabPage(for: dest)
+                            .tag(dest)
+                            .tabItem {
+                                Label(dest.rawValue, image: dest.tabAssetName)
+                            }
+                    }
                 }
+                .tint(accent)
+                .modifier(MomentraNativeTabBarChrome())
+                .onAppear { MomentraNativeTabBarAppearance.configure(accent: accent) }
+                .onChange(of: context) { _, _ in
+                    MomentraNativeTabBarAppearance.configure(accent: accent)
+                }
+                .onChange(of: destination) { _, _ in
+                    ShellSession.nextGeneration()
+                    headerAction = nil
+                    MomentraNativeTabBarAppearance.configure(accent: accent)
+                }
+                .accessibilityIdentifier("bottom.nav")
             }
         }
         .background(MomentraTokens.canvas.ignoresSafeArea())
+        .onAppear {
+            if !didApplyInitialContext {
+                context = initialContext
+                didApplyInitialContext = true
+            }
+        }
     }
 
     private var header: some View {
-        // Single row: centered logo + trailing Personal actions (no title row / collapse gap)
         ZStack {
             Image("MomentraLogo")
                 .renderingMode(.original)
                 .resizable()
-                .scaledToFit()
-                .frame(height: 28)
-                .frame(maxWidth: 160)
+                .scaledToFill()
+                .frame(width: 160, height: 48)
+                .clipped()
                 .accessibilityLabel("Momentra")
 
             if context == .personal {
                 HStack(spacing: 0) {
                     Spacer()
-                    Button("New") { headerAction = "New" }
-                        .foregroundStyle(MomentraTokens.text)
                     Button {
-                        headerAction = "Alerts"
+                        headerAction = nil
+                        headerAdd = true
                     } label: {
-                        Image(systemName: "bell")
+                        Image("ic_cat_navigation_add")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 24, height: 24)
+                            .foregroundStyle(Color(hex: 0x76D9FA))
                             .frame(width: 48, height: 48)
                     }
-                    .accessibilityLabel("Alerts")
-                    .foregroundStyle(MomentraTokens.text)
+                    .accessibilityLabel("Create a Moment")
                     Button {
                         onOpenSettings()
                     } label: {
-                        Image(systemName: "person")
+                        Image("ic_cat_navigation_profile")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 24, height: 24)
+                            .foregroundStyle(MomentraTokens.text)
                             .frame(width: 48, height: 48)
                     }
                     .accessibilityLabel("Profile")
-                    .foregroundStyle(MomentraTokens.text)
                 }
             }
         }
@@ -88,8 +117,28 @@ struct RootShellView: View {
         .padding(.top, 8)
     }
 
+    private func tabPage(for dest: ShellDestination) -> some View {
+        VStack(spacing: 0) {
+            header
+            ContextSwitcher(selected: $context)
+                .padding(.horizontal, 16)
+                .padding(.bottom, 8)
+                .onChange(of: context) { _, _ in
+                    ShellSession.nextGeneration()
+                    destination = .pulse
+                    headerAction = nil
+                    headerAdd = false
+                    MomentraNativeTabBarAppearance.configure(accent: accent)
+                }
+            content(for: dest)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.horizontal, 16)
+        }
+        .background(MomentraTokens.canvas)
+    }
+
     @ViewBuilder
-    private var content: some View {
+    private func content(for dest: ShellDestination) -> some View {
         if let headerAction {
             UnavailablePanel(
                 title: headerAction == "Profile" ? "Global settings" : headerAction,
@@ -119,18 +168,19 @@ struct RootShellView: View {
                 message: "Business runtime is inactive. Capabilities fail closed. No fictitious company or sample records.",
                 accent: MomentraTokens.business
             )
-        } else if context == .group {
-            UnavailablePanel(
-                title: "Group deferred",
-                message: "Group feature trees are deferred beyond NXT-02 Global. No fictitious active group. Invite QR only when authorized.",
-                accent: MomentraTokens.group
+        } else if context == .personal {
+            PersonalHost(
+                destination: dest,
+                hideBalances: hideBalances,
+                previewFixture: false,
+                openAddFromHeader: headerAdd,
+                onHeaderAddConsumed: { headerAdd = false },
+                repo: personalRepo
             )
-        } else if context == .personal && destination == .pulse {
-            PersonalPulseScreen()
         } else {
             UnavailablePanel(
-                title: "\(destination.rawValue) — not implemented",
-                message: "Personal \(destination.rawValue) content ships after Global (NXT-03+). Honest unavailable state — not live data.",
+                title: "\(dest.rawValue) — unavailable",
+                message: "This context is not the Personal production surface.",
                 accent: accent
             )
         }
@@ -155,7 +205,7 @@ struct ContextSwitcher: View {
                     selected = ctx
                 } label: {
                     Text(ctx.rawValue)
-                        .font(.system(size: 13, weight: active ? .semibold : .medium))
+                        .font(.jakarta(13, weight: active ? .semibold : .medium))
                         .foregroundStyle(active ? MomentraTokens.inkOnAccent : MomentraTokens.muted)
                         .frame(maxWidth: .infinity)
                         .frame(height: 40)
@@ -171,56 +221,78 @@ struct ContextSwitcher: View {
     }
 }
 
-struct ShellBottomNav: View {
-    @Binding var selected: ShellDestination
-    let accent: Color
-
-    var body: some View {
-        HStack {
-            // Catalogue semantics: activity, stack, plus, heart, history
-            navItem(.pulse, systemName: "waveform.path.ecg")
-            navItem(.moments, systemName: "square.stack.3d.up")
-            addButton
-            navItem(.life, systemName: "heart")
-            navItem(.memory, systemName: "clock.arrow.circlepath")
+/// Native UITabBar. iOS 26 Liquid Glass owns the floating pill.
+private struct MomentraNativeTabBarChrome: ViewModifier {
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content
+        } else {
+            content
+                .toolbarBackground(MomentraTokens.sheet, for: .tabBar)
+                .toolbarBackground(.visible, for: .tabBar)
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 8)
-        .background(MomentraTokens.sheet)
+    }
+}
+
+private enum MomentraNativeTabBarAppearance {
+    static func configure(accent: Color) {
+        let appearance = UITabBarAppearance()
+        let selected = UIColor(accent)
+        let unselected = UIColor(MomentraTokens.muted)
+
+        if #available(iOS 26, *) {
+            appearance.configureWithTransparentBackground()
+            UITabBar.appearance().isTranslucent = true
+        } else {
+            appearance.configureWithOpaqueBackground()
+            appearance.backgroundColor = UIColor(MomentraTokens.sheet)
+            UITabBar.appearance().isTranslucent = false
+        }
+
+        applyItemColors(appearance.stackedLayoutAppearance, selected: selected, unselected: unselected)
+        applyItemColors(appearance.inlineLayoutAppearance, selected: selected, unselected: unselected)
+        applyItemColors(appearance.compactInlineLayoutAppearance, selected: selected, unselected: unselected)
+
+        let proxy = UITabBar.appearance()
+        proxy.tintColor = selected
+        proxy.unselectedItemTintColor = unselected
+        proxy.standardAppearance = appearance
+        proxy.scrollEdgeAppearance = appearance
+
+        for bar in visibleTabBars() {
+            bar.tintColor = selected
+            bar.unselectedItemTintColor = unselected
+            bar.standardAppearance = appearance
+            bar.scrollEdgeAppearance = appearance
+        }
     }
 
-    private func navItem(_ dest: ShellDestination, systemName: String) -> some View {
-        Button {
-            ShellSession.nextGeneration()
-            selected = dest
-        } label: {
-            VStack(spacing: 2) {
-                Image(systemName: systemName)
-                    .font(.system(size: 18))
-                Text(dest.rawValue)
-                    .font(.system(size: 11))
-            }
-            .foregroundStyle(selected == dest ? accent : MomentraTokens.muted)
-            .frame(width: 64, height: 48)
-        }
-        .accessibilityLabel(dest.rawValue)
+    private static func applyItemColors(
+        _ item: UITabBarItemAppearance,
+        selected: UIColor,
+        unselected: UIColor
+    ) {
+        item.normal.iconColor = unselected
+        item.normal.titleTextAttributes = [.foregroundColor: unselected]
+        item.selected.iconColor = selected
+        item.selected.titleTextAttributes = [.foregroundColor: selected]
     }
 
-    private var addButton: some View {
-        Button {
-            ShellSession.nextGeneration()
-            selected = .add
-        } label: {
-            ZStack {
-                Circle()
-                    .fill(accent)
-                    .frame(width: 44, height: 44)
-                Image(systemName: "plus")
-                    .foregroundStyle(MomentraTokens.inkOnAccent)
-            }
-            .frame(width: 48, height: 48)
+    private static func visibleTabBars() -> [UITabBar] {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .flatMap { tabBars(in: $0) }
+    }
+
+    private static func tabBars(in view: UIView) -> [UITabBar] {
+        var bars: [UITabBar] = []
+        if let bar = view as? UITabBar { bars.append(bar) }
+        for child in view.subviews {
+            bars.append(contentsOf: tabBars(in: child))
         }
-        .accessibilityLabel("Add")
+        return bars
     }
 }
 

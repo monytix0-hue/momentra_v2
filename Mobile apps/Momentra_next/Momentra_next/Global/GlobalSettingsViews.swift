@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum GlobalSettingsPage: String, CaseIterable, Identifiable {
     case hub, profile, preferences, appearance, security, notifications, connections, data, help
@@ -21,7 +22,7 @@ struct GlobalSettingsHostView: View {
                     switch page {
                     case .hub:
                         Text("SETTINGS").font(.system(size: 11)).foregroundStyle(MomentraTokens.muted)
-                        Text("Global · App & account").font(.system(size: 24, weight: .bold)).foregroundStyle(MomentraTokens.text)
+                        Text("App & account").font(.system(size: 24, weight: .bold)).foregroundStyle(MomentraTokens.text)
                         row("Profile & account", "Personal details and sign-in") { page = .profile }
                         row("Language & region", "Currency, country and time zone") { page = .preferences }
                         row("Appearance & accessibility", "Display, text size and motion") { page = .appearance }
@@ -92,94 +93,44 @@ struct GlobalAppStateView: View {
 
 struct GlobalSignedOutHostView: View {
     @EnvironmentObject private var auth: AuthViewModel
-    @State private var route = "splash"
-    @State private var fullName = ""
-    @State private var confirmPassword = ""
-    @State private var consent = false
-    @State private var localError: String?
+    @AppStorage("nxt02_tour_version") private var tourVersion = 0
 
     var body: some View {
-        Group {
-            switch route {
-            case "splash":
-                MomentraCanvas {
-                    VStack {
-                        Image("MomentraLogo").resizable().scaledToFit().frame(maxWidth: 240).frame(height: 100)
-                        Text("TOGETHER · FORWARD").font(.system(size: 11)).foregroundStyle(MomentraTokens.muted)
+        GlobalV11Host(
+            initialId: tourVersion > 0 ? "welcome" : "state-splash",
+            preview: false,
+            productionEmail: auth.emailInput,
+            productionPassword: auth.passwordInput,
+            productionError: auth.error,
+            onEmail: { auth.emailInput = $0 },
+            onPassword: { auth.passwordInput = $0 },
+            onEmailSignIn: { Task { await auth.signInEmail() } },
+            onGoogle: {
+                Task {
+                    if let presenter = topPresenter() {
+                        await auth.signInGoogle(presenting: presenter)
                     }
                 }
-                .task {
-                    try? await Task.sleep(nanoseconds: 900_000_000)
-                    route = "welcome"
-                }
-            case "welcome":
-                GlobalWelcomeView(
-                    onDiscover: { route = "discover" },
-                    onCreateAccount: { route = "signup" },
-                    onSignIn: { route = "signin" }
-                )
-            case "discover":
-                // Tour pages reuse existing onboarding copy via simple pager placeholder
-                GlobalAuthMessageView(
-                    title: "Discover Momentra",
-                    bodyText: "Tour pages match Global App States V1.4 tourCopy on Android OnboardingTourScreen.",
-                    primary: ("Continue to welcome", { route = "welcome" }),
-                    secondary: ("Sign in", { route = "signin" })
-                )
-            case "signup":
-                GlobalSignUpView(
-                    fullName: $fullName,
-                    email: $auth.emailInput,
-                    password: $auth.passwordInput,
-                    confirmPassword: $confirmPassword,
-                    consent: $consent,
-                    error: localError ?? auth.error,
-                    onSubmit: {
-                        localError = validateSignUp()
-                        if localError == nil {
-                            Task { await auth.signUp(fullName: fullName, email: auth.emailInput, password: auth.passwordInput) }
-                            route = "verify"
-                        }
-                    },
-                    onSignIn: { route = "signin" }
-                )
-            case "verify":
-                GlobalAuthMessageView(
-                    title: "Check your inbox",
-                    bodyText: "A verification link would be sent to \(auth.emailInput.isEmpty ? "your email" : auth.emailInput).",
-                    primary: ("I’ve verified my email", { route = "signin" }),
-                    secondary: ("Change email", { route = "signup" })
-                )
-            case "forgot":
-                GlobalForgotPasswordView(
-                    email: $auth.emailInput,
-                    onSubmit: {
-                        Task { await auth.sendPasswordReset(email: auth.emailInput) }
-                        route = "resetSent"
-                    },
-                    onBack: { route = "signin" }
-                )
-            case "resetSent":
-                GlobalAuthMessageView(
-                    title: "Check your email",
-                    bodyText: "If an account exists, a reset link would arrive. This does not reveal whether the address is registered.",
-                    primary: ("Back to sign in", { route = "signin" })
-                )
-            default:
-                SignInView(
-                    onForgotPassword: { route = "forgot" },
-                    onCreateAccount: { route = "signup" }
-                )
+            },
+            onSignUp: { name, email, password in
+                Task { await auth.signUp(fullName: name, email: email, password: password) }
+            },
+            onSendReset: { email in
+                Task { await auth.sendPasswordReset(email: email) }
             }
+        )
+        .onAppear {
+            if tourVersion == 0 { tourVersion = 1 }
         }
     }
 
-    private func validateSignUp() -> String? {
-        if fullName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return "Enter your name." }
-        if auth.emailInput.isEmpty { return "Enter your email." }
-        if auth.passwordInput.count < 8 { return "Password must be at least 8 characters." }
-        if auth.passwordInput != confirmPassword { return "Passwords do not match." }
-        if !consent { return "Please accept the terms to continue." }
-        return nil
+    private func topPresenter() -> UIViewController? {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let window = scenes.flatMap(\.windows).first { $0.isKeyWindow }
+        var top = window?.rootViewController
+        while let presented = top?.presentedViewController {
+            top = presented
+        }
+        return top
     }
 }

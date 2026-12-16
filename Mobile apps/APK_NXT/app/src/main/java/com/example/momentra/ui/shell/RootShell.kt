@@ -18,19 +18,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Timeline
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.example.momentra.ui.designsystem.MomentraBottomNavBar
+import com.example.momentra.ui.designsystem.MomentraCatalogueIcon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,7 +34,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -53,11 +45,9 @@ import androidx.compose.ui.unit.sp
 import com.example.momentra.R
 import com.example.momentra.data.api.BootstrapIdentity
 import com.example.momentra.data.preferences.LocalSecurityPreferences
-import com.example.momentra.ui.global.GlobalDialogConfirmScreen
-import com.example.momentra.ui.global.GlobalSettingsHost
-import com.example.momentra.ui.global.GlobalSettingsPage
+import com.example.momentra.ui.global.GlobalV11Host
+import com.example.momentra.ui.personal.PersonalHost
 import com.example.momentra.ui.reference.Nxt01ReferenceHost
-import com.example.momentra.ui.reference.PersonalPulseScreen
 import com.example.momentra.ui.theme.MomentraTokens
 
 @Composable
@@ -72,8 +62,9 @@ fun RootShell(
     var destination by rememberSaveable { mutableStateOf(ShellDestination.Pulse) }
     var headerAction by remember { mutableStateOf<String?>(null) }
     var showNxt01References by rememberSaveable { mutableStateOf(false) }
+    var headerAdd by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
-    var settingsPage by rememberSaveable { mutableStateOf(GlobalSettingsPage.Hub) }
+    var groupScreen by rememberSaveable { mutableStateOf("noGroups") }
     var showSignOutConfirm by rememberSaveable { mutableStateOf(false) }
     val security = remember(appContext) { LocalSecurityPreferences(appContext) }
     var appLockEnabled by rememberSaveable { mutableStateOf(security.appLockEnabled) }
@@ -85,6 +76,51 @@ fun RootShell(
         AppContext.Personal -> MomentraTokens.Personal
         AppContext.Group -> MomentraTokens.Group
         AppContext.Business -> MomentraTokens.Business
+    }
+
+    if (showSignOutConfirm) {
+        GlobalV11Host(
+            initialId = "state-logout",
+            preview = false,
+            onSignOut = onSignOut,
+            onClose = { showSignOutConfirm = false },
+            modifier = modifier,
+        )
+        return
+    }
+
+    if (showSettings) {
+        GlobalV11Host(
+            initialId = "settings-settings",
+            preview = false,
+            settingsName = identity?.displayName.orEmpty(),
+            settingsEmail = identity?.email.orEmpty(),
+            onClose = { showSettings = false },
+            onSignOut = {
+                showSettings = false
+                showSignOutConfirm = true
+            },
+            modifier = modifier,
+        )
+        return
+    }
+
+    if (context == AppContext.Group) {
+        GlobalV11Host(
+            initialId = groupScreen,
+            preview = false,
+            settingsName = identity?.displayName.orEmpty(),
+            settingsEmail = identity?.email.orEmpty(),
+            onContextSwitch = { next ->
+                context = when (next) {
+                    "Personal" -> AppContext.Personal
+                    "Business" -> AppContext.Business
+                    else -> AppContext.Group
+                }
+            },
+            modifier = modifier,
+        )
+        return
     }
 
     Scaffold(
@@ -109,10 +145,10 @@ fun RootShell(
                     Image(
                         painter = painterResource(R.drawable.momentra_logo),
                         contentDescription = "Momentra",
-                        contentScale = ContentScale.Fit,
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .align(Alignment.Center)
-                            .height(28.dp)
+                            .height(48.dp)
                             .width(160.dp),
                     )
                     if (context == AppContext.Personal) {
@@ -120,35 +156,36 @@ fun RootShell(
                             modifier = Modifier.align(Alignment.CenterEnd),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            TextButton(onClick = { headerAction = "New" }) {
-                                Text("New", color = MomentraTokens.Text, fontSize = 14.sp)
-                            }
                             IconButton(
-                                onClick = { headerAction = "Alerts" },
+                                onClick = {
+                                    headerAction = null
+                                    headerAdd = true
+                                },
                                 modifier = Modifier
                                     .size(48.dp)
-                                    .semantics { contentDescription = "Alerts" },
+                                    .semantics { contentDescription = "Create a Moment" },
                             ) {
-                                Icon(
-                                    Icons.Filled.Notifications,
-                                    contentDescription = "Alerts",
-                                    tint = MomentraTokens.Text,
+                                MomentraCatalogueIcon(
+                                    id = "navigation-add",
+                                    contentDescription = "Create a Moment",
+                                    tint = Color(0xFF76D9FA),
+                                    size = 24.dp,
                                 )
                             }
                             IconButton(
                                 onClick = {
                                     headerAction = null
-                                    settingsPage = GlobalSettingsPage.Hub
                                     showSettings = true
                                 },
                                 modifier = Modifier
                                     .size(48.dp)
                                     .semantics { contentDescription = "Profile" },
                             ) {
-                                Icon(
-                                    Icons.Filled.Person,
+                                MomentraCatalogueIcon(
+                                    id = "navigation-profile",
                                     contentDescription = "Profile",
                                     tint = MomentraTokens.Text,
+                                    size = 24.dp,
                                 )
                             }
                         }
@@ -181,42 +218,6 @@ fun RootShell(
             )
         },
     ) { innerPadding ->
-        if (showSignOutConfirm) {
-            GlobalDialogConfirmScreen(
-                onConfirm = onSignOut,
-                onCancel = { showSignOutConfirm = false },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            )
-            return@Scaffold
-        }
-
-        if (showSettings) {
-            GlobalSettingsHost(
-                page = settingsPage,
-                displayName = identity?.displayName.orEmpty(),
-                email = identity?.email.orEmpty(),
-                appLockEnabled = appLockEnabled,
-                hideBalances = hideBalances,
-                onOpen = { settingsPage = it },
-                onBack = { showSettings = false },
-                onAppLock = {
-                    appLockEnabled = it
-                    security.appLockEnabled = it
-                },
-                onHideBalances = {
-                    hideBalances = it
-                    security.hideBalances = it
-                },
-                onSignOut = { showSignOutConfirm = true },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            )
-            return@Scaffold
-        }
-
         if (showNxt01References) {
             Nxt01ReferenceHost(
                 onClose = { showNxt01References = false },
@@ -279,26 +280,21 @@ fun RootShell(
                     )
                 }
 
-                context == AppContext.Group -> {
-                    UnavailablePanel(
-                        title = "Group deferred",
-                        body = "Group feature trees are deferred beyond NXT-02 Global. " +
-                            "No fictitious active group. Invite QR only when authorized.",
-                        accent = MomentraTokens.Group,
-                    )
-                }
-
-                context == AppContext.Personal && destination == ShellDestination.Pulse -> {
-                    PersonalPulseScreen(
+                context == AppContext.Personal -> {
+                    PersonalHost(
+                        destination = destination,
+                        hideBalances = hideBalances,
+                        previewFixture = false,
+                        openAddFromHeader = headerAdd,
+                        onHeaderAddConsumed = { headerAdd = false },
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
 
                 else -> {
                     UnavailablePanel(
-                        title = "${destination.name} — not implemented",
-                        body = "Personal ${destination.name} content ships after Global (NXT-03+). " +
-                            "Honest unavailable state — not live data.",
+                        title = "${destination.name} — unavailable",
+                        body = "This context is not the Personal production surface.",
                         accent = contextFill,
                     )
                 }
@@ -355,76 +351,50 @@ private fun ShellBottomNav(
     accent: Color,
     onSelect: (ShellDestination) -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MomentraTokens.Sheet)
-            .navigationBarsPadding()
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // Catalogue semantics: activity, stack, plus, heart, history
-        NavItem("Pulse", Icons.Filled.Timeline, selected == ShellDestination.Pulse, accent) {
-            onSelect(ShellDestination.Pulse)
-        }
-        NavItem("Moments", Icons.Filled.Layers, selected == ShellDestination.Moments, accent) {
-            onSelect(ShellDestination.Moments)
-        }
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .semantics { contentDescription = "Add" }
-                .clickable { onSelect(ShellDestination.Add) },
-            contentAlignment = Alignment.Center,
-        ) {
+    MomentraBottomNavBar(
+        items = listOf(
+            Triple("navigation-pulse", "Pulse", selected == ShellDestination.Pulse),
+            Triple("navigation-moments", "Moments", selected == ShellDestination.Moments),
+            Triple("navigation-life", "Life", selected == ShellDestination.Life),
+            Triple("navigation-memory", "Memory", selected == ShellDestination.Memory),
+        ),
+        accent = accent,
+        onSelect = { id ->
+            onSelect(
+                when (id) {
+                    "navigation-moments" -> ShellDestination.Moments
+                    "navigation-life" -> ShellDestination.Life
+                    "navigation-memory" -> ShellDestination.Memory
+                    else -> ShellDestination.Pulse
+                },
+            )
+        },
+        modifier = Modifier.navigationBarsPadding(),
+        centerAction = {
             Box(
                 modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(accent),
+                    .size(48.dp)
+                    .semantics { contentDescription = "Add" }
+                    .clickable { onSelect(ShellDestination.Add) },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = null, tint = MomentraTokens.InkOnAccent)
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(accent),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    MomentraCatalogueIcon(
+                        id = "navigation-add",
+                        contentDescription = null,
+                        tint = MomentraTokens.InkOnAccent,
+                        size = 22.dp,
+                    )
+                }
             }
-        }
-        NavItem("Life", Icons.Filled.FavoriteBorder, selected == ShellDestination.Life, accent) {
-            onSelect(ShellDestination.Life)
-        }
-        NavItem("Memory", Icons.Filled.History, selected == ShellDestination.Memory, accent) {
-            onSelect(ShellDestination.Memory)
-        }
-    }
-}
-
-@Composable
-private fun NavItem(
-    label: String,
-    icon: ImageVector,
-    selected: Boolean,
-    accent: Color,
-    onClick: () -> Unit,
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .size(width = 64.dp, height = 48.dp)
-            .clickable(onClick = onClick)
-            .semantics { contentDescription = label },
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = if (selected) accent else MomentraTokens.Muted,
-            modifier = Modifier.size(22.dp),
-        )
-        Text(
-            text = label,
-            color = if (selected) MomentraTokens.Text else MomentraTokens.Muted,
-            fontSize = 11.sp,
-        )
-    }
+        },
+    )
 }
 
 @Composable

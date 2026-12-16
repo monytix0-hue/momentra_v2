@@ -2,7 +2,6 @@ import SwiftUI
 
 struct MomentraRootView: View {
     @EnvironmentObject private var auth: AuthViewModel
-    @State private var settingsPage: GlobalSettingsPage = .hub
     @State private var showSettings = false
     @AppStorage("nxt02_app_lock") private var appLockEnabled = false
     @AppStorage("nxt02_hide_balances") private var hideBalances = false
@@ -10,16 +9,14 @@ struct MomentraRootView: View {
     @State private var locked = false
     @State private var pinInput = ""
     @State private var pinError: String?
+    @State private var startingContext: AppContextKind = .personal
+    @State private var showSignOutConfirm = false
 
     var body: some View {
         Group {
             switch auth.phase {
             case .checkingSession, .authenticating, .authenticatedBootstrapping:
-                ZStack {
-                    MomentraTokens.canvas.ignoresSafeArea()
-                    ProgressView()
-                        .tint(MomentraTokens.globalPrimary)
-                }
+                GlobalV11Host(initialId: "state-splash", preview: false)
             case .signedOut:
                 GlobalSignedOutHostView()
             case .bootstrapFailed:
@@ -29,23 +26,34 @@ struct MomentraRootView: View {
                     onSignOut: { auth.signOut() }
                 )
             case .authenticatedNeedsSetup:
-                GlobalAuthMessageView(
-                    title: "You’re signed in",
-                    bodyText: "Continue through profile, region, starting context, notifications and optional PIN (Android hosts the full step compositions; iOS mirrors the Global contract).",
-                    primary: ("Enter Momentra", {
+                GlobalV11Host(
+                    initialId: "authSuccess",
+                    preview: false,
+                    productionName: auth.identity?.displayName ?? "",
+                    onUnlockPin: { pin in
+                        localPin = pin
+                        appLockEnabled = true
+                    },
+                    onFinishedSetup: { ctx in
+                        startingContext = AppContextKind(rawValue: ctx) ?? .personal
                         auth.completeFirstUseSetup()
                         if appLockEnabled && !localPin.isEmpty {
                             locked = true
                         }
-                    })
+                    },
+                    settingsName: auth.identity?.displayName ?? "",
+                    settingsEmail: auth.identity?.email ?? auth.emailInput
                 )
             case .authenticated:
                 if locked {
-                    GlobalDeviceLockView(
-                        pin: $pinInput,
-                        error: pinError,
-                        onUnlock: {
-                            if pinInput == localPin {
+                    GlobalV11Host(
+                        initialId: "state-deviceLock",
+                        preview: false,
+                        productionPin: pinInput,
+                        productionError: pinError,
+                        onUnlockPin: { entered in
+                            pinInput = entered
+                            if entered == localPin {
                                 locked = false
                                 pinError = nil
                                 pinInput = ""
@@ -54,24 +62,32 @@ struct MomentraRootView: View {
                             }
                         }
                     )
-                } else if showSettings {
-                    GlobalSettingsHostView(
-                        page: $settingsPage,
-                        displayName: auth.identity?.displayName ?? "",
-                        email: auth.identity?.email ?? auth.emailInput,
-                        appLockEnabled: $appLockEnabled,
-                        hideBalances: $hideBalances,
-                        onBack: { showSettings = false },
+                } else if showSignOutConfirm {
+                    GlobalV11Host(
+                        initialId: "state-logout",
+                        preview: false,
+                        onClose: { showSignOutConfirm = false },
                         onSignOut: { auth.signOut() }
+                    )
+                } else if showSettings {
+                    GlobalV11Host(
+                        initialId: "settings-settings",
+                        preview: false,
+                        onClose: { showSettings = false },
+                        onSignOut: {
+                            showSettings = false
+                            showSignOutConfirm = true
+                        },
+                        settingsName: auth.identity?.displayName ?? "",
+                        settingsEmail: auth.identity?.email ?? auth.emailInput
                     )
                 } else {
                     RootShellView(
                         identity: auth.identity,
-                        onSignOut: { auth.signOut() },
-                        onOpenSettings: {
-                            settingsPage = .hub
-                            showSettings = true
-                        }
+                        onSignOut: { showSignOutConfirm = true },
+                        onOpenSettings: { showSettings = true },
+                        hideBalances: hideBalances,
+                        initialContext: startingContext
                     )
                     .onAppear {
                         if appLockEnabled && !localPin.isEmpty {

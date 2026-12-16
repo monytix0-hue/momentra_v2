@@ -8,12 +8,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -133,53 +137,79 @@ fun MomentraBottomNavBar(
     centerAction: (@Composable () -> Unit)? = null,
 ) {
     val colors = LocalDesignSystemColors.current
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(colors.panel)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+    NavigationBar(
+        modifier = modifier.fillMaxWidth(),
+        containerColor = colors.panel,
     ) {
         items.take(2).forEach { (id, label, selected) ->
-            NavCell(id, label, selected, accent, onSelect)
+            NavigationBarItem(
+                selected = selected,
+                onClick = { onSelect(id) },
+                icon = {
+                    MomentraCatalogueIcon(
+                        id = id,
+                        contentDescription = null,
+                        tint = if (selected) accent else colors.textSecondary,
+                        size = 22.dp,
+                    )
+                },
+                label = {
+                    Text(
+                        label,
+                        color = if (selected) colors.textPrimary else colors.textSecondary,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = MasterTokens.Type.Label,
+                    )
+                },
+                colors = NavigationBarItemDefaults.colors(
+                    indicatorColor = accent.copy(alpha = 0.15f),
+                    selectedIconColor = accent,
+                    selectedTextColor = colors.textPrimary,
+                    unselectedIconColor = colors.textSecondary,
+                    unselectedTextColor = colors.textSecondary,
+                ),
+            )
         }
-        centerAction?.invoke()
-        items.drop(2).forEach { (id, label, selected) ->
-            NavCell(id, label, selected, accent, onSelect)
-        }
-    }
-}
 
-@Composable
-private fun NavCell(
-    id: String,
-    label: String,
-    selected: Boolean,
-    accent: androidx.compose.ui.graphics.Color,
-    onSelect: (String) -> Unit,
-) {
-    val colors = LocalDesignSystemColors.current
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .size(width = 64.dp, height = 48.dp)
-            .clickable { onSelect(id) }
-            .semantics { contentDescription = label },
-        verticalArrangement = Arrangement.Center,
-    ) {
-        MomentraCatalogueIcon(
-            id = id,
-            contentDescription = null,
-            tint = if (selected) accent else colors.textSecondary,
-            size = 22.dp,
-        )
-        Text(
-            label,
-            color = if (selected) colors.textPrimary else colors.textSecondary,
-            fontFamily = PlusJakartaSans,
-            fontSize = MasterTokens.Type.Label,
-        )
+        if (centerAction != null) {
+            Box(
+                modifier = Modifier
+                    .weight(1f),
+                contentAlignment = Alignment.Center,
+            ) {
+                centerAction()
+            }
+        }
+
+        items.drop(2).forEach { (id, label, selected) ->
+            NavigationBarItem(
+                selected = selected,
+                onClick = { onSelect(id) },
+                icon = {
+                    MomentraCatalogueIcon(
+                        id = id,
+                        contentDescription = null,
+                        tint = if (selected) accent else colors.textSecondary,
+                        size = 22.dp,
+                    )
+                },
+                label = {
+                    Text(
+                        label,
+                        color = if (selected) colors.textPrimary else colors.textSecondary,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = MasterTokens.Type.Label,
+                    )
+                },
+                colors = NavigationBarItemDefaults.colors(
+                    indicatorColor = accent.copy(alpha = 0.15f),
+                    selectedIconColor = accent,
+                    selectedTextColor = colors.textPrimary,
+                    unselectedIconColor = colors.textSecondary,
+                    unselectedTextColor = colors.textSecondary,
+                ),
+            )
+        }
     }
 }
 
@@ -200,6 +230,11 @@ fun MomentraSettingsAction(
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
     ) {
-        Text("⚙", color = colors.textPrimary, fontSize = MasterTokens.Type.Label)
+        MomentraCatalogueIcon(
+            id = "semantic-tool",
+            contentDescription = null,
+            tint = colors.textPrimary,
+            size = 16.dp,
+        )
     }
 }
