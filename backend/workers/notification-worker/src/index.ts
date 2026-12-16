@@ -1,6 +1,5 @@
 /** Notification Worker — FCM push via BullMQ + slow Postgres backfill. */
-import dotenv from 'dotenv';
-import path from 'path';
+import { loadWorkerEnv } from '../../shared/runtime';
 import { Pool } from 'pg';
 import { initializeApp, cert, applicationDefault, getApps } from 'firebase-admin/app';
 import { getMessaging, type Messaging } from 'firebase-admin/messaging';
@@ -21,19 +20,19 @@ import {
   resolveRecipients,
   shouldSkipPushForPayload,
   type DomainEventRow,
-} from '../../../typescript/src/platform/notifications/dispatch';
-import { decideNotificationForRecipient } from '../../../typescript/src/platform/notifications/decision';
+} from '../../../api/src/platform/notifications/dispatch';
+import { decideNotificationForRecipient } from '../../../api/src/platform/notifications/decision';
 import {
   insertDecisionAudit,
   signalFieldsFromPayload,
-} from '../../../typescript/src/platform/notifications/decision-audit';
-import { notificationPriority } from '../../../typescript/src/platform/notifications/allowlist';
-import { collapseKeyFor } from '../../../typescript/src/platform/notifications/thread-key';
-import { selectPushDevices } from '../../../typescript/src/platform/notifications/device-targets';
-import { startNotificationWorker } from '../../../typescript/src/platform/queue/notification-queue';
-import type { NotificationJobPayload } from '../../../typescript/src/platform/queue/notification-queue';
+} from '../../../api/src/platform/notifications/decision-audit';
+import { notificationPriority } from '../../../api/src/platform/notifications/allowlist';
+import { collapseKeyFor } from '../../../api/src/platform/notifications/thread-key';
+import { selectPushDevices } from '../../../api/src/platform/notifications/device-targets';
+import { startNotificationWorker } from '../../../api/src/platform/queue/notification-queue';
+import type { NotificationJobPayload } from '../../../api/src/platform/queue/notification-queue';
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+loadWorkerEnv();
 
 const BACKFILL_POLL_MS = parseInt(process.env.NOTIFICATION_POLL_MS ?? '60000', 10);
 const ALLOWLIST_EVENTS = [...PEER_PUSH_EVENT_NAMES];

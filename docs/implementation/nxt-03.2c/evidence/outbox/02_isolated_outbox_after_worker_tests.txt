@@ -1,0 +1,5 @@
+  status   | count 
+-----------+-------
+ PUBLISHED |    22
+(1 row)
+

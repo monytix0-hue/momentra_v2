@@ -1,0 +1,6 @@
+  status   | count 
+-----------+-------
+ PENDING   |    89
+ PUBLISHED |    22
+(2 rows)
+

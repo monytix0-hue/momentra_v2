@@ -1,0 +1,21 @@
+API: npx tsc --noEmit
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+api_tsc_ok
+
+WORKERS: esbuild bundle --packages=external
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+  ../../../../../tmp/nxt032c-runtime.js  12.8kb
+
+⚡ Done in 4ms
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+  ../../../../../tmp/nxt032c-dispatcher.js  45.4kb
+
+⚡ Done in 4ms
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+  ../../../../../tmp/nxt032c-projection.js  27.0kb
+
+⚡ Done in 4ms
+worker_esbuild_ok

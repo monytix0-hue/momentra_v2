@@ -1,0 +1,20 @@
+CASE missing REDIS_URL
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+/mnt/Coding/momentra/backend/workers/shared/runtime.ts:153
+      throw new WorkerRuntimeError(`${opts.worker}: REDIS_URL is required`);
+            ^
+
+WorkerRuntimeError: projection-worker: REDIS_URL is required
+    at bootWorkerRuntime (/mnt/Coding/momentra/backend/workers/shared/runtime.ts:153:13)
+    at import_runtime (/mnt/Coding/momentra/backend/workers/projection-worker/src/index.ts:11:17)
+    at Object.<anonymous> (/mnt/Coding/momentra/backend/workers/projection-worker/src/index.ts:109:2)
+    at Module._compile (node:internal/modules/cjs/loader:1968:14)
+    at Object.transformer (/mnt/Coding/momentra/backend/api/node_modules/tsx/dist/register-C557imBs.cjs:9:3619)
+    at Module.load (node:internal/modules/cjs/loader:1690:32)
+    at Module._load (node:internal/modules/cjs/loader:1480:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:377:15)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:249:9)
+
+Node.js v26.12.0
+EXIT:1

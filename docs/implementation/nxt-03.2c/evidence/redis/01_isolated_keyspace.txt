@@ -1,0 +1,2 @@
+# Keyspace
+db0:keys=28,expires=0,avg_ttl=0,subexpiry=0

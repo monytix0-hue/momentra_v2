@@ -1,0 +1,5 @@
+ status  | count 
+---------+-------
+ PENDING |   498
+(1 row)
+

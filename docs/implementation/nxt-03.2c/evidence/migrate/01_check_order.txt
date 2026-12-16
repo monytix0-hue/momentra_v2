@@ -1,0 +1,6 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> momentra-api@1.0.0 migrate:check-order
+> tsx scripts/migrate.ts --check-order
+
+Order OK: 130 entries cover all on-disk migrations.

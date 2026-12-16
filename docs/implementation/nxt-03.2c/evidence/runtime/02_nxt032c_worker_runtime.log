@@ -1,0 +1,53 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (11) from ../.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (15) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+▶ NXT-03.2C worker compilation and fail-closed config
+  ✔ 1. compiles recovered worker sources (2325.534402ms)
+  ✔ 2. rejects missing isolation and missing Redis (1.600404ms)
+  ✔ 2b. worker process exits non-zero when isolation flags are absent (83.875571ms)
+✔ NXT-03.2C worker compilation and fail-closed config (2412.097955ms)
+▶ NXT-03.2C isolated worker runtime
+  ✔ 3-4. database and Redis connectivity hold on isolated targets (1.862361ms)
+  ✔ 5. dispatcher and projection start, report health, and shut down (708.522682ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"41294711-b23e-4b8f-bc40-bd3a5c9588c1","topic":"NXT032CSYNTHETIC","durationMs":6}
+  ✔ 6-7. synthetic event dispatch publishes and ACK-only handler completes (124.840684ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"c25cd1d6-7be1-4f1c-9208-5772f98b7932","topic":"NXT032CDUPLICATE","durationMs":1}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"c25cd1d6-7be1-4f1c-9208-5772f98b7932","topic":"NXT032CDUPLICATE","durationMs":0}
+  ✔ 8. duplicate delivery does not republish or create a second consumer row (609.827116ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"16a96eee-4d1a-419e-9fc5-b588ebc0b394","topic":"NXT032CCONCURA","durationMs":0}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"a1ec9f8c-55be-4ca5-8330-4cfa8a3f0e55","topic":"NXT032CCONCURB","durationMs":1}
+  ✔ 9. concurrent claiming gives one owner per event (21.205892ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"e7e0bff4-2e90-4255-a6dc-2dce12cb0d2e","topic":"NXT032CRETRY","durationMs":1}
+  ✔ 10. retry requeues FAILED rows after backoff (8.841272ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"0e0c2e7a-5244-47d5-a2bf-fb2f56794453","topic":"NXT032CHANDLERFAIL","durationMs":0}
+  ✔ 11. handler failure leaves consumer incomplete and BullMQ can retry (2111.248844ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"689c0d3f-fc94-406d-9d4e-100b9e7bc26b","topic":"NXT032CRESTART","durationMs":0}
+  ✔ 12. worker restart reclaims interrupted PROCESSING and republishes (718.30559ms)
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"6d15020c-7a99-46d5-91bd-5cfc721a1251","topic":"NXT032CUNSUPPORTED","durationMs":0}
+  ✔ 13. unsupported topic is published and ACKed, not silently dropped (7.540666ms)
+{"timestamp":"2026-12-16T07:56:16.897Z","level":"info","requestId":"8973b826-52ff-49cc-97dc-fd478f077c05","correlationId":"8973b826-52ff-49cc-97dc-fd478f077c05","route":"/financial-accounts","method":"POST","status":201,"durationMs":10,"canonicalUserId":"67b46e64-ca9e-5e96-9298-cccbf97f3ff3"}
+{"timestamp":"2026-12-16T07:56:16.902Z","level":"info","requestId":"826502b1-46d6-485a-bd5b-6be4ad0bdbe8","correlationId":"826502b1-46d6-485a-bd5b-6be4ad0bdbe8","route":"/financial-accounts","method":"POST","status":201,"durationMs":2,"canonicalUserId":"67b46e64-ca9e-5e96-9298-cccbf97f3ff3"}
+{"timestamp":"2026-12-16T07:56:16.956Z","level":"info","requestId":"e0654921-b225-4ecb-840a-47c88ff02f1a","correlationId":"e0654921-b225-4ecb-840a-47c88ff02f1a","route":"/personal/expenses","method":"POST","status":201,"durationMs":53,"canonicalUserId":"67b46e64-ca9e-5e96-9298-cccbf97f3ff3"}
+{"timestamp":"2026-12-16T07:56:16.968Z","level":"info","requestId":"70177f46-a1a5-4f87-bbda-ce52c28810f1","correlationId":"70177f46-a1a5-4f87-bbda-ce52c28810f1","route":"/personal/expenses/:expenseId/refund","method":"POST","status":201,"durationMs":11,"canonicalUserId":"67b46e64-ca9e-5e96-9298-cccbf97f3ff3"}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"6dca1bb4-6972-48ff-8290-f6972d18e828","topic":"MOMENTCREATED","durationMs":1}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"6dca1bb4-6972-48ff-8290-f6972d18e828","topic":"MOMENTCREATED","durationMs":0}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"1ee4d7bd-897a-4021-ac8f-dc4da3f90726","topic":"PERSONALEXPENSECREATED","durationMs":1}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"1ee4d7bd-897a-4021-ac8f-dc4da3f90726","topic":"PERSONALEXPENSECREATED","durationMs":1}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"c6fd2429-c83d-4df2-82ab-e26b68e74486","topic":"PERSONALEXPENSECREATED","durationMs":0}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"c6fd2429-c83d-4df2-82ab-e26b68e74486","topic":"PERSONALEXPENSECREATED","durationMs":0}
+{"timestamp":"2026-12-16T07:56:25.103Z","level":"info","requestId":"3436250a-c87a-472c-b421-de4649d95295","correlationId":"3436250a-c87a-472c-b421-de4649d95295","route":"/personal/activity","method":"GET","status":200,"durationMs":5,"canonicalUserId":"e3248d74-27e4-500e-8528-129249bf4710"}
+{"timestamp":"2026-12-16T07:56:25.105Z","level":"info","requestId":"234e246c-89e7-4a00-9d34-400170a2edf3","correlationId":"234e246c-89e7-4a00-9d34-400170a2edf3","route":"/personal/activity","method":"GET","status":200,"durationMs":1,"canonicalUserId":"67b46e64-ca9e-5e96-9298-cccbf97f3ff3"}
+  ✔ 14. duplicate worker delivery cannot double financial effects (8236.128786ms)
+{"timestamp":"2026-12-16T07:56:25.108Z","level":"error","requestId":"5f8c1d88-ddc2-430c-831d-d9224affd663","correlationId":"5f8c1d88-ddc2-430c-831d-d9224affd663","route":"/companies","method":"GET","status":501,"durationMs":1,"canonicalUserId":"f21b255d-ac9e-513b-b15b-da11ce5d5b51"}
+{"timestamp":"2026-12-16T07:56:25.113Z","level":"error","requestId":"39ee47a0-cc6a-4bee-ab77-e6447abb5ac0","correlationId":"39ee47a0-cc6a-4bee-ab77-e6447abb5ac0","route":"/commands","method":"POST","status":501,"durationMs":3,"canonicalUserId":"f21b255d-ac9e-513b-b15b-da11ce5d5b51"}
+  ✔ 16. Business routes remain fail-closed (7.457215ms)
+✔ NXT-03.2C isolated worker runtime (12600.154406ms)
+ℹ tests 14
+ℹ suites 2
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15877.245387
