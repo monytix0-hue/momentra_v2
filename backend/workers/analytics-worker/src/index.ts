@@ -1,11 +1,10 @@
 /** Analytics Worker — S8 DET metrics + optional FastAPI narrative. */
-import dotenv from 'dotenv';
-import path from 'path';
-import { closePool, withTransaction } from '../../../typescript/src/platform/database/pool';
-import { startAnalyticsWorker, type AnalyticsJobPayload } from '../../../typescript/src/platform/queue/analytics-queue';
-import { runAnalyticsJob } from '../../../typescript/src/modules/analytics/engine';
+import { loadWorkerEnv } from '../../shared/runtime';
+import { closePool, withTransaction } from '../../../api/src/platform/database/pool';
+import { startAnalyticsWorker, type AnalyticsJobPayload } from '../../../api/src/platform/queue/analytics-queue';
+import { runAnalyticsJob } from '../../../api/src/modules/analytics/engine';
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+loadWorkerEnv();
 
 async function processJob(job: AnalyticsJobPayload): Promise<void> {
   await withTransaction(async (client) => {

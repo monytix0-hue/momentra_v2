@@ -1,9 +1,8 @@
 /** Memory Worker — memory/pattern/learning (D12 stub). */
-import dotenv from 'dotenv';
-import path from 'path';
+import { loadWorkerEnv } from '../../shared/runtime';
 import { Pool } from 'pg';
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+loadWorkerEnv();
 
 const POLL_MS = 20000;
 

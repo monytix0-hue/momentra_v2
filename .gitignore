@@ -67,7 +67,7 @@ graphify-out/
 settings.json*
 .dump*
 .tmp_*
-backend/typescript/tmpdbg/
+backend/api/tmpdbg/
 tools/design-pipeline/package.tmp.json
 test.png
 

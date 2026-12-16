@@ -103,3 +103,7 @@ V102__business_authz_isolation.sql
 V104__business_v4_foundations.sql
 V105__business_v4_ledger_integrity.sql
 V103__drop_business_v4_teardown.sql
+V129__user_profile_account_fields.sql
+V130__personal_money_goal_target_and_bill.sql
+V133__planning_item_packing_fields.sql
+V134__wedding_records.sql

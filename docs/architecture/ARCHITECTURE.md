@@ -42,7 +42,7 @@ flowchart TB
 |---|---|---|
 | iOS app | `momentra/` | SwiftUI shell, Firebase sign-in, `APIClient` |
 | Android app | `apk/` | Compose shell, same API |
-| API | `backend/typescript/` | Live HTTP, commands, projections |
+| API | `backend/api/` | Live HTTP, commands, projections |
 | Migrations | `frds/migrations/` | Postgres schema, ordered `V001` upward |
 | Invite site | `web/invite/` | `https://momentra.tech/j/{code}` and `/c/{code}` on Vercel |
 | Admin | `admin-dashboard/` | Telemetry and lean KPIs, `X-Admin-Key` |
@@ -101,7 +101,7 @@ Quick Add is the write path into a moment. The server catalog decides which even
 
 ## Request path
 
-`backend/typescript/src/app.ts` mounts `v1Router` from `api/v1/router.ts`. `router-product.ts` is not mounted.
+`backend/api/src/app.ts` mounts `v1Router` from `api/v1/router.ts`. `router-product.ts` is not mounted.
 
 ```mermaid
 sequenceDiagram

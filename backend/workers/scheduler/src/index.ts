@@ -1,10 +1,9 @@
 /** Scheduler — time-based reminders into the domain-event → notification pipeline. */
-import dotenv from 'dotenv';
-import path from 'path';
+import { loadWorkerEnv } from '../../shared/runtime';
 import { Pool } from 'pg';
-import { runReminderTick } from '../../../typescript/src/modules/notifications/reminders';
+import { runReminderTick } from '../../../api/src/modules/notifications/reminders';
 
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
+loadWorkerEnv();
 
 const INTERVAL_MS = parseInt(process.env.SCHEDULER_INTERVAL_MS ?? '60000', 10);
 

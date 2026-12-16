@@ -1,0 +1,28 @@
+# WP-P2.1A — disposable local PostgreSQL for Personal/Group regression only.
+# Bind to loopback. Do not publish publicly. Not for production.
+#
+# Start:  docker compose -f docker-compose.test-db.yml up -d
+# Stop:   docker compose -f docker-compose.test-db.yml down -v
+
+services:
+  momentra-test-postgres:
+    image: postgres:16-alpine
+    container_name: momentra-test-postgres
+    restart: "no"
+    environment:
+      POSTGRES_USER: momentra_test
+      POSTGRES_PASSWORD: momentra_test_only
+      POSTGRES_DB: momentra_wp_p21_test
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U momentra_test -d momentra_wp_p21_test"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - momentra_wp_p21_test_pgdata:/var/lib/postgresql/data
+      - ./backend/api/scripts/wp-p21a-test-db-init.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+
+volumes:
+  momentra_wp_p21_test_pgdata:
