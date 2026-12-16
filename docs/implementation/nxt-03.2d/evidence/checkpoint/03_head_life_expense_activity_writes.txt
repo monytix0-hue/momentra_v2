@@ -1,0 +1,7 @@
+249:async function writeExpenseActivity(
+262:    `INSERT INTO projection.recent_activity (
+524:  await writeExpenseActivity(client, ctx, {
+661:    `UPDATE projection.recent_activity SET
+777:  await writeExpenseActivity(client, ctx, {
+825:      `UPDATE projection.recent_activity SET
+856:    `UPDATE projection.recent_activity SET

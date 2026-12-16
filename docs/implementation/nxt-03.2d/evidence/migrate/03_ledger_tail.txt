@@ -1,0 +1,12 @@
+                  migration_file                  |                             checksum                             |          applied_at           
+--------------------------------------------------+------------------------------------------------------------------+-------------------------------
+ V130__personal_money_goal_target_and_bill.sql    | 7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977 | 2026-12-16 08:11:55.391189+00
+ V129__user_profile_account_fields.sql            | 45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f | 2026-12-16 08:11:55.366502+00
+ V128__biz_amd_int_001_shared_engine_accounts.sql | d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4 | 2026-12-16 08:11:55.307839+00
+ V127__biz_stock_transfer.sql                     | 0597e4d2e854fb1bfa56279942d59b9bea48ab19bed09568592194014d127340 | 2026-12-16 08:11:55.287776+00
+ V126__biz_order_quotation_commitments.sql        | ad63db13b4343adcbd75dd5e1051c7e03cb9626d60313458e0aaf507ca01fb3b | 2026-12-16 08:11:55.238144+00
+ V125__biz_stock_reservation.sql                  | b98f62d8227bc70847ac2da2035794a633b8845ce2725313a05535554c3f045e | 2026-12-16 08:11:55.216889+00
+ V124__biz_cost_layer_and_inventory_accounts.sql  | 480ce57b6379944ea05ede38c4b83a4e6d9296b365f30391516a64ce97445fd2 | 2026-12-16 08:11:55.184403+00
+ V123__biz_inventory_movement_ledger.sql          | 018d7d43dc38faa839135244ef671e2d53f0db2e3ace87db43996ad775f93689 | 2026-12-16 08:11:55.142286+00
+(8 rows)
+

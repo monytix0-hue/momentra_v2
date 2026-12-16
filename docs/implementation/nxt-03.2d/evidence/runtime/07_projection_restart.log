@@ -1,0 +1,33 @@
+◇ injected env (2) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (11) from ../.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (15) from ../.env // tip: ⌁ auth for agents [www.vestauth.com]
+{"level":"info","worker":"projection-worker","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56381,"queue":"momentra-outbox"}
+{"level":"info","worker":"projection-worker","msg":"started"}
+{"level":"info","worker":"projection-worker","msg":"shutdown","signal":"SIGTERM"}
+◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (11) from ../.env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (15) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{"level":"info","worker":"projection-worker","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56381,"queue":"momentra-outbox"}
+{"level":"info","worker":"projection-worker","msg":"started"}
+{"level":"info","worker":"projection-worker","msg":"shutdown","signal":"SIGTERM"}
+◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (11) from ../.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (15) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{"level":"info","worker":"projection-worker","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56381,"queue":"momentra-outbox"}
+{"level":"info","worker":"projection-worker","msg":"started"}
+{"level":"info","worker":"projection-worker","msg":"shutdown","signal":"SIGTERM"}
+◇ injected env (2) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (11) from ../.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (15) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+Error: connect ECONNREFUSED 127.0.0.1:55432
+    at /mnt/Coding/momentra/backend/api/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async assertConnectedTestDatabaseIdentity (/mnt/Coding/momentra/backend/api/src/platform/database/test-database-safety.ts:188:14)
+    at async assertWorkerDatabaseIdentity (/mnt/Coding/momentra/backend/workers/shared/runtime.ts:197:3)
+    at async main (/mnt/Coding/momentra/backend/workers/projection-worker/src/index.ts:41:3) {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 55432
+}

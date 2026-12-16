@@ -1,0 +1,15 @@
+       activity_code       | count 
+---------------------------+-------
+ ATTENTION_CAPTURED        |     4
+ EXPENSE_RECORDED          |    42
+ GROUP_EXPENSE_RECORDED    |     6
+ GROUP_MEMBER_JOINED       |    24
+ GROUP_SETTLEMENT_RECORDED |     2
+ INCOME_RECORDED           |     4
+ MILESTONE_RECORDED        |     3
+ MOOD_RECORDED             |     4
+ RECOVERY_RECORDED         |     8
+ REFUND_RECORDED           |     6
+ RELATIONSHIP_SUPPORT      |     1
+(11 rows)
+

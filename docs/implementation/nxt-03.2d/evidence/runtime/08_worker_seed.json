@@ -1,0 +1,22 @@
+{
+  "identity": {
+    "db": "momentra_wp_p21_test",
+    "usr": "momentra_test",
+    "marker": "momentra-local-disposable-wp-p21",
+    "started": "2026-12-16 08:38:15.227665+00"
+  },
+  "uid": "nxt032d-wlog2-f9e361c6",
+  "userId": "bafa2263-c6e8-5c32-8b42-1f600937eebf",
+  "expenseId": "a8ab8901-d105-4e70-a8f8-012ecef9db9e",
+  "expenseStatus": 201,
+  "outbox": [
+    {
+      "status": "PENDING",
+      "n": 2
+    },
+    {
+      "status": "PUBLISHED",
+      "n": 104
+    }
+  ]
+}

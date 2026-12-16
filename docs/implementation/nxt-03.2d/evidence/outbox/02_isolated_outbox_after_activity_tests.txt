@@ -1,0 +1,6 @@
+   status   | count 
+------------+-------
+ PROCESSING |    18
+ PUBLISHED  |    72
+(2 rows)
+

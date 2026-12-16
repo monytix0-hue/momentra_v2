@@ -1,0 +1,2 @@
+leftover_56379=running {"6379/tcp":[{"HostIp":"127.0.0.1","HostPort":"56379"}]}
+leftover_56380=exited

@@ -1,0 +1,83 @@
+◇ injected env (2) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (11) from ../.env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (15) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{"timestamp":"2026-12-16T08:15:36.660Z","level":"info","requestId":"69e59185-17e1-4571-8f6a-0b28cb26923a","correlationId":"69e59185-17e1-4571-8f6a-0b28cb26923a","route":"/financial-accounts","method":"POST","status":201,"durationMs":10,"canonicalUserId":"0939d530-7d32-5bb6-b0e2-384eae561a26"}
+{"timestamp":"2026-12-16T08:15:36.726Z","level":"info","requestId":"ef423a1f-8de0-4711-8e3e-8e20b8cac075","correlationId":"ef423a1f-8de0-4711-8e3e-8e20b8cac075","route":"/personal/expenses","method":"POST","status":201,"durationMs":62,"canonicalUserId":"0939d530-7d32-5bb6-b0e2-384eae561a26"}
+{"timestamp":"2026-12-16T08:15:36.742Z","level":"info","requestId":"fbf12583-233b-431f-9231-c10ac71706bf","correlationId":"fbf12583-233b-431f-9231-c10ac71706bf","route":"/personal/activity","method":"GET","status":200,"durationMs":12,"canonicalUserId":"0939d530-7d32-5bb6-b0e2-384eae561a26"}
+{"timestamp":"2026-12-16T08:15:36.748Z","level":"info","requestId":"a86b46c8-8ff4-4ddd-bb08-1ea5d62766b2","correlationId":"a86b46c8-8ff4-4ddd-bb08-1ea5d62766b2","route":"/personal/expenses","method":"POST","status":201,"durationMs":4,"canonicalUserId":"0939d530-7d32-5bb6-b0e2-384eae561a26"}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"25b302a1-7249-4975-8c36-255692208b0b","topic":"PERSONALEXPENSECREATED","durationMs":5}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"25b302a1-7249-4975-8c36-255692208b0b","topic":"PERSONALEXPENSECREATED","durationMs":0}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"25b302a1-7249-4975-8c36-255692208b0b","topic":"PERSONALEXPENSECREATED","durationMs":1}
+{"timestamp":"2026-12-16T08:15:36.874Z","level":"info","requestId":"d31ea251-6569-4cd2-be64-48b5e2c1fc47","correlationId":"d31ea251-6569-4cd2-be64-48b5e2c1fc47","route":"/personal/activity","method":"GET","status":200,"durationMs":3,"canonicalUserId":"6e628291-8144-56c3-998d-11311203a595"}
+▶ NXT-03.2D Personal Activity
+  ✔ 1-7. Bank expense persists, Activity GET returns it, retries stay deduplicated (245.461516ms)
+{"timestamp":"2026-12-16T08:15:36.880Z","level":"info","requestId":"e140d54d-990a-4fc4-ac95-e4bc6410e4ac","correlationId":"e140d54d-990a-4fc4-ac95-e4bc6410e4ac","route":"/financial-accounts","method":"POST","status":201,"durationMs":3,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+{"timestamp":"2026-12-16T08:15:36.897Z","level":"info","requestId":"a1f4f754-059b-40cf-89f0-302d3926f2e4","correlationId":"a1f4f754-059b-40cf-89f0-302d3926f2e4","route":"/personal/expenses","method":"POST","status":201,"durationMs":16,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+{"timestamp":"2026-12-16T08:15:36.907Z","level":"info","requestId":"468eaacc-fe02-40d0-b881-b90f69afb628","correlationId":"468eaacc-fe02-40d0-b881-b90f69afb628","route":"/personal/expenses/:expenseId","method":"PATCH","status":200,"durationMs":8,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+{"timestamp":"2026-12-16T08:15:36.917Z","level":"info","requestId":"ddff034c-9b7b-4410-abd4-2c67447322eb","correlationId":"ddff034c-9b7b-4410-abd4-2c67447322eb","route":"/personal/expenses/:expenseId/refund","method":"POST","status":201,"durationMs":8,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+{"timestamp":"2026-12-16T08:15:36.929Z","level":"info","requestId":"5c6467df-704a-405e-8a80-239ebc81d4bc","correlationId":"5c6467df-704a-405e-8a80-239ebc81d4bc","route":"/personal/expenses","method":"POST","status":201,"durationMs":10,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+{"timestamp":"2026-12-16T08:15:36.937Z","level":"info","requestId":"3e857d7b-78fe-4fe4-beaf-12395deb70a7","correlationId":"3e857d7b-78fe-4fe4-beaf-12395deb70a7","route":"/personal/expenses/:expenseId/void","method":"POST","status":200,"durationMs":6,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+{"timestamp":"2026-12-16T08:15:36.940Z","level":"info","requestId":"28105e92-e48b-462e-ac75-e7f1210c2bd9","correlationId":"28105e92-e48b-462e-ac75-e7f1210c2bd9","route":"/personal/activity","method":"GET","status":200,"durationMs":1,"canonicalUserId":"541ec9a9-8358-5d25-baa5-2dd457ab3167"}
+  ✔ 8-11. correction, refund, and void follow the approved Activity contract (65.566048ms)
+{"timestamp":"2026-12-16T08:15:36.952Z","level":"info","requestId":"9edd6fab-8126-40fb-b602-204c5c3b6761","correlationId":"9edd6fab-8126-40fb-b602-204c5c3b6761","route":"/moments","method":"POST","status":201,"durationMs":10,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:36.955Z","level":"info","requestId":"dcc9c3e8-5a6c-4000-868f-d4040d43f865","correlationId":"dcc9c3e8-5a6c-4000-868f-d4040d43f865","route":"/financial-accounts","method":"POST","status":201,"durationMs":2,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:36.966Z","level":"info","requestId":"0acdb59e-1e76-4c4d-8729-7e433eb7d5b4","correlationId":"0acdb59e-1e76-4c4d-8729-7e433eb7d5b4","route":"/moments/:momentId/income","method":"POST","status":201,"durationMs":10,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:36.978Z","level":"info","requestId":"84608342-c780-4514-a4a9-0371f583ec27","correlationId":"84608342-c780-4514-a4a9-0371f583ec27","route":"/moments/:momentId/observations","method":"POST","status":201,"durationMs":10,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:36.986Z","level":"info","requestId":"7f96865f-0703-4f4e-baab-928f4b0204de","correlationId":"7f96865f-0703-4f4e-baab-928f4b0204de","route":"/moments/:momentId/observations","method":"POST","status":201,"durationMs":7,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:36.994Z","level":"info","requestId":"1dd307c4-412f-4a8a-a014-a792610fabb6","correlationId":"1dd307c4-412f-4a8a-a014-a792610fabb6","route":"/moments/:momentId/observations","method":"POST","status":201,"durationMs":6,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:37.002Z","level":"info","requestId":"f8438075-6934-40c9-a570-0ca05126c8f6","correlationId":"f8438075-6934-40c9-a570-0ca05126c8f6","route":"/moments/:momentId/attention-captures","method":"POST","status":201,"durationMs":7,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"level":"warn","msg":"app_error","correlationId":"f1a3df20-cb15-4b9d-b497-2371149c2188","route":"/v1/moments/21e585b3-e068-46e7-abaa-75fc43cfcf26/milestones","method":"POST","status":403,"errorCode":"GOVERNANCE_DENIED","message":"Capability not enabled for this moment type."}
+{"timestamp":"2026-12-16T08:15:37.009Z","level":"warn","requestId":"f1a3df20-cb15-4b9d-b497-2371149c2188","correlationId":"f1a3df20-cb15-4b9d-b497-2371149c2188","route":"/moments/:momentId/milestones","method":"POST","status":403,"durationMs":6,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"timestamp":"2026-12-16T08:15:37.018Z","level":"info","requestId":"ccc6e77f-8777-4860-bacc-77acad393b88","correlationId":"ccc6e77f-8777-4860-bacc-77acad393b88","route":"/moments","method":"POST","status":201,"durationMs":8,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"level":"warn","msg":"app_error","correlationId":"dbe5e034-822c-4da7-9b91-0c6bcef8b1a5","route":"/v1/moments/a1ad0518-27ee-4fc5-a5aa-158021b05ed4/milestones","method":"POST","status":403,"errorCode":"GOVERNANCE_DENIED","message":"Capability not enabled for this moment type."}
+{"timestamp":"2026-12-16T08:15:37.027Z","level":"warn","requestId":"dbe5e034-822c-4da7-9b91-0c6bcef8b1a5","correlationId":"dbe5e034-822c-4da7-9b91-0c6bcef8b1a5","route":"/moments/:momentId/milestones","method":"POST","status":403,"durationMs":7,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+{"level":"warn","msg":"app_error","correlationId":"a1e4cc3c-2026-403e-9a8c-144a6725ddf4","route":"/v1/moments","method":"POST","status":409,"errorCode":"VALIDATION_FAILED","message":"You already have an active Future Building moment."}
+{"timestamp":"2026-12-16T08:15:37.032Z","level":"warn","requestId":"a1e4cc3c-2026-403e-9a8c-144a6725ddf4","correlationId":"a1e4cc3c-2026-403e-9a8c-144a6725ddf4","route":"/moments","method":"POST","status":409,"durationMs":3,"canonicalUserId":"7f1ee539-560c-57f4-8de4-322828fdbc85"}
+  ✖ supports income, movement observation, attention, recovery, mood, and Personal milestones (93.151183ms)
+{"timestamp":"2026-12-16T08:15:37.038Z","level":"info","requestId":"b7443d15-8df8-4028-abaa-8916efdc2457","correlationId":"b7443d15-8df8-4028-abaa-8916efdc2457","route":"/financial-accounts","method":"POST","status":201,"durationMs":2,"canonicalUserId":"f0825bee-7620-517d-9ee2-d8f162e4278a"}
+{"timestamp":"2026-12-16T08:15:37.052Z","level":"info","requestId":"d22ec603-9ae1-44e9-a6e4-f14bf3596951","correlationId":"d22ec603-9ae1-44e9-a6e4-f14bf3596951","route":"/personal/expenses","method":"POST","status":201,"durationMs":13,"canonicalUserId":"f0825bee-7620-517d-9ee2-d8f162e4278a"}
+  ✔ 12-14. worker restart verifies Activity and duplicate delivery does not change finance (2937.423504ms)
+{"timestamp":"2026-12-16T08:15:39.982Z","level":"info","requestId":"a7333397-d534-49f4-91c6-fe2ad5f2e6b4","correlationId":"a7333397-d534-49f4-91c6-fe2ad5f2e6b4","route":"/moments","method":"POST","status":201,"durationMs":8,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"timestamp":"2026-12-16T08:15:39.984Z","level":"info","requestId":"e0c2767e-939b-442e-929b-aadc29b9c3e1","correlationId":"e0c2767e-939b-442e-929b-aadc29b9c3e1","route":"/financial-accounts","method":"POST","status":201,"durationMs":2,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"timestamp":"2026-12-16T08:15:39.986Z","level":"info","requestId":"ffe48a68-493a-45b7-8e7d-6399a7657d1a","correlationId":"ffe48a68-493a-45b7-8e7d-6399a7657d1a","route":"/personal/activity","method":"GET","status":200,"durationMs":1,"canonicalUserId":"a04ea657-604f-5c5b-bc5d-60126562e452"}
+{"timestamp":"2026-12-16T08:15:39.996Z","level":"info","requestId":"9b827093-9471-412d-9103-5986bb98ab67","correlationId":"9b827093-9471-412d-9103-5986bb98ab67","route":"/personal/expenses","method":"POST","status":201,"durationMs":9,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"timestamp":"2026-12-16T08:15:40.009Z","level":"info","requestId":"7b42be81-6038-4dac-9e38-9e46bc7e10c8","correlationId":"7b42be81-6038-4dac-9e38-9e46bc7e10c8","route":"/personal/expenses","method":"POST","status":201,"durationMs":12,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"timestamp":"2026-12-16T08:15:40.011Z","level":"info","requestId":"122bc32c-ffa9-43e8-9aeb-74be954807d9","correlationId":"122bc32c-ffa9-43e8-9aeb-74be954807d9","route":"/personal/activity","method":"GET","status":200,"durationMs":1,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"timestamp":"2026-12-16T08:15:40.013Z","level":"info","requestId":"ee8050dd-e8a0-4ea0-8a1c-83fdb21b82e5","correlationId":"ee8050dd-e8a0-4ea0-8a1c-83fdb21b82e5","route":"/personal/activity","method":"GET","status":200,"durationMs":1,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"timestamp":"2026-12-16T08:15:40.015Z","level":"info","requestId":"5f880996-772b-4caf-840f-45097cdf09df","correlationId":"5f880996-772b-4caf-840f-45097cdf09df","route":"/personal/activity","method":"GET","status":200,"durationMs":1,"canonicalUserId":"774a4aa7-53be-50db-ae5b-49877907a5a2"}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"f4c602ad-00c5-4640-95c9-c976bd4e0088","topic":"NXT032DUNSUPPORTED","durationMs":0}
+{"level":"info","msg":"bullmq_enqueued","outboxEventId":"f4c602ad-00c5-4640-95c9-c976bd4e0088","topic":"NXT032DUNSUPPORTED","durationMs":0}
+  ✔ 16-17. Activity filters, empty state, pagination, and unsupported events (402.453929ms)
+{"timestamp":"2026-12-16T08:15:40.377Z","level":"error","requestId":"67bb8609-257e-4ac6-b703-82c7c3819b3b","correlationId":"67bb8609-257e-4ac6-b703-82c7c3819b3b","route":"/companies","method":"GET","status":501,"durationMs":1,"canonicalUserId":"b64d6ffe-156d-523e-ba6e-9c353369c259"}
+{"timestamp":"2026-12-16T08:15:40.378Z","level":"error","requestId":"c6cd3d51-9b81-4b70-a993-f5932171ac7c","correlationId":"c6cd3d51-9b81-4b70-a993-f5932171ac7c","route":"/commands","method":"POST","status":501,"durationMs":1,"canonicalUserId":"b64d6ffe-156d-523e-ba6e-9c353369c259"}
+  ✔ 19. Business remains fail-closed (4.913447ms)
+✖ NXT-03.2D Personal Activity (3781.646413ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4707.072475
+
+✖ failing tests:
+
+test at tests/nxt-03.2d-personal-activity.test.ts:435:3
+✖ supports income, movement observation, attention, recovery, mood, and Personal milestones (93.151183ms)
+  AssertionError [ERR_ASSERTION]: {"code":"VALIDATION_FAILED","message":"You already have an active Future Building moment.","correlationId":"a1e4cc3c-2026-403e-9a8c-144a6725ddf4"}
+  
+  409 !== 201
+  
+      at createPersonalMoment (/mnt/Coding/momentra/backend/api/tests/nxt-03.2d-personal-activity.test.ts:86:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/mnt/Coding/momentra/backend/api/tests/nxt-03.2d-personal-activity.test.ts:518:28)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

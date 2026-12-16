@@ -1,0 +1,5 @@
+ expense_count | refund_count 
+---------------+--------------
+             4 |            0
+(1 row)
+

@@ -1,0 +1,68 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (2) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (11) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+▶ NXT-03.2A Personal account association
+  ✔ rejects an explicitly blank selected account instead of substituting Primary Cash (13.492158ms)
+{"level":"warn","msg":"app_error","correlationId":"47b0710f-b7ca-4c06-9543-5d35b8d545c7","route":"/v1/personal/expenses","method":"POST","status":400,"errorCode":"VALIDATION_FAILED","message":"financialAccountId: Invalid input: expected string, received undefined"}
+{"timestamp":"2026-12-16T08:47:08.223Z","level":"warn","requestId":"47b0710f-b7ca-4c06-9543-5d35b8d545c7","correlationId":"47b0710f-b7ca-4c06-9543-5d35b8d545c7","route":"/personal/expenses","method":"POST","status":400,"durationMs":7,"canonicalUserId":"e07ecace-3b63-5d15-b699-e81e390f7d69"}
+  ✔ omitted financialAccountId stays fail-closed and does not create Primary Cash (28.552732ms)
+{"timestamp":"2026-12-16T08:47:08.231Z","level":"info","requestId":"47175105-2d88-4f92-907e-13d1e39ef334","correlationId":"47175105-2d88-4f92-907e-13d1e39ef334","route":"/financial-accounts","method":"POST","status":201,"durationMs":3,"canonicalUserId":"5e361ec6-1163-5172-9018-a1bc4574d24c"}
+{"timestamp":"2026-12-16T08:47:08.234Z","level":"info","requestId":"f2fc6231-35ca-4a4c-aa9f-0f08d9ef6ae9","correlationId":"f2fc6231-35ca-4a4c-aa9f-0f08d9ef6ae9","route":"/financial-accounts","method":"POST","status":201,"durationMs":1,"canonicalUserId":"5e361ec6-1163-5172-9018-a1bc4574d24c"}
+{"timestamp":"2026-12-16T08:47:08.238Z","level":"info","requestId":"5fec8e2a-99b6-44c9-9fc5-33fab3cd4e28","correlationId":"5fec8e2a-99b6-44c9-9fc5-33fab3cd4e28","route":"/personal/pulse","method":"GET","status":200,"durationMs":2,"canonicalUserId":"5e361ec6-1163-5172-9018-a1bc4574d24c"}
+{"timestamp":"2026-12-16T08:47:08.289Z","level":"info","requestId":"b1919067-68b4-459a-a5f1-16ecd4f9f51d","correlationId":"b1919067-68b4-459a-a5f1-16ecd4f9f51d","route":"/personal/expenses","method":"POST","status":201,"durationMs":50,"canonicalUserId":"5e361ec6-1163-5172-9018-a1bc4574d24c"}
+{"timestamp":"2026-12-16T08:47:08.297Z","level":"info","requestId":"f80bfbb1-a1f4-4ebe-ac88-73c59094ec3c","correlationId":"f80bfbb1-a1f4-4ebe-ac88-73c59094ec3c","route":"/personal/pulse","method":"GET","status":200,"durationMs":5,"canonicalUserId":"5e361ec6-1163-5172-9018-a1bc4574d24c"}
+  ✔ posts the selected second account, updates Pulse, and leaves the first account unchanged (72.844747ms)
+{"timestamp":"2026-12-16T08:47:08.302Z","level":"info","requestId":"c91bb5e8-da5f-4edf-923b-c94bb6704d9b","correlationId":"c91bb5e8-da5f-4edf-923b-c94bb6704d9b","route":"/financial-accounts","method":"POST","status":201,"durationMs":1,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"timestamp":"2026-12-16T08:47:08.305Z","level":"info","requestId":"4b9e37d6-7772-4869-96bc-015b79e1bc8a","correlationId":"4b9e37d6-7772-4869-96bc-015b79e1bc8a","route":"/financial-accounts","method":"POST","status":201,"durationMs":1,"canonicalUserId":"fa7ce91a-3370-57e9-a383-9e806459f42f"}
+{"timestamp":"2026-12-16T08:47:08.308Z","level":"info","requestId":"dc495b92-151f-495d-ba0e-c297946f3daa","correlationId":"dc495b92-151f-495d-ba0e-c297946f3daa","route":"/financial-accounts","method":"POST","status":201,"durationMs":2,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"timestamp":"2026-12-16T08:47:08.310Z","level":"info","requestId":"26ac0884-3e22-4734-b4e6-2b4150b9336d","correlationId":"26ac0884-3e22-4734-b4e6-2b4150b9336d","route":"/financial-accounts","method":"POST","status":201,"durationMs":1,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"level":"warn","msg":"app_error","correlationId":"633ae491-59f3-45e3-b623-9b5931a3a800","route":"/v1/personal/expenses","method":"POST","status":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Financial account not found."}
+{"timestamp":"2026-12-16T08:47:08.321Z","level":"warn","requestId":"633ae491-59f3-45e3-b623-9b5931a3a800","correlationId":"633ae491-59f3-45e3-b623-9b5931a3a800","route":"/personal/expenses","method":"POST","status":404,"durationMs":8,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"level":"warn","msg":"app_error","correlationId":"54b37e36-532c-4035-8dbb-e75214d467f2","route":"/v1/personal/expenses","method":"POST","status":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Financial account not found."}
+{"timestamp":"2026-12-16T08:47:08.330Z","level":"warn","requestId":"54b37e36-532c-4035-8dbb-e75214d467f2","correlationId":"54b37e36-532c-4035-8dbb-e75214d467f2","route":"/personal/expenses","method":"POST","status":404,"durationMs":8,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"level":"warn","msg":"app_error","correlationId":"64c9f009-14cc-40e6-ad72-dcdc6efab34e","route":"/v1/personal/expenses","method":"POST","status":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Financial account not found."}
+{"timestamp":"2026-12-16T08:47:08.338Z","level":"warn","requestId":"64c9f009-14cc-40e6-ad72-dcdc6efab34e","correlationId":"64c9f009-14cc-40e6-ad72-dcdc6efab34e","route":"/personal/expenses","method":"POST","status":404,"durationMs":7,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"level":"warn","msg":"app_error","correlationId":"9794abe1-53e3-4e6e-836f-69346c68d8f1","route":"/v1/personal/expenses","method":"POST","status":400,"errorCode":"VALIDATION_FAILED","message":"Account currency does not match transaction currency."}
+{"timestamp":"2026-12-16T08:47:08.347Z","level":"warn","requestId":"9794abe1-53e3-4e6e-836f-69346c68d8f1","correlationId":"9794abe1-53e3-4e6e-836f-69346c68d8f1","route":"/personal/expenses","method":"POST","status":400,"durationMs":8,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+{"level":"warn","msg":"app_error","correlationId":"336bb4a5-0989-4707-8180-9dfed22d93a6","route":"/v1/personal/expenses","method":"POST","status":400,"errorCode":"VALIDATION_FAILED","message":"financialAccountId: Invalid UUID"}
+{"timestamp":"2026-12-16T08:47:08.348Z","level":"warn","requestId":"336bb4a5-0989-4707-8180-9dfed22d93a6","correlationId":"336bb4a5-0989-4707-8180-9dfed22d93a6","route":"/personal/expenses","method":"POST","status":400,"durationMs":0,"canonicalUserId":"a84f6dd8-8d1c-5a2b-a167-1508582624d5"}
+  ✔ rejects unknown, cross-user, inactive, and wrong-currency selected accounts without Cash substitution (50.423716ms)
+{"timestamp":"2026-12-16T08:47:08.352Z","level":"info","requestId":"4a1a7381-ef1d-4ed1-8ada-9c7d77018628","correlationId":"4a1a7381-ef1d-4ed1-8ada-9c7d77018628","route":"/financial-accounts","method":"POST","status":201,"durationMs":2,"canonicalUserId":"329e46f9-c7a6-5c71-b43a-52eaa66fce92"}
+{"timestamp":"2026-12-16T08:47:08.365Z","level":"info","requestId":"d7ffee73-bdf2-471b-bd50-baec74da703e","correlationId":"d7ffee73-bdf2-471b-bd50-baec74da703e","route":"/personal/expenses","method":"POST","status":201,"durationMs":13,"canonicalUserId":"329e46f9-c7a6-5c71-b43a-52eaa66fce92"}
+{"timestamp":"2026-12-16T08:47:08.367Z","level":"info","requestId":"f91ae293-a8dc-4ac8-81c8-37a9b68588dc","correlationId":"f91ae293-a8dc-4ac8-81c8-37a9b68588dc","route":"/personal/expenses","method":"POST","status":201,"durationMs":2,"canonicalUserId":"329e46f9-c7a6-5c71-b43a-52eaa66fce92"}
+{"level":"warn","msg":"app_error","correlationId":"735b303c-01e2-4e50-b5f7-2ece9dded66d","route":"/v1/personal/expenses","method":"POST","status":409,"errorCode":"IDEMPOTENCY_CONFLICT","message":"Idempotency key reused with a different request body."}
+{"timestamp":"2026-12-16T08:47:08.370Z","level":"warn","requestId":"735b303c-01e2-4e50-b5f7-2ece9dded66d","correlationId":"735b303c-01e2-4e50-b5f7-2ece9dded66d","route":"/personal/expenses","method":"POST","status":409,"durationMs":2,"canonicalUserId":"329e46f9-c7a6-5c71-b43a-52eaa66fce92"}
+{"level":"warn","msg":"app_error","correlationId":"064c6693-3520-45fb-9116-a0682c06a413","route":"/v1/personal/expenses","method":"POST","status":403,"errorCode":"GOVERNANCE_DENIED","message":"Idempotency replay denied for this actor."}
+{"timestamp":"2026-12-16T08:47:08.372Z","level":"warn","requestId":"064c6693-3520-45fb-9116-a0682c06a413","correlationId":"064c6693-3520-45fb-9116-a0682c06a413","route":"/personal/expenses","method":"POST","status":403,"durationMs":1,"canonicalUserId":"8165555b-28d1-53e2-9a11-d8b02d5ad28d"}
+  ✔ replays create idempotently and rejects a reused key with a different body (23.520433ms)
+{"timestamp":"2026-12-16T08:47:08.375Z","level":"info","requestId":"f5943047-a573-4d30-a427-9adf89ea8b2c","correlationId":"f5943047-a573-4d30-a427-9adf89ea8b2c","route":"/financial-accounts","method":"POST","status":201,"durationMs":1,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"timestamp":"2026-12-16T08:47:08.377Z","level":"info","requestId":"a627a2c2-299f-49f8-96e4-13596e35e431","correlationId":"a627a2c2-299f-49f8-96e4-13596e35e431","route":"/financial-accounts","method":"POST","status":201,"durationMs":1,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"timestamp":"2026-12-16T08:47:08.390Z","level":"info","requestId":"d14229c5-6338-45b3-ba8a-9de94971e28c","correlationId":"d14229c5-6338-45b3-ba8a-9de94971e28c","route":"/personal/expenses","method":"POST","status":201,"durationMs":12,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"timestamp":"2026-12-16T08:47:08.392Z","level":"info","requestId":"4bde9c77-51ce-41c4-9163-737db7516b12","correlationId":"4bde9c77-51ce-41c4-9163-737db7516b12","route":"/personal/pulse","method":"GET","status":200,"durationMs":1,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"level":"warn","msg":"app_error","correlationId":"a86475fb-19bf-4c50-a3ee-f4dbc05423b4","route":"/v1/personal/expenses/fd316ee0-5b5a-45ab-a952-ac1816825ab8/refund","method":"POST","status":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Expense not found."}
+{"timestamp":"2026-12-16T08:47:08.396Z","level":"warn","requestId":"a86475fb-19bf-4c50-a3ee-f4dbc05423b4","correlationId":"a86475fb-19bf-4c50-a3ee-f4dbc05423b4","route":"/personal/expenses/:expenseId/refund","method":"POST","status":404,"durationMs":3,"canonicalUserId":"543be685-5008-5e88-83a1-bbeb568f47f5"}
+{"timestamp":"2026-12-16T08:47:08.403Z","level":"info","requestId":"73ab7194-2670-46ca-88fd-9e0ac48b898a","correlationId":"73ab7194-2670-46ca-88fd-9e0ac48b898a","route":"/personal/expenses/:expenseId/refund","method":"POST","status":201,"durationMs":6,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"timestamp":"2026-12-16T08:47:08.406Z","level":"info","requestId":"06c0297d-7edc-4a07-928d-e1bdb35b2658","correlationId":"06c0297d-7edc-4a07-928d-e1bdb35b2658","route":"/personal/pulse","method":"GET","status":200,"durationMs":1,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"timestamp":"2026-12-16T08:47:08.408Z","level":"info","requestId":"8a76e08d-6c27-4ac4-950c-bc0d48312380","correlationId":"8a76e08d-6c27-4ac4-950c-bc0d48312380","route":"/personal/expenses/:expenseId/refund","method":"POST","status":201,"durationMs":2,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"timestamp":"2026-12-16T08:47:08.410Z","level":"info","requestId":"2f18acc7-b9d3-475d-a804-1acc39898f3c","correlationId":"2f18acc7-b9d3-475d-a804-1acc39898f3c","route":"/personal/pulse","method":"GET","status":200,"durationMs":1,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+{"level":"warn","msg":"app_error","correlationId":"9469a332-5e80-47ca-96c2-0faa781a6aac","route":"/v1/personal/expenses/fd316ee0-5b5a-45ab-a952-ac1816825ab8/refund","method":"POST","status":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Financial account not found."}
+{"timestamp":"2026-12-16T08:47:08.414Z","level":"warn","requestId":"9469a332-5e80-47ca-96c2-0faa781a6aac","correlationId":"9469a332-5e80-47ca-96c2-0faa781a6aac","route":"/personal/expenses/:expenseId/refund","method":"POST","status":404,"durationMs":3,"canonicalUserId":"72d53dbb-0170-5c95-ac37-faa2cac7f61a"}
+  ✔ refunds the original account, reverses Pulse, and replays refund idempotently (41.719999ms)
+{"timestamp":"2026-12-16T08:47:08.416Z","level":"error","requestId":"c5935efc-bab2-410e-a520-c0a582a09038","correlationId":"c5935efc-bab2-410e-a520-c0a582a09038","route":"/companies","method":"GET","status":501,"durationMs":0,"canonicalUserId":"49a0beb4-110b-5eab-883d-d988fb60ece5"}
+{"timestamp":"2026-12-16T08:47:08.418Z","level":"error","requestId":"86936316-4439-44e2-b903-f59288229a42","correlationId":"86936316-4439-44e2-b903-f59288229a42","route":"/commands","method":"POST","status":501,"durationMs":1,"canonicalUserId":"49a0beb4-110b-5eab-883d-d988fb60ece5"}
+  ✔ keeps Business routes fail-closed (3.344519ms)
+✔ NXT-03.2A Personal account association (252.836854ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1012.597843
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

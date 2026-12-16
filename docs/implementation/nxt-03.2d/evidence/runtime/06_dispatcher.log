@@ -1,0 +1,9 @@
+◇ injected env (2) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (12) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+{"level":"info","worker":"outbox-dispatcher","msg":"worker_health","isolation":true,"testDatabaseMode":true,"databaseHost":"127.0.0.1","databasePort":55432,"databaseName":"momentra_wp_p21_test","databaseUser":"momentra_test","redisHost":"127.0.0.1","redisPort":56381,"workerId":"outbox-3a26162d","queue":"momentra-outbox"}
+{"level":"info","worker":"outbox-dispatcher","msg":"started","workerId":"outbox-3a26162d","lockTimeoutSec":300}
+{"level":"info","worker":"outbox-dispatcher","msg":"outbox_status_counts","counts":{"PUBLISHED":92},"bullmqOutbox":{"waiting":0,"active":0,"completed":92,"failed":0,"delayed":0},"bullmqAnalytics":{"waiting":0,"active":0,"completed":0,"failed":0,"delayed":0},"bullmqNotifications":{"waiting":0,"active":0,"completed":0,"failed":0,"delayed":0},"analyticsEnqueueFailCount":0,"redisConfigured":true}
+{"level":"info","worker":"outbox-dispatcher","msg":"outbox_status_counts","counts":{"PUBLISHED":92},"bullmqOutbox":{"waiting":0,"active":0,"completed":92,"failed":0,"delayed":0},"bullmqAnalytics":{"waiting":0,"active":0,"completed":0,"failed":0,"delayed":0},"bullmqNotifications":{"waiting":0,"active":0,"completed":0,"failed":0,"delayed":0},"analyticsEnqueueFailCount":0,"redisConfigured":true}
+{"level":"info","worker":"outbox-dispatcher","msg":"outbox_status_counts","counts":{"PUBLISHED":92},"bullmqOutbox":{"waiting":0,"active":0,"completed":92,"failed":0,"delayed":0},"bullmqAnalytics":{"waiting":0,"active":0,"completed":0,"failed":0,"delayed":0},"bullmqNotifications":{"waiting":0,"active":0,"completed":0,"failed":0,"delayed":0},"analyticsEnqueueFailCount":0,"redisConfigured":true}
+{"level":"info","worker":"outbox-dispatcher","msg":"shutdown","signal":"SIGTERM"}

@@ -1,0 +1,20 @@
+          topic_code           | status  | count 
+-------------------------------+---------+-------
+ EXPENSERECORDED               | PENDING |     3
+ GROUPEXPENSERECORDED          | PENDING |     6
+ GROUPINVITEMINTED             | PENDING |    12
+ GROUPINVITEREDEEMED           | PENDING |    12
+ MOMENTCOMPLETED               | PENDING |     1
+ MOMENTCREATED                 | PENDING |    25
+ MOMENTSTORYREADY              | PENDING |     1
+ PERSONALBILLCREATED           | PENDING |     2
+ PERSONALBILLPAID              | PENDING |     1
+ PERSONALBUDGETCREATED         | PENDING |     1
+ PERSONALEXPENSECONTEXTCHANGED | PENDING |     1
+ PERSONALEXPENSECREATED        | PENDING |     9
+ PERSONALEXPENSEVOIDED         | PENDING |     1
+ PERSONALSETUPACTIVATED        | PENDING |     4
+ RELATIONSHIPACTIVITYRECORDED  | PENDING |     1
+ SETTLEMENTRECORDED            | PENDING |     2
+(16 rows)
+

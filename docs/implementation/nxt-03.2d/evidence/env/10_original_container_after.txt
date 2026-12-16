@@ -1,0 +1,1 @@
+name=/momentra-test-postgres status=running volume= native-rebuild-nr01r_momentra_wp_p21_test_pgdata  ports={"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55432"}]}

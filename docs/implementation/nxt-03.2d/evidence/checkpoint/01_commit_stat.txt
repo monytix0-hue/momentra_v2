@@ -1,0 +1,75 @@
+7d2e1aeb fix(workers): recover isolated outbox and projection worker runtime
+ backend/api/tests/nxt-03.2c-worker-runtime.test.ts | 697 +++++++++++++++++++++
+ backend/workers/analytics-worker/src/index.ts      |  11 +-
+ backend/workers/memory-worker/src/index.ts         |   5 +-
+ backend/workers/notification-worker/src/index.ts   |  21 +-
+ backend/workers/outbox-dispatcher/src/index.ts     | 174 ++---
+ backend/workers/projection-worker/src/index.ts     | 121 ++--
+ backend/workers/scheduler/src/index.ts             |   7 +-
+ backend/workers/shared/runtime.ts                  | 198 ++++++
+ .../ACTIVITY_PROJECTION_DEPENDENCY_REPORT.md       |  53 ++
+ .../nxt-03.2c/BACKEND_WRITE_ALLOWLIST.md           |  63 ++
+ .../nxt-03.2c/CARRY_FORWARD_DEFECT_REGISTER.md     |  24 +
+ docs/implementation/nxt-03.2c/CHECKPOINT_REPORT.md |  54 ++
+ .../nxt-03.2c/CROSS_CONTEXT_REGRESSION_REPORT.md   |  58 ++
+ .../nxt-03.2c/LOCAL_REDIS_ISOLATION_REPORT.md      |  37 ++
+ .../nxt-03.2c/NXT_03_2C_EXIT_REPORT.md             |  68 ++
+ .../nxt-03.2c/OUTBOX_PROCESSING_TEST_REPORT.md     |  64 ++
+ .../nxt-03.2c/OUTBOX_RECOVERY_APPROVAL_PACKAGE.md  |  46 ++
+ .../nxt-03.2c/WORKER_DEPENDENCY_CLOSURE.md         |  59 ++
+ .../nxt-03.2c/WORKER_IDEMPOTENCY_REPORT.md         |  44 ++
+ .../nxt-03.2c/WORKER_RUNTIME_RECOVERY_REPORT.md    |  81 +++
+ .../nxt-03.2c/WORKER_SOURCE_INVENTORY.md           | 141 +++++
+ .../evidence/env/00_original_container_before.txt  |   1 +
+ .../nxt-03.2c/evidence/env/01_api_paused.txt       |   2 +
+ .../evidence/env/01_original_container_stopped.txt |   1 +
+ .../evidence/env/02_isolated_postgres.txt          |   1 +
+ .../evidence/env/03_isolated_identity.txt          |   5 +
+ .../evidence/env/03_original_still_stopped.txt     |   1 +
+ .../evidence/env/04_isolated_pg_start.txt          |   1 +
+ .../env/05_isolated_identity_after_tests.txt       |   5 +
+ .../nxt-03.2c/evidence/env/06_isolated_stopped.txt |   2 +
+ .../evidence/env/07_original_container_after.txt   |   1 +
+ .../nxt-03.2c/evidence/migrate/00_v133_held.txt    |   1 +
+ .../nxt-03.2c/evidence/migrate/01_check_order.txt  |   6 +
+ .../evidence/migrate/02_fresh_install.log          | 264 ++++++++
+ .../nxt-03.2c/evidence/migrate/03_ledger_count.txt |   1 +
+ .../nxt-03.2c/evidence/migrate/03_ledger_files.txt | 127 ++++
+ .../nxt-03.2c/evidence/migrate/03_ledger_tail.txt  |  12 +
+ .../evidence/migrate/03_ledger_vs_order.txt        |   4 +
+ .../evidence/migrate/03_v129_v130_checksums.txt    |   2 +
+ .../evidence/migrate/03_v131_v133_absent.txt       |   1 +
+ .../evidence/migrate/04_v133_restored_to_disk.txt  |   1 +
+ .../outbox/00_original_identity_before.txt         |   5 +
+ .../evidence/outbox/00_original_outbox_before.txt  |   5 +
+ .../00_original_outbox_fingerprint_before.txt      |   5 +
+ .../outbox/00_original_outbox_hash_before.txt      |   1 +
+ .../outbox/01_isolated_outbox_before_tests.txt     |   4 +
+ .../evidence/outbox/02_isolated_consumer_state.txt |   5 +
+ .../02_isolated_outbox_after_worker_tests.txt      |   5 +
+ .../outbox/03_isolated_outbox_after_regression.txt |   6 +
+ .../evidence/outbox/04_original_identity_after.txt |   5 +
+ .../evidence/outbox/04_original_outbox_after.txt   |   5 +
+ .../04_original_outbox_fingerprint_after.txt       |   5 +
+ .../outbox/04_original_outbox_hash_after.txt       |   1 +
+ .../evidence/redis/00_isolated_redis_container.txt |   1 +
+ .../evidence/redis/00_isolated_redis_info.txt      |   3 +
+ .../evidence/redis/00_isolated_redis_ping.txt      |   1 +
+ .../evidence/redis/01_isolated_keyspace.txt        |   2 +
+ .../evidence/redis/01_isolated_queue_keys.txt      |  10 +
+ .../evidence/redis/01_leftover_56379_still_up.txt  |   1 +
+ .../evidence/regression/nxt-03.2a-acceptance.log   |  63 ++
+ .../evidence/regression/nxt-03.2c-regression.log   | 342 ++++++++++
+ .../nxt-03.2c/evidence/runtime/01_api_tsc.txt      |   2 +
+ .../evidence/runtime/01_worker_compile.txt         |  21 +
+ .../evidence/runtime/02_nxt032c_worker_runtime.log |  53 ++
+ .../evidence/runtime/03_missing_isolation.log      |  20 +
+ .../evidence/runtime/04_missing_redis.log          |  20 +
+ .../evidence/runtime/05_refuse_redis_6379.log      |  20 +
+ .../evidence/runtime/05b_refuse_redis_56379.log    |  20 +
+ .../runtime/06_dispatcher_startup_shutdown.log     | Bin 0 -> 1708 bytes
+ .../runtime/07_projection_startup_shutdown.log     | Bin 0 -> 824 bytes
+ .../evidence/runtime/08_dispatcher_restart.log     | Bin 0 -> 1705 bytes
+ .../evidence/runtime/09_projection_restart.log     | Bin 0 -> 823 bytes
+ .../evidence/runtime/10_recovered_checksums.txt    |  12 +
+ 73 files changed, 2958 insertions(+), 150 deletions(-)

@@ -1,0 +1,60 @@
+{
+  "identity": {
+    "db": "momentra_wp_p21_test",
+    "usr": "momentra_test",
+    "marker": "momentra-local-disposable-wp-p21",
+    "started": "2026-12-16 08:11:42.885461+00"
+  },
+  "uid": "nxt032d-wlog-0608cdd6",
+  "userId": "001b55f8-901a-57bf-ab7f-ac5fe0c28e84",
+  "account": {
+    "data": {
+      "financialAccountId": "5bbf29d3-2fd4-42fb-a520-dfe7bd8a3626",
+      "accountType": "BANK",
+      "accountName": "Worker Bank",
+      "currencyCode": "INR",
+      "institutionName": null,
+      "status": "ACTIVE"
+    },
+    "correlationId": "cf74f024-81c0-48d7-bbb1-5d0923b69e1c",
+    "status": "OK"
+  },
+  "expense": {
+    "data": {
+      "expenseId": "45175551-23fe-4c2f-b714-2d98eb71fa1c",
+      "momentId": "54f2641d-13d4-4401-93f5-fb6a8341f0cc",
+      "amount": "33.00",
+      "currencyCode": "INR",
+      "merchantName": "NXT032D Worker Log Expense",
+      "effectiveAt": "2026-12-16T08:28:04.331Z",
+      "lifeAreaCode": "P1",
+      "lifeSubcategoryCode": "P1.1",
+      "moodCode": null,
+      "version": 1,
+      "photoUploadId": null,
+      "financialAccountId": "5bbf29d3-2fd4-42fb-a520-dfe7bd8a3626",
+      "lifeAreaLabel": "Home & Daily Life",
+      "lifeSubcategoryLabel": "Home & Housing",
+      "layer": "NOW",
+      "moodLabel": null,
+      "monthTotal": "33.00",
+      "monthExpenseCount": 1,
+      "areaMonthTotal": "33.00",
+      "areaMonthCount": 1,
+      "moodResponses": 0,
+      "moodCoverage": 0
+    },
+    "correlationId": "bd94db1e-8614-45ba-b4a7-191fe1cd4df0",
+    "resourceVersion": 1
+  },
+  "outbox": [
+    {
+      "status": "PENDING",
+      "n": 2
+    },
+    {
+      "status": "PUBLISHED",
+      "n": 96
+    }
+  ]
+}

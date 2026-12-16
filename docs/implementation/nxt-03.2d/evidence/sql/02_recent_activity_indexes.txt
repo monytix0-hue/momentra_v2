@@ -1,0 +1,7 @@
+           indexname            |                                                        indexdef                                                         
+--------------------------------+-------------------------------------------------------------------------------------------------------------------------
+ recent_activity_pkey           | CREATE UNIQUE INDEX recent_activity_pkey ON projection.recent_activity USING btree (recent_activity_id)
+ uq_recent_activity__user_event | CREATE UNIQUE INDEX uq_recent_activity__user_event ON projection.recent_activity USING btree (user_id, source_event_id)
+ ix_recent_activity__user_time  | CREATE INDEX ix_recent_activity__user_time ON projection.recent_activity USING btree (user_id, occurred_at DESC)
+(3 rows)
+

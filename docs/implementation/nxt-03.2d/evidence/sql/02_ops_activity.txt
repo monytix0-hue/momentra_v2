@@ -1,0 +1,24 @@
+   activity_code    |          title           |                                                                                 activity_payload                                                                                  
+--------------------+--------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ MILESTONE_RECORDED | NXT032D Future Milestone | {"kind": "MILESTONE", "title": "NXT032D Future Milestone", "itemId": "c1a39622-6821-42f4-b36a-8a4fe7d03cb1"}
+ MILESTONE_RECORDED | NXT032D Milestone        | {"title": "NXT032D Milestone", "goalId": "ddb3686f-80cc-471a-928d-7e5dbb58e3e5", "status": "PLANNED", "targetAt": null, "milestoneId": "1a96d9d0-cc8e-423a-a027-38d95c245c96"}
+ ATTENTION_CAPTURED | Attention · WORK         | {"categoryCode": "WORK", "intensityCode": "MODERATE", "timeBlockCode": "MORNING", "energyRemaining": 3, "attentionCaptureId": "03e5b6a7-3fb0-4fa8-8888-f47bf010eb30"}
+ MOOD_RECORDED      | NXT032D Reflection       | {"note": null, "textValue": "NXT032D Reflection", "numericValue": null, "observationId": "2e21c7c2-0d1b-4274-a509-be1608b73e51", "observationType": "MOOD"}
+ RECOVERY_RECORDED  | NXT032D Recovery         | {"note": "NXT032D Recovery", "textValue": null, "numericValue": 7, "observationId": "44e22fb8-8ce7-4477-9031-63c81348748d", "observationType": "RECOVERY"}
+ RECOVERY_RECORDED  | NXT032D Workout          | {"note": "NXT032D Workout", "textValue": null, "numericValue": 30, "observationId": "fb60fee6-d6ed-4bd0-8145-ab2f5b86e086", "observationType": "RECOVERY"}
+ INCOME_RECORDED    | NXT032D Income           | {"amount": "200.0000", "status": "POSTED", "incomeId": "ca082c52-62e8-44b2-b17f-d5d991d15958", "categoryCode": null, "currencyCode": "INR", "paymentMethodCode": "BANK_TRANSFER"}
+ ATTENTION_CAPTURED | Attention · WORK         | {"categoryCode": "WORK", "intensityCode": "MODERATE", "timeBlockCode": "MORNING", "energyRemaining": 3, "attentionCaptureId": "1c3ceaf3-09d5-4e96-bfdf-cdd172fe847b"}
+ MOOD_RECORDED      | NXT032D Reflection       | {"note": null, "textValue": "NXT032D Reflection", "numericValue": null, "observationId": "3275d38c-317a-428c-94da-ef3a00411672", "observationType": "MOOD"}
+ RECOVERY_RECORDED  | NXT032D Recovery         | {"note": "NXT032D Recovery", "textValue": null, "numericValue": 7, "observationId": "b7dc0cf6-239b-4be6-baab-bf31e2b22017", "observationType": "RECOVERY"}
+ RECOVERY_RECORDED  | NXT032D Workout          | {"note": "NXT032D Workout", "textValue": null, "numericValue": 30, "observationId": "e51df3df-6fc1-44f8-88f8-993cfadb2030", "observationType": "RECOVERY"}
+ INCOME_RECORDED    | NXT032D Income           | {"amount": "200.0000", "status": "POSTED", "incomeId": "cbf803f5-1cf4-4968-8a9c-d8194f36feed", "categoryCode": null, "currencyCode": "INR", "paymentMethodCode": "BANK_TRANSFER"}
+ MILESTONE_RECORDED | dbg future item          | {"kind": "MILESTONE", "title": "dbg future item", "itemId": "9b43e15c-ce3b-4c68-9c24-6be0e09ead10"}
+ ATTENTION_CAPTURED | Attention · WORK         | {"categoryCode": "WORK", "intensityCode": "MODERATE", "timeBlockCode": "MORNING", "energyRemaining": 3, "attentionCaptureId": "29d74de6-aab3-4e41-8e10-d41889463558"}
+ MOOD_RECORDED      | NXT032D Reflection       | {"note": null, "textValue": "NXT032D Reflection", "numericValue": null, "observationId": "71c4a7a2-91dd-4d88-b62e-27593f35cf88", "observationType": "MOOD"}
+ RECOVERY_RECORDED  | NXT032D Recovery         | {"note": "NXT032D Recovery", "textValue": null, "numericValue": 7, "observationId": "0a18c4cb-d1da-4e0c-811e-0c685f291ad0", "observationType": "RECOVERY"}
+ RECOVERY_RECORDED  | NXT032D Workout          | {"note": "NXT032D Workout", "textValue": null, "numericValue": 30, "observationId": "9f982874-9219-41e5-86bc-a5f06f0eaa7b", "observationType": "RECOVERY"}
+ INCOME_RECORDED    | NXT032D Income           | {"amount": "200.0000", "status": "POSTED", "incomeId": "28f1fa1a-e43a-4698-8a02-7da989650f45", "categoryCode": null, "currencyCode": "INR", "paymentMethodCode": "BANK_TRANSFER"}
+ ATTENTION_CAPTURED | Attention · WORK         | {"categoryCode": "WORK", "intensityCode": "MODERATE", "timeBlockCode": "MORNING", "energyRemaining": 3, "attentionCaptureId": "a021828f-acfb-40a4-b05c-11f3469e3a52"}
+ MOOD_RECORDED      | NXT032D Reflection       | {"note": null, "textValue": "NXT032D Reflection", "numericValue": null, "observationId": "a6d235fe-c321-4de3-9465-d468601dcdec", "observationType": "MOOD"}
+(20 rows)
+

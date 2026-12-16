@@ -1,0 +1,20 @@
+               email                | expenses | refunds 
+------------------------------------+----------+---------
+ nxt032d-cor-5400852d@nxt032d.local |        3 |       1
+ nxt032d-cor-93b8829d@nxt032d.local |        3 |       1
+ nxt032d-cor-99298e24@nxt032d.local |        3 |       1
+ nxt032d-cor-f1ba5a17@nxt032d.local |        3 |       1
+ nxt032d-exp-340ec442@nxt032d.local |        1 |       0
+ nxt032d-exp-7b281453@nxt032d.local |        1 |       0
+ nxt032d-exp-aa3e3018@nxt032d.local |        1 |       0
+ nxt032d-exp-d8152137@nxt032d.local |        1 |       0
+ nxt032d-flt-95f35993@nxt032d.local |        2 |       0
+ nxt032d-flt-be347d28@nxt032d.local |        2 |       0
+ nxt032d-flt-e0c045e1@nxt032d.local |        2 |       0
+ nxt032d-flt-f28736c1@nxt032d.local |        2 |       0
+ nxt032d-wrk-34059c02@nxt032d.local |        1 |       0
+ nxt032d-wrk-3843232b@nxt032d.local |        1 |       0
+ nxt032d-wrk-bfecb087@nxt032d.local |        1 |       0
+ nxt032d-wrk-c0eb0fb5@nxt032d.local |        1 |       0
+(16 rows)
+

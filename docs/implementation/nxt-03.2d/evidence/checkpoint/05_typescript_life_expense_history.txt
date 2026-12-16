@@ -1,0 +1,9 @@
+3b7831fe feat(personal): P03 Personal Money completeness Stages 1–5
+db368946 fix(personal): Stage 0 P03 entry — cumulative refunds and position display
+a7a25378 feat(personal): P02 closure LD01-R live-data + refund/void integrity
+b5be2790 feat(personal): checkpoint P01 account selection, Activity, and integrity
+d994b8cb feat(audit): checkpoint ME01 Personal closure and ME02 Group expense-create adoption
+ffdf02ea feat: show posted operating facts on the business tabs
+982d1f6d feat: map business widgets and keep unclassified personal spend visible
+daf18fa5 fix: keep life areas off the expense category catalogue
+48905150 feat: expense-led Personal, operating moments, and account names

@@ -1,0 +1,6 @@
+   status   |   locked_by   | count 
+------------+---------------+-------
+ PROCESSING | nxt032d-unsup |    12
+ PROCESSING | nxt032d-dup   |     6
+(2 rows)
+

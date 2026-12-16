@@ -1,0 +1,8 @@
+               email                | expenses | refunds 
+------------------------------------+----------+---------
+ nxt032d-wrk-34059c02@nxt032d.local |        1 |       0
+ nxt032d-wrk-3843232b@nxt032d.local |        1 |       0
+ nxt032d-wrk-bfecb087@nxt032d.local |        1 |       0
+ nxt032d-wrk-c0eb0fb5@nxt032d.local |        1 |       0
+(4 rows)
+

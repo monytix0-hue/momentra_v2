@@ -1,0 +1,11 @@
+   activity_code    | count 
+--------------------+-------
+ ATTENTION_CAPTURED |     4
+ EXPENSE_RECORDED   |    24
+ INCOME_RECORDED    |     4
+ MILESTONE_RECORDED |     3
+ MOOD_RECORDED      |     4
+ RECOVERY_RECORDED  |     8
+ REFUND_RECORDED    |     4
+(7 rows)
+

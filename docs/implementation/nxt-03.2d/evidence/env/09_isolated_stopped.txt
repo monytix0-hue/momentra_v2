@@ -1,0 +1,2 @@
+isolated_pg=exited volume= momentra_nxt032d_pgdata 
+isolated_redis=exited

@@ -1,0 +1,2 @@
+45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f  /mnt/Coding/momentra/frds/migrations/shared/V129__user_profile_account_fields.sql
+7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977  /mnt/Coding/momentra/frds/migrations/personal/V130__personal_money_goal_target_and_bill.sql

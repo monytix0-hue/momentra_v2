@@ -1,0 +1,7 @@
+       code       | capability_code  
+------------------+------------------
+ FUTURE_GOAL      | GOAL_CREATE
+ FUTURE_GOAL      | MILESTONE_CREATE
+ FUTURE_MILESTONE | MILESTONE_CREATE
+(3 rows)
+

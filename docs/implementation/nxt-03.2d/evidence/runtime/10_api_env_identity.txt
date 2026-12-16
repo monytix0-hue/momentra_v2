@@ -1,0 +1,8 @@
+DATABASE_URL_identity host=127.0.0.1:55432 db=momentra_wp_p21_test user=momentra_test
+MOMENTRA_REQUIRE_TEST_DB=1
+PORT=3000
+MOMENTRA_TEST_DATABASE_URL_identity host=127.0.0.1:55432 db=momentra_wp_p21_test user=momentra_test
+MOMENTRA_TEST_DB_INSTANCE_ID=momentra-local-disposable-wp-p21
+DATABASE_URL_DIRECT_identity host=127.0.0.1:55432 db=momentra_wp_p21_test user=momentra_test
+ALLOW_DEV_AUTH=1
+NODE_ENV=development
