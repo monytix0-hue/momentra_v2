@@ -1,0 +1,13 @@
+{
+  "safetyOk": true,
+  "host": "127.0.0.1",
+  "port": 55432,
+  "database": "momentra_wp_p21_test",
+  "user": "momentra_test",
+  "marker": "momentra-local-disposable-wp-p21",
+  "pendingBeforeTests": 409,
+  "pendingAfterTests": 498,
+  "processingAfterTests": 0,
+  "publishedAfterTests": 0,
+  "note": "Workers were not started. New PENDING rows are from disposable test writes. Existing backlog was not replayed."
+}
