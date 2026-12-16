@@ -1,0 +1,5 @@
+
+> momentra-api@1.0.0 migrate:check-order
+> tsx scripts/migrate.ts --check-order
+
+Order OK: 128 entries cover all on-disk migrations.

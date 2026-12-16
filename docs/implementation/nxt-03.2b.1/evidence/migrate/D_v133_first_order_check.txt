@@ -1,0 +1,6 @@
+
+> momentra-api@1.0.0 migrate:check-order
+> tsx scripts/migrate.ts --check-order
+
+◇ injected env (13) from ../.env // tip: ⌘ override existing { override: true }
+Order OK: 129 entries cover all on-disk migrations.

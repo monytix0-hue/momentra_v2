@@ -1,0 +1,149 @@
+   current_database   
+----------------------
+ momentra_wp_p21_test
+(1 row)
+
+                  migration_file                  |                             checksum                             |          applied_at           
+--------------------------------------------------+------------------------------------------------------------------+-------------------------------
+ V128__biz_amd_int_001_shared_engine_accounts.sql | d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4 | 2026-12-16 07:38:45.725009+00
+ V129__user_profile_account_fields.sql            | 45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f | 2026-12-16 07:38:45.752086+00
+ V130__personal_money_goal_target_and_bill.sql    | 7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977 | 2026-12-16 07:38:45.763941+00
+ V133__planning_item_packing_fields.sql           | 076e2ff0dcae0f2bdcf9931b296625b479e0ff967b973823e19f8e33c78887b3 | 2026-12-16 07:38:45.764789+00
+(4 rows)
+
+       column_name        | data_type | is_nullable | column_default 
+--------------------------+-----------+-------------+----------------
+ birth_year               | integer   | YES         | 
+ location_consent_granted | boolean   | NO          | false
+ location_text            | text      | YES         | 
+(3 rows)
+
+           conname           |                                               pg_get_constraintdef                                               
+-----------------------------+------------------------------------------------------------------------------------------------------------------
+ ck_user_profile__birth_year | CHECK (((birth_year IS NULL) OR ((birth_year >= 1900) AND (birth_year <= (EXTRACT(year FROM now()))::integer))))
+(1 row)
+
+ personal_bill |     financial_account     |     expense     |     budget     
+---------------+---------------------------+-----------------+----------------
+ personal.bill | finance.financial_account | finance.expense | finance.budget
+(1 row)
+
+         conname          |                                               pg_get_constraintdef                                               
+--------------------------+------------------------------------------------------------------------------------------------------------------
+ bill_pkey                | PRIMARY KEY (bill_id)
+ ck_bill__amount          | CHECK ((amount > (0)::numeric))
+ ck_bill__currency        | CHECK ((currency_code ~ '^[A-Z]{3}$'::text))
+ ck_bill__status          | CHECK ((status = ANY (ARRAY['DRAFT'::text, 'ACTIVE'::text, 'PAID'::text, 'VOIDED'::text, 'CANCELLED'::text])))
+ ck_bill__version         | CHECK ((version > 0))
+ fk_bill__account         | FOREIGN KEY (financial_account_id) REFERENCES finance.financial_account(financial_account_id) ON DELETE RESTRICT
+ fk_bill__moment          | FOREIGN KEY (moment_id) REFERENCES core.moment(moment_id) ON DELETE RESTRICT
+ fk_bill__payment_expense | FOREIGN KEY (payment_expense_id) REFERENCES finance.expense(expense_id) ON DELETE RESTRICT
+ fk_bill__user            | FOREIGN KEY (user_id) REFERENCES core.user_profile(user_id) ON DELETE RESTRICT
+(9 rows)
+
+      indexname       |                                         indexdef                                         
+----------------------+------------------------------------------------------------------------------------------
+ bill_pkey            | CREATE UNIQUE INDEX bill_pkey ON personal.bill USING btree (bill_id)
+ ix_bill__moment      | CREATE INDEX ix_bill__moment ON personal.bill USING btree (moment_id, status)
+ ix_bill__user_status | CREATE INDEX ix_bill__user_status ON personal.bill USING btree (user_id, status, due_at)
+(3 rows)
+
+  column_name  | data_type | is_nullable 
+---------------+-----------+-------------
+ currency_code | character | YES
+ target_amount | numeric   | YES
+(2 rows)
+
+        conname         
+------------------------
+ ck_goal__currency_code
+ ck_goal__target_amount
+(2 rows)
+
+     column_name      
+----------------------
+ created_by_user_id
+ economic_kind
+ financial_account_id
+ reversed_expense_id
+ status
+(5 rows)
+
+               conname               |                                   pg_get_constraintdef                                    
+-------------------------------------+-------------------------------------------------------------------------------------------
+ financial_account_pkey              | PRIMARY KEY (financial_account_id)
+ fk_financial_account__owner_company | FOREIGN KEY (owner_company_id) REFERENCES business.company(company_id) ON DELETE RESTRICT
+ fk_financial_account__owner_user    | FOREIGN KEY (owner_user_id) REFERENCES core.user_profile(user_id) ON DELETE RESTRICT
+ uq_financial_account__id_company    | UNIQUE (financial_account_id, owner_company_id)
+ uq_financial_account__id_user       | UNIQUE (financial_account_id, owner_user_id)
+ uq_financial_account__scope_account | UNIQUE (owner_scope_type, owner_scope_id, financial_account_id)
+(6 rows)
+
+                 indexname                  
+--------------------------------------------
+ expense_pkey
+ ix_expense__account_time
+ ix_expense__category_subcategory_time
+ ix_expense__domain_status_time
+ ix_expense__moment_effective
+ ix_expense__moment_time
+ ix_expense__payment_method_time
+ ix_expense__personal_life
+ ix_expense__planning_class_time
+ uq_expense__id_moment
+ uq_expense__id_moment_domain
+ financial_account_pkey
+ ix_financial_account__company_status
+ ix_financial_account__owner_company_status
+ ix_financial_account__owner_user_status
+ ix_financial_account__user_status
+ uq_financial_account__id_company
+ uq_financial_account__id_user
+ uq_financial_account__scope_account
+(19 rows)
+
+    nspname    
+---------------
+ business
+ collaboration
+ core
+ finance
+ personal
+ work
+(6 rows)
+
+ v131_cols 
+-----------
+         0
+(1 row)
+
+ movement_v131 
+---------------
+             0
+(1 row)
+
+ v132_col 
+----------
+        0
+(1 row)
+
+ packing_cols 
+--------------
+            3
+(1 row)
+
+ ledger_n 
+----------
+      128
+(1 row)
+
+ v131_ledger 
+-------------
+           0
+(1 row)
+
+ v132_ledger 
+-------------
+           0
+(1 row)
+

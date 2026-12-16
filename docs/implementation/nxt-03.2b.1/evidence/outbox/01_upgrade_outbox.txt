@@ -1,0 +1,9 @@
+     current_database      
+---------------------------
+ momentra_nxt032b1_upgrade
+(1 row)
+
+ status | count 
+--------+-------
+(0 rows)
+

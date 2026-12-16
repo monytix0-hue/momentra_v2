@@ -1,0 +1,30 @@
+    current_database     
+-------------------------
+ momentra_nxt032b1_later
+(1 row)
+
+                  migration_file                  |                             checksum                             |          applied_at           
+--------------------------------------------------+------------------------------------------------------------------+-------------------------------
+ V128__biz_amd_int_001_shared_engine_accounts.sql | d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4 | 2026-12-16 07:40:10.093262+00
+ V133__planning_item_packing_fields.sql           | 076e2ff0dcae0f2bdcf9931b296625b479e0ff967b973823e19f8e33c78887b3 | 2026-12-16 07:40:10.11721+00
+(2 rows)
+
+ column_name 
+-------------
+(0 rows)
+
+ bill_table 
+------------
+ 
+(1 row)
+
+ packing_cols 
+--------------
+            3
+(1 row)
+
+ ledger_n 
+----------
+      126
+(1 row)
+

@@ -1,0 +1,12 @@
+◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (12) from ../.env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (15) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{
+  "safetyOk": true,
+  "host": "127.0.0.1",
+  "port": 55432,
+  "database": "momentra_wp_p21_test",
+  "user": "momentra_test",
+  "requireTestDb": "1",
+  "instance": "momentra-local-disposable-wp-p21"
+}

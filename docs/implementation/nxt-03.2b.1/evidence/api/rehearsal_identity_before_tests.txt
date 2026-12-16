@@ -1,0 +1,36 @@
+          db          |      usr      
+----------------------+---------------
+ momentra_wp_p21_test | momentra_test
+(1 row)
+
+          id          |           instance_id            |             purpose              
+----------------------+----------------------------------+----------------------------------
+ momentra_wp_p21_test | momentra-local-disposable-wp-p21 | disposable-local-regression-only
+(1 row)
+
+          datname          
+---------------------------
+ momentra_nxt032b1_later
+ momentra_nxt032b1_upgrade
+ momentra_wp_p21_test
+(3 rows)
+
+ status | count 
+--------+-------
+(0 rows)
+
+ pending 
+---------
+       0
+(1 row)
+
+ processing 
+------------
+          0
+(1 row)
+
+ published 
+-----------
+         0
+(1 row)
+

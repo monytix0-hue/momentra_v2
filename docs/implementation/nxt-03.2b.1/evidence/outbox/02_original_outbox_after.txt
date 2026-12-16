@@ -1,0 +1,25 @@
+ status  | count 
+---------+-------
+ PENDING |   498
+(1 row)
+
+ pending 
+---------
+     498
+(1 row)
+
+ processing 
+------------
+          0
+(1 row)
+
+ published 
+-----------
+         0
+(1 row)
+
+ total 
+-------
+   498
+(1 row)
+

@@ -1,0 +1,29 @@
+     current_database      
+---------------------------
+ momentra_nxt032b1_upgrade
+(1 row)
+
+                  migration_file                  |                             checksum                             
+--------------------------------------------------+------------------------------------------------------------------
+ V128__biz_amd_int_001_shared_engine_accounts.sql | d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4
+(1 row)
+
+ column_name 
+-------------
+(0 rows)
+
+ personal_bill 
+---------------
+ 
+(1 row)
+
+ packing_cols 
+--------------
+            0
+(1 row)
+
+ ledger_n 
+----------
+ 125
+(1 row)
+

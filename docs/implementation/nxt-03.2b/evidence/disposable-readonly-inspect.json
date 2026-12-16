@@ -1,0 +1,344 @@
+{
+  "safetyOk": true,
+  "host": "127.0.0.1",
+  "port": 55432,
+  "database": "momentra_wp_p21_test",
+  "user": "momentra_test",
+  "identity": {
+    "db": "momentra_wp_p21_test",
+    "usr": "momentra_test",
+    "marker": "momentra-local-disposable-wp-p21"
+  },
+  "databases": [
+    "momentra_nxt032_worker",
+    "momentra_wp_p21_test",
+    "postgres"
+  ],
+  "ledgerCount": "130",
+  "ledgerTail": [
+    {
+      "migration_file": "V120__biz_tax_infrastructure.sql",
+      "checksum": "5b173dd4f2a80c95fbe88db607bb7cd01dd83142880ffe390c8fcfa517858243",
+      "applied_at": "2026-12-15T14:14:20.311Z"
+    },
+    {
+      "migration_file": "V121__biz_fx_snapshot.sql",
+      "checksum": "4c4ba081c1c4edb575515d5de68d0c79e06753d8a523e7fe908770c9c6796244",
+      "applied_at": "2026-12-15T14:14:20.345Z"
+    },
+    {
+      "migration_file": "V122__biz_correction_foundation.sql",
+      "checksum": "fcc737cbf8eaaf215206ed27b3a1177a8f301864a13eac1194fbfd0fb9ad3623",
+      "applied_at": "2026-12-15T14:14:20.352Z"
+    },
+    {
+      "migration_file": "V123__biz_inventory_movement_ledger.sql",
+      "checksum": "018d7d43dc38faa839135244ef671e2d53f0db2e3ace87db43996ad775f93689",
+      "applied_at": "2026-12-15T14:14:20.363Z"
+    },
+    {
+      "migration_file": "V124__biz_cost_layer_and_inventory_accounts.sql",
+      "checksum": "480ce57b6379944ea05ede38c4b83a4e6d9296b365f30391516a64ce97445fd2",
+      "applied_at": "2026-12-15T14:14:20.390Z"
+    },
+    {
+      "migration_file": "V125__biz_stock_reservation.sql",
+      "checksum": "b98f62d8227bc70847ac2da2035794a633b8845ce2725313a05535554c3f045e",
+      "applied_at": "2026-12-15T14:14:20.411Z"
+    },
+    {
+      "migration_file": "V126__biz_order_quotation_commitments.sql",
+      "checksum": "ad63db13b4343adcbd75dd5e1051c7e03cb9626d60313458e0aaf507ca01fb3b",
+      "applied_at": "2026-12-15T14:14:20.426Z"
+    },
+    {
+      "migration_file": "V127__biz_stock_transfer.sql",
+      "checksum": "0597e4d2e854fb1bfa56279942d59b9bea48ab19bed09568592194014d127340",
+      "applied_at": "2026-12-15T14:14:20.462Z"
+    },
+    {
+      "migration_file": "V128__biz_amd_int_001_shared_engine_accounts.sql",
+      "checksum": "d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4",
+      "applied_at": "2026-12-15T14:14:20.475Z"
+    },
+    {
+      "migration_file": "V129__user_profile_account_fields.sql",
+      "checksum": "45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f",
+      "applied_at": "2026-12-15T14:14:20.505Z"
+    },
+    {
+      "migration_file": "V130__personal_money_goal_target_and_bill.sql",
+      "checksum": "7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977",
+      "applied_at": "2026-12-15T14:14:20.518Z"
+    },
+    {
+      "migration_file": "V131__personal_movement_metrics_and_observation_void.sql",
+      "checksum": "94217f44f2d91726560fff4920264bedf3e425b5db91d91efcecc08e2ae40c6c",
+      "applied_at": "2026-12-15T14:14:20.527Z"
+    },
+    {
+      "migration_file": "V132__attention_capture_duration_minutes.sql",
+      "checksum": "813da442afe225356bd31ba84e2ea4474f557bdf2ecaebfa051edcab37406c40",
+      "applied_at": "2026-12-15T14:14:20.530Z"
+    },
+    {
+      "migration_file": "V133__planning_item_packing_fields.sql",
+      "checksum": "076e2ff0dcae0f2bdcf9931b296625b479e0ff967b973823e19f8e33c78887b3",
+      "applied_at": "2026-12-16T06:14:26.414Z"
+    }
+  ],
+  "outbox": [
+    {
+      "status": "PENDING",
+      "n": "498"
+    }
+  ],
+  "tables": [
+    {
+      "table_schema": "analytics",
+      "table_name": "attention_capture"
+    },
+    {
+      "table_schema": "collaboration",
+      "table_name": "planning_item"
+    },
+    {
+      "table_schema": "finance",
+      "table_name": "budget"
+    },
+    {
+      "table_schema": "finance",
+      "table_name": "expense"
+    },
+    {
+      "table_schema": "finance",
+      "table_name": "financial_account"
+    },
+    {
+      "table_schema": "personal",
+      "table_name": "bill"
+    },
+    {
+      "table_schema": "personal",
+      "table_name": "life_operation_observation"
+    },
+    {
+      "table_schema": "personal",
+      "table_name": "recovery_observation_detail"
+    },
+    {
+      "table_schema": "projection",
+      "table_name": "personal_pulse"
+    },
+    {
+      "table_schema": "projection",
+      "table_name": "recent_activity"
+    },
+    {
+      "table_schema": "work",
+      "table_name": "goal"
+    }
+  ],
+  "columns": [
+    {
+      "table_schema": "analytics",
+      "table_name": "attention_capture",
+      "column_name": "duration_minutes",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "collaboration",
+      "table_name": "planning_item",
+      "column_name": "assigned_participant_id",
+      "data_type": "uuid",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "collaboration",
+      "table_name": "planning_item",
+      "column_name": "packing_scope",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "collaboration",
+      "table_name": "planning_item",
+      "column_name": "quantity",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": "1"
+    },
+    {
+      "table_schema": "core",
+      "table_name": "user_profile",
+      "column_name": "birth_year",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "core",
+      "table_name": "user_profile",
+      "column_name": "location_consent_granted",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_schema": "core",
+      "table_name": "user_profile",
+      "column_name": "location_text",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "personal",
+      "table_name": "recovery_observation_detail",
+      "column_name": "distance_meters",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "personal",
+      "table_name": "recovery_observation_detail",
+      "column_name": "duration_minutes",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "personal",
+      "table_name": "recovery_observation_detail",
+      "column_name": "steps_count",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "work",
+      "table_name": "goal",
+      "column_name": "currency_code",
+      "data_type": "character",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_schema": "work",
+      "table_name": "goal",
+      "column_name": "target_amount",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    }
+  ],
+  "constraints": [
+    {
+      "schema": "analytics",
+      "table": "attention_capture",
+      "conname": "ck_attention_capture__duration",
+      "def": "CHECK (((duration_minutes IS NULL) OR ((duration_minutes >= 1) AND (duration_minutes <= 1440))))"
+    },
+    {
+      "schema": "collaboration",
+      "table": "planning_item",
+      "conname": "ck_planning_item__packing_scope",
+      "def": "CHECK (((packing_scope IS NULL) OR (packing_scope = ANY (ARRAY['PERSONAL'::text, 'SHARED'::text]))))"
+    },
+    {
+      "schema": "collaboration",
+      "table": "planning_item",
+      "conname": "ck_planning_item__quantity",
+      "def": "CHECK ((quantity >= 1))"
+    },
+    {
+      "schema": "collaboration",
+      "table": "planning_item",
+      "conname": "fk_planning_item__assigned_participant_moment",
+      "def": "FOREIGN KEY (assigned_participant_id, moment_id) REFERENCES collaboration.moment_participant(participant_id, moment_id) ON DELETE RESTRICT"
+    },
+    {
+      "schema": "core",
+      "table": "user_profile",
+      "conname": "ck_user_profile__birth_year",
+      "def": "CHECK (((birth_year IS NULL) OR ((birth_year >= 1900) AND (birth_year <= (EXTRACT(year FROM now()))::integer))))"
+    },
+    {
+      "schema": "personal",
+      "table": "bill",
+      "conname": "ck_bill__amount",
+      "def": "CHECK ((amount > (0)::numeric))"
+    },
+    {
+      "schema": "personal",
+      "table": "bill",
+      "conname": "ck_bill__status",
+      "def": "CHECK ((status = ANY (ARRAY['DRAFT'::text, 'ACTIVE'::text, 'PAID'::text, 'VOIDED'::text, 'CANCELLED'::text])))"
+    },
+    {
+      "schema": "personal",
+      "table": "bill",
+      "conname": "fk_bill__account",
+      "def": "FOREIGN KEY (financial_account_id) REFERENCES finance.financial_account(financial_account_id) ON DELETE RESTRICT"
+    },
+    {
+      "schema": "personal",
+      "table": "bill",
+      "conname": "fk_bill__payment_expense",
+      "def": "FOREIGN KEY (payment_expense_id) REFERENCES finance.expense(expense_id) ON DELETE RESTRICT"
+    },
+    {
+      "schema": "personal",
+      "table": "life_operation_observation",
+      "conname": "ck_life_operation_observation__status",
+      "def": "CHECK ((status = ANY (ARRAY['DRAFT'::text, 'ACTIVE'::text, 'CORRECTED'::text, 'VOIDED'::text])))"
+    },
+    {
+      "schema": "personal",
+      "table": "recovery_observation_detail",
+      "conname": "ck_recovery_observation_detail__activity_type",
+      "def": "CHECK ((activity_type_code = ANY (ARRAY['REST'::text, 'SLEEP'::text, 'EXERCISE'::text, 'MEDITATION'::text, 'SOCIAL'::text, 'MUSIC'::text, 'OTHER'::text, 'WALK'::text, 'RUN'::text, 'CYCLE'::text, 'STRETCH'::text])))"
+    },
+    {
+      "schema": "personal",
+      "table": "recovery_observation_detail",
+      "conname": "ck_recovery_observation_detail__distance",
+      "def": "CHECK (((distance_meters IS NULL) OR (distance_meters >= (0)::numeric)))"
+    },
+    {
+      "schema": "personal",
+      "table": "recovery_observation_detail",
+      "conname": "ck_recovery_observation_detail__steps",
+      "def": "CHECK (((steps_count IS NULL) OR (steps_count >= 0)))"
+    },
+    {
+      "schema": "work",
+      "table": "goal",
+      "conname": "ck_goal__currency_code",
+      "def": "CHECK (((currency_code IS NULL) OR (currency_code ~ '^[A-Z]{3}$'::text)))"
+    },
+    {
+      "schema": "work",
+      "table": "goal",
+      "conname": "ck_goal__target_amount",
+      "def": "CHECK (((target_amount IS NULL) OR (target_amount >= (0)::numeric)))"
+    }
+  ],
+  "indexes": [
+    {
+      "schemaname": "personal",
+      "tablename": "bill",
+      "indexname": "ix_bill__moment"
+    },
+    {
+      "schemaname": "personal",
+      "tablename": "bill",
+      "indexname": "ix_bill__user_status"
+    }
+  ]
+}

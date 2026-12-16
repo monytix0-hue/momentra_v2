@@ -1,0 +1,53 @@
+     current_database      
+---------------------------
+ momentra_nxt032b1_upgrade
+(1 row)
+
+                  migration_file                  |                             checksum                             |          applied_at           
+--------------------------------------------------+------------------------------------------------------------------+-------------------------------
+ V128__biz_amd_int_001_shared_engine_accounts.sql | d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4 | 2026-12-16 07:39:38.806605+00
+ V129__user_profile_account_fields.sql            | 45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f | 2026-12-16 07:39:45.717467+00
+ V130__personal_money_goal_target_and_bill.sql    | 7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977 | 2026-12-16 07:39:45.734302+00
+ V133__planning_item_packing_fields.sql           | 076e2ff0dcae0f2bdcf9931b296625b479e0ff967b973823e19f8e33c78887b3 | 2026-12-16 07:39:45.735169+00
+(4 rows)
+
+       column_name        | data_type | is_nullable | column_default 
+--------------------------+-----------+-------------+----------------
+ birth_year               | integer   | YES         | 
+ location_consent_granted | boolean   | NO          | false
+ location_text            | text      | YES         | 
+(3 rows)
+
+ personal_bill 
+---------------
+ personal.bill
+(1 row)
+
+         conname          
+--------------------------
+ bill_pkey
+ ck_bill__amount
+ ck_bill__currency
+ ck_bill__status
+ ck_bill__version
+ fk_bill__account
+ fk_bill__moment
+ fk_bill__payment_expense
+ fk_bill__user
+(9 rows)
+
+ packing_cols 
+--------------
+            3
+(1 row)
+
+ v131_cols 
+-----------
+         0
+(1 row)
+
+ ledger_n 
+----------
+ 128
+(1 row)
+

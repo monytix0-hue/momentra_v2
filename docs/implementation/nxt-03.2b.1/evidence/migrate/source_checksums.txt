@@ -1,0 +1,41 @@
+PMA V129 65749be5
+45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f  -
+1337
+PMA V129 692a7f75
+45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f  -
+1337
+PMA V130 3b7831fe
+7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977  -
+2209
+PMA V130 692a7f75
+7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977  -
+2209
+WORKING TREE
+45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f  /mnt/Coding/momentra/frds/migrations/shared/V129__user_profile_account_fields.sql
+7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977  /mnt/Coding/momentra/frds/migrations/personal/V130__personal_money_goal_target_and_bill.sql
+1337 /mnt/Coding/momentra/frds/migrations/shared/V129__user_profile_account_fields.sql
+2209 /mnt/Coding/momentra/frds/migrations/personal/V130__personal_money_goal_target_and_bill.sql
+3546 total
+CMP
+V129_65749_IDENTICAL
+V129_692a7_IDENTICAL
+V130_3b783_IDENTICAL
+V130_692a7_IDENTICAL
+PROTECTED FILES vs HEAD
+1a53c0a24bc846977787f431820e1ca178d8882153b5e1e377b2d6c8518d0ff0  /mnt/Coding/momentra/backend/api/src/modules/finance/financial-account.ts
+7fabcacf5dda156db97dff1e9362ae72d49509c382e9c42039f211b381df31dd  /mnt/Coding/momentra/backend/api/src/modules/personal/life-expense.ts
+1a53c0a24bc846977787f431820e1ca178d8882153b5e1e377b2d6c8518d0ff0  -
+7fabcacf5dda156db97dff1e9362ae72d49509c382e9c42039f211b381df31dd  -
+HEAD ORDER TAIL
+V125__biz_stock_reservation.sql
+V126__biz_order_quotation_commitments.sql
+V127__biz_stock_transfer.sql
+V128__biz_amd_int_001_shared_engine_accounts.sqlWT ORDER TAIL
+V126__biz_order_quotation_commitments.sql
+V127__biz_stock_transfer.sql
+V128__biz_amd_int_001_shared_engine_accounts.sql
+V129__user_profile_account_fields.sql
+V130__personal_money_goal_target_and_bill.sql
+V133__planning_item_packing_fields.sqlABSENT FILES
+ls: cannot access '/mnt/Coding/momentra/frds/migrations/personal/V131*': No such file or directory
+ls: cannot access '/mnt/Coding/momentra/frds/migrations/shared/V132*': No such file or directory

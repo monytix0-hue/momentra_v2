@@ -1,0 +1,80 @@
+          db          |      usr      
+----------------------+---------------
+ momentra_wp_p21_test | momentra_test
+(1 row)
+
+                  migration_file                  |                             checksum                             |          applied_at           
+--------------------------------------------------+------------------------------------------------------------------+-------------------------------
+ V128__biz_amd_int_001_shared_engine_accounts.sql | d1af11eb7b9f630943ff9b771802b4b7382c14df4b564a8fcb804855f31923e4 | 2026-12-16 07:38:45.725009+00
+ V129__user_profile_account_fields.sql            | 45381d31f5ad0de4c6a7de2d201b81ef427fe59a99492c6b960c7d82135cd31f | 2026-12-16 07:38:45.752086+00
+ V130__personal_money_goal_target_and_bill.sql    | 7d72e71f552c4bdfc5d09c1cb32da385f8a76afb89f2592b9c1e69ca56591977 | 2026-12-16 07:38:45.763941+00
+ V133__planning_item_packing_fields.sql           | 076e2ff0dcae0f2bdcf9931b296625b479e0ff967b973823e19f8e33c78887b3 | 2026-12-16 07:38:45.764789+00
+(4 rows)
+
+       column_name        | data_type | is_nullable | column_default 
+--------------------------+-----------+-------------+----------------
+ birth_year               | integer   | YES         | 
+ location_consent_granted | boolean   | NO          | false
+ location_text            | text      | YES         | 
+(3 rows)
+
+           conname           |                                               pg_get_constraintdef                                               
+-----------------------------+------------------------------------------------------------------------------------------------------------------
+ ck_user_profile__birth_year | CHECK (((birth_year IS NULL) OR ((birth_year >= 1900) AND (birth_year <= (EXTRACT(year FROM now()))::integer))))
+(1 row)
+
+ personal_bill 
+---------------
+ personal.bill
+(1 row)
+
+         conname          |                                               pg_get_constraintdef                                               
+--------------------------+------------------------------------------------------------------------------------------------------------------
+ bill_pkey                | PRIMARY KEY (bill_id)
+ ck_bill__amount          | CHECK ((amount > (0)::numeric))
+ ck_bill__currency        | CHECK ((currency_code ~ '^[A-Z]{3}$'::text))
+ ck_bill__status          | CHECK ((status = ANY (ARRAY['DRAFT'::text, 'ACTIVE'::text, 'PAID'::text, 'VOIDED'::text, 'CANCELLED'::text])))
+ ck_bill__version         | CHECK ((version > 0))
+ fk_bill__account         | FOREIGN KEY (financial_account_id) REFERENCES finance.financial_account(financial_account_id) ON DELETE RESTRICT
+ fk_bill__moment          | FOREIGN KEY (moment_id) REFERENCES core.moment(moment_id) ON DELETE RESTRICT
+ fk_bill__payment_expense | FOREIGN KEY (payment_expense_id) REFERENCES finance.expense(expense_id) ON DELETE RESTRICT
+ fk_bill__user            | FOREIGN KEY (user_id) REFERENCES core.user_profile(user_id) ON DELETE RESTRICT
+(9 rows)
+
+      indexname       
+----------------------
+ bill_pkey
+ ix_bill__moment
+ ix_bill__user_status
+(3 rows)
+
+     financial_account     |     expense     |     budget     
+---------------------------+-----------------+----------------
+ finance.financial_account | finance.expense | finance.budget
+(1 row)
+
+     column_name      
+----------------------
+ financial_account_id
+(1 row)
+
+ packing_cols 
+--------------
+            3
+(1 row)
+
+ v131_cols 
+-----------
+         0
+(1 row)
+
+ v132_col 
+----------
+        0
+(1 row)
+
+ ledger_n 
+----------
+ 128
+(1 row)
+

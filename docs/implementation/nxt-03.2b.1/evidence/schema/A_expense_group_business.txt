@@ -1,0 +1,73 @@
+             conname              |                                                           pg_get_constraintdef                                                           
+----------------------------------+------------------------------------------------------------------------------------------------------------------------------------------
+ expense_pkey                     | PRIMARY KEY (expense_id)
+ fk_expense__account              | FOREIGN KEY (financial_account_id) REFERENCES finance.financial_account(financial_account_id) ON DELETE RESTRICT
+ fk_expense__category             | FOREIGN KEY (category_code) REFERENCES finance.expense_category(category_code) ON DELETE RESTRICT
+ fk_expense__category_subcategory | FOREIGN KEY (category_code, subcategory_code) REFERENCES finance.expense_subcategory(category_code, subcategory_code) ON DELETE RESTRICT
+ fk_expense__created_by           | FOREIGN KEY (created_by_user_id) REFERENCES core.user_profile(user_id) ON DELETE RESTRICT
+ fk_expense__life_area            | FOREIGN KEY (life_area_code) REFERENCES personal.life_area(area_code)
+ fk_expense__life_subcategory     | FOREIGN KEY (life_subcategory_code) REFERENCES personal.life_subcategory(subcategory_code)
+ fk_expense__moment_domain        | FOREIGN KEY (moment_id, domain_code) REFERENCES core.moment(moment_id, domain_code) ON DELETE RESTRICT
+ fk_expense__mood                 | FOREIGN KEY (mood_code) REFERENCES personal.mood_state(mood_code)
+ fk_expense__recurring_schedule   | FOREIGN KEY (recurring_schedule_id) REFERENCES finance.recurring_schedule(recurring_schedule_id) ON DELETE SET NULL
+ fk_expense__reversed_expense     | FOREIGN KEY (reversed_expense_id) REFERENCES finance.expense(expense_id) ON DELETE RESTRICT
+(11 rows)
+
+ group_moments_table 
+---------------------
+                   0
+(1 row)
+
+ table_schema  |           table_name           
+---------------+--------------------------------
+ collaboration | attendance
+ collaboration | booking
+ collaboration | booking_attachment
+ collaboration | booking_flight_segment
+ collaboration | booking_place
+ collaboration | booking_stay
+ collaboration | community_coordination_context
+ collaboration | coordination_item
+ collaboration | delivery_handover
+ collaboration | group_moment_context
+ collaboration | group_update
+ collaboration | group_vendor
+ collaboration | living_rule
+ collaboration | maintenance_record
+ collaboration | moment_invite
+ collaboration | moment_invite_claim
+ collaboration | moment_participant
+ collaboration | ownership_record
+ collaboration | planning_item
+ collaboration | poll
+(20 rows)
+
+ business_tables 
+-----------------
+              40
+(1 row)
+
+ personal_tables 
+-----------------
+              24
+(1 row)
+
+ group_collaboration_tables 
+----------------------------
+                         30
+(1 row)
+
+             conname              |                                                           pg_get_constraintdef                                                           
+----------------------------------+------------------------------------------------------------------------------------------------------------------------------------------
+ fk_expense__account              | FOREIGN KEY (financial_account_id) REFERENCES finance.financial_account(financial_account_id) ON DELETE RESTRICT
+ fk_expense__category             | FOREIGN KEY (category_code) REFERENCES finance.expense_category(category_code) ON DELETE RESTRICT
+ fk_expense__category_subcategory | FOREIGN KEY (category_code, subcategory_code) REFERENCES finance.expense_subcategory(category_code, subcategory_code) ON DELETE RESTRICT
+ fk_expense__created_by           | FOREIGN KEY (created_by_user_id) REFERENCES core.user_profile(user_id) ON DELETE RESTRICT
+ fk_expense__life_area            | FOREIGN KEY (life_area_code) REFERENCES personal.life_area(area_code)
+ fk_expense__life_subcategory     | FOREIGN KEY (life_subcategory_code) REFERENCES personal.life_subcategory(subcategory_code)
+ fk_expense__moment_domain        | FOREIGN KEY (moment_id, domain_code) REFERENCES core.moment(moment_id, domain_code) ON DELETE RESTRICT
+ fk_expense__mood                 | FOREIGN KEY (mood_code) REFERENCES personal.mood_state(mood_code)
+ fk_expense__recurring_schedule   | FOREIGN KEY (recurring_schedule_id) REFERENCES finance.recurring_schedule(recurring_schedule_id) ON DELETE SET NULL
+ fk_expense__reversed_expense     | FOREIGN KEY (reversed_expense_id) REFERENCES finance.expense(expense_id) ON DELETE RESTRICT
+(10 rows)
+

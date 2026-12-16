@@ -1,0 +1,64 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (2) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (12) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{"timestamp":"2026-12-16T07:42:17.920Z","level":"info","requestId":"1c70501a-4834-437a-9dc5-4c0f05793803","correlationId":"1c70501a-4834-437a-9dc5-4c0f05793803","route":"/me","method":"GET","status":200,"durationMs":99,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"timestamp":"2026-12-16T07:42:17.948Z","level":"info","requestId":"789bc7f9-a122-4b42-977e-15da9619f3e8","correlationId":"789bc7f9-a122-4b42-977e-15da9619f3e8","route":"/me","method":"PATCH","status":200,"durationMs":15,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+▶ S7 account + consents + devices
+  ✔ PATCH /me updates displayName (143.900717ms)
+{"timestamp":"2026-12-16T07:42:17.958Z","level":"info","requestId":"8202cad2-f461-4e02-af55-8325f3ccc170","correlationId":"8202cad2-f461-4e02-af55-8325f3ccc170","route":"/me","method":"PATCH","status":200,"durationMs":5,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ PATCH /me updates optional birth year, location text and consent (8.425191ms)
+{"timestamp":"2026-12-16T07:42:17.970Z","level":"info","requestId":"7dbb16e5-ef0a-4de9-96d6-8f5d2bef27f5","correlationId":"7dbb16e5-ef0a-4de9-96d6-8f5d2bef27f5","route":"/me","method":"GET","status":200,"durationMs":10,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ GET /me bootstrap surfaces optional demographic fields (12.511644ms)
+{"level":"warn","msg":"app_error","correlationId":"ba4eba75-afa5-462b-be35-00d2c570c303","route":"/v1/me","method":"PATCH","status":400,"errorCode":"VALIDATION_FAILED","message":"birthYear: Too small: expected number to be >=1900"}
+{"timestamp":"2026-12-16T07:42:17.979Z","level":"warn","requestId":"ba4eba75-afa5-462b-be35-00d2c570c303","correlationId":"ba4eba75-afa5-462b-be35-00d2c570c303","route":"/me","method":"PATCH","status":400,"durationMs":5,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ PATCH /me rejects out-of-range birth year (8.507113ms)
+{"timestamp":"2026-12-16T07:42:17.987Z","level":"info","requestId":"8dc97504-40d8-4962-97f9-17f881c335bf","correlationId":"8dc97504-40d8-4962-97f9-17f881c335bf","route":"/me","method":"PATCH","status":200,"durationMs":5,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ PATCH /me can clear birth year and location by passing null (7.126746ms)
+{"timestamp":"2026-12-16T07:42:17.998Z","level":"info","requestId":"1a85dd23-30a3-4d0f-a372-45b98f4c9a6c","correlationId":"1a85dd23-30a3-4d0f-a372-45b98f4c9a6c","route":"/me/devices","method":"POST","status":201,"durationMs":9,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"timestamp":"2026-12-16T07:42:18.002Z","level":"info","requestId":"288aea59-4754-420a-8ec1-88be6d938845","correlationId":"288aea59-4754-420a-8ec1-88be6d938845","route":"/me/devices","method":"GET","status":200,"durationMs":3,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ GET /me/devices + register + list (15.474694ms)
+{"timestamp":"2026-12-16T07:42:18.012Z","level":"info","requestId":"afe64640-3da2-4d40-88dc-baa30e8f7806","correlationId":"afe64640-3da2-4d40-88dc-baa30e8f7806","route":"/me/consents/grant","method":"POST","status":201,"durationMs":7,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"timestamp":"2026-12-16T07:42:18.016Z","level":"info","requestId":"40f71ff8-4ec5-47b8-b154-cdb9dd5ba32c","correlationId":"40f71ff8-4ec5-47b8-b154-cdb9dd5ba32c","route":"/me/consents","method":"GET","status":200,"durationMs":2,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"timestamp":"2026-12-16T07:42:18.022Z","level":"info","requestId":"f52a6828-7749-4036-bd50-31072977795e","correlationId":"f52a6828-7749-4036-bd50-31072977795e","route":"/me/consents/withdraw","method":"POST","status":200,"durationMs":5,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ consent grant + list + withdraw (19.467794ms)
+{"timestamp":"2026-12-16T07:42:18.026Z","level":"info","requestId":"12a085e5-fbe1-447f-85c4-3db65e787f14","correlationId":"12a085e5-fbe1-447f-85c4-3db65e787f14","route":"/me/export","method":"GET","status":200,"durationMs":2,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ GET /me/export returns principal-scoped package (4.626896ms)
+{"timestamp":"2026-12-16T07:42:18.033Z","level":"info","requestId":"107549b5-9791-4fd3-8be6-0802f1adf5c6","correlationId":"107549b5-9791-4fd3-8be6-0802f1adf5c6","route":"/me/erasure-preflight","method":"GET","status":200,"durationMs":5,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✔ GET /me/erasure-preflight allows clean account (6.859969ms)
+{"timestamp":"2026-12-16T07:42:18.040Z","level":"info","requestId":"84156ae2-895d-4260-b38c-48d02aaa34dc","correlationId":"84156ae2-895d-4260-b38c-48d02aaa34dc","route":"/me","method":"GET","status":200,"durationMs":5,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"timestamp":"2026-12-16T07:42:18.045Z","level":"info","requestId":"a1634942-1bd8-4380-af4c-2fc62258da71","correlationId":"a1634942-1bd8-4380-af4c-2fc62258da71","route":"/me","method":"PATCH","status":200,"durationMs":4,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"timestamp":"2026-12-16T07:42:18.055Z","level":"info","requestId":"a17b0f9b-a0c8-46c8-9dc2-2c0ace05e7bf","correlationId":"a17b0f9b-a0c8-46c8-9dc2-2c0ace05e7bf","route":"/me/consents/grant","method":"POST","status":201,"durationMs":8,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+{"level":"error","correlationId":"431c446f-92d5-47bb-b840-f408693b9405","route":"/v1/me","method":"DELETE","errorCode":"INFRASTRUCTURE_UNAVAILABLE","err":"error: null value in column \"push_token\" of relation \"user_device\" violates not-null constraint"}
+{"timestamp":"2026-12-16T07:42:18.074Z","level":"error","requestId":"431c446f-92d5-47bb-b840-f408693b9405","correlationId":"431c446f-92d5-47bb-b840-f408693b9405","route":"/me","method":"DELETE","status":500,"durationMs":18,"canonicalUserId":"649fa980-5983-5991-8b9e-8092849dcf57"}
+  ✖ DELETE /me performs principal-owned erasure (40.530362ms)
+✖ S7 account + consents + devices (323.03911ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1778.810637
+
+✖ failing tests:
+
+test at tests/s7-account.test.ts:131:3
+✖ DELETE /me performs principal-owned erasure (40.530362ms)
+  Error: expected 200 "OK", got 500 "Internal Server Error"
+      at TestContext.<anonymous> (/mnt/Coding/momentra/backend/api/tests/s7-account.test.ts:148:65)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ----
+      at Test._assertStatus (/mnt/Coding/momentra/backend/api/node_modules/supertest/lib/test.js:309:14)
+      at /mnt/Coding/momentra/backend/api/node_modules/supertest/lib/test.js:365:13
+      at Test._assertFunction (/mnt/Coding/momentra/backend/api/node_modules/supertest/lib/test.js:342:13)
+      at Test.assert (/mnt/Coding/momentra/backend/api/node_modules/supertest/lib/test.js:195:23)
+      at localAssert (/mnt/Coding/momentra/backend/api/node_modules/supertest/lib/test.js:138:14)
+      at Server.<anonymous> (/mnt/Coding/momentra/backend/api/node_modules/supertest/lib/test.js:152:11)
+      at Server.wrapper (node:events:639:12)
+      at Server.emit (node:events:514:20)
+      at emitCloseNT (node:net:2941:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:89:21)

@@ -1,0 +1,10 @@
+          db          |      usr      
+----------------------+---------------
+ momentra_wp_p21_test | momentra_test
+(1 row)
+
+          id          |           instance_id            |             purpose              
+----------------------+----------------------------------+----------------------------------
+ momentra_wp_p21_test | momentra-local-disposable-wp-p21 | disposable-local-regression-only
+(1 row)
+

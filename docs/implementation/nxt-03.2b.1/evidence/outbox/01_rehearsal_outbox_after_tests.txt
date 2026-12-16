@@ -1,0 +1,25 @@
+   current_database   
+----------------------
+ momentra_wp_p21_test
+(1 row)
+
+ status  | count 
+---------+-------
+ PENDING |   105
+(1 row)
+
+ pending 
+---------
+     105
+(1 row)
+
+ processing 
+------------
+          0
+(1 row)
+
+ published 
+-----------
+         0
+(1 row)
+

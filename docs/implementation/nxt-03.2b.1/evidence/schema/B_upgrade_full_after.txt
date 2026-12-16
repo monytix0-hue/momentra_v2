@@ -1,0 +1,30 @@
+     current_database      
+---------------------------
+ momentra_nxt032b1_upgrade
+(1 row)
+
+  to_regclass  
+---------------
+ personal.bill
+(1 row)
+
+  column_name  
+---------------
+ currency_code
+ target_amount
+(2 rows)
+
+ packing_cols 
+--------------
+            3
+(1 row)
+
+ business_tables 
+-----------------
+              40
+(1 row)
+
+ status | count 
+--------+-------
+(0 rows)
+
