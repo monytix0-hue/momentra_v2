@@ -1,0 +1,42 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (11) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ⌁ auth for agents [www.vestauth.com]
+{"timestamp":"2026-12-16T09:20:43.172Z","level":"info","requestId":"505ff933-27ca-4981-824e-1108aa7d63d2","correlationId":"505ff933-27ca-4981-824e-1108aa7d63d2","route":"/me","method":"GET","status":200,"durationMs":73,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.192Z","level":"info","requestId":"d738ce50-ee2f-46db-98f0-bd44892617c7","correlationId":"d738ce50-ee2f-46db-98f0-bd44892617c7","route":"/me","method":"PATCH","status":200,"durationMs":10,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+▶ S7 account + consents + devices
+  ✔ PATCH /me updates displayName (109.395253ms)
+{"timestamp":"2026-12-16T09:20:43.198Z","level":"info","requestId":"9bfa203a-22ad-4e99-80ef-9228df629a19","correlationId":"9bfa203a-22ad-4e99-80ef-9228df629a19","route":"/me","method":"PATCH","status":200,"durationMs":3,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ PATCH /me updates optional birth year, location text and consent (5.166702ms)
+{"timestamp":"2026-12-16T09:20:43.207Z","level":"info","requestId":"18b59cd5-6792-4233-8e45-7aba1e1d0b73","correlationId":"18b59cd5-6792-4233-8e45-7aba1e1d0b73","route":"/me","method":"GET","status":200,"durationMs":7,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ GET /me bootstrap surfaces optional demographic fields (8.886636ms)
+{"level":"warn","msg":"app_error","correlationId":"7c4fe15c-3da5-4a93-9101-f3d702764212","route":"/v1/me","method":"PATCH","status":400,"errorCode":"VALIDATION_FAILED","message":"birthYear: Too small: expected number to be >=1900"}
+{"timestamp":"2026-12-16T09:20:43.212Z","level":"warn","requestId":"7c4fe15c-3da5-4a93-9101-f3d702764212","correlationId":"7c4fe15c-3da5-4a93-9101-f3d702764212","route":"/me","method":"PATCH","status":400,"durationMs":3,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ PATCH /me rejects out-of-range birth year (5.185872ms)
+{"timestamp":"2026-12-16T09:20:43.218Z","level":"info","requestId":"130eeaa4-3758-4205-9598-9eed779b3fea","correlationId":"130eeaa4-3758-4205-9598-9eed779b3fea","route":"/me","method":"PATCH","status":200,"durationMs":4,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ PATCH /me can clear birth year and location by passing null (5.460522ms)
+{"timestamp":"2026-12-16T09:20:43.226Z","level":"info","requestId":"2cbe6eb5-d941-4058-adad-bbe857f3d102","correlationId":"2cbe6eb5-d941-4058-adad-bbe857f3d102","route":"/me/devices","method":"POST","status":201,"durationMs":6,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.229Z","level":"info","requestId":"d31bed30-c19a-4d9d-bce1-8f50f7b1b9f6","correlationId":"d31bed30-c19a-4d9d-bce1-8f50f7b1b9f6","route":"/me/devices","method":"GET","status":200,"durationMs":2,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ GET /me/devices + register + list (10.664715ms)
+{"timestamp":"2026-12-16T09:20:43.236Z","level":"info","requestId":"393d2168-e509-40df-853f-638615d0ed8b","correlationId":"393d2168-e509-40df-853f-638615d0ed8b","route":"/me/consents/grant","method":"POST","status":201,"durationMs":6,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.239Z","level":"info","requestId":"bb487d77-c658-457b-9efa-d6870e88e8fe","correlationId":"bb487d77-c658-457b-9efa-d6870e88e8fe","route":"/me/consents","method":"GET","status":200,"durationMs":2,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.244Z","level":"info","requestId":"75d1cff1-c104-4796-82ed-7442ddba7813","correlationId":"75d1cff1-c104-4796-82ed-7442ddba7813","route":"/me/consents/withdraw","method":"POST","status":200,"durationMs":4,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ consent grant + list + withdraw (14.745281ms)
+{"timestamp":"2026-12-16T09:20:43.247Z","level":"info","requestId":"da183884-8500-4db4-98f1-3fd4a692bf84","correlationId":"da183884-8500-4db4-98f1-3fd4a692bf84","route":"/me/export","method":"GET","status":200,"durationMs":2,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ GET /me/export returns principal-scoped package (3.367232ms)
+{"timestamp":"2026-12-16T09:20:43.253Z","level":"info","requestId":"b0456798-7fd0-460b-ac78-29c0bdb0803e","correlationId":"b0456798-7fd0-460b-ac78-29c0bdb0803e","route":"/me/erasure-preflight","method":"GET","status":200,"durationMs":5,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ GET /me/erasure-preflight allows clean account (5.435681ms)
+{"timestamp":"2026-12-16T09:20:43.258Z","level":"info","requestId":"c89d389c-a267-4f14-af95-a4e769f877ce","correlationId":"c89d389c-a267-4f14-af95-a4e769f877ce","route":"/me","method":"GET","status":200,"durationMs":4,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.262Z","level":"info","requestId":"e54c897b-c16d-4e62-8cdd-be81534b6019","correlationId":"e54c897b-c16d-4e62-8cdd-be81534b6019","route":"/me","method":"PATCH","status":200,"durationMs":3,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.269Z","level":"info","requestId":"8511e1a4-f854-4e44-9cfa-17d63cd5c48c","correlationId":"8511e1a4-f854-4e44-9cfa-17d63cd5c48c","route":"/me/consents/grant","method":"POST","status":201,"durationMs":6,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+{"timestamp":"2026-12-16T09:20:43.282Z","level":"info","requestId":"c9768637-cb55-40e8-80ca-2cfa22852674","correlationId":"c9768637-cb55-40e8-80ca-2cfa22852674","route":"/me","method":"DELETE","status":200,"durationMs":13,"canonicalUserId":"fd097ca2-aa44-5d20-81cc-735148488541"}
+  ✔ DELETE /me performs principal-owned erasure (29.159541ms)
+✔ S7 account + consents + devices (214.598936ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 933.864803

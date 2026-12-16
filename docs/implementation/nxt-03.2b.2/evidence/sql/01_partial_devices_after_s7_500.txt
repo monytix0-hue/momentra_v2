@@ -1,0 +1,5 @@
+  device_id   | platform | token_len | revoked 
+--------------+----------+-----------+---------
+ dev-3de70ed1 | ANDROID  |         6 | f
+(1 row)
+

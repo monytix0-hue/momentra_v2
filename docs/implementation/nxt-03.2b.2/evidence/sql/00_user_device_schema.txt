@@ -1,0 +1,27 @@
+                             Table "platform.user_device"
+     Column     |           Type           | Collation | Nullable |      Default      
+----------------+--------------------------+-----------+----------+-------------------
+ user_device_id | uuid                     |           | not null | gen_random_uuid()
+ user_id        | uuid                     |           | not null | 
+ device_id      | text                     |           | not null | 
+ platform       | text                     |           | not null | 
+ push_token     | text                     |           | not null | 
+ app_version    | text                     |           |          | 
+ last_seen_at   | timestamp with time zone |           | not null | now()
+ revoked_at     | timestamp with time zone |           |          | 
+ created_at     | timestamp with time zone |           | not null | now()
+ updated_at     | timestamp with time zone |           | not null | now()
+Indexes:
+    "user_device_pkey" PRIMARY KEY, btree (user_device_id)
+    "ix_user_device__user_active" btree (user_id) WHERE revoked_at IS NULL
+    "uq_user_device__user_device" UNIQUE CONSTRAINT, btree (user_id, device_id)
+Check constraints:
+    "ck_user_device__platform" CHECK (platform = ANY (ARRAY['ANDROID'::text, 'IOS'::text, 'WEB'::text]))
+Foreign-key constraints:
+    "fk_user_device__user" FOREIGN KEY (user_id) REFERENCES core.user_profile(user_id) ON DELETE CASCADE
+Policies:
+    POLICY "user_device_own"
+      TO momentra_app
+      USING ((user_id = security.current_user_id()))
+      WITH CHECK ((user_id = security.current_user_id()))
+

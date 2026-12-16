@@ -1,0 +1,42 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (11) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+{"timestamp":"2026-12-16T09:19:49.846Z","level":"info","requestId":"6fd35f11-fd2c-4f73-a761-dca39b148e5f","correlationId":"6fd35f11-fd2c-4f73-a761-dca39b148e5f","route":"/me","method":"GET","status":200,"durationMs":72,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.867Z","level":"info","requestId":"10889c58-e939-420b-92ea-c2ec5275e86d","correlationId":"10889c58-e939-420b-92ea-c2ec5275e86d","route":"/me","method":"PATCH","status":200,"durationMs":10,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+▶ S7 account + consents + devices
+  ✔ PATCH /me updates displayName (108.855164ms)
+{"timestamp":"2026-12-16T09:19:49.874Z","level":"info","requestId":"469e7205-0c0f-43e9-b2f7-104033f2cfc5","correlationId":"469e7205-0c0f-43e9-b2f7-104033f2cfc5","route":"/me","method":"PATCH","status":200,"durationMs":4,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ PATCH /me updates optional birth year, location text and consent (5.590827ms)
+{"timestamp":"2026-12-16T09:19:49.883Z","level":"info","requestId":"fb82ef36-b6ce-4a9c-a7b9-0d13189f9093","correlationId":"fb82ef36-b6ce-4a9c-a7b9-0d13189f9093","route":"/me","method":"GET","status":200,"durationMs":7,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ GET /me bootstrap surfaces optional demographic fields (9.514837ms)
+{"level":"warn","msg":"app_error","correlationId":"61826495-a5c8-47d3-b08d-4fcf99b7bd48","route":"/v1/me","method":"PATCH","status":400,"errorCode":"VALIDATION_FAILED","message":"birthYear: Too small: expected number to be >=1900"}
+{"timestamp":"2026-12-16T09:19:49.889Z","level":"warn","requestId":"61826495-a5c8-47d3-b08d-4fcf99b7bd48","correlationId":"61826495-a5c8-47d3-b08d-4fcf99b7bd48","route":"/me","method":"PATCH","status":400,"durationMs":4,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ PATCH /me rejects out-of-range birth year (5.361178ms)
+{"timestamp":"2026-12-16T09:19:49.895Z","level":"info","requestId":"93e22239-c3f0-496d-857c-cd06e8672819","correlationId":"93e22239-c3f0-496d-857c-cd06e8672819","route":"/me","method":"PATCH","status":200,"durationMs":4,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ PATCH /me can clear birth year and location by passing null (5.560035ms)
+{"timestamp":"2026-12-16T09:19:49.902Z","level":"info","requestId":"09868c93-ee64-4b3e-8d75-7d9ff8e2f39c","correlationId":"09868c93-ee64-4b3e-8d75-7d9ff8e2f39c","route":"/me/devices","method":"POST","status":201,"durationMs":6,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.905Z","level":"info","requestId":"cb56c2a7-4f01-47ca-b6d2-33909a61a4be","correlationId":"cb56c2a7-4f01-47ca-b6d2-33909a61a4be","route":"/me/devices","method":"GET","status":200,"durationMs":2,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ GET /me/devices + register + list (10.78961ms)
+{"timestamp":"2026-12-16T09:19:49.913Z","level":"info","requestId":"88053a2c-a0f8-417d-aed5-d4b85557499f","correlationId":"88053a2c-a0f8-417d-aed5-d4b85557499f","route":"/me/consents/grant","method":"POST","status":201,"durationMs":7,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.916Z","level":"info","requestId":"9e8e8a28-3346-4ff4-8b36-845d79c9026d","correlationId":"9e8e8a28-3346-4ff4-8b36-845d79c9026d","route":"/me/consents","method":"GET","status":200,"durationMs":1,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.921Z","level":"info","requestId":"33014498-9f3c-4ac5-8ebb-7dfd955218a5","correlationId":"33014498-9f3c-4ac5-8ebb-7dfd955218a5","route":"/me/consents/withdraw","method":"POST","status":200,"durationMs":4,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ consent grant + list + withdraw (15.497426ms)
+{"timestamp":"2026-12-16T09:19:49.924Z","level":"info","requestId":"37131489-a05c-4d86-a4cc-302e72093b1b","correlationId":"37131489-a05c-4d86-a4cc-302e72093b1b","route":"/me/export","method":"GET","status":200,"durationMs":2,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ GET /me/export returns principal-scoped package (3.224918ms)
+{"timestamp":"2026-12-16T09:19:49.930Z","level":"info","requestId":"e112b9b5-b497-45d8-99a8-c3657a60c370","correlationId":"e112b9b5-b497-45d8-99a8-c3657a60c370","route":"/me/erasure-preflight","method":"GET","status":200,"durationMs":5,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ GET /me/erasure-preflight allows clean account (5.881845ms)
+{"timestamp":"2026-12-16T09:19:49.935Z","level":"info","requestId":"a3097da9-5ac8-4bf7-8ccd-d20fe44d4c8e","correlationId":"a3097da9-5ac8-4bf7-8ccd-d20fe44d4c8e","route":"/me","method":"GET","status":200,"durationMs":4,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.945Z","level":"info","requestId":"afc60b24-f7f7-4528-aead-f8de77e285d9","correlationId":"afc60b24-f7f7-4528-aead-f8de77e285d9","route":"/me","method":"PATCH","status":200,"durationMs":9,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.951Z","level":"info","requestId":"c8b68e8f-5abd-486f-aa99-a09fb460c913","correlationId":"c8b68e8f-5abd-486f-aa99-a09fb460c913","route":"/me/consents/grant","method":"POST","status":201,"durationMs":5,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+{"timestamp":"2026-12-16T09:19:49.965Z","level":"info","requestId":"623128ac-9807-4b7f-a788-636e2c60b06a","correlationId":"623128ac-9807-4b7f-a788-636e2c60b06a","route":"/me","method":"DELETE","status":200,"durationMs":13,"canonicalUserId":"b0c32e5e-63ef-584c-ae19-8711f7ed8592"}
+  ✔ DELETE /me performs principal-owned erasure (34.767748ms)
+✔ S7 account + consents + devices (221.978851ms)
+ℹ tests 10
+ℹ suites 1
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 932.245339

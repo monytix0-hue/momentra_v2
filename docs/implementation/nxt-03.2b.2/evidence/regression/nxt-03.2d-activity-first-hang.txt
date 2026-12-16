@@ -1,0 +1,18 @@
+NXT-03.2B.2 first Activity rerun on isolated DB start 2026-12-16 09:12:22.147241+00.
+
+All six Activity tests printed pass, including worker restart and unsupported-event cases:
+  ✔ 1-7
+  ✔ 8-11
+  ✔ income/movement/attention/recovery/mood/milestones
+  ✔ 12-14
+  ✔ 16-17
+  ✔ 19 Business fail-closed
+✔ NXT-03.2D Personal Activity (3778.087144ms)
+
+The node test runner then hung on teardown. After more than five minutes the hung isolated process was stopped. The runner then recorded:
+  tests 7 / pass 6 / fail 0 / cancelled 1
+  interruption: Promise resolution is still pending but the event loop has already resolved
+
+That interruption is teardown after a 6/6 assertion pass. It is not an Activity assertion failure.
+A later clean isolated remigrate reran the same suite with --test-force-exit: 6 pass / 0 fail.
+Evidence: evidence/regression/nxt-03.2d-activity.log and evidence/regression/nxt-03.2d-activity-clean.log

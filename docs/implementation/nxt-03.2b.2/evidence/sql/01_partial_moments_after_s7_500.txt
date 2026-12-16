@@ -1,0 +1,8 @@
+ status  |               user_id                
+---------+--------------------------------------
+ DELETED | e2534015-86aa-5adc-b6bc-b592c2c94015
+ DELETED | e2534015-86aa-5adc-b6bc-b592c2c94015
+ DELETED | e2534015-86aa-5adc-b6bc-b592c2c94015
+ DELETED | e2534015-86aa-5adc-b6bc-b592c2c94015
+(4 rows)
+

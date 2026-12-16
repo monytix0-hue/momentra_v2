@@ -1,0 +1,5 @@
+               user_id                | status | display_name |                          email                          | birth_year | location_text | location_consent_granted 
+--------------------------------------+--------+--------------+---------------------------------------------------------+------------+---------------+--------------------------
+ e2534015-86aa-5adc-b6bc-b592c2c94015 | ACTIVE | S7 Tester    | e2534015-86aa-5adc-b6bc-b592c2c94015@dev.momentra.local |       1985 | Mumbai, IN    | t
+(1 row)
+
