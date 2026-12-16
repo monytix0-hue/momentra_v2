@@ -3,6 +3,7 @@ import SwiftUI
 struct RootShellView: View {
     let identity: BootstrapIdentity?
     let onSignOut: () -> Void
+    var onOpenSettings: () -> Void = {}
 
     @State private var context: AppContextKind = .personal
     @State private var destination: ShellDestination = .pulse
@@ -72,7 +73,7 @@ struct RootShellView: View {
                     .accessibilityLabel("Alerts")
                     .foregroundStyle(MomentraTokens.text)
                     Button {
-                        headerAction = "Profile"
+                        onOpenSettings()
                     } label: {
                         Image(systemName: "person")
                             .frame(width: 48, height: 48)
@@ -121,13 +122,15 @@ struct RootShellView: View {
         } else if context == .group {
             UnavailablePanel(
                 title: "Group deferred",
-                message: "Group feature trees are deferred to NR06. No fictitious active group. Invite QR only when authorized (not in NR01).",
+                message: "Group feature trees are deferred beyond NXT-02 Global. No fictitious active group. Invite QR only when authorized.",
                 accent: MomentraTokens.group
             )
+        } else if context == .personal && destination == .pulse {
+            PersonalPulseScreen()
         } else {
             UnavailablePanel(
                 title: "\(destination.rawValue) — not implemented",
-                message: "Personal \(destination.rawValue) content ships after NR01 foundation (NR04–NR05). This panel is an honest unavailable state, not live data.",
+                message: "Personal \(destination.rawValue) content ships after Global (NXT-03+). Honest unavailable state — not live data.",
                 accent: accent
             )
         }

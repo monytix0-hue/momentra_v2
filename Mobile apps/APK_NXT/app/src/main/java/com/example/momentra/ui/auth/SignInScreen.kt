@@ -47,6 +47,7 @@ import com.example.momentra.ui.designsystem.DesignSystemThemeId
 import com.example.momentra.ui.designsystem.MomentraPrimaryButton
 import com.example.momentra.ui.designsystem.MomentraSecondaryButton
 import com.example.momentra.ui.reference.Nxt01ReferenceHost
+import com.example.momentra.ui.reference.Nxt02GlobalReferenceHost
 import com.example.momentra.ui.theme.MomentraTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
 
@@ -58,9 +59,20 @@ fun SignInScreen(
     onEmailSignIn: () -> Unit,
     onGoogleSignIn: (Activity) -> Unit,
     modifier: Modifier = Modifier,
+    onForgotPassword: (() -> Unit)? = null,
+    onCreateAccount: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     var showNxt01References by remember { mutableStateOf(false) }
+    var showNxt02Global by remember { mutableStateOf(false) }
+
+    if (BuildConfig.DEBUG && showNxt02Global) {
+        Nxt02GlobalReferenceHost(
+            onClose = { showNxt02Global = false },
+            modifier = modifier,
+        )
+        return
+    }
 
     if (BuildConfig.DEBUG && showNxt01References) {
         Nxt01ReferenceHost(
@@ -91,11 +103,19 @@ fun SignInScreen(
                     .semantics { contentDescription = "Momentra" },
             )
             Text(
-                text = "Sign in with your Momentra account. No demo login.",
+                text = "Good to see you.",
+                color = MomentraTokens.Text,
+                fontFamily = PlusJakartaSans,
+                fontWeight = FontWeight.Bold,
+                fontSize = 26.sp,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+            Text(
+                text = "Sign in to continue your moments.",
                 color = MomentraTokens.Muted,
                 fontFamily = PlusJakartaSans,
                 fontSize = 14.sp,
-                modifier = Modifier.padding(top = 12.dp, bottom = 28.dp),
+                modifier = Modifier.padding(top = 6.dp, bottom = 24.dp),
             )
 
             PrototypeField(
@@ -113,6 +133,20 @@ fun SignInScreen(
                 password = true,
             )
 
+            if (onForgotPassword != null) {
+                TextButton(
+                    onClick = onForgotPassword,
+                    modifier = Modifier.align(Alignment.End),
+                ) {
+                    Text(
+                        "Forgot password?",
+                        color = MomentraTokens.Muted,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = 13.sp,
+                    )
+                }
+            }
+
             if (!state.error.isNullOrBlank()) {
                 Text(
                     text = state.error,
@@ -121,20 +155,39 @@ fun SignInScreen(
                     fontSize = 13.sp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 12.dp),
+                        .padding(top = 8.dp),
                 )
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
             MomentraPrimaryButton(label = "Sign in", onClick = onEmailSignIn)
             Spacer(Modifier.height(12.dp))
             MomentraSecondaryButton(
                 label = "Continue with Google",
                 onClick = { (context as? Activity)?.let(onGoogleSignIn) },
             )
+            if (onCreateAccount != null) {
+                Spacer(Modifier.height(10.dp))
+                TextButton(onClick = onCreateAccount) {
+                    Text(
+                        "New here? Create account",
+                        color = MomentraTokens.Muted,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = 13.sp,
+                    )
+                }
+            }
 
             if (BuildConfig.DEBUG) {
                 Spacer(Modifier.height(16.dp))
+                TextButton(onClick = { showNxt02Global = true }) {
+                    Text(
+                        "NXT-02 Global gallery (DEBUG · PREVIEW_FIXTURE)",
+                        color = MomentraTokens.Muted,
+                        fontFamily = PlusJakartaSans,
+                        fontSize = 12.sp,
+                    )
+                }
                 TextButton(onClick = { showNxt01References = true }) {
                     Text(
                         "NXT-01 references (DEBUG · PREVIEW_FIXTURE)",

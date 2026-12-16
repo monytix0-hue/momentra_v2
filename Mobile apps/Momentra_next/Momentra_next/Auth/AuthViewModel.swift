@@ -9,6 +9,7 @@ enum AuthPhase: Equatable {
     case signedOut
     case authenticating
     case authenticatedBootstrapping
+    case authenticatedNeedsSetup
     case authenticated
     case bootstrapFailed
 }
@@ -89,6 +90,33 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
+    func signUp(fullName: String, email: String, password: String) async {
+        phase = .authenticating
+        error = nil
+        do {
+            _ = try await Auth.auth().createUser(withEmail: email.trimmingCharacters(in: .whitespaces), password: password)
+            try await Auth.auth().currentUser?.sendEmailVerification()
+            _ = fullName
+            phase = .signedOut
+            emailInput = email
+            passwordInput = ""
+        } catch {
+            phase = .signedOut
+            self.error = error.localizedDescription
+        }
+    }
+
+    func sendPasswordReset(email: String) async {
+        // Always present generic confirmation in UI; do not surface enumeration.
+        try? await Auth.auth().sendPasswordReset(withEmail: email.trimmingCharacters(in: .whitespaces))
+        error = nil
+    }
+
+    func completeFirstUseSetup() {
+        UserDefaults.standard.set(true, forKey: "nxt02_first_use_completed")
+        phase = .authenticated
+    }
+
     func signOut() {
         try? Auth.auth().signOut()
         GIDSignIn.sharedInstance.signOut()
@@ -108,7 +136,8 @@ final class AuthViewModel: ObservableObject {
         do {
             let identity = try await APIClient.getMe()
             self.identity = identity
-            self.phase = .authenticated
+            let firstUseDone = UserDefaults.standard.bool(forKey: "nxt02_first_use_completed")
+            self.phase = (!firstUseDone && !restore) ? .authenticatedNeedsSetup : .authenticated
             self.passwordInput = ""
         } catch {
             // Honest failure — keep Firebase session; do not invent identity.

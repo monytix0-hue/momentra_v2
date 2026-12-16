@@ -502,6 +502,23 @@ struct MomentraPrimaryButton: View {
     }
 }
 
+struct MomentraTertiaryButton: View {
+    let title: String
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(MomentraTokens.muted)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+    }
+}
+
 struct MomentraSecondaryButton: View {
     let title: String
     var action: () -> Void

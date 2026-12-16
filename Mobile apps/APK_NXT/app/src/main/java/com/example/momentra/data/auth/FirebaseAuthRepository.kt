@@ -32,6 +32,22 @@ class FirebaseAuthRepository(
             ?: error("Sign-in succeeded but user is null")
     }
 
+    suspend fun createAccount(email: String, password: String): Result<FirebaseUser> = runCatching {
+        firebaseAuth.createUserWithEmailAndPassword(email.trim(), password).await().user
+            ?: error("Account created but user is null")
+    }
+
+    suspend fun sendPasswordReset(email: String): Result<Unit> = runCatching {
+        firebaseAuth.sendPasswordResetEmail(email.trim()).await()
+        Unit
+    }
+
+    suspend fun sendEmailVerification(): Result<Unit> = runCatching {
+        val user = firebaseAuth.currentUser ?: error("No signed-in user")
+        user.sendEmailVerification().await()
+        Unit
+    }
+
     suspend fun signInWithGoogle(context: Context): Result<FirebaseUser> =
         googleSignInClient.signIn(context)
 

@@ -1,0 +1,102 @@
+{
+  "viewport": "390x844",
+  "chrome": "/mnt/Coding/momentra/docs/implementation/nxt-01/evidence/tools/browsers/chrome/linux-159.0.8154.59/chrome-linux64/chrome",
+  "results": [
+    {
+      "id": "welcome",
+      "file": "01_welcome_390x844.png",
+      "ok": true,
+      "ms": 826,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "signin",
+      "file": "02_signin_390x844.png",
+      "ok": true,
+      "ms": 821,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "signup",
+      "file": "03_signup_390x844.png",
+      "ok": true,
+      "ms": 816,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "forgot",
+      "file": "04_forgot_390x844.png",
+      "ok": true,
+      "ms": 810,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "onIntro",
+      "file": "05_onboarding_390x844.png",
+      "ok": true,
+      "ms": 808,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "onSecurity",
+      "file": "06_onboarding_security_390x844.png",
+      "ok": true,
+      "ms": 814,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "settings-settings",
+      "file": "07_settings_390x844.png",
+      "ok": true,
+      "ms": 794,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "settings-security",
+      "file": "08_settings_security_390x844.png",
+      "ok": true,
+      "ms": 785,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "state-splash",
+      "file": "09_state_splash_390x844.png",
+      "ok": true,
+      "ms": 812,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "state-deviceLock",
+      "file": "10_state_device_lock_390x844.png",
+      "ok": true,
+      "ms": 810,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "state-offline",
+      "file": "11_state_offline_390x844.png",
+      "ok": true,
+      "ms": 802,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    },
+    {
+      "id": "dialogConfirm",
+      "file": "12_dialog_confirm_390x844.png",
+      "ok": true,
+      "ms": 771,
+      "status": "captured",
+      "source": "Momentra_Global_App_States_V1_4_Complete.html"
+    }
+  ]
+}

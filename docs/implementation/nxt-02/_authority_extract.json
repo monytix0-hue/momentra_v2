@@ -1,0 +1,1804 @@
+{
+  "source": {
+    "master_html": "momentra screens/complete/Momentra_Master_Unified_V1_7_Complete.html",
+    "global_html": "momentra screens/complete/Momentra_Global_App_States_V1_4_Complete.html",
+    "registry_csv": "docs/audit/a01-a04/screen_registry_191_from_master_v1_7.csv",
+    "layer_c": "docs/implementation/nxt-01/evidence/layer_c_enumeration.json"
+  },
+  "counts": {
+    "global_screens_from_191": 68,
+    "app_states_v1_4": 32,
+    "setting_items": 9,
+    "toast_types": 20,
+    "tour_pages": 6,
+    "layer_c_expanded_for_global": 83,
+    "layer_c_total": 420
+  },
+  "screens": [
+    {
+      "category": "Master index",
+      "title": "Master preview index",
+      "screenId": "master-index",
+      "whenShown": "Prototype reviewer wants to browse all surfaces",
+      "primaryAction": "Open workspace or select preview",
+      "functionalRule": "The index links all three sample workspaces and the catalogue without mutating workspace data."
+    },
+    {
+      "category": "Authentication",
+      "title": "Welcome",
+      "screenId": "welcome",
+      "whenShown": "First launch or signed-out state",
+      "primaryAction": "Explore the product tour, sign in or create account",
+      "functionalRule": "Product education is accessible before signup; no private data is displayed."
+    },
+    {
+      "category": "Authentication",
+      "title": "Sign in",
+      "screenId": "signin",
+      "whenShown": "Existing account",
+      "primaryAction": "Continue with email, Google or Apple",
+      "functionalRule": "Provider sign-in is a simulated preview; never collect actual credentials."
+    },
+    {
+      "category": "Authentication",
+      "title": "Create account",
+      "screenId": "signup",
+      "whenShown": "New user",
+      "primaryAction": "Validate name, email, password and consent",
+      "functionalRule": "Production requires Firebase Auth; no credential storage here."
+    },
+    {
+      "category": "Authentication",
+      "title": "Verify email",
+      "screenId": "verify",
+      "whenShown": "Account created, address not verified",
+      "primaryAction": "Resend link or simulate verification",
+      "functionalRule": "Prevent duplicate resend; no email is transmitted."
+    },
+    {
+      "category": "Authentication",
+      "title": "Reset password",
+      "screenId": "forgot",
+      "whenShown": "User forgot password",
+      "primaryAction": "Submit account email",
+      "functionalRule": "Use generic confirmation to avoid account enumeration."
+    },
+    {
+      "category": "Authentication",
+      "title": "Reset link sent",
+      "screenId": "resetSent",
+      "whenShown": "Reset request accepted",
+      "primaryAction": "Return to sign in",
+      "functionalRule": "Do not reveal whether the address exists."
+    },
+    {
+      "category": "Authentication",
+      "title": "Set new password",
+      "screenId": "resetPassword",
+      "whenShown": "Valid reset token opened",
+      "primaryAction": "Set password and continue",
+      "functionalRule": "Production token validation and expiry are server-side."
+    },
+    {
+      "category": "Authentication",
+      "title": "Signed in",
+      "screenId": "authSuccess",
+      "whenShown": "Successful authentication",
+      "primaryAction": "Continue to onboarding or workspace",
+      "functionalRule": "Demo welcome only; no real identity/session."
+    },
+    {
+      "category": "Authentication",
+      "title": "Invalid credentials",
+      "screenId": "authInvalid",
+      "whenShown": "Authentication refused",
+      "primaryAction": "Retry or reset password",
+      "functionalRule": "Do not expose whether a specific email exists."
+    },
+    {
+      "category": "Authentication",
+      "title": "Session expired",
+      "screenId": "authExpired",
+      "whenShown": "Refresh token expired/revoked",
+      "primaryAction": "Sign in again",
+      "functionalRule": "Preserve safe non-sensitive drafts; clear private screen."
+    },
+    {
+      "category": "Authentication",
+      "title": "Account temporarily locked",
+      "screenId": "authLocked",
+      "whenShown": "Too many failed attempts or risk gate",
+      "primaryAction": "Try later or contact support",
+      "functionalRule": "Do not bypass lock; generic help."
+    },
+    {
+      "category": "Onboarding",
+      "title": "01 \u00b7 What is Momentra?",
+      "screenId": "onIntro",
+      "whenShown": "First launch or first verified login",
+      "primaryAction": "Explore a Moment and continue",
+      "functionalRule": "Explain the core product before asking for preferences. Optional education is skippable."
+    },
+    {
+      "category": "Onboarding",
+      "title": "02 \u00b7 Your everyday life",
+      "screenId": "onIntroPersonal",
+      "whenShown": "Product tour: Personal",
+      "primaryAction": "Explore a personal money and activity example",
+      "functionalRule": "Show manual tracking, plans and meaningful progress. No bank integration is implied."
+    },
+    {
+      "category": "Onboarding",
+      "title": "03 \u00b7 Better together",
+      "screenId": "onIntroGroup",
+      "whenShown": "Product tour: Group",
+      "primaryAction": "Explore a shared trip example",
+      "functionalRule": "Show shared planning, contributions, splits, roles and memories. Joining requires permission."
+    },
+    {
+      "category": "Onboarding",
+      "title": "04 \u00b7 Business in moments",
+      "screenId": "onIntroBusiness",
+      "whenShown": "Product tour: Business",
+      "primaryAction": "Explore a business operation example",
+      "functionalRule": "Company workspace is scoped; records do not mix with Personal or Group."
+    },
+    {
+      "category": "Onboarding",
+      "title": "05 \u00b7 Record once, see what changes",
+      "screenId": "onIntroFlow",
+      "whenShown": "Product tour: core navigation",
+      "primaryAction": "See how one Quick Add connects to the other tabs",
+      "functionalRule": "Use a manual expense example. Widgets update only from committed records."
+    },
+    {
+      "category": "Onboarding",
+      "title": "06 \u00b7 From moments to memories",
+      "screenId": "onIntroMemory",
+      "whenShown": "Product tour: progress and story",
+      "primaryAction": "Create an account or continue to profile setup",
+      "functionalRule": "Explain Memory and privacy. No live AI or external account access is promised."
+    },
+    {
+      "category": "Onboarding",
+      "title": "Make it yours",
+      "screenId": "onProfile",
+      "whenShown": "Profile missing",
+      "primaryAction": "Enter display name",
+      "functionalRule": "Only necessary setup data."
+    },
+    {
+      "category": "Onboarding",
+      "title": "Region & currency",
+      "screenId": "onRegion",
+      "whenShown": "New account preferences",
+      "primaryAction": "Select country, currency and timezone",
+      "functionalRule": "Changing currency does not convert old records."
+    },
+    {
+      "category": "Onboarding",
+      "title": "Choose your starting context",
+      "screenId": "onContext",
+      "whenShown": "Profile ready",
+      "primaryAction": "Select Personal, Group or Business",
+      "functionalRule": "Context preference can be changed anytime."
+    },
+    {
+      "category": "Onboarding",
+      "title": "Notification primer",
+      "screenId": "onNotice",
+      "whenShown": "Before OS notification permission",
+      "primaryAction": "Continue or not now",
+      "functionalRule": "OS permission belongs to real app, not demo."
+    },
+    {
+      "category": "Onboarding",
+      "title": "Secure your space",
+      "screenId": "onSecurity",
+      "whenShown": "Optional security introduction",
+      "primaryAction": "Continue or skip",
+      "functionalRule": "Real PIN/biometric security requires OS integration."
+    },
+    {
+      "category": "Onboarding",
+      "title": "You\u2019re ready",
+      "screenId": "onDone",
+      "whenShown": "Setup completed",
+      "primaryAction": "Enter selected context",
+      "functionalRule": "Remember application preferences; no real auth."
+    },
+    {
+      "category": "App states",
+      "title": "Cold start",
+      "screenId": "state-splash",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Open app",
+      "functionalRule": "App startup while auth/session and cache resolve."
+    },
+    {
+      "category": "App states",
+      "title": "Personal loading skeleton",
+      "screenId": "state-loadPersonal",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Finish loading",
+      "functionalRule": "Show stable card skeleton, no false amount."
+    },
+    {
+      "category": "App states",
+      "title": "Group loading skeleton",
+      "screenId": "state-loadGroup",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Finish loading",
+      "functionalRule": "Resolve membership before presenting group data."
+    },
+    {
+      "category": "App states",
+      "title": "Business loading skeleton",
+      "screenId": "state-loadBusiness",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Finish loading",
+      "functionalRule": "Resolve company and Moment authorization first."
+    },
+    {
+      "category": "App states",
+      "title": "Pull to refresh",
+      "screenId": "state-refresh",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Finish refresh",
+      "functionalRule": "Keep available content visible while refreshing."
+    },
+    {
+      "category": "App states",
+      "title": "Saving record",
+      "screenId": "state-saving",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Finish save",
+      "functionalRule": "Disable duplicate submit; show final status only after successful save."
+    },
+    {
+      "category": "App states",
+      "title": "Upload in progress",
+      "screenId": "state-upload",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Simulate upload",
+      "functionalRule": "Use determinate progress when byte count is known."
+    },
+    {
+      "category": "App states",
+      "title": "Offline mode",
+      "screenId": "state-offline",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Retry connection",
+      "functionalRule": "Cached data may be stale; only safe queued operations are allowed."
+    },
+    {
+      "category": "App states",
+      "title": "Offline changes queued",
+      "screenId": "state-queued",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Simulate sync",
+      "functionalRule": "Do not mark a queued financial operation as posted."
+    },
+    {
+      "category": "App states",
+      "title": "Sync in progress",
+      "screenId": "state-sync",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Finish sync",
+      "functionalRule": "Display queue count and retry status."
+    },
+    {
+      "category": "App states",
+      "title": "Conflicting changes",
+      "screenId": "state-syncConflict",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Review versions",
+      "functionalRule": "Never silently overwrite."
+    },
+    {
+      "category": "App states",
+      "title": "Partial data",
+      "screenId": "state-partial",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Retry missing details",
+      "functionalRule": "Keep successful sections and mark unavailable data."
+    },
+    {
+      "category": "App states",
+      "title": "Search no results",
+      "screenId": "state-noResults",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Clear search",
+      "functionalRule": "Retain query and allow reset."
+    },
+    {
+      "category": "App states",
+      "title": "No notifications",
+      "screenId": "state-noNotifications",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Notification settings",
+      "functionalRule": "No unread badge."
+    },
+    {
+      "category": "App states",
+      "title": "Notifications & updates",
+      "screenId": "state-notifications",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Mark all read",
+      "functionalRule": "Group announcements, due reminders and account alerts use distinct treatments."
+    },
+    {
+      "category": "App states",
+      "title": "Permission not granted",
+      "screenId": "state-permission",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Open permission settings",
+      "functionalRule": "Explain why and provide a fallback."
+    },
+    {
+      "category": "App states",
+      "title": "Read-only access",
+      "screenId": "state-readOnly",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Back to group",
+      "functionalRule": "Hide or disable edits according to permissions, not by UI alone."
+    },
+    {
+      "category": "App states",
+      "title": "Access denied",
+      "screenId": "state-restricted",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Back to your Moments",
+      "functionalRule": "Do not reveal restricted content."
+    },
+    {
+      "category": "App states",
+      "title": "Record unavailable",
+      "screenId": "state-notFound",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Go back",
+      "functionalRule": "Deleted, archived or invalid identifiers."
+    },
+    {
+      "category": "App states",
+      "title": "Archived Moment",
+      "screenId": "state-archived",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "View history",
+      "functionalRule": "Read-only archive; restore only if authorized."
+    },
+    {
+      "category": "App states",
+      "title": "Completed Moment",
+      "screenId": "state-completed",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "View Memory",
+      "functionalRule": "Recorded facts retained; no new activity by default."
+    },
+    {
+      "category": "App states",
+      "title": "Connection failed",
+      "screenId": "state-networkError",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Retry",
+      "functionalRule": "Retry safely; retain form values."
+    },
+    {
+      "category": "App states",
+      "title": "Server error",
+      "screenId": "state-serverError",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Try again",
+      "functionalRule": "Avoid exposing internal stack or raw response."
+    },
+    {
+      "category": "App states",
+      "title": "Maintenance",
+      "screenId": "state-maintenance",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Check again",
+      "functionalRule": "Display service status and retry, no invented ETA."
+    },
+    {
+      "category": "App states",
+      "title": "Update available",
+      "screenId": "state-updateAvailable",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Later",
+      "functionalRule": "Optional update is dismissible; no external store link in demo."
+    },
+    {
+      "category": "App states",
+      "title": "Update required",
+      "screenId": "state-updateRequired",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Preview update",
+      "functionalRule": "Blocking compatibility gate; preserve safe drafts."
+    },
+    {
+      "category": "App states",
+      "title": "Save failed",
+      "screenId": "state-saveFailed",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Retry save",
+      "functionalRule": "Keep draft and idempotency key; no success toast."
+    },
+    {
+      "category": "App states",
+      "title": "Form validation",
+      "screenId": "state-validation",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Correct fields",
+      "functionalRule": "Field-level errors, focus first invalid."
+    },
+    {
+      "category": "App states",
+      "title": "Unsaved changes",
+      "screenId": "state-discard",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Keep editing",
+      "functionalRule": "Confirm irreversible discard."
+    },
+    {
+      "category": "App states",
+      "title": "Destructive confirmation",
+      "screenId": "state-delete",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Cancel",
+      "functionalRule": "Separate confirm action; do not delete financial facts."
+    },
+    {
+      "category": "App states",
+      "title": "App locked",
+      "screenId": "state-deviceLock",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Preview unlock",
+      "functionalRule": "Real biometric or PIN is not implemented."
+    },
+    {
+      "category": "App states",
+      "title": "Sign out",
+      "screenId": "state-logout",
+      "whenShown": "State-specific trigger",
+      "primaryAction": "Cancel",
+      "functionalRule": "Clear authenticated session; preserve safe preferences."
+    },
+    {
+      "category": "Feedback",
+      "title": "Toast & snackbar states",
+      "screenId": "toasts",
+      "whenShown": "A user action or background event",
+      "primaryAction": "Trigger any toast and interact with its action",
+      "functionalRule": "Success auto-dismisses; failures and decisions stay actionable."
+    },
+    {
+      "category": "Feedback",
+      "title": "Banners & inline alerts",
+      "screenId": "banners",
+      "whenShown": "Important contextual status",
+      "primaryAction": "Dismiss or open relevant detail",
+      "functionalRule": "Announcements, connectivity and validation are not interchangeable."
+    },
+    {
+      "category": "Feedback",
+      "title": "Confirmation & undo",
+      "screenId": "dialogConfirm",
+      "whenShown": "Destructive or reversible action",
+      "primaryAction": "Confirm, cancel or undo",
+      "functionalRule": "Never imply deletion of posted money; corrections have their own workflow."
+    },
+    {
+      "category": "Settings",
+      "title": "Global settings",
+      "screenId": "settings-settings",
+      "whenShown": "All contexts",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Account, security, preferences, help."
+    },
+    {
+      "category": "Settings",
+      "title": "Profile & account",
+      "screenId": "settings-profile",
+      "whenShown": "Identity preferences",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Display name, email preview and account details."
+    },
+    {
+      "category": "Settings",
+      "title": "Language & regional settings",
+      "screenId": "settings-preferences",
+      "whenShown": "Locale and display",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Country, language, currency, timezone."
+    },
+    {
+      "category": "Settings",
+      "title": "Appearance & accessibility",
+      "screenId": "settings-appearance",
+      "whenShown": "Display preferences",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Dark/system/light preview, text size, motion and balance visibility."
+    },
+    {
+      "category": "Settings",
+      "title": "Privacy & security",
+      "screenId": "settings-security",
+      "whenShown": "Account protection",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "PIN/biometric controls are illustrative only; not actual auth."
+    },
+    {
+      "category": "Settings",
+      "title": "Notifications",
+      "screenId": "settings-notificationSettings",
+      "whenShown": "User preferences",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Per-context announcements, reminders and quiet hours."
+    },
+    {
+      "category": "Settings",
+      "title": "Connected services",
+      "screenId": "settings-connections",
+      "whenShown": "Optional integrations",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Manual-entry v1; integrations are planned / demo consent only."
+    },
+    {
+      "category": "Settings",
+      "title": "Data & privacy",
+      "screenId": "settings-data",
+      "whenShown": "Data access",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "Export preview preferences, review privacy and deletion flows."
+    },
+    {
+      "category": "Settings",
+      "title": "Help & support",
+      "screenId": "settings-help",
+      "whenShown": "Support",
+      "primaryAction": "Open settings rows and adjust preview preferences",
+      "functionalRule": "FAQ, contact preview, version and legal links."
+    }
+  ],
+  "appStates": [
+    {
+      "id": "splash",
+      "title": "Cold start",
+      "art": "logo",
+      "subtitle": "Launching Momentra\u2026",
+      "action": "Open app",
+      "rule": "App startup while auth/session and cache resolve.",
+      "context": null
+    },
+    {
+      "id": "loadPersonal",
+      "title": "Personal loading skeleton",
+      "art": "skeleton",
+      "subtitle": "Loading your day",
+      "action": "Finish loading",
+      "rule": "Show stable card skeleton, no false amount.",
+      "context": "Personal"
+    },
+    {
+      "id": "loadGroup",
+      "title": "Group loading skeleton",
+      "art": "skeleton",
+      "subtitle": "Opening your Moment",
+      "action": "Finish loading",
+      "rule": "Resolve membership before presenting group data.",
+      "context": "Group"
+    },
+    {
+      "id": "loadBusiness",
+      "title": "Business loading skeleton",
+      "art": "skeleton",
+      "subtitle": "Opening company workspace",
+      "action": "Finish loading",
+      "rule": "Resolve company and Moment authorization first.",
+      "context": "Business"
+    },
+    {
+      "id": "refresh",
+      "title": "Pull to refresh",
+      "art": "refresh",
+      "subtitle": "Refreshing your records",
+      "action": "Finish refresh",
+      "rule": "Keep available content visible while refreshing.",
+      "context": null
+    },
+    {
+      "id": "saving",
+      "title": "Saving record",
+      "art": "saving",
+      "subtitle": "Saving your changes",
+      "action": "Finish save",
+      "rule": "Disable duplicate submit; show final status only after successful save.",
+      "context": null
+    },
+    {
+      "id": "upload",
+      "title": "Upload in progress",
+      "art": "upload",
+      "subtitle": "Preparing your attachment",
+      "action": "Simulate upload",
+      "rule": "Use determinate progress when byte count is known.",
+      "context": null
+    },
+    {
+      "id": "offline",
+      "title": "Offline mode",
+      "art": "network",
+      "subtitle": "You\u2019re offline",
+      "action": "Retry connection",
+      "rule": "Cached data may be stale; only safe queued operations are allowed.",
+      "context": null
+    },
+    {
+      "id": "queued",
+      "title": "Offline changes queued",
+      "art": "clock",
+      "subtitle": "Your change is queued",
+      "action": "Simulate sync",
+      "rule": "Do not mark a queued financial operation as posted.",
+      "context": null
+    },
+    {
+      "id": "sync",
+      "title": "Sync in progress",
+      "art": "refresh",
+      "subtitle": "Reconnecting\u2026",
+      "action": "Finish sync",
+      "rule": "Display queue count and retry status.",
+      "context": null
+    },
+    {
+      "id": "syncConflict",
+      "title": "Conflicting changes",
+      "art": "warning",
+      "subtitle": "This record changed elsewhere",
+      "action": "Review versions",
+      "rule": "Never silently overwrite.",
+      "context": null
+    },
+    {
+      "id": "partial",
+      "title": "Partial data",
+      "art": "warning",
+      "subtitle": "Some details couldn\u2019t load",
+      "action": "Retry missing details",
+      "rule": "Keep successful sections and mark unavailable data.",
+      "context": null
+    },
+    {
+      "id": "noResults",
+      "title": "Search no results",
+      "art": "search",
+      "subtitle": "Nothing matched your search",
+      "action": "Clear search",
+      "rule": "Retain query and allow reset.",
+      "context": null
+    },
+    {
+      "id": "noNotifications",
+      "title": "No notifications",
+      "art": "bell",
+      "subtitle": "You\u2019re all caught up",
+      "action": "Notification settings",
+      "rule": "No unread badge.",
+      "context": null
+    },
+    {
+      "id": "notifications",
+      "title": "Notifications & updates",
+      "art": "notifications",
+      "subtitle": "Your notifications",
+      "action": "Mark all read",
+      "rule": "Group announcements, due reminders and account alerts use distinct treatments.",
+      "context": null
+    },
+    {
+      "id": "permission",
+      "title": "Permission not granted",
+      "art": "secure",
+      "subtitle": "Permission needed",
+      "action": "Open permission settings",
+      "rule": "Explain why and provide a fallback.",
+      "context": null
+    },
+    {
+      "id": "readOnly",
+      "title": "Read-only access",
+      "art": "secure",
+      "subtitle": "You can view this Moment",
+      "action": "Back to group",
+      "rule": "Hide or disable edits according to permissions, not by UI alone.",
+      "context": null
+    },
+    {
+      "id": "restricted",
+      "title": "Access denied",
+      "art": "secure",
+      "subtitle": "You don\u2019t have access",
+      "action": "Back to your Moments",
+      "rule": "Do not reveal restricted content.",
+      "context": null
+    },
+    {
+      "id": "notFound",
+      "title": "Record unavailable",
+      "art": "search",
+      "subtitle": "This record is no longer available",
+      "action": "Go back",
+      "rule": "Deleted, archived or invalid identifiers.",
+      "context": null
+    },
+    {
+      "id": "archived",
+      "title": "Archived Moment",
+      "art": "document",
+      "subtitle": "This Moment is archived",
+      "action": "View history",
+      "rule": "Read-only archive; restore only if authorized.",
+      "context": null
+    },
+    {
+      "id": "completed",
+      "title": "Completed Moment",
+      "art": "check",
+      "subtitle": "What a moment!",
+      "action": "View Memory",
+      "rule": "Recorded facts retained; no new activity by default.",
+      "context": null
+    },
+    {
+      "id": "networkError",
+      "title": "Connection failed",
+      "art": "network",
+      "subtitle": "Couldn\u2019t connect",
+      "action": "Retry",
+      "rule": "Retry safely; retain form values.",
+      "context": null
+    },
+    {
+      "id": "serverError",
+      "title": "Server error",
+      "art": "warning",
+      "subtitle": "Something didn\u2019t go as planned",
+      "action": "Try again",
+      "rule": "Avoid exposing internal stack or raw response.",
+      "context": null
+    },
+    {
+      "id": "maintenance",
+      "title": "Maintenance",
+      "art": "clock",
+      "subtitle": "We\u2019ll be back shortly",
+      "action": "Check again",
+      "rule": "Display service status and retry, no invented ETA.",
+      "context": null
+    },
+    {
+      "id": "updateAvailable",
+      "title": "Update available",
+      "art": "document",
+      "subtitle": "A newer version is available",
+      "action": "Later",
+      "rule": "Optional update is dismissible; no external store link in demo.",
+      "context": null
+    },
+    {
+      "id": "updateRequired",
+      "title": "Update required",
+      "art": "document",
+      "subtitle": "Update Momentra to continue",
+      "action": "Preview update",
+      "rule": "Blocking compatibility gate; preserve safe drafts.",
+      "context": null
+    },
+    {
+      "id": "saveFailed",
+      "title": "Save failed",
+      "art": "warning",
+      "subtitle": "Your changes weren\u2019t saved",
+      "action": "Retry save",
+      "rule": "Keep draft and idempotency key; no success toast.",
+      "context": null
+    },
+    {
+      "id": "validation",
+      "title": "Form validation",
+      "art": "form",
+      "subtitle": "Let\u2019s fix a few details",
+      "action": "Correct fields",
+      "rule": "Field-level errors, focus first invalid.",
+      "context": null
+    },
+    {
+      "id": "discard",
+      "title": "Unsaved changes",
+      "art": "warning",
+      "subtitle": "Discard your changes?",
+      "action": "Keep editing",
+      "rule": "Confirm irreversible discard.",
+      "context": null
+    },
+    {
+      "id": "delete",
+      "title": "Destructive confirmation",
+      "art": "warning",
+      "subtitle": "Delete this draft?",
+      "action": "Cancel",
+      "rule": "Separate confirm action; do not delete financial facts.",
+      "context": null
+    },
+    {
+      "id": "deviceLock",
+      "title": "App locked",
+      "art": "secure",
+      "subtitle": "Welcome back",
+      "action": "Preview unlock",
+      "rule": "Real biometric or PIN is not implemented.",
+      "context": null
+    },
+    {
+      "id": "logout",
+      "title": "Sign out",
+      "art": "secure",
+      "subtitle": "Sign out of Momentra?",
+      "action": "Cancel",
+      "rule": "Clear authenticated session; preserve safe preferences.",
+      "context": null
+    }
+  ],
+  "settingItems": [
+    {
+      "id": "settings",
+      "title": "Global settings",
+      "when": "All contexts",
+      "rule": "Account, security, preferences, help."
+    },
+    {
+      "id": "profile",
+      "title": "Profile & account",
+      "when": "Identity preferences",
+      "rule": "Display name, email preview and account details."
+    },
+    {
+      "id": "preferences",
+      "title": "Language & regional settings",
+      "when": "Locale and display",
+      "rule": "Country, language, currency, timezone."
+    },
+    {
+      "id": "appearance",
+      "title": "Appearance & accessibility",
+      "when": "Display preferences",
+      "rule": "Dark/system/light preview, text size, motion and balance visibility."
+    },
+    {
+      "id": "security",
+      "title": "Privacy & security",
+      "when": "Account protection",
+      "rule": "PIN/biometric controls are illustrative only; not actual auth."
+    },
+    {
+      "id": "notificationSettings",
+      "title": "Notifications",
+      "when": "User preferences",
+      "rule": "Per-context announcements, reminders and quiet hours."
+    },
+    {
+      "id": "connections",
+      "title": "Connected services",
+      "when": "Optional integrations",
+      "rule": "Manual-entry v1; integrations are planned / demo consent only."
+    },
+    {
+      "id": "data",
+      "title": "Data & privacy",
+      "when": "Data access",
+      "rule": "Export preview preferences, review privacy and deletion flows."
+    },
+    {
+      "id": "help",
+      "title": "Help & support",
+      "when": "Support",
+      "rule": "FAQ, contact preview, version and legal links."
+    }
+  ],
+  "toastTypes": [
+    {
+      "id": "success",
+      "title": "Success",
+      "heading": "Saved successfully",
+      "body": "Your expense was recorded in this demo.",
+      "icon": "check",
+      "cta": null,
+      "ms": 3500
+    },
+    {
+      "id": "info",
+      "title": "Information",
+      "heading": "Invitation copied",
+      "body": "Share the demo link with your group.",
+      "icon": "info",
+      "cta": null,
+      "ms": 3500
+    },
+    {
+      "id": "warning",
+      "title": "Warning",
+      "heading": "Budget almost used",
+      "body": "Review the budget before adding another expense.",
+      "icon": "alert",
+      "cta": "View budget",
+      "ms": 6000
+    },
+    {
+      "id": "error",
+      "title": "Error",
+      "heading": "Couldn\u2019t save changes",
+      "body": "Your draft is still available.",
+      "icon": "alert",
+      "cta": "Retry",
+      "ms": 0
+    },
+    {
+      "id": "undo",
+      "title": "Undo / reversible",
+      "heading": "Task marked complete",
+      "body": "You can undo this change.",
+      "icon": "check",
+      "cta": "Undo",
+      "ms": 6500
+    },
+    {
+      "id": "deleted",
+      "title": "Destructive result",
+      "heading": "Draft discarded",
+      "body": "The local draft was removed.",
+      "icon": "trash",
+      "cta": null,
+      "ms": 4000
+    },
+    {
+      "id": "offline",
+      "title": "Offline",
+      "heading": "No connection",
+      "body": "We\u2019ll keep safe changes locally.",
+      "icon": "wifi",
+      "cta": "View queue",
+      "ms": 0
+    },
+    {
+      "id": "queued",
+      "title": "Queued",
+      "heading": "Change queued",
+      "body": "Not posted until synchronization succeeds.",
+      "icon": "clock",
+      "cta": "View queue",
+      "ms": 0
+    },
+    {
+      "id": "sync",
+      "title": "Syncing",
+      "heading": "Syncing changes\u2026",
+      "body": "Please keep this screen open.",
+      "icon": "refresh",
+      "cta": null,
+      "ms": 0
+    },
+    {
+      "id": "syncSuccess",
+      "title": "Sync complete",
+      "heading": "You\u2019re up to date",
+      "body": "Demo queue is empty.",
+      "icon": "check",
+      "cta": null,
+      "ms": 3500
+    },
+    {
+      "id": "permission",
+      "title": "Permission",
+      "heading": "Access unavailable",
+      "body": "You can still use manual entry.",
+      "icon": "secure",
+      "cta": "Settings",
+      "ms": 0
+    },
+    {
+      "id": "validation",
+      "title": "Validation",
+      "heading": "Check the required fields",
+      "body": "Fix the highlighted inputs.",
+      "icon": "alert",
+      "cta": "Edit",
+      "ms": 0
+    },
+    {
+      "id": "duplicate",
+      "title": "Duplicate prevented",
+      "heading": "Already recorded",
+      "body": "Review the existing record instead.",
+      "icon": "copy",
+      "cta": "View",
+      "ms": 6000
+    },
+    {
+      "id": "partial",
+      "title": "Partial success",
+      "heading": "Some items saved",
+      "body": "2 saved, 1 needs review in this example.",
+      "icon": "alert",
+      "cta": "Review",
+      "ms": 0
+    },
+    {
+      "id": "announcement",
+      "title": "New announcement",
+      "heading": "Workshop schedule updated",
+      "body": "Check your Offsite agenda.",
+      "icon": "bell",
+      "cta": "View update",
+      "ms": 6000
+    },
+    {
+      "id": "reminder",
+      "title": "Reminder",
+      "heading": "Rent due tomorrow",
+      "body": "Review your household bills.",
+      "icon": "clock",
+      "cta": "View bill",
+      "ms": 6000
+    },
+    {
+      "id": "upload",
+      "title": "Upload complete",
+      "heading": "Attachment ready",
+      "body": "File metadata saved in this preview.",
+      "icon": "check",
+      "cta": "View",
+      "ms": 4500
+    },
+    {
+      "id": "access",
+      "title": "Access changed",
+      "heading": "Your role was updated",
+      "body": "Review your permissions before editing.",
+      "icon": "secure",
+      "cta": "Details",
+      "ms": 0
+    },
+    {
+      "id": "payment",
+      "title": "Manual money record",
+      "heading": "Contribution recorded",
+      "body": "No money was transferred by Momentra.",
+      "icon": "money",
+      "cta": "View record",
+      "ms": 5000
+    },
+    {
+      "id": "session",
+      "title": "Session expired",
+      "heading": "Sign in to continue",
+      "body": "Your protected workspace is locked.",
+      "icon": "secure",
+      "cta": "Sign in",
+      "ms": 0
+    }
+  ],
+  "tourCopy": [
+    {
+      "label": "WHAT IS MOMENTRA?",
+      "title": "Life happens in moments.",
+      "description": "Momentra brings the money, plans, people and memories behind each moment into one place.",
+      "art": "trip",
+      "accent": "#F5A623",
+      "features": [
+        [
+          "plan",
+          "Plan what matters",
+          "Keep dates, tasks and commitments together."
+        ],
+        [
+          "Expense",
+          "Understand the money",
+          "Track spending, contributions and budgets."
+        ],
+        [
+          "Memory",
+          "Remember the journey",
+          "See progress and preserve meaningful memories."
+        ]
+      ]
+    },
+    {
+      "label": "PERSONAL",
+      "title": "Make your everyday life easier.",
+      "description": "Stay on top of your money and the things you want to achieve \u2014 without losing sight of daily life.",
+      "art": "money",
+      "accent": "#76D9FA",
+      "features": [
+        [
+          "Expense",
+          "Know where your money goes",
+          "Record expenses, bills and income."
+        ],
+        [
+          "goal",
+          "Build toward your goals",
+          "Track savings, habits and milestones."
+        ],
+        [
+          "Life",
+          "Make time for yourself",
+          "Keep plans, wellbeing and reminders together."
+        ]
+      ]
+    },
+    {
+      "label": "GROUP",
+      "title": "Good things happen together.",
+      "description": "Plan a trip, celebrate, share a home or work toward a goal. Everyone sees the parts they\u2019re allowed to access.",
+      "art": "people",
+      "accent": "#BCA8FA",
+      "features": [
+        [
+          "plan",
+          "Organize together",
+          "Dates, bookings, tasks, polls and invitations."
+        ],
+        [
+          "money",
+          "Share costs fairly",
+          "Split expenses, collect contributions and settle up."
+        ],
+        [
+          "people",
+          "Keep everyone connected",
+          "Experiences, shared living, pursuits and community."
+        ]
+      ]
+    },
+    {
+      "label": "BUSINESS",
+      "title": "Bring your business into focus.",
+      "description": "Manage your company\u2019s day-to-day work through dedicated Business Moments, with relevant records and progress.",
+      "art": "purchase",
+      "accent": "#00DCA0",
+      "features": [
+        [
+          "Moments",
+          "Choose your way of working",
+          "Trading, manufacturing, retail or campaigns."
+        ],
+        [
+          "Expense",
+          "Capture what happens",
+          "Sales, purchases, stock, payments and expenses."
+        ],
+        [
+          "Pulse",
+          "See the bigger picture",
+          "Understand operational activity and results."
+        ]
+      ]
+    },
+    {
+      "label": "HOW IT WORKS",
+      "title": "Record once. See the whole picture.",
+      "description": "Use Quick Adds to record a real activity. Momentra connects that record to the relevant views of your Moment.",
+      "art": "plan",
+      "accent": "#F5A623",
+      "features": []
+    },
+    {
+      "label": "YOUR JOURNEY",
+      "title": "Remember how far you\u2019ve come.",
+      "description": "Look back at progress, milestones and stories from the moments you\u2019ve lived, shared and built.",
+      "art": "memory",
+      "accent": "#F5A623",
+      "features": [
+        [
+          "Memory",
+          "Keep a meaningful record",
+          "Notes, achievements and shared memories."
+        ],
+        [
+          "secure",
+          "Your information stays scoped",
+          "Personal stays personal; group and company access follow permissions."
+        ],
+        [
+          "Add",
+          "Start simply",
+          "Manual entry first. No bank account connection is needed to start."
+        ]
+      ]
+    }
+  ],
+  "expanded_states": [
+    {
+      "screenId": "master-index",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Master preview index",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "welcome",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Welcome",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "signin",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Sign in",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "signup",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Create account",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "verify",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Verify email",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "forgot",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Reset password",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "resetSent",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Reset link sent",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "resetPassword",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Set new password",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "authSuccess",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Signed in",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "authSuccess",
+      "state_kind": "success",
+      "prototype_source": "Global V1.4",
+      "title": "Signed in",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "authInvalid",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Invalid credentials",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "authExpired",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Session expired",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "authLocked",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Account temporarily locked",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntro",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "01 \u00b7 What is Momentra?",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntroPersonal",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "02 \u00b7 Your everyday life",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntroGroup",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "03 \u00b7 Better together",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntroBusiness",
+      "state_kind": "screen",
+      "prototype_source": "Business V6",
+      "title": "04 \u00b7 Business in moments",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntroFlow",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "05 \u00b7 Record once, see what changes",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntroMemory",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "06 \u00b7 From moments to memories",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onIntroMemory",
+      "state_kind": "story",
+      "prototype_source": "Global V1.4",
+      "title": "06 \u00b7 From moments to memories",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "onProfile",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Make it yours",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onRegion",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Region & currency",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onContext",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Choose your starting context",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onNotice",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Notification primer",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onSecurity",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "Secure your space",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "onDone",
+      "state_kind": "screen",
+      "prototype_source": "Global V1.4",
+      "title": "You\u2019re ready",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-splash",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Cold start",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-loadPersonal",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Personal loading skeleton",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-loadPersonal",
+      "state_kind": "loading",
+      "prototype_source": "Master V1.7",
+      "title": "Personal loading skeleton",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-loadPersonal",
+      "state_kind": "skeleton",
+      "prototype_source": "Master V1.7",
+      "title": "Personal loading skeleton",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-loadGroup",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Group loading skeleton",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-loadGroup",
+      "state_kind": "loading",
+      "prototype_source": "Master V1.7",
+      "title": "Group loading skeleton",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-loadGroup",
+      "state_kind": "skeleton",
+      "prototype_source": "Master V1.7",
+      "title": "Group loading skeleton",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-loadBusiness",
+      "state_kind": "screen",
+      "prototype_source": "Business V6",
+      "title": "Business loading skeleton",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-refresh",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Pull to refresh",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-saving",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Saving record",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-upload",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Upload in progress",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-offline",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Offline mode",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-offline",
+      "state_kind": "offline",
+      "prototype_source": "Master V1.7",
+      "title": "Offline mode",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-queued",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Offline changes queued",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-sync",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Sync in progress",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-syncConflict",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Conflicting changes",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-partial",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Partial data",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-noResults",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Search no results",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-noNotifications",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "No notifications",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-notifications",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Notifications & updates",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-permission",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Permission not granted",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-readOnly",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Read-only access",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-restricted",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Access denied",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-notFound",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Record unavailable",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-archived",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Archived Moment",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-completed",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Completed Moment",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-networkError",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Connection failed",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-networkError",
+      "state_kind": "error",
+      "prototype_source": "Master V1.7",
+      "title": "Connection failed",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-serverError",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Server error",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-serverError",
+      "state_kind": "error",
+      "prototype_source": "Master V1.7",
+      "title": "Server error",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-maintenance",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Maintenance",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-updateAvailable",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Update available",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-updateRequired",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Update required",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-saveFailed",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Save failed",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-validation",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Form validation",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-validation",
+      "state_kind": "error",
+      "prototype_source": "Master V1.7",
+      "title": "Form validation",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "state-discard",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Unsaved changes",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-delete",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Destructive confirmation",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-deviceLock",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "App locked",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "state-logout",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Sign out",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "toasts",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Toast & snackbar states",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "banners",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Banners & inline alerts",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "dialogConfirm",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Confirmation & undo",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "dialogConfirm",
+      "state_kind": "confirm",
+      "prototype_source": "Master V1.7",
+      "title": "Confirmation & undo",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "dialogConfirm",
+      "state_kind": "sheet",
+      "prototype_source": "Master V1.7",
+      "title": "Confirmation & undo",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "dialogConfirm",
+      "state_kind": "nested",
+      "prototype_source": "Master V1.7",
+      "title": "Confirmation & undo",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "dialogConfirm",
+      "state_kind": "modal",
+      "prototype_source": "Master V1.7",
+      "title": "Confirmation & undo",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "dialogConfirm",
+      "state_kind": "picker",
+      "prototype_source": "Master V1.7",
+      "title": "Confirmation & undo",
+      "from": "html_keyword+csv"
+    },
+    {
+      "screenId": "settings-settings",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Global settings",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-profile",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Profile & account",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-preferences",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Language & regional settings",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-appearance",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Appearance & accessibility",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-security",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Privacy & security",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-notificationSettings",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Notifications",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-connections",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Connected services",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-data",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Data & privacy",
+      "from": "csv_191"
+    },
+    {
+      "screenId": "settings-help",
+      "state_kind": "screen",
+      "prototype_source": "Master V1.7",
+      "title": "Help & support",
+      "from": "csv_191"
+    }
+  ]
+}

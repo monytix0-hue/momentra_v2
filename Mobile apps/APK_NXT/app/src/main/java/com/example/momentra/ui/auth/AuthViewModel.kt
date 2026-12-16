@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.BootstrapIdentity
 import com.example.momentra.data.auth.FirebaseAuthRepository
+import com.example.momentra.data.preferences.OnboardingPreferences
 import com.example.momentra.data.repository.MeRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +20,7 @@ enum class AuthPhase {
     SignedOut,
     Authenticating,
     AuthenticatedBootstrapping,
+    AuthenticatedNeedsSetup,
     Authenticated,
     BootstrapFailed,
 }
@@ -29,6 +31,7 @@ data class AuthUiState(
     val error: String? = null,
     val emailInput: String = "",
     val passwordInput: String = "",
+    val needsFirstUseSetup: Boolean = false,
 )
 
 class AuthViewModel(
@@ -36,6 +39,7 @@ class AuthViewModel(
 ) : AndroidViewModel(application) {
     private val authRepository = FirebaseAuthRepository()
     private val meRepository = MeRepository()
+    private val onboardingPreferences = OnboardingPreferences(application)
 
     private val _state = MutableStateFlow(AuthUiState())
     val state: StateFlow<AuthUiState> = _state.asStateFlow()
@@ -50,7 +54,8 @@ class AuthViewModel(
                     }
                 } else if (_state.value.identity == null &&
                     _state.value.phase != AuthPhase.AuthenticatedBootstrapping &&
-                    _state.value.phase != AuthPhase.Authenticating
+                    _state.value.phase != AuthPhase.Authenticating &&
+                    _state.value.phase != AuthPhase.AuthenticatedNeedsSetup
                 ) {
                     bootstrapAfterAuth(restore = true)
                 }
@@ -96,6 +101,51 @@ class AuthViewModel(
         }
     }
 
+    fun signUp(fullName: String, email: String, password: String) {
+        viewModelScope.launch {
+            _state.update { it.copy(phase = AuthPhase.Authenticating, error = null, emailInput = email) }
+            authRepository.createAccount(email, password).fold(
+                onSuccess = {
+                    authRepository.sendEmailVerification()
+                    // Stay signed-out visually until verified path; Firebase session may exist.
+                    _state.update {
+                        it.copy(
+                            phase = AuthPhase.SignedOut,
+                            error = null,
+                            emailInput = email,
+                            passwordInput = "",
+                        )
+                    }
+                },
+                onFailure = { e ->
+                    _state.update {
+                        it.copy(phase = AuthPhase.SignedOut, error = e.message ?: "Could not create account")
+                    }
+                },
+            )
+        }
+    }
+
+    fun sendPasswordReset(email: String) {
+        viewModelScope.launch {
+            authRepository.sendPasswordReset(email).fold(
+                onSuccess = {
+                    // Generic confirmation — do not reveal account existence in UI copy.
+                    _state.update { it.copy(error = null) }
+                },
+                onFailure = {
+                    // Still show generic success path from navigator; keep error null for enumeration safety.
+                    _state.update { it.copy(error = null) }
+                },
+            )
+        }
+    }
+
+    fun confirmNewPassword(_password: String) {
+        // Production reset completes via email deep link / oobCode. Local preview returns to sign-in.
+        _state.update { it.copy(error = null, passwordInput = "") }
+    }
+
     fun signOut() {
         authRepository.signOut()
         ApiClient.clearAuthToken()
@@ -105,6 +155,13 @@ class AuthViewModel(
     fun retryBootstrap() {
         if (authRepository.currentUser != null) {
             bootstrapAfterAuth(restore = true)
+        }
+    }
+
+    fun completeFirstUseSetup() {
+        onboardingPreferences.firstUseCompleted = true
+        _state.update {
+            it.copy(phase = AuthPhase.Authenticated, needsFirstUseSetup = false)
         }
     }
 
@@ -119,13 +176,19 @@ class AuthViewModel(
             ApiClient.warmAuthToken()
             meRepository.getBootstrap().fold(
                 onSuccess = { identity ->
+                    val needsSetup = !onboardingPreferences.firstUseCompleted && !restore
                     _state.update {
                         AuthUiState(
-                            phase = AuthPhase.Authenticated,
+                            phase = if (needsSetup) {
+                                AuthPhase.AuthenticatedNeedsSetup
+                            } else {
+                                AuthPhase.Authenticated
+                            },
                             identity = identity,
                             error = null,
                             emailInput = it.emailInput,
                             passwordInput = "",
+                            needsFirstUseSetup = needsSetup,
                         )
                     }
                 },

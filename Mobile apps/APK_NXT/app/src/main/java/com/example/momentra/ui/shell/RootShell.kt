@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -51,7 +52,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.R
 import com.example.momentra.data.api.BootstrapIdentity
+import com.example.momentra.data.preferences.LocalSecurityPreferences
+import com.example.momentra.ui.global.GlobalDialogConfirmScreen
+import com.example.momentra.ui.global.GlobalSettingsHost
+import com.example.momentra.ui.global.GlobalSettingsPage
 import com.example.momentra.ui.reference.Nxt01ReferenceHost
+import com.example.momentra.ui.reference.PersonalPulseScreen
 import com.example.momentra.ui.theme.MomentraTokens
 
 @Composable
@@ -59,11 +65,19 @@ fun RootShell(
     identity: BootstrapIdentity?,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
+    initialContext: AppContext = AppContext.Personal,
 ) {
-    var context by rememberSaveable { mutableStateOf(AppContext.Personal) }
+    val appContext = LocalContext.current
+    var context by rememberSaveable { mutableStateOf(initialContext) }
     var destination by rememberSaveable { mutableStateOf(ShellDestination.Pulse) }
     var headerAction by remember { mutableStateOf<String?>(null) }
     var showNxt01References by rememberSaveable { mutableStateOf(false) }
+    var showSettings by rememberSaveable { mutableStateOf(false) }
+    var settingsPage by rememberSaveable { mutableStateOf(GlobalSettingsPage.Hub) }
+    var showSignOutConfirm by rememberSaveable { mutableStateOf(false) }
+    val security = remember(appContext) { LocalSecurityPreferences(appContext) }
+    var appLockEnabled by rememberSaveable { mutableStateOf(security.appLockEnabled) }
+    var hideBalances by rememberSaveable { mutableStateOf(security.hideBalances) }
     // QR only when authorized + relevant — never on Personal (NR01: no QR/360/Refer).
     val showContextualQr = false
 
@@ -122,7 +136,11 @@ fun RootShell(
                                 )
                             }
                             IconButton(
-                                onClick = { headerAction = "Profile" },
+                                onClick = {
+                                    headerAction = null
+                                    settingsPage = GlobalSettingsPage.Hub
+                                    showSettings = true
+                                },
                                 modifier = Modifier
                                     .size(48.dp)
                                     .semantics { contentDescription = "Profile" },
@@ -163,6 +181,42 @@ fun RootShell(
             )
         },
     ) { innerPadding ->
+        if (showSignOutConfirm) {
+            GlobalDialogConfirmScreen(
+                onConfirm = onSignOut,
+                onCancel = { showSignOutConfirm = false },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            )
+            return@Scaffold
+        }
+
+        if (showSettings) {
+            GlobalSettingsHost(
+                page = settingsPage,
+                displayName = identity?.displayName.orEmpty(),
+                email = identity?.email.orEmpty(),
+                appLockEnabled = appLockEnabled,
+                hideBalances = hideBalances,
+                onOpen = { settingsPage = it },
+                onBack = { showSettings = false },
+                onAppLock = {
+                    appLockEnabled = it
+                    security.appLockEnabled = it
+                },
+                onHideBalances = {
+                    hideBalances = it
+                    security.hideBalances = it
+                },
+                onSignOut = { showSignOutConfirm = true },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            )
+            return@Scaffold
+        }
+
         if (showNxt01References) {
             Nxt01ReferenceHost(
                 onClose = { showNxt01References = false },
@@ -176,27 +230,23 @@ fun RootShell(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-                .padding(horizontal = 16.dp),
+                .padding(innerPadding),
         ) {
             when {
                 headerAction != null -> {
                     UnavailablePanel(
                         title = when (headerAction) {
-                            "Profile" -> "Global settings"
-                            "New" -> "New"
-                            "Alerts" -> "Alerts"
+                            "New" -> "Quick Add"
+                            "Alerts" -> "Notifications & updates"
                             else -> headerAction.orEmpty()
                         },
                         body = when (headerAction) {
-                            "Profile" ->
-                                "Profile opens global settings (full Global States surface is NR03). " +
-                                    "Signed in as ${identity?.email ?: identity?.userId ?: "unknown"}."
                             "New" ->
-                                "NXT-01 reference screens validate design-system fidelity (PREVIEW_FIXTURE only)."
+                                "Global Quick Add entry. Context-specific Quick Adds ship with Personal/Group/Business surfaces."
+                            "Alerts" ->
+                                "Locator: state-notifications · empty and populated notification trays are Global app states."
                             else ->
-                                "This action is registered incomplete for NR01. No simulated content. " +
-                                    "No QR, 360, Refer, or Circle on Personal."
+                                "This action is registered incomplete. No simulated content."
                         },
                         accent = contextFill,
                         footer = {
@@ -206,10 +256,13 @@ fun RootShell(
                                         headerAction = null
                                         showNxt01References = true
                                     }) {
-                                        Text("Open NXT-01 references", color = MomentraTokens.GlobalPrimary)
+                                        Text("Open NXT references (DEBUG)", color = MomentraTokens.GlobalPrimary)
                                     }
                                 }
-                                TextButton(onClick = onSignOut) {
+                                TextButton(onClick = { headerAction = null }) {
+                                    Text("Close", color = MomentraTokens.Muted)
+                                }
+                                TextButton(onClick = { showSignOutConfirm = true }) {
                                     Text("Sign out", color = MomentraTokens.Muted)
                                 }
                             }
@@ -229,17 +282,23 @@ fun RootShell(
                 context == AppContext.Group -> {
                     UnavailablePanel(
                         title = "Group deferred",
-                        body = "Group feature trees are deferred to NR06. " +
-                            "No fictitious active group. Invite QR only when authorized (not in NR01).",
+                        body = "Group feature trees are deferred beyond NXT-02 Global. " +
+                            "No fictitious active group. Invite QR only when authorized.",
                         accent = MomentraTokens.Group,
+                    )
+                }
+
+                context == AppContext.Personal && destination == ShellDestination.Pulse -> {
+                    PersonalPulseScreen(
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
 
                 else -> {
                     UnavailablePanel(
                         title = "${destination.name} — not implemented",
-                        body = "Personal ${destination.name} content ships after NR01 foundation " +
-                            "(NR04–NR05). Honest unavailable state — not live data.",
+                        body = "Personal ${destination.name} content ships after Global (NXT-03+). " +
+                            "Honest unavailable state — not live data.",
                         accent = contextFill,
                     )
                 }

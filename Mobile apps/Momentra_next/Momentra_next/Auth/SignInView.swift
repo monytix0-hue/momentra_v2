@@ -4,6 +4,8 @@ import UIKit
 struct SignInView: View {
     @EnvironmentObject private var auth: AuthViewModel
     @State private var showNxt01References = false
+    var onForgotPassword: (() -> Void)? = nil
+    var onCreateAccount: (() -> Void)? = nil
 
     var body: some View {
         Group {
@@ -27,15 +29,26 @@ struct SignInView: View {
                     .frame(height: 72)
                     .accessibilityLabel("Momentra")
                     .accessibilityAddTraits(.isHeader)
-                Text("Sign in with your Momentra account. No demo login.")
+                Text("Good to see you.")
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(MomentraTokens.text)
+                Text("Sign in to continue your moments.")
                     .font(.system(size: 14))
                     .foregroundStyle(MomentraTokens.muted)
                     .multilineTextAlignment(.center)
-                    .padding(.top, 4)
-                    .padding(.bottom, 12)
+                    .padding(.bottom, 8)
 
                 MomentraTextField(label: "Email", text: $auth.emailInput)
                 MomentraTextField(label: "Password", text: $auth.passwordInput, isSecure: true)
+
+                if let onForgotPassword {
+                    HStack {
+                        Spacer()
+                        Button("Forgot password?", action: onForgotPassword)
+                            .font(.system(size: 13))
+                            .foregroundStyle(MomentraTokens.muted)
+                    }
+                }
 
                 if let error = auth.error, !error.isEmpty {
                     Text(error)
@@ -56,8 +69,12 @@ struct SignInView: View {
                     }
                 }
 
+                if let onCreateAccount {
+                    MomentraTertiaryButton(title: "New here? Create account", action: onCreateAccount)
+                }
+
                 #if DEBUG
-                Button("NXT-01 references (DEBUG · PREVIEW_FIXTURE)") {
+                Button("NXT references (DEBUG · PREVIEW_FIXTURE)") {
                     showNxt01References = true
                 }
                 .font(.system(size: 12))

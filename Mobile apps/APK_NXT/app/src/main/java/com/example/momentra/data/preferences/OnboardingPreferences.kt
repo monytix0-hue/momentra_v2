@@ -62,6 +62,11 @@ class LocalSecurityPreferences(context: Context) {
         get() = prefs.getInt("auto_lock_min", 5)
         set(v) = prefs.edit().putInt("auto_lock_min", v).apply()
 
+    /** Local device PIN for app-lock only — never a server credential. */
+    var localPin: String?
+        get() = prefs.getString("local_pin", null)
+        set(v) = prefs.edit().putString("local_pin", v).apply()
+
     fun clearOnLogout() {
         // Keep device prefs; clear nothing user-scoped that could leak across accounts beyond lock flags.
         // Session presentation caches are cleared by ApiClient / AuthViewModel.
