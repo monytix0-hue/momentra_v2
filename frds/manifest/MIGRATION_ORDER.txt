@@ -135,6 +135,8 @@ V136__trip_expense_taxonomy.sql
 
 V137__personal_custom_expense_categories.sql
 V138__community_ledger.sql
+V139__community_rsvp_occurrence.sql
+V140__community_governance_capabilities.sql
 V141__biz_business_plan_target.sql
 V142__biz_business_update.sql
 V143__biz_document_registry.sql

@@ -1341,6 +1341,48 @@ export const attendanceSchema = z
   })
   .strict();
 
+export const seriesSchema = z
+  .object({
+    title: z.string().min(1).max(500),
+    description: z.string().max(2000).optional(),
+    schedule: z.string().min(1).max(100).default('One-off'),
+    recurrenceRule: z.string().min(1).max(200).default('FREQ=ONCE'),
+  })
+  .strict();
+
+export const occurrenceSchema = z
+  .object({
+    startsAt: z
+      .string()
+      .refine((s) => !Number.isNaN(Date.parse(s)), { message: 'Invalid ISO datetime' }),
+    endsAt: z
+      .string()
+      .refine((s) => !Number.isNaN(Date.parse(s)), { message: 'Invalid ISO datetime' }),
+    capacity: z.number().int().nonnegative().default(0),
+  })
+  .strict();
+
+export const occurrenceUpdateSchema = z
+  .object({
+    startsAt: z
+      .string()
+      .refine((s) => !Number.isNaN(Date.parse(s)), { message: 'Invalid ISO datetime' })
+      .optional(),
+    endsAt: z
+      .string()
+      .refine((s) => !Number.isNaN(Date.parse(s)), { message: 'Invalid ISO datetime' })
+      .optional(),
+    capacity: z.number().int().nonnegative().optional(),
+    status: z.enum(['SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED', 'ARCHIVED']).optional(),
+  })
+  .strict();
+
+export const rsvpSchema = z
+  .object({
+    participantId: z.string().uuid(),
+  })
+  .strict();
+
 export const livingRuleSchema = z
   .object({
     title: z.string().min(1).max(500),
@@ -1443,6 +1485,207 @@ export async function recordAttendanceCommand(
     },
   });
   return result;
+}
+
+export async function createSeriesCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  body: z.infer<typeof seriesSchema>
+) {
+  await assertGroupMember(client, ctx, momentId);
+  const result = await collaborationService.createSeries(client, ctx, momentId, body);
+  await recordCommandSideEffects(client, ctx, {
+    eventName: 'SeriesCreated',
+    domainCode: 'GROUP',
+    aggregateType: 'ACTIVITY_SERIES',
+    aggregateId: result.seriesId,
+    scopeType: 'MOMENT',
+    scopeId: momentId,
+    payload: { seriesId: result.seriesId, momentId },
+    auditActionCode: 'ACTIVITY_SERIES_CREATE',
+    auditResourceType: 'ACTIVITY_SERIES',
+    auditResourceId: result.seriesId,
+    afterSnapshot: result,
+    activity: {
+      domainCode: 'GROUP',
+      momentId,
+      activityCode: 'GROUP_ACTIVITY_SERIES_CREATED',
+      title: body.title,
+      payload: { seriesId: result.seriesId },
+    },
+  });
+  return result;
+}
+
+export async function createOccurrenceCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  seriesId: string,
+  body: z.infer<typeof occurrenceSchema>
+) {
+  await assertGroupMember(client, ctx, momentId);
+  const result = await collaborationService.createOccurrence(client, ctx, momentId, seriesId, body);
+  await recordCommandSideEffects(client, ctx, {
+    eventName: 'OccurrenceCreated',
+    domainCode: 'GROUP',
+    aggregateType: 'ACTIVITY_OCCURRENCE',
+    aggregateId: result.occurrenceId,
+    scopeType: 'MOMENT',
+    scopeId: momentId,
+    payload: { occurrenceId: result.occurrenceId, seriesId, momentId },
+    auditActionCode: 'ACTIVITY_OCCURRENCE_CREATE',
+    auditResourceType: 'ACTIVITY_OCCURRENCE',
+    auditResourceId: result.occurrenceId,
+    afterSnapshot: result,
+    activity: {
+      domainCode: 'GROUP',
+      momentId,
+      activityCode: 'GROUP_ACTIVITY_OCCURRENCE_CREATED',
+      title: 'Occurrence',
+      payload: { occurrenceId: result.occurrenceId, seriesId },
+    },
+  });
+  return result;
+}
+
+export async function registerRsvpCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  occurrenceId: string,
+  body: z.infer<typeof rsvpSchema>
+) {
+  await assertGroupMember(client, ctx, momentId);
+  const result = await collaborationService.registerRsvp(client, ctx, momentId, occurrenceId, body);
+  await recordCommandSideEffects(client, ctx, {
+    eventName: 'RsvpRegistered',
+    domainCode: 'GROUP',
+    aggregateType: 'ACTIVITY_REGISTRATION',
+    aggregateId: result.registrationId,
+    scopeType: 'MOMENT',
+    scopeId: momentId,
+    payload: {
+      registrationId: result.registrationId,
+      participantId: body.participantId,
+      occurrenceId,
+      status: result.status,
+    },
+    auditActionCode: 'RSVP_REGISTER',
+    auditResourceType: 'ACTIVITY_REGISTRATION',
+    auditResourceId: result.registrationId,
+    afterSnapshot: result,
+    activity: {
+      domainCode: 'GROUP',
+      momentId,
+      activityCode: 'GROUP_RSVP_REGISTERED',
+      title: result.status,
+      payload: { registrationId: result.registrationId, participantId: body.participantId },
+    },
+  });
+  return result;
+}
+
+export async function cancelRsvpCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  occurrenceId: string,
+  participantId: string
+) {
+  await assertGroupMember(client, ctx, momentId);
+  const result = await collaborationService.cancelRsvp(client, ctx, momentId, occurrenceId, participantId);
+  await recordCommandSideEffects(client, ctx, {
+    eventName: 'RsvpCancelled',
+    domainCode: 'GROUP',
+    aggregateType: 'ACTIVITY_REGISTRATION',
+    aggregateId: occurrenceId,
+    scopeType: 'MOMENT',
+    scopeId: momentId,
+    payload: { participantId, occurrenceId, cancelled: result.cancelled },
+    auditActionCode: 'RSVP_CANCEL',
+    auditResourceType: 'ACTIVITY_REGISTRATION',
+    auditResourceId: occurrenceId,
+    afterSnapshot: result,
+    activity: {
+      domainCode: 'GROUP',
+      momentId,
+      activityCode: 'GROUP_RSVP_CANCELLED',
+      title: 'RSVP cancelled',
+      payload: { participantId, occurrenceId },
+    },
+  });
+  return result;
+}
+
+export async function updateOccurrenceCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  seriesId: string,
+  occurrenceId: string,
+  body: z.infer<typeof occurrenceUpdateSchema>
+) {
+  await assertGroupMember(client, ctx, momentId);
+  const result = await collaborationService.updateOccurrence(
+    client,
+    ctx,
+    momentId,
+    seriesId,
+    occurrenceId,
+    body
+  );
+  await recordCommandSideEffects(client, ctx, {
+    eventName: 'OccurrenceUpdated',
+    domainCode: 'GROUP',
+    aggregateType: 'ACTIVITY_OCCURRENCE',
+    aggregateId: occurrenceId,
+    scopeType: 'MOMENT',
+    scopeId: momentId,
+    payload: { occurrenceId, seriesId, ...body },
+    auditActionCode: 'ACTIVITY_OCCURRENCE_UPDATE',
+    auditResourceType: 'ACTIVITY_OCCURRENCE',
+    auditResourceId: occurrenceId,
+    afterSnapshot: result,
+    activity: {
+      domainCode: 'GROUP',
+      momentId,
+      activityCode: 'GROUP_ACTIVITY_OCCURRENCE_UPDATED',
+      title: 'Occurrence updated',
+      payload: { occurrenceId, seriesId },
+    },
+  });
+  return result;
+}
+
+export async function listRegistrations(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  occurrenceId: string
+) {
+  await assertGroupMember(client, ctx, momentId);
+  return collaborationService.listRegistrations(client, ctx, momentId, occurrenceId);
+}
+
+export async function listSeries(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string
+) {
+  await assertGroupMember(client, ctx, momentId);
+  return collaborationService.listSeries(client, ctx, momentId);
+}
+
+export async function listOccurrences(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  seriesId: string
+) {
+  await assertGroupMember(client, ctx, momentId);
+  return collaborationService.listOccurrences(client, ctx, momentId, seriesId);
 }
 
 export async function createLivingRuleCommand(

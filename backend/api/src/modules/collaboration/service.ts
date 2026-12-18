@@ -1706,15 +1706,28 @@ export async function recordAttendance(
     resourceType: 'ATTENDANCE',
     momentId,
   });
+  // Check-in (ATTENDED) requires a Going (CONFIRMED) RSVP on some occurrence of this moment.
+  if (body.attendanceStatus === 'ATTENDED') {
+    const rsvp = await client.query<{ n: string }>(
+      `SELECT COUNT(*)::text AS n FROM collaboration.activity_registration
+       WHERE moment_id = $1 AND participant_id = $2 AND status = 'CONFIRMED'`,
+      [momentId, body.participantId]
+    );
+    if (parseInt(rsvp.rows[0]!.n, 10) === 0) {
+      throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Check-in requires a Going RSVP', 400);
+    }
+  }
+  const existing = await client.query<{ attendance_id: string }>(
+    `SELECT attendance_id FROM collaboration.attendance WHERE moment_id = $1 AND participant_id = $2`,
+    [momentId, body.participantId]
+  );
+  if (existing.rows[0]) {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Attendance already recorded for this member on this moment', 400);
+  }
   const r = await client.query<{ attendance_id: string }>(
     `INSERT INTO collaboration.attendance (
        moment_id, participant_id, attendance_status, note, checked_at, updated_at
      ) VALUES ($1, $2, $3, $4, now(), now())
-     ON CONFLICT (moment_id, participant_id) DO UPDATE
-       SET attendance_status = EXCLUDED.attendance_status,
-           note = EXCLUDED.note,
-           checked_at = now(),
-           updated_at = now()
      RETURNING attendance_id`,
     [momentId, body.participantId, body.attendanceStatus, body.note ?? null]
   );
@@ -1919,4 +1932,280 @@ export async function createOwnershipRecord(
     ]
   );
   return { ownershipRecordId: r.rows[0]!.ownership_record_id, momentId };
+}
+
+export async function createSeries(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  body: { title: string; description?: string; schedule?: string; recurrenceRule?: string }
+): Promise<{ seriesId: string; momentId: string }> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'ACTIVITY_CREATE',
+    resourceType: 'ACTIVITY_SERIES',
+    momentId,
+  });
+  const r = await client.query<{ series_id: string }>(
+    `INSERT INTO collaboration.activity_series (
+       moment_id, title, description, schedule, recurrence_rule, status, version
+     ) VALUES ($1, $2, $3, $4, $5, 'ACTIVE', 1)
+     RETURNING series_id`,
+    [
+      momentId,
+      body.title,
+      body.description ?? null,
+      body.schedule ?? 'One-off',
+      body.recurrenceRule ?? 'FREQ=ONCE',
+    ]
+  );
+  return { seriesId: r.rows[0]!.series_id, momentId };
+}
+
+export async function createOccurrence(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  seriesId: string,
+  body: { startsAt: string; endsAt: string; capacity?: number }
+): Promise<{ occurrenceId: string; seriesId: string; momentId: string }> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'ACTIVITY_CREATE',
+    resourceType: 'ACTIVITY_OCCURRENCE',
+    momentId,
+  });
+  const r = await client.query<{ occurrence_id: string }>(
+    `INSERT INTO collaboration.activity_occurrence (
+       series_id, moment_id, starts_at, ends_at, capacity, status, version
+     ) VALUES ($1, $2, $3, $4, $5, 'SCHEDULED', 1)
+     RETURNING occurrence_id`,
+    [seriesId, momentId, body.startsAt, body.endsAt, body.capacity ?? 0]
+  );
+  return { occurrenceId: r.rows[0]!.occurrence_id, seriesId, momentId };
+}
+
+export async function registerRsvp(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  occurrenceId: string,
+  body: { participantId: string }
+): Promise<{ registrationId: string; status: string; momentId: string; occurrenceId: string }> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'RSVP_REGISTER',
+    resourceType: 'ACTIVITY_REGISTRATION',
+    momentId,
+  });
+
+  // Occurrence must exist and not be cancelled.
+  const occ = await client.query<{ status: string; capacity: number }>(
+    `SELECT status, capacity FROM collaboration.activity_occurrence
+     WHERE occurrence_id = $1 AND moment_id = $2`,
+    [occurrenceId, momentId]
+  );
+  if (!occ.rows[0]) {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Occurrence not found', 404);
+  }
+  if (occ.rows[0].status === 'CANCELLED') {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Registrations closed for cancelled occurrence', 400);
+  }
+
+  // Count current confirmed registrations.
+  const confirmed = await client.query<{ n: string }>(
+    `SELECT COUNT(*)::text AS n FROM collaboration.activity_registration
+     WHERE occurrence_id = $1 AND status = 'CONFIRMED'`,
+    [occurrenceId]
+  );
+  const acceptedCount = parseInt(confirmed.rows[0]!.n, 10);
+
+  const status = acceptedCount < occ.rows[0].capacity ? 'CONFIRMED' : 'WAITLISTED';
+
+  const r = await client.query<{ registration_id: string }>(
+    `INSERT INTO collaboration.activity_registration (
+       occurrence_id, moment_id, participant_id, status, version
+     ) VALUES ($1, $2, $3, $4, 1)
+     ON CONFLICT (occurrence_id, participant_id) DO UPDATE
+       SET status = EXCLUDED.status,
+           updated_at = now()
+     RETURNING registration_id`,
+    [occurrenceId, momentId, body.participantId, status]
+  );
+  return {
+    registrationId: r.rows[0]!.registration_id,
+    status,
+    momentId,
+    occurrenceId,
+  };
+}
+
+export async function cancelRsvp(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  occurrenceId: string,
+  participantId: string
+): Promise<{ cancelled: boolean; momentId: string; occurrenceId: string }> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'RSVP_CANCEL',
+    resourceType: 'ACTIVITY_REGISTRATION',
+    momentId,
+  });
+  const r = await client.query(
+    `UPDATE collaboration.activity_registration
+     SET status = 'CANCELLED', updated_at = now()
+     WHERE occurrence_id = $1 AND participant_id = $2 AND status <> 'CANCELLED'
+     RETURNING registration_id`,
+    [occurrenceId, participantId]
+  );
+  return { cancelled: r.rowCount! > 0, momentId, occurrenceId };
+}
+
+export async function listRegistrations(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  occurrenceId: string
+): Promise<{
+  momentId: string;
+  occurrenceId: string;
+  items: Array<{ registrationId: string; participantId: string; status: string; registeredAt: string }>;
+  waitlistCount: number;
+}> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'GROUP_ACCESS',
+    resourceType: 'MOMENT',
+    momentId,
+  });
+  const rows = await client.query<{
+    registration_id: string;
+    participant_id: string;
+    status: string;
+    registered_at: Date;
+  }>(
+    `SELECT registration_id, participant_id, status, registered_at
+     FROM collaboration.activity_registration
+     WHERE occurrence_id = $1 AND moment_id = $2
+     ORDER BY registered_at DESC
+     LIMIT 500`,
+    [occurrenceId, momentId]
+  );
+  const items = rows.rows.map((r) => ({
+    registrationId: r.registration_id,
+    participantId: r.participant_id,
+    status: r.status,
+    registeredAt: r.registered_at.toISOString(),
+  }));
+  const waitlistCount = items.filter((i) => i.status === 'WAITLISTED').length;
+  return { momentId, occurrenceId, items, waitlistCount };
+}
+
+export async function updateOccurrence(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  seriesId: string,
+  occurrenceId: string,
+  body: { startsAt?: string; endsAt?: string; capacity?: number; status?: string }
+): Promise<{ occurrenceId: string; seriesId: string; momentId: string }> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'ACTIVITY_CREATE',
+    resourceType: 'ACTIVITY_OCCURRENCE',
+    momentId,
+  });
+  const fields: string[] = [];
+  const values: unknown[] = [];
+  let idx = 1;
+  if (body.startsAt !== undefined) { fields.push(`starts_at = $${idx++}`); values.push(body.startsAt); }
+  if (body.endsAt !== undefined) { fields.push(`ends_at = $${idx++}`); values.push(body.endsAt); }
+  if (body.capacity !== undefined) { fields.push(`capacity = $${idx++}`); values.push(body.capacity); }
+  if (body.status !== undefined) { fields.push(`status = $${idx++}`); values.push(body.status); }
+  if (fields.length === 0) {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'No fields to update', 400);
+  }
+  fields.push(`updated_at = now()`);
+  const r = await client.query<{ occurrence_id: string }>(
+    `UPDATE collaboration.activity_occurrence
+     SET ${fields.join(', ')}
+     WHERE occurrence_id = $${idx} AND moment_id = $${idx + 1}
+     RETURNING occurrence_id`,
+    [...values, occurrenceId, momentId]
+  );
+  if (!r.rows[0]) {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Occurrence not found', 404);
+  }
+  // Guard: capacity cannot be reduced below accepted registrations.
+  if (body.capacity !== undefined) {
+    const accepted = await client.query<{ n: string }>(
+      `SELECT COUNT(*)::text AS n FROM collaboration.activity_registration
+       WHERE occurrence_id = $1 AND status = 'CONFIRMED'`,
+      [occurrenceId]
+    );
+    const acceptedCount = parseInt(accepted.rows[0]!.n, 10);
+    if (acceptedCount > body.capacity) {
+      throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Capacity below accepted registrations', 400);
+    }
+  }
+  return { occurrenceId: r.rows[0]!.occurrence_id, seriesId, momentId };
+}
+
+export async function listSeries(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string
+): Promise<{
+  momentId: string;
+  items: Array<{ seriesId: string; title: string; schedule: string; status: string }>;
+}> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'GROUP_ACCESS',
+    resourceType: 'MOMENT',
+    momentId,
+  });
+  const rows = await client.query<{ series_id: string; title: string; schedule: string; status: string }>(
+    `SELECT series_id, title, schedule, status
+     FROM collaboration.activity_series
+     WHERE moment_id = $1
+     ORDER BY created_at DESC
+     LIMIT 200`,
+    [momentId]
+  );
+  return {
+    momentId,
+    items: rows.rows.map((r) => ({ seriesId: r.series_id, title: r.title, schedule: r.schedule, status: r.status })),
+  };
+}
+
+export async function listOccurrences(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  seriesId: string
+): Promise<{
+  momentId: string;
+  seriesId: string;
+  items: Array<{ occurrenceId: string; startsAt: string; endsAt: string; capacity: number; status: string }>;
+}> {
+  await assertGovernanceAllowed(client, ctx, {
+    actionCode: 'GROUP_ACCESS',
+    resourceType: 'MOMENT',
+    momentId,
+  });
+  const rows = await client.query<{ occurrence_id: string; starts_at: Date; ends_at: Date; capacity: number; status: string }>(
+    `SELECT occurrence_id, starts_at, ends_at, capacity, status
+     FROM collaboration.activity_occurrence
+     WHERE series_id = $1 AND moment_id = $2
+     ORDER BY starts_at DESC
+     LIMIT 200`,
+    [seriesId, momentId]
+  );
+  return {
+    momentId,
+    seriesId,
+    items: rows.rows.map((r) => ({
+      occurrenceId: r.occurrence_id,
+      startsAt: r.starts_at.toISOString(),
+      endsAt: r.ends_at.toISOString(),
+      capacity: r.capacity,
+      status: r.status,
+    })),
+  };
 }
