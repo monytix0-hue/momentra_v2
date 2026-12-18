@@ -5,7 +5,7 @@ HTTP,Mount /v1/biz,WP-P2.x,v1Router.use('/biz' bizRouter),EXPORTED_NXT_B01,MOUNT
 HTTP,GET /v1/biz/foundation,biz router,modules/biz/router.ts,EXPORTED_NXT_B01,IMPLEMENTED,PRESENT,Foundation probe
 HTTP,Company CRUD/membership/invites/roles (8 routes),biz router,company-commands + router,EXPORTED_NXT_B01,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Requires runtime gate + authz; OpenAPI reconciled in NXT-B01
 HTTP,Moment types discovery,moment-types.ts,GET /v1/biz/moment-types,EXPORTED_NXT_B01,IMPLEMENTED,PRESENT,Five canonical types; industryWorkflowsImplemented=false
-HTTP,Moment setup/activate/lifecycle/capabilities,moment-commands,router moment routes,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Company workspace Phase 2
+HTTP,Moment setup/activate/lifecycle/capabilities,moment-commands,router moment routes,EXPORTED_NXT_B01,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,NXT-B02 clients bind setup-drafts/PATCH setup/validate/activate; OpenAPI from B01
 HTTP,POST /v1/biz/commands,command-executor,router,EXPORTED_NXT_B01,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Gateway for domain commands; architecture-only cmds not fabricated as REST
 HTTP,Master queries (products/categories/parties/locations/channels/uoms),master-queries,router GETs,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Shared master data reads
 HTTP,Approvals queue/policies/requests,approval-*,router GETs,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Lifecycle cmds present; some domain approval engines deferred

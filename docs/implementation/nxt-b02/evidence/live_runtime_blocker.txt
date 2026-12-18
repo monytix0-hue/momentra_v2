@@ -1,0 +1,1 @@
+Docker socket absent; live gates BLOCKED

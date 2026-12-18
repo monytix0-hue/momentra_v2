@@ -1,19 +1,24 @@
 package com.example.momentra.data.repository
 
+import com.example.momentra.data.api.ActivateBizMomentBody
 import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.BizCompanyContextDto
 import com.example.momentra.data.api.BizCompanyDto
+import com.example.momentra.data.api.BizCompanyScopedBody
 import com.example.momentra.data.api.BizCompanySummaryDto
 import com.example.momentra.data.api.BizFoundationDto
 import com.example.momentra.data.api.BizInviteResultDto
 import com.example.momentra.data.api.BizMembershipDto
 import com.example.momentra.data.api.BizMomentDto
 import com.example.momentra.data.api.BizRedeemInviteResultDto
+import com.example.momentra.data.api.BizSetupValidateDto
 import com.example.momentra.data.api.CreateBizCompanyBody
 import com.example.momentra.data.api.CreateBizCompanyResultDto
+import com.example.momentra.data.api.CreateBizSetupDraftBody
 import com.example.momentra.data.api.InviteBizMemberBody
 import com.example.momentra.data.api.RevokeBizAccessBody
 import com.example.momentra.data.api.UpdateBizCompanySettingsBody
+import com.example.momentra.data.api.UpdateBizSetupBody
 import retrofit2.HttpException
 import java.util.UUID
 
@@ -129,6 +134,86 @@ class BusinessRepository(
 
     suspend fun listMoments(companyId: String): Result<List<BizMomentDto>> = runCatching {
         mapHttp { api.listMoments(companyId).data.items }
+    }
+
+    suspend fun createSetupDraft(
+        companyId: String,
+        momentType: String,
+        displayName: String,
+        description: String? = null,
+        operatingModel: String? = null,
+        setupConfig: Map<String, Any?> = emptyMap(),
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<BizMomentDto> = runCatching {
+        mapHttp {
+            api.createSetupDraft(
+                companyId = companyId,
+                idempotencyKey = idempotencyKey,
+                body = CreateBizSetupDraftBody(
+                    momentType = momentType,
+                    displayName = displayName.trim(),
+                    description = description?.trim()?.takeIf { it.isNotEmpty() },
+                    operatingModel = operatingModel,
+                    setupConfig = setupConfig,
+                ),
+            ).data
+        }
+    }
+
+    suspend fun updateSetup(
+        momentId: String,
+        companyId: String,
+        displayName: String? = null,
+        description: String? = null,
+        operatingModel: String? = null,
+        setupConfig: Map<String, Any?>? = null,
+        expectedVersion: Int? = null,
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<BizMomentDto> = runCatching {
+        mapHttp {
+            api.updateSetup(
+                momentId = momentId,
+                idempotencyKey = idempotencyKey,
+                body = UpdateBizSetupBody(
+                    companyId = companyId,
+                    displayName = displayName?.trim(),
+                    description = description?.trim()?.takeIf { it.isNotEmpty() },
+                    operatingModel = operatingModel,
+                    setupConfig = setupConfig,
+                    expectedVersion = expectedVersion,
+                ),
+            ).data
+        }
+    }
+
+    suspend fun validateSetup(
+        momentId: String,
+        companyId: String,
+    ): Result<BizSetupValidateDto> = runCatching {
+        mapHttp {
+            api.validateSetup(
+                momentId = momentId,
+                body = BizCompanyScopedBody(companyId = companyId),
+            ).data
+        }
+    }
+
+    suspend fun activateMoment(
+        momentId: String,
+        companyId: String,
+        expectedVersion: Int? = null,
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<BizMomentDto> = runCatching {
+        mapHttp {
+            api.activateMoment(
+                momentId = momentId,
+                idempotencyKey = idempotencyKey,
+                body = ActivateBizMomentBody(
+                    companyId = companyId,
+                    expectedVersion = expectedVersion,
+                ),
+            ).data
+        }
     }
 
     private inline fun <T> mapHttp(block: () -> T): T {

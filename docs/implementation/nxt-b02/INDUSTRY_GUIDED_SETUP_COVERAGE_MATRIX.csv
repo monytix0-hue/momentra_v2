@@ -1,0 +1,56 @@
+moment_type,stage_id,stage_title,field_keys,authority,android_surface,ios_surface,status
+TRADING_DISTRIBUTION,identity,Business identity,"momentName,description,operatingModel",Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,capabilities,Capabilities,capabilities,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,channels,Commercial channels,channels,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,locations,Locations,locations,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,inventory,Inventory ownership,inventoryOwnership,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,products,Products & units,productsNote,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,parties,Customers & suppliers,partiesNote,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,accounts,Financial accounts,accountsNote,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,tax,Tax configuration,taxNote,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,team,Team,teamNote,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,goals,Goals & preferences,goalsNote,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+TRADING_DISTRIBUTION,review,Review & activate,reviewAck,Trading V5.0 + functional V5.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,identity,Store identity,"momentName,description",Retail V2.3 + functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,model,Operating model,operatingModel,Retail V2.3 counter-first,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,categories,Categories,categoriesNote,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,variants,Variants & units,variantsNote,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,locations,Store locations,locations,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,channels,Sales channels,channels,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,payments,Payment methods,paymentsNote,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,accounts,Financial accounts,accountsNote,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,inventory,Inventory preferences,inventoryOwnership,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,tax,Tax configuration,taxNote,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,opening,Opening stock,openingStockNote,Retail V2.3 where supported,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+RETAIL_STORE,review,Review & activate,reviewAck,Retail V2.3,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,identity,Manufacturing identity,"momentName,description",Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,capabilities,Operating capabilities,"capabilities,operatingModel",Manufacturing V8.1 unified,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,materials,Raw materials,materialsNote,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,products,Finished products,productsNote,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,locations,Locations,locations,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,units,Units & conversions,unitsNote,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,preferences,Production preferences,goalsNote,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,parties,Customers suppliers processors,partiesNote,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,accounts,Financial configuration,accountsNote,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+MANUFACTURING,review,Review & activate,reviewAck,Manufacturing V8.1,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,identity,Campaign identity,"momentName,description",Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,client,Client relationship,clientName,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,objectives,Objectives,objectives,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,channels,Campaign channels,channels,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,scope,Scope & deliverables,deliverables,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,budget,Budget & targets,"budgetNote,goalsNote",Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,team,Team & approvals,teamNote,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,commercial,Commercial arrangements,commercialNote,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CLIENT_CAMPAIGN,review,Review & activate,reviewAck,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,identity,Campaign identity,"momentName,description",Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,brand,Brand & offer,brandNote,Marketing functional V6.0 no external client,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,objectives,Objectives,objectives,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,channels,Channels & activities,channels,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,budget,Marketing budget,budgetNote,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,targets,Performance targets,goalsNote,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,team,Team & approvals,teamNote,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+OWN_BUSINESS_CAMPAIGN,review,Review & activate,reviewAck,Marketing functional V6.0,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS
+CATEGORY_ENTRY,create_moment,Four categories five types,,momentra_create_moment_v1.html,BusinessCreateMomentHost,BusinessCreateMomentHost,PASS
+CATEGORY_ENTRY,marketing_split,Client vs Own explicit choice,,momentra_create_moment_v1.html + NXT-B02 §5,BusinessCreateMomentHost,BusinessCreateMomentHost,PASS
+GATED,Restaurant,Restaurant Moment,,pending independent design,—,—,GATED
+GATED,Services,Services Moment,,pending independent design,—,—,GATED

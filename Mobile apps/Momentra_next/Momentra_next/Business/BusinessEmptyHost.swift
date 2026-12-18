@@ -53,8 +53,8 @@ struct BusinessEmptyHost: View {
             } else {
                 activePlaceholder
             }
-            if let sheet {
-                switch sheet {
+            if let activeSheet = sheet {
+                switch activeSheet {
                 case .createCompany:
                     if let onRequestCreateCompany {
                         Color.clear.onAppear {
@@ -63,7 +63,7 @@ struct BusinessEmptyHost: View {
                         }
                     } else {
                         BusinessCreateCompanySheet(
-                            onClose: { self.sheet = nil },
+                            onClose: { sheet = nil },
                             onFailClosed: { toast = $0 }
                         )
                     }
@@ -75,7 +75,7 @@ struct BusinessEmptyHost: View {
                         }
                     } else {
                         BusinessCreateMomentSheet(
-                            onClose: { self.sheet = nil },
+                            onClose: { sheet = nil },
                             onFailClosed: { toast = $0 }
                         )
                     }
@@ -84,13 +84,13 @@ struct BusinessEmptyHost: View {
                         moments: bootstrapMoments,
                         onSelect: {
                             selectedMomentId = $0
-                            self.sheet = nil
+                            sheet = nil
                         },
                         onCreate: {
                             if let onRequestCreateMoment { onRequestCreateMoment() }
-                            else { self.sheet = .createMoment }
+                            else { sheet = .createMoment }
                         },
-                        onClose: { self.sheet = nil }
+                        onClose: { sheet = nil }
                     )
                 }
             }

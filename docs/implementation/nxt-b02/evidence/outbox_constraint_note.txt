@@ -1,0 +1,1 @@
+Protected outbox fingerprint reaffirmed from docs only: 498|0|40489f42212fcb4e17f5809956b979aa

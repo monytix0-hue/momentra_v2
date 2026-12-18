@@ -49,7 +49,8 @@ private func humanizeBizErrorBody(_ raw: String, status: Int) -> String {
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
     if plain.localizedCaseInsensitiveContains("Cannot GET /v1/biz")
-        || plain.localizedCaseInsensitiveContains("Cannot POST /v1/biz") {
+        || plain.localizedCaseInsensitiveContains("Cannot POST /v1/biz")
+        || plain.localizedCaseInsensitiveContains("Cannot PATCH /v1/biz") {
         return "Business workspace API is not available on this server yet (HTTP \(status))."
     }
     if plain.count > 240 {
@@ -113,8 +114,22 @@ struct BizMoment: Identifiable, Equatable {
     let displayName: String?
     let lifecycleStatus: String?
     let setupStatus: String?
+    let operatingModel: String?
+    let version: Int?
+    let setupConfig: [String: Any]?
 
     var id: String { momentId }
+
+    static func == (lhs: BizMoment, rhs: BizMoment) -> Bool {
+        lhs.momentId == rhs.momentId
+            && lhs.companyId == rhs.companyId
+            && lhs.momentType == rhs.momentType
+            && lhs.displayName == rhs.displayName
+            && lhs.lifecycleStatus == rhs.lifecycleStatus
+            && lhs.setupStatus == rhs.setupStatus
+            && lhs.operatingModel == rhs.operatingModel
+            && lhs.version == rhs.version
+    }
 
     static func parse(_ dict: [String: Any]) -> BizMoment? {
         guard let momentId = dict["momentId"] as? String, !momentId.isEmpty else { return nil }
@@ -124,7 +139,22 @@ struct BizMoment: Identifiable, Equatable {
             momentType: dict["momentType"] as? String,
             displayName: dict["displayName"] as? String,
             lifecycleStatus: dict["lifecycleStatus"] as? String,
-            setupStatus: dict["setupStatus"] as? String
+            setupStatus: dict["setupStatus"] as? String,
+            operatingModel: dict["operatingModel"] as? String,
+            version: dict["version"] as? Int,
+            setupConfig: dict["setupConfig"] as? [String: Any]
+        )
+    }
+}
+
+struct BizSetupValidate: Equatable {
+    let valid: Bool
+    let errors: [String]
+
+    static func parse(_ dict: [String: Any]) -> BizSetupValidate {
+        BizSetupValidate(
+            valid: (dict["valid"] as? Bool) ?? false,
+            errors: dict["errors"] as? [String] ?? []
         )
     }
 }
@@ -247,6 +277,118 @@ enum BusinessAPI {
             let data = try await getJSON("v1/biz/companies/\(companyId)/moments?limit=50")
             let items = data["items"] as? [[String: Any]] ?? []
             return items.compactMap(BizMoment.parse)
+        } catch let error as NSError {
+            throw mapHTTP(error)
+        }
+    }
+
+    static func createSetupDraft(
+        companyId: String,
+        momentType: String,
+        displayName: String,
+        description: String? = nil,
+        operatingModel: String? = nil,
+        setupConfig: [String: Any] = [:],
+        idempotencyKey: String = UUID().uuidString
+    ) async throws -> BizMoment {
+        var body: [String: Any] = [
+            "momentType": momentType,
+            "displayName": displayName.trimmingCharacters(in: .whitespacesAndNewlines),
+            "accessMode": "COMPANY",
+            "setupConfig": setupConfig,
+        ]
+        if let description, !description.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            body["description"] = description.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        if let operatingModel, !operatingModel.isEmpty {
+            body["operatingModel"] = operatingModel
+        }
+        do {
+            let data = try await PersonalAPI.postJSON(
+                "v1/biz/companies/\(companyId)/setup-drafts",
+                body: body,
+                idempotencyKey: idempotencyKey
+            )
+            guard let moment = BizMoment.parse(data) else {
+                throw BusinessAPIError.failed("Setup draft response missing momentId")
+            }
+            return moment
+        } catch let error as NSError {
+            throw mapHTTP(error)
+        }
+    }
+
+    static func updateSetup(
+        momentId: String,
+        companyId: String,
+        displayName: String? = nil,
+        description: String? = nil,
+        operatingModel: String? = nil,
+        setupConfig: [String: Any]? = nil,
+        expectedVersion: Int? = nil,
+        idempotencyKey: String = UUID().uuidString
+    ) async throws -> BizMoment {
+        var body: [String: Any] = ["companyId": companyId]
+        if let displayName {
+            let trimmed = displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { body["displayName"] = trimmed }
+        }
+        if let description {
+            let trimmed = description.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { body["description"] = trimmed }
+        }
+        if let operatingModel {
+            let trimmed = operatingModel.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { body["operatingModel"] = trimmed }
+        }
+        if let setupConfig { body["setupConfig"] = setupConfig }
+        if let expectedVersion { body["expectedVersion"] = expectedVersion }
+        do {
+            let data = try await PersonalAPI.patchJSON(
+                "v1/biz/moments/\(momentId)/setup",
+                body: body,
+                idempotencyKey: idempotencyKey
+            )
+            guard let moment = BizMoment.parse(data) else {
+                throw BusinessAPIError.failed("Setup update response missing momentId")
+            }
+            return moment
+        } catch let error as NSError {
+            throw mapHTTP(error)
+        }
+    }
+
+    static func validateSetup(momentId: String, companyId: String) async throws -> BizSetupValidate {
+        do {
+            let data = try await PersonalAPI.postJSON(
+                "v1/biz/moments/\(momentId)/setup/validate",
+                body: ["companyId": companyId],
+                idempotencyKey: UUID().uuidString
+            )
+            return BizSetupValidate.parse(data)
+        } catch let error as NSError {
+            throw mapHTTP(error)
+        }
+    }
+
+    static func activateMoment(
+        momentId: String,
+        companyId: String,
+        expectedVersion: Int? = nil,
+        idempotencyKey: String = UUID().uuidString
+    ) async throws -> BizMoment {
+        var body: [String: Any] = ["companyId": companyId]
+        if let expectedVersion { body["expectedVersion"] = expectedVersion }
+        do {
+            let data = try await PersonalAPI.postJSON(
+                "v1/biz/moments/\(momentId)/activate",
+                body: body,
+                idempotencyKey: idempotencyKey
+            )
+            guard let moment = BizMoment.parse(data) else {
+                throw BusinessAPIError.failed("Activation response missing momentId")
+            }
+            return moment
         } catch let error as NSError {
             throw mapHTTP(error)
         }

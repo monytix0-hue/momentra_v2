@@ -6,6 +6,8 @@ private enum BusinessOverlay: Equatable {
     case createCompany
     case joinCompany
     case settings
+    case createMoment
+    case guidedSetup
 }
 
 struct BusinessHost: View {
@@ -32,6 +34,9 @@ struct BusinessHost: View {
     @State private var settingsVersion = 1
     @State private var inviteCodeOnce: String?
     @State private var saving = false
+    @State private var setupType: BizMomentTypeId?
+    @State private var resumeDraft: BizMoment?
+    @State private var showLanding = false
 
     private var snapshot: BusinessWorkspaceSnapshot {
         BusinessEntryResolver.resolve(
@@ -48,13 +53,25 @@ struct BusinessHost: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            chrome
-            content
+        Group {
+            if overlay == .createMoment || overlay == .guidedSetup {
+                setupFlow
+            } else {
+                VStack(spacing: 0) {
+                    chrome
+                    content
+                }
+                .overlay { workspaceSheets }
+            }
         }
+        .momentraTheme(.business)
+        .background(UnifiedObsidian.canvas)
         .task(id: identity?.userId) { await refresh() }
-        .overlay {
-            switch overlay {
+    }
+
+    @ViewBuilder
+    private var workspaceSheets: some View {
+        switch overlay {
             case .createCompany:
                 BusinessWorkspaceCreateSheet(
                     name: $createName,
@@ -105,8 +122,65 @@ struct BusinessHost: View {
                     onSave: { Task { await submitSettings() } },
                     onClose: { overlay = .none; banner = nil; inviteCodeOnce = nil }
                 )
-            case .none:
+            case .createMoment, .guidedSetup, .none:
                 EmptyView()
+            }
+    }
+
+    @ViewBuilder
+    private var setupFlow: some View {
+        if overlay == .guidedSetup, let cid = selectedCompanyId, let type = setupType {
+            BusinessGuidedSetupHost(
+                companyId: cid,
+                companyName: snapshot.selected?.displayName,
+                type: type,
+                existingDraft: resumeDraft.flatMap {
+                    $0.momentType?.caseInsensitiveCompare(type.apiCode) == .orderedSame ? $0 : nil
+                },
+                onBack: { overlay = .createMoment },
+                onClose: {
+                    overlay = .none
+                    setupType = nil
+                    Task { await refresh(selectId: cid) }
+                },
+                onDiscarded: {
+                    resumeDraft = nil
+                    setupType = nil
+                    overlay = .none
+                },
+                onActivated: { activated in
+                    selectedMomentId = activated.momentId
+                    showLanding = true
+                    setupType = nil
+                    resumeDraft = nil
+                    overlay = .none
+                    Task { await refresh(selectId: cid) }
+                }
+            )
+            .id(type.apiCode + (resumeDraft?.momentId ?? "new"))
+        } else if overlay == .createMoment, selectedCompanyId != nil {
+            BusinessCreateMomentHost(
+                companyName: snapshot.selected?.displayName,
+                canCreate: isOwnerOrAdmin(snapshot.selected?.viewerRoleCode),
+                resumeDraftType: resumeDraft.flatMap { BusinessMomentCatalog.byApiCode($0.momentType ?? "")?.type },
+                resumeDraftName: resumeDraft?.displayName,
+                onBack: { overlay = .none },
+                onClose: { overlay = .none; setupType = nil },
+                onSelectType: { type in
+                    setupType = type
+                    resumeDraft = nil
+                    overlay = .guidedSetup
+                },
+                onResumeDraft: {
+                    if let draft = resumeDraft {
+                        setupType = BusinessMomentCatalog.byApiCode(draft.momentType ?? "")?.type ?? .tradingDistribution
+                        overlay = .guidedSetup
+                    }
+                }
+            )
+        } else {
+            Color.clear.onAppear {
+                overlay = overlay == .guidedSetup ? .createMoment : .none
             }
         }
     }
@@ -198,18 +272,46 @@ struct BusinessHost: View {
                 forcedScenario: .noActiveMoment,
                 companyReadyId: snapshot.selected?.companyId,
                 onRequestCreateMoment: {
-                    banner = "Create Moment guided setup ships in NXT-B02. Moment types are discoverable via /v1/biz/moment-types."
+                    resumeDraft = snapshot.moments.first {
+                        $0.lifecycleStatus?.caseInsensitiveCompare("DRAFT") == .orderedSame
+                            || $0.setupStatus?.caseInsensitiveCompare("DRAFT") == .orderedSame
+                    }
+                    overlay = .createMoment
                 }
             )
         case .singleCompanyWithMoments, .multiCompanySelectedWithMoments:
-            BusinessCompanyOverview(
-                company: snapshot.selected,
-                moments: snapshot.moments,
-                destination: destination,
-                selectedMomentId: selectedMomentId,
-                note: banner,
-                onOpenMoment: { selectedMomentId = $0 }
-            )
+            let active = snapshot.moments.first { $0.momentId == selectedMomentId }
+                ?? snapshot.moments.first { $0.lifecycleStatus?.caseInsensitiveCompare("ACTIVE") == .orderedSame }
+            if showLanding, let active {
+                BusinessMomentLanding(
+                    companyName: snapshot.selected?.displayName,
+                    moment: active,
+                    moments: snapshot.moments,
+                    destination: destination,
+                    onSwitchMoment: {
+                        selectedMomentId = $0
+                        showLanding = true
+                    },
+                    onCreateAnother: {
+                        showLanding = false
+                        resumeDraft = nil
+                        overlay = .createMoment
+                    },
+                    onBackToCompany: { showLanding = false }
+                )
+            } else {
+                BusinessCompanyOverview(
+                    company: snapshot.selected,
+                    moments: snapshot.moments,
+                    destination: destination,
+                    selectedMomentId: selectedMomentId,
+                    note: banner,
+                    onOpenMoment: {
+                        selectedMomentId = $0
+                        showLanding = true
+                    }
+                )
+            }
         }
     }
 
@@ -232,6 +334,9 @@ struct BusinessHost: View {
         selectedMomentId = nil
         inviteCodeOnce = nil
         banner = nil
+        showLanding = false
+        setupType = nil
+        resumeDraft = nil
     }
 
     @MainActor

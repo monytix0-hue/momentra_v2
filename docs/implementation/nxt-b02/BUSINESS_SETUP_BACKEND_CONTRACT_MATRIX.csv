@@ -1,0 +1,12 @@
+lifecycle_step,http_method,path,request_contract,response_contract,android_binding,ios_binding,status,notes
+Create draft,POST,/v1/biz/companies/{companyId}/setup-drafts,"momentType,displayName,description?,operatingModel?,accessMode,setupConfig",BizMomentDto,BusinessRepository.createSetupDraft,BusinessAPI.createSetupDraft,PASS,Requires biz_v1_runtime + write authz
+Update draft,PATCH,/v1/biz/moments/{momentId}/setup,"companyId,displayName?,description?,operatingModel?,setupConfig?,expectedVersion?",BizMomentDto,BusinessRepository.updateSetup,BusinessAPI.updateSetup,PASS,Versioned optimistic concurrency
+Validate setup,POST,/v1/biz/moments/{momentId}/setup/validate,"companyId","valid,errors[]",BusinessRepository.validateSetup,BusinessAPI.validateSetup,PASS,Completeness: displayName; campaigns require operatingModel
+Activate Moment,POST,/v1/biz/moments/{momentId}/activate,"companyId,expectedVersion?",BizMomentDto (ACTIVE),BusinessRepository.activateMoment,BusinessAPI.activateMoment,PASS,Authoritative momentId returned; duplicate activate fails closed
+List Moment types,GET,/v1/biz/moment-types,—,canonical five types,BusinessApi.listMomentTypes,—,PASS,industryWorkflowsImplemented=false
+List Moments,GET,/v1/biz/companies/{companyId}/moments,limit,items[],BusinessRepository.listMoments,BusinessAPI.listMoments,PASS,Company scoped
+Foundation gate,GET,/v1/biz/foundation,—,runtimeEnabled,BusinessRepository.foundation,BusinessAPI.foundation,PASS,Prod fail-closed when runtime off
+Discard draft,client-local + optional archive,—,—,UI discard clears local resume; server archive not invented,GuidedSetupHost discard,GuidedSetupHost discard,PARTIAL,No unapproved discard endpoint invented
+Own Business restrictions,server activate/configure,—,operatingModel OWN_BUSINESS; no client commercial,enforced server-side completeness + capability checks,—,—,PASS_CODE_REVIEW,Live enforcement BLOCKED without disposable runtime
+Cross-company reject,server,companyId mismatch,403 GOVERNANCE_DENIED,moment-commands,—,—,PASS_CODE_REVIEW,Live journey BLOCKED
+Permission enforcement,server,assertMomentWriteActor,—,401/403,—,—,PASS_CODE_REVIEW,Live journey BLOCKED

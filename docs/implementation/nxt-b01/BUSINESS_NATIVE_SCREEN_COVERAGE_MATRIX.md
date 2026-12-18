@@ -16,7 +16,7 @@
 | Company settings (profile/members/invite) | account_app_management | SettingsSheet | SettingsSheet | settings/memberships/invites | **PARTIAL** |
 | Tax / ownership / regional prefs editors | company settings pack | Gated copy | Gated copy | partial | **GATED** |
 | QR invite camera | pack | — | — | invite path | **NOT_IN_B01** |
-| Create Business Moment guided setup | create_moment_v1 | CTA → B02 note | CTA → B02 note | setup-drafts | **DEFERRED NXT-B02** |
+| Create Business Moment guided setup | create_moment_v1 | CreateMomentHost + GuidedSetupHost (NXT-B02) | CreateMoment + GuidedSetup (NXT-B02) | setup-drafts/validate/activate | **SEE NXT-B02** |
 | Industry hubs / operational Quick Adds | unified_v6 | Locked without Moment | Locked | — | **OUT OF SCOPE B01** |
 | Personal / Group shells | — | Unchanged | Unchanged | — | **REGRESSION PRESERVED** |
 

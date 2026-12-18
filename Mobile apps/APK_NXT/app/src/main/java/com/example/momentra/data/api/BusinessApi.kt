@@ -78,6 +78,33 @@ interface BusinessApiService {
         @Path("companyId") companyId: String,
         @Query("limit") limit: Int = 50,
     ): SuccessEnvelope<BizMomentListDto>
+
+    @POST("v1/biz/companies/{companyId}/setup-drafts")
+    suspend fun createSetupDraft(
+        @Path("companyId") companyId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: CreateBizSetupDraftBody,
+    ): SuccessEnvelope<BizMomentDto>
+
+    @PATCH("v1/biz/moments/{momentId}/setup")
+    suspend fun updateSetup(
+        @Path("momentId") momentId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: UpdateBizSetupBody,
+    ): SuccessEnvelope<BizMomentDto>
+
+    @POST("v1/biz/moments/{momentId}/setup/validate")
+    suspend fun validateSetup(
+        @Path("momentId") momentId: String,
+        @Body body: BizCompanyScopedBody,
+    ): SuccessEnvelope<BizSetupValidateDto>
+
+    @POST("v1/biz/moments/{momentId}/activate")
+    suspend fun activateMoment(
+        @Path("momentId") momentId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: ActivateBizMomentBody,
+    ): SuccessEnvelope<BizMomentDto>
 }
 
 data class BizFoundationDto(
@@ -192,4 +219,39 @@ data class BizMomentDto(
     @SerializedName("displayName") val displayName: String? = null,
     @SerializedName("lifecycleStatus") val lifecycleStatus: String? = null,
     @SerializedName("setupStatus") val setupStatus: String? = null,
+    @SerializedName("operatingModel") val operatingModel: String? = null,
+    val version: Int? = null,
+    @SerializedName("setupConfig") val setupConfig: Map<String, Any?>? = null,
+)
+
+data class CreateBizSetupDraftBody(
+    @SerializedName("momentType") val momentType: String,
+    @SerializedName("displayName") val displayName: String,
+    val description: String? = null,
+    @SerializedName("operatingModel") val operatingModel: String? = null,
+    @SerializedName("accessMode") val accessMode: String = "COMPANY",
+    @SerializedName("setupConfig") val setupConfig: Map<String, Any?> = emptyMap(),
+)
+
+data class UpdateBizSetupBody(
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("displayName") val displayName: String? = null,
+    val description: String? = null,
+    @SerializedName("operatingModel") val operatingModel: String? = null,
+    @SerializedName("setupConfig") val setupConfig: Map<String, Any?>? = null,
+    @SerializedName("expectedVersion") val expectedVersion: Int? = null,
+)
+
+data class BizCompanyScopedBody(
+    @SerializedName("companyId") val companyId: String,
+)
+
+data class ActivateBizMomentBody(
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("expectedVersion") val expectedVersion: Int? = null,
+)
+
+data class BizSetupValidateDto(
+    val valid: Boolean? = null,
+    val errors: List<String>? = null,
 )

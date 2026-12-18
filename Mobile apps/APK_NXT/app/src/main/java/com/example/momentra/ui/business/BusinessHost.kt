@@ -52,6 +52,8 @@ private enum class BusinessOverlay {
     JoinCompany,
     Settings,
     Invite,
+    CreateMoment,
+    GuidedSetup,
 }
 
 @Composable
@@ -82,6 +84,9 @@ fun BusinessHost(
     var settingsVersion by remember { mutableStateOf(1) }
     var inviteCodeOnce by remember { mutableStateOf<String?>(null) }
     var saving by remember { mutableStateOf(false) }
+    var setupType by remember { mutableStateOf<BizMomentTypeId?>(null) }
+    var resumeDraft by remember { mutableStateOf<BizMomentDto?>(null) }
+    var showLanding by remember { mutableStateOf(false) }
 
     fun bumpGeneration() {
         generation += 1
@@ -281,7 +286,79 @@ fun BusinessHost(
             onClose = { overlay = BusinessOverlay.None; banner = null; inviteCodeOnce = null },
         )
         BusinessOverlay.Invite -> Unit
+        BusinessOverlay.CreateMoment -> {
+            val cid = selectedCompanyId
+            if (cid != null) {
+                BusinessCreateMomentHost(
+                    companyName = snapshot.selected?.displayName,
+                    canCreate = isOwnerOrAdmin(snapshot.selected?.viewerRoleCode),
+                    resumeDraftType = resumeDraft?.momentType?.let { BusinessMomentCatalog.byApiCode(it)?.type },
+                    resumeDraftName = resumeDraft?.displayName,
+                    onBack = { overlay = BusinessOverlay.None },
+                    onClose = { overlay = BusinessOverlay.None; setupType = null },
+                    onSelectType = { type ->
+                        setupType = type
+                        resumeDraft = null
+                        overlay = BusinessOverlay.GuidedSetup
+                    },
+                    onResumeDraft = {
+                        val d = resumeDraft
+                        if (d != null) {
+                            setupType = BusinessMomentCatalog.byApiCode(d.momentType.orEmpty())?.type
+                                ?: BizMomentTypeId.TRADING_DISTRIBUTION
+                            overlay = BusinessOverlay.GuidedSetup
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                overlay = BusinessOverlay.None
+            }
+        }
+        BusinessOverlay.GuidedSetup -> {
+            val cid = selectedCompanyId
+            val type = setupType
+            if (cid != null && type != null) {
+                BusinessGuidedSetupHost(
+                    companyId = cid,
+                    companyName = snapshot.selected?.displayName,
+                    type = type,
+                    existingDraft = resumeDraft?.takeIf {
+                        it.momentType.equals(type.apiCode, ignoreCase = true)
+                    },
+                    repo = repo,
+                    onBack = {
+                        overlay = BusinessOverlay.CreateMoment
+                    },
+                    onClose = {
+                        overlay = BusinessOverlay.None
+                        setupType = null
+                        refresh(cid)
+                    },
+                    onDiscarded = {
+                        resumeDraft = null
+                        setupType = null
+                        overlay = BusinessOverlay.None
+                    },
+                    onActivated = { activated ->
+                        selectedMomentId = activated.momentId
+                        showLanding = true
+                        setupType = null
+                        resumeDraft = null
+                        overlay = BusinessOverlay.None
+                        refresh(cid)
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                overlay = BusinessOverlay.CreateMoment
+            }
+        }
         BusinessOverlay.None -> Unit
+    }
+
+    if (overlay == BusinessOverlay.CreateMoment || overlay == BusinessOverlay.GuidedSetup) {
+        return
     }
 
     Column(modifier.fillMaxSize()) {
@@ -361,18 +438,49 @@ fun BusinessHost(
                         forcedScenario = BusinessEmptyScenario.NoActiveMoment,
                         companyReadyId = snapshot.selected?.companyId,
                         onRequestCreateMoment = {
-                            banner = "Create Moment guided setup ships in NXT-B02. Moment types are discoverable via /v1/biz/moment-types."
+                            resumeDraft = snapshot.moments.firstOrNull {
+                                it.lifecycleStatus.equals("DRAFT", ignoreCase = true) ||
+                                    it.setupStatus.equals("DRAFT", ignoreCase = true)
+                            }
+                            overlay = BusinessOverlay.CreateMoment
                         },
                     )
                 } else {
-                    BusinessCompanyOverview(
-                        company = snapshot.selected,
-                        moments = snapshot.moments,
-                        destination = destination,
-                        onOpenMoment = { selectedMomentId = it },
-                        selectedMomentId = selectedMomentId,
-                        note = banner,
-                    )
+                    val active = snapshot.moments.firstOrNull { it.momentId == selectedMomentId }
+                        ?: snapshot.moments.firstOrNull {
+                            it.lifecycleStatus.equals("ACTIVE", ignoreCase = true)
+                        }
+                    if (showLanding && active != null) {
+                        BusinessMomentLanding(
+                            companyName = snapshot.selected?.displayName,
+                            moment = active,
+                            moments = snapshot.moments,
+                            destination = destination,
+                            onSwitchMoment = {
+                                selectedMomentId = it
+                                showLanding = true
+                            },
+                            onCreateAnother = {
+                                showLanding = false
+                                resumeDraft = null
+                                overlay = BusinessOverlay.CreateMoment
+                            },
+                            onBackToCompany = { showLanding = false },
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        BusinessCompanyOverview(
+                            company = snapshot.selected,
+                            moments = snapshot.moments,
+                            destination = destination,
+                            onOpenMoment = {
+                                selectedMomentId = it
+                                showLanding = true
+                            },
+                            selectedMomentId = selectedMomentId,
+                            note = banner,
+                        )
+                    }
                 }
             }
         }
