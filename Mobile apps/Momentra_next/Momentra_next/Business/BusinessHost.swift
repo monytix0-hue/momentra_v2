@@ -22,6 +22,7 @@ private enum BusinessOverlay: Equatable {
     case quickAdd
     case fastSell
     case stock
+    case sharedModules
 }
 
 struct BusinessHost: View {
@@ -95,6 +96,8 @@ struct BusinessHost: View {
                 fastSellFlow
             } else if overlay == .stock {
                 stockFlow
+            } else if overlay == .sharedModules {
+                sharedModulesFlow
             } else {
                 VStack(spacing: 0) {
                     chrome
@@ -190,6 +193,20 @@ struct BusinessHost: View {
                 banner = "Select an active Retail Moment before Fast Sell."
                 overlay = .none
             }
+        }
+    }
+
+    @ViewBuilder
+    private var sharedModulesFlow: some View {
+        if let cid = selectedCompanyId {
+            BusinessSharedModulesHost(
+                companyId: cid,
+                companyName: snapshot.selected?.displayName,
+                momentId: selectedMomentId,
+                onBack: { overlay = .none }
+            )
+        } else {
+            Color.clear.onAppear { overlay = .none }
         }
     }
 
@@ -477,7 +494,8 @@ struct BusinessHost: View {
                     onOpenMoment: {
                         selectedMomentId = $0
                         showLanding = true
-                    }
+                    },
+                    onOpenSharedModules: { overlay = .sharedModules }
                 )
             }
         }
@@ -669,6 +687,7 @@ private struct BusinessCompanyOverview: View {
     let selectedMomentId: String?
     let note: String?
     let onOpenMoment: (String) -> Void
+    var onOpenSharedModules: (() -> Void)? = nil
 
     var body: some View {
         ScrollView {
@@ -682,6 +701,18 @@ private struct BusinessCompanyOverview: View {
                 Text("Company-level overview stays separate from Moment Pulse. No invented balances.")
                     .font(.jakarta(13))
                     .foregroundStyle(UnifiedObsidian.textSecondary)
+                if let onOpenSharedModules {
+                    Button("Shared modules", action: onOpenSharedModules)
+                        .font(.jakarta(13, weight: .semibold))
+                        .foregroundStyle(UnifiedObsidian.canvas)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(MomentraTokens.business)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    Text("Action Center · Search · Connected · Reports · Documents · Intelligence")
+                        .font(.jakarta(11))
+                        .foregroundStyle(UnifiedObsidian.textSecondary)
+                }
                 Text("Active Moments")
                     .font(.jakarta(15, weight: .semibold))
                     .foregroundStyle(UnifiedObsidian.textPrimary)

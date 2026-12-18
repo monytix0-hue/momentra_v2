@@ -1,0 +1,3 @@
+Android A059 shared-module journeys: NOT_EXECUTED
+iOS macOS/simulator visual: NOT_EXECUTED
+Source hosts present; runtime visual acceptance deferred.

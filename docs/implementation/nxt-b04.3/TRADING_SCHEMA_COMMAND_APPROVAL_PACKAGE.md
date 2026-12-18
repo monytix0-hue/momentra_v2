@@ -2,7 +2,11 @@
 
 **Status:** AWAITING APPROVAL — do not migrate  
 **Scope:** Targets / budgets, Change a plan, Share update  
-**Date:** 2026-12-18
+**Date:** 2026-12-18  
+
+**Superseded for shared carry-forward:** consolidate under  
+`docs/implementation/nxt-b08/CONSOLIDATED_SCHEMA_COMMAND_APPROVAL_PACKAGE.md`  
+(+ `OUTSTANDING_DEPENDENCY_REGISTER.csv`). Do not open a competing registry.
 
 ## 1. Functional requirements (Trading V5.0 + functional V5.1)
 

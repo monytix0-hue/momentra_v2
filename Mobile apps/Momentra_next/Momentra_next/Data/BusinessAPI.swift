@@ -602,6 +602,43 @@ enum BusinessAPI {
         return try await getJSON("v1/biz/companies/\(companyId)/trading-pulse?momentId=\(mid)")
     }
 
+    static func getActionCenter(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/action-center"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "?momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
+    static func getConnectedMoments(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/connected-moments"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "?momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
+    static func companySearch(companyId: String, q: String, momentId: String? = nil) async throws -> [String: Any] {
+        let encoded = q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? q
+        var path = "v1/biz/companies/\(companyId)/search?q=\(encoded)"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "&momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
+    static func getIntelligenceFacts(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/intelligence-facts"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "?momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
     static func postCommand(
         commandType: String,
         companyId: String,

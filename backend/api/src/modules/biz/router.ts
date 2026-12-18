@@ -47,6 +47,12 @@ import { listCompanyObligations } from './obligation-queries';
 import { getTradingPulseProjection } from './trading-projections';
 import { listCompanyAccounts } from './financial-accounts';
 import {
+  actionCenterQuery,
+  businessIntelligenceFactsQuery,
+  companyBusinessSearchQuery,
+  connectedMomentsQuery,
+} from './shared-modules-queries';
+import {
   commandRegistrationInventory,
   P28_IMPLEMENTED_COMMANDS,
 } from './command-registry';
@@ -937,6 +943,74 @@ bizRouter.get('/companies/:companyId/trading-pulse', async (req, res, next) => {
     }
     const data = await withDb((client) =>
       getTradingPulseProjection(client, ctx, { companyId, momentId: momentRaw })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// NXT-B08 — Shared module projections (source-backed; no invented attention/AI).
+bizRouter.get('/companies/:companyId/action-center', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      actionCenterQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/connected-moments', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      connectedMomentsQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/search', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const q = typeof req.query.q === 'string' ? req.query.q : '';
+    const data = await withDb((client) =>
+      companyBusinessSearchQuery(client, ctx, companyId, {
+        q,
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+        limit: typeof req.query.limit === 'string' ? Number(req.query.limit) : undefined,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/intelligence-facts', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      businessIntelligenceFactsQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+      })
     );
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
   } catch (e) {

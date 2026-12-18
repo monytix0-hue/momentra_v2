@@ -1,0 +1,4 @@
+volume=momentra_nxt032f_pgdata
+postgres=127.0.0.1:55432
+redis=127.0.0.1:56380
+verified=2026-12-18

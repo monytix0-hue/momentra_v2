@@ -27,3 +27,11 @@ Native client,Momentra_next Biz API client,/v1/biz,Momentra_next Data,N/A,ABSENT
 OpenAPI export,Actual export from target implementation,Pack README outstanding input,backend/api/openapi/*,STALE_FOR_BIZ,PARTIAL,GAP,P0-C marked legacy business UNAVAILABLE; /v1/biz not fully exported — regenerate before B01 coding against OpenAPI
 Acceptance tests,Biz module tests,docs/business-rebuild evidence,backend/api/tests,N/A,EXIST_FOR_REBUILD,PARTIAL,Reuse; do not invent coverage counts
 Restaurant/Services APIs,Separate verticals,Missing authorities,N/A,N/A,N/A,BLOCKED_MISSING_AUTHORITY,Do not invent
+HTTP,GET companies/:id/action-center,NXT-B08 + action_center HTML,shared-modules-queries.ts + router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Approvals PENDING + OPEN obligations; no invented attention
+HTTP,GET companies/:id/connected-moments,NXT-B08 + connected_moments HTML,shared-modules-queries.ts + router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,stock_transfer edges only; generic relationship schema BLOCKED
+HTTP,GET companies/:id/search,NXT-B08 + search HTML,shared-modules-queries.ts + router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Moments+products+parties+locations only; no txn/doc search; no count leak
+HTTP,GET companies/:id/intelligence-facts,NXT-B08 + intelligence HTML,shared-modules-queries.ts + router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,pending_approvals + open/overdue obligations only; no predictions
+Schema/Cmds,Plans targets ShareUpdate Marketing execution Document Center,NXT-B08 approval package,docs/implementation/nxt-b08/CONSOLIDATED_SCHEMA_COMMAND_APPROVAL_PACKAGE.md,N/A,AWAITING_APPROVAL,BLOCKED,Do not migrate without approval; Save remains gated
+Acceptance,biz-nxt-b08-shared-modules-journeys,NXT-B08,tests/biz-nxt-b08-shared-modules-journeys.test.ts,N/A,5/5 PASS,PARTIAL,Journeys A/C/G/J/L; Gate A PARTIAL overall
+Native client,APK_NXT + Momentra_next SharedModulesHost,NXT-B08,BusinessSharedModulesHost.kt/.swift,N/A,ASSEMBLED_ANDROID,PARTIAL,Company workspace overlay; device visual NOT_EXECUTED
+Events/Outbox,Protected backlog re-verified NXT-B08,NXT-B08 evidence,498|0|40489f42212fcb4e17f5809956b979aa,N/A,MUST_PRESERVE,RULE,Read-only verification PASS

@@ -1,0 +1,8 @@
+insight_id,label,source_records,measurement_period,unit_or_currency,calculation_definition,data_coverage,authorized_scope,status
+pending_approvals,Pending approvals,biz.approval_request status=PENDING,current,count,COUNT pending for accessible Moments from actionCenterQuery,complete|forbidden|unavailable,company + Moment ACL,IMPLEMENTED
+open_obligations,Open obligations,biz.obligation OPEN via actionCenterQuery,current,count,COUNT open obligations in authorized scope,complete|forbidden|unavailable,company + Moment ACL,IMPLEMENTED
+overdue_obligations,Overdue obligations,OPEN obligations with HIGH priority,current,count,COUNT obligations flagged HIGH/overdue in action center,complete|partial|unavailable,company + Moment ACL,IMPLEMENTED
+intel.stock_transfer_edges,Connected stock transfers,biz.stock_transfer,—,count,—,—,—,NOT_IN_INTELLIGENCE_FACTS (listed via connected-moments query)
+intel.target_variance,Target variance,—,—,—,—,requires plan/target schema,—,BLOCKED
+intel.campaign_performance,Campaign recorded performance,—,—,—,—,requires result recording cmds,—,BLOCKED
+intel.predictions,Predictions / optimization,—,—,—,not authorized without facts+contract,—,—,FORBIDDEN

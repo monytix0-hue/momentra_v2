@@ -1,0 +1,7 @@
+18:  ✔ Journey C — approval submit/approve lifecycle + action center refresh (156.214041ms)
+30:  ✔ Journey G — company search returns authorized hits; cross-company denied (70.286199ms)
+37:  ✔ Journey A — connected moments lists stock-transfer edges only; empty without transfer (35.420466ms)
+44:  ✔ Journey J — intelligence facts are deterministic counts with coverage (36.034373ms)
+51:  ✔ Journey L — unauthorized action-center on foreign company denied (26.633634ms)
+53:ℹ tests 5
+55:ℹ pass 5

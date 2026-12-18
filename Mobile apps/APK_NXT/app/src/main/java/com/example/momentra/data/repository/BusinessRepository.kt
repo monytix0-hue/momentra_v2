@@ -3,6 +3,7 @@ package com.example.momentra.data.repository
 import com.example.momentra.data.api.ActivateBizMomentBody
 import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.BizAccountDto
+import com.example.momentra.data.api.BizActionCenterDto
 import com.example.momentra.data.api.BizApprovalRequestDto
 import com.example.momentra.data.api.BizCategoryDto
 import com.example.momentra.data.api.BizChannelDto
@@ -10,8 +11,11 @@ import com.example.momentra.data.api.BizCommandRequestBody
 import com.example.momentra.data.api.BizCompanyContextDto
 import com.example.momentra.data.api.BizCompanyDto
 import com.example.momentra.data.api.BizCompanyScopedBody
+import com.example.momentra.data.api.BizCompanySearchDto
 import com.example.momentra.data.api.BizCompanySummaryDto
+import com.example.momentra.data.api.BizConnectedMomentsDto
 import com.example.momentra.data.api.BizFoundationDto
+import com.example.momentra.data.api.BizIntelligenceFactsDto
 import com.example.momentra.data.api.BizInviteResultDto
 import com.example.momentra.data.api.BizLocationDto
 import com.example.momentra.data.api.BizMembershipDto
@@ -353,6 +357,35 @@ class BusinessRepository(
                 status = status,
             ).data
         }
+    }
+
+    suspend fun getActionCenter(
+        companyId: String,
+        momentId: String? = null,
+    ): Result<BizActionCenterDto> = runCatching {
+        mapHttp { api.getActionCenter(companyId = companyId, momentId = momentId).data }
+    }
+
+    suspend fun getConnectedMoments(
+        companyId: String,
+        momentId: String? = null,
+    ): Result<BizConnectedMomentsDto> = runCatching {
+        mapHttp { api.getConnectedMoments(companyId = companyId, momentId = momentId).data }
+    }
+
+    suspend fun companySearch(
+        companyId: String,
+        q: String,
+        momentId: String? = null,
+    ): Result<BizCompanySearchDto> = runCatching {
+        mapHttp { api.companySearch(companyId = companyId, q = q, momentId = momentId).data }
+    }
+
+    suspend fun getIntelligenceFacts(
+        companyId: String,
+        momentId: String? = null,
+    ): Result<BizIntelligenceFactsDto> = runCatching {
+        mapHttp { api.getIntelligenceFacts(companyId = companyId, momentId = momentId).data }
     }
 
     /**

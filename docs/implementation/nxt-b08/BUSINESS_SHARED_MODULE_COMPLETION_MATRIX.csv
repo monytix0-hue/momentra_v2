@@ -1,0 +1,13 @@
+module,source_html,backend_status,native_status,gate_a,gate_b,notes
+Connected Moments,momentra_connected_moments_v1.html,IMPLEMENTED stock_transfer edges; LinkMomentRelationship MISSING,BusinessSharedModulesHost Connected tab,PASS_PARTIAL,PARTIAL,no auto financial/inventory from connection
+Action Center,momentra_action_center_search_v1.html,IMPLEMENTED approvals+obligations,Action tab,PASS,PARTIAL,no invented inventory/campaign attention
+Approvals lifecycle,governance + V6,IMPLEMENTED P28 approval cmds,QA Review requests + Action Center,PASS,PARTIAL,exactly-once decision via version
+Business Search,momentra_action_center_search_v1.html,IMPLEMENTED Moments+products+parties+locations only,Search tab,PASS,PARTIAL,no txn/order/doc search; restricted moments omitted; OpenAPI NOT_EXPORTED
+Reports,momentra_reports_document_center_v1.html,PARTIAL entry points only,Reports tab gated copy,PARTIAL,PARTIAL,reuse pulse/obligations/accounts
+Document Center,momentra_reports_document_center_v1.html,MISSING document-center query,Docs tab Unavailable,BLOCKED,PARTIAL,attachments on commands only
+Intelligence,momentra_intelligence_v1.html,IMPLEMENTED deterministic facts,Intel tab,PASS,PARTIAL,no AI predictions
+Plans/targets,industry + B04.3,MISSING schema,gated Change a plan,BLOCKED,BLOCKED,see approval package
+Share update,B04.3,MISSING PostBusinessUpdate,gated Share update,BLOCKED,BLOCKED,see approval package
+Marketing execution,Marketing V6.0,MISSING result/creative/calendar cmds,Marketing hosts gated,BLOCKED,BLOCKED,do not claim execution PASS
+Company settings,momentra_company_workspace_v1.html,IMPLEMENTED UpdateCompanySettings,Settings sheet,PASS,PARTIAL,pre-existing
+Master data,momentra_shared_master_data_v1.html,IMPLEMENTED,MasterDataHost,PASS,PARTIAL,B03

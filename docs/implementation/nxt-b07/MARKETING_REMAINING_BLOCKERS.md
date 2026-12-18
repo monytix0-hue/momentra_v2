@@ -9,10 +9,9 @@
 6. Android A059 / emulator populated+empty comparison vs marketing HTML.
 7. iOS macOS `xcodebuild` + simulator / device journeys.
 
-## Approval package (consolidate; do not duplicate B04.3)
-1. `RecordCampaignResult` (or equivalent) with channel, period, metric, unit, observed value, evidence, correction history — **no** auto sale/inventory.
-2. Creative / deliverable / content-calendar persistence if required beyond Activity notes.
-3. Campaign budget revision + target definition schema if setupConfig notes are insufficient (align with B04.3).
+## Approval package (consolidated in NXT-B08 — do not duplicate)
+See `docs/implementation/nxt-b08/CONSOLIDATED_SCHEMA_COMMAND_APPROVAL_PACKAGE.md` deps D01–D11 / D14–D17.
+Marketing execution remains **BLOCKED**; do not claim execution PASS until activity/result persistence is verified.
 
 ## Gate A follow-ups (non-blocking for foundation PASS)
 1. Dedicated Marketing correction / credit-refund matrix.
@@ -24,5 +23,4 @@
 - Invented ROAS / profitability engines
 - Collapsing Client + Own into one Moment with a cosmetic toggle
 - Unauthorized migrations
-- NXT-B08 shared modules (stop for review)
-- Story rendering/export (B09)
+- Story rendering/export (B09) — hold after B08 review

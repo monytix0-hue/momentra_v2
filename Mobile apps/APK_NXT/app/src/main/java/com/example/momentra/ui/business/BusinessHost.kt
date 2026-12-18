@@ -58,6 +58,7 @@ private enum class BusinessOverlay {
     QuickAdd,
     FastSell,
     Stock,
+    SharedModules,
 }
 
 @Composable
@@ -462,6 +463,21 @@ fun BusinessHost(
                 modifier = Modifier.fillMaxSize(),
             )
         }
+        BusinessOverlay.SharedModules -> {
+            val cid = selectedCompanyId
+            if (cid != null) {
+                BusinessSharedModulesHost(
+                    companyId = cid,
+                    companyName = snapshot.selected?.displayName,
+                    momentId = selectedMomentId,
+                    repo = repo,
+                    onBack = { overlay = BusinessOverlay.None },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                overlay = BusinessOverlay.None
+            }
+        }
         BusinessOverlay.None -> Unit
     }
 
@@ -470,7 +486,8 @@ fun BusinessHost(
         overlay == BusinessOverlay.MasterData ||
         overlay == BusinessOverlay.QuickAdd ||
         overlay == BusinessOverlay.FastSell ||
-        overlay == BusinessOverlay.Stock
+        overlay == BusinessOverlay.Stock ||
+        overlay == BusinessOverlay.SharedModules
     ) {
         return
     }
@@ -624,6 +641,7 @@ fun BusinessHost(
                                 selectedMomentId = it
                                 showLanding = true
                             },
+                            onOpenSharedModules = { overlay = BusinessOverlay.SharedModules },
                             selectedMomentId = selectedMomentId,
                             note = banner,
                         )
@@ -717,6 +735,7 @@ private fun BusinessCompanyOverview(
     moments: List<BizMomentDto>,
     destination: ShellDestination,
     onOpenMoment: (String) -> Unit,
+    onOpenSharedModules: () -> Unit,
     selectedMomentId: String?,
     note: String?,
 ) {
@@ -724,20 +743,37 @@ private fun BusinessCompanyOverview(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text("COMPANY OVERVIEW", color = MomentraTokens.Muted, fontSize = 11.sp)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("COMPANY OVERVIEW", color = MomentraTokens.Muted, fontSize = 11.sp)
+            Text(
+                company?.displayName ?: "Company",
+                color = UnifiedObsidian.TextPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+            )
+            Text(
+                "Company-level overview stays separate from Moment Pulse. No invented balances.",
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 13.sp,
+            )
+        }
         Text(
-            company?.displayName ?: "Company",
-            color = UnifiedObsidian.TextPrimary,
-            fontWeight = FontWeight.Bold,
-            fontSize = 24.sp,
+            "Shared modules",
+            color = UnifiedObsidian.Canvas,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(MomentraTokens.Business)
+                .clickable(onClick = onOpenSharedModules)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
         )
         Text(
-            "Company-level overview stays separate from Moment Pulse. No invented balances.",
+            "Action Center · Search · Connected · Reports · Documents · Intelligence",
             color = UnifiedObsidian.TextSecondary,
-            fontSize = 13.sp,
+            fontSize = 11.sp,
         )
         Text("Active Moments", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
         if (moments.isEmpty()) {

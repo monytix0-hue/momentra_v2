@@ -83,11 +83,8 @@
 
 ## Approval package (do not migrate without review)
 
-Consolidate with outstanding B04.3 target/plan approvals:
-
-1. **RecordCampaignResult** (or equivalent) — channel, period, metric, unit, observed value, evidence, correction history — without auto posting sales/inventory.
-2. Creative / deliverable / content-calendar persistence commands if product requires beyond Activity notes.
-3. Campaign budget revision + target definition schema if not covered by existing setupConfig notes (B04.3).
+**Consolidated in NXT-B08:** `docs/implementation/nxt-b08/CONSOLIDATED_SCHEMA_COMMAND_APPROVAL_PACKAGE.md`  
+(covers B04.3 plans/targets/Share update + Marketing creative/calendar/activity/result). No competing registries.
 
 No unauthorized migrations executed in this pack.
 
@@ -98,4 +95,4 @@ No unauthorized migrations executed in this pack.
 
 ## Stop
 
-Hold NXT-B08 shared Business modules until human review of this pack.
+B07 foundation accepted; shared-module follow-through recorded under NXT-B08. Hold NXT-B09 Stories/Memory for human review.

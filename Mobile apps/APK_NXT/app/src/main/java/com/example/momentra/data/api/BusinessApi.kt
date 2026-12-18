@@ -199,6 +199,32 @@ interface BusinessApiService {
         @Query("momentId") momentId: String,
     ): SuccessEnvelope<TradingPulseProjectionDto>
 
+    @GET("v1/biz/companies/{companyId}/action-center")
+    suspend fun getActionCenter(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+    ): SuccessEnvelope<BizActionCenterDto>
+
+    @GET("v1/biz/companies/{companyId}/connected-moments")
+    suspend fun getConnectedMoments(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+    ): SuccessEnvelope<BizConnectedMomentsDto>
+
+    @GET("v1/biz/companies/{companyId}/search")
+    suspend fun companySearch(
+        @Path("companyId") companyId: String,
+        @Query("q") q: String,
+        @Query("momentId") momentId: String? = null,
+        @Query("limit") limit: Int? = null,
+    ): SuccessEnvelope<BizCompanySearchDto>
+
+    @GET("v1/biz/companies/{companyId}/intelligence-facts")
+    suspend fun getIntelligenceFacts(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+    ): SuccessEnvelope<BizIntelligenceFactsDto>
+
     @POST("v1/biz/commands")
     suspend fun postCommand(
         @Header("Idempotency-Key") idempotencyKey: String,
@@ -476,4 +502,70 @@ data class BizApprovalRequestDto(
     @SerializedName("submittedByUserId") val submittedByUserId: String? = null,
     val version: Int? = null,
     @SerializedName("createdAt") val createdAt: String? = null,
+)
+
+data class BizActionCenterDto(
+    @SerializedName("queryId") val queryId: String? = null,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("momentId") val momentId: String? = null,
+    val items: List<BizActionCenterItemDto> = emptyList(),
+)
+
+data class BizActionCenterItemDto(
+    @SerializedName("itemId") val itemId: String,
+    val kind: String? = null,
+    val title: String? = null,
+    val subtitle: String? = null,
+    @SerializedName("momentId") val momentId: String? = null,
+    @SerializedName("lifecycleStatus") val lifecycleStatus: String? = null,
+    val priority: String? = null,
+    @SerializedName("sourceRecordType") val sourceRecordType: String? = null,
+    @SerializedName("sourceRecordId") val sourceRecordId: String? = null,
+    @SerializedName("eligibleActions") val eligibleActions: List<String> = emptyList(),
+    @SerializedName("requiredPermission") val requiredPermission: String? = null,
+)
+
+data class BizConnectedMomentsDto(
+    @SerializedName("queryId") val queryId: String? = null,
+    val items: List<BizConnectedMomentEdgeDto> = emptyList(),
+    @SerializedName("unavailableReason") val unavailableReason: String? = null,
+)
+
+data class BizConnectedMomentEdgeDto(
+    @SerializedName("relationshipId") val relationshipId: String,
+    @SerializedName("relationshipType") val relationshipType: String? = null,
+    @SerializedName("sourceMomentId") val sourceMomentId: String? = null,
+    @SerializedName("destinationMomentId") val destinationMomentId: String? = null,
+    @SerializedName("sourceRecordId") val sourceRecordId: String? = null,
+    val status: String? = null,
+)
+
+data class BizCompanySearchDto(
+    @SerializedName("queryId") val queryId: String? = null,
+    val q: String? = null,
+    val items: List<BizSearchHitDto> = emptyList(),
+    val truncated: Boolean? = null,
+)
+
+data class BizSearchHitDto(
+    @SerializedName("entityType") val entityType: String? = null,
+    @SerializedName("entityId") val entityId: String,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("momentId") val momentId: String? = null,
+    val subtitle: String? = null,
+)
+
+data class BizIntelligenceFactsDto(
+    @SerializedName("queryId") val queryId: String? = null,
+    val insights: List<BizIntelligenceInsightDto> = emptyList(),
+)
+
+data class BizIntelligenceInsightDto(
+    @SerializedName("insightId") val insightId: String,
+    val title: String? = null,
+    val definition: String? = null,
+    val value: String? = null,
+    val unit: String? = null,
+    val period: String? = null,
+    val coverage: String? = null,
 )
