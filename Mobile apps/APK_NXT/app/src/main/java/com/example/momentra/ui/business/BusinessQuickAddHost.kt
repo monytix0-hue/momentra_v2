@@ -543,33 +543,51 @@ fun BusinessQuickAddHost(
             return
         }
 
-        // ─── Hub Utility: Change a plan / Share an update (gated) / Review requests (live) ──
+        // ─── Hub Utility: Change a plan / Share an update / Review requests (B08.3 live) ──
         if (selectedUtility != null) {
             val util = selectedUtility!!
-            if (util == BizTradingHubUtilityAction.REVIEW_REQUESTS) {
-                LaunchedEffect(companyId, momentId) { loadApprovalQueue() }
-                ApprovalQueueReviewPanel(
-                    companyName = companyName,
-                    loading = approvalsLoading,
-                    restricted = approvalsRestricted,
-                    error = approvalsError,
-                    requests = approvalQueue,
-                    decisionNote = approvalDecisionNote,
-                    onDecisionNote = { approvalDecisionNote = it },
-                    actingId = approvalActionId,
-                    banner = approvalBanner,
-                    onRefresh = { loadApprovalQueue() },
-                    onApprove = { decideApproval(it, approve = true) },
-                    onReject = { decideApproval(it, approve = false) },
-                    modifier = Modifier.weight(1f),
-                )
-            } else {
-                GatedHubUtilityPanel(
-                    utility = util,
-                    companyName = companyName,
-                    onBack = { selectedUtility = null },
-                    modifier = Modifier.weight(1f),
-                )
+            when (util) {
+                BizTradingHubUtilityAction.REVIEW_REQUESTS -> {
+                    LaunchedEffect(companyId, momentId) { loadApprovalQueue() }
+                    ApprovalQueueReviewPanel(
+                        companyName = companyName,
+                        loading = approvalsLoading,
+                        restricted = approvalsRestricted,
+                        error = approvalsError,
+                        requests = approvalQueue,
+                        decisionNote = approvalDecisionNote,
+                        onDecisionNote = { approvalDecisionNote = it },
+                        actingId = approvalActionId,
+                        banner = approvalBanner,
+                        onRefresh = { loadApprovalQueue() },
+                        onApprove = { decideApproval(it, approve = true) },
+                        onReject = { decideApproval(it, approve = false) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                BizTradingHubUtilityAction.CHANGE_PLAN -> {
+                    ChangePlanPanel(
+                        companyId = companyId,
+                        momentId = momentId,
+                        companyName = companyName,
+                        momentType = momentType,
+                        repo = repo,
+                        onBack = { selectedUtility = null },
+                        onSaved = { idem = UUID.randomUUID().toString() },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                BizTradingHubUtilityAction.SHARE_UPDATE -> {
+                    ShareUpdatePanel(
+                        companyId = companyId,
+                        momentId = momentId,
+                        companyName = companyName,
+                        repo = repo,
+                        onBack = { selectedUtility = null },
+                        onSaved = { idem = UUID.randomUUID().toString() },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
             return
         }

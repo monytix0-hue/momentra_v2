@@ -1,18 +1,18 @@
 dep_id,requirement,html_locator,backend_cmd_or_query,schema_support,impl_status,minimum_change,affected_moments,auth_requirement,acceptance_test
 D01,Business plans,industry + company workspace,Create/Revise/ArchiveBusinessPlan,V141,IMPLEMENTED,none,ALL_INDUSTRY,PERM-PLAN-WRITE,B08.2 journeys
-D02,Goals and targets,pulse/targets,Define/ReviseBusinessTarget,V141,IMPLEMENTED,pulse widget bind B08.3,ALL_INDUSTRY,PERM-PLAN-WRITE,B08.2 journeys
+D02,Goals and targets,pulse/targets,Define/ReviseBusinessTarget,V141,IMPLEMENTED,progress actuals when projections ready,ALL_INDUSTRY,PERM-PLAN-WRITE,B08.3 loader binds ACTIVE targets
 D03,Plan revisions,Change a plan,ReviseBusinessPlan,V141,IMPLEMENTED,none,ALL_INDUSTRY,PERM-PLAN-WRITE,revision rows
-D04,Change a plan,Action Center / QA,Revise* cmds,V141,IMPLEMENTED,native Save ungating B08.3,ALL_INDUSTRY,PERM-PLAN-WRITE,API ready
-D05,Share update,collaboration HTML,Post/CorrectBusinessUpdate,V142,IMPLEMENTED,native Save ungating B08.3,ALL_INDUSTRY,PERM-ACT-WRITE,B08.2 journeys
+D04,Change a plan,Action Center / QA,Revise* cmds,V141,IMPLEMENTED,device visual acceptance,ALL_INDUSTRY,PERM-PLAN-WRITE,B08.3 native Save live
+D05,Share update,collaboration HTML,Post/CorrectBusinessUpdate,V142,IMPLEMENTED,device visual acceptance,ALL_INDUSTRY,PERM-ACT-WRITE,B08.3 native Save live
 D06,Review requests,Action Center,Submit/Approve/Reject/Withdraw,biz.approval_request,IMPLEMENTED,none,ALL_INDUSTRY,policy,Journey C
 D07,Approval workflows,governance,P28 approval cmds,present,IMPLEMENTED,policy config only,ALL_INDUSTRY,policy,threshold/self-approve
-D08,Marketing creative,Marketing V6,RecordCampaignCreative + approval,V144,IMPLEMENTED,native B08.3,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.2
-D09,Marketing calendar,Marketing V6,UpsertCampaignCalendarEntry,V144,IMPLEMENTED,native B08.3,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.2
-D10,Campaign activity recording,Marketing V6,RecordCampaignActivity,V144,IMPLEMENTED,native B08.3,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.2
+D08,Marketing creative,Marketing V6,RecordCampaignCreative + approval,V144,IMPLEMENTED,device visual acceptance,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.3 sheets live
+D09,Marketing calendar,Marketing V6,UpsertCampaignCalendarEntry,V144,IMPLEMENTED,device visual acceptance,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.3 sheets live
+D10,Campaign activity recording,Marketing V6,RecordCampaignActivity,V144,IMPLEMENTED,device visual acceptance,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.3 sheets live
 D11,Campaign result recording,Marketing V6,Record/CorrectCampaignResult,V144,IMPLEMENTED,zero-posting enforced,CLIENT+OWN_CAMPAIGN,PERM-MKT-RESULTS,B08.2
 D12,Missing industry projections,industry HTML,partial pulse,present,PARTIAL,close query gaps only,TRADING/RETAIL/MFG/MKT,Moment ACL,zero vs unavailable vs forbidden
 D13,Company settings,company workspace,UpdateCompanySettings,present,IMPLEMENTED,none,COMPANY,admin,pre-existing
-D14,Document handling,reports/docs HTML,Register/Archive + GET documents,V143+media_upload,IMPLEMENTED,mediated download polish B08.3,ALL_INDUSTRY,PERM-ACT-WRITE,B08.2
+D14,Document handling,reports/docs HTML,Register/Archive + GET documents,V143+media_upload,IMPLEMENTED,preview/download byte polish,ALL_INDUSTRY,PERM-ACT-WRITE,B08.3 list live
 D15,Notification dependencies,Share/approvals,notification worker,present,PARTIAL,wire events; stub external in tests,ALL_INDUSTRY,membership,isolated stubs
 D16,Generic Connected Moment link,connected_moments HTML,stock_transfer edges only,no generic link,DEFERRED,PROPOSED_V145 not applied,eligible pairs,both Moments,B08.2 E deferred
 D17,Reports composition,reports HTML,industry reads,present,PARTIAL,compose entry points only,ALL_INDUSTRY,Moment ACL,reconcile to pulse fixtures

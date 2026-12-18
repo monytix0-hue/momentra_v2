@@ -154,7 +154,14 @@ fun MarketingSurfaceHost(
             ShellDestination.Moments -> MktMoments(isClient, accent, onQuickAdd)
             ShellDestination.Life -> MktLife(isClient, accent, onMasterData, onQuickAdd)
             ShellDestination.Memory -> MktMemory(isClient, accent)
-            ShellDestination.Add -> MktAdd(isClient, accent, onQuickAdd)
+            ShellDestination.Add -> MktAdd(
+                companyId = companyId,
+                momentId = moment.momentId,
+                isClient = isClient,
+                accent = accent,
+                repo = repo,
+                onQuickAdd = onQuickAdd,
+            )
         }
 
         MktFooter(moments, moment.momentId, onSwitchMoment, onCreateAnother, onBackToCompany)
@@ -340,7 +347,14 @@ private fun MktMemory(isClient: Boolean, accent: Color) {
 }
 
 @Composable
-private fun MktAdd(isClient: Boolean, accent: Color, onQuickAdd: (BizQuickAddAction?) -> Unit) {
+private fun MktAdd(
+    companyId: String,
+    momentId: String,
+    isClient: Boolean,
+    accent: Color,
+    repo: BusinessRepository,
+    onQuickAdd: (BizQuickAddAction?) -> Unit,
+) {
     Text(
         "YOUR CAMPAIGN QUICK ADDS",
         color = accent,
@@ -366,11 +380,12 @@ private fun MktAdd(isClient: Boolean, accent: Color, onQuickAdd: (BizQuickAddAct
             if (row.size == 1) Spacer(Modifier.weight(1f))
         }
     }
-    Text(
-        "Creative / calendar / record-results sheets stay unavailable until approved result commands exist.",
-        color = UnifiedObsidian.TextSecondary,
-        fontFamily = PlusJakartaSans,
-        fontSize = 11.sp,
+    MarketingExecutionSheets(
+        companyId = companyId,
+        momentId = momentId,
+        isClient = isClient,
+        accent = accent,
+        repo = repo,
     )
 }
 

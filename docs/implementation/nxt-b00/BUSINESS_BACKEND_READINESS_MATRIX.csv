@@ -31,7 +31,8 @@ HTTP,GET companies/:id/action-center,NXT-B08 + action_center HTML,shared-modules
 HTTP,GET companies/:id/connected-moments,NXT-B08 + connected_moments HTML,shared-modules-queries.ts + router,EXPORTED_NXT_B08_1,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,stock_transfer edges only; generic relationship schema BLOCKED
 HTTP,GET companies/:id/search,NXT-B08 + search HTML,shared-modules-queries.ts + router,EXPORTED_NXT_B08_1,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Moments+products+parties+locations+approval+obligation; no txn/doc search; no count leak
 HTTP,GET companies/:id/intelligence-facts,NXT-B08 + intelligence HTML,shared-modules-queries.ts + router,EXPORTED_NXT_B08_1,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,pending_approvals + open/overdue obligations only; no predictions
-Schema/Cmds,Plans targets ShareUpdate Marketing execution Document Center,NXT-B08.2,frds V141–V144 + closure-commands.ts,EXPORTED_PARTIAL,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,E deferred; native Save gated until B08.3; P28=86
+Schema/Cmds,Plans targets ShareUpdate Marketing execution Document Center,NXT-B08.2,frds V141–V144 + closure-commands.ts,EXPORTED_PARTIAL,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,E deferred; P28=86
+Native,Change-a-plan Share update Marketing docs Document Center,NXT-B08.3,BusinessClosureForms + SharedModules Docs + TradingProjectionLoader targets,N/A,ANDROID_ASSEMBLED,PARTIAL,Save ungated per command; iOS/device visual NOT_EXECUTED; V145/Story deferred
 Acceptance,biz-nxt-b08-shared-modules-journeys,NXT-B08,tests/biz-nxt-b08-shared-modules-journeys.test.ts,N/A,5/5 PASS,PARTIAL,Journeys A/C/G/J/L; Gate A PARTIAL overall
 Native client,APK_NXT + Momentra_next SharedModulesHost,NXT-B08,BusinessSharedModulesHost.kt/.swift,N/A,ASSEMBLED_ANDROID,PARTIAL,Company workspace overlay; device visual NOT_EXECUTED
 Events/Outbox,Protected backlog re-verified NXT-B08,NXT-B08 evidence,498|0|40489f42212fcb4e17f5809956b979aa,N/A,MUST_PRESERVE,RULE,Read-only verification PASS

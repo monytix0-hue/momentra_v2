@@ -25,6 +25,8 @@ struct BusinessSharedModulesHost: View {
     @State private var edges: [[String: Any]] = []
     @State private var connectedNote: String?
     @State private var insights: [[String: Any]] = []
+    @State private var documents: [[String: Any]] = []
+    @State private var categoryFilter = ""
     @State private var loading = false
 
     var body: some View {
@@ -129,10 +131,35 @@ struct BusinessSharedModulesHost: View {
                     }
                 case .documents:
                     Text("Document Center").font(.jakarta(18, weight: .bold)).foregroundStyle(UnifiedObsidian.textPrimary)
-                    card {
-                        Text("Unavailable").foregroundStyle(UnifiedObsidian.textPrimary)
-                        Text("No authorized document-center query yet.")
-                            .font(.jakarta(12)).foregroundStyle(UnifiedObsidian.textSecondary)
+                    Text("Authorized registry via media_upload + document_registry. No public file URLs.")
+                        .font(.jakarta(12)).foregroundStyle(UnifiedObsidian.textSecondary)
+                    TextField("Category filter (optional)", text: $categoryFilter)
+                        .padding(10)
+                        .background(UnifiedObsidian.control)
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        .foregroundStyle(UnifiedObsidian.textPrimary)
+                    Button("Refresh") { Task { await loadDocuments() } }
+                        .font(.jakarta(13, weight: .semibold))
+                        .foregroundStyle(UnifiedObsidian.canvas)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(MomentraTokens.business)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    if documents.isEmpty && !loading {
+                        card {
+                            Text("No documents").foregroundStyle(UnifiedObsidian.textPrimary)
+                            Text("Empty is distinct from unavailable. Register after a COMPLETED media upload.")
+                                .font(.jakarta(12)).foregroundStyle(UnifiedObsidian.textSecondary)
+                        }
+                    }
+                    ForEach(Array(documents.enumerated()), id: \.offset) { _, d in
+                        card {
+                            Text(string(d, "title") ?? "Document").foregroundStyle(UnifiedObsidian.textPrimary)
+                            Text([string(d, "categoryCode"), string(d, "status")].compactMap { $0 }.joined(separator: " · "))
+                                .font(.jakarta(12)).foregroundStyle(UnifiedObsidian.textSecondary)
+                            Text("Mediated retrieval only — expired/restricted media stays blocked.")
+                                .font(.jakarta(11)).foregroundStyle(UnifiedObsidian.textSecondary)
+                        }
                     }
                 case .intelligence:
                     Text("Intelligence").font(.jakarta(18, weight: .bold)).foregroundStyle(UnifiedObsidian.textPrimary)
@@ -186,9 +213,29 @@ struct BusinessSharedModulesHost: View {
             case .intelligence:
                 let data = try await BusinessAPI.getIntelligenceFacts(companyId: companyId, momentId: momentId)
                 insights = (data["insights"] as? [[String: Any]]) ?? []
+            case .documents:
+                await loadDocuments()
             default:
                 break
             }
+        } catch {
+            banner = error.localizedDescription
+        }
+    }
+
+    private func loadDocuments() async {
+        loading = true
+        banner = nil
+        defer { loading = false }
+        do {
+            let data = try await BusinessAPI.listBusinessDocuments(
+                companyId: companyId,
+                momentId: momentId,
+                categoryCode: categoryFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                    ? nil
+                    : categoryFilter.trimmingCharacters(in: .whitespacesAndNewlines)
+            )
+            documents = (data["items"] as? [[String: Any]]) ?? []
         } catch {
             banner = error.localizedDescription
         }

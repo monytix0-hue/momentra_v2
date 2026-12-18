@@ -1,0 +1,17 @@
+area,moment_types,android,ios,backend_contract,status,notes
+Change a plan,ALL_FIVE,ChangePlanPanel,ChangePlanPanel,Create/ReviseBusinessPlan + Define/ReviseBusinessTarget,LIVE_NATIVE,OCC 409 preserved
+Share update,ALL_FIVE,ShareUpdatePanel,ShareUpdatePanel,PostBusinessUpdate,LIVE_NATIVE,visibility MOMENT/COMPANY; not messaging
+Document Center list,ALL_FIVE,SharedModules Docs tab,SharedModules Docs tab,GET /documents + RegisterBusinessDocument,LIVE_LIST,mediated storage keys; upload requires COMPLETED media
+Marketing creative,CLIENT+OWN,MarketingExecutionSheets,MarketingExecutionSheets,RecordCampaignCreative,LIVE_NATIVE,
+Marketing calendar,CLIENT+OWN,MarketingExecutionSheets,MarketingExecutionSheets,UpsertCampaignCalendarEntry,LIVE_NATIVE,
+Marketing activity,CLIENT+OWN,MarketingExecutionSheets,MarketingExecutionSheets,RecordCampaignActivity,LIVE_NATIVE,
+Campaign result,CLIENT+OWN,MarketingExecutionSheets,MarketingExecutionSheets,RecordCampaignResult,LIVE_NATIVE,zero-posting invariant
+Approvals Review requests,ALL_FIVE,ApprovalQueueReviewPanel,approvalQueuePanel,ApproveRequest/RejectRequest,LIVE_PREEXISTING,
+Action Center,company workspace,BusinessSharedModulesHost,BusinessSharedModulesHost,GET action-center,LIVE_B08,
+Search,company workspace,BusinessSharedModulesHost,BusinessSharedModulesHost,GET search,LIVE_B08,masters-only
+Connected Moments,company workspace,BusinessSharedModulesHost,BusinessSharedModulesHost,GET connected-moments,LIVE_B08,stock_transfer only; V145 deferred
+Reports,company workspace,entry cards,entry cards,industry projections,PARTIAL,no invented consolidated totals
+Intelligence,company workspace,BusinessSharedModulesHost,BusinessSharedModulesHost,GET intelligence-facts,LIVE_B08,deterministic facts only
+Pulse target bind,TRADING(+shared loader),TradingProjectionLoader,TradingProjectionLoader,GET targets,LIVE_BIND,progress null until actuals
+Generic Moment links,—,n/a,n/a,V145,DEFERRED,B08.3 stop
+Business Story,—,n/a,n/a,—,DEFERRED,B09

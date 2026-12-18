@@ -639,7 +639,7 @@ enum BusinessAPI {
         return try await getJSON(path)
     }
 
-    /// NXT-B08.2 prepared contracts — native Save remains gated until B08.3.
+    /// NXT-B08.2/B08.3 — plans, targets, updates, documents, campaign execution.
     static func listBusinessPlans(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
         var path = "v1/biz/companies/\(companyId)/plans"
         if let momentId {

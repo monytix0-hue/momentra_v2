@@ -119,13 +119,27 @@ struct BusinessQuickAddHost: View {
             if let picker = activePicker {
                 pickerOverlay(for: picker)
             } else if let util = selectedUtility {
-                if util == .reviewRequests {
+                switch util {
+                case .reviewRequests:
                     approvalQueuePanel
                         .task(id: "\(companyId)-\(momentId)") {
                             await loadApprovalQueue()
                         }
-                } else {
-                    gatedUtilityPanel(util)
+                case .changePlan:
+                    ChangePlanPanel(
+                        companyId: companyId,
+                        momentId: momentId,
+                        companyName: companyName,
+                        momentType: momentType,
+                        onBack: { selectedUtility = nil }
+                    )
+                case .shareUpdate:
+                    ShareUpdatePanel(
+                        companyId: companyId,
+                        momentId: momentId,
+                        companyName: companyName,
+                        onBack: { selectedUtility = nil }
+                    )
                 }
             } else if let action = selected {
                 activeFormView(for: action)

@@ -1,0 +1,9 @@
+--- identities ---
+acceptance_volume=momentra_nxt032f_pgdata
+acceptance_postgres=momentra-nxt032f-postgres:55432
+acceptance_redis=56380
+rehearsal_volume=momentra_b082_rehearsal_pgdata
+rehearsal_postgres=momentra-b082-rehearsal-postgres:55442
+protected_original_host=ABSENT (momentra-postgres-1 not running)
+baseline_fingerprint_reference=498|0|40489f42212fcb4e17f5809956b979aa
+note=Disposable PENDING growth + PROCESSING worker locks expected; no ack/replay/repair performed.

@@ -307,15 +307,12 @@ fun BusinessSharedModulesHost(
             }
 
             SharedModuleTab.DOCUMENTS -> {
-                Text("Document Center", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                SharedCard {
-                    Text("Unavailable", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
-                    Text(
-                        "Company document catalog and statutory generation are not exposed as an authorized /v1/biz document-center query yet. Attachments on commands remain the supported path. No filesystem URLs.",
-                        color = UnifiedObsidian.TextSecondary,
-                        fontSize = 12.sp,
-                    )
-                }
+                DocumentCenterPanel(
+                    companyId = companyId,
+                    momentId = momentId,
+                    repo = repo,
+                    onBanner = { banner = it },
+                )
             }
 
             SharedModuleTab.INTELLIGENCE -> {
@@ -337,6 +334,103 @@ fun BusinessSharedModulesHost(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DocumentCenterPanel(
+    companyId: String,
+    momentId: String?,
+    repo: BusinessRepository,
+    onBanner: (String?) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    var docsLoading by remember { mutableStateOf(false) }
+    var docs by remember { mutableStateOf<List<com.google.gson.JsonObject>>(emptyList()) }
+    var categoryFilter by remember { mutableStateOf("") }
+
+    fun loadDocs() {
+        scope.launch {
+            docsLoading = true
+            onBanner(null)
+            repo.listBusinessDocuments(
+                companyId,
+                momentId,
+                categoryFilter.takeIf { it.isNotBlank() },
+            ).onSuccess { envelope ->
+                val arr = envelope.getAsJsonArray("items")
+                docs = arr?.mapNotNull { el -> el.takeIf { it.isJsonObject }?.asJsonObject }.orEmpty()
+            }.onFailure { onBanner(it.message) }
+            docsLoading = false
+        }
+    }
+
+    LaunchedEffect(companyId, momentId) { loadDocs() }
+
+    Text("Document Center", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+    Text(
+        "Authorized registry via platform.media_upload + biz.document_registry. No public file URLs.",
+        color = UnifiedObsidian.TextSecondary,
+        fontSize = 12.sp,
+    )
+    OutlinedTextField(
+        value = categoryFilter,
+        onValueChange = { categoryFilter = it },
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = { Text("Category filter (optional)") },
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = UnifiedObsidian.TextPrimary,
+            unfocusedTextColor = UnifiedObsidian.TextPrimary,
+            focusedBorderColor = MomentraTokens.Business,
+            unfocusedBorderColor = UnifiedObsidian.Border,
+            cursorColor = MomentraTokens.Business,
+            focusedContainerColor = UnifiedObsidian.Control,
+            unfocusedContainerColor = UnifiedObsidian.Control,
+        ),
+        singleLine = true,
+    )
+    Text(
+        "Refresh",
+        color = UnifiedObsidian.Canvas,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(MomentraTokens.Business)
+            .clickable { loadDocs() }
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    )
+    if (docsLoading) Text("Loading…", color = UnifiedObsidian.TextSecondary)
+    if (!docsLoading && docs.isEmpty()) {
+        SharedCard {
+            Text("No documents", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
+            Text(
+                "Empty is distinct from unavailable. Register via RegisterBusinessDocument after a COMPLETED media upload.",
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 12.sp,
+            )
+        }
+    }
+    docs.forEach { d ->
+        SharedCard {
+            val title = d.get("title")?.takeIf { !it.isJsonNull }?.asString ?: "Document"
+            val cat = d.get("categoryCode")?.takeIf { !it.isJsonNull }?.asString.orEmpty()
+            val status = d.get("status")?.takeIf { !it.isJsonNull }?.asString.orEmpty()
+            val mediaStatus = d.getAsJsonObject("storage")
+                ?.get("mediaStatus")
+                ?.takeIf { !it.isJsonNull }
+                ?.asString
+            Text(title, color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
+            Text(
+                listOfNotNull(cat, status, mediaStatus?.let { "media $it" }).joinToString(" · "),
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 12.sp,
+            )
+            Text(
+                "Retrieval is mediated — bucket/object keys only; expired or restricted media stays blocked.",
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 11.sp,
+            )
         }
     }
 }

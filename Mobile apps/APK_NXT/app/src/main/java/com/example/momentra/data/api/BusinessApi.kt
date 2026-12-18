@@ -225,7 +225,7 @@ interface BusinessApiService {
         @Query("momentId") momentId: String? = null,
     ): SuccessEnvelope<BizIntelligenceFactsDto>
 
-    /** NXT-B08.2 — prepared contracts; native Save remains gated until B08.3. */
+    /** NXT-B08.2/B08.3 — plans, targets, updates, documents, campaign execution. */
     @GET("v1/biz/companies/{companyId}/plans")
     suspend fun listBusinessPlans(
         @Path("companyId") companyId: String,

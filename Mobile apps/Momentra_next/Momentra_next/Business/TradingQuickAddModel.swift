@@ -117,20 +117,10 @@ enum BizTradingHubUtilityAction: String, CaseIterable, Identifiable {
         }
     }
 
-    var hasLiveBackend: Bool {
-        self == .reviewRequests
-    }
+    /// NXT-B08.3: Change-a-plan / Share update / Review requests are live against V141–V144 commands.
+    var hasLiveBackend: Bool { true }
 
-    var gatedReason: String? {
-        switch self {
-        case .changePlan:
-            return "Budget & target plan updates are not yet enabled in /v1/biz commands. Available once budget commands ship."
-        case .shareUpdate:
-            return "Business update broadcasts are not yet enabled in /v1/biz commands. Available once team update commands ship."
-        case .reviewRequests:
-            return nil
-        }
-    }
+    var gatedReason: String? { nil }
 }
 
 struct BizQuickAddLineDraft: Identifiable, Equatable {

@@ -59,8 +59,8 @@ enum class BizExpensePaymentMode(val label: String) {
 
 /**
  * Last three Trading hub actions under "Keep business moving" (V5 frame 481:1592).
- * - CHANGE_PLAN and SHARE_UPDATE have NO backend /v1/biz commands → gated chrome only (Save disabled).
- * - REVIEW_REQUESTS deep-links into live GET /v1/biz/companies/:id/approval-queue read UI + ApproveRequest/RejectRequest.
+ * NXT-B08.3: CHANGE_PLAN → Create/ReviseBusinessPlan + Define/ReviseBusinessTarget;
+ * SHARE_UPDATE → PostBusinessUpdate; REVIEW_REQUESTS → approval queue.
  */
 enum class BizTradingHubUtilityAction(
     val title: String,
@@ -71,14 +71,14 @@ enum class BizTradingHubUtilityAction(
     CHANGE_PLAN(
         title = "Change a plan",
         subtitle = "Targets and budgets",
-        hasLiveBackend = false,
-        gatedReason = "No /v1/biz command exists yet for sales targets or spend budgets. Save is disabled until the server planning contract ships.",
+        hasLiveBackend = true,
+        gatedReason = null,
     ),
     SHARE_UPDATE(
         title = "Share an update",
         subtitle = "Keep everyone informed",
-        hasLiveBackend = false,
-        gatedReason = "No /v1/biz command exists yet for posting business updates or team announcements. Save is disabled until the server activity feed contract ships.",
+        hasLiveBackend = true,
+        gatedReason = null,
     ),
     REVIEW_REQUESTS(
         title = "Review requests",

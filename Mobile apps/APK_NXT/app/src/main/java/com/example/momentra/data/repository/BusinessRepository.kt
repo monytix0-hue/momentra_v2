@@ -388,6 +388,31 @@ class BusinessRepository(
         mapHttp { api.getIntelligenceFacts(companyId = companyId, momentId = momentId).data }
     }
 
+    suspend fun listBusinessPlans(companyId: String, momentId: String? = null): Result<JsonObject> =
+        runCatching { mapHttp { api.listBusinessPlans(companyId, momentId).data } }
+
+    suspend fun listBusinessTargets(
+        companyId: String,
+        momentId: String? = null,
+        includeSuperseded: Boolean = false,
+    ): Result<JsonObject> = runCatching {
+        mapHttp { api.listBusinessTargets(companyId, momentId, includeSuperseded).data }
+    }
+
+    suspend fun listBusinessUpdates(companyId: String, momentId: String? = null): Result<JsonObject> =
+        runCatching { mapHttp { api.listBusinessUpdates(companyId, momentId).data } }
+
+    suspend fun listBusinessDocuments(
+        companyId: String,
+        momentId: String? = null,
+        categoryCode: String? = null,
+    ): Result<JsonObject> = runCatching {
+        mapHttp { api.listBusinessDocuments(companyId, momentId, categoryCode).data }
+    }
+
+    suspend fun getCampaignExecution(companyId: String, momentId: String? = null): Result<JsonObject> =
+        runCatching { mapHttp { api.getCampaignExecution(companyId, momentId).data } }
+
     /**
      * Typed command gateway. Payload fields are merged with companyId/momentId at the envelope
      * level — do not spoof actorUserId / ownerUserId from the client.

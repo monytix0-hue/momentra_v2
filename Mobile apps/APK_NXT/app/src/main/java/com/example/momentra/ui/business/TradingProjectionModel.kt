@@ -19,6 +19,7 @@ import com.example.momentra.data.api.TradingPulseStockDto
 import com.example.momentra.data.repository.BusinessApiError
 import com.example.momentra.data.repository.BusinessRepository
 import com.example.momentra.ui.money.formatGroupedAmount
+import com.google.gson.JsonObject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import java.math.BigDecimal
@@ -323,6 +324,7 @@ object TradingProjectionLoader {
         val categoriesJob = async { repo.searchCategories(companyId, moment.momentId) }
         val locationsJob = async { repo.searchLocations(companyId, moment.momentId) }
         val channelsJob = async { repo.listChannels(companyId, moment.momentId) }
+        val targetsJob = async { repo.listBusinessTargets(companyId, moment.momentId, includeSuperseded = false) }
 
         val caps: BizMomentCapabilitiesDto? = capsJob.await().getOrNull()
         val pulse = pulseJob.await().getOrNull()
@@ -333,7 +335,8 @@ object TradingProjectionLoader {
         val categories = categoriesJob.await().getOrDefault(emptyList())
         val locations = locationsJob.await().getOrDefault(emptyList())
         val channels = channelsJob.await().getOrDefault(emptyList())
-
+        val targetsEnvelope = targetsJob.await().getOrNull()
+        val targetBudgetFromRegistry = targetsEnvelope?.let { mapTargetsToBudgetProjection(it, currencyCode) }
         val enabledCaps = TradingCapabilityResolver.collectCapabilities(
             enabledCapabilities = caps?.enabledCapabilities.orEmpty(),
             setupConfig = moment.setupConfig,
@@ -390,12 +393,53 @@ object TradingProjectionLoader {
             locations = locations,
             channels = channels,
             financeProjection = pulseFinance(pulse),
+            targetBudgetProjection = targetBudgetFromRegistry,
             gstProjection = pulseGst(pulse?.gst),
             ordersProjection = pulseOrders(pulse?.orders),
             stockProjection = pulseStock(pulse?.stock),
             activityProjection = pulseActivity(pulse?.activity),
             loading = false,
             loadError = null,
+        )
+    }
+
+    /**
+     * Bind V141 ACTIVE targets into the Pulse Target & budget card.
+     * Progress stays null until an authoritative operational projection posts actuals —
+     * never invent 0% progress.
+     */
+    private fun mapTargetsToBudgetProjection(
+        envelope: JsonObject,
+        currencyCode: String,
+    ): TradingTargetBudgetProjectionDto? {
+        val items = envelope.getAsJsonArray("items") ?: return null
+        if (items.size() == 0) return null
+        fun rowMetric(obj: JsonObject): String =
+            obj.get("metric_code")?.takeIf { !it.isJsonNull }?.asString
+                ?: obj.get("metricCode")?.takeIf { !it.isJsonNull }?.asString
+                ?: ""
+        fun rowValue(obj: JsonObject): String? =
+            obj.get("target_value")?.takeIf { !it.isJsonNull }?.asString
+                ?: obj.get("targetValue")?.takeIf { !it.isJsonNull }?.asString
+        fun rowStatus(obj: JsonObject): String =
+            obj.get("status")?.takeIf { !it.isJsonNull }?.asString ?: ""
+
+        val active = items.mapNotNull { el ->
+            el.takeIf { it.isJsonObject }?.asJsonObject?.takeIf { rowStatus(it).equals("ACTIVE", true) }
+        }
+        if (active.isEmpty()) return null
+
+        val sales = active.firstOrNull { rowMetric(it).equals("SALES_REVENUE", true) }
+        val expenseCap = active.firstOrNull { rowMetric(it).equals("EXPENSE_CAP", true) }
+        val any = sales ?: expenseCap ?: active.first()
+
+        return TradingTargetBudgetProjectionDto(
+            targetConfigured = true,
+            targetAmount = rowValue(sales ?: any),
+            targetProgress = null, // do not invent progress
+            budgetConfigured = expenseCap != null,
+            budgetAmount = expenseCap?.let { rowValue(it) },
+            budgetSpent = null,
         )
     }
 

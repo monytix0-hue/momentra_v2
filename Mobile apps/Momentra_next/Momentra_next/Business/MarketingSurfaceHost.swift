@@ -190,9 +190,12 @@ struct MarketingSurfaceHost: View {
             ForEach(BusinessCommandEligibility.quickAdds(for: type)) { action in
                 mktTile(action.title, action.commandType) { onQuickAdd(action) }
             }
-            Text("Creative / calendar / record-results sheets stay unavailable until approved result commands exist.")
-                .font(.jakarta(11))
-                .foregroundStyle(UnifiedObsidian.textSecondary)
+            MarketingExecutionSheets(
+                companyId: companyId,
+                momentId: moment.momentId,
+                isClient: isClient,
+                accent: accent
+            )
         }
     }
 

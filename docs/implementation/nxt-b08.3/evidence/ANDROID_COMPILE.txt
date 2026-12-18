@@ -1,0 +1,25 @@
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1166:52 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1167:57 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1168:52 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1169:65 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1184:59 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1185:55 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1186:52 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1226:63 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1264:63 'val' cannot be reassigned.
+e: file:///mnt/Coding/momentra/Mobile%20apps/APK_NXT/app/src/main/java/com/example/momentra/ui/group/GroupSheets.kt:1265:81 'val' cannot be reassigned.
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3s

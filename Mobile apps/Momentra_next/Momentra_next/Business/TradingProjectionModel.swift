@@ -378,6 +378,7 @@ enum TradingProjectionLoader {
         async let categoriesTask = fetchCategories(companyId: companyId, momentId: moment.momentId)
         async let locationsTask = fetchLocations(companyId: companyId, momentId: moment.momentId)
         async let channelsTask = fetchChannels(companyId: companyId, momentId: moment.momentId)
+        async let targetsTask = fetchTargets(companyId: companyId, momentId: moment.momentId)
 
         let caps = await capsTask
         let pulse = await pulseTask
@@ -388,6 +389,7 @@ enum TradingProjectionLoader {
         let rawCategories = await categoriesTask
         let rawLocations = await locationsTask
         let channels = await channelsTask
+        let targetBudgetFromRegistry = mapTargetsToBudget(await targetsTask)
 
         let parties: [TradingPartySummary] = rawParties.compactMap { dict in
             guard let id = dict["partyId"] as? String else { return nil }
@@ -482,6 +484,7 @@ enum TradingProjectionLoader {
             locations: locations,
             channels: channels,
             financeProjection: pulseFinance(pulse),
+            targetBudgetProjection: targetBudgetFromRegistry,
             gstProjection: pulseGst(pulse?["gst"] as? [String: Any]),
             ordersProjection: pulseOrders(pulse?["orders"] as? [String: Any]),
             stockProjection: pulseStock(pulse?["stock"] as? [String: Any]),
@@ -493,6 +496,36 @@ enum TradingProjectionLoader {
 
     private static func fetchPulse(companyId: String, momentId: String) async -> [String: Any]? {
         try? await BusinessAPI.getTradingPulse(companyId: companyId, momentId: momentId)
+    }
+
+    private static func fetchTargets(companyId: String, momentId: String) async -> [[String: Any]] {
+        guard let data = try? await BusinessAPI.listBusinessTargets(companyId: companyId, momentId: momentId) else {
+            return []
+        }
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    /// Bind V141 ACTIVE targets. Progress stays nil — never invent 0%.
+    private static func mapTargetsToBudget(_ items: [[String: Any]]) -> TradingTargetBudgetProjection? {
+        let active = items.filter { (($0["status"] as? String) ?? "").uppercased() == "ACTIVE" }
+        guard !active.isEmpty else { return nil }
+        func metric(_ row: [String: Any]) -> String {
+            (row["metric_code"] as? String) ?? (row["metricCode"] as? String) ?? ""
+        }
+        func value(_ row: [String: Any]) -> String? {
+            (row["target_value"] as? String) ?? (row["targetValue"] as? String)
+        }
+        let sales = active.first { metric($0).uppercased() == "SALES_REVENUE" }
+        let expenseCap = active.first { metric($0).uppercased() == "EXPENSE_CAP" }
+        let any = sales ?? expenseCap ?? active.first!
+        return TradingTargetBudgetProjection(
+            targetConfigured: true,
+            targetAmount: value(any),
+            targetProgress: nil,
+            budgetConfigured: expenseCap != nil,
+            budgetAmount: expenseCap.flatMap(value),
+            budgetSpent: nil
+        )
     }
 
     private static func recordedAmount(_ slot: [String: Any]?) -> String? {
@@ -575,8 +608,8 @@ enum TradingProjectionLoader {
         let ratioKnown = ratio == "live" || ratio == "zero"
         return TradingOrdersProjection(
             customerOpenCount: jsonInt(slot["customerOpenCount"]),
-            supplierOpenCount: jsonInt(slot["supplierOpenCount"]),
             customerDeliveredPct: ratioKnown ? jsonInt(slot["customerDeliveredPct"]) : nil,
+            supplierOpenCount: jsonInt(slot["supplierOpenCount"]),
             supplierReceivedPct: ratioKnown ? jsonInt(slot["supplierReceivedPct"]) : nil
         )
     }
