@@ -3,7 +3,7 @@ title: "NXT Personal completion resumed: S1/S2 and bill dup-pay closed; Personal
 author: Resolvingpoint-dot
 date: 2026-12-18
 branch: business-v4-clean
-cost: { minutes: 59, tokens: 742519 }
+cost: { minutes: 87, tokens: 1223942 }
 id: l-5e1168ea
 scope: repo
 status: active
@@ -26,13 +26,27 @@ Resumed from NXT-03.2F review into nxt-personal-completion. Closed S1 409 (life-
 Committed the Group + Community foundation as a clean baseline (32a6b671). Trip and Wedding are accepted as complete per user — not re-proven on this branch — so Community V2.3 Slice 1 builds only the Community delta on proven shared pillars (V8.9 roles, Trip V3.9 form system, V135 group_record).
 
 Slicing: one Community template end-to-end, backend-led, Android leads iOS per team learning (Dec 16). Slice 1 = Community workspace + setup + Quick Add via existing generic create path. Slice 2+ = dedicated record-entry sheets (Fund/Fee/Claim/Contribution/Split/RSVP/Poll/Committee/Update/Attendance) + backend ledger enforcement.
+NXT-03.3 local checkpoint committed as 9812b552 (S1/S2 + evidence). Concurrent mark-paid hardened with FOR UPDATE + orphan expense void; tests/nxt-03.3-bill-concurrency.test.ts PASS. FUTURE_GOAL lifecycle backend PASS (amount/currency/date, milestone MILESTONE_RECORDED, edit/complete/archive, INFORMATIONAL_CHECKIN). Android/iOS source adds Target unit picker, currency chips, Complete/Archive, Pulse remaining prefers ACTIVE budget matching spend currency. Missing-schema approval package written; no migrations. Original backlog still 498|0|40489f… . Overall Personal NOT COMPLETE; do not push; do not start NXT-04.
+Slice 1 for the Community vertical is scoped to **full Trip-level depth**, with the finished Trip vertical as the depth reference — NOT a thin single-template pilot. Concretely: all 8 Community type cards stay selectable in the 4-step setup, and every Community record kind (activities, rsvp, issues, initiatives, resources, reservations, shifts, committees, funds, fees, claims, help, feedback, linkedMoments, documents) is wired end-to-end via the generic group_record path. Backend is the anchor; Android leads, iOS mirrors.
 
 ## Tried and ruled out
 Treating Add-page Money text nodes as clickable — labels are clickable=false; tap the card illustration / subtitle region or Quick shortcut. Opening category picker via the first Choose when Account already shows NXT Bank.
 Re-running the 11 failing group tests to "prove" Trip/Wedding green — ruled out as out of scope; failures are a stale disposable-test-DB topology issue (host 55432 is momentra-nxt032f-postgres, not momentra-test-postgres), not code regression.
+Relying only on native Save disable for concurrent mark-paid — backend must serialize independently. Declaring goals device-complete from sheet open alone — Save/title typing remained flaky on A059 (binder buffer saturation); keep IMPLEMENTED_UNVERIFIED until clean device evidence.
+- **Neighbourhood-only thin pilot (one template, create+setup+one record type):** dropped — user explicitly wanted the whole vertical at the same completeness bar as the finished Trip vertical, not a subset.
+- **Pilot on a specific single Community template (Sports & fitness etc.):** dropped — same reason; Trip is the reference, not a Community template.
+- **Android-only first, iOS later:** dropped in favor of doing the Android delta now and mirroring iOS in the same pass.
 
 ## Watch out
 JAVA_HOME may be unset in bare shells; use /home/santosh/.local/jdk/jdk-17.0.13+11. Isolated API process must be restarted after backend fixes. Wireless ADB 192.168.29.36:38053. Title typing via keyevents often fails on Pay bill — amount chips are reliable.
 Disposable test DB mismatch: ledger max V133 but schema drift on older provisioning; migrate:install reported V134-V136 "SKIP (ledger)" while tables were actually missing on the container serving host 55432. Re-provision the test DB before trusting group test greenness on any branch.
 
 In the code: commit 32a6b671 excludes old apk/ + momentra/ copies, .trail, and docs/evidence backups (deliberately uncommitted).
+Disposable DB already has V133/V134 so nxt-03.2f-native-planning before-hook fails without weakening assertions — use focused nxt-03.3-* tests. Restart isolated API after personal-bill changes. Make a plan family opens by tapping illustration bounds (content-desc Make a plan), not the text label. Target unit nested picker needs the clickable selector row, not the Sessions TextView.
+Most of "full Trip-level depth" was ALREADY built in the committed Group foundation (commit 32a6b671): the 8 type cards, the 4-step community setup, the full 15-kind community adapter, and the broad Quick Add family set. The genuine app delta this slice was just making COMMUNITY_COORDINATION an explicit adapter branch instead of a bare catch-all — now done on both GroupVerticalCatalog.kt (APK_NXT) and GroupVerticalCatalog.swift (Momentra_next). The backend generic create path + V135 group_record already covers all Community kinds, so Slice 1 needs NO new migration.
+
+In the code:
+- spec: docs/superpowers/specs/2026-12-18-community-v23-design.md
+- Android branch: Mobile apps/APK_NXT/.../ui/group/GroupVerticalCatalog.kt (explicit "COMMUNITY_COORDINATION" case before else)
+- iOS mirror: Mobile apps/Momentra_next/Momentra_next/Group/GroupVerticalCatalog.swift (explicit case "COMMUNITY_COORDINATION")
+- Backend kinds: backend/api/src/modules/collaboration/group-records.ts KINDS_BY_TYPE[COMMUNITY_COORDINATION] + frds/migrations/group/V135__group_records.sql constraint
