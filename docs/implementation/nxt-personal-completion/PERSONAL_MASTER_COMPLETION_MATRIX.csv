@@ -1,0 +1,18 @@
+surface,prototype_locator,android_impl,android_build,android_device,android_visual,android_interaction,ios_impl,ios_compile,ios_device,ios_visual,backend,security_ownership,blockers,status
+Pulse,"Personal V4.5 Pulse",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,remaining_first_budget_ordering,PASS_WITH_GAPS
+Quick Add Money,"V4.5 Money modes",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,dup_pay_fixed_device,PASS_WITH_GAPS
+Pay bill duplicate guard,"QA Pay bill sequential Save",yes,PASS,PASS,PASS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,,PASS
+Refund,"QA Refund",yes,PASS,PARTIAL,PARTIAL,PARTIAL,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,device_reverify_pending,IMPLEMENTED_UNVERIFIED
+MyMoney Spent,"MyMoney home",yes,PASS,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PARTIAL,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,device_reverify_pending,IMPLEMENTED_UNVERIFIED
+Budgets,"MyMoney Budgets",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,category_subcategory_MISSING_SCHEMA,PASS_WITH_GAPS
+Bills,"MyMoney Bills",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,recurrence_reminders_MISSING_SCHEMA;concurrent_mark_paid_NOT_EXECUTED,PASS_WITH_GAPS
+Goals,"MyMoney Goals / New goal",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,amount_currency_edit_archive,PASS_WITH_GAPS
+Moments,"Personal Moments",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,full_lifecycle_audit_pending,PASS_WITH_GAPS
+Life,"Personal Life",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,S2_score_fixed,PASS_WITH_GAPS
+Activity,"Unified Activity",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,,PASS_WITH_GAPS
+Memory,"Personal Memory",yes,PASS,PASS,PASS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,stories_deep_E2E_pending,PASS_WITH_GAPS
+Global auth,"Splash/Sign-in/PIN",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,biometric_not_fabricated,PASS_WITH_GAPS
+S1 Life Operations create,"personal-s1-slice",n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,PASS,PASS,,PASS
+S2 Life score empty,"personal-s2-slice",n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,PASS,PASS,,PASS
+Business fail-closed,"Business shell",yes,PASS,PASS,PASS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,,PASS
+Original backlog protection,"events.outbox_event",n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,n/a,PASS,PASS,drain_unauthorized,PASS

@@ -146,12 +146,35 @@ const PERSONAL_SYSTEM_LABELS: Record<string, string> = {
   RELATIONSHIPS: 'Relationships',
 };
 
-/** One ACTIVE or DRAFT Personal moment per life-system category (LIFE_OPERATIONS, etc.). */
+/**
+ * One ACTIVE or DRAFT Personal life-system setup per system code
+ * (LIFE_OPERATIONS, FUTURE_BUILDING, LIFESTYLE, RELATIONSHIPS).
+ * Prefer life_system_setup (authoritative for Personal setup) over moment-type
+ * category alone so a FUTURE_BUILDING setup is not blocked by an existing
+ * LIFE_OPERATIONS moment that happens to share an unrelated type pick.
+ */
 export async function assertNoActivePersonalSystem(
   client: PoolClient,
   userId: string,
   systemCategoryCode: string
 ): Promise<void> {
+  const setup = await client.query<{ life_system_setup_id: string }>(
+    `SELECT life_system_setup_id
+     FROM personal.life_system_setup
+     WHERE user_id = $1
+       AND system_code = $2
+       AND status IN ('ACTIVE', 'DRAFT')
+     LIMIT 1`,
+    [userId, systemCategoryCode]
+  );
+  if (setup.rows[0]) {
+    const label = PERSONAL_SYSTEM_LABELS[systemCategoryCode] ?? systemCategoryCode;
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      `You already have an active ${label} moment.`,
+      409
+    );
+  }
   const existing = await client.query<{ moment_id: string }>(
     `SELECT m.moment_id
      FROM core.moment m
@@ -162,6 +185,10 @@ export async function assertNoActivePersonalSystem(
        AND m.domain_code = 'PERSONAL'
        AND mc.code = $2
        AND m.status IN ('ACTIVE', 'DRAFT')
+       AND NOT EXISTS (
+         SELECT 1 FROM personal.life_system_setup lss
+         WHERE lss.moment_id = m.moment_id
+       )
      LIMIT 1`,
     [userId, systemCategoryCode]
   );
@@ -203,7 +230,8 @@ export async function createMoment(
   const momentStatus = body.status === 'DRAFT' ? 'DRAFT' : 'ACTIVE';
 
   if (body.domainCode === 'PERSONAL' && momentStatus === 'ACTIVE') {
-    await assertNoActivePersonalSystem(client, ctx.userId, familyCode);
+    const personalSystemKey = body.personalSetup?.systemCode ?? familyCode;
+    await assertNoActivePersonalSystem(client, ctx.userId, personalSystemKey);
   }
 
   const momentInsert = await client.query<{ moment_id: string; version: string }>(

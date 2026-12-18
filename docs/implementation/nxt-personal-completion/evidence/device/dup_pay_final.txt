@@ -1,0 +1,8 @@
+before=8
+mid=9
+after=9
+delta=1
+save_button_after_first=Saved (Save Pay bill absent)
+second_tap_on_Saved=no additional BILL_PAYMENT
+duplicate_protection=PASS
+note=title type may not have persisted as NXT dupguard5; payment count delta=1 is the acceptance signal

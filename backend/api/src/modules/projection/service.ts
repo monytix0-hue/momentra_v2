@@ -679,14 +679,17 @@ async function buildPersonalLifeThisWeek(
   };
 }
 
-/** Honest Life shell — no invented Figma scores. Overall score null until Life pattern scoring exists. */
+/**
+ * Honest Life shell — no invented Figma scores.
+ * Confirmed empty overall score is 0 (EMPTY_SUPPORTED), not null (unavailable).
+ */
 function honestEmptyLife(userId: string, activeAreaCount: number): PersonalLifeDto {
   return {
     userId,
     activeAreaCount,
     dataQuality: 'REAL',
     sectionQuality: { ...LIFE_HONEST_EMPTY_SECTION_QUALITY },
-    score: null,
+    score: 0,
     scoreMax: 100,
     statusLabel: activeAreaCount > 0 ? 'Active' : 'No areas yet',
     trendLabel: '',

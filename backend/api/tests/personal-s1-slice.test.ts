@@ -37,6 +37,19 @@ async function firstPersonalTypeCode(): Promise<string> {
   return types.rows[0].code;
 }
 
+async function personalTypeForSystem(systemCode: string): Promise<string> {
+  const types = await getPool().query<{ code: string }>(
+    `SELECT mt.code
+     FROM core.moment_type mt
+     JOIN core.moment_category mc ON mc.moment_category_id = mt.moment_category_id
+     WHERE mt.domain_code = 'PERSONAL' AND mt.status = 'ACTIVE' AND mc.code = $1
+     LIMIT 1`,
+    [systemCode]
+  );
+  assert.ok(types.rows[0], `Need PERSONAL moment type for ${systemCode}`);
+  return types.rows[0].code;
+}
+
 function percentile(samples: number[], p: number): number {
   const sorted = [...samples].sort((a, b) => a - b);
   const idx = Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length));
@@ -67,7 +80,8 @@ describe('S1 Personal slice', () => {
     const uid = `s1-${randomUUID().slice(0, 8)}`;
     const userId = userIdFor(uid);
     await ensureUser(userId, `${uid}@s1.local`);
-    const typeCode = await firstPersonalTypeCode();
+    const lifeOpsType = await personalTypeForSystem('LIFE_OPERATIONS');
+    const futureType = await personalTypeForSystem('FUTURE_BUILDING');
 
     const createRes = await request(app)
       .post('/v1/moments')
@@ -75,7 +89,7 @@ describe('S1 Personal slice', () => {
       .set('Idempotency-Key', `s1-create-${randomUUID()}`)
       .send({
         domainCode: 'PERSONAL',
-        momentTypeCode: typeCode,
+        momentTypeCode: lifeOpsType,
         title: 'S1 life rhythm',
         personalSetup: {
           systemCode: 'LIFE_OPERATIONS',
@@ -123,7 +137,7 @@ describe('S1 Personal slice', () => {
       .set('Idempotency-Key', `s1-create-2-${randomUUID()}`)
       .send({
         domainCode: 'PERSONAL',
-        momentTypeCode: typeCode,
+        momentTypeCode: futureType,
         title: 'S1 future build',
         personalSetup: {
           systemCode: 'FUTURE_BUILDING',
