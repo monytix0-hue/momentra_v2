@@ -3,7 +3,7 @@ title: "NXT Personal completion resumed: S1/S2 and bill dup-pay closed; Personal
 author: Resolvingpoint-dot
 date: 2026-12-18
 branch: business-v4-clean
-cost: { minutes: 89, tokens: 1305116 }
+cost: { minutes: 90, tokens: 1309294 }
 id: l-5e1168ea
 scope: repo
 status: active
@@ -29,6 +29,7 @@ Slicing: one Community template end-to-end, backend-led, Android leads iOS per t
 NXT-03.3 local checkpoint committed as 9812b552 (S1/S2 + evidence). Concurrent mark-paid hardened with FOR UPDATE + orphan expense void; tests/nxt-03.3-bill-concurrency.test.ts PASS. FUTURE_GOAL lifecycle backend PASS (amount/currency/date, milestone MILESTONE_RECORDED, edit/complete/archive, INFORMATIONAL_CHECKIN). Android/iOS source adds Target unit picker, currency chips, Complete/Archive, Pulse remaining prefers ACTIVE budget matching spend currency. Missing-schema approval package written; no migrations. Original backlog still 498|0|40489f… . Overall Personal NOT COMPLETE; do not push; do not start NXT-04.
 Slice 1 for the Community vertical is scoped to **full Trip-level depth**, with the finished Trip vertical as the depth reference — NOT a thin single-template pilot. Concretely: all 8 Community type cards stay selectable in the 4-step setup, and every Community record kind (activities, rsvp, issues, initiatives, resources, reservations, shifts, committees, funds, fees, claims, help, feedback, linkedMoments, documents) is wired end-to-end via the generic group_record path. Backend is the anchor; Android leads, iOS mirrors.
 NXT-03.4 concurrent mark-paid must claim the unpaid bill under FOR UPDATE before createPersonalLifeExpense. Lost claim throws VERSION_CONFLICT so runCommand rolls back — never create-then-void. Orphan void is not proof of atomic financial correctness.
+Community V2.3 Slice 1 (backend anchor) needs zero new backend code or migration. Cause: the generic GROUP create path inserts group_moment_context from the moment type's category_code; COMMUNITY_COORDINATION is a valid group_family (V004 CHECK); and V135's group_record kind CHECK already lists all 15 Community kinds matching KINDS_BY_TYPE[COMMUNITY_COORDINATION]. Choice: defer V138 to Slice 2 money ledger rather than create it speculatively. Only app delta this session: explicit COMMUNITY_COORDINATION adapter branch (replacing bare catch-all) on both GroupVerticalCatalog.kt (APK_NXT) and GroupVerticalCatalog.swift (Momentra_next), both uncommitted pending execution approval.
 
 ## Tried and ruled out
 Treating Add-page Money text nodes as clickable — labels are clickable=false; tap the card illustration / subtitle region or Quick shortcut. Opening category picker via the first Choose when Account already shows NXT Bank.
@@ -38,6 +39,9 @@ Relying only on native Save disable for concurrent mark-paid — backend must se
 - **Pilot on a specific single Community template (Sports & fitness etc.):** dropped — same reason; Trip is the reference, not a Community template.
 - **Android-only first, iOS later:** dropped in favor of doing the Android delta now and mirroring iOS in the same pass.
 Relying on voidPersonalLifeExpense after a lost PAID update; asserting only POSTED count while VOIDED orphans remain.
+- New V138 migration for Slice 1: ruled out — nothing is missing; V138 belongs to Slice 2 money ledger.
+- Re-proving Trip/Wedding: ruled out — accepted complete baseline per user decision.
+- Single-template thin pilot: ruled out — user scoped Slice 1 to full Trip-level depth (all 8 templates, every record kind), Trip as reference.
 
 ## Watch out
 JAVA_HOME may be unset in bare shells; use /home/santosh/.local/jdk/jdk-17.0.13+11. Isolated API process must be restarted after backend fixes. Wireless ADB 192.168.29.36:38053. Title typing via keyevents often fails on Pay bill — amount chips are reliable.
@@ -53,3 +57,10 @@ In the code:
 - iOS mirror: Mobile apps/Momentra_next/Momentra_next/Group/GroupVerticalCatalog.swift (explicit case "COMMUNITY_COORDINATION")
 - Backend kinds: backend/api/src/modules/collaboration/group-records.ts KINDS_BY_TYPE[COMMUNITY_COORDINATION] + frds/migrations/group/V135__group_records.sql constraint
 Disposable tests use momentra-nxt032f-postgres:55432; original protected backlog is momentra-test-postgres / momentra_wp_p21_test (498|0|40489f…). Do not confuse the two. Sheet Save under keyboard needs imePadding / keyboard pad on the whole sheet including footer, not scroll body alone.
+Test-DB topology lies: host 127.0.0.1:55432 is served by momentra-nxt032f-postgres; momentra-test-postgres has no published port. Both report group_record + packing_scope present via docker exec, yet the app pool reports them missing at test time — the 11 pre-existing Trip/Wedding failures are an environment issue, not a Community regression. Re-provision before trusting group-test greenness (l-5e1168ea watch-out).
+
+- plan: docs/superpowers/plans/2026-12-18-community-v23-implementation.md
+- backend generic insert: backend/api/src/modules/moment/service.ts:264
+- backend kinds: backend/api/src/modules/collaboration/group-records.ts KINDS_BY_TYPE[COMMUNITY_COORDINATION]
+- migration constraint: frds/migrations/group/V135__group_records.sql
+- app branches: GroupVerticalCatalog.kt (APK_NXT), GroupVerticalCatalog.swift (Momentra_next) — edited, uncommitted
