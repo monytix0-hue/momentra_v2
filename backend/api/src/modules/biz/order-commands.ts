@@ -661,6 +661,10 @@ async function createOrderSide(
     partyId: string;
     currencyCode?: string | null;
     lines: CommitmentLineInput[];
+    taxTreatment?: 'NOT_APPLICABLE' | 'NOT_RECORDED' | 'TAX_INCLUDED' | 'TAX_EXTRA' | null;
+    taxAmount?: string | number | null;
+    notes?: string | null;
+    businessEffectiveOn?: string | null;
   }
 ): Promise<Record<string, unknown>> {
   const access = await assertActiveCompanyMember(client, ctx, body.companyId);
@@ -697,6 +701,10 @@ async function createOrderSide(
     currencyCode: currency,
     lineIds,
     lineCount: lineIds.length,
+    taxTreatment: body.taxTreatment ?? 'NOT_RECORDED',
+    taxAmount: body.taxAmount != null ? String(body.taxAmount) : null,
+    notes: body.notes ?? null,
+    businessEffectiveOn: body.businessEffectiveOn ?? null,
   };
   const eventName = side === 'CUSTOMER' ? 'CustomerOrderCreated' : 'SupplierOrderCreated';
   const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
@@ -728,6 +736,10 @@ export async function createCustomerOrderCommand(
     partyId: string;
     currencyCode?: string | null;
     lines: CommitmentLineInput[];
+    taxTreatment?: 'NOT_APPLICABLE' | 'NOT_RECORDED' | 'TAX_INCLUDED' | 'TAX_EXTRA' | null;
+    taxAmount?: string | number | null;
+    notes?: string | null;
+    businessEffectiveOn?: string | null;
   }
 ) {
   return createOrderSide(client, ctx, 'CreateCustomerOrder', body);
@@ -742,6 +754,10 @@ export async function createSupplierOrderCommand(
     partyId: string;
     currencyCode?: string | null;
     lines: CommitmentLineInput[];
+    taxTreatment?: 'NOT_APPLICABLE' | 'NOT_RECORDED' | 'TAX_INCLUDED' | 'TAX_EXTRA' | null;
+    taxAmount?: string | number | null;
+    notes?: string | null;
+    businessEffectiveOn?: string | null;
   }
 ) {
   return createOrderSide(client, ctx, 'CreateSupplierOrder', body);

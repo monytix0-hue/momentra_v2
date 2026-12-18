@@ -1,0 +1,15 @@
+journey,step,expected,actual,status,notes
+A,CreateCompany,201 + companyId,201 + companyId,PASS,disposable only
+A,Activate Trading Moment,200 ACTIVE,200,PASS,TRADING_DISTRIBUTION
+A,CreateCustomer + RecordOpeningCash,200 + CASH account,200,PASS,
+B,RecordSale itemized 1000 tax_extra 0 + receive 400,AR outstanding 600 PARTIAL; 1 sale journal; postsInventory false,600 PARTIAL; 1 journal; false,PASS,journal source_document_id=obligation_id
+B,CollectMoney 600,outstanding 0 SETTLED,outstanding 0,PASS,post-fix eligibility
+D,RecordExpense 75 on CASH,1 expense journal; gstFieldsAccepted false,PASS,PASS,
+D,RecordExpense with gstRate,400 INDEPENDENT_GST_NOT_ALLOWED,400,PASS,gateway rejectIndependentGstFields
+J,GET trading-pulse,sales live 1000; expenses live 75; receivables zero,live/live/zero,PASS,
+G,Concurrent RecordSale same Idempotency-Key,1 obligation,1,PASS,from record-sale-expense suite
+I,Cross-company RecordSale,403 or 404,403/404,PASS,
+Protected,Outbox fingerprint,498|0|40489f…,498|0|40489f…,PASS,native-rebuild-nr01r volume read-only
+C_supplier,full lifecycle,—,—,NOT_EXECUTED,
+E_inventory,receive/transfer/adjust/dispatch,—,—,NOT_EXECUTED,
+F_returns,customer/supplier returns,—,—,NOT_EXECUTED,

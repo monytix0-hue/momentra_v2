@@ -42,6 +42,17 @@ export type PAcquisitionCommand = (typeof P_ACQUISITION_COMMANDS)[number];
 
 export type RecordPurchaseMode = 'PENDING_RECEIPT' | 'MATCH_GRNI' | 'DIRECT_ACQUIRE';
 
+export interface PurchaseItemLineInput {
+  productId: string;
+  productLabel?: string | null;
+  quantity: string | number;
+  uomId?: string | null;
+  uomLabel?: string | null;
+  unitPrice: string | number;
+  discountAmount?: string | number | null;
+  lineTotal?: string | number | null;
+}
+
 export interface RecordPurchaseInput {
   companyId: string;
   momentId: string;
@@ -57,6 +68,8 @@ export interface RecordPurchaseInput {
   invoiceDocumentId?: string | null;
   invoiceLineId?: string | null;
   taxTreatment?: 'NOT_APPLICABLE' | 'NOT_RECORDED' | 'TAX_INCLUDED' | 'TAX_EXTRA' | null;
+  lines?: PurchaseItemLineInput[] | null;
+  notes?: string | null;
   businessEffectiveOn?: string | null;
   allowPriceAdjustment?: boolean | null;
 }
@@ -1351,47 +1364,115 @@ export async function recordPurchaseCommand(
   }
   const amount = parseMoneyDecimal(body.amount, currencyCode, { allowZero: false, field: 'amount' });
   const effectiveOn = body.businessEffectiveOn ?? new Date().toISOString().slice(0, 10);
+  const taxTreatment = body.taxTreatment ?? 'NOT_RECORDED';
 
-  if (body.mode === 'MATCH_GRNI') {
-    if (!body.recognitionId || !body.invoiceDocumentId || !body.invoiceLineId || body.quantity == null) {
+  let normalizedLines: Array<{
+    productId: string;
+    productLabel: string | null;
+    quantity: string;
+    uomId: string | null;
+    uomLabel: string | null;
+    unitPrice: string;
+    discountAmount: string;
+    lineTotal: string | null;
+  }> | null = null;
+  if (body.lines && body.lines.length > 0) {
+    normalizedLines = [];
+    for (const line of body.lines) {
+      await assertProduct(client, body.companyId, line.productId);
+      const lQty = parseQuantityDecimal(line.quantity, { field: 'lines.quantity' });
+      const unitPrice = parseMoneyDecimal(line.unitPrice, currencyCode, {
+        allowZero: true,
+        field: 'lines.unitPrice',
+      });
+      const discountAmount =
+        line.discountAmount != null && line.discountAmount !== ''
+          ? parseMoneyDecimal(line.discountAmount, currencyCode, {
+              allowZero: true,
+              field: 'lines.discountAmount',
+            })
+          : '0';
+      const lineTotal =
+        line.lineTotal != null && line.lineTotal !== ''
+          ? parseMoneyDecimal(line.lineTotal, currencyCode, {
+              allowZero: true,
+              field: 'lines.lineTotal',
+            })
+          : null;
+      normalizedLines.push({
+        productId: line.productId,
+        productLabel: line.productLabel ?? null,
+        quantity: lQty,
+        uomId: line.uomId ?? null,
+        uomLabel: line.uomLabel ?? null,
+        unitPrice,
+        discountAmount,
+        lineTotal,
+      });
+    }
+  }
+  const effectiveBody: RecordPurchaseInput =
+    normalizedLines && normalizedLines.length > 0
+      ? {
+          ...body,
+          productId: body.productId ?? normalizedLines[0]!.productId,
+          uomId: body.uomId ?? normalizedLines[0]!.uomId,
+          quantity: body.quantity ?? normalizedLines[0]!.quantity,
+        }
+      : body;
+
+  if (effectiveBody.mode === 'MATCH_GRNI') {
+    if (
+      !effectiveBody.recognitionId ||
+      !effectiveBody.invoiceDocumentId ||
+      !effectiveBody.invoiceLineId ||
+      effectiveBody.quantity == null
+    ) {
       throw new AppError(ErrorCode.VALIDATION_FAILED, 'GRNI match requires recognition and invoice lines.', 400, {
         reasonCode: 'MATCH_FIELDS_REQUIRED',
       });
     }
-    const qty = parseQuantityDecimal(body.quantity, { field: 'quantity' });
+    const qty = parseQuantityDecimal(effectiveBody.quantity, { field: 'quantity' });
     const matched = await matchGrni(client, ctx, {
-      companyId: body.companyId,
-      momentId: body.momentId,
-      recognitionId: body.recognitionId,
-      invoiceDocumentId: body.invoiceDocumentId,
-      invoiceLineId: body.invoiceLineId,
+      companyId: effectiveBody.companyId,
+      momentId: effectiveBody.momentId,
+      recognitionId: effectiveBody.recognitionId,
+      invoiceDocumentId: effectiveBody.invoiceDocumentId,
+      invoiceLineId: effectiveBody.invoiceLineId,
       matchedQty: qty,
       matchedAmount: amount,
       currencyCode,
-      partyId: body.partyId,
+      partyId: effectiveBody.partyId,
       businessEffectiveOn: effectiveOn,
       commandId: 'RecordPurchase',
-      allowPriceAdjustment: body.allowPriceAdjustment ?? true,
+      allowPriceAdjustment: effectiveBody.allowPriceAdjustment ?? true,
     });
     const snapshot = {
       commandId: 'RecordPurchase',
       mode: 'MATCH_GRNI' as const,
-      companyId: body.companyId,
-      momentId: body.momentId,
+      companyId: effectiveBody.companyId,
+      momentId: effectiveBody.momentId,
+      partyId: effectiveBody.partyId,
+      currencyCode,
+      grossAmount: amount,
+      taxTreatment,
+      lines: normalizedLines,
+      lineCount: normalizedLines?.length ?? 1,
+      notes: effectiveBody.notes ?? null,
       ...matched,
       postsFinancial: true,
     };
     const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
       commandId: 'RecordPurchase',
-      companyId: body.companyId,
-      momentId: body.momentId,
+      companyId: effectiveBody.companyId,
+      momentId: effectiveBody.momentId,
       eventName: 'PurchaseRecorded',
       domainCode: DOMAIN,
       aggregateType: 'ACQUISITION_MATCH',
       aggregateId: matched.matchLineId,
       aggregateVersion: 1,
       scopeType: 'COMPANY',
-      scopeId: body.companyId,
+      scopeId: effectiveBody.companyId,
       payload: snapshot,
       auditActionCode: 'BIZ_RECORD_PURCHASE',
       auditResourceType: 'ACQUISITION_MATCH',
@@ -1401,35 +1482,42 @@ export async function recordPurchaseCommand(
     return { ...snapshot, domainEventId };
   }
 
-  if (body.quantity == null) {
+  if (effectiveBody.quantity == null) {
     throw new AppError(ErrorCode.VALIDATION_FAILED, 'Quantity is required.', 400, {
       reasonCode: 'QUANTITY_REQUIRED',
     });
   }
-  const qty = parseQuantityDecimal(body.quantity, { field: 'quantity' });
+  const qty = parseQuantityDecimal(effectiveBody.quantity, { field: 'quantity' });
 
-  if (body.mode === 'PENDING_RECEIPT') {
-    const pending = await recognizePending(client, ctx, body, amount, currencyCode, qty, effectiveOn);
+  if (effectiveBody.mode === 'PENDING_RECEIPT') {
+    const pending = await recognizePending(client, ctx, effectiveBody, amount, currencyCode, qty, effectiveOn);
     const snapshot = {
       commandId: 'RecordPurchase',
       mode: 'PENDING_RECEIPT' as const,
-      companyId: body.companyId,
-      momentId: body.momentId,
+      companyId: effectiveBody.companyId,
+      momentId: effectiveBody.momentId,
+      partyId: effectiveBody.partyId,
+      currencyCode,
+      grossAmount: amount,
+      taxTreatment,
+      lines: normalizedLines,
+      lineCount: normalizedLines?.length ?? 1,
+      notes: effectiveBody.notes ?? null,
       ...pending,
       postsInventory: false,
       postsFinancial: true,
     };
     const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
       commandId: 'RecordPurchase',
-      companyId: body.companyId,
-      momentId: body.momentId,
+      companyId: effectiveBody.companyId,
+      momentId: effectiveBody.momentId,
       eventName: 'PurchaseRecorded',
       domainCode: DOMAIN,
       aggregateType: 'ACQUISITION_RECOGNITION',
       aggregateId: pending.recognitionId,
       aggregateVersion: 1,
       scopeType: 'COMPANY',
-      scopeId: body.companyId,
+      scopeId: effectiveBody.companyId,
       payload: snapshot,
       auditActionCode: 'BIZ_RECORD_PURCHASE',
       auditResourceType: 'ACQUISITION_RECOGNITION',
@@ -1439,12 +1527,19 @@ export async function recordPurchaseCommand(
     return { ...snapshot, domainEventId };
   }
 
-  const direct = await directAcquire(client, ctx, body, amount, currencyCode, qty, effectiveOn);
+  const direct = await directAcquire(client, ctx, effectiveBody, amount, currencyCode, qty, effectiveOn);
   const snapshot = {
     commandId: 'RecordPurchase',
     mode: 'DIRECT_ACQUIRE' as const,
-    companyId: body.companyId,
-    momentId: body.momentId,
+    companyId: effectiveBody.companyId,
+    momentId: effectiveBody.momentId,
+    partyId: effectiveBody.partyId,
+    currencyCode,
+    grossAmount: amount,
+    taxTreatment,
+    lines: normalizedLines,
+    lineCount: normalizedLines?.length ?? 1,
+    notes: effectiveBody.notes ?? null,
     ...direct,
     postsInventory: true,
     postsFinancial: true,

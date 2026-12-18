@@ -1,0 +1,12 @@
+=== PROTECTED after B04.1 session ===
+ pending | processing |               hash               
+---------+------------+----------------------------------
+     498 |          0 | 40489f42212fcb4e17f5809956b979aa
+(1 row)
+
+=== DISPOSABLE ===
+ pending | processing |               hash               
+---------+------------+----------------------------------
+    1984 |         43 | 6f3c5618078d9f79781edd7d099186f8
+(1 row)
+

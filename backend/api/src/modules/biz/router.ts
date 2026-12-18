@@ -44,6 +44,7 @@ import {
   getApprovalRequestQuery,
 } from './approval-queries';
 import { listCompanyObligations } from './obligation-queries';
+import { getTradingPulseProjection } from './trading-projections';
 import { listCompanyAccounts } from './financial-accounts';
 import {
   commandRegistrationInventory,
@@ -919,6 +920,25 @@ bizRouter.get('/companies/:companyId/obligations', async (req, res, next) => {
       })
     );
     res.json(projectionEnvelope({ items: data }, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// NXT-B04.1 — Trading Pulse read projection (canonical facts only; no invented totals).
+bizRouter.get('/companies/:companyId/trading-pulse', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const momentRaw = typeof req.query.momentId === 'string' ? req.query.momentId : null;
+    if (momentRaw && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(momentRaw)) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'momentId must be a uuid.', 400);
+    }
+    const data = await withDb((client) =>
+      getTradingPulseProjection(client, ctx, { companyId, momentId: momentRaw })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
   } catch (e) {
     next(e);
   }

@@ -13,3 +13,4 @@ Memory hub,447:1558,TradingMemorySurface,Canvas,SOURCE_IMPLEMENTED,NOT_CAPTURED,
 Quick Add hub,481:1592,BusinessQuickAddHost,Canvas,SOURCE_IMPLEMENTED,NOT_CAPTURED,V5 grouped chooser
 Sale sheet,481:1742,BusinessQuickAddHost form,Control/Raised,PARTIAL_VS_ITEMIZED,NOT_CAPTURED,Minimum amount form; full line-item sheet still thin vs V5
 Expense sheet,481:2246,BusinessQuickAddHost form,Control/Raised,PARTIAL,NOT_CAPTURED,No GST fields by design
+B04.1 note,all Trading screens,APK_NXT+Momentra_next,Obsidian V1.0,SOURCE_PARTIAL,NOT_CAPTURED,Device/HTML screenshot parity NOT_EXECUTED; stop before Retail

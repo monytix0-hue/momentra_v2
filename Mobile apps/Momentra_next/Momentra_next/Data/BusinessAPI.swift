@@ -243,6 +243,7 @@ struct BizApprovalRequest: Identifiable, Equatable {
     let status: String?
     let submittedByUserId: String?
     let createdAt: String?
+    let version: Int?
 
     var id: String { approvalRequestId }
 
@@ -255,7 +256,8 @@ struct BizApprovalRequest: Identifiable, Equatable {
             actionCode: dict["actionCode"] as? String,
             status: dict["status"] as? String,
             submittedByUserId: dict["submittedByUserId"] as? String,
-            createdAt: dict["createdAt"] as? String
+            createdAt: dict["createdAt"] as? String,
+            version: dict["version"] as? Int
         )
     }
 }
@@ -497,10 +499,19 @@ enum BusinessAPI {
 
     // MARK: - Master data & commands (NXT-B03)
 
-    static func searchProducts(companyId: String, momentId: String, q: String? = nil, status: String? = "ACTIVE") async throws -> [[String: Any]] {
+    static func searchProducts(
+        companyId: String,
+        momentId: String,
+        q: String? = nil,
+        status: String? = "ACTIVE",
+        categoryId: String? = nil
+    ) async throws -> [[String: Any]] {
         var path = "v1/biz/moments/\(momentId)/products?companyId=\(companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId)&limit=50"
         if let q, !q.isEmpty { path += "&q=\(q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? q)" }
         if let status { path += "&status=\(status)" }
+        if let categoryId, !categoryId.isEmpty {
+            path += "&categoryId=\(categoryId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? categoryId)"
+        }
         let data = try await getJSON(path)
         return (data["items"] as? [[String: Any]]) ?? []
     }
@@ -584,6 +595,11 @@ enum BusinessAPI {
         let suffix = query.isEmpty ? "" : "?\(query.joined(separator: "&"))"
         let items = try await getJSONArray("v1/biz/companies/\(companyId)/approval-queue\(suffix)")
         return items.compactMap(BizApprovalRequest.parse)
+    }
+
+    static func getTradingPulse(companyId: String, momentId: String) async throws -> [String: Any] {
+        let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+        return try await getJSON("v1/biz/companies/\(companyId)/trading-pulse?momentId=\(mid)")
     }
 
     static func postCommand(

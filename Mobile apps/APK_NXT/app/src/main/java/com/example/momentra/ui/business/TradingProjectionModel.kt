@@ -9,6 +9,13 @@ import com.example.momentra.data.api.BizMomentDto
 import com.example.momentra.data.api.BizObligationDto
 import com.example.momentra.data.api.BizPartyDto
 import com.example.momentra.data.api.BizProductDto
+import com.example.momentra.data.api.TradingPulseActivityDto
+import com.example.momentra.data.api.TradingPulseGstDto
+import com.example.momentra.data.api.TradingPulseMoneyDto
+import com.example.momentra.data.api.TradingPulseObligationDto
+import com.example.momentra.data.api.TradingPulseOrdersDto
+import com.example.momentra.data.api.TradingPulseProjectionDto
+import com.example.momentra.data.api.TradingPulseStockDto
 import com.example.momentra.data.repository.BusinessApiError
 import com.example.momentra.data.repository.BusinessRepository
 import com.example.momentra.ui.money.formatGroupedAmount
@@ -66,9 +73,17 @@ data class TradingObligationBucket(
  */
 data class TradingFinanceProjectionDto(
     val recognisedSales: String? = null,
+    val purchases: String? = null,
+    val expenses: String? = null,
     val collectedCash: String? = null,
     val paidCash: String? = null,
     val netCashMovement: String? = null,
+    val salesAvailability: String? = null,
+    val purchasesAvailability: String? = null,
+    val expensesAvailability: String? = null,
+    val collectionsAvailability: String? = null,
+    val paymentsAvailability: String? = null,
+    val cashAvailability: String? = null,
 )
 
 data class TradingTargetBudgetProjectionDto(
@@ -84,6 +99,7 @@ data class TradingGstProjectionDto(
     val outputGst: String? = null,
     val inputGst: String? = null,
     val netDifference: String? = null,
+    val availability: String? = null,
 )
 
 data class TradingOrdersProjectionDto(
@@ -101,6 +117,8 @@ data class TradingStockProjectionDto(
     val receivedUnits: String? = null,
     val dispatchedUnits: String? = null,
     val openingStockRecorded: Boolean = false,
+    val onHandQty: String? = null,
+    val availability: String? = null,
 )
 
 data class TradingActivityRowDto(
@@ -297,6 +315,7 @@ object TradingProjectionLoader {
         currencyCode: String = "INR",
     ): TradingProjectionSnapshot = coroutineScope {
         val capsJob = async { repo.getMomentCapabilities(companyId, moment.momentId) }
+        val pulseJob = async { repo.getTradingPulse(companyId, moment.momentId) }
         val obligationsJob = async { repo.listObligations(companyId, momentId = moment.momentId) }
         val approvalsJob = async { repo.listApprovalQueue(companyId, momentId = moment.momentId) }
         val partiesJob = async { repo.searchParties(companyId, moment.momentId) }
@@ -306,6 +325,7 @@ object TradingProjectionLoader {
         val channelsJob = async { repo.listChannels(companyId, moment.momentId) }
 
         val caps: BizMomentCapabilitiesDto? = capsJob.await().getOrNull()
+        val pulse = pulseJob.await().getOrNull()
         val obligationsResult = obligationsJob.await()
         val approvalsResult = approvalsJob.await()
         val parties = partiesJob.await().getOrDefault(emptyList())
@@ -350,12 +370,12 @@ object TradingProjectionLoader {
             enabledCapabilities = enabledCaps,
             hasDistributionCapability = hasDistribution,
             hasTaxCapability = hasTax,
-            receivables = TradingCapabilityResolver.aggregateObligations(
+            receivables = pulseObligation(pulse?.receivables) ?: TradingCapabilityResolver.aggregateObligations(
                 obligations = obligationsList,
                 kind = "RECEIVABLE",
                 restricted = obligationsRestricted,
             ),
-            payables = TradingCapabilityResolver.aggregateObligations(
+            payables = pulseObligation(pulse?.payables) ?: TradingCapabilityResolver.aggregateObligations(
                 obligations = obligationsList,
                 kind = "PAYABLE",
                 restricted = obligationsRestricted,
@@ -369,8 +389,120 @@ object TradingProjectionLoader {
             categories = categories,
             locations = locations,
             channels = channels,
+            financeProjection = pulseFinance(pulse),
+            gstProjection = pulseGst(pulse?.gst),
+            ordersProjection = pulseOrders(pulse?.orders),
+            stockProjection = pulseStock(pulse?.stock),
+            activityProjection = pulseActivity(pulse?.activity),
             loading = false,
             loadError = null,
         )
+    }
+
+    private fun recordedAmount(slot: TradingPulseMoneyDto?): String? {
+        val fact = slot ?: return null
+        if (fact.availability != "live" && fact.availability != "zero") return null
+        return fact.amount
+    }
+
+    private fun pulseFinance(pulse: TradingPulseProjectionDto?): TradingFinanceProjectionDto? {
+        if (pulse == null) return null
+        val sales = recordedAmount(pulse.sales)
+        val purchases = recordedAmount(pulse.purchases)
+        val expenses = recordedAmount(pulse.expenses)
+        val collected = recordedAmount(pulse.collections)
+        val paid = recordedAmount(pulse.payments)
+        val cash = recordedAmount(pulse.cashPosition)
+        if (sales == null && purchases == null && expenses == null && collected == null && paid == null && cash == null) {
+            return null
+        }
+        return TradingFinanceProjectionDto(
+            recognisedSales = sales,
+            purchases = purchases,
+            expenses = expenses,
+            collectedCash = collected,
+            paidCash = paid,
+            netCashMovement = cash,
+            salesAvailability = pulse.sales?.availability,
+            purchasesAvailability = pulse.purchases?.availability,
+            expensesAvailability = pulse.expenses?.availability,
+            collectionsAvailability = pulse.collections?.availability,
+            paymentsAvailability = pulse.payments?.availability,
+            cashAvailability = pulse.cashPosition?.availability,
+        )
+    }
+
+    private fun pulseObligation(slot: TradingPulseObligationDto?): TradingObligationBucket? {
+        val fact = slot ?: return null
+        return when (fact.availability) {
+            "live" -> TradingObligationBucket(
+                availability = ProjectionAvailability.LIVE,
+                openCount = fact.openCount ?: 0,
+                totalOutstanding = fact.outstandingAmount,
+                overdueCount = fact.overdueCount ?: 0,
+            )
+            "zero" -> TradingObligationBucket(
+                availability = ProjectionAvailability.INSUFFICIENT_DATA,
+                openCount = 0,
+                totalOutstanding = fact.outstandingAmount,
+            )
+            "insufficient_data" -> TradingObligationBucket(
+                availability = ProjectionAvailability.INSUFFICIENT_DATA,
+                openCount = fact.openCount ?: 0,
+            )
+            "forbidden" -> TradingObligationBucket(ProjectionAvailability.RESTRICTED)
+            else -> null
+        }
+    }
+
+    private fun pulseGst(slot: TradingPulseGstDto?): TradingGstProjectionDto? {
+        val fact = slot ?: return null
+        if (fact.availability != "live" && fact.availability != "zero") return null
+        return TradingGstProjectionDto(
+            outputGst = fact.outputGst,
+            inputGst = fact.inputGst,
+            netDifference = fact.netGst,
+            availability = fact.availability,
+        )
+    }
+
+    private fun pulseOrders(slot: TradingPulseOrdersDto?): TradingOrdersProjectionDto? {
+        val fact = slot ?: return null
+        if (fact.availability != "live" && fact.availability != "zero") return null
+        val ratioKnown = fact.ratioAvailability == "live" || fact.ratioAvailability == "zero"
+        return TradingOrdersProjectionDto(
+            customerOpenCount = fact.customerOpenCount,
+            supplierOpenCount = fact.supplierOpenCount,
+            customerDeliveredPct = if (ratioKnown) fact.customerDeliveredPct else null,
+            supplierReceivedPct = if (ratioKnown) fact.supplierReceivedPct else null,
+        )
+    }
+
+    private fun pulseStock(slot: TradingPulseStockDto?): TradingStockProjectionDto? {
+        val fact = slot ?: return null
+        if (fact.availability != "live" && fact.availability != "zero") return null
+        return TradingStockProjectionDto(
+            receivedUnits = fact.receivedUnits,
+            dispatchedUnits = fact.dispatchedUnits,
+            openingStockRecorded = fact.openingStockRecorded == true,
+            onHandQty = fact.onHandQty,
+            availability = fact.availability,
+        )
+    }
+
+    private fun pulseActivity(slot: TradingPulseActivityDto?): List<TradingActivityRowDto>? {
+        val fact = slot ?: return null
+        if (fact.availability != "live" && fact.availability != "zero") return null
+        return fact.items.orEmpty().mapNotNull { row ->
+            val id = row.id ?: return@mapNotNull null
+            TradingActivityRowDto(
+                id = id,
+                eventType = row.eventType ?: "EVENT",
+                title = row.title ?: row.eventType ?: "Activity",
+                counterparty = row.counterparty,
+                amount = row.amount,
+                occurredLabel = row.occurredAt,
+            )
+        }
     }
 }

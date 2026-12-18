@@ -279,6 +279,34 @@ function pick(
   return out;
 }
 
+/**
+ * No-independent-GST: expenses / collections / payments / stock / plan / returns
+ * must not accept client-supplied GST rate or tax amount fields. `pick()` alone
+ * would silently drop them and post successfully — reject explicitly instead.
+ */
+const INDEPENDENT_GST_FIELD_KEYS = [
+  'gstRate',
+  'gstAmount',
+  'cgstRate',
+  'sgstRate',
+  'igstRate',
+  'cgstAmount',
+  'sgstAmount',
+  'igstAmount',
+  'taxRate',
+] as const;
+
+function rejectIndependentGstFields(merged: Record<string, unknown>, commandType: string): void {
+  const present = INDEPENDENT_GST_FIELD_KEYS.filter((k) => merged[k] !== undefined && merged[k] !== null);
+  if (present.length === 0) return;
+  throw new AppError(
+    ErrorCode.VALIDATION_FAILED,
+    `${commandType} does not accept independent GST fields.`,
+    400,
+    { reasonCode: 'INDEPENDENT_GST_NOT_ALLOWED', fields: present }
+  );
+}
+
 /** Shared domain dispatch for gateway and approved-execution boundary. */
 export async function dispatchBizDomainCommand(
   client: PoolClient,
@@ -596,6 +624,7 @@ export async function dispatchBizDomainCommand(
       return { result: r as unknown as Record<string, unknown>, resourceId: r.obligationId };
     }
     case 'CollectMoney': {
+      rejectIndependentGstFields(merged, 'CollectMoney');
       const body = parseStrict(
         settleObligationSchema,
         pick(merged, [
@@ -619,6 +648,7 @@ export async function dispatchBizDomainCommand(
       return { result: r as unknown as Record<string, unknown>, resourceId: r.settlementId };
     }
     case 'PaySomeone': {
+      rejectIndependentGstFields(merged, 'PaySomeone');
       const body = parseStrict(
         settleObligationSchema,
         pick(merged, [
@@ -882,6 +912,10 @@ export async function dispatchBizDomainCommand(
           'partyId',
           'currencyCode',
           'lines',
+          'taxTreatment',
+          'taxAmount',
+          'notes',
+          'businessEffectiveOn',
           'ownerUserId',
           'actorUserId',
         ])
@@ -898,6 +932,10 @@ export async function dispatchBizDomainCommand(
           'partyId',
           'currencyCode',
           'lines',
+          'taxTreatment',
+          'taxAmount',
+          'notes',
+          'businessEffectiveOn',
           'ownerUserId',
           'actorUserId',
         ])
@@ -906,6 +944,7 @@ export async function dispatchBizDomainCommand(
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.orderId) };
     }
     case 'ReceiveGoods': {
+      rejectIndependentGstFields(merged, 'ReceiveGoods');
       const body = parseStrict(
         receiveGoodsSchema,
         pick(merged, [
@@ -927,6 +966,7 @@ export async function dispatchBizDomainCommand(
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
     }
     case 'DispatchGoods': {
+      rejectIndependentGstFields(merged, 'DispatchGoods');
       const body = parseStrict(
         dispatchGoodsSchema,
         pick(merged, [
@@ -1015,6 +1055,7 @@ export async function dispatchBizDomainCommand(
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.transferId) };
     }
     case 'ReturnGoods': {
+      rejectIndependentGstFields(merged, 'ReturnGoods');
       const body = parseStrict(
         returnGoodsSchema,
         pick(merged, [
@@ -1033,6 +1074,7 @@ export async function dispatchBizDomainCommand(
       return { result: r as unknown as Record<string, unknown>, resourceId: String(r.movementId) };
     }
     case 'AdjustStock': {
+      rejectIndependentGstFields(merged, 'AdjustStock');
       const body = parseStrict(
         adjustStockSchema,
         pick(merged, [
@@ -1075,6 +1117,8 @@ export async function dispatchBizDomainCommand(
           'invoiceDocumentId',
           'invoiceLineId',
           'taxTreatment',
+          'lines',
+          'notes',
           'businessEffectiveOn',
           'allowPriceAdjustment',
           'ownerUserId',
@@ -1101,6 +1145,7 @@ export async function dispatchBizDomainCommand(
           'productId',
           'quantity',
           'uomId',
+          'lines',
           'amountReceivedNow',
           'settlementCompanyAccountId',
           'notes',
@@ -1113,6 +1158,7 @@ export async function dispatchBizDomainCommand(
       return { result: r, resourceId: String(r.saleDocumentId) };
     }
     case 'RecordExpense': {
+      rejectIndependentGstFields(merged, 'RecordExpense');
       const body = parseStrict(
         recordExpenseSchema,
         pick(merged, [

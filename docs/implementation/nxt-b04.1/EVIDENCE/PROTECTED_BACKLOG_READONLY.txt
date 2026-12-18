@@ -1,0 +1,22 @@
+NXT-B04.1 protected original backlog — authorized READ ONLY (2026-12-18)
+
+Hash method (canonical):
+  md5(string_agg(outbox_event_id::text || ':' || status || ':' || attempt_count::text, ',' ORDER BY outbox_event_id))
+
+PROTECTED original:
+  Container: momentra-test-postgres
+  Volume:    native-rebuild-nr01r_momentra_wp_p21_test_pgdata
+  Database:  momentra_wp_p21_test
+  Result:    pending=498 | processing=0 | hash=40489f42212fcb4e17f5809956b979aa
+  Action:    NONE — no replay / repair / acknowledge / modify
+
+DISPOSABLE NXT-B04.1 runtime (distinct volume — safe for test writes):
+  Container: momentra-nxt032f-postgres
+  Volume:    momentra_nxt032f_pgdata
+  Bind:      127.0.0.1:55432
+  Marker:    momentra-local-disposable-wp-p21
+  Redis:     momentra-nxt032f-redis-c @ 127.0.0.1:56380
+  Result:    pending=1777 | processing=43 | hash=1b8d8f1af63554de0c731f2d2c638192
+  Conclusion: NOT the protected original; fingerprints differ.
+
+No production DATABASE_URL writes. No push.

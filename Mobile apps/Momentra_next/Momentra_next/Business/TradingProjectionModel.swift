@@ -88,9 +88,17 @@ struct TradingLocationSummary: Identifiable, Equatable {
 /// are not yet mounted under /v1/biz/ so widgets show honest unavailable/insufficient-data states.
 struct TradingFinanceProjection: Equatable {
     var recognisedSales: String?
+    var purchases: String?
+    var expenses: String?
     var collectedCash: String?
     var paidCash: String?
     var netCashMovement: String?
+    var salesAvailability: String?
+    var purchasesAvailability: String?
+    var expensesAvailability: String?
+    var collectionsAvailability: String?
+    var paymentsAvailability: String?
+    var cashAvailability: String?
 }
 
 struct TradingTargetBudgetProjection: Equatable {
@@ -106,6 +114,7 @@ struct TradingGstProjection: Equatable {
     var outputGst: String?
     var inputGst: String?
     var netDifference: String?
+    var availability: String?
 }
 
 struct TradingOrdersProjection: Equatable {
@@ -123,6 +132,8 @@ struct TradingStockProjection: Equatable {
     var receivedUnits: String?
     var dispatchedUnits: String?
     var openingStockRecorded: Bool = false
+    var onHandQty: String?
+    var availability: String?
 }
 
 struct TradingActivityRow: Identifiable, Equatable {
@@ -359,6 +370,7 @@ enum TradingProjectionLoader {
         currencyCode: String = "INR"
     ) async -> TradingProjectionSnapshot {
         async let capsTask = fetchCapabilities(companyId: companyId, momentId: moment.momentId)
+        async let pulseTask = fetchPulse(companyId: companyId, momentId: moment.momentId)
         async let obligationsTask = fetchObligations(companyId: companyId, momentId: moment.momentId)
         async let approvalsTask = fetchApprovals(companyId: companyId, momentId: moment.momentId)
         async let partiesTask = fetchParties(companyId: companyId, momentId: moment.momentId)
@@ -368,6 +380,7 @@ enum TradingProjectionLoader {
         async let channelsTask = fetchChannels(companyId: companyId, momentId: moment.momentId)
 
         let caps = await capsTask
+        let pulse = await pulseTask
         let obligationsResult = await obligationsTask
         let approvalsResult = await approvalsTask
         let rawParties = await partiesTask
@@ -455,8 +468,10 @@ enum TradingProjectionLoader {
             enabledCapabilities: enabledCaps,
             hasDistributionCapability: hasDistribution,
             hasTaxCapability: hasTax,
-            receivables: TradingCapabilityResolver.aggregateObligations(obligationsList, kind: "RECEIVABLE", restricted: obligationsRestricted),
-            payables: TradingCapabilityResolver.aggregateObligations(obligationsList, kind: "PAYABLE", restricted: obligationsRestricted),
+            receivables: pulseObligation(pulse?["receivables"] as? [String: Any])
+                ?? TradingCapabilityResolver.aggregateObligations(obligationsList, kind: "RECEIVABLE", restricted: obligationsRestricted),
+            payables: pulseObligation(pulse?["payables"] as? [String: Any])
+                ?? TradingCapabilityResolver.aggregateObligations(obligationsList, kind: "PAYABLE", restricted: obligationsRestricted),
             pendingApprovals: approvalsList ?? [],
             approvalsAvailability: approvalsAvailability,
             parties: parties,
@@ -466,8 +481,138 @@ enum TradingProjectionLoader {
             categories: categories,
             locations: locations,
             channels: channels,
+            financeProjection: pulseFinance(pulse),
+            gstProjection: pulseGst(pulse?["gst"] as? [String: Any]),
+            ordersProjection: pulseOrders(pulse?["orders"] as? [String: Any]),
+            stockProjection: pulseStock(pulse?["stock"] as? [String: Any]),
+            activityProjection: pulseActivity(pulse?["activity"] as? [String: Any]),
             loading: false,
             loadError: nil
         )
+    }
+
+    private static func fetchPulse(companyId: String, momentId: String) async -> [String: Any]? {
+        try? await BusinessAPI.getTradingPulse(companyId: companyId, momentId: momentId)
+    }
+
+    private static func recordedAmount(_ slot: [String: Any]?) -> String? {
+        guard let slot else { return nil }
+        let availability = slot["availability"] as? String
+        guard availability == "live" || availability == "zero" else { return nil }
+        return slot["amount"] as? String
+    }
+
+    private static func pulseFinance(_ pulse: [String: Any]?) -> TradingFinanceProjection? {
+        guard let pulse else { return nil }
+        let sales = recordedAmount(pulse["sales"] as? [String: Any])
+        let purchases = recordedAmount(pulse["purchases"] as? [String: Any])
+        let expenses = recordedAmount(pulse["expenses"] as? [String: Any])
+        let collected = recordedAmount(pulse["collections"] as? [String: Any])
+        let paid = recordedAmount(pulse["payments"] as? [String: Any])
+        let cash = recordedAmount(pulse["cashPosition"] as? [String: Any])
+        if sales == nil && purchases == nil && expenses == nil && collected == nil && paid == nil && cash == nil {
+            return nil
+        }
+        return TradingFinanceProjection(
+            recognisedSales: sales,
+            purchases: purchases,
+            expenses: expenses,
+            collectedCash: collected,
+            paidCash: paid,
+            netCashMovement: cash,
+            salesAvailability: (pulse["sales"] as? [String: Any])?["availability"] as? String,
+            purchasesAvailability: (pulse["purchases"] as? [String: Any])?["availability"] as? String,
+            expensesAvailability: (pulse["expenses"] as? [String: Any])?["availability"] as? String,
+            collectionsAvailability: (pulse["collections"] as? [String: Any])?["availability"] as? String,
+            paymentsAvailability: (pulse["payments"] as? [String: Any])?["availability"] as? String,
+            cashAvailability: (pulse["cashPosition"] as? [String: Any])?["availability"] as? String
+        )
+    }
+
+    private static func pulseObligation(_ slot: [String: Any]?) -> TradingObligationBucket? {
+        guard let slot, let availability = slot["availability"] as? String else { return nil }
+        switch availability {
+        case "live":
+            return TradingObligationBucket(
+                availability: .live,
+                openCount: jsonInt(slot["openCount"]) ?? 0,
+                totalOutstanding: slot["outstandingAmount"] as? String,
+                overdueCount: jsonInt(slot["overdueCount"]) ?? 0
+            )
+        case "zero":
+            return TradingObligationBucket(
+                availability: .insufficientData,
+                openCount: 0,
+                totalOutstanding: slot["outstandingAmount"] as? String
+            )
+        case "insufficient_data":
+            return TradingObligationBucket(
+                availability: .insufficientData,
+                openCount: jsonInt(slot["openCount"]) ?? 0
+            )
+        case "forbidden":
+            return TradingObligationBucket(availability: .restricted)
+        default:
+            return nil
+        }
+    }
+
+    private static func pulseGst(_ slot: [String: Any]?) -> TradingGstProjection? {
+        guard let slot, let availability = slot["availability"] as? String,
+              availability == "live" || availability == "zero" else { return nil }
+        return TradingGstProjection(
+            outputGst: slot["outputGst"] as? String,
+            inputGst: slot["inputGst"] as? String,
+            netDifference: slot["netGst"] as? String,
+            availability: availability
+        )
+    }
+
+    private static func pulseOrders(_ slot: [String: Any]?) -> TradingOrdersProjection? {
+        guard let slot, let availability = slot["availability"] as? String,
+              availability == "live" || availability == "zero" else { return nil }
+        let ratio = slot["ratioAvailability"] as? String
+        let ratioKnown = ratio == "live" || ratio == "zero"
+        return TradingOrdersProjection(
+            customerOpenCount: jsonInt(slot["customerOpenCount"]),
+            supplierOpenCount: jsonInt(slot["supplierOpenCount"]),
+            customerDeliveredPct: ratioKnown ? jsonInt(slot["customerDeliveredPct"]) : nil,
+            supplierReceivedPct: ratioKnown ? jsonInt(slot["supplierReceivedPct"]) : nil
+        )
+    }
+
+    private static func pulseStock(_ slot: [String: Any]?) -> TradingStockProjection? {
+        guard let slot, let availability = slot["availability"] as? String,
+              availability == "live" || availability == "zero" else { return nil }
+        return TradingStockProjection(
+            receivedUnits: slot["receivedUnits"] as? String,
+            dispatchedUnits: slot["dispatchedUnits"] as? String,
+            openingStockRecorded: (slot["openingStockRecorded"] as? Bool) ?? false,
+            onHandQty: slot["onHandQty"] as? String,
+            availability: availability
+        )
+    }
+
+    private static func pulseActivity(_ slot: [String: Any]?) -> [TradingActivityRow]? {
+        guard let slot, let availability = slot["availability"] as? String,
+              availability == "live" || availability == "zero" else { return nil }
+        let items = (slot["items"] as? [[String: Any]]) ?? []
+        return items.compactMap { row in
+            guard let id = row["id"] as? String else { return nil }
+            return TradingActivityRow(
+                id: id,
+                eventType: (row["eventType"] as? String) ?? "EVENT",
+                title: (row["title"] as? String) ?? (row["eventType"] as? String) ?? "Activity",
+                counterparty: row["counterparty"] as? String,
+                amount: row["amount"] as? String,
+                occurredLabel: row["occurredAt"] as? String
+            )
+        }
+    }
+
+    private static func jsonInt(_ value: Any?) -> Int? {
+        if let n = value as? Int { return n }
+        if let n = value as? NSNumber { return n.intValue }
+        return nil
     }
 }

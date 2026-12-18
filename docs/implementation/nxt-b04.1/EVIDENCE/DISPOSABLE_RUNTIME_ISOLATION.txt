@@ -1,0 +1,27 @@
+NXT-B04.1 disposable runtime isolation (2026-12-18, authorized read-only)
+
+Container: momentra-nxt032f-postgres (5f99b6d6d7ca)
+  Bind: 127.0.0.1:55432 -> 5432
+  Volume: momentra_nxt032f_pgdata
+    Source: /var/lib/docker/volumes/momentra_nxt032f_pgdata/_data
+  Distinct from other local volumes:
+    - native-rebuild-nr01r_momentra_wp_p21_test_pgdata (momentra-test-postgres)
+    - momentra_momentra_wp_p21_test_pgdata
+    - r01-personal-expense-e2e_momentra_wp_p21_test_pgdata
+    - momentra_nxt032{b1,b2,c,d,d1,e}_pgdata
+
+Database: momentra_wp_p21_test
+Marker row: id=momentra_wp_p21_test purpose=disposable-local-regression-only
+            instance_id=momentra-local-disposable-wp-p21
+
+Redis: momentra-nxt032f-redis-c @ 127.0.0.1:56380
+  Volume: 012357a44f39657917911b85c4fc19539a1ae0b960e339429d000fcf596351eb
+
+Protected original backlog probe (READ ONLY):
+  events.outbox_event rows matching hash 40489f42212fcb4e17f5809956b979aa: 0
+  partition_key '498' rows: 0
+  Conclusion: protected key 498|0|40489f… is NOT present on this disposable volume.
+  Pending outbox rows on this DB are disposable-test backlog only — do not process/repair protected original.
+
+Production DATABASE_URL (Supabase) was not used for writes.
+Checkpoint commit (no push): 94f3ec89 feat(business): establish Trading surfaces and sale expense command handlers

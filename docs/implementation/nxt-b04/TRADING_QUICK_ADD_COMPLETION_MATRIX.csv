@@ -1,17 +1,17 @@
 hub_label,command_type,executable,gst_fields,android,ios,form_status,api_verified,notes
-Sell something,RecordSale,YES,YES,YES,YES,MINIMUM_AMOUNT_PARTY,PASS_ISOLATED,Stock only on dispatch
-Buy something,RecordPurchase,YES,YES,YES,YES,MINIMUM_AMOUNT_PARTY,PRIOR_P28,Mode-dependent backend
-Collect money,CollectMoney,YES,NO,YES,YES,MINIMUM,PRIOR_P28,No GST
-Pay someone,PaySomeone,YES,NO,YES,YES,MINIMUM,PRIOR_P28,No GST
-Add expense,RecordExpense,YES,NO,YES,YES,MINIMUM_ACCOUNT_OR_PARTY,PASS_ISOLATED,No GST rate fields
-Customer order,CreateCustomerOrder,YES,YES,YES,YES,MINIMUM,PRIOR_P28,Split from New order hub tile
-Supplier order,CreateSupplierOrder,YES,YES,YES,YES,MINIMUM,PRIOR_P28,
-Receive goods,ReceiveGoods,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
-Dispatch goods,DispatchGoods,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
-Update stock,AdjustStock,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
-Move goods,RequestStockTransfer,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
-Return goods,ReturnGoods,YES,NO_INDEPENDENT,YES,YES,MINIMUM,PRIOR_P28,Source lineage required server-side
-Change a plan,—,NO,—,NO,NO,NOT_STARTED,N/A,Not invented
-Share an update,—,NO,—,NO,NO,NOT_STARTED,N/A,Not invented
-Review requests,—,NO,—,NO,NO,NOT_STARTED,N/A,Approvals surface via Pulse attention when available
+Sell something,RecordSale,YES,YES,YES,YES,ITEMIZED_SHEET_B04_1,PASS_ISOLATED,Multi-line basket; stock only on dispatch; journal source_document_id=obligation_id for CollectMoney
+Buy something / Record purchase,RecordPurchase,YES,YES,YES,YES,ITEMIZED_SHEET_B04_1,PRIOR_P28,Mode-dependent backend
+Collect money,CollectMoney,YES,NO,YES,YES,TYPED_FORM,PASS_ISOLATED_B04_1,Independent GST rejected; post-sale collect verified after journal fix
+Pay someone,PaySomeone,YES,NO,YES,YES,TYPED_FORM,PRIOR_P28,Independent GST rejected at gateway
+Add expense,RecordExpense,YES,NO,YES,YES,TYPED_FORM,PASS_ISOLATED,Independent GST fields → 400 INDEPENDENT_GST_NOT_ALLOWED
+Customer order,CreateCustomerOrder,YES,YES,YES,YES,TYPED_FORM,PRIOR_P28,
+Supplier order,CreateSupplierOrder,YES,YES,YES,YES,TYPED_FORM,PRIOR_P28,
+Receive goods,ReceiveGoods,YES,NO,YES,YES,TYPED_FORM,PRIOR_P28,Independent GST rejected
+Dispatch goods,DispatchGoods,YES,NO,YES,YES,TYPED_FORM,PRIOR_P28,Independent GST rejected
+Update stock,AdjustStock,YES,NO,YES,YES,TYPED_FORM,PRIOR_P28,Independent GST rejected
+Move goods,RequestStockTransfer,YES,NO,YES,YES,TYPED_FORM,PRIOR_P28,
+Return goods,ReturnGoods,YES,NO_INDEPENDENT,YES,YES,TYPED_FORM,PRIOR_P28,Source lineage required; independent GST rejected
+Change a plan,—,NO,—,GATED,GATED,CHROME_ONLY,N/A,Save disabled; no invented command
+Share an update,—,NO,—,GATED,GATED,CHROME_ONLY,N/A,Save disabled; no invented command
+Review requests,—,NAV_APPROVAL_QUEUE,N/A,YES,YES,LIVE_QUEUE,PRIOR_P28,Approve/Reject via existing approval commands
 Add product/customer/supplier/location,NAV_MASTER,N/A,N/A,YES,YES,MASTER_HOST,PRIOR_B03,Via Business essentials

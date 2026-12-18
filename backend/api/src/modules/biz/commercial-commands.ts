@@ -16,6 +16,7 @@ import {
   moneyToMinorUnits,
   minorUnitsToMoney,
   parseMoneyDecimal,
+  parseQuantityDecimal,
 } from './decimal';
 import {
   assertCompanyAccountOwned,
@@ -41,6 +42,17 @@ export type CommercialTaxTreatment =
   | 'TAX_INCLUDED'
   | 'TAX_EXTRA';
 
+export interface CommercialItemLineInput {
+  productId: string;
+  productLabel?: string | null;
+  quantity: string | number;
+  uomId?: string | null;
+  uomLabel?: string | null;
+  unitPrice: string | number;
+  discountAmount?: string | number | null;
+  lineTotal?: string | number | null;
+}
+
 export interface RecordSaleInput {
   companyId: string;
   momentId: string;
@@ -53,6 +65,8 @@ export interface RecordSaleInput {
   productId?: string | null;
   quantity?: string | number | null;
   uomId?: string | null;
+  /** Optional itemized lines persisted in the domain event / audit payload (no new table required). */
+  lines?: CommercialItemLineInput[] | null;
   /** Optional immediate collection against this sale (does not repost revenue). */
   amountReceivedNow?: string | number | null;
   settlementCompanyAccountId?: string | null;
@@ -151,6 +165,19 @@ async function assertPartyInCompany(client: PoolClient, companyId: string, party
   }
 }
 
+async function assertProductInCompany(client: PoolClient, companyId: string, productId: string) {
+  const r = await client.query(
+    `SELECT 1 FROM biz.product WHERE product_id = $1 AND company_id = $2 AND status = 'ACTIVE'`,
+    [productId, companyId]
+  );
+  if (!r.rows[0]) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Product is not eligible for this company.', 400, {
+      reasonCode: 'PRODUCT_NOT_ELIGIBLE',
+      productId,
+    });
+  }
+}
+
 function taxComplete(treatment: CommercialTaxTreatment): boolean {
   return treatment === 'TAX_INCLUDED' || treatment === 'TAX_EXTRA';
 }
@@ -181,6 +208,58 @@ export async function recordSaleCommand(
   const gross = parseMoneyDecimal(body.amount, currencyCode, { allowZero: false, field: 'amount' });
   const treatment = (body.taxTreatment ?? 'NOT_RECORDED') as CommercialTaxTreatment;
   const effectiveOn = body.businessEffectiveOn ?? new Date().toISOString().slice(0, 10);
+
+  let normalizedLines: Array<{
+    productId: string;
+    productLabel: string | null;
+    quantity: string;
+    uomId: string | null;
+    uomLabel: string | null;
+    unitPrice: string;
+    discountAmount: string;
+    lineTotal: string | null;
+  }> | null = null;
+  if (body.lines && body.lines.length > 0) {
+    normalizedLines = [];
+    for (const line of body.lines) {
+      await assertProductInCompany(client, body.companyId, line.productId);
+      const qty = parseQuantityDecimal(line.quantity, { field: 'lines.quantity' });
+      const unitPrice = parseMoneyDecimal(line.unitPrice, currencyCode, {
+        allowZero: true,
+        field: 'lines.unitPrice',
+      });
+      const discountAmount =
+        line.discountAmount != null && line.discountAmount !== ''
+          ? parseMoneyDecimal(line.discountAmount, currencyCode, {
+              allowZero: true,
+              field: 'lines.discountAmount',
+            })
+          : '0';
+      const lineTotal =
+        line.lineTotal != null && line.lineTotal !== ''
+          ? parseMoneyDecimal(line.lineTotal, currencyCode, {
+              allowZero: true,
+              field: 'lines.lineTotal',
+            })
+          : null;
+      normalizedLines.push({
+        productId: line.productId,
+        productLabel: line.productLabel ?? null,
+        quantity: qty,
+        uomId: line.uomId ?? null,
+        uomLabel: line.uomLabel ?? null,
+        unitPrice,
+        discountAmount,
+        lineTotal,
+      });
+    }
+  } else if (body.productId) {
+    await assertProductInCompany(client, body.companyId, body.productId);
+  }
+  const primaryProductId = body.productId ?? normalizedLines?.[0]?.productId ?? null;
+  const primaryQuantity = body.quantity ?? normalizedLines?.[0]?.quantity ?? null;
+  const primaryUomId = body.uomId ?? normalizedLines?.[0]?.uomId ?? null;
+
   const saleDocumentId = randomUUID();
   const obligationId = randomUUID();
   const sourceCommandId = `RecordSale:${saleDocumentId}`;
@@ -284,6 +363,8 @@ export async function recordSaleCommand(
     ]
   );
 
+  // Settlement eligibility (DEC-FIN-SETTLE-ELIG-01) requires journal.source_document_id
+  // === obligation_id. Sale document remains on obligation.source_document_id + event aggregate.
   const { journalEntryId } = await persistBalancedJournalEntry(client, {
     companyId: body.companyId,
     momentId: body.momentId,
@@ -291,7 +372,7 @@ export async function recordSaleCommand(
     baseCurrencyCode: currencyCode,
     sourceCommandId,
     sourceDocumentType: 'SALE_INVOICE',
-    sourceDocumentId: saleDocumentId,
+    sourceDocumentId: obligationId,
     memo: `${JT_SALE_ACCRUAL} RecordSale`,
     lines,
     actorUserId: ctx.userId,
@@ -396,9 +477,11 @@ export async function recordSaleCommand(
     saleDocumentId,
     obligationId,
     partyId: body.partyId,
-    productId: body.productId ?? null,
-    quantity: body.quantity ?? null,
-    uomId: body.uomId ?? null,
+    productId: primaryProductId,
+    quantity: primaryQuantity,
+    uomId: primaryUomId,
+    lines: normalizedLines,
+    lineCount: normalizedLines?.length ?? (primaryProductId ? 1 : 0),
     currencyCode,
     grossAmount: gross,
     netAmount: complete ? netAmount : null,

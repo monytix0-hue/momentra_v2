@@ -3,6 +3,7 @@ package com.example.momentra.ui.business
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.CircularProgressIndicator
@@ -41,17 +43,25 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+data class BizPickerCategoryChip(
+    val id: String?,
+    val label: String,
+)
+
 data class BizPickerItem(
     val id: String,
     val title: String,
     val subtitle: String,
     /** Must always be the authorized company of the current workspace. */
     val companyId: String,
+    /** Optional caller-scoped metadata (e.g., baseUomId, defaultPrice, accountCode). */
+    val meta: Map<String, String> = emptyMap(),
 )
 
 /**
  * Nested searchable picker — company-scoped only. Caller supplies the search lambda
  * already bound to companyId + momentId so foreign company cache cannot leak in.
+ * Supports optional category browse chips (e.g. product catalogue browsing).
  */
 @Composable
 fun BusinessSearchablePickerSheet(
@@ -62,6 +72,9 @@ fun BusinessSearchablePickerSheet(
     onInlineAdd: (() -> Unit)?,
     onBack: () -> Unit,
     onClose: () -> Unit,
+    categories: List<BizPickerCategoryChip> = emptyList(),
+    selectedCategoryId: String? = null,
+    onSelectCategory: ((String?) -> Unit)? = null,
 ) {
     var query by remember { mutableStateOf("") }
     var items by remember { mutableStateOf<List<BizPickerItem>>(emptyList()) }
@@ -90,12 +103,12 @@ fun BusinessSearchablePickerSheet(
         }
     }
 
-    LaunchedEffect(Unit) { runSearch("") }
+    LaunchedEffect(selectedCategoryId) { runSearch(query) }
 
     Column(
         Modifier
             .fillMaxWidth()
-            .heightIn(max = 560.dp)
+            .heightIn(max = 600.dp)
             .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
             .background(UnifiedObsidian.Raised)
             .padding(16.dp),
@@ -125,6 +138,35 @@ fun BusinessSearchablePickerSheet(
                 inner()
             },
         )
+        if (categories.isNotEmpty() && onSelectCategory != null) {
+            Spacer(Modifier.height(10.dp))
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                categories.forEach { chip ->
+                    val on = chip.id == selectedCategoryId
+                    Text(
+                        chip.label,
+                        color = if (on) MomentraTokens.InkOnAccent else UnifiedObsidian.TextPrimary,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(99.dp))
+                            .background(if (on) MomentraTokens.Business else UnifiedObsidian.Control)
+                            .border(
+                                1.dp,
+                                if (on) MomentraTokens.Business else UnifiedObsidian.Border,
+                                RoundedCornerShape(99.dp),
+                            )
+                            .clickable { onSelectCategory(chip.id) }
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                    )
+                }
+            }
+        }
         Spacer(Modifier.height(12.dp))
         when {
             loading -> {

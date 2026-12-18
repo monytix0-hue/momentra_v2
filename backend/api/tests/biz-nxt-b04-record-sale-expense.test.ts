@@ -288,4 +288,103 @@ describe('NXT-B04 RecordSale / RecordExpense', () => {
     );
     assert.equal(count.rows[0].n, 1);
   });
+
+  it('RecordSale itemized lines + partial amountReceivedNow settles once without inventory', async () => {
+    const owner = `b04-lines-${randomUUID()}`;
+    const { companyId, momentId, partyId, cashAccountId } = await setupTrading(owner);
+    const SYSTEM_UOM_PCS = '11111111-1111-4111-8111-111111111101';
+    const product = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(owner))
+      .set(idem())
+      .send({
+        commandType: 'CreateProduct',
+        schemaVersion: 'biz.v1',
+        companyId,
+        momentId,
+        payload: {
+          displayName: `Bag ${randomUUID().slice(0, 4)}`,
+          skuCode: `SKU-${randomUUID().slice(0, 6)}`,
+          baseUomId: SYSTEM_UOM_PCS,
+        },
+      });
+    assert.equal(product.status, 200, product.text);
+    const productId = product.body.data.resource.productId as string;
+
+    const sale = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(owner))
+      .set(idem())
+      .send({
+        commandType: 'RecordSale',
+        schemaVersion: 'biz.v1',
+        companyId,
+        momentId,
+        payload: {
+          partyId,
+          amount: '1000.00',
+          currencyCode: 'INR',
+          taxTreatment: 'NOT_RECORDED',
+          amountReceivedNow: '400.00',
+          settlementCompanyAccountId: cashAccountId,
+          lines: [
+            {
+              productId,
+              quantity: '2',
+              unitPrice: '500.00',
+              lineTotal: '1000.00',
+            },
+          ],
+        },
+      });
+    assert.equal(sale.status, 200, sale.text);
+    assert.equal(sale.body.data.postsInventory, false);
+    assert.equal(Number(sale.body.data.lineCount), 1);
+    assert.equal(Number(sale.body.data.outstandingAmount), 600);
+
+    const obl = await pool.query(
+      `SELECT outstanding_amount::text AS outstanding, status
+       FROM biz.obligation WHERE obligation_id = $1 AND company_id = $2`,
+      [sale.body.data.obligationId, companyId]
+    );
+    assert.equal(Number(obl.rows[0].outstanding), 600);
+    assert.equal(obl.rows[0].status, 'PARTIAL');
+
+    // Cross-company denial
+    const other = `b04-xco-${randomUUID()}`;
+    const otherCo = await setupTrading(other);
+    const cross = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(other))
+      .set(idem())
+      .send({
+        commandType: 'RecordSale',
+        schemaVersion: 'biz.v1',
+        companyId,
+        momentId,
+        payload: { partyId, amount: '10.00', currencyCode: 'INR' },
+      });
+    assert.ok([403, 404].includes(cross.status), cross.text);
+
+    // Expense rejects invented GST rate fields via strict schema
+    const badExp = await request(app)
+      .post('/v1/biz/commands')
+      .set(auth(owner))
+      .set(idem())
+      .send({
+        commandType: 'RecordExpense',
+        schemaVersion: 'biz.v1',
+        companyId,
+        momentId,
+        payload: {
+          amount: '50.00',
+          currencyCode: 'INR',
+          companyAccountId: cashAccountId,
+          gstRate: '18',
+        },
+      });
+    assert.equal(badExp.status, 400, badExp.text);
+
+    void otherCo;
+  });
 });

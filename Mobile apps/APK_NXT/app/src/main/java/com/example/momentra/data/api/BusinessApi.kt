@@ -193,6 +193,12 @@ interface BusinessApiService {
         @Query("status") status: String? = "PENDING",
     ): SuccessEnvelope<List<BizApprovalRequestDto>>
 
+    @GET("v1/biz/companies/{companyId}/trading-pulse")
+    suspend fun getTradingPulse(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String,
+    ): SuccessEnvelope<TradingPulseProjectionDto>
+
     @POST("v1/biz/commands")
     suspend fun postCommand(
         @Header("Idempotency-Key") idempotencyKey: String,
@@ -366,6 +372,7 @@ data class BizProductDto(
     @SerializedName("baseUomId") val baseUomId: String? = null,
     val status: String? = null,
     val version: Int? = null,
+    val attributes: Map<String, Any?>? = null,
 )
 
 data class BizCategoryDto(
@@ -467,5 +474,6 @@ data class BizApprovalRequestDto(
     @SerializedName("actionCode") val actionCode: String? = null,
     val status: String? = null,
     @SerializedName("submittedByUserId") val submittedByUserId: String? = null,
+    val version: Int? = null,
     @SerializedName("createdAt") val createdAt: String? = null,
 )

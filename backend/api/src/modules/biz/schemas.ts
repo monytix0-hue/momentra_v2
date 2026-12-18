@@ -775,6 +775,20 @@ const commitmentLineSchema = z
   })
   .strict();
 
+/** NXT-B04.1 — Optional itemized commercial lines (persisted in event/audit payload; no new DB table). */
+const commercialItemLineSchema = z
+  .object({
+    productId: z.string().uuid(),
+    productLabel: z.string().trim().max(200).optional().nullable(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid().optional().nullable(),
+    uomLabel: z.string().trim().max(64).optional().nullable(),
+    unitPrice: requiredMoneyDecimal,
+    discountAmount: moneyDecimal.nullable().optional(),
+    lineTotal: moneyDecimal.nullable().optional(),
+  })
+  .strict();
+
 export const createQuotationSchema = z
   .object({
     companyId: z.string().uuid(),
@@ -825,6 +839,13 @@ export const createCommercialOrderSchema = z
     partyId: z.string().uuid(),
     currencyCode: z.string().trim().length(3).optional().nullable(),
     lines: z.array(commitmentLineSchema).min(1),
+    taxTreatment: z
+      .enum(['NOT_APPLICABLE', 'NOT_RECORDED', 'TAX_INCLUDED', 'TAX_EXTRA'])
+      .optional()
+      .nullable(),
+    taxAmount: moneyDecimal.nullable().optional(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
     actorUserId: z.string().uuid().optional(),
   })
@@ -980,6 +1001,8 @@ export const recordPurchaseSchema = z
     invoiceDocumentId: z.string().uuid().optional().nullable(),
     invoiceLineId: z.string().uuid().optional().nullable(),
     taxTreatment: acquisitionTax,
+    lines: z.array(commercialItemLineSchema).min(1).max(100).optional().nullable(),
+    notes: z.string().trim().max(2000).optional().nullable(),
     businessEffectiveOn: z.string().date().optional().nullable(),
     allowPriceAdjustment: z.boolean().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
@@ -1041,6 +1064,7 @@ export const recordSaleSchema = z
     productId: z.string().uuid().optional().nullable(),
     quantity: requiredMoneyDecimal.optional().nullable(),
     uomId: z.string().uuid().optional().nullable(),
+    lines: z.array(commercialItemLineSchema).min(1).max(100).optional().nullable(),
     amountReceivedNow: requiredMoneyDecimal.optional().nullable(),
     settlementCompanyAccountId: z.string().uuid().optional().nullable(),
     notes: z.string().trim().max(2000).optional().nullable(),

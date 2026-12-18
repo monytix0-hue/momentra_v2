@@ -28,6 +28,7 @@ import com.example.momentra.data.api.CreateBizCompanyResultDto
 import com.example.momentra.data.api.CreateBizSetupDraftBody
 import com.example.momentra.data.api.InviteBizMemberBody
 import com.example.momentra.data.api.RevokeBizAccessBody
+import com.example.momentra.data.api.TradingPulseProjectionDto
 import com.example.momentra.data.api.UpdateBizCompanySettingsBody
 import com.example.momentra.data.api.UpdateBizSetupBody
 import com.google.gson.JsonObject
@@ -232,9 +233,18 @@ class BusinessRepository(
         companyId: String,
         momentId: String,
         q: String? = null,
+        categoryId: String? = null,
         status: String? = "ACTIVE",
     ): Result<List<BizProductDto>> = runCatching {
-        mapHttp { api.searchProducts(momentId, companyId, q = q, status = status).data.items }
+        mapHttp {
+            api.searchProducts(
+                momentId = momentId,
+                companyId = companyId,
+                q = q,
+                status = status,
+                categoryId = categoryId,
+            ).data.items
+        }
     }
 
     suspend fun searchCategories(
@@ -322,6 +332,13 @@ class BusinessRepository(
                 status = status,
             ).data.items
         }
+    }
+
+    suspend fun getTradingPulse(
+        companyId: String,
+        momentId: String,
+    ): Result<TradingPulseProjectionDto> = runCatching {
+        mapHttp { api.getTradingPulse(companyId = companyId, momentId = momentId).data }
     }
 
     suspend fun listApprovalQueue(
