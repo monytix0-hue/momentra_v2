@@ -92,7 +92,7 @@ class TradingProjectionResolverTest {
     }
 
     @Test
-    fun storyEntryContractRemainsDataContractOnlyForB09() {
+    fun storyEntryContractOpensLivePreviewWhilePersistencePending() {
         val snapshot = TradingProjectionSnapshot(
             companyId = "c-1",
             momentId = "m-1",
@@ -103,7 +103,9 @@ class TradingProjectionResolverTest {
         )
         val contract = snapshot.storyContract(TradingReportingPeriod.THIS_QUARTER)
         assertEquals(8, contract.pageCount)
-        assertFalse(contract.available)
+        assertTrue(contract.available)
+        assertEquals("Eight pages · live preview", contract.subtitle)
+        assertTrue(contract.unavailableReason.contains("persistence", ignoreCase = true))
         assertEquals(TradingReportingPeriod.THIS_QUARTER, contract.period)
     }
 

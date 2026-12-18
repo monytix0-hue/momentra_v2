@@ -28,17 +28,17 @@ enum TradingReportingPeriod: String, CaseIterable, Identifiable, Equatable {
     }
 }
 
-/// NXT-B04 Story entry data contract only. Full 8-page Business Story ships in NXT-B09.
+/// NXT-B09 live story preview. Snapshot persistence stays blocked.
 struct TradingStoryEntryContract: Equatable {
     let companyId: String
     let momentId: String
     let period: TradingReportingPeriod
     var pageCount: Int = 8
-    var available: Bool = false
+    var available: Bool = true
     var eyebrow: String = "YOUR BUSINESS CHAPTER"
     var title: String = "Generate Business Story"
-    var subtitle: String = "Eight pages · saved snapshots"
-    var unavailableReason: String = "Full 8-page Business Story generation and snapshot persistence ship in NXT-B09."
+    var subtitle: String = "Eight pages · live preview"
+    var unavailableReason: String = "Live preview from recorded projections. Saving a story snapshot is not available yet."
 }
 
 /// Explicit status for server-projected metrics so client code never invents numbers.
@@ -189,7 +189,10 @@ struct TradingProjectionSnapshot: Equatable {
         TradingStoryEntryContract(
             companyId: companyId,
             momentId: momentId,
-            period: period
+            period: period,
+            available: true,
+            subtitle: "Eight pages · live preview",
+            unavailableReason: "Live preview from recorded projections. Saving a story snapshot is not available yet."
         )
     }
 }

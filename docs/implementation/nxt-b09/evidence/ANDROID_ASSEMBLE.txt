@@ -1,0 +1,1 @@
+-rw-rw-r-- 1 santosh santosh 28282063 Dec 18 20:46 Mobile apps/APK_NXT/app/build/outputs/apk/debug/app-debug.apk

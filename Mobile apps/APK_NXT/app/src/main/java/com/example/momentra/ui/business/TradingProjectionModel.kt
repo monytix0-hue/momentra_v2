@@ -35,18 +35,19 @@ enum class TradingReportingPeriod(val apiCode: String, val label: String, val su
 }
 
 /**
- * NXT-B04 Story entry data contract only. Full 8-page Business Story ships in NXT-B09.
+ * Story entry for the native eight-page live preview.
+ * Persistence stays blocked until an approved snapshot schema exists.
  */
 data class TradingStoryEntryContract(
     val companyId: String,
     val momentId: String,
     val period: TradingReportingPeriod,
     val pageCount: Int = 8,
-    val available: Boolean = false,
+    val available: Boolean = true,
     val eyebrow: String = "YOUR BUSINESS CHAPTER",
     val title: String = "Generate Business Story",
-    val subtitle: String = "Eight pages · saved snapshots",
-    val unavailableReason: String = "Full 8-page Business Story generation and snapshot persistence ship in NXT-B09.",
+    val subtitle: String = "Eight pages · live preview",
+    val unavailableReason: String = "Live preview is ready. Snapshot persistence is pending schema approval.",
 )
 
 /**

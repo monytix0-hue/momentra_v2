@@ -26,7 +26,7 @@ import com.example.momentra.ui.theme.UnifiedObsidian
 
 /**
  * Trading & Distribution Memory surface (V5 authority inventory).
- * Widgets: Reporting period selector, Story entry (data contract only; full Story in B09),
+ * Widgets: Reporting period selector, Story entry (native live preview),
  * Monthly history, Money history, Fulfilment history, People history,
  * Distribution patterns (capability-gated), Business journal.
  */
@@ -37,6 +37,7 @@ fun TradingMemorySurface(
     onSelectPeriod: (TradingReportingPeriod) -> Unit,
     onOpenDetail: (TradingWidgetDetail) -> Unit,
     onQuickAdd: (BizQuickAddAction?) -> Unit,
+    onOpenStory: () -> Unit,
 ) {
     fun money(raw: String?) = TradingCapabilityResolver.formatMoney(raw, snapshot.currencyCode)
     val finance = snapshot.financeProjection
@@ -45,7 +46,7 @@ fun TradingMemorySurface(
     val dist = snapshot.distributionPatterns
     val story = snapshot.storyContract(period)
 
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         // Editorial header
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             TradingHeading("Business Memory", size = 27)
@@ -85,28 +86,14 @@ fun TradingMemorySurface(
             TradingMuted("${period.label} · ${period.subtitle}", size = 11)
         }
 
-        // 2. Story entry (data contract only; full Story in B09)
+        // 2. Story entry — native live preview
         TradingCard(
             accent = MomentraTokens.Context.Group,
-            onClick = {
-                onOpenDetail(
-                    TradingWidgetDetail(
-                        title = story.title,
-                        badge = "B09 DATA CONTRACT",
-                        summary = story.unavailableReason,
-                        lines = listOf(
-                            "Period" to story.period.label,
-                            "Pages planned" to "${story.pageCount} pages · saved snapshots",
-                            "Moment" to snapshot.momentName,
-                            "Status" to if (story.available) "Ready" else "Deferred to NXT-B09",
-                        ),
-                    ),
-                )
-            },
+            onClick = onOpenStory,
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                TradingEyebrow(story.eyebrow, MomentraTokens.Context.Group)
-                TradingStatusPill("B09", MomentraTokens.Context.Group)
+                TradingEyebrow("STORY", MomentraTokens.Context.Group)
+                TradingStatusPill("LIVE", MomentraTokens.Business)
             }
             Text(
                 "${story.title} →",

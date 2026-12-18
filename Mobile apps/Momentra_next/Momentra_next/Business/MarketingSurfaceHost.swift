@@ -24,9 +24,16 @@ struct MarketingSurfaceHost: View {
     @State private var expensesLabel = "Not recorded"
     @State private var arLabel = "Not recorded"
     @State private var loadError: String?
+    @State private var showStory = false
+    @State private var storyLibrary: [BusinessStoryDocument] = []
 
     private var isClient: Bool {
         (moment.momentType ?? "").caseInsensitiveCompare("CLIENT_CAMPAIGN") == .orderedSame
+    }
+
+    private var storyKind: BusinessStoryKind {
+        let resolved = BusinessStoryCatalog.resolveKind(momentType: moment.momentType, operatingModel: moment.operatingModel)
+        return resolved == .client ? .client : .own
     }
 
     private var accent: Color { isClient ? MktClientAccent : MktOwnAccent }
@@ -65,6 +72,40 @@ struct MarketingSurfaceHost: View {
         }
         .background(UnifiedObsidian.canvas)
         .task(id: moment.momentId) { await loadPulse() }
+        .fullScreenCover(isPresented: $showStory) {
+            BusinessStoryHost(
+                kind: storyKind,
+                momentName: moment.displayName?.isEmpty == false ? moment.displayName! : typeLabel,
+                userId: BusinessStorySession.userId,
+                library: $storyLibrary,
+                onClose: { showStory = false },
+                compose: { selected in
+                    let title = moment.displayName?.isEmpty == false ? moment.displayName! : typeLabel
+                    if storyKind == .client {
+                        return BusinessStoryComposer.composeClient(
+                            momentName: title,
+                            period: selected,
+                            userId: BusinessStorySession.userId,
+                            invoiced: salesLabel,
+                            cash: cashLabel,
+                            spend: expensesLabel,
+                            receivable: arLabel,
+                            pulseFailed: loadError != nil,
+                            operatingModel: moment.operatingModel
+                        )
+                    }
+                    return BusinessStoryComposer.composeOwn(
+                        momentName: title,
+                        period: selected,
+                        userId: BusinessStorySession.userId,
+                        cash: cashLabel,
+                        spend: expensesLabel,
+                        pulseFailed: loadError != nil,
+                        operatingModel: moment.operatingModel
+                    )
+                }
+            )
+        }
     }
 
     private var mktPulse: some View {
@@ -163,11 +204,25 @@ struct MarketingSurfaceHost: View {
     private var mktMemory: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Campaign Memory").font(.jakarta(22, weight: .bold)).foregroundStyle(UnifiedObsidian.textPrimary)
+            Button { showStory = true } label: {
+                mktCard {
+                    Text("STORY/LIVE")
+                        .font(.jakarta(11, weight: .bold))
+                        .foregroundStyle(MomentraTokens.brandGold)
+                    Text("Generate Business Story")
+                        .font(.jakarta(18, weight: .bold))
+                        .foregroundStyle(UnifiedObsidian.textPrimary)
+                    Text(isClient ? "Client campaign · eight pages · live preview" : "Own campaign · eight pages · live preview. No client billing.")
+                        .font(.jakarta(13))
+                        .foregroundStyle(UnifiedObsidian.textSecondary)
+                }
+            }
+            .buttonStyle(.plain)
             mktCard {
                 Text(
                     isClient
-                        ? "History of spend, invoices, collections, and journal. Story export remains B09."
-                        : "History of spend and campaign work. No client billing summaries. Story export remains B09."
+                        ? "History of spend, invoices, collections, and journal. This story is a live preview. Snapshots are not saved yet."
+                        : "History of spend and campaign work. No client billing summaries. This story is a live preview. Snapshots are not saved yet."
                 )
                 .font(.jakarta(13))
                 .foregroundStyle(UnifiedObsidian.textSecondary)

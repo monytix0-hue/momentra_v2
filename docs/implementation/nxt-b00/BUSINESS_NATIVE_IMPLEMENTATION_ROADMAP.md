@@ -39,7 +39,7 @@ Uncommitted Personal/NXT diffs exist in the working tree alongside Business empt
 | 6 Manufacturing | B06 | B04/B05 shared core | Unified mfg + job work; no AllocateProductionCost until deps |
 | 7 Marketing | B07 | B03 | Client vs Own independently; Own forbid client AR |
 | 8 Shared intelligence | B08 | Prior verticals partial OK | Action Center/Search/Reports/Intelligence with real APIs |
-| 9 Business Stories | B09 | Memory contracts | Four story contracts integrated |
+| 9 Business Stories | B09 | Memory contracts | **PARTIAL** — shared native Story + 5 page defs; Save blocked (schema package); fixture/device/iOS/PDF pending; stop before B10 |
 | 10 Restaurant/Services | B10 | **Separate authorities** | Blocked until authorities confirmed |
 | 11 Acceptance | B11 | All prior | Android + iOS + backend + security + visual |
 

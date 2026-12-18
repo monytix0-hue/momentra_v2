@@ -1,0 +1,31 @@
+kind,metric_label,source_path,query_or_projection,renderer_field,export_included_when,currency_or_unit,coverage_states,notes
+TRADING,Recognised sales,trading.finance.recognisedSales,GET trading-pulse / financeProjection,hero/cards,LIVE only,currency,LIVE|INSUFFICIENT|UNAVAILABLE|RESTRICTED,No client-side sum
+TRADING,Purchases,trading.finance.purchases,financeProjection,cards,LIVE only,currency,same,Posting not settlement
+TRADING,Collections,trading.finance.collectedCash,financeProjection,cards,LIVE only,currency,same,Settlement
+TRADING,Payments,trading.finance.paidCash,financeProjection,cards,LIVE only,currency,same,Settlement
+TRADING,Net cash movement,trading.finance.netCashMovement,financeProjection,cards,LIVE only,currency,same,Approved derived when server provides
+TRADING,Open receivables,biz.obligations.receivable,obligations bucket,cards,LIVE only,currency+count,same,Membership gated
+TRADING,Open payables,biz.obligations.payable,obligations bucket,cards,LIVE only,currency+count,same,
+TRADING,Open customer orders,trading.orders.customerOpenCount,ordersProjection,cards,LIVE only,count,same,Commitment not revenue
+TRADING,Open supplier orders,trading.orders.supplierOpenCount,ordersProjection,cards,LIVE only,count,same,
+TRADING,Customer dispatch,trading.orders.customerDeliveredPct,ordersProjection,cards,LIVE only,percent,same,
+TRADING,Supplier receipt,trading.orders.supplierReceivedPct,ordersProjection,cards,LIVE only,percent,same,
+TRADING,Stock on hand,trading.stock.onHandQty,stockProjection,cards,LIVE only,units,same,Physical inventory
+TRADING,Goods received,trading.stock.receivedUnits,stockProjection,cards,LIVE only,units,same,
+TRADING,Goods dispatched,trading.stock.dispatchedUnits,stockProjection,cards,LIVE only,units,same,
+TRADING,Quick Sale product performance,N/A,N/A,explicit N/A card,never as qty,N/A,UNAVAILABLE,Trading: N/A label
+TRADING,Target amount,trading.targetBudget.targetAmount,targetBudgetProjection,cards,LIVE when configured,currency,INSUFFICIENT if unconfigured,No invented progress
+RETAIL,Recognised / store sales,retail.finance.sales,pulse when available,hero/cards,LIVE only,currency,same,Itemization preserved in narrative
+RETAIL,Quick Sale amount,retail.sales.quick_amount,pulse when available,labeled amount-only,LIVE amount only,currency,same,Must not invent SKU qty/stock
+RETAIL,Product performance,retail.sales.itemized_lines,itemized/Fast Sell only,cards,LIVE only,currency/qty,INSUFFICIENT without lines,
+MANUFACTURING,Accepted output,mfg.output.accepted,pulse when available,hero/cards,LIVE only,units,same,No efficiency %
+MANUFACTURING,Raw consumption,mfg.consumption,pulse when available,cards,LIVE only,units,same,
+MANUFACTURING,Customer-owned custody,mfg.custody.customer_owned,pulse when available,cards,LIVE only,units,same,Not company inventory
+MANUFACTURING,Supported production cost,mfg.cost.allocated,AllocateProductionCost records only,cards,LIVE only,currency,INSUFFICIENT without allocation,
+CLIENT_CAMPAIGN,Campaign spend,mkt.expense,expenses pulse,cards,LIVE only,currency,same,Strip vendor internals on client share
+CLIENT_CAMPAIGN,Client invoices,mkt.client.invoice,RecordSale/client invoice cmds,cards,authorized LIVE,currency,RESTRICTED when unauthorized,
+CLIENT_CAMPAIGN,Client collections,mkt.client.collection,CollectMoney,cards,authorized LIVE,currency,RESTRICTED when unauthorized,
+CLIENT_CAMPAIGN,Observed results,mkt.result,RecordCampaignResult (zero-posting),cards,LIVE only,count/text,same,Not accounting revenue
+OWN_BUSINESS_CAMPAIGN,Marketing spend,mkt.expense,expenses,cards,LIVE only,currency,same,No client invoice metrics ever
+OWN_BUSINESS_CAMPAIGN,Observed leads/results,mkt.result,RecordCampaignResult,cards,LIVE only,count,same,Attributed sales ≠ postings
+OWN_BUSINESS_CAMPAIGN,Client receivable,FORBIDDEN,N/A,omitted,never,N/A,N/A,Composer asserts omission

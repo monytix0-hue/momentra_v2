@@ -1,5 +1,6 @@
 package com.example.momentra.ui.business
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.api.TradingPulseProjectionDto
 import com.example.momentra.data.repository.BusinessRepository
 import com.example.momentra.ui.shell.ShellDestination
 import com.example.momentra.ui.theme.PlusJakartaSans
@@ -70,6 +72,9 @@ fun MarketingSurfaceHost(
     var expensesLabel by remember { mutableStateOf("Not recorded") }
     var arLabel by remember { mutableStateOf("Not recorded") }
     var loadError by remember { mutableStateOf<String?>(null) }
+    var pulse by remember(moment.momentId) { mutableStateOf<TradingPulseProjectionDto?>(null) }
+    var showStory by remember(moment.momentId) { mutableStateOf(false) }
+    var storyPreviews by remember(moment.momentId) { mutableStateOf<List<BusinessStoryDocument>>(emptyList()) }
 
     fun moneyLabel(amount: String?, availability: String?, currency: String): String {
         amount?.takeIf { it.isNotBlank() }?.let { return "$currency $it" }
@@ -85,30 +90,58 @@ fun MarketingSurfaceHost(
         pulseLoading = true
         loadError = null
         repo.getTradingPulse(companyId, moment.momentId)
-            .onSuccess { pulse ->
+            .onSuccess { loaded ->
+                pulse = loaded
                 salesLabel = moneyLabel(
-                    pulse.sales?.amount,
-                    pulse.sales?.availability,
+                    loaded.sales?.amount,
+                    loaded.sales?.availability,
                     currencyCode,
                 )
                 cashLabel = moneyLabel(
-                    pulse.cashPosition?.amount,
-                    pulse.cashPosition?.availability,
+                    loaded.cashPosition?.amount,
+                    loaded.cashPosition?.availability,
                     currencyCode,
                 )
                 expensesLabel = moneyLabel(
-                    pulse.expenses?.amount,
-                    pulse.expenses?.availability,
+                    loaded.expenses?.amount,
+                    loaded.expenses?.availability,
                     currencyCode,
                 )
                 arLabel = moneyLabel(
-                    pulse.receivables?.outstandingAmount,
-                    pulse.receivables?.availability,
+                    loaded.receivables?.outstandingAmount,
+                    loaded.receivables?.availability,
                     currencyCode,
                 )
             }
-            .onFailure { loadError = it.message }
+            .onFailure {
+                pulse = null
+                loadError = it.message
+            }
         pulseLoading = false
+    }
+
+    val momentName = moment.displayName ?: typeLabel
+    if (showStory) {
+        BackHandler { showStory = false }
+        BusinessStoryHost(
+            kind = if (isClient) BusinessStoryKind.CLIENT_CAMPAIGN else BusinessStoryKind.OWN_BUSINESS_CAMPAIGN,
+            companyId = companyId,
+            momentId = moment.momentId,
+            momentName = momentName,
+            currencyCode = currencyCode.ifBlank { "INR" },
+            livePreviews = storyPreviews,
+            onLivePreviewsChange = { storyPreviews = it },
+            operatingModel = moment.operatingModel,
+            pulse = if (isClient) {
+                pulse
+            } else {
+                pulse?.copy(sales = null, collections = null, receivables = null)
+            },
+            onClose = { showStory = false },
+            onReturnToMemory = { showStory = false },
+            modifier = modifier,
+        )
+        return
     }
 
     Column(
@@ -153,7 +186,11 @@ fun MarketingSurfaceHost(
             )
             ShellDestination.Moments -> MktMoments(isClient, accent, onQuickAdd)
             ShellDestination.Life -> MktLife(isClient, accent, onMasterData, onQuickAdd)
-            ShellDestination.Memory -> MktMemory(isClient, accent)
+            ShellDestination.Memory -> MktMemory(
+                isClient = isClient,
+                accent = accent,
+                onOpenStory = { showStory = true },
+            )
             ShellDestination.Add -> MktAdd(
                 companyId = companyId,
                 momentId = moment.momentId,
@@ -324,14 +361,50 @@ private fun MktLife(
 }
 
 @Composable
-private fun MktMemory(isClient: Boolean, accent: Color) {
+private fun MktMemory(
+    isClient: Boolean,
+    accent: Color,
+    onOpenStory: () -> Unit,
+) {
     Text("Campaign Memory", color = UnifiedObsidian.TextPrimary, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(UnifiedObsidian.Raised)
+            .border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+            .clickable(onClick = onOpenStory)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("STORY", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+            Text("LIVE", color = accent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+        }
+        Text(
+            if (isClient) "Generate Client Campaign Story →" else "Generate Own Business Story →",
+            color = UnifiedObsidian.TextPrimary,
+            fontFamily = PlusJakartaSans,
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+        )
+        Text(
+            if (isClient) {
+                "Eight pages · live preview · authorized receivables stay labeled"
+            } else {
+                "Eight pages · live preview · no client billing"
+            },
+            color = UnifiedObsidian.TextSecondary,
+            fontFamily = PlusJakartaSans,
+            fontSize = 12.sp,
+        )
+    }
     MktCard(accent) {
         Text(
             if (isClient) {
-                "History of spend, invoices, collections, and journal. Story export remains B09."
+                "History of spend, invoices, collections, and journal."
             } else {
-                "History of spend and campaign work. No client billing summaries. Story export remains B09."
+                "History of spend and campaign work. No client billing summaries."
             },
             color = UnifiedObsidian.TextSecondary,
             fontFamily = PlusJakartaSans,

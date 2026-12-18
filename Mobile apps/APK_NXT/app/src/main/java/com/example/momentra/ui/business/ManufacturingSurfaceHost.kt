@@ -1,5 +1,6 @@
 package com.example.momentra.ui.business
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.api.TradingPulseProjectionDto
 import com.example.momentra.data.repository.BusinessRepository
 import com.example.momentra.ui.shell.ShellDestination
 import com.example.momentra.ui.theme.PlusJakartaSans
@@ -65,6 +67,9 @@ fun ManufacturingSurfaceHost(
     var expensesLabel by remember { mutableStateOf("Not recorded") }
     var stockLabel by remember { mutableStateOf("Not recorded") }
     var loadError by remember { mutableStateOf<String?>(null) }
+    var pulse by remember(moment.momentId) { mutableStateOf<TradingPulseProjectionDto?>(null) }
+    var showStory by remember(moment.momentId) { mutableStateOf(false) }
+    var storyPreviews by remember(moment.momentId) { mutableStateOf<List<BusinessStoryDocument>>(emptyList()) }
 
     fun moneyLabel(amount: String?, availability: String?, currency: String): String {
         amount?.takeIf { it.isNotBlank() }?.let { return "$currency $it" }
@@ -80,19 +85,43 @@ fun ManufacturingSurfaceHost(
         pulseLoading = true
         loadError = null
         repo.getTradingPulse(companyId, moment.momentId)
-            .onSuccess { pulse ->
-                salesLabel = moneyLabel(pulse.sales?.amount, pulse.sales?.availability, currencyCode)
-                cashLabel = moneyLabel(pulse.cashPosition?.amount, pulse.cashPosition?.availability, currencyCode)
-                expensesLabel = moneyLabel(pulse.expenses?.amount, pulse.expenses?.availability, currencyCode)
-                stockLabel = pulse.stock?.onHandQty?.takeIf { it.isNotBlank() }?.let { "$it units" }
-                    ?: when (pulse.stock?.availability) {
+            .onSuccess { loaded ->
+                pulse = loaded
+                salesLabel = moneyLabel(loaded.sales?.amount, loaded.sales?.availability, currencyCode)
+                cashLabel = moneyLabel(loaded.cashPosition?.amount, loaded.cashPosition?.availability, currencyCode)
+                expensesLabel = moneyLabel(loaded.expenses?.amount, loaded.expenses?.availability, currencyCode)
+                stockLabel = loaded.stock?.onHandQty?.takeIf { it.isNotBlank() }?.let { "$it units" }
+                    ?: when (loaded.stock?.availability) {
                         "zero" -> "0 units"
                         "unavailable", "forbidden" -> "Unavailable"
                         else -> "Not recorded"
                     }
             }
-            .onFailure { loadError = it.message }
+            .onFailure {
+                pulse = null
+                loadError = it.message
+            }
         pulseLoading = false
+    }
+
+    val momentName = moment.displayName?.ifBlank { "Manufacturing" } ?: "Manufacturing"
+    if (showStory) {
+        BackHandler { showStory = false }
+        BusinessStoryHost(
+            kind = BusinessStoryKind.MANUFACTURING,
+            companyId = companyId,
+            momentId = moment.momentId,
+            momentName = momentName,
+            currencyCode = currencyCode.ifBlank { "INR" },
+            livePreviews = storyPreviews,
+            onLivePreviewsChange = { storyPreviews = it },
+            operatingModel = moment.operatingModel,
+            pulse = pulse,
+            onClose = { showStory = false },
+            onReturnToMemory = { showStory = false },
+            modifier = modifier,
+        )
+        return
     }
 
     Column(
@@ -140,7 +169,7 @@ fun ManufacturingSurfaceHost(
             )
             ShellDestination.Moments -> MfgMomentsSurface(onQuickAdd = onQuickAdd)
             ShellDestination.Life -> MfgLifeSurface(onMasterData = onMasterData, onQuickAdd = onQuickAdd)
-            ShellDestination.Memory -> MfgMemorySurface()
+            ShellDestination.Memory -> MfgMemorySurface(onOpenStory = { showStory = true })
             ShellDestination.Add -> MfgAddSurface(onQuickAdd = onQuickAdd, onMasterData = onMasterData)
         }
 
@@ -302,12 +331,40 @@ private fun MfgLifeSurface(onMasterData: () -> Unit, onQuickAdd: (BizQuickAddAct
 }
 
 @Composable
-private fun MfgMemorySurface() {
+private fun MfgMemorySurface(onOpenStory: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Memory", color = UnifiedObsidian.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(UnifiedObsidian.Raised)
+                .border(1.dp, MfgAccent.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                .clickable(onClick = onOpenStory)
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("STORY", color = MfgAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+                Text("LIVE", color = MfgAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+            }
+            Text(
+                "Generate Business Story →",
+                color = UnifiedObsidian.TextPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp,
+                fontFamily = PlusJakartaSans,
+            )
+            Text(
+                "Eight pages · live preview · Manufacturing",
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 12.sp,
+                fontFamily = PlusJakartaSans,
+            )
+        }
         MfgCard {
             Text(
-                "Production history, consumption, output, job-work and financial summaries stay source-backed. Story export is B09.",
+                "Production history, consumption, output, job-work and financial summaries stay source-backed.",
                 color = UnifiedObsidian.TextSecondary,
                 fontSize = 13.sp,
                 fontFamily = PlusJakartaSans,

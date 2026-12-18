@@ -1,5 +1,6 @@
 package com.example.momentra.ui.business
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -108,6 +108,8 @@ fun TradingSurfaceHost(
     }
     var period by rememberSaveable(moment.momentId) { mutableStateOf(TradingReportingPeriod.THIS_MONTH) }
     var detail by remember { mutableStateOf<TradingWidgetDetail?>(null) }
+    var showStory by remember(moment.momentId) { mutableStateOf(false) }
+    var storyPreviews by remember(moment.momentId) { mutableStateOf<List<BusinessStoryDocument>>(emptyList()) }
 
     fun reload() {
         scope.launch {
@@ -123,6 +125,25 @@ fun TradingSurfaceHost(
 
     LaunchedEffect(companyId, moment.momentId, moment.version) {
         reload()
+    }
+
+    if (showStory) {
+        BackHandler { showStory = false }
+        BusinessStoryHost(
+            kind = BusinessStoryKind.TRADING,
+            companyId = companyId,
+            momentId = moment.momentId,
+            momentName = snapshot.momentName,
+            currencyCode = snapshot.currencyCode,
+            livePreviews = storyPreviews,
+            onLivePreviewsChange = { storyPreviews = it },
+            operatingModel = snapshot.operatingModel,
+            tradingSnapshot = snapshot,
+            onClose = { showStory = false },
+            onReturnToMemory = { showStory = false },
+            modifier = modifier,
+        )
+        return
     }
 
     if (detail != null) {
@@ -147,8 +168,8 @@ fun TradingSurfaceHost(
             .fillMaxSize()
             .background(UnifiedObsidian.Canvas)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Compact context bar: company + moment + refresh + Quick Add
         Row(
@@ -213,6 +234,7 @@ fun TradingSurfaceHost(
                 onSelectPeriod = { period = it },
                 onOpenDetail = { detail = it },
                 onQuickAdd = onQuickAdd,
+                onOpenStory = { showStory = true },
             )
             ShellDestination.Add -> TradingQuickAddLaunchCard(
                 momentName = snapshot.momentName,
@@ -243,7 +265,6 @@ private fun TradingQuickAddLaunchCard(
         TradingEyebrow("QUICK ADDS", MomentraTokens.Business)
         TradingHeading("Make a move.", size = 24)
         TradingMuted("Record commercial or physical events for $momentName through authoritative /v1/biz commands.")
-        Spacer(Modifier.height(4.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             TradingActionChipTile(
                 title = "Sell something",
@@ -341,7 +362,6 @@ private fun TradingWorkspaceFooter(
             }
         }
         MomentraSecondaryButton(label = "Create another Moment", onClick = onCreateAnother)
-        Spacer(Modifier.height(12.dp))
     }
 }
 
@@ -421,8 +441,8 @@ internal fun TradingCard(
             .background(bgColor)
             .border(1.dp, borderColor, shape)
             .then(clickMod)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         content = content,
     )
 }

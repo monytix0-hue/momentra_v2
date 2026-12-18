@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Trading & Distribution Memory surface (V5 authority inventory).
-/// Widgets: Reporting period selector, Story entry (data contract only; full Story in B09),
+/// Widgets: Reporting period selector, Story entry (live preview; snapshot save stays blocked),
 /// Monthly history, Money history, Fulfilment history, People history,
 /// Distribution patterns (capability-gated), Business journal.
 struct TradingMemorySurface: View {
@@ -10,6 +10,7 @@ struct TradingMemorySurface: View {
     let onSelectPeriod: (TradingReportingPeriod) -> Void
     let onOpenDetail: (TradingWidgetDetail) -> Void
     let onQuickAdd: (BizQuickAddAction?) -> Void
+    let onOpenStory: () -> Void
 
     private func money(_ raw: String?) -> String {
         TradingCapabilityResolver.formatMoney(raw, currencyCode: snapshot.currencyCode)
@@ -66,27 +67,18 @@ struct TradingMemorySurface: View {
     private var storyEntryCard: some View {
         let story = snapshot.storyContract(period: period)
         return TradingCard(accent: MomentraTokens.group) {
-            onOpenDetail(TradingWidgetDetail(
-                title: story.title,
-                badge: "B09 DATA CONTRACT",
-                summary: story.unavailableReason,
-                lines: [
-                    ("Period", story.period.label),
-                    ("Pages planned", "\(story.pageCount) pages · saved snapshots"),
-                    ("Moment", snapshot.momentName),
-                    ("Status", story.available ? "Ready" : "Deferred to NXT-B09"),
-                ]
-            ))
+            onOpenStory()
         } content: {
             HStack {
                 TradingEyebrow(story.eyebrow, color: MomentraTokens.group)
                 Spacer()
-                TradingStatusPill("B09", accent: MomentraTokens.group)
+                TradingStatusPill("STORY/LIVE", accent: MomentraTokens.group)
             }
             Text("\(story.title) →")
                 .font(.jakarta(18, weight: .bold))
                 .foregroundStyle(UnifiedObsidian.textPrimary)
             TradingMuted("\(story.subtitle) · \(story.period.label)")
+            TradingMuted("Opens a live 8-page preview. Saving a snapshot is still blocked.")
         }
     }
 

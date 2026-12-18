@@ -1,0 +1,8 @@
+BusinessStoryComposerTest + TradingProjectionResolverTest
+BUILD SUCCESSFUL 2026-12-18T15:16:45Z
+Mobile apps/APK_NXT/app/build/test-results/testDebugUnitTest/TEST-com.example.momentra.ui.business.TradingProjectionResolverTest.xml:tests="6"
+Mobile apps/APK_NXT/app/build/test-results/testDebugUnitTest/TEST-com.example.momentra.ui.business.TradingProjectionResolverTest.xml:failures="0"
+Mobile apps/APK_NXT/app/build/test-results/testDebugUnitTest/TEST-com.example.momentra.ui.business.TradingProjectionResolverTest.xml:errors="0"
+Mobile apps/APK_NXT/app/build/test-results/testDebugUnitTest/TEST-com.example.momentra.ui.business.BusinessStoryComposerTest.xml:tests="3"
+Mobile apps/APK_NXT/app/build/test-results/testDebugUnitTest/TEST-com.example.momentra.ui.business.BusinessStoryComposerTest.xml:failures="0"
+Mobile apps/APK_NXT/app/build/test-results/testDebugUnitTest/TEST-com.example.momentra.ui.business.BusinessStoryComposerTest.xml:errors="0"

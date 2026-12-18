@@ -28,6 +28,8 @@ struct RetailSurfaceHost: View {
     @State private var payablesLabel = "Not recorded"
     @State private var stockLabel = "Not recorded"
     @State private var loadError: String?
+    @State private var showStory = false
+    @State private var storyLibrary: [BusinessStoryDocument] = []
 
     var body: some View {
         ScrollView {
@@ -70,7 +72,7 @@ struct RetailSurfaceHost: View {
                 case .life:
                     RetailLifeSurface(onMasterData: onMasterData, onQuickAdd: onQuickAdd)
                 case .memory:
-                    RetailMemorySurface()
+                    RetailMemorySurface(onOpenStory: { showStory = true })
                 case .add:
                     RetailAddSurface(
                         momentName: moment.displayName ?? "Retail",
@@ -114,6 +116,31 @@ struct RetailSurfaceHost: View {
         .background(UnifiedObsidian.canvas.ignoresSafeArea())
         .task(id: "\(companyId)-\(moment.momentId)") {
             await loadPulse()
+        }
+        .fullScreenCover(isPresented: $showStory) {
+            BusinessStoryHost(
+                kind: .retail,
+                momentName: moment.displayName?.isEmpty == false ? moment.displayName! : "Retail Store",
+                userId: BusinessStorySession.userId,
+                library: $storyLibrary,
+                onClose: { showStory = false },
+                compose: { selected in
+                    BusinessStoryComposer.composeRetail(
+                        momentName: moment.displayName?.isEmpty == false ? moment.displayName! : "Retail Store",
+                        period: selected,
+                        userId: BusinessStorySession.userId,
+                        sales: salesLabel,
+                        cash: cashLabel,
+                        collections: collectionsLabel,
+                        expenses: expensesLabel,
+                        receivables: receivablesLabel,
+                        payables: payablesLabel,
+                        stock: stockLabel,
+                        pulseFailed: loadError != nil,
+                        operatingModel: moment.operatingModel
+                    )
+                }
+            )
         }
     }
 
@@ -347,11 +374,27 @@ private struct RetailLifeSurface: View {
 }
 
 private struct RetailMemorySurface: View {
+    let onOpenStory: () -> Void
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Memory").font(.jakarta(24, weight: .bold)).foregroundStyle(UnifiedObsidian.textPrimary)
+            Button(action: onOpenStory) {
+                RetailCard {
+                    Text("STORY/LIVE")
+                        .font(.jakarta(11, weight: .bold))
+                        .foregroundStyle(MomentraTokens.brandGold)
+                    Text("Generate Business Story")
+                        .font(.jakarta(18, weight: .bold))
+                        .foregroundStyle(UnifiedObsidian.textPrimary)
+                    Text("Eight pages · live preview")
+                        .font(.jakarta(13))
+                        .foregroundStyle(UnifiedObsidian.textSecondary)
+                }
+            }
+            .buttonStyle(.plain)
             RetailCard {
-                Text("Historical sales, purchases, and stock movements come from server projections. Story export remains deferred (B09).")
+                Text("Historical sales, purchases, and stock stay on the server pulse. This story is a live preview. Snapshots are not saved yet.")
                     .font(.jakarta(13))
                     .foregroundStyle(UnifiedObsidian.textSecondary)
             }

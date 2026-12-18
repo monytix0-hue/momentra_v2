@@ -30,6 +30,8 @@ struct TradingSurfaceHost: View {
     @State private var snapshot: TradingProjectionSnapshot
     @State private var period: TradingReportingPeriod = .thisMonth
     @State private var detail: TradingWidgetDetail?
+    @State private var showStory = false
+    @State private var storyLibrary: [BusinessStoryDocument] = []
 
     init(
         companyId: String,
@@ -97,6 +99,23 @@ struct TradingSurfaceHost: View {
         .background(UnifiedObsidian.canvas.ignoresSafeArea())
         .task(id: "\(companyId)-\(moment.momentId)-\(moment.version ?? 0)") {
             await reload()
+        }
+        .fullScreenCover(isPresented: $showStory) {
+            BusinessStoryHost(
+                kind: .trading,
+                momentName: snapshot.momentName,
+                userId: BusinessStorySession.userId,
+                initialPeriod: period,
+                library: $storyLibrary,
+                onClose: { showStory = false },
+                compose: { selected in
+                    BusinessStoryComposer.composeTrading(
+                        snapshot: snapshot,
+                        period: selected,
+                        userId: BusinessStorySession.userId
+                    )
+                }
+            )
         }
     }
 
@@ -169,7 +188,8 @@ struct TradingSurfaceHost: View {
                 period: period,
                 onSelectPeriod: { period = $0 },
                 onOpenDetail: { detail = $0 },
-                onQuickAdd: onQuickAdd
+                onQuickAdd: onQuickAdd,
+                onOpenStory: { showStory = true }
             )
         case .add:
             quickAddLauncher

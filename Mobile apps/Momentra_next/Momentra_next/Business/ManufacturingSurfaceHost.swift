@@ -22,6 +22,8 @@ struct ManufacturingSurfaceHost: View {
     @State private var expensesLabel = "Not recorded"
     @State private var stockLabel = "Not recorded"
     @State private var loadError: String?
+    @State private var showStory = false
+    @State private var storyLibrary: [BusinessStoryDocument] = []
 
     var body: some View {
         ScrollView {
@@ -61,6 +63,28 @@ struct ManufacturingSurfaceHost: View {
         }
         .background(UnifiedObsidian.canvas)
         .task(id: moment.momentId) { await loadPulse() }
+        .fullScreenCover(isPresented: $showStory) {
+            BusinessStoryHost(
+                kind: .manufacturing,
+                momentName: moment.displayName?.isEmpty == false ? moment.displayName! : "Manufacturing",
+                userId: BusinessStorySession.userId,
+                library: $storyLibrary,
+                onClose: { showStory = false },
+                compose: { selected in
+                    BusinessStoryComposer.composeManufacturing(
+                        momentName: moment.displayName?.isEmpty == false ? moment.displayName! : "Manufacturing",
+                        period: selected,
+                        userId: BusinessStorySession.userId,
+                        sales: salesLabel,
+                        cash: cashLabel,
+                        expenses: expensesLabel,
+                        stock: stockLabel,
+                        pulseFailed: loadError != nil,
+                        operatingModel: moment.operatingModel
+                    )
+                }
+            )
+        }
     }
 
     private var mfgPulse: some View {
@@ -148,8 +172,22 @@ struct ManufacturingSurfaceHost: View {
     private var mfgMemory: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Memory").font(.jakarta(22, weight: .bold)).foregroundStyle(UnifiedObsidian.textPrimary)
+            Button { showStory = true } label: {
+                mfgCard {
+                    Text("STORY/LIVE")
+                        .font(.jakarta(11, weight: .bold))
+                        .foregroundStyle(MomentraTokens.brandGold)
+                    Text("Generate Business Story")
+                        .font(.jakarta(18, weight: .bold))
+                        .foregroundStyle(UnifiedObsidian.textPrimary)
+                    Text("Eight pages · live preview")
+                        .font(.jakarta(13))
+                        .foregroundStyle(UnifiedObsidian.textSecondary)
+                }
+            }
+            .buttonStyle(.plain)
             mfgCard {
-                Text("Production history stays source-backed. Story export is B09.")
+                Text("Production history stays source-backed. This story is a live preview. Snapshots are not saved yet.")
                     .font(.jakarta(13))
                     .foregroundStyle(UnifiedObsidian.textSecondary)
             }

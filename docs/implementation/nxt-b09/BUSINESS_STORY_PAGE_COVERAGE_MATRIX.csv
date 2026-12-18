@@ -1,0 +1,41 @@
+kind,page_index,page_title,hero_focus,required_metric_families,android_status,ios_status,notes
+TRADING,1,The Business Moment,Recognised sales / chapter identity,sales;period;moment,IMPLEMENTED,IMPLEMENTED,Source trading.finance.recognisedSales
+TRADING,2,The Business in Motion,Timeline of recorded activity,activity;orders,IMPLEMENTED,IMPLEMENTED,No invented chronology
+TRADING,3,The Sales & Order Story,Orders vs sales vs remaining,orders;sales;returns,IMPLEMENTED,IMPLEMENTED,Order≠sale
+TRADING,4,The Money Story,Collections payments cash AR/AP,collections;payments;cash;receivables;payables,IMPLEMENTED,IMPLEMENTED,Postings≠settlements
+TRADING,5,Purchases Goods & Stock,Procure receive dispatch stock,purchases;stock;receipt;dispatch,IMPLEMENTED,IMPLEMENTED,No stock from invoice alone
+TRADING,6,People & Channels,Parties dealers customers channels,parties;channels,IMPLEMENTED,IMPLEMENTED,Named only when authorized
+TRADING,7,What Needs Attention,Open commitments queues,orders;AR;AP;approvals,IMPLEMENTED,IMPLEMENTED,Overdue only with due dates
+TRADING,8,The Story So Far,Chapter carry-forward,sales;cash;milestones,IMPLEMENTED,IMPLEMENTED,Matches P1/P4 when live
+RETAIL,1,The Business Moment,Store chapter identity,sales;period,IMPLEMENTED,IMPLEMENTED,Retail Store only
+RETAIL,2,A Business in Motion,Activity motion,activity;sales mix,IMPLEMENTED,IMPLEMENTED,Fast/Itemized/Quick labeled
+RETAIL,3,What the Business Earned,Sales history,sales;channels;avg sale,IMPLEMENTED,IMPLEMENTED,Quick Sale amount-only ≠ product qty
+RETAIL,4,Money Moving,Collections payments expenses,cash;expenses,IMPLEMENTED,IMPLEMENTED,
+RETAIL,5,The Work Behind It,Inventory replenishment,stock;replenishment,IMPLEMENTED,IMPLEMENTED,No invented stock for Quick Sale
+RETAIL,6,The People Behind It,Customers relationships,parties,IMPLEMENTED,IMPLEMENTED,
+RETAIL,7,What Carries Forward,Open work,commitments,IMPLEMENTED,IMPLEMENTED,
+RETAIL,8,The Story So Far,Learning,milestones,IMPLEMENTED,IMPLEMENTED,Restaurant/Services OUT OF SCOPE
+MANUFACTURING,1,The Manufacturing Moment,Period identity,production;period,IMPLEMENTED,IMPLEMENTED,Unified MTO+Standard titles
+MANUFACTURING,2,The Period in Motion,Runs/jobs motion,runs;jobs,IMPLEMENTED,IMPLEMENTED,
+MANUFACTURING,3,What We Made / What We Promised,Output vs promised,output;orders,IMPLEMENTED,IMPLEMENTED,No invented efficiency
+MANUFACTURING,4,The Money Story,Supported costs only,costs;expenses,IMPLEMENTED,IMPLEMENTED,No standard-cost inference
+MANUFACTURING,5,Materials to Delivery,Consumption custody delivery,consumption;custody;FG,IMPLEMENTED,IMPLEMENTED,Customer-owned ≠ company stock
+MANUFACTURING,6,People Behind Production,Participants,parties,IMPLEMENTED,IMPLEMENTED,
+MANUFACTURING,7,What Still Needs Attention,Open production,open jobs;materials,IMPLEMENTED,IMPLEMENTED,
+MANUFACTURING,8,The Story So Far,Comparisons when sourced,milestones,IMPLEMENTED,IMPLEMENTED,Insufficient when no history
+CLIENT_CAMPAIGN,1,The Campaign We Took On,Objective,objective;targets,IMPLEMENTED,IMPLEMENTED,
+CLIENT_CAMPAIGN,2,From Brief to Execution,Planned/completed activities,activities;calendar,IMPLEMENTED,IMPLEMENTED,
+CLIENT_CAMPAIGN,3,The Results We Delivered,Observed results,results;deliverables,IMPLEMENTED,IMPLEMENTED,No causal invention
+CLIENT_CAMPAIGN,4,The Economics of Delivery,Spend + client invoices/collections,spend;invoices;collections,IMPLEMENTED,IMPLEMENTED,Client-facing must strip vendor costs
+CLIENT_CAMPAIGN,5,Where the Campaign Worked,Channel performance,channels;results,IMPLEMENTED,IMPLEMENTED,
+CLIENT_CAMPAIGN,6,The People Behind the Campaign,Team/client,parties,IMPLEMENTED,IMPLEMENTED,
+CLIENT_CAMPAIGN,7,What Remains Open,Open work + AR summary,open;receivables,IMPLEMENTED,IMPLEMENTED,Authorized summaries only
+CLIENT_CAMPAIGN,8,The Campaign Chapter,Learning,milestones,IMPLEMENTED,IMPLEMENTED,
+OWN_BUSINESS_CAMPAIGN,1,The Growth Moment We Created,Goals,goals;targets,IMPLEMENTED,IMPLEMENTED,No client AR widgets
+OWN_BUSINESS_CAMPAIGN,2,Turning Our Plan into Action,Brand activities,activities,IMPLEMENTED,IMPLEMENTED,
+OWN_BUSINESS_CAMPAIGN,3,The Response We Generated,Observed reach/leads,results;leads,IMPLEMENTED,IMPLEMENTED,Attributed sales ≠ accounting revenue
+OWN_BUSINESS_CAMPAIGN,4,The Investment Behind Growth,Marketing spend,expenses,IMPLEMENTED,IMPLEMENTED,No client invoice/collection
+OWN_BUSINESS_CAMPAIGN,5,What Connected with Our Audience,Channel response,channels;creative,IMPLEMENTED,IMPLEMENTED,
+OWN_BUSINESS_CAMPAIGN,6,The People Who Made It Happen,Team,parties,IMPLEMENTED,IMPLEMENTED,
+OWN_BUSINESS_CAMPAIGN,7,What Still Needs Attention,Open work,open,IMPLEMENTED,IMPLEMENTED,
+OWN_BUSINESS_CAMPAIGN,8,What This Campaign Taught Us,Learning,milestones,IMPLEMENTED,IMPLEMENTED,

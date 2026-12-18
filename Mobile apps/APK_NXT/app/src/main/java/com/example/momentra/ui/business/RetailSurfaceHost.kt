@@ -1,5 +1,6 @@
 package com.example.momentra.ui.business
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -30,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.api.TradingPulseProjectionDto
 import com.example.momentra.data.repository.BusinessRepository
 import com.example.momentra.ui.shell.ShellDestination
 import com.example.momentra.ui.theme.PlusJakartaSans
@@ -68,6 +70,9 @@ fun RetailSurfaceHost(
     var payablesLabel by remember { mutableStateOf("Not recorded") }
     var stockLabel by remember { mutableStateOf("Not recorded") }
     var loadError by remember { mutableStateOf<String?>(null) }
+    var pulse by remember(moment.momentId) { mutableStateOf<TradingPulseProjectionDto?>(null) }
+    var showStory by remember(moment.momentId) { mutableStateOf(false) }
+    var storyPreviews by remember(moment.momentId) { mutableStateOf<List<BusinessStoryDocument>>(emptyList()) }
 
     fun moneyLabel(amount: String?, availability: String?, currency: String): String {
         amount?.takeIf { it.isNotBlank() }?.let { return "$currency $it" }
@@ -83,35 +88,58 @@ fun RetailSurfaceHost(
         pulseLoading = true
         loadError = null
         repo.getTradingPulse(companyId, moment.momentId)
-            .onSuccess { pulse ->
-                salesLabel = moneyLabel(pulse.sales?.amount, pulse.sales?.availability, currencyCode)
-                cashLabel = moneyLabel(pulse.cashPosition?.amount, pulse.cashPosition?.availability, currencyCode)
-                collectionsLabel = moneyLabel(pulse.collections?.amount, pulse.collections?.availability, currencyCode)
-                expensesLabel = moneyLabel(pulse.expenses?.amount, pulse.expenses?.availability, currencyCode)
-                receivablesLabel = pulse.receivables?.outstandingAmount?.takeIf { it.isNotBlank() }?.let { "$currencyCode $it" }
-                    ?: when (pulse.receivables?.availability) {
+            .onSuccess { loaded ->
+                pulse = loaded
+                salesLabel = moneyLabel(loaded.sales?.amount, loaded.sales?.availability, currencyCode)
+                cashLabel = moneyLabel(loaded.cashPosition?.amount, loaded.cashPosition?.availability, currencyCode)
+                collectionsLabel = moneyLabel(loaded.collections?.amount, loaded.collections?.availability, currencyCode)
+                expensesLabel = moneyLabel(loaded.expenses?.amount, loaded.expenses?.availability, currencyCode)
+                receivablesLabel = loaded.receivables?.outstandingAmount?.takeIf { it.isNotBlank() }?.let { "$currencyCode $it" }
+                    ?: when (loaded.receivables?.availability) {
                         "zero" -> "$currencyCode 0.00"
                         "unavailable", "forbidden" -> "Unavailable"
                         else -> "Not recorded"
                     }
-                payablesLabel = pulse.payables?.outstandingAmount?.takeIf { it.isNotBlank() }?.let { "$currencyCode $it" }
-                    ?: when (pulse.payables?.availability) {
+                payablesLabel = loaded.payables?.outstandingAmount?.takeIf { it.isNotBlank() }?.let { "$currencyCode $it" }
+                    ?: when (loaded.payables?.availability) {
                         "zero" -> "$currencyCode 0.00"
                         "unavailable", "forbidden" -> "Unavailable"
                         else -> "Not recorded"
                     }
-                stockLabel = pulse.stock?.onHandQty?.takeIf { it.isNotBlank() }?.let { "$it units" }
-                    ?: when (pulse.stock?.availability) {
+                stockLabel = loaded.stock?.onHandQty?.takeIf { it.isNotBlank() }?.let { "$it units" }
+                    ?: when (loaded.stock?.availability) {
                         "zero" -> "0 units"
                         "unavailable", "forbidden" -> "Unavailable"
                         else -> "Not recorded"
                     }
             }
             .onFailure {
+                pulse = null
                 loadError = it.message
                 // Soft-fail: counter CTAs remain available.
             }
         pulseLoading = false
+    }
+
+    val momentName = moment.displayName?.ifBlank { "Retail Store" } ?: "Retail Store"
+    val retailStoryBlocked = BusinessStoryCatalog.isRestaurantOrServices(moment.operatingModel)
+    if (showStory && !retailStoryBlocked) {
+        BackHandler { showStory = false }
+        BusinessStoryHost(
+            kind = BusinessStoryKind.RETAIL,
+            companyId = companyId,
+            momentId = moment.momentId,
+            momentName = momentName,
+            currencyCode = currencyCode.ifBlank { "INR" },
+            livePreviews = storyPreviews,
+            onLivePreviewsChange = { storyPreviews = it },
+            operatingModel = moment.operatingModel,
+            pulse = pulse,
+            onClose = { showStory = false },
+            onReturnToMemory = { showStory = false },
+            modifier = modifier,
+        )
+        return
     }
 
     Column(
@@ -119,8 +147,8 @@ fun RetailSurfaceHost(
             .fillMaxSize()
             .background(UnifiedObsidian.Canvas)
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(
             Modifier.fillMaxWidth(),
@@ -171,7 +199,10 @@ fun RetailSurfaceHost(
                 onStock = onStock,
             )
             ShellDestination.Life -> RetailLifeSurface(onMasterData = onMasterData, onQuickAdd = onQuickAdd)
-            ShellDestination.Memory -> RetailMemorySurface()
+            ShellDestination.Memory -> RetailMemorySurface(
+                storyBlocked = retailStoryBlocked,
+                onOpenStory = { showStory = true },
+            )
             ShellDestination.Add -> RetailAddSurface(
                 momentName = moment.displayName ?: "Retail",
                 onFastSell = onFastSell,
@@ -209,8 +240,8 @@ private fun RetailPulseSurface(
     onStock: () -> Unit,
     onMasterData: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text("Store Pulse", color = UnifiedObsidian.TextPrimary, fontSize = 27.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
             Text("Stock → sell at counter → collect → replenish.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
         }
@@ -227,8 +258,8 @@ private fun RetailPulseSurface(
                 )
                 .border(1.dp, RetailAccent.copy(alpha = 0.45f), RoundedCornerShape(20.dp))
                 .clickable(onClick = onFastSell)
-                .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text("FAST SELL", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
             Text("Serve the next customer.", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
@@ -247,33 +278,33 @@ private fun RetailPulseSurface(
 
         RetailCard {
             Text("TODAY", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(2.dp))
             Text("Sales", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(salesLabel, color = UnifiedObsidian.TextPrimary, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(2.dp))
             Text("Cash position", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(cashLabel, color = UnifiedObsidian.TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(2.dp))
             Text("Collections", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(collectionsLabel, color = UnifiedObsidian.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(2.dp))
             Text("Expenses", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(expensesLabel, color = UnifiedObsidian.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = PlusJakartaSans)
             loadError?.let {
-                Spacer(Modifier.height(6.dp))
+                Spacer(Modifier.height(2.dp))
                 Text(it, color = Color(0xFFFFB4A8), fontSize = 12.sp, fontFamily = PlusJakartaSans)
             }
         }
 
         RetailCard {
             Text("BALANCES & STOCK", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(2.dp))
             Text("Receivables", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(receivablesLabel, color = UnifiedObsidian.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(2.dp))
             Text("Payables", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(payablesLabel, color = UnifiedObsidian.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(2.dp))
             Text("On-hand stock", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp, fontFamily = PlusJakartaSans)
             Text(stockLabel, color = UnifiedObsidian.TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, fontFamily = PlusJakartaSans)
             Text(
@@ -286,25 +317,23 @@ private fun RetailPulseSurface(
 
         RetailCard {
             Text("KEEP MOVING", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-            Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RetailActionTile("Collect", "CollectMoney", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.COLLECT_MONEY, null) }
-                RetailActionTile("Buy stock", "RecordPurchase", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.RECORD_PURCHASE, null) }
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RetailActionTile("Collect", "CollectMoney", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.COLLECT_MONEY, null) }
+                    RetailActionTile("Buy stock", "RecordPurchase", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.RECORD_PURCHASE, null) }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RetailActionTile("Expense", "RecordExpense", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.RECORD_EXPENSE, null) }
+                    RetailActionTile("Return", "ReturnGoods", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.RETURN_GOODS, null) }
+                }
+                RetailActionTile("Unified stock", "Receive · Adjust · Move · Request", Modifier.fillMaxWidth(), onStock)
             }
-            Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RetailActionTile("Expense", "RecordExpense", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.RECORD_EXPENSE, null) }
-                RetailActionTile("Return", "ReturnGoods", Modifier.weight(1f)) { onQuickAdd(BizQuickAddAction.RETURN_GOODS, null) }
-            }
-            Spacer(Modifier.height(8.dp))
-            RetailActionTile("Unified stock", "Receive · Adjust · Move · Request", Modifier.fillMaxWidth(), onStock)
-            Spacer(Modifier.height(8.dp))
             Text(
                 "Business essentials",
                 color = RetailAccent,
                 fontFamily = PlusJakartaSans,
                 fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.clickable(onClick = onMasterData).padding(vertical = 6.dp),
+                modifier = Modifier.clickable(onClick = onMasterData).padding(vertical = 4.dp),
             )
         }
 
@@ -327,9 +356,11 @@ private fun RetailMomentsSurface(
     onFastSell: () -> Unit,
     onStock: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Moments", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-        Text("Operating lists — no obsolete order boards.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("Moments", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+            Text("Operating lists — no obsolete order boards.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+        }
         RetailActionTile("Fast Sell", "Counter basket", Modifier.fillMaxWidth(), onFastSell)
         RetailActionTile("Unified stock", "Receive · Adjust · Move · Request", Modifier.fillMaxWidth(), onStock)
         RetailActionTile("Money", "Collect / pay", Modifier.fillMaxWidth()) { onQuickAdd(BizQuickAddAction.COLLECT_MONEY, null) }
@@ -352,9 +383,11 @@ private fun RetailLifeSurface(
     onMasterData: () -> Unit,
     onQuickAdd: (BizQuickAddAction?, BizSalePurchaseMode?) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Life", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-        Text("People, places, and products for this store.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("Life", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+            Text("People, places, and products for this store.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+        }
         RetailActionTile("Products & categories", "Master data", Modifier.fillMaxWidth(), onMasterData)
         RetailActionTile("Customers & suppliers", "Parties", Modifier.fillMaxWidth(), onMasterData)
         RetailActionTile("Locations", "Floor & warehouse", Modifier.fillMaxWidth(), onMasterData)
@@ -363,14 +396,57 @@ private fun RetailLifeSurface(
 }
 
 @Composable
-private fun RetailMemorySurface() {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun RetailMemorySurface(
+    storyBlocked: Boolean,
+    onOpenStory: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Memory", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+        if (storyBlocked) {
+            RetailCard {
+                Text("STORY", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+                Text(
+                    "Restaurant and Services are outside Retail Story scope.",
+                    color = UnifiedObsidian.TextPrimary,
+                    fontFamily = PlusJakartaSans,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp,
+                )
+            }
+        } else {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(UnifiedObsidian.Raised)
+                    .border(1.dp, RetailAccent.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                    .clickable(onClick = onOpenStory)
+                    .padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("STORY", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+                    Text("LIVE", color = RetailAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+                }
+                Text(
+                    "Generate Business Story →",
+                    color = UnifiedObsidian.TextPrimary,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    fontFamily = PlusJakartaSans,
+                )
+                Text(
+                    "Eight pages · live preview · Retail Store",
+                    color = UnifiedObsidian.TextSecondary,
+                    fontFamily = PlusJakartaSans,
+                    fontSize = 12.sp,
+                )
+            }
+        }
         RetailCard {
             Text(
                 "Historical sales, purchases, expenses, returns and stock movements come from server projections. " +
-                    "Product performance excludes amount-only Quick Sales. Margin is not shown when cost coverage is insufficient. " +
-                    "Story rendering/export remains B09.",
+                    "Product performance excludes amount-only Quick Sales. Margin is not shown when cost coverage is insufficient.",
                 color = UnifiedObsidian.TextSecondary,
                 fontFamily = PlusJakartaSans,
                 fontSize = 13.sp,
@@ -397,9 +473,11 @@ private fun RetailAddSurface(
     onStock: () -> Unit,
     onMasterData: () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Make a move.", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
-        Text("Counter-first actions for $momentName.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text("Make a move.", color = UnifiedObsidian.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, fontFamily = PlusJakartaSans)
+            Text("Counter-first actions for $momentName.", color = UnifiedObsidian.TextSecondary, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+        }
         RetailActionTile("Fast Sell", "Primary counter path", Modifier.fillMaxWidth(), onFastSell)
         RetailActionTile("Quick Sale", "Value only · RecordSale", Modifier.fillMaxWidth()) {
             onQuickAdd(BizQuickAddAction.RECORD_SALE, BizSalePurchaseMode.QUICK_AMOUNT)
@@ -459,7 +537,7 @@ private fun RetailCard(content: @Composable () -> Unit) {
             .clip(RoundedCornerShape(18.dp))
             .background(UnifiedObsidian.Raised)
             .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(18.dp))
-            .padding(16.dp),
+            .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
         content = { content() },
     )
