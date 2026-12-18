@@ -5,6 +5,7 @@
  */
 import type { PoolClient } from 'pg';
 import { z } from 'zod';
+import Decimal from 'decimal.js';
 import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { recordCommandSideEffects } from '../../platform/events/outbox';
@@ -103,6 +104,15 @@ export const groupRecordUpdateSchema = z
   })
   .strict();
 
+/** Money ledger (Slice 2). Authoritative ledger value is minor_unit_amount. */
+export const groupRecordMoneySchema = z
+  .object({
+    minorUnitAmount: z.string().regex(/^\d+$/).optional(),
+    currencyCode: z.string().regex(/^[A-Z]{3}$/).optional(),
+    sourceContributionId: z.string().uuid().optional(),
+  })
+  .strip();
+
 type GroupRecordRow = {
   group_record_id: string;
   moment_id: string;
@@ -113,6 +123,12 @@ type GroupRecordRow = {
   version: string;
   created_at: Date;
   updated_at: Date;
+  source_contribution_id: string | null;
+  reversed_record_id: string | null;
+  minor_unit_amount: string | null;
+  currency_code: string | null;
+  posted_at: Date | null;
+  reversed_at: Date | null;
 };
 
 function mapRow(row: GroupRecordRow) {
@@ -124,6 +140,12 @@ function mapRow(row: GroupRecordRow) {
     status: row.status,
     payload: row.payload ?? {},
     version: Number(row.version),
+    sourceContributionId: row.source_contribution_id ?? undefined,
+    reversedRecordId: row.reversed_record_id ?? undefined,
+    minorUnitAmount: row.minor_unit_amount ?? undefined,
+    currencyCode: row.currency_code ?? undefined,
+    postedAt: row.posted_at?.toISOString() ?? undefined,
+    reversedAt: row.reversed_at?.toISOString() ?? undefined,
     createdAt: row.created_at.toISOString(),
     updatedAt: row.updated_at.toISOString(),
   };
@@ -195,16 +217,79 @@ export async function createGroupRecordCommand(
   client: PoolClient,
   ctx: RequestContext,
   momentId: string,
-  body: z.infer<typeof groupRecordCreateSchema>
+  body: z.infer<typeof groupRecordCreateSchema>,
+  money?: z.infer<typeof groupRecordMoneySchema>
 ) {
   const me = await assertGroupMember(client, ctx, momentId);
   await assertGroupRecordMoment(client, momentId, body.kind);
   assertGroupRecordCreateAllowed(me.role, body.kind);
+
+  const kind = body.kind as GroupRecordKind;
+  const isMoney = MONEY_KINDS.has(kind);
+
+  // Money-ledger fields (V138). Only meaningful for funds/fees/claims when amounts are given.
+  let minorUnit: Decimal | null = null;
+  let currency: string | null = null;
+  if (isMoney) {
+    const moneyBody = money ?? groupRecordMoneySchema.parse({});
+    currency = moneyBody.currencyCode ?? null;
+    if (moneyBody.minorUnitAmount != null) {
+      minorUnit = new Decimal(moneyBody.minorUnitAmount);
+      if (minorUnit.lte(0)) {
+        throw new AppError(ErrorCode.VALIDATION_FAILED, 'minorUnitAmount must be greater than zero.', 400);
+      }
+    } else {
+      // Derive from payload.amount (decimal string) × 100 minor units when not explicit.
+      const payloadAmount = body.payload?.amount != null ? new Decimal(String(body.payload.amount)) : null;
+      if (payloadAmount && payloadAmount.gt(0)) {
+        minorUnit = new Decimal(payloadAmount.times(100).toFixed(0));
+      }
+    }
+    if (!minorUnit) {
+      // Money kind without an amount: plain record, no ledger enforcement yet.
+      currency = null;
+    }
+    if (!currency) {
+      currency = (body.payload?.currencyCode as string | undefined) ?? null;
+    }
+  }
+
+  // Available-funds check on outlays (fees/claims): never let posted cash go negative.
+  // Only enforced when the record is posted (Pending→Posted); OPEN/PENDING records are
+  // recorded without the check.
+  if (
+    isMoney &&
+    (kind === 'fees' || kind === 'claims') &&
+    minorUnit &&
+    currency &&
+    (body.status ?? 'OPEN') === 'POSTED'
+  ) {
+    const available = await availableFundsMinorUnits(client, momentId, currency);
+    if (available.minus(minorUnit).lt(0)) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'Insufficient available funds for this outlay.',
+        400
+      );
+    }
+  }
+
   const inserted = await client.query<GroupRecordRow>(
-    `INSERT INTO collaboration.group_record (moment_id, kind, title, status, payload)
-     VALUES ($1, $2, $3, $4, $5::jsonb)
-     RETURNING group_record_id, moment_id, kind, title, status, payload, version::text, created_at, updated_at`,
-    [momentId, body.kind, body.title, body.status ?? 'OPEN', JSON.stringify(body.payload ?? {})]
+    `INSERT INTO collaboration.group_record (moment_id, kind, title, status, payload,
+             minor_unit_amount, currency_code)
+     VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7)
+     RETURNING group_record_id, moment_id, kind, title, status, payload, version::text,
+               source_contribution_id, reversed_record_id, minor_unit_amount, currency_code,
+               posted_at, reversed_at, created_at, updated_at`,
+    [
+      momentId,
+      kind,
+      body.title,
+      body.status ?? 'OPEN',
+      JSON.stringify(body.payload ?? {}),
+      minorUnit ? minorUnit.toFixed(0) : null,
+      currency,
+    ]
   );
   const result = mapRow(inserted.rows[0]!);
   await recordCommandSideEffects(client, ctx, {
@@ -228,6 +313,124 @@ export async function createGroupRecordCommand(
     },
   });
   return result;
+}
+
+/** Posted funds in minus posted fees/claims outlays, in minor units of `currency`. */
+async function availableFundsMinorUnits(
+  client: PoolClient,
+  momentId: string,
+  currency: string
+): Promise<Decimal> {
+  const rows = await client.query<{ kind: string; minor_unit_amount: string | null }>(
+    `SELECT kind, minor_unit_amount::text AS minor_unit_amount
+     FROM collaboration.group_record
+     WHERE moment_id = $1
+       AND currency_code = $2
+       AND status = 'POSTED'`,
+    [momentId, currency]
+  );
+  let total = new Decimal(0);
+  for (const r of rows.rows) {
+    const amount = r.minor_unit_amount != null ? new Decimal(r.minor_unit_amount) : new Decimal(0);
+    if (r.kind === 'funds') total = total.plus(amount);
+    else if (r.kind === 'fees' || r.kind === 'claims') total = total.minus(amount);
+  }
+  return total;
+}
+
+export async function reverseGroupRecordCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  momentId: string,
+  groupRecordId: string,
+  idempotencyKey: string
+) {
+  const me = await assertGroupMember(client, ctx, momentId);
+  await assertGroupRecordMoment(client, momentId);
+
+  const existing = await client.query<GroupRecordRow>(
+    `SELECT group_record_id, moment_id, kind, title, status, payload, version::text,
+            source_contribution_id, reversed_record_id, minor_unit_amount, currency_code,
+            posted_at, reversed_at, created_at, updated_at
+     FROM collaboration.group_record
+     WHERE group_record_id = $1 AND moment_id = $2`,
+    [groupRecordId, momentId]
+  );
+  if (!existing.rows[0]) {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Group record not found.', 404);
+  }
+  const current = existing.rows[0];
+
+  // Reverse-never-delete: only posted money records can be reversed.
+  if (current.status.toUpperCase() !== 'POSTED') {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Only posted money records can be reversed.', 400);
+  }
+  if (!MONEY_KINDS.has(current.kind as GroupRecordKind)) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Only money records (funds/fees/claims) can be reversed.', 400);
+  }
+
+  // Reverse-never-delete: a record already reversed (has a reversal row) cannot be reversed again.
+  if (current.reversed_record_id) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'This money record has already been reversed.', 400);
+  }
+
+  const reversalTitle = `Reversal of ${current.title}`;
+  const minorUnit = current.minor_unit_amount != null ? new Decimal(current.minor_unit_amount) : null;
+  const currency = current.currency_code ?? null;
+
+  const reversal = await client.query<GroupRecordRow>(
+    `INSERT INTO collaboration.group_record (moment_id, kind, title, status, payload,
+             source_contribution_id, minor_unit_amount, currency_code)
+     VALUES ($1, $2, $3, 'REVERSED', $4::jsonb, $5, $6, $7)
+     RETURNING group_record_id, moment_id, kind, title, status, payload, version::text,
+               source_contribution_id, reversed_record_id, minor_unit_amount, currency_code,
+               posted_at, reversed_at, created_at, updated_at`,
+    [
+      momentId,
+      current.kind,
+      reversalTitle,
+      JSON.stringify({ ...(current.payload ?? {}), reversedFrom: current.group_record_id }),
+      current.group_record_id,
+      minorUnit ? minorUnit.neg().toFixed(0) : null,
+      currency,
+    ]
+  );
+  const reversalRow = mapRow(reversal.rows[0]!);
+
+  // Mark the original record as reversed (link back to the reversal row), never delete it.
+  await client.query(
+    `UPDATE collaboration.group_record
+     SET status = 'REVERSED', reversed_at = now(), reversed_record_id = $3, version = version + 1, updated_at = now()
+     WHERE group_record_id = $1 AND moment_id = $2`,
+    [groupRecordId, momentId, reversalRow.groupRecordId]
+  );
+
+  await recordCommandSideEffects(client, ctx, {
+    eventName: 'GroupRecordReversed',
+    domainCode: 'GROUP',
+    aggregateType: 'GROUP_RECORD',
+    aggregateId: reversalRow.groupRecordId,
+    scopeType: 'MOMENT',
+    scopeId: momentId,
+    payload: {
+      groupRecordId: reversalRow.groupRecordId,
+      momentId,
+      kind: reversalRow.kind,
+      reversedFrom: groupRecordId,
+    },
+    auditActionCode: 'GROUP_RECORD_REVERSE',
+    auditResourceType: 'GROUP_RECORD',
+    auditResourceId: reversalRow.groupRecordId,
+    afterSnapshot: reversalRow,
+    activity: {
+      domainCode: 'GROUP',
+      momentId,
+      activityCode: 'GROUP_RECORD_REVERSED',
+      title: reversalRow.title,
+      payload: { groupRecordId: reversalRow.groupRecordId, kind: reversalRow.kind, reversedFrom: groupRecordId },
+    },
+  });
+  return reversalRow;
 }
 
 export async function updateGroupRecordCommand(

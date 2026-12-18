@@ -134,3 +134,4 @@ V135__group_records.sql
 V136__trip_expense_taxonomy.sql
 
 V137__personal_custom_expense_categories.sql
+V138__community_ledger.sql

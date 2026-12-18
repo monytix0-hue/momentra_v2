@@ -49,6 +49,7 @@ import * as groupExpenseService from '../../modules/finance/group-expense';
 import * as groupBudgetService from '../../modules/finance/group-budget';
 import * as groupCollab from '../../modules/collaboration/group-collab-commands';
 import * as weddingRecords from '../../modules/collaboration/wedding-records';
+import * as groupRecords from '../../modules/collaboration/group-records';
 import * as analyticsEngine from '../../modules/analytics/engine';
 import { resolveCapabilityForMomentType } from '../../modules/governance/resolver';
 import { executeActionProposal } from '../../modules/ai/action-proposal.command';
@@ -1942,6 +1943,34 @@ v1Router.get('/finance/expense-categories', async (req, res, next) => {
   }
 });
 
+/** Create a user-owned custom expense category */
+v1Router.post('/personal/expense-categories', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(lifeOpsPrecision.createExpenseCategorySchema, req.body);
+    const data = await withUserConnection(ctx.userId!, (client) =>
+      lifeOpsPrecision.createExpenseCategory(client, ctx.userId!, body)
+    );
+    res.status(201).json(commandEnvelope(data, ctx.correlationId));
+  } catch (e) {
+    next(e);
+  }
+});
+
+/** Create a user-owned custom expense subcategory */
+v1Router.post('/personal/expense-subcategories', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(lifeOpsPrecision.createExpenseSubcategorySchema, req.body);
+    const data = await withUserConnection(ctx.userId!, (client) =>
+      lifeOpsPrecision.createExpenseSubcategory(client, ctx.userId!, body)
+    );
+    res.status(201).json(commandEnvelope(data, ctx.correlationId));
+  } catch (e) {
+    next(e);
+  }
+});
+
 // ─── PX family precision reads / profiles ───────────────────────────────────
 
 v1Router.get('/personal/moments/:momentId/future-runtime-summary', async (req, res, next) => {
@@ -3422,6 +3451,129 @@ v1Router.delete('/moments/:momentId/wedding-records/:weddingRecordId', requireId
     });
     publishProjectionUpdated(ctx.userId, ['GROUP_PULSE', 'GROUP_LIFE', 'GROUP_MEMORY', 'GROUP_ACTIVITY'], ctx.correlationId);
     res.json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints(['group.pulse', 'group.life', 'group.memory', 'group.activity'], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.get('/group/moments/:momentId/group-records', async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const kind = typeof req.query.kind === 'string' ? req.query.kind : undefined;
+    const data = await withDb((client) =>
+      groupRecords.listGroupRecords(client, ctx, param(req.params.momentId), kind)
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.post('/moments/:momentId/group-records', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(groupRecords.groupRecordCreateSchema, req.body);
+    const money = parseBody(groupRecords.groupRecordMoneySchema, req.body);
+    const result = await runCommand({
+      operationCode: 'GROUP_RECORD_CREATE',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'GROUP_RECORD',
+      execute: async (client, b) => {
+        const r = await groupRecords.createGroupRecordCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          b as z.infer<typeof groupRecords.groupRecordCreateSchema>,
+          money
+        );
+        return { result: r, resourceId: r.groupRecordId };
+      },
+    });
+    publishProjectionUpdated(ctx.userId, ['GROUP_PULSE', 'GROUP_LIFE', 'GROUP_MEMORY', 'GROUP_ACTIVITY'], ctx.correlationId);
+    res.status(201).json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints(['group.pulse', 'group.life', 'group.memory', 'group.activity'], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.patch('/moments/:momentId/group-records/:groupRecordId', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(groupRecords.groupRecordUpdateSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'GROUP_RECORD_UPDATE',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'GROUP_RECORD',
+      execute: async (client, b) => {
+        const r = await groupRecords.updateGroupRecordCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          param(req.params.groupRecordId),
+          b as z.infer<typeof groupRecords.groupRecordUpdateSchema>
+        );
+        return { result: r, resourceId: r.groupRecordId };
+      },
+    });
+    publishProjectionUpdated(ctx.userId, ['GROUP_PULSE', 'GROUP_LIFE', 'GROUP_MEMORY', 'GROUP_ACTIVITY'], ctx.correlationId);
+    res.json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints(['group.pulse', 'group.life', 'group.memory', 'group.activity'], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.delete('/moments/:momentId/group-records/:groupRecordId', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const result = await runCommand({
+      operationCode: 'GROUP_RECORD_DELETE',
+      idempotencyKey: req.idempotencyKey!,
+      body: { groupRecordId: param(req.params.groupRecordId) },
+      ctx,
+      resourceType: 'GROUP_RECORD',
+      execute: async (client) => {
+        const r = await groupRecords.deleteGroupRecordCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          param(req.params.groupRecordId)
+        );
+        return { result: r, resourceId: r.groupRecordId };
+      },
+    });
+    publishProjectionUpdated(ctx.userId, ['GROUP_PULSE', 'GROUP_LIFE', 'GROUP_MEMORY', 'GROUP_ACTIVITY'], ctx.correlationId);
+    res.json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints(['group.pulse', 'group.life', 'group.memory', 'group.activity'], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.post('/moments/:momentId/group-records/:groupRecordId/reverse', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const result = await runCommand({
+      operationCode: 'GROUP_RECORD_REVERSE',
+      idempotencyKey: req.idempotencyKey!,
+      body: {},
+      ctx,
+      resourceType: 'GROUP_RECORD',
+      execute: async (client, b) => {
+        const r = await groupRecords.reverseGroupRecordCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          param(req.params.groupRecordId),
+          req.idempotencyKey!
+        );
+        return { result: r, resourceId: r.groupRecordId };
+      },
+    });
+    publishProjectionUpdated(ctx.userId, ['GROUP_PULSE', 'GROUP_LIFE', 'GROUP_MEMORY', 'GROUP_ACTIVITY'], ctx.correlationId);
+    res.status(200).json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints(['group.pulse', 'group.life', 'group.memory', 'group.activity'], 'refresh') }));
   } catch (e) {
     next(e);
   }
