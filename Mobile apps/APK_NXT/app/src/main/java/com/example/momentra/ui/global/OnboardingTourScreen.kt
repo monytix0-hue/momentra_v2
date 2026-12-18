@@ -3,7 +3,7 @@ package com.example.momentra.ui.global
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
-/** V1.1 3-step introduction. NXT-01 gallery still hosts this entry. */
+/** V1.1 3-step introduction. */
 @Composable
 fun OnboardingTourScreen(
     onFinished: () -> Unit,
@@ -12,7 +12,7 @@ fun OnboardingTourScreen(
 ) {
     GlobalV11Host(
         initialId = "onIntro",
-        preview = true,
+        preview = false,
         onClose = onFinished,
         modifier = modifier,
     )

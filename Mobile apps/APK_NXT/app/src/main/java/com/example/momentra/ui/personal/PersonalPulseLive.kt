@@ -34,17 +34,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.repository.PersonalPulseSnapshot
+import com.example.momentra.ui.designsystem.MomentraCatalogueIcon
 import com.example.momentra.ui.designsystem.MomentraPrimaryButton
+import com.example.momentra.ui.shell.AppContext
+import com.example.momentra.ui.theme.AmbientDarkC
 import com.example.momentra.ui.theme.MomentraTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
+import com.example.momentra.ui.theme.ambientPulsePanel
 
-private val MovementPanel = Color(0xFF173B39)
 private val MovementAccent = Color(0xFFA8E6C7)
 private val MovementTrack = Color(0xFF285853)
-private val RecoveryPanel = Color(0xFF30264B)
 private val RecoveryAccent = Color(0xFFD5C5F5)
-private val ComingUpPanel = Color(0xFF3A3023)
 private val ComingUpAccent = Color(0xFFF4D8AC)
+private val pulseAppearance = AmbientDarkC.of(AppContext.Personal)
 
 /** Production Pulse — Personal V4.5 wrap37 composition. No PREVIEW_FIXTURE balances. */
 @Composable
@@ -53,6 +55,7 @@ fun PersonalPulseLive(
     loading: Boolean,
     hideBalances: Boolean,
     previewFixture: Boolean = false,
+    todayRows: List<PersonalActivityRow> = emptyList(),
     modifier: Modifier = Modifier,
     onExploreMoney: () -> Unit = {},
     onMovement: () -> Unit = {},
@@ -69,15 +72,15 @@ fun PersonalPulseLive(
     onGear: () -> Unit = {},
     onConnect: () -> Unit = {},
     onCapture: () -> Unit = {},
+    onRetry: () -> Unit = {},
 ) {
     val pct = ((pulse.workoutMinutes * 100) / 60).coerceIn(0, 100)
     val sleepLabel = pulse.sleepMinutes?.let { m -> "${m / 60}h ${m % 60}m" } ?: "No record"
-    val money = if (hideBalances) "••••" else pulse.spendLabel
+    val money = if (hideBalances) "••••" else personalUnavailableMoney(pulse.spendLabel)
 
     Column(
         modifier
             .fillMaxSize()
-            .background(MomentraTokens.Canvas)
             .semantics { contentDescription = "Personal Pulse" },
     ) {
         if (previewFixture) {
@@ -86,7 +89,9 @@ fun PersonalPulseLive(
         if (loading) {
             PersonalStatusBanner("Loading Pulse…")
         }
-        pulse.loadError?.let { PersonalStatusBanner(it, Color(0xFFFF9CAE)) }
+        pulse.loadError?.let { err ->
+            PersonalInlineError(err, onRetry)
+        }
         Column(
             Modifier
                 .weight(1f)
@@ -109,8 +114,11 @@ fun PersonalPulseLive(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MomentraTokens.Card)
+                    .ambientPulsePanel(
+                        AmbientDarkC.PulseMoneyStart,
+                        AmbientDarkC.PulseMoneyEnd,
+                        pulseAppearance.cardBorder,
+                    )
                     .padding(14.dp),
             ) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -124,6 +132,13 @@ fun PersonalPulseLive(
                             fontSize = 42.sp,
                         )
                         Text(pulse.moneyHint, color = MomentraTokens.Muted, fontFamily = PlusJakartaSans, fontSize = 14.sp)
+                        val remaining = personalUnavailableMoney(pulse.remainingLabel)
+                        Text(
+                            "Remaining · $remaining",
+                            color = if (remaining == "—") Color(0xFFFF9CAE) else MomentraTokens.Muted,
+                            fontFamily = PlusJakartaSans,
+                            fontSize = 13.sp,
+                        )
                     }
                     PersonalFloatIllustration("money", "Money", Modifier.width(105.dp).height(88.dp))
                 }
@@ -136,8 +151,11 @@ fun PersonalPulseLive(
                     Modifier
                         .weight(1f)
                         .height(180.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(MovementPanel)
+                        .ambientPulsePanel(
+                            AmbientDarkC.PulseMovementStart,
+                            AmbientDarkC.PulseMovementEnd,
+                            AmbientDarkC.PulseMovementBorder,
+                        )
                         .clickable(onClick = onMovement)
                         .padding(12.dp)
                         .semantics { contentDescription = "Movement" },
@@ -158,8 +176,11 @@ fun PersonalPulseLive(
                     Modifier
                         .weight(1f)
                         .height(180.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(RecoveryPanel)
+                        .ambientPulsePanel(
+                            AmbientDarkC.PulseRecoveryStart,
+                            AmbientDarkC.PulseRecoveryEnd,
+                            AmbientDarkC.PulseRecoveryBorder,
+                        )
                         .clickable(onClick = onRecovery)
                         .padding(12.dp)
                         .semantics { contentDescription = "Recovery" },
@@ -176,8 +197,11 @@ fun PersonalPulseLive(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(ComingUpPanel)
+                    .ambientPulsePanel(
+                        AmbientDarkC.PulseComingStart,
+                        AmbientDarkC.PulseComingEnd,
+                        AmbientDarkC.PulseComingBorder,
+                    )
                     .clickable(onClick = onComingUp)
                     .padding(14.dp)
                     .semantics { contentDescription = "Coming up" },
@@ -206,11 +230,26 @@ fun PersonalPulseLive(
                     onAction = onAllMoments,
                 )
             } else {
-                pulse.journeys.forEach { j ->
+                pulse.journeys.take(2).forEach { j ->
                     PersonalCard(onClick = { onMoment(j.id) }) {
-                        Text("YOUR JOURNEY", color = MomentraTokens.Personal, fontFamily = PlusJakartaSans, fontSize = 11.sp)
-                        Text(j.title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
-                        Text(j.status.ifBlank { j.typeCode }, color = MomentraTokens.Muted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            PersonalFloatIllustration(
+                                when {
+                                    j.title.contains("fit", true) || j.typeCode.contains("LIFE", true) -> "fitness"
+                                    j.title.contains("travel", true) || j.title.contains("holiday", true) -> "travel"
+                                    else -> "book"
+                                },
+                                j.title,
+                                Modifier.width(88.dp).height(72.dp),
+                            )
+                            Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                                Text("YOUR JOURNEY", color = MomentraTokens.Personal, fontFamily = PlusJakartaSans, fontSize = 11.sp)
+                                Text(j.title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+                                Text(j.status.ifBlank { j.typeCode }, color = MomentraTokens.Muted, fontFamily = PlusJakartaSans, fontSize = 12.sp)
+                            }
+                            Text("›", color = MomentraTokens.Muted, fontSize = 20.sp)
+                        }
+                        j.progressPercent?.let { PersonalProgressBar(it / 100f) }
                     }
                     Spacer(Modifier.height(8.dp))
                 }
@@ -218,30 +257,58 @@ fun PersonalPulseLive(
             PersonalGhostButton("All Moments", onAllMoments)
             PersonalH2("Need attention")
             PersonalCard {
-                Text("Automatic captures", color = MomentraTokens.Text, fontFamily = PlusJakartaSans)
-                PersonalMuted("${pulse.attentionCount} records to review")
-                Spacer(Modifier.height(8.dp))
-                PersonalGhostButton("Review", onReviewAttention)
-            }
-            PersonalH2("Today's activity")
-            if (pulse.todayActivity.isEmpty()) {
-                PersonalMuted("Nothing captured here yet.")
-            } else {
-                pulse.todayActivity.forEach { line ->
-                    PersonalCard { Text(line, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontSize = 14.sp) }
-                    Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    MomentraCatalogueIcon("semantic-receipt", "Automatic captures", MomentraTokens.Personal, size = 26.dp)
+                    Column(Modifier.weight(1f)) {
+                        Text("Automatic captures", color = MomentraTokens.Text, fontFamily = PlusJakartaSans)
+                        PersonalMuted("${pulse.attentionCount} records to review")
+                    }
+                    PersonalCompactAction("Review", onReviewAttention)
                 }
             }
-            PersonalGhostButton("Can I afford something?", onAsk)
+            PersonalH2("Today's activity")
+            if (todayRows.isNotEmpty()) {
+                todayRows.forEach { row ->
+                    PersonalHistoryRow(
+                        title = row.title,
+                        meta = "${PersonalActivityFilters.typeOf(row)} · ${row.occurredAt.take(10)}",
+                        trailing = personalHistoryTrailing(row, hideBalances),
+                        iconId = personalActivityIcon(row),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+            } else if (pulse.todayActivity.isNotEmpty()) {
+                pulse.todayActivity.forEach { line ->
+                    PersonalHistoryRow(
+                        title = line,
+                        meta = "Today",
+                        trailing = "›",
+                        iconId = personalSurfaceIcon(line),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+            } else {
+                PersonalCard { PersonalMuted("Nothing captured here yet.") }
+            }
+            Spacer(Modifier.height(8.dp))
+            MomentraPrimaryButton(label = "Can I afford something?", onClick = onAsk)
             Spacer(Modifier.height(8.dp))
             PersonalGhostButton("All activity", onAllActivity)
             PersonalH2("More")
-            PersonalCard(onClick = onActionCenter) { Text("Action center", color = MomentraTokens.Text, fontFamily = PlusJakartaSans) }
-            Spacer(Modifier.height(8.dp))
-            PersonalCard(onClick = onDecisionStudio) { Text("Decision studio", color = MomentraTokens.Text, fontFamily = PlusJakartaSans) }
-            Spacer(Modifier.height(8.dp))
-            PersonalCard(onClick = onConnections) { Text("Connections", color = MomentraTokens.Text, fontFamily = PlusJakartaSans) }
-            PersonalMuted("Widgets stay visible when a backend section is empty. Amounts are live or an em dash.")
+            val more = listOf(
+                Triple("Action center", "semantic-receipt", onActionCenter),
+                Triple("Decision studio", "semantic-target", onDecisionStudio),
+                Triple("Connections", "semantic-wallet", onConnections),
+            )
+            more.chunked(2).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { (title, icon, action) ->
+                        PersonalMenuTile(title, icon, Modifier.weight(1f), action)
+                    }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
+                Spacer(Modifier.height(10.dp))
+            }
             Spacer(Modifier.height(16.dp))
         }
     }

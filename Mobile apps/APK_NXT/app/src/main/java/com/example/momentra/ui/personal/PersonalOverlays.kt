@@ -149,34 +149,53 @@ fun PersonalMasterSheet(
     error: String? = null,
     successId: String? = null,
     momentId: String? = null,
-    onSave: (String, String, String) -> Unit = { _, _, _ -> },
+    onSave: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
     onArchive: (String) -> Unit = {},
     onClose: () -> Unit,
 ) {
     var name by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
     var date by remember { mutableStateOf("") }
-    val liveKind = kind == "Budgets" || kind == "Bills"
+    var editingId by remember { mutableStateOf<String?>(null) }
+    val liveKind = kind == "Budgets" || kind == "Bills" || kind == "Goals"
     PersonalSheet(if (kind == "Reports") "Money reports" else kind, onClose, scene = "money") {
         if (previewFixture) PersonalMuted("PREVIEW_FIXTURE · gallery composition, not production planning records")
         if (!liveKind) {
             PersonalMuted("No ${kind.lowercase()} yet")
             PersonalField("Name", name, { name = it })
             PersonalField("Amount", amount, { amount = it })
-            PersonalField("Due / target date", date, { date = it })
+            PersonalDateRow("Due / target date", date, { date = it })
             PersonalMuted("Create is gated until the matching HEAD route is verified.")
             PersonalGhostButton("Save") {}
             return@PersonalSheet
         }
         if (records.isEmpty()) {
-            PersonalMuted(if (kind == "Bills") "No upcoming bills" else "No spending plan")
+            PersonalMuted(
+                when (kind) {
+                    "Bills" -> "No upcoming bills"
+                    "Goals" -> "No personal goals"
+                    else -> "No spending plan"
+                },
+            )
         } else {
             records.forEach { row ->
-                PersonalCard {
+                PersonalCard(onClick = {
+                    if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED")) {
+                        editingId = row.id
+                        name = row.title
+                        amount = row.amountLabel.filter { it.isDigit() || it == '.' }
+                    }
+                }) {
                     Text(row.title, color = MomentraTokens.Text)
                     PersonalMuted("${row.amountLabel} · ${row.detail.ifBlank { row.status }}")
                     if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED")) {
-                        PersonalGhostButton(if (kind == "Budgets") "Archive" else "Cancel") { onArchive(row.id) }
+                        PersonalGhostButton(
+                            when (kind) {
+                                "Budgets" -> "Archive"
+                                "Goals" -> "Archive"
+                                else -> "Cancel"
+                            },
+                        ) { onArchive(row.id) }
                     }
                 }
                 Spacer(Modifier.height(6.dp))
@@ -184,12 +203,20 @@ fun PersonalMasterSheet(
         }
         PersonalField("Name", name, { name = it })
         PersonalField("Amount", amount, { amount = it.filter { ch -> ch.isDigit() || ch == '.' } })
-        PersonalField("Due / target date", date, { date = it })
+        PersonalDateRow("Due / target date", date, { date = it })
         if (kind == "Bills" && momentId == null) PersonalMuted("Activate a Personal moment before saving a bill.")
+        if (editingId != null) PersonalMuted("Editing $editingId")
         if (error != null) PersonalMuted(error)
-        if (successId != null) PersonalMuted("Saved $successId")
-        PersonalGhostButton(if (saving) "Saving…" else "Save") {
-            if (!previewFixture && !saving) onSave(name, amount, date)
+        if (successId != null) PersonalStatusBanner("Saved · $successId")
+        PersonalGhostButton(
+            when {
+                saving -> "Saving…"
+                successId != null -> "Saved"
+                editingId != null -> "Save changes"
+                else -> "Save"
+            },
+        ) {
+            if (!previewFixture && !saving && successId == null) onSave(name, amount, date, editingId)
         }
     }
 }
@@ -250,7 +277,7 @@ fun PersonalMomentSheet(
             PersonalSelector("Template", template) { }
             PersonalChipRow(templates, template, onTemplate)
             PersonalField("Target (optional)", target, onTarget)
-            PersonalField("Target date", targetDate, onTargetDate, "mm/dd/yyyy")
+            PersonalDateRow("Target date", targetDate, onTargetDate)
         } else {
             PersonalCard {
                 Text(name.ifBlank { "Untitled" }, color = MomentraTokens.Text)

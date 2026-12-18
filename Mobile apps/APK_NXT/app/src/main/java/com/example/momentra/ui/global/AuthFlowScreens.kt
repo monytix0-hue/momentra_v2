@@ -12,7 +12,7 @@ fun GlobalWelcomeScreen(
     onSignIn: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "welcome", preview = true, modifier = modifier)
+    GlobalV11Host(initialId = "welcome", preview = false, modifier = modifier)
 }
 
 @Composable
@@ -36,11 +36,13 @@ fun GlobalSignUpScreen(
 ) {
     GlobalV11Host(
         initialId = "signup",
-        preview = true,
+        preview = false,
         productionEmail = email,
         productionPassword = password,
         productionName = fullName,
         productionError = error,
+        onSignUp = { _, _, _ -> onSubmit() },
+        onGoogle = onGoogle,
         modifier = modifier,
     )
 }
@@ -53,7 +55,7 @@ fun GlobalVerifyEmailScreen(
     onChangeEmail: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "verify", preview = true, productionEmail = email, modifier = modifier)
+    GlobalV11Host(initialId = "verify", preview = false, productionEmail = email, modifier = modifier)
 }
 
 @Composable
@@ -68,10 +70,11 @@ fun GlobalForgotPasswordScreen(
 ) {
     GlobalV11Host(
         initialId = "forgot",
-        preview = true,
+        preview = false,
         productionEmail = email,
         productionError = error,
         onEmail = onEmail,
+        onSendReset = { _ -> onSubmit() },
         modifier = modifier,
     )
 }
@@ -82,7 +85,7 @@ fun GlobalResetSentScreen(
     onPreviewReset: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "resetSent", preview = true, onClose = onBackToSignIn, modifier = modifier)
+    GlobalV11Host(initialId = "resetSent", preview = false, onClose = onBackToSignIn, modifier = modifier)
 }
 
 @Composable
@@ -98,33 +101,33 @@ fun GlobalResetPasswordScreen(
 ) {
     GlobalV11Host(
         initialId = "resetPassword",
-        preview = true,
+        preview = false,
         productionPassword = password,
         productionError = error,
         onPassword = onPassword,
-        onConfirmPassword = onSubmit.let { { _ -> onSubmit() } },
+        onConfirmPassword = { _ -> onSubmit() },
         modifier = modifier,
     )
 }
 
 @Composable
 fun GlobalAuthSuccessScreen(onContinue: () -> Unit, modifier: Modifier = Modifier) {
-    GlobalV11Host(initialId = "authSuccess", preview = true, onClose = onContinue, modifier = modifier)
+    GlobalV11Host(initialId = "authSuccess", preview = false, onClose = onContinue, modifier = modifier)
 }
 
 @Composable
 fun GlobalAuthInvalidScreen(onRetry: () -> Unit, onForgot: () -> Unit, modifier: Modifier = Modifier) {
-    GlobalV11Host(initialId = "authInvalid", preview = true, onClose = onRetry, modifier = modifier)
+    GlobalV11Host(initialId = "authInvalid", preview = false, onClose = onRetry, modifier = modifier)
 }
 
 @Composable
 fun GlobalAuthExpiredScreen(onSignIn: () -> Unit, modifier: Modifier = Modifier) {
-    GlobalV11Host(initialId = "authExpired", preview = true, onClose = onSignIn, modifier = modifier)
+    GlobalV11Host(initialId = "authExpired", preview = false, onClose = onSignIn, modifier = modifier)
 }
 
 @Composable
 fun GlobalAuthLockedScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
-    GlobalV11Host(initialId = "authLocked", preview = true, onClose = onBack, modifier = modifier)
+    GlobalV11Host(initialId = "authLocked", preview = false, onClose = onBack, modifier = modifier)
 }
 
 @Composable
@@ -139,7 +142,7 @@ fun GlobalDeviceLockScreen(
 ) {
     GlobalV11Host(
         initialId = "state-deviceLock",
-        preview = true,
+        preview = false,
         productionPin = pin,
         productionError = error,
         biometricAvailable = biometricAvailable,
@@ -164,7 +167,7 @@ fun GlobalSignInScreen(
 ) {
     GlobalV11Host(
         initialId = "signin",
-        preview = true,
+        preview = false,
         productionEmail = email,
         productionPassword = password,
         productionError = error,

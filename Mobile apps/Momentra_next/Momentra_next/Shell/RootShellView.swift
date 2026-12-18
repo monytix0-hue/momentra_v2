@@ -12,9 +12,11 @@ struct RootShellView: View {
     @State private var didApplyInitialContext = false
     @State private var destination: ShellDestination = .pulse
     @State private var headerAction: String?
-    @State private var showNxt01References = false
     @State private var headerAdd = false
+    @State private var headerInvite = false
     @StateObject private var personalRepo = PersonalRepository()
+    @StateObject private var groupRepo = GroupRepository()
+    @StateObject private var groupSession = GlobalV11Session(screenId: "noGroups", preview: false)
 
     private var accent: Color {
         switch context {
@@ -24,66 +26,93 @@ struct RootShellView: View {
         }
     }
 
+    private var appearance: AmbientAppearance { AmbientDarkC.of(context) }
+
+    private var themeId: DesignSystemThemeId {
+        switch context {
+        case .personal: .personal
+        case .group: .group
+        case .business: .business
+        }
+    }
+
     var body: some View {
-        Group {
-            if showNxt01References {
-                Nxt01ReferenceHost(onClose: { showNxt01References = false })
-            } else if context == .group {
-                GlobalV11Host(
-                    initialId: "noGroups",
-                    preview: false,
-                    onContextSwitch: { next in
-                        context = AppContextKind(rawValue: next) ?? .group
-                    },
-                    settingsName: identity?.displayName ?? "",
-                    settingsEmail: identity?.email ?? ""
-                )
-            } else {
-                TabView(selection: $destination) {
-                    ForEach(ShellDestination.allCases) { dest in
-                        tabPage(for: dest)
-                            .tag(dest)
-                            .tabItem {
-                                Label(dest.rawValue, image: dest.tabAssetName)
-                            }
+        TabView(selection: $destination) {
+            ForEach(ShellDestination.allCases) { dest in
+                tabPage(for: dest)
+                    .tag(dest)
+                    .tabItem {
+                        Label(dest.rawValue, image: dest.tabAssetName)
                     }
-                }
-                .tint(accent)
-                .modifier(MomentraNativeTabBarChrome())
-                .onAppear { MomentraNativeTabBarAppearance.configure(accent: accent) }
-                .onChange(of: context) { _, _ in
-                    MomentraNativeTabBarAppearance.configure(accent: accent)
-                }
-                .onChange(of: destination) { _, _ in
-                    ShellSession.nextGeneration()
-                    headerAction = nil
-                    MomentraNativeTabBarAppearance.configure(accent: accent)
-                }
-                .accessibilityIdentifier("bottom.nav")
             }
         }
-        .background(MomentraTokens.canvas.ignoresSafeArea())
+        .tint(accent)
+        .modifier(MomentraNativeTabBarChrome())
+        .onAppear { MomentraNativeTabBarAppearance.configure(accent: accent) }
+        .onChange(of: context) { _, _ in
+            MomentraNativeTabBarAppearance.configure(accent: accent)
+            if context == .group {
+                syncGroupRoot(for: destination)
+            }
+        }
+        .onChange(of: destination) { _, newDest in
+            ShellSession.nextGeneration()
+            headerAction = nil
+            MomentraNativeTabBarAppearance.configure(accent: accent)
+            if context == .group {
+                syncGroupRoot(for: newDest)
+            }
+        }
+        .accessibilityIdentifier("bottom.nav")
+        .momentraTheme(themeId)
+        .background {
+            UnifiedObsidian.canvas.ignoresSafeArea()
+        }
         .onAppear {
             if !didApplyInitialContext {
                 context = initialContext
                 didApplyInitialContext = true
             }
+            let name = identity?.displayName ?? ""
+            let email = identity?.email ?? ""
+            if groupSession.name != name { groupSession.name = name }
+            if groupSession.email != email { groupSession.email = email }
+            if context == .group {
+                syncGroupRoot(for: destination)
+            }
         }
     }
 
     private var header: some View {
-        ZStack {
+        GeometryReader { geo in
+            let trailing: CGFloat = (context == .personal || context == .group) ? (context == .group ? 144 : 96) : 0
+            let logoWidth = min(160, max(96, geo.size.width - trailing - 8))
+            ZStack {
             Image("MomentraLogo")
                 .renderingMode(.original)
                 .resizable()
-                .scaledToFill()
-                .frame(width: 160, height: 48)
-                .clipped()
+                .scaledToFit()
+                .frame(width: logoWidth, height: 48)
                 .accessibilityLabel("Momentra")
 
-            if context == .personal {
+            if context == .personal || context == .group {
                 HStack(spacing: 0) {
                     Spacer()
+                    if context == .group {
+                        Button {
+                            headerAction = nil
+                            headerInvite = true
+                        } label: {
+                            Image("ic_cat_navigation_qr")
+                                .renderingMode(.template)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 24, height: 24)
+                                .foregroundStyle(MomentraTokens.group)
+                                .frame(width: 48, height: 48)
+                        }
+                        .accessibilityLabel("Join or invite")
+                    }
                     Button {
                         headerAction = nil
                         headerAdd = true
@@ -93,7 +122,7 @@ struct RootShellView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 24, height: 24)
-                            .foregroundStyle(Color(hex: 0x76D9FA))
+                            .foregroundStyle(context == .group ? MomentraTokens.group : Color(hex: 0x76D9FA))
                             .frame(width: 48, height: 48)
                     }
                     .accessibilityLabel("Create a Moment")
@@ -111,6 +140,7 @@ struct RootShellView: View {
                     .accessibilityLabel("Profile")
                 }
             }
+            }
         }
         .frame(height: 48)
         .padding(.horizontal, 12)
@@ -119,22 +149,79 @@ struct RootShellView: View {
 
     private func tabPage(for dest: ShellDestination) -> some View {
         VStack(spacing: 0) {
-            header
-            ContextSwitcher(selected: $context)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 8)
-                .onChange(of: context) { _, _ in
-                    ShellSession.nextGeneration()
+            VStack(spacing: 0) {
+                header
+                ContextSwitcher(selected: $context)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
+                    .onChange(of: context) { _, _ in
+                        ShellSession.nextGeneration()
+                        destination = .pulse
+                        headerAction = nil
+                        headerAdd = false
+                        headerInvite = false
+                        MomentraNativeTabBarAppearance.configure(accent: accent)
+                    }
+            }
+            .background {
+                UnifiedObsidian.topBar.ignoresSafeArea(edges: .top)
+            }
+            ZStack {
+                if context == .personal {
+                    PersonalContentCanvas()
+                } else {
+                    UnifiedContentCanvas()
+                }
+                content(for: dest)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.horizontal, 16)
+            }
+        }
+        .background(Color.clear)
+    }
+
+    @ViewBuilder
+    private func groupTab(for dest: ShellDestination) -> some View {
+        if destination == dest {
+            GlobalV11Host(
+                initialId: groupRootId(for: dest),
+                preview: false,
+                onContextSwitch: { next in
+                    context = AppContextKind(rawValue: next) ?? .group
                     destination = .pulse
                     headerAction = nil
                     headerAdd = false
+                    ShellSession.nextGeneration()
                     MomentraNativeTabBarAppearance.configure(accent: accent)
-                }
-            content(for: dest)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(.horizontal, 16)
+                    if context == .group {
+                        syncGroupRoot(for: .pulse)
+                    }
+                },
+                settingsName: identity?.displayName ?? "",
+                settingsEmail: identity?.email ?? "",
+                hidesGroupBottomNav: true,
+                sharedSession: groupSession
+            )
+        } else {
+            Color.clear
         }
-        .background(MomentraTokens.canvas)
+    }
+
+    private func groupRootId(for dest: ShellDestination) -> String {
+        if let template = groupSession.createdTemplate, !template.isEmpty {
+            return "\(template)-\(dest.rawValue)"
+        }
+        return dest == .pulse ? "noGroups" : "noGroups-\(dest.rawValue)"
+    }
+
+    private func syncGroupRoot(for dest: ShellDestination) {
+        let root = groupRootId(for: dest)
+        if groupSession.screenId != root {
+            groupSession.history.removeAll()
+            groupSession.screenId = root
+            groupSession.toast = nil
+            groupSession.sheetTitle = nil
+        }
     }
 
     @ViewBuilder
@@ -145,18 +232,11 @@ struct RootShellView: View {
                 message: headerAction == "Profile"
                     ? "Profile opens global settings (full Global States surface is NR03). Signed in as \(identity?.email ?? identity?.userId ?? "unknown")."
                     : headerAction == "New"
-                        ? "NXT-01 reference screens validate design-system fidelity (PREVIEW_FIXTURE only)."
+                        ? "Global Quick Add entry. Context-specific Quick Adds ship with Personal/Group/Business surfaces."
                         : "This action is registered incomplete for NR01. No simulated content. No QR, 360, Refer, or Circle on Personal.",
                 accent: accent,
                 footer: {
                     VStack(spacing: 8) {
-                        if headerAction == "New" {
-                            Button("Open NXT-01 references") {
-                                self.headerAction = nil
-                                showNxt01References = true
-                            }
-                            .foregroundStyle(MomentraTokens.globalPrimary)
-                        }
                         Button("Sign out", action: onSignOut)
                             .foregroundStyle(MomentraTokens.muted)
                     }
@@ -172,10 +252,21 @@ struct RootShellView: View {
             PersonalHost(
                 destination: dest,
                 hideBalances: hideBalances,
-                previewFixture: false,
+                previewFixture: PersonalPulseFixturePreview.resolved != .live,
+                fixtureMode: PersonalPulseFixturePreview.resolved,
                 openAddFromHeader: headerAdd,
                 onHeaderAddConsumed: { headerAdd = false },
                 repo: personalRepo
+            )
+        } else if context == .group {
+            GroupHost(
+                destination: dest,
+                hideBalances: hideBalances,
+                openAddFromHeader: headerAdd,
+                onHeaderAddConsumed: { headerAdd = false },
+                openInviteFromHeader: headerInvite,
+                onHeaderInviteConsumed: { headerInvite = false },
+                repo: groupRepo
             )
         } else {
             UnavailablePanel(
@@ -206,7 +297,7 @@ struct ContextSwitcher: View {
                 } label: {
                     Text(ctx.rawValue)
                         .font(.jakarta(13, weight: active ? .semibold : .medium))
-                        .foregroundStyle(active ? MomentraTokens.inkOnAccent : MomentraTokens.muted)
+                        .foregroundStyle(active ? MomentraTokens.inkOnAccent : UnifiedObsidian.textSecondary)
                         .frame(maxWidth: .infinity)
                         .frame(height: 40)
                         .background(active ? fill : Color.clear)
@@ -216,22 +307,18 @@ struct ContextSwitcher: View {
             }
         }
         .padding(4)
-        .background(MomentraTokens.sheet)
+        .background(UnifiedObsidian.contextSwitcher)
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 }
 
-/// Native UITabBar. iOS 26 Liquid Glass owns the floating pill.
+/// Native UITabBar. Shared Unified Obsidian charcoal across Personal, Group and Business.
 private struct MomentraNativeTabBarChrome: ViewModifier {
     @ViewBuilder
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content
-        } else {
-            content
-                .toolbarBackground(MomentraTokens.sheet, for: .tabBar)
-                .toolbarBackground(.visible, for: .tabBar)
-        }
+        content
+            .toolbarBackground(UnifiedObsidian.bottomNav, for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
     }
 }
 
@@ -239,16 +326,12 @@ private enum MomentraNativeTabBarAppearance {
     static func configure(accent: Color) {
         let appearance = UITabBarAppearance()
         let selected = UIColor(accent)
-        let unselected = UIColor(MomentraTokens.muted)
+        let unselected = UIColor(UnifiedObsidian.textSecondary)
 
-        if #available(iOS 26, *) {
-            appearance.configureWithTransparentBackground()
-            UITabBar.appearance().isTranslucent = true
-        } else {
-            appearance.configureWithOpaqueBackground()
-            appearance.backgroundColor = UIColor(MomentraTokens.sheet)
-            UITabBar.appearance().isTranslucent = false
-        }
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = UIColor(UnifiedObsidian.bottomNav)
+        appearance.shadowColor = UIColor(UnifiedObsidian.border)
+        UITabBar.appearance().isTranslucent = false
 
         applyItemColors(appearance.stackedLayoutAppearance, selected: selected, unselected: unselected)
         applyItemColors(appearance.inlineLayoutAppearance, selected: selected, unselected: unselected)
@@ -329,7 +412,8 @@ struct UnavailablePanel<Footer: View>: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(MomentraTokens.card)
-        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .background {
+            AmbientDefaultCardBackground(appearance: AmbientDarkC.ofAccent(accent), radius: 20)
+        }
     }
 }

@@ -68,8 +68,8 @@ data class GlobalV11ToastSpec(
 )
 
 val GlobalV11ToastTypes = listOf(
-    GlobalV11ToastSpec("success", "Success", "Saved successfully", "Your expense was recorded in this demo.", "check", null, 3500),
-    GlobalV11ToastSpec("info", "Information", "Invitation copied", "Share the demo link with your group.", "info", null, 3500),
+    GlobalV11ToastSpec("success", "Success", "Saved successfully", "Your record was saved.", "check", null, 3500),
+    GlobalV11ToastSpec("info", "Information", "Invitation copied", "Share the invite link with your group.", "info", null, 3500),
     GlobalV11ToastSpec("warning", "Warning", "Budget almost used", "Review the budget before adding another expense.", "alert", "View budget", 6000),
     GlobalV11ToastSpec("error", "Error", "Couldn’t save changes", "Your draft is still available.", "alert", "Retry", 0),
     GlobalV11ToastSpec("undo", "Undo / reversible", "Task marked complete", "You can undo this change.", "check", "Undo", 6500),
@@ -77,14 +77,14 @@ val GlobalV11ToastTypes = listOf(
     GlobalV11ToastSpec("offline", "Offline", "No connection", "We’ll keep safe changes locally.", "wifi", "View queue", 0),
     GlobalV11ToastSpec("queued", "Queued", "Change queued", "Not posted until synchronization succeeds.", "clock", "View queue", 0),
     GlobalV11ToastSpec("sync", "Syncing", "Syncing changes…", "Please keep this screen open.", "refresh", null, 0),
-    GlobalV11ToastSpec("syncSuccess", "Sync complete", "You’re up to date", "Demo queue is empty.", "check", null, 3500),
+    GlobalV11ToastSpec("syncSuccess", "Sync complete", "You’re up to date", "The sync queue is empty.", "check", null, 3500),
     GlobalV11ToastSpec("permission", "Permission", "Access unavailable", "You can still use manual entry.", "secure", "Settings", 0),
     GlobalV11ToastSpec("validation", "Validation", "Check the required fields", "Fix the highlighted inputs.", "alert", "Edit", 0),
     GlobalV11ToastSpec("duplicate", "Duplicate prevented", "Already recorded", "Review the existing record instead.", "copy", "View", 6000),
-    GlobalV11ToastSpec("partial", "Partial success", "Some items saved", "2 saved, 1 needs review in this example.", "alert", "Review", 0),
+    GlobalV11ToastSpec("partial", "Partial success", "Some items saved", "Some items still need review.", "alert", "Review", 0),
     GlobalV11ToastSpec("announcement", "New announcement", "Workshop schedule updated", "Check your Offsite agenda.", "bell", "View update", 6000),
     GlobalV11ToastSpec("reminder", "Reminder", "Rent due tomorrow", "Review your household bills.", "clock", "View bill", 6000),
-    GlobalV11ToastSpec("upload", "Upload complete", "Attachment ready", "File metadata saved in this preview.", "check", "View", 4500),
+    GlobalV11ToastSpec("upload", "Upload complete", "Attachment ready", "The attachment is ready.", "check", "View", 4500),
     GlobalV11ToastSpec("access", "Access changed", "Your role was updated", "Review your permissions before editing.", "secure", "Details", 0),
     GlobalV11ToastSpec("payment", "Manual money record", "Contribution recorded", "No money was transferred by Momentra.", "money", "View record", 5000),
     GlobalV11ToastSpec("session", "Session expired", "Sign in to continue", "Your protected workspace is locked.", "secure", "Sign in", 0),

@@ -4,6 +4,13 @@ import type { RequestContext } from '../../platform/request-context/context';
 import { AppError, ErrorCode } from '../../platform/errors/errors';
 import { recordCommandSideEffects } from '../../platform/events/outbox';
 import { emitLeanBusinessEvent, loadMomentTaxonomy } from '../analytics/lean-events';
+import {
+  assertCallerIsOwner,
+  canonicalRoleCode,
+  GROUP_DUTIES,
+  normalizeDuties,
+  v89RoleLabel,
+} from './group-roles';
 
 export interface GroupMemberInfo {
   participantId: string;
@@ -15,27 +22,14 @@ export interface GroupParticipantRow {
   userId: string | null;
   roleCode: string;
   roleLabel: string;
+  duties: string[];
   status: string;
   displayName: string | null;
   isGuest: boolean;
 }
 
 export function roleLabelFor(roleCode: string, isGuest: boolean): string {
-  if (isGuest) return 'Guest';
-  switch (roleCode) {
-    case 'ORGANIZER':
-      return 'Organizer';
-    case 'CO_ORGANIZER':
-      return 'Co-organizer';
-    case 'RESIDENT':
-      return 'Resident';
-    case 'CONTRIBUTOR':
-      return 'Contributor';
-    case 'OBSERVER':
-      return 'Viewer';
-    default:
-      return 'Member';
-  }
+  return v89RoleLabel(roleCode, isGuest);
 }
 
 /** Assert caller is an ACTIVE participant on a GROUP moment. */
@@ -103,7 +97,7 @@ export async function listGroupParticipants(
     external_party_id: string | null;
     participant_role: string;
     status: string;
-    metadata: { displayName?: string } | null;
+    metadata: { displayName?: string; duties?: unknown } | null;
     display_name: string | null;
   }>(
     `SELECT mp.participant_id, mp.user_id, mp.external_party_id, mp.participant_role, mp.status, mp.metadata,
@@ -125,6 +119,7 @@ export async function listGroupParticipants(
         userId: r.user_id,
         roleCode: r.participant_role,
         roleLabel: roleLabelFor(r.participant_role, isGuest),
+        duties: normalizeDuties(r.metadata?.duties),
         status: r.status,
         displayName: r.display_name ?? r.metadata?.displayName ?? null,
         isGuest,
@@ -352,9 +347,13 @@ const MANAGEABLE_ROLES = [
 
 export const updateGroupParticipantRoleSchema = z
   .object({
-    roleCode: z.enum(MANAGEABLE_ROLES),
+    roleCode: z.string().min(1).max(40).optional(),
+    duties: z.array(z.enum(GROUP_DUTIES)).max(5).optional(),
   })
-  .strict();
+  .strict()
+  .refine((body) => body.roleCode != null || body.duties != null, {
+    message: 'roleCode or duties is required',
+  });
 
 export type UpdateGroupParticipantRoleInput = z.infer<typeof updateGroupParticipantRoleSchema>;
 
@@ -362,6 +361,10 @@ export function assertCallerIsOrganizer(me: GroupMemberInfo): void {
   if (!LEADER_ROLES.has(me.role)) {
     throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Only organizers can manage members.', 403);
   }
+}
+
+export function assertCallerOwnsGroup(me: GroupMemberInfo): void {
+  assertCallerIsOwner(me.role);
 }
 
 async function loadRemovableParticipantLocked(
@@ -407,9 +410,9 @@ export async function updateGroupParticipantRole(
   momentId: string,
   participantId: string,
   body: UpdateGroupParticipantRoleInput
-): Promise<{ momentId: string; participantId: string; roleCode: string }> {
+): Promise<{ momentId: string; participantId: string; roleCode: string; duties: string[] }> {
   const me = await assertGroupMember(client, ctx, momentId);
-  assertCallerIsOrganizer(me);
+  assertCallerOwnsGroup(me);
 
   await lockGroupMomentContext(client, momentId);
   const active = await lockActiveParticipants(client, momentId);
@@ -418,7 +421,7 @@ export async function updateGroupParticipantRole(
     throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Active participant not found.', 404);
   }
 
-  const nextRole = body.roleCode;
+  const nextRole = body.roleCode ? canonicalRoleCode(body.roleCode) : target.roleCode;
   const wasLeader = LEADER_ROLES.has(target.roleCode);
   const willBeLeader = LEADER_ROLES.has(nextRole);
 
@@ -432,11 +435,19 @@ export async function updateGroupParticipantRole(
     }
   }
 
+  const meta = await client.query<{ metadata: Record<string, unknown> | null }>(
+    `SELECT metadata FROM collaboration.moment_participant WHERE moment_id = $1 AND participant_id = $2`,
+    [momentId, participantId]
+  );
+  const existingDuties = normalizeDuties(meta.rows[0]?.metadata?.duties);
+  const duties = nextRole === 'OBSERVER' ? [] : body.duties != null ? normalizeDuties(body.duties) : existingDuties;
+  const nextMeta = { ...(meta.rows[0]?.metadata ?? {}), duties };
+
   await client.query(
     `UPDATE collaboration.moment_participant
-     SET participant_role = $3, updated_at = now(), version = version + 1
+     SET participant_role = $3, metadata = $4::jsonb, updated_at = now(), version = version + 1
      WHERE moment_id = $1 AND participant_id = $2 AND status = 'ACTIVE'`,
-    [momentId, participantId, nextRole]
+    [momentId, participantId, nextRole, JSON.stringify(nextMeta)]
   );
 
   if (nextRole === 'ORGANIZER' && target.userId) {
@@ -460,22 +471,23 @@ export async function updateGroupParticipantRole(
       participantId,
       previousRole: target.roleCode,
       roleCode: nextRole,
+      duties,
       actorUserId: ctx.userId,
     },
     auditActionCode: 'PARTICIPANT_ROLE_UPDATE',
     auditResourceType: 'PARTICIPANT',
     auditResourceId: participantId,
-    afterSnapshot: { momentId, participantId, roleCode: nextRole },
+    afterSnapshot: { momentId, participantId, roleCode: nextRole, duties },
     activity: {
       domainCode: 'GROUP',
       momentId,
       activityCode: 'GROUP_MEMBER_ROLE_CHANGED',
       title: 'Member role updated',
-      payload: { participantId, roleCode: nextRole },
+      payload: { participantId, roleCode: nextRole, duties },
     },
   });
 
-  return { momentId, participantId, roleCode: nextRole };
+  return { momentId, participantId, roleCode: nextRole, duties };
 }
 
 /**
@@ -489,7 +501,7 @@ export async function removeGroupParticipant(
   participantId: string
 ): Promise<{ momentId: string; participantId: string; status: 'REMOVED' }> {
   const me = await assertGroupMember(client, ctx, momentId);
-  assertCallerIsOrganizer(me);
+  assertCallerOwnsGroup(me);
 
   if (me.participantId === participantId) {
     throw new AppError(

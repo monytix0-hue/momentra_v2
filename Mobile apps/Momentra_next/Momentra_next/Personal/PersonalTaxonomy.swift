@@ -9,7 +9,7 @@ struct PersonalSubcategory: Hashable {
 struct PersonalCategory: Hashable {
     let code: String
     let label: String
-    let subcategories: [PersonalSubcategory]
+    var subcategories: [PersonalSubcategory]
 }
 
 enum PersonalTaxonomy {

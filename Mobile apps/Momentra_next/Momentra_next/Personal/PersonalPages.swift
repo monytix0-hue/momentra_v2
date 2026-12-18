@@ -90,9 +90,15 @@ struct PersonalAddPage: View {
         PersonalPage {
             PersonalH1(text: "Capture your life.")
             PersonalMuted(text: "What would you like to capture?")
+            PersonalCaptureStudioCard()
+            Spacer().frame(height: 12)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
                 ForEach(Array(liveQaFamilies.enumerated()), id: \.offset) { i, fam in
-                    PersonalCard(action: { selectedFamily = selectedFamily == i ? -1 : i }) {
+                    PersonalCard(action: {
+                        let expanding = selectedFamily != i
+                        selectedFamily = expanding ? i : -1
+                        if expanding, let first = fam.2.first { onAction(first) }
+                    }) {
                         PersonalFloatIllustration(id: familyArt[min(i, familyArt.count - 1)]).frame(height: 56)
                         Text(fam.0).font(.jakarta(16, weight: .semibold)).foregroundStyle(MomentraTokens.text)
                         PersonalMuted(text: fam.1)
@@ -141,6 +147,7 @@ struct PersonalLifePage: View {
     var hideBalances: Bool
     var onMoney: () -> Void
     var onDomain: (String) -> Void
+    var onDecision: () -> Void
     var onGear: () -> Void = {}
     var body: some View {
         let periodRows = PersonalPulseMapper.lifePeriodRows(bundle.activity, period: period)
@@ -158,7 +165,7 @@ struct PersonalLifePage: View {
         }
         let grouped = groupedAmounts.sorted { $0.amount > $1.amount }.prefix(7)
         let totalNum = grouped.reduce(0.0) { $0 + $1.amount }
-        let total = hideBalances ? "••••" : (totalNum == 0 ? "—" : "₹\(Int(totalNum))")
+        let total = hideBalances ? "••••" : (totalNum == 0 ? "—" : MoneyFormat.grouped(totalNum))
         let balances: [Double] = bundle.accounts.compactMap { account in
             guard let label = account.balanceLabel else { return nil }
             let digits = label.filter { $0.isNumber || $0 == "." || $0 == "-" }
@@ -169,7 +176,7 @@ struct PersonalLifePage: View {
             if balances.isEmpty {
                 return bundle.accounts.isEmpty ? "—" : "\(bundle.accounts.count) accounts"
             }
-            return "₹\(Int(balances.reduce(0, +)))"
+            return MoneyFormat.grouped(balances.reduce(0, +))
         }()
         PersonalPage {
             PersonalHeading(title: "Your Life", subtitle: "Understand where your resources go.", onGear: onGear)
@@ -193,23 +200,29 @@ struct PersonalLifePage: View {
             let workoutCount = periodRows.filter { PersonalActivityFilters.typeOf($0) == "Workout" }.count
             let sleepMin = periodRows.filter { PersonalActivityFilters.typeOf($0) == "Sleep" }.compactMap(PersonalPulseMapper.durationMinutes).reduce(0, +)
             let sleepHas = periodRows.contains { PersonalActivityFilters.typeOf($0) == "Sleep" }
-            let tiles: [(String, String, String, String)] = [
-                ("Money", "MyMoney", accountsNet, "Recorded net account balance"),
-                ("Time", "My Time", PersonalPulseMapper.pluralCount(timeCount, singular: "plan", plural: "plans", empty: "No plans"), "Recorded plans"),
-                ("Fitness", "My Fitness", PersonalPulseMapper.pluralCount(workoutCount, singular: "workout", plural: "workouts", empty: "No workouts"), "Recorded sessions"),
-                ("Recovery", "My Recovery", PersonalPulseMapper.durationLabel(sleepHas && sleepMin > 0 ? sleepMin : nil), "Recorded sleep"),
-                ("Growth", "My Growth", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["Growth"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period"),
-                ("People", "My People", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["People"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period"),
-                ("Experiences", "My Experiences", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["Experiences"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period"),
-                ("Future", "My Future", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["Future"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period"),
+            let tiles: [(String, String, String, String, String, UInt32)] = [
+                ("Money", "MyMoney", accountsNet, "Recorded net account balance", "ic_cat_semantic_wallet", 0xA9DCF4),
+                ("Time", "My Time", PersonalPulseMapper.pluralCount(timeCount, singular: "plan", plural: "plans", empty: "No plans"), "Recorded plans", "ic_cat_semantic_calendar", 0xF4D8AC),
+                ("Fitness", "My Fitness", PersonalPulseMapper.pluralCount(workoutCount, singular: "workout", plural: "workouts", empty: "No workouts"), "Recorded sessions", "ic_cat_semantic_fitness", 0xA8E6C7),
+                ("Recovery", "My Recovery", PersonalPulseMapper.durationLabel(sleepHas && sleepMin > 0 ? sleepMin : nil), "Recorded sleep", "ic_cat_semantic_bed", 0xD5C5F5),
+                ("Growth", "My Growth", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["Growth"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period", "ic_cat_semantic_sprout", 0xC5E88C),
+                ("People", "My People", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["People"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period", "ic_cat_semantic_people", 0xEBA7BB),
+                ("Experiences", "My Experiences", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["Experiences"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period", "ic_cat_semantic_mountain", 0xFFC3AD),
+                ("Future", "My Future", PersonalPulseMapper.pluralCount(periodRows.filter { PersonalActivityFilters.htmlDomains35["Future"]?.contains(PersonalActivityFilters.typeOf($0)) == true }.count, singular: "record", plural: "records", empty: "No records"), "Selected period", "ic_cat_semantic_trophy", 0x91A8FF),
             ]
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
-                ForEach(tiles, id: \.0) { key, title, value, sub in
-                    PersonalCard(action: { onDomain(key) }) {
+                ForEach(tiles, id: \.0) { key, title, value, sub, icon, tone in
+                    PersonalCard(action: { key == "Money" ? onMoney() : onDomain(key) }) {
+                        HStack {
+                            PersonalCatalogueIcon(name: icon, tint: Color(hex: tone), size: 26)
+                            Spacer()
+                            Text("›").font(.jakarta(18)).foregroundStyle(MomentraTokens.muted)
+                        }
                         Text(title).font(.jakarta(16, weight: .semibold)).foregroundStyle(MomentraTokens.text)
-                        Text(value).font(.jakarta(18, weight: .bold)).foregroundStyle(MomentraTokens.personal)
+                        Text(value).font(.jakarta(20, weight: .bold)).foregroundStyle(Color(hex: tone))
                         PersonalMuted(text: sub)
                     }
+                    .frame(minHeight: 124, alignment: .topLeading)
                 }
             }
         }
@@ -265,15 +278,26 @@ struct PersonalMemoryPage: View {
             }
         }
         let milestones = periodRows.filter { PersonalActivityFilters.typeOf($0).caseInsensitiveCompare("Milestone") == .orderedSame }
-        let themes = [("All", "My recap", "book"), ("Money", "Money", "money"), ("Fitness", "Fitness", "fitness"), ("Experiences", "Experiences", "travel"), ("Growth", "Growth", "book"), ("Recovery", "Recovery", "moon"), ("People", "People", "heart"), ("Time", "My Time", "sun"), ("Future", "My Future", "book")]
+        let themes: [(String, String, String, UInt32, UInt32)] = [
+            ("All", "My recap", "book", 0xD5C5F5, 0x30264B),
+            ("Money", "Money", "money", 0x76D9FA, 0x102D40),
+            ("Fitness", "Fitness", "fitness", 0xA8E6C7, 0x173B39),
+            ("Experiences", "Experiences", "travel", 0xFFC3AD, 0x3B2C29),
+            ("Growth", "Growth", "book", 0xC5E88C, 0x293322),
+            ("Recovery", "Recovery", "moon", 0xD5C5F5, 0x30264B),
+            ("People", "People", "heart", 0xEBA7BB, 0x39283B),
+            ("Time", "My Time", "travel", 0xF4D8AC, 0x3A3023),
+            ("Future", "My Future", "travel", 0x91A8FF, 0x252D49),
+        ]
         PersonalPage {
             PersonalHeading(title: "Memory", subtitle: "Your journey, worth remembering.", onGear: onGear)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
-                    ForEach(themes, id: \.0) { key, label, art in
+                    ForEach(themes, id: \.0) { key, label, art, tone, fill in
                         Button { onStoryTheme(key) } label: {
                             VStack {
-                                Circle().stroke(MomentraTokens.personal, lineWidth: 2).frame(width: 56, height: 56)
+                                Circle().fill(Color(hex: fill)).frame(width: 56, height: 56)
+                                    .overlay(Circle().stroke(Color(hex: tone), lineWidth: 2))
                                     .overlay(PersonalIllustration(id: art).frame(width: 32, height: 32))
                                 Text(label).font(.jakarta(11)).foregroundStyle(MomentraTokens.muted)
                             }
@@ -282,14 +306,18 @@ struct PersonalMemoryPage: View {
                 }
             }
             PersonalChipRow(labels: ["Week", "Month", "Year"], selected: storyPeriod) { storyPeriod = $0 }
-            PersonalCard {
+            VStack(alignment: .leading, spacing: 8) {
                 Text("YOUR \(storyPeriod.uppercased()) IN MOMENTS").font(.jakarta(12)).foregroundStyle(Color(hex: 0xD5C5F5))
                 PersonalFloatIllustration(id: "book").frame(height: 72)
                 Text(storyPeriod == "Month" ? "A month of becoming." : "Look how far you have come.").font(.jakarta(22, weight: .bold)).foregroundStyle(MomentraTokens.text)
                 PersonalMuted(text: "\(rows.count) activities · \(milestones.count) milestones")
                 if previewFixture { PersonalMuted(text: "PREVIEW_FIXTURE gallery uses live-shaped rows, never production seeds.") }
-                PersonalGhostButton(label: "Relive my \(storyPeriod.lowercased())", action: onStory)
+                MomentraPrimaryButton(title: "Relive my \(storyPeriod.lowercased())", accent: MomentraTokens.personal, action: onStory)
             }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(hex: 0x30264B))
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             PersonalH2(text: "Saved Stories")
             if savedStories.isEmpty { PersonalMuted(text: "Save a Story to keep it here.") }
             ForEach(savedStories, id: \.self) { story in
@@ -297,23 +325,35 @@ struct PersonalMemoryPage: View {
             }
             if !savedStories.isEmpty { PersonalGhostButton(label: "Manage", action: onManageStories) }
             PersonalH2(text: "Milestones")
-            if milestones.isEmpty { PersonalMuted(text: "No milestones yet") }
-            ForEach(milestones) { milestone in
-                PersonalCard { Text(milestone.title).foregroundStyle(MomentraTokens.text) }
+            if milestones.isEmpty {
+                PersonalMuted(text: "Nothing recorded yet.")
+            } else {
+                ForEach(milestones) { row in
+                    PersonalHistoryRow(
+                        title: row.title,
+                        meta: "\(PersonalActivityFilters.typeOf(row)) · \(row.occurredAt.prefix(10))",
+                        trailing: personalHistoryTrailing(row, hideBalances: false),
+                        icon: personalActivityIcon(row),
+                        action: onActivity
+                    )
+                }
             }
             PersonalH2(text: "Little moments")
-            ForEach(rows.filter { ["Memory", "Experience", "Reflection"].contains(PersonalActivityFilters.typeOf($0)) }) { row in
-                PersonalCard { Text(row.title).foregroundStyle(MomentraTokens.text) }
+            let little = rows.filter { ["Memory", "Experience", "Reflection"].contains(PersonalActivityFilters.typeOf($0)) }
+            if little.isEmpty {
+                PersonalMuted(text: "Nothing recorded yet.")
+            } else {
+                ForEach(little) { row in
+                    PersonalHistoryRow(
+                        title: row.title,
+                        meta: "\(PersonalActivityFilters.typeOf(row)) · \(row.occurredAt.prefix(10))",
+                        trailing: personalHistoryTrailing(row, hideBalances: false),
+                        icon: personalActivityIcon(row),
+                        action: onActivity
+                    )
+                }
             }
-            PersonalH2(text: "Activity timeline")
-            PersonalChipRow(labels: chips, selected: filter) { filter = $0 }
-            if rows.isEmpty {
-                PersonalEmptyState(title: "No memories saved", bodyText: "Your next memory starts with a little moment.", action: "Add memory", onAction: onAdd)
-            }
-            ForEach(rows) { row in
-                PersonalCard { Text("\(row.title) · \(row.occurredAt.prefix(10))").foregroundStyle(MomentraTokens.text) }
-            }
-            PersonalGhostButton(label: "Add memory", action: onAdd)
+            PersonalH2(text: "Activity history")
             PersonalGhostButton(label: "View all recorded activities", action: onActivity)
         }
     }
@@ -384,17 +424,8 @@ struct PersonalMoneyHome: View {
         let incomeAmt = monthRows.filter { PersonalActivityFilters.typeOf($0) == "Income" }.compactMap { $0.amountLabel?.filter { $0.isNumber || $0 == "." } }.compactMap(Double.init).reduce(0, +)
         let spentAmt = monthRows.filter { PersonalActivityFilters.typeOf($0) == "Expense" }.compactMap { $0.amountLabel?.filter { $0.isNumber || $0 == "." } }.compactMap(Double.init).reduce(0, +)
         let balances = bundle.accounts.compactMap { $0.balanceLabel?.filter { $0.isNumber || $0 == "." || $0 == "-" } }.compactMap(Double.init)
-        let net = hideBalances ? "••••" : (balances.isEmpty ? (bundle.accounts.isEmpty ? "—" : "\(bundle.accounts.count) accounts") : "₹\(Int(balances.reduce(0, +)))")
-        PersonalPage {
-            HStack {
-                Button("‹", action: onBack).foregroundStyle(MomentraTokens.text)
-                VStack(alignment: .leading) {
-                    PersonalH1(text: "MyMoney")
-                    PersonalMuted(text: "Your financial picture")
-                }
-                Spacer()
-                PersonalFloatIllustration(id: "money").frame(width: 48, height: 48)
-            }
+        let net = hideBalances ? "••••" : (balances.isEmpty ? (bundle.accounts.isEmpty ? "—" : "\(bundle.accounts.count) accounts") : MoneyFormat.grouped(balances.reduce(0, +)))
+        PersonalSheet(title: "MyMoney", scene: "money", onClose: onBack) {
             if previewFixture { PersonalMuted(text: "PREVIEW_FIXTURE · gallery composition, not production balances") }
             PersonalCard {
                 Text("RECORDED NET BALANCE").font(.jakarta(12)).foregroundStyle(MomentraTokens.muted)
@@ -402,14 +433,15 @@ struct PersonalMoneyHome: View {
                 HStack {
                     VStack(alignment: .leading) {
                         PersonalMuted(text: "Income this month")
-                        Text(hideBalances ? "••••" : (incomeAmt == 0 ? "—" : "₹\(Int(incomeAmt))")).font(.jakarta(20, weight: .bold)).foregroundStyle(Color(hex: 0xA8E6C7))
+                        Text(hideBalances ? "••••" : (incomeAmt == 0 ? "—" : MoneyFormat.grouped(incomeAmt))).font(.jakarta(20, weight: .bold)).foregroundStyle(Color(hex: 0xA8E6C7))
                     }
                     Spacer()
                     VStack(alignment: .leading) {
                         PersonalMuted(text: "Spent this month")
-                        Text(hideBalances ? "••••" : (spentAmt == 0 ? "—" : "₹\(Int(spentAmt))")).font(.jakarta(20, weight: .bold)).foregroundStyle(Color(hex: 0xFFC3AD))
+                        Text(hideBalances ? "••••" : (spentAmt == 0 ? "—" : MoneyFormat.grouped(spentAmt))).font(.jakarta(20, weight: .bold)).foregroundStyle(Color(hex: 0xFFC3AD))
                     }
                 }
+                PersonalMuted(text: "Spending plan · \(bundle.pulse.remainingLabel)")
             }
             PersonalH2(text: "Your accounts")
             ScrollView(.horizontal, showsIndicators: false) {
@@ -417,21 +449,46 @@ struct PersonalMoneyHome: View {
                     if bundle.accounts.isEmpty { PersonalMuted(text: "No accounts yet") }
                     ForEach(bundle.accounts) { acc in
                         PersonalCard(action: { onOpen("Accounts") }) {
+                            PersonalCatalogueIcon(name: accountIconName(acc), size: 22)
                             Text(acc.name).foregroundStyle(MomentraTokens.text)
+                            PersonalMuted(text: acc.type)
                             Text(hideBalances ? "••••" : (acc.balanceLabel ?? acc.currency)).foregroundStyle(MomentraTokens.personal)
                         }
                     }
                 }
             }
             PersonalH2(text: "Manage your money")
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                 ForEach(["Accounts", "Transactions", "Budgets", "Bills", "Subscriptions", "Savings", "Investments", "Loans", "Net worth", "Reports", "Money Inbox"], id: \.self) { name in
-                    PersonalCard(action: { onOpen(name) }) {
-                        Text(name).font(.jakarta(12, weight: .semibold)).foregroundStyle(MomentraTokens.text)
-                    }
+                    PersonalMenuTile(title: name, icon: personalSurfaceIcon(name), action: { onOpen(name) })
                 }
             }
-            PersonalGhostButton(label: "Record money", action: onRecord)
+            MomentraPrimaryButton(title: "Record money", accent: MomentraTokens.personal, action: onRecord)
+        }
+    }
+}
+
+struct PersonalDomainPage: View {
+    let domain: String
+    let rows: [PersonalActivityRow]
+    var onCapture: () -> Void
+    var onMoney: () -> Void
+    var onClose: () -> Void
+
+    var body: some View {
+        let title = domain == "Money" ? "MyMoney" : "My \(domain)"
+        PersonalSheet(title: title, scene: personalSceneFor(title), onClose: onClose) {
+            PersonalCard {
+                Text("CAPTURED IN THIS WORKSPACE").font(.jakarta(12)).foregroundStyle(MomentraTokens.muted)
+                Text("\(rows.count)").font(.jakarta(32, weight: .bold)).foregroundStyle(MomentraTokens.personal)
+                PersonalMuted(text: "Records")
+            }
+            if domain == "Money" { PersonalGhostButton(label: "Open MyMoney", action: onMoney) }
+            if rows.isEmpty { PersonalMuted(text: "Nothing captured here yet.") }
+            ForEach(rows) { row in
+                PersonalCard { Text(row.title).foregroundStyle(MomentraTokens.text) }
+            }
+            PersonalGhostButton(label: "Capture something", action: onCapture)
         }
     }
 }

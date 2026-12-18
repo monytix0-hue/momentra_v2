@@ -49,6 +49,18 @@ interface PersonalApiService {
     @GET("v1/finance/expense-categories")
     suspend fun getExpenseCategories(): SuccessEnvelope<JsonObject>
 
+    @POST("v1/personal/expense-categories")
+    suspend fun postExpenseCategory(
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
+    @POST("v1/personal/expense-subcategories")
+    suspend fun postExpenseSubcategory(
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject,
+    ): SuccessEnvelope<JsonObject>
+
     @POST("v1/personal/expenses")
     suspend fun postExpense(
         @Header("Idempotency-Key") idempotencyKey: String,

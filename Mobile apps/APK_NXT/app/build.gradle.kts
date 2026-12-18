@@ -11,8 +11,21 @@ val localPropertiesFile = rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
     localProperties.load(localPropertiesFile.inputStream())
 }
-// Default production HTTPS. Debug may override with a private http host in local.properties.
+// Default production HTTPS. Isolated DEBUG local testing uses Gradle property
+// -PmomentraLocalApiBaseUrl=http://127.0.0.1:3000/ and does not change this default.
 val apiBaseUrl = localProperties.getProperty("API_BASE_URL", "https://api.momentra.tech/")
+val localDebugApiBaseUrl = (project.findProperty("momentraLocalApiBaseUrl") as String?)?.trim().orEmpty()
+val debugApiBaseUrl = if (localDebugApiBaseUrl.isNotEmpty()) localDebugApiBaseUrl else apiBaseUrl
+if (!apiBaseUrl.startsWith("https://")) {
+    throw GradleException("API_BASE_URL must remain HTTPS. Isolated local HTTP is DEBUG-only via -PmomentraLocalApiBaseUrl.")
+}
+if (localDebugApiBaseUrl.isNotEmpty()) {
+    val localOk = Regex("^(https://[^\\s]+|http://(127\\.0\\.0\\.1|localhost|10\\.0\\.2\\.2)(:\\d+)?(/.*)?)\$")
+        .matches(localDebugApiBaseUrl)
+    if (!localOk) {
+        throw GradleException("momentraLocalApiBaseUrl is DEBUG-only and must be loopback HTTP or HTTPS.")
+    }
+}
 val googleWebClientId = localProperties.getProperty(
     "GOOGLE_WEB_CLIENT_ID",
     "315259659778-vhau66jfi22k27rc8lbgueo3os92knrl.apps.googleusercontent.com",
@@ -55,6 +68,7 @@ android {
     buildTypes {
         debug {
             signingConfig = signingConfigs.getByName("momentraDebug")
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiBaseUrl\"")
         }
         release {
             isMinifyEnabled = false
@@ -62,6 +76,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         }
     }
     compileOptions {

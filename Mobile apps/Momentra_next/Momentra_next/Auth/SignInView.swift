@@ -3,24 +3,11 @@ import UIKit
 
 struct SignInView: View {
     @EnvironmentObject private var auth: AuthViewModel
-    @State private var showNxt01References = false
-    @State private var showNxt03Personal = false
-    @State private var showGlobalGallery = false
     var onForgotPassword: (() -> Void)? = nil
     var onCreateAccount: (() -> Void)? = nil
 
     var body: some View {
-        Group {
-            if showGlobalGallery {
-                GlobalV11GalleryView(onClose: { showGlobalGallery = false })
-            } else if showNxt03Personal {
-                Nxt03PersonalReferenceHost(onClose: { showNxt03Personal = false })
-            } else if showNxt01References {
-                Nxt01ReferenceHost(onClose: { showNxt01References = false })
-            } else {
-                signInForm
-            }
-        }
+        signInForm
     }
 
     private var signInForm: some View {
@@ -75,30 +62,13 @@ struct SignInView: View {
                     }
                 }
 
+                MomentraSecondaryButton(title: "Continue with Apple") {
+                    Task { await auth.signInApple() }
+                }
+
                 if let onCreateAccount {
                     MomentraTertiaryButton(title: "New here? Create account", action: onCreateAccount)
                 }
-
-                #if DEBUG
-                Button("NXT-02 Global gallery (DEBUG · PREVIEW_FIXTURE)") {
-                    showGlobalGallery = true
-                }
-                .font(.system(size: 12))
-                .foregroundStyle(MomentraTokens.muted)
-                .padding(.top, 8)
-                Button("NXT-03 Personal gallery (DEBUG · PREVIEW_FIXTURE)") {
-                    showNxt03Personal = true
-                }
-                .font(.system(size: 12))
-                .foregroundStyle(MomentraTokens.muted)
-                .padding(.top, 8)
-                Button("NXT references (DEBUG · PREVIEW_FIXTURE)") {
-                    showNxt01References = true
-                }
-                .font(.system(size: 12))
-                .foregroundStyle(MomentraTokens.muted)
-                .padding(.top, 8)
-                #endif
 
                 Spacer()
             }

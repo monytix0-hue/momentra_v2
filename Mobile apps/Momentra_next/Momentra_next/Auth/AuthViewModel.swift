@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Combine
 import Foundation
 import FirebaseAuth
@@ -57,6 +58,34 @@ final class AuthViewModel: ObservableObject {
         do {
             _ = try await Auth.auth().signIn(withEmail: emailInput.trimmingCharacters(in: .whitespaces), password: passwordInput)
             await bootstrap(restore: false)
+        } catch {
+            phase = .signedOut
+            self.error = error.localizedDescription
+        }
+    }
+
+    func signInApple() async {
+        phase = .authenticating
+        error = nil
+        do {
+            let nonce = AppleSignInNonce.random()
+            let credential = try await AppleSignInController.shared.signIn(
+                hashedNonce: AppleSignInNonce.sha256(nonce)
+            )
+            guard let tokenData = credential.identityToken,
+                  let idToken = String(data: tokenData, encoding: .utf8) else {
+                throw AppleSignInError.missingToken
+            }
+            let firebaseCredential = OAuthProvider.appleCredential(
+                withIDToken: idToken,
+                rawNonce: nonce,
+                fullName: credential.fullName
+            )
+            _ = try await Auth.auth().signIn(with: firebaseCredential)
+            await bootstrap(restore: false)
+        } catch let appleError as AppleSignInError where appleError == .cancelled {
+            phase = .signedOut
+            error = nil
         } catch {
             phase = .signedOut
             self.error = error.localizedDescription

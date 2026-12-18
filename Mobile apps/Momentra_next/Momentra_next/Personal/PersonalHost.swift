@@ -24,6 +24,7 @@ struct PersonalHost: View {
     let destination: ShellDestination
     var hideBalances: Bool = false
     var previewFixture: Bool = false
+    var fixtureMode: PersonalPulseFixture = .live
     var openAddFromHeader: Bool = false
     var onHeaderAddConsumed: () -> Void = {}
     @ObservedObject var repo: PersonalRepository
@@ -51,6 +52,7 @@ struct PersonalHost: View {
     @State private var writeError: String?
     @State private var successId: String?
     @State private var idem = UUID().uuidString
+    @State private var customCategories: [PersonalCategory] = []
     @State private var accName = ""
     @State private var accType = "BANK"
     @State private var accCur = "INR"
@@ -66,6 +68,7 @@ struct PersonalHost: View {
     @State private var wishMonths = ""
     @State private var wishTarget = ""
     @State private var confirmDelete = false
+    @State private var pendingBillId: String? = nil
     @State private var detailDesc = ""
     @State private var storyOverlay: StoryOverlay = .none
     @State private var includeMetric = true
@@ -76,6 +79,7 @@ struct PersonalHost: View {
     private var savedStories: [String] { savedStoriesRaw.split(separator: "|").map(String.init).filter { !$0.isEmpty } }
     private var livePulse: PersonalPulseSnapshot { repo.bundle.pulse }
     private var pulse: PersonalPulseSnapshot {
+        if let fixture = personalPulseFixtureSnapshot(fixtureMode) { return fixture }
         guard previewFixture else { return livePulse }
         var snap = livePulse
         snap.spendLabel = "₹6,000"
@@ -115,10 +119,7 @@ struct PersonalHost: View {
     private var sheetCoverPresented: Binding<Bool> {
         Binding(
             get: {
-                switch overlay {
-                case .none, .money, .activity, .domain, .story: return false
-                default: return true
-                }
+                overlay != .none
             },
             set: { presented in
                 if !presented {
@@ -151,45 +152,17 @@ struct PersonalHost: View {
     }
 
     @ViewBuilder private var destinationPages: some View {
-        switch overlay {
-        case .money:
-            PersonalMoneyHome(bundle: viewBundle, hideBalances: hide, previewFixture: previewFixture, onOpen: { name in
-                overlay = ["Accounts", "Net worth"].contains(name) ? .accounts : (name == "Transactions" ? .activity : (name == "Money Inbox" ? .inbox : .master(name)))
-            }, onRecord: { overlay = .qa("Expense") }, onBack: { overlay = .none })
-        case .activity:
-            PersonalActivityPage(rows: activityRows, search: $search, typeSelect: $typeSelect, domain: $domain, date: $dateFilter, kind: $kind, onOpen: { overlay = .activityDetail($0); detailDesc = $0.title; confirmDelete = false }, onClose: { overlay = .none })
-        case .story:
-            PersonalStoryPlayer(chapters: buildStoryChapters(rows: activityRows, theme: storyTheme, period: storyPeriod), index: $storyIndex, saved: !savedStories.isEmpty, overlay: $storyOverlay, includeMetric: $includeMetric, onClose: { overlay = .none; storyOverlay = .none }, onSave: {
-                let title = "\(storyPeriod) Story · \(storyTheme)"
-                if !savedStories.contains(title) { savedStoriesRaw = (savedStories + [title]).joined(separator: "|") }
-            }, onManage: { overlay = .manageStories })
-        case .domain(let key):
-            PersonalPage {
-                PersonalH1(text: key == "Money" ? "MyMoney" : "My \(key)")
-                let types = PersonalActivityFilters.htmlDomains35[key] ?? []
-                let rows = activityRows.filter { types.contains(PersonalActivityFilters.typeOf($0)) }
-                PersonalCard { Text("\(rows.count)").font(.jakarta(32, weight: .bold)).foregroundStyle(MomentraTokens.personal); PersonalMuted(text: "Records") }
-                if key == "Money" { PersonalGhostButton(label: "Open MyMoney") { overlay = .money } }
-                if rows.isEmpty { PersonalMuted(text: "Nothing captured here yet.") }
-                ForEach(rows) { row in
-                    PersonalCard { Text(row.title).foregroundStyle(MomentraTokens.text) }
-                }
-                PersonalGhostButton(label: "Capture something") { overlay = .qa(types.first ?? "Expense") }
-                PersonalGhostButton(label: "Back") { overlay = .none }
-            }
-        default:
-            switch destination {
-            case .pulse:
-                PersonalPulseLive(pulse: pulse, loading: previewFixture ? false : repo.loading, hideBalances: hide, previewFixture: previewFixture, onExploreMoney: { overlay = .money }, onMovement: { overlay = .domain("Fitness") }, onRecovery: { overlay = .domain("Recovery") }, onComingUp: { overlay = .domain("Time") }, onAllMoments: { overlay = .newMoment }, onAllActivity: { overlay = .activity }, onAsk: { overlay = .decision }, onReviewAttention: { overlay = .inbox }, onMoment: { overlay = .moment($0) }, onActionCenter: { overlay = .actionCenter }, onDecisionStudio: { overlay = .studio }, onConnections: { overlay = .connections }, onGear: { overlay = .settings }, onConnect: { overlay = .connections }, onCapture: { overlay = .qa("Expense") })
-            case .moments:
-                PersonalMomentsPage(moments: moments, wishes: wishes, filter: $momentFilter, onNew: { overlay = .newMoment; momentReview = false }, onWish: { overlay = .qa("Wishlist") }, onOpen: { overlay = .moment($0) }, onExploreSuggestion: { momentName = "My travel adventure"; overlay = .newMoment }, onGear: { overlay = .settings })
-            case .add:
-                PersonalAddPage(selectedFamily: $family, smartText: $smart, pendingCount: pulse.attentionCount, onAction: { overlay = .qa($0); writeError = nil; successId = nil; nested = .none; generic = GenericDraft(type: $0) }, onInterpret: { overlay = .qa("Expense"); expense.description = smart.isEmpty ? "Spent 450 on dinner" : smart }, onInbox: { overlay = .inbox })
-            case .life:
-                PersonalLifePage(period: $period, bundle: viewBundle, hideBalances: hide, onMoney: { overlay = .money }, onDomain: { overlay = .domain($0) }, onGear: { overlay = .settings })
-            case .memory:
-                PersonalMemoryPage(filter: $memFilter, storyPeriod: $storyPeriod, bundle: viewBundle, previewFixture: previewFixture, onStory: { overlay = .story; storyIndex = 0 }, onAdd: { overlay = .qa("Memory") }, onActivity: { overlay = .activity }, onStoryTheme: { storyTheme = $0; overlay = .story; storyIndex = 0 }, onGear: { overlay = .settings }, savedStories: savedStories, onManageStories: { overlay = .manageStories })
-            }
+        switch destination {
+        case .pulse:
+            PersonalPulseLive(pulse: pulse, loading: previewFixture ? false : repo.loading, hideBalances: hide, previewFixture: previewFixture, todayRows: activityRows.filter { PersonalActivityFilters.matchesDate($0, date: .Today) }, onExploreMoney: { overlay = .money }, onMovement: { overlay = .domain("Fitness") }, onRecovery: { overlay = .domain("Recovery") }, onComingUp: { overlay = .domain("Time") }, onAllMoments: { overlay = .newMoment }, onAllActivity: { overlay = .activity }, onAsk: { overlay = .decision }, onReviewAttention: { overlay = .inbox }, onMoment: { overlay = .moment($0) }, onActionCenter: { overlay = .actionCenter }, onDecisionStudio: { overlay = .studio }, onConnections: { overlay = .connections }, onGear: { overlay = .settings }, onConnect: { overlay = .connections }, onCapture: { overlay = .qa("Expense") }, onRetry: { Task { await repo.load() } })
+        case .moments:
+            PersonalMomentsPage(moments: moments, wishes: wishes, filter: $momentFilter, onNew: { overlay = .newMoment; momentReview = false }, onWish: { overlay = .qa("Wishlist") }, onOpen: { overlay = .moment($0) }, onExploreSuggestion: { momentName = "My travel adventure"; overlay = .newMoment }, onGear: { overlay = .settings })
+        case .add:
+            PersonalAddPage(selectedFamily: $family, smartText: $smart, pendingCount: pulse.attentionCount, onAction: { overlay = .qa($0); writeError = nil; successId = nil; nested = .none; generic = GenericDraft(type: $0) }, onInterpret: { overlay = .qa("Expense"); expense.description = smart.isEmpty ? "Spent 450 on dinner" : smart }, onInbox: { overlay = .inbox })
+        case .life:
+            PersonalLifePage(period: $period, bundle: viewBundle, hideBalances: hide, onMoney: { overlay = .money }, onDomain: { overlay = .domain($0) }, onDecision: { overlay = .decision }, onGear: { overlay = .settings })
+        case .memory:
+            PersonalMemoryPage(filter: $memFilter, storyPeriod: $storyPeriod, bundle: viewBundle, previewFixture: previewFixture, onStory: { overlay = .story; storyIndex = 0 }, onAdd: { overlay = .qa("Memory") }, onActivity: { overlay = .activity }, onStoryTheme: { storyTheme = $0; overlay = .story; storyIndex = 0 }, onGear: { overlay = .settings }, savedStories: savedStories, onManageStories: { overlay = .manageStories })
         }
     }
 
@@ -241,15 +214,15 @@ struct PersonalHost: View {
         case .master(let kind):
             PersonalMasterPlanningSheet(
                 kind: kind,
-                records: previewFixture ? [] : (kind == "Budgets" ? repo.bundle.budgets : (kind == "Bills" ? repo.bundle.bills : [])),
+                records: previewFixture ? [] : (kind == "Budgets" ? repo.bundle.budgets : (kind == "Bills" ? repo.bundle.bills : (kind == "Goals" ? repo.bundle.goals : []))),
                 previewFixture: previewFixture,
                 saving: saving,
                 error: writeError,
                 successId: successId,
                 momentId: repo.bundle.setupMomentId,
-                onSave: { name, amount, date in
+                onSave: { name, amount, date, editingId in
                     if previewFixture { return }
-                    Task { await saveMaster(kind: kind, name: name, amount: amount, date: date) }
+                    Task { await saveMaster(kind: kind, name: name, amount: amount, date: date, editingId: editingId) }
                 },
                 onArchive: { id in
                     if previewFixture { return }
@@ -267,7 +240,9 @@ struct PersonalHost: View {
                 PersonalGhostButton(label: "Save changes") {
                     if row.activityCode.localizedCaseInsensitiveContains("EXPENSE"), row.id.count >= 32 {
                         let expenseId = row.payload["expenseId"].flatMap { $0.isEmpty ? nil : $0 } ?? row.id
-                        Task { await finish(repo.patchExpense(expenseId, area: "P1", subcategory: "P1.1", description: detailDesc, note: nil, idem: idem)) }
+                        let area = (row.payload["lifeAreaCode"] ?? row.payload["categoryCode"]).flatMap { $0.isEmpty ? nil : $0 } ?? "P1"
+                        let subcategory = (row.payload["lifeSubcategoryCode"] ?? row.payload["subcategoryCode"]).flatMap { $0.isEmpty ? nil : $0 } ?? "P1.1"
+                        Task { await finish(repo.patchExpense(expenseId, area: area, subcategory: subcategory, description: detailDesc, note: nil, idem: idem)) }
                     } else {
                         writeError = "Edit persistence for this activity type is not confirmed until the matching PATCH route succeeds."
                     }
@@ -315,7 +290,7 @@ struct PersonalHost: View {
                     PersonalMuted(text: "Template")
                     PersonalChipRow(labels: ["Get healthier", "Plan a trip", "Manage money", "Learn something", "Relationships", "Career", "Personal challenge", "Custom"], selected: momentTemplate) { momentTemplate = $0 }
                     PersonalField(label: "Target (optional)", value: $momentTarget)
-                    PersonalField(label: "Target date", value: $momentTargetDate, placeholder: "mm/dd/yyyy")
+                    PersonalDateRow(label: "Target date", value: $momentTargetDate)
                     PersonalGhostButton(label: "Review") { momentReview = true }
                 } else {
                     PersonalCard {
@@ -345,32 +320,11 @@ struct PersonalHost: View {
                 PersonalGhostButton(label: "Add activity") { overlay = .qa("Expense") }
             }
         case .domain(let key):
-            PersonalPage {
-                PersonalH1(text: key == "Money" ? "MyMoney" : "My \(key)")
-                let types = PersonalActivityFilters.htmlDomains35[key] ?? []
-                let rows = activityRows.filter { types.contains(PersonalActivityFilters.typeOf($0)) }
-                PersonalCard { Text("\(rows.count)").font(.jakarta(32, weight: .bold)).foregroundStyle(MomentraTokens.personal); PersonalMuted(text: "Records") }
-                if key == "Money" { PersonalGhostButton(label: "Open MyMoney") { overlay = .money } }
-                if rows.isEmpty { PersonalMuted(text: "Nothing captured here yet.") }
-                ForEach(rows) { row in
-                    PersonalCard { Text(row.title).foregroundStyle(MomentraTokens.text) }
-                }
-                PersonalGhostButton(label: "Capture something") { overlay = .qa(types.first ?? "Expense") }
-                PersonalGhostButton(label: "Back") { overlay = .none }
-            }
+            let types = PersonalActivityFilters.htmlDomains35[key] ?? []
+            let rows = activityRows.filter { types.contains(PersonalActivityFilters.typeOf($0)) }
+            PersonalDomainPage(domain: key, rows: rows, onCapture: { overlay = .qa(types.first ?? "Expense") }, onMoney: { overlay = .money }, onClose: { overlay = .none })
         case .none, .qa, .settings, .prefs, .privacy, .onboard, .connections, .actionCenter, .ask, .manageStories:
-            switch destination {
-            case .pulse:
-                PersonalPulseLive(pulse: pulse, loading: previewFixture ? false : repo.loading, hideBalances: hide, previewFixture: previewFixture, onExploreMoney: { overlay = .money }, onMovement: { overlay = .domain("Fitness") }, onRecovery: { overlay = .domain("Recovery") }, onComingUp: { overlay = .domain("Time") }, onAllMoments: { overlay = .newMoment }, onAllActivity: { overlay = .activity }, onAsk: { overlay = .decision }, onReviewAttention: { overlay = .inbox }, onMoment: { overlay = .moment($0) }, onActionCenter: { overlay = .actionCenter }, onDecisionStudio: { overlay = .studio }, onConnections: { overlay = .connections }, onGear: { overlay = .settings }, onConnect: { overlay = .connections }, onCapture: { overlay = .qa("Expense") })
-            case .moments:
-                PersonalMomentsPage(moments: moments, wishes: wishes, filter: $momentFilter, onNew: { overlay = .newMoment; momentReview = false }, onWish: { overlay = .qa("Wishlist") }, onOpen: { overlay = .moment($0) }, onExploreSuggestion: { momentName = "My travel adventure"; overlay = .newMoment }, onGear: { overlay = .settings })
-            case .add:
-                PersonalAddPage(selectedFamily: $family, smartText: $smart, pendingCount: pulse.attentionCount, onAction: { overlay = .qa($0); writeError = nil; successId = nil; nested = .none; generic = GenericDraft(type: $0) }, onInterpret: { overlay = .qa("Expense"); expense.description = smart.isEmpty ? "Spent 450 on dinner" : smart }, onInbox: { overlay = .inbox })
-            case .life:
-                PersonalLifePage(period: $period, bundle: viewBundle, hideBalances: hide, onMoney: { overlay = .money }, onDomain: { overlay = .domain($0) }, onGear: { overlay = .settings })
-            case .memory:
-                PersonalMemoryPage(filter: $memFilter, storyPeriod: $storyPeriod, bundle: viewBundle, previewFixture: previewFixture, onStory: { overlay = .story; storyIndex = 0 }, onAdd: { overlay = .qa("Memory") }, onActivity: { overlay = .activity }, onStoryTheme: { storyTheme = $0; overlay = .story; storyIndex = 0 }, onGear: { overlay = .settings }, savedStories: savedStories, onManageStories: { overlay = .manageStories })
-            }
+            destinationPages
         }
     }
 
@@ -445,10 +399,10 @@ struct PersonalHost: View {
     }
 
     @ViewBuilder private func qaSheet(_ type: String) -> some View {
-        let categories = previewFixture ? PersonalTaxonomy.htmlCatsAsCategories() : repo.bundle.categories
+        let categories = (previewFixture ? PersonalTaxonomy.htmlCatsAsCategories() : repo.bundle.categories) + customCategories
         switch type {
         case "Expense":
-            PersonalExpenseSheet(draft: $expense, categories: categories, accounts: accounts, htmlVisual: true, saving: saving, error: writeError, successId: successId, hideBalances: hide, nested: $nested, onSubmit: submitExpense, onClose: { overlay = .none; nested = .none }, onMode: { overlay = .qa($0); nested = .none }, onAddAccount: { overlay = .qa("Add account"); nested = .none })
+            PersonalExpenseSheet(draft: $expense, categories: categories, accounts: accounts, htmlVisual: true, saving: saving, error: writeError, successId: successId, hideBalances: hide, nested: $nested, onSubmit: submitExpense, onClose: { overlay = .none; nested = .none }, onMode: { overlay = .qa($0); nested = .none }, onAddAccount: { overlay = .qa("Add account"); nested = .none }, onCreateCategory: { createCategory(name: $0) }, onCreateSubcategory: { parent, name in createSubcategory(parent: parent, name: name) })
         case "Add account":
             PersonalAddAccountSheet(name: $accName, type: $accType, currency: $accCur, saving: saving, error: writeError, successId: successId, onSubmit: {
                 if saving { return }
@@ -461,39 +415,55 @@ struct PersonalHost: View {
                 wishDraft = ""; overlay = .none
             }, onClose: { overlay = .none }, onMode: { overlay = .qa($0); nested = .none })
         default:
-            PersonalGenericQaSheet(draft: $generic, accounts: accounts, saving: saving, error: writeError, successId: successId, gatedReason: gated(type), hideBalances: hide, nested: $nested, onSubmit: { submitGeneric(type) }, onClose: { overlay = .none; nested = .none }, onMode: { overlay = .qa($0); nested = .none; generic = GenericDraft(type: $0) }, onAddAccount: { overlay = .qa("Add account"); nested = .none })
+            PersonalGenericQaSheet(draft: $generic, categories: categories, accounts: accounts, saving: saving, error: writeError, successId: successId, gatedReason: gated(type), hideBalances: hide, nested: $nested, onSubmit: { submitGeneric(type) }, onClose: { overlay = .none; nested = .none }, onMode: { overlay = .qa($0); nested = .none; generic = GenericDraft(type: $0) }, onAddAccount: { overlay = .qa("Add account"); nested = .none }, onCreateCategory: { createCategory(name: $0) }, onCreateSubcategory: { parent, name in createSubcategory(parent: parent, name: name) })
                 .onAppear { generic.type = type }
         }
     }
 
     private func submitExpense() {
-        if saving { return }
+        if saving || successId != nil { return }
         if !personalAmountOk(expense.amount, allowZero: false) { writeError = "Enter a valid amount"; return }
         if expense.categoryCode.isEmpty || expense.subcategoryCode.isEmpty { writeError = "Choose category and subcategory"; return }
         if accounts.isEmpty { writeError = "Money posting requires an eligible account. Add an account first."; return }
         if expense.accountId.count < 32 { writeError = "Choose the account this expense belongs to"; return }
-        saving = true; writeError = nil; successId = nil
+        saving = true; writeError = nil
         Task {
-            await finish(repo.createExpense(amount: expense.amount, currency: expense.currency, description: expense.description, area: expense.categoryCode, subcategory: expense.subcategoryCode, effectiveAt: personalIsoDate(expense.date), paymentSource: expense.accountId, note: expense.notes, idem: idem, accountId: expense.accountId))
+            await finish(repo.createExpense(amount: expense.amount, currency: expense.currency, description: expense.description, area: expense.categoryCode, subcategory: expense.subcategoryCode, effectiveAt: personalOffsetDateTime(expense.date), paymentSource: expense.accountId, note: expense.notes, idem: idem, accountId: expense.accountId))
         }
     }
 
     private func submitGeneric(_ type: String) {
-        if saving { return }
-        saving = true; writeError = nil; successId = nil
+        if saving || successId != nil { return }
+        saving = true; writeError = nil
         let momentId = repo.bundle.setupMomentId
         Task {
             let result: PersonalWriteResult
             switch type {
             case "Refund":
-                let expenseRow = activityRows.first(where: {
-                    $0.activityCode.localizedCaseInsensitiveContains("EXPENSE") && $0.id.count >= 32
+                let candidates = activityRows.filter {
+                    ($0.activityCode.localizedCaseInsensitiveContains("EXPENSE")
+                        || $0.typeLabel.caseInsensitiveCompare("Expense") == .orderedSame
+                        || $0.typeLabel.caseInsensitiveCompare("Pay bill") == .orderedSame)
+                        && !$0.activityCode.localizedCaseInsensitiveContains("REFUND")
+                        && $0.payload["status"] != "VOIDED"
+                }
+                let needle = generic.description.trimmingCharacters(in: .whitespacesAndNewlines)
+                let matched = needle.isEmpty ? nil : candidates.first(where: {
+                    $0.title.localizedCaseInsensitiveContains(needle)
+                        || ($0.payload["merchantName"] ?? "").localizedCaseInsensitiveContains(needle)
                 })
-                let payloadId = expenseRow?.payload["expenseId"] ?? ""
-                let expenseId = payloadId.isEmpty ? (expenseRow?.id ?? "") : payloadId
+                let expenseRow = matched ?? candidates.max(by: { $0.occurredAt < $1.occurredAt })
+                let payloadId = expenseRow?.payload["expenseId"]
+                    ?? expenseRow?.payload["paymentExpenseId"]
+                    ?? ""
+                let expenseId: String = {
+                    if !payloadId.isEmpty { return payloadId }
+                    guard let id = expenseRow?.id, id.count >= 32 else { return "" }
+                    return id
+                }()
                 if expenseId.isEmpty {
                     result = .failed("Refund needs a recorded expense id from the live activity feed.")
-                } else if !generic.amount.isEmpty && !personalAmountOk(generic.amount, allowZero: true) {
+                } else if !personalAmountOk(generic.amount, allowZero: true) {
                     result = .failed("Enter a valid refund amount or leave amount blank for a full refund.")
                 } else {
                     result = await repo.refundExpense(expenseId, amount: generic.amount.isEmpty ? nil : generic.amount, idem: idem)
@@ -520,25 +490,77 @@ struct PersonalHost: View {
                     result = await repo.createObservation(momentId: momentId!, observationType: "MOOD", activityTypeCode: nil, durationMinutes: nil, feelingStateCode: feeling, note: generic.description.isEmpty ? generic.mood : generic.description, idem: idem)
                 }
             case "Experience":
-                result = momentId == nil ? .failed("Activate Lifestyle before posting an experience.") : await repo.createLifestyle(momentId: momentId!, title: generic.description, note: generic.notes, occurredAt: personalIsoDate(Date()), idem: idem)
+                result = momentId == nil ? .failed("Activate Lifestyle before posting an experience.") : await repo.createLifestyle(momentId: momentId!, title: generic.description, note: generic.notes, occurredAt: personalOffsetDateTime(generic.date), idem: idem)
             case "Connection":
-                result = momentId == nil ? .failed("Activate Relationships before posting a connection.") : await repo.createRelationship(momentId: momentId!, displayName: generic.description, note: generic.notes, occurredAt: personalIsoDate(Date()), idem: idem)
+                result = momentId == nil ? .failed("Activate Relationships before posting a connection.") : await repo.createRelationship(momentId: momentId!, displayName: generic.description, note: generic.notes, occurredAt: personalOffsetDateTime(generic.date), idem: idem)
             case "Learning":
-                result = momentId == nil ? .failed("Activate Future Building before posting learning.") : await repo.createFutureItem(momentId: momentId!, kind: "LEARNING", title: generic.description, note: generic.notes, idem: idem)
+                result = momentId == nil ? .failed("Activate Future Building before posting learning.") : await repo.createFutureItem(momentId: momentId!, kind: "LEARNING", title: generic.description, note: generic.notes, idem: idem, targetDate: personalIsoLocalDate(generic.date))
             case "Milestone":
-                result = momentId == nil ? .failed("Activate a Personal moment before posting a milestone.") : await repo.createMilestone(momentId: momentId!, title: generic.description, idem: idem)
+                let futureId = repo.bundle.futureMomentId ?? momentId
+                result = futureId == nil ? .failed("Activate a Personal moment before posting a milestone.") : await repo.createMilestone(momentId: futureId!, title: generic.description, idem: idem)
             case "Pay bill":
                 if previewFixture { result = .failed("Preview fixtures stay isolated from production writes.") }
                 else if momentId == nil { result = .failed("Activate a Personal moment before paying a bill.") }
                 else if !personalAmountOk(generic.amount, allowZero: false) { result = .failed("Enter a valid bill amount.") }
                 else if generic.accountId.count < 32 { result = .failed("Select an account before paying this bill.") }
-                else { result = await repo.payBill(momentId: momentId!, title: generic.description, amount: generic.amount, currency: "INR", accountId: generic.accountId, dueAt: personalIsoDate(Date()), idem: idem) }
+                else {
+                    result = await repo.payBill(momentId: momentId!, title: generic.description, amount: generic.amount, currency: "INR", accountId: generic.accountId, dueAt: personalOffsetDateTime(generic.date), idem: idem, existingBillId: pendingBillId)
+                    if case let .failed(message) = result {
+                        if let recovered = message.split(separator: " ").drop(while: { $0 != "Bill" }).dropFirst().first,
+                           recovered.count >= 32, message.contains("remains unpaid") {
+                            pendingBillId = String(recovered)
+                        }
+                    } else {
+                        pendingBillId = nil
+                    }
+                }
             case "New goal":
-                result = momentId == nil ? .failed("Activate a Personal moment before posting a goal.") : await repo.createGoal(momentId: momentId!, title: generic.description, note: generic.notes, idem: idem, targetAt: personalIsoDate(Date()), targetAmount: generic.intensity.caseInsensitiveCompare("Amount") == .orderedSame ? generic.duration : nil)
+                let ensured = await repo.ensureFutureMoment(existingId: repo.bundle.futureMomentId, title: generic.description, idem: "\(idem)-future")
+                if case let .failed(message) = ensured { result = .failed(message) }
+                else if case let .confirmed(futureId) = ensured {
+                    result = await repo.createGoal(momentId: futureId, title: generic.description, note: generic.notes, idem: idem, targetAt: personalOffsetDateTime(generic.date), targetAmount: generic.intensity.caseInsensitiveCompare("Amount") == .orderedSame ? generic.duration : nil)
+                } else { result = .failed("Goal needs a Future moment.") }
             default:
                 result = .failed(gated(type) ?? "This Quick Add is composed from V4.5. No verified write route is mounted for it on HEAD.")
             }
             await finish(result)
+        }
+    }
+
+    private func createCategory(name: String) {
+        if saving { return }
+        saving = true; writeError = nil
+        Task {
+            do {
+                let data = try await PersonalAPI.postJSON("v1/personal/expense-categories", body: ["label": name], idempotencyKey: idem)
+                customCategories.append(PersonalCategory(code: (data["categoryCode"] as? String) ?? name.uppercased(), label: name, subcategories: []))
+                if previewFixture { /* no-op */ }
+            } catch {
+                writeError = PersonalAPI.writeMessage(error, label: "Category")
+            }
+            saving = false
+        }
+    }
+
+    private func createSubcategory(parent: String, name: String) {
+        if saving { return }
+        saving = true; writeError = nil
+        Task {
+            do {
+                let data = try await PersonalAPI.postJSON("v1/personal/expense-subcategories", body: ["categoryCode": parent, "label": name], idempotencyKey: idem)
+                let sub = PersonalSubcategory(code: (data["subcategoryCode"] as? String) ?? name.uppercased(), label: name, areaCode: parent)
+                if let idx = customCategories.firstIndex(where: { $0.label == parent || $0.code == parent }) {
+                    customCategories[idx].subcategories.append(sub)
+                } else if let cat = repo.bundle.categories.first(where: { $0.label == parent }) {
+                    customCategories.append(PersonalCategory(code: cat.code, label: cat.label, subcategories: [sub]))
+                } else {
+                    customCategories.append(PersonalCategory(code: parent, label: parent, subcategories: [sub]))
+                }
+                if previewFixture { /* no-op */ }
+            } catch {
+                writeError = PersonalAPI.writeMessage(error, label: "Subcategory")
+            }
+            saving = false
         }
     }
 
@@ -559,28 +581,40 @@ struct PersonalHost: View {
         switch result {
         case .confirmed(let id):
             successId = id
-            idem = UUID().uuidString
+            // Keep the confirmed idempotency key until the sheet closes so a
+            // repeated Save cannot create a second bill/budget/expense effect.
             await repo.reload()
         case .failed(let message):
-            writeError = message
+            writeError = PersonalLoadCopy.friendlyHttpError(message) ?? message
         }
     }
 
-    @MainActor private func saveMaster(kind: String, name: String, amount: String, date: String) async {
-        if saving { return }
+    @MainActor private func saveMaster(kind: String, name: String, amount: String, date: String, editingId: String? = nil) async {
+        if saving || successId != nil { return }
         saving = true
         writeError = nil
-        successId = nil
         let result: PersonalWriteResult
         if kind == "Budgets" {
             if !personalAmountOk(amount, allowZero: false) { result = .failed("Enter a valid budget amount.") }
-            else { result = await repo.createBudget(name: name, amount: amount, currency: "INR", periodStart: date.count == 10 ? date : nil, periodEnd: nil, idem: idem) }
+            else if let editingId, !editingId.isEmpty { result = await repo.patchBudget(editingId, name: name, amount: amount, idem: idem) }
+            else { result = await repo.createBudget(name: name, amount: amount, currency: "INR", periodStart: personalIsoLocalDate(date), periodEnd: nil, idem: idem) }
         } else if kind == "Bills" {
             if repo.bundle.setupMomentId == nil { result = .failed("Activate a Personal moment before saving a bill.") }
             else if !personalAmountOk(amount, allowZero: false) { result = .failed("Enter a valid bill amount.") }
             else {
-                let due = date.isEmpty ? nil : (date.contains("T") ? date : "\(date)T00:00:00.000Z")
-                result = await repo.createBill(momentId: repo.bundle.setupMomentId!, title: name, amount: amount, currency: "INR", dueAt: due, accountId: repo.bundle.accounts.first?.id, idem: idem)
+                let due = personalOffsetDateTime(date)
+                if let editingId, !editingId.isEmpty { result = await repo.patchBill(editingId, title: name, amount: amount, dueAt: due, idem: idem) }
+                else { result = await repo.createBill(momentId: repo.bundle.setupMomentId!, title: name, amount: amount, currency: "INR", dueAt: due, accountId: repo.bundle.accounts.first?.id, idem: idem) }
+            }
+        } else if kind == "Goals" {
+            let due = personalOffsetDateTime(date)
+            if let editingId, !editingId.isEmpty { result = await repo.patchGoal(editingId, title: name, targetAt: due, targetAmount: amount.isEmpty ? nil : amount, idem: idem) }
+            else {
+                let ensured = await repo.ensureFutureMoment(existingId: repo.bundle.futureMomentId, title: name, idem: "\(idem)-future")
+                if case let .failed(message) = ensured { result = .failed(message) }
+                else if case let .confirmed(futureId) = ensured {
+                    result = await repo.createGoal(momentId: futureId, title: name, note: nil, idem: idem, targetAt: due, targetAmount: amount.isEmpty ? nil : amount)
+                } else { result = .failed("Goal needs a Future moment.") }
             }
         } else {
             result = .failed("Create is gated until the matching HEAD route is verified.")
@@ -596,6 +630,7 @@ struct PersonalHost: View {
         let result: PersonalWriteResult
         if kind == "Budgets" { result = await repo.archiveBudget(id, idem: idem) }
         else if kind == "Bills" { result = await repo.cancelBill(id, idem: idem) }
+        else if kind == "Goals" { result = await repo.archiveGoal(id, idem: idem) }
         else { result = .failed("This collection stays fail-closed.") }
         await finish(result)
     }
@@ -609,45 +644,53 @@ private struct PersonalMasterPlanningSheet: View {
     var error: String?
     var successId: String?
     var momentId: String?
-    var onSave: (String, String, String) -> Void
+    var onSave: (String, String, String, String?) -> Void
     var onArchive: (String) -> Void
     var onClose: () -> Void
     @State private var name = ""
     @State private var amount = ""
     @State private var date = ""
+    @State private var editingId: String? = nil
 
     var body: some View {
+        let liveKind = kind == "Budgets" || kind == "Bills" || kind == "Goals"
         PersonalSheet(title: kind == "Reports" ? "Money reports" : kind, scene: "money", onClose: onClose) {
             if previewFixture { PersonalMuted(text: "PREVIEW_FIXTURE · gallery composition, not production planning records") }
-            if kind != "Budgets" && kind != "Bills" {
+            if !liveKind {
                 PersonalMuted(text: "No \(kind.lowercased()) yet")
                 PersonalField(label: "Name", value: $name)
                 PersonalField(label: "Amount", value: $amount)
-                PersonalField(label: "Due / target date", value: $date)
+                PersonalDateRow(label: "Due / target date", value: $date)
                 PersonalMuted(text: "Create is gated until the matching HEAD route is verified.")
                 PersonalGhostButton(label: "Save") {}
             } else {
                 if records.isEmpty {
-                    PersonalMuted(text: kind == "Bills" ? "No upcoming bills" : "No spending plan")
+                    PersonalMuted(text: kind == "Bills" ? "No upcoming bills" : (kind == "Goals" ? "No personal goals" : "No spending plan"))
                 } else {
                     ForEach(records) { row in
                         PersonalCard {
                             Text(row.title).foregroundStyle(MomentraTokens.text)
                             PersonalMuted(text: "\(row.amountLabel) · \(row.detail.isEmpty ? row.status : row.detail)")
                             if !previewFixture && !["ARCHIVED", "CANCELLED", "PAID", "VOIDED"].contains(row.status) {
-                                PersonalGhostButton(label: kind == "Budgets" ? "Archive" : "Cancel") { onArchive(row.id) }
+                                PersonalGhostButton(label: "Edit") {
+                                    editingId = row.id
+                                    name = row.title
+                                    amount = row.amountLabel.filter { $0.isNumber || $0 == "." }
+                                }
+                                PersonalGhostButton(label: kind == "Bills" ? "Cancel" : "Archive") { onArchive(row.id) }
                             }
                         }
                     }
                 }
                 PersonalField(label: "Name", value: $name)
                 PersonalField(label: "Amount", value: $amount)
-                PersonalField(label: "Due / target date", value: $date)
+                PersonalDateRow(label: "Due / target date", value: $date)
                 if kind == "Bills" && momentId == nil { PersonalMuted(text: "Activate a Personal moment before saving a bill.") }
+                if let editingId { PersonalMuted(text: "Editing \(editingId)") }
                 if let error { PersonalMuted(text: error) }
                 if let successId { PersonalMuted(text: "Saved \(successId)") }
-                PersonalGhostButton(label: saving ? "Saving…" : "Save") {
-                    if !previewFixture && !saving { onSave(name, amount, date) }
+                PersonalGhostButton(label: saving ? "Saving…" : (editingId != nil ? "Save changes" : "Save")) {
+                    if !previewFixture && !saving { onSave(name, amount, date, editingId) }
                 }
             }
         }

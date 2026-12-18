@@ -3,6 +3,18 @@ import FirebaseAuth
 
 enum APIClient {
     static var baseURL: URL {
+        #if DEBUG
+        if let override = ProcessInfo.processInfo.environment["MOMENTRA_DEBUG_API_BASE_URL"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           !override.isEmpty {
+            let normalized = override.hasSuffix("/") ? override : override + "/"
+            if let url = URL(string: normalized),
+               let scheme = url.scheme?.lowercased(),
+               scheme == "https" || (scheme == "http" && ["127.0.0.1", "localhost"].contains(url.host ?? "")) {
+                return url
+            }
+        }
+        #endif
         let raw = Bundle.main.object(forInfoDictionaryKey: "MomentraAPIBaseURL") as? String
             ?? "https://api.momentra.tech/"
         let normalized = raw.hasSuffix("/") ? raw : raw + "/"

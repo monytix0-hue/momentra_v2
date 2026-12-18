@@ -54,6 +54,8 @@ struct PersonalLoadBundle {
     var budgets: [PersonalPlanningRecord] = []
     var bills: [PersonalPlanningRecord] = []
     var goals: [PersonalPlanningRecord] = []
+    var futureMomentId: String? = nil
+    var planningUnavailable = false
 }
 
 @MainActor
@@ -114,11 +116,13 @@ final class PersonalRepository: ObservableObject {
         next.moments = parseMoments(momentsJson)
         next.activity = parseActivity(activityJson)
         next.setupMomentId = next.moments.first?.id
+        next.futureMomentId = next.moments.first(where: { $0.typeCode.hasPrefix("FUTURE_") })?.id
+        next.planningUnavailable = errors.contains(where: { $0.hasPrefix("budgets ") || $0.hasPrefix("bills ") || $0.hasPrefix("goals ") })
         next.attentionItems = ((attentionJson?["items"] as? [[String: Any]]) ?? []).compactMap { $0["title"] as? String ?? $0["message"] as? String }
         next.budgets = parsePlanning(budgetsJson, idKey: "budgetId", titleKey: "name", amountKey: "remainingAmount")
         next.bills = parsePlanning(billsJson, idKey: "billId", titleKey: "title", amountKey: "amount")
         next.goals = parsePlanning(goalsJson, idKey: "goalId", titleKey: "title", amountKey: "progressPercent")
-        next.pulse = mapPulse(pulseJson, experienceJson, next.moments, next.activity, errors.first, next.budgets)
+        next.pulse = mapPulse(pulseJson, experienceJson, next.moments, next.activity, errors.first, next.budgets, next.planningUnavailable)
         next.errors = errors
         bundle = next
         loading = false
@@ -129,12 +133,14 @@ final class PersonalRepository: ObservableObject {
 
         func safe(_ label: String, _ block: () async throws -> [String: Any]) async -> [String: Any]? {
             do { return try await block() } catch {
+                print("MomentraPersonal \(label): \(error)")
                 errors.append("\(label) unavailable")
                 return nil
             }
         }
         func safeAny(_ label: String, _ block: () async throws -> Any) async -> Any? {
             do { return try await block() } catch {
+                print("MomentraPersonal \(label): \(error)")
                 errors.append("\(label) unavailable")
                 return nil
             }
@@ -266,9 +272,10 @@ final class PersonalRepository: ObservableObject {
         } catch { return .failed("connection could not be saved") }
     }
 
-    func createFutureItem(momentId: String, kind: String, title: String, note: String?, idem: String) async -> PersonalWriteResult {
+    func createFutureItem(momentId: String, kind: String, title: String, note: String?, idem: String, targetDate: String? = nil) async -> PersonalWriteResult {
         var body: [String: Any] = ["kind": kind, "title": title.isEmpty ? kind : title]
         if let note, !note.isEmpty { body["description"] = note }
+        if let targetDate, !targetDate.isEmpty { body["targetDate"] = targetDate }
         do {
             let data = try await PersonalAPI.postJSON("v1/moments/\(momentId)/future-items", body: body, idempotencyKey: idem)
             return PersonalAPI.confirm(data, label: "future")
@@ -323,14 +330,66 @@ final class PersonalRepository: ObservableObject {
         } catch { return .failed(PersonalAPI.writeMessage(error, label: "bill")) }
     }
 
-    func payBill(momentId: String, title: String, amount: String, currency: String, accountId: String, dueAt: String?, idem: String) async -> PersonalWriteResult {
+    func payBill(momentId: String, title: String, amount: String, currency: String, accountId: String, dueAt: String?, idem: String, existingBillId: String? = nil) async -> PersonalWriteResult {
         guard accountId.count >= 32 else { return .failed("Select an account before paying this bill.") }
-        let created = await createBill(momentId: momentId, title: title, amount: amount, currency: currency, dueAt: dueAt, accountId: accountId, idem: idem)
-        guard case let .confirmed(billId) = created else { return created }
+        let billId: String
+        if let existingBillId, !existingBillId.isEmpty {
+            billId = existingBillId
+        } else {
+            let created = await createBill(momentId: momentId, title: title, amount: amount, currency: currency, dueAt: dueAt, accountId: accountId, idem: idem)
+            guard case let .confirmed(createdId) = created else { return created }
+            billId = createdId
+        }
         do {
             let data = try await PersonalAPI.postJSON("v1/personal/bills/\(billId)/mark-paid", body: ["financialAccountId": accountId], idempotencyKey: "\(idem)-pay")
             return PersonalAPI.confirm(data, label: "bill-pay")
-        } catch { return .failed(PersonalAPI.writeMessage(error, label: "bill-pay")) }
+        } catch {
+            return .failed("\(PersonalAPI.writeMessage(error, label: "bill-pay")) Bill \(billId) remains unpaid.")
+        }
+    }
+
+    func patchBudget(_ budgetId: String, name: String, amount: String, idem: String) async -> PersonalWriteResult {
+        var body: [String: Any] = [:]
+        if !name.isEmpty { body["name"] = name }
+        if !amount.isEmpty { body["amount"] = amount }
+        do {
+            let data = try await PersonalAPI.patchJSON("v1/personal/budgets/\(budgetId)", body: body, idempotencyKey: idem)
+            return PersonalAPI.confirm(data, label: "budget")
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "budget")) }
+    }
+
+    func patchBill(_ billId: String, title: String, amount: String, dueAt: String?, idem: String) async -> PersonalWriteResult {
+        var body: [String: Any] = [:]
+        if !title.isEmpty { body["title"] = title }
+        if !amount.isEmpty { body["amount"] = amount }
+        if let dueAt, !dueAt.isEmpty { body["dueAt"] = dueAt }
+        do {
+            let data = try await PersonalAPI.patchJSON("v1/personal/bills/\(billId)", body: body, idempotencyKey: idem)
+            return PersonalAPI.confirm(data, label: "bill")
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "bill")) }
+    }
+
+    func patchGoal(_ goalId: String, title: String, targetAt: String?, targetAmount: String?, idem: String) async -> PersonalWriteResult {
+        var body: [String: Any] = [:]
+        if !title.isEmpty { body["title"] = title }
+        if let targetAt, !targetAt.isEmpty { body["targetAt"] = targetAt }
+        if let targetAmount, !targetAmount.isEmpty {
+            body["targetAmount"] = targetAmount
+            body["currencyCode"] = "INR"
+        }
+        do {
+            let data = try await PersonalAPI.patchJSON("v1/personal/goals/\(goalId)", body: body, idempotencyKey: idem)
+            return PersonalAPI.confirm(data, label: "goal")
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "goal")) }
+    }
+
+    func ensureFutureMoment(existingId: String?, title: String, idem: String) async -> PersonalWriteResult {
+        if let existingId, !existingId.isEmpty { return .confirmed(existingId) }
+        do {
+            let data = try await PersonalAPI.postJSON("v1/personal/setups/FUTURE_BUILDING/activate", body: ["title": title.isEmpty ? "Goal" : title, "timezone": "UTC"], idempotencyKey: idem)
+            if let momentId = data["momentId"] as? String, !momentId.isEmpty { return .confirmed(momentId) }
+            return .failed("Future setup did not return a moment id.")
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "setup")) }
     }
 
     func archiveGoal(_ goalId: String, idem: String) async -> PersonalWriteResult {
@@ -419,7 +478,7 @@ final class PersonalRepository: ObservableObject {
         }
     }
 
-    private func mapPulse(_ pulse: [String: Any]?, _ experience: [String: Any]?, _ moments: [PersonalMomentCard], _ activity: [PersonalActivityRow], _ loadError: String?, _ budgets: [PersonalPlanningRecord]) -> PersonalPulseSnapshot {
+    private func mapPulse(_ pulse: [String: Any]?, _ experience: [String: Any]?, _ moments: [PersonalMomentCard], _ activity: [PersonalActivityRow], _ loadError: String?, _ budgets: [PersonalPlanningRecord], _ planningUnavailable: Bool) -> PersonalPulseSnapshot {
         var snap = PersonalPulseSnapshot()
         snap.attentionCount = pulse?["attentionCount"] as? Int ?? 0
         let payload = pulse?["widgetPayload"] as? [String: Any]
@@ -435,10 +494,14 @@ final class PersonalRepository: ObservableObject {
             snap.remainingLabel = MoneyFormat.grouped("\(remaining)")
         } else if let first = budgets.first {
             snap.remainingLabel = first.amountLabel
+        } else if planningUnavailable {
+            snap.remainingLabel = "—"
         }
-        snap.moneyHint = snap.remainingLabel != "—"
-            ? "Room in your spending plan · \(snap.remainingLabel) remaining"
-            : (snap.spendLabel == "—" ? "Room in your spending plan — no recorded spend yet" : "Room in your spending plan")
+        snap.moneyHint = planningUnavailable && snap.remainingLabel == "—"
+            ? "Room in your spending plan"
+            : (snap.remainingLabel != "—"
+                ? "Room in your spending plan · \(snap.remainingLabel) remaining"
+                : (snap.spendLabel == "—" ? "Room in your spending plan — no recorded spend yet" : "Room in your spending plan"))
         snap.workoutMinutes = PersonalPulseMapper.workoutMinutesToday(activity)
         snap.sleepMinutes = PersonalPulseMapper.sleepMinutesToday(activity)
         let coming = PersonalPulseMapper.comingUp(activity)
@@ -447,7 +510,7 @@ final class PersonalRepository: ObservableObject {
         snap.journeys = Array(moments.prefix(2))
         snap.todayActivity = PersonalPulseMapper.todayActivity(activity)
         snap.cold = activity.isEmpty && (pulse?["projectionVersion"] as? Int ?? 0) == 0
-        snap.loadError = loadError
+        snap.loadError = PersonalLoadCopy.userFacingError(loadError)
         return snap
     }
 }

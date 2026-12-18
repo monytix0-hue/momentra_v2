@@ -16,7 +16,8 @@ struct GlobalSettingsHostView: View {
     var onSignOut: () -> Void
 
     var body: some View {
-        MomentraCanvas {
+        ZStack {
+            UnifiedObsidian.canvas.ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     switch page {
@@ -62,7 +63,7 @@ struct GlobalSettingsHostView: View {
                 Text("›").foregroundStyle(MomentraTokens.muted)
             }
             .padding(14)
-            .background(MomentraTokens.card)
+            .background(UnifiedObsidian.raised)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -111,6 +112,9 @@ struct GlobalSignedOutHostView: View {
                         await auth.signInGoogle(presenting: presenter)
                     }
                 }
+            },
+            onApple: {
+                Task { await auth.signInApple() }
             },
             onSignUp: { name, email, password in
                 Task { await auth.signUp(fullName: name, email: email, password: password) }

@@ -1,5 +1,6 @@
 package com.example.momentra.ui.personal
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -25,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.*
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,11 +78,12 @@ data class GenericDraft(
     val wake: String = "06:30",
     val quality: String = "Okay",
     val categoryLabel: String = "",
+    val subcategoryLabel: String = "",
     val moreOpen: Boolean = false,
     val momentLink: String = "None",
 )
 
-enum class NestedPicker { None, Category, Subcategory, Account, ToAccount, Kind }
+enum class NestedPicker { None, Category, Subcategory, Account, ToAccount, Kind, NewCategory, NewSubcategory }
 
 @Composable
 fun PersonalExpenseSheet(
@@ -96,6 +102,8 @@ fun PersonalExpenseSheet(
     onClose: () -> Unit,
     onMode: (String) -> Unit = {},
     onAddAccount: () -> Unit = {},
+    onCreateCategory: (String) -> Unit = {},
+    onCreateSubcategory: (String, String) -> Unit = { _, _ -> },
 ) {
     val selectedAccount = accounts.firstOrNull { it.id == draft.accountId }
         ?: accounts.firstOrNull { it.name == draft.accountLabel }
@@ -109,8 +117,12 @@ fun PersonalExpenseSheet(
         scene = "money",
         footer = {
             MomentraPrimaryButton(
-                label = if (saving) "Saving…" else "Save Expense",
-                enabled = !saving,
+                label = when {
+                    saving -> "Saving…"
+                    successId != null -> "Saved"
+                    else -> "Save Expense"
+                },
+                enabled = !saving && successId == null,
                 loading = saving,
                 onClick = onSubmit,
             )
@@ -155,7 +167,7 @@ fun PersonalExpenseSheet(
             )
         }
         PersonalWhenRow(draft.date) { onDraft(draft.copy(date = it)) }
-        PersonalField("Date", draft.date, { onDraft(draft.copy(date = it)) })
+        PersonalDateRow("Date", draft.date, { onDraft(draft.copy(date = it)) })
         Text(
             if (draft.moreOpen) "More details ▾" else "More details ▸",
             color = MomentraTokens.Text,
@@ -180,14 +192,14 @@ fun PersonalExpenseSheet(
             val cat = categories.first { it.label == label }
             onDraft(draft.copy(categoryCode = cat.code, categoryLabel = cat.label, subcategoryCode = "", subcategoryLabel = ""))
             onNested(NestedPicker.None)
-        }, { onNested(NestedPicker.None) })
+        }, { onNested(NestedPicker.None) }, createLabel = "+ Add category", onCreate = { onNested(NestedPicker.NewCategory) })
         NestedPicker.Subcategory -> {
             val subs = categories.firstOrNull { it.code == draft.categoryCode }?.subcategories.orEmpty()
             PickerSheet("Choose subcategory", subs.map { it.label }, draft.subcategoryLabel, { label ->
                 val sub = subs.first { it.label == label }
                 onDraft(draft.copy(subcategoryCode = sub.code, subcategoryLabel = sub.label))
                 onNested(NestedPicker.None)
-            }, { onNested(NestedPicker.None) })
+            }, { onNested(NestedPicker.None) }, createLabel = "+ Add subcategory", onCreate = { onNested(NestedPicker.NewSubcategory) })
         }
         NestedPicker.Account -> PickerSheet(
             "Choose account",
@@ -266,8 +278,52 @@ fun PickerSheet(
 }
 
 @Composable
+fun PersonalNewCategorySheet(
+    parent: String?,
+    onCreate: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    var name by remember { mutableStateOf("") }
+    PersonalSheet("New category", onClose) {
+        PersonalMuted("This category is added for you only, on this account.")
+        PersonalField("Name", name, { name = it }, "e.g. Household")
+        MomentraPrimaryButton(
+            label = "Create",
+            enabled = name.isNotBlank(),
+            onClick = {
+                val trimmed = name.trim()
+                if (trimmed.isNotEmpty()) onCreate(trimmed)
+            },
+        )
+    }
+}
+
+@Composable
+fun PersonalNewSubcategorySheet(
+    parent: String?,
+    onCreate: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    var name by remember { mutableStateOf("") }
+    PersonalSheet("New subcategory", onClose) {
+        if (!parent.isNullOrBlank()) PersonalMuted("Adding under · $parent")
+        PersonalMuted("This subcategory is added for you only, on this account.")
+        PersonalField("Name", name, { name = it }, "e.g. Groceries")
+        MomentraPrimaryButton(
+            label = "Create",
+            enabled = name.isNotBlank(),
+            onClick = {
+                val trimmed = name.trim()
+                if (trimmed.isNotEmpty()) onCreate(trimmed)
+            },
+        )
+    }
+}
+
+@Composable
 fun PersonalGenericQaSheet(
     draft: GenericDraft,
+    categories: List<PersonalCategory>,
     accounts: List<PersonalAccount>,
     htmlVisual: Boolean,
     saving: Boolean,
@@ -282,6 +338,8 @@ fun PersonalGenericQaSheet(
     onClose: () -> Unit,
     onMode: (String) -> Unit = {},
     onAddAccount: () -> Unit = {},
+    onCreateCategory: (String) -> Unit = {},
+    onCreateSubcategory: (String, String) -> Unit = { _, _ -> },
 ) {
     val financial = draft.type in setOf("Income", "Transfer", "Save money", "Pay bill", "Refund", "Investment", "Adjust balance", "Gift")
     val fitness = draft.type in setOf("Workout", "Recovery", "Sleep", "Learning", "Meditation")
@@ -297,8 +355,12 @@ fun PersonalGenericQaSheet(
         scene = qaFamilyScene(draft.type),
         footer = {
             MomentraPrimaryButton(
-                label = if (saving) "Saving…" else "Save ${draft.type}",
-                enabled = !saving,
+                label = when {
+                    saving -> "Saving…"
+                    successId != null -> "Saved"
+                    else -> "Save ${draft.type}"
+                },
+                enabled = !saving && successId == null,
                 loading = saving,
                 onClick = onSubmit,
             )
@@ -343,6 +405,9 @@ fun PersonalGenericQaSheet(
                 PersonalSelector("Category", draft.categoryLabel.ifBlank { draft.category }, iconId = semanticIconFor(draft.categoryLabel.ifBlank { draft.category })) {
                     onNested(NestedPicker.Category)
                 }
+                PersonalSelector("Subcategory", draft.subcategoryLabel, iconId = semanticIconFor(draft.subcategoryLabel)) {
+                    onNested(NestedPicker.Subcategory)
+                }
             }
             if (draft.type == "Save money") {
                 PersonalSelector("Saving towards", draft.extra.ifBlank { "Choose" }, iconId = "semantic-pig") { }
@@ -368,19 +433,15 @@ fun PersonalGenericQaSheet(
         }
         if (draft.type == "Mood") {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                listOf("Happy", "Calm", "Focused", "Neutral", "Low").forEach { mood ->
+                moods.forEachIndexed { i, mood ->
                     val on = draft.mood == mood || (draft.mood.isBlank() && mood == "Calm")
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clickable { onDraft(draft.copy(mood = mood)) }) {
-                        Box(
-                            Modifier
-                                .size(44.dp)
-                                .clip(CircleShape)
-                                .border(if (on) 2.dp else 1.dp, if (on) MomentraTokens.Personal else Color(0xFF304D64), CircleShape)
-                                .background(if (on) Color(0xFF193B50) else Color(0xFF223346)),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text(mood.take(1), color = if (on) MomentraTokens.Personal else MomentraTokens.Text, fontWeight = FontWeight.Bold)
-                        }
+                        MoodSmiley(
+                            mood = mood,
+                            color = moodColors[i % moodColors.size],
+                            selected = on,
+                            modifier = Modifier.size(56.dp),
+                        )
                         Text(mood, color = MomentraTokens.Muted, fontSize = 11.sp)
                     }
                 }
@@ -417,7 +478,7 @@ fun PersonalGenericQaSheet(
             PersonalField("Details", draft.notes, { onDraft(draft.copy(notes = it)) }, "Optional details")
         }
         PersonalWhenRow(draft.date) { onDraft(draft.copy(date = it)) }
-        PersonalField("Date", draft.date, { onDraft(draft.copy(date = it)) })
+        PersonalDateRow("Date", draft.date, { onDraft(draft.copy(date = it)) })
         Text(
             if (draft.moreOpen) "More details ▾" else "More details ▸",
             color = MomentraTokens.Text,
@@ -467,11 +528,47 @@ fun PersonalGenericQaSheet(
         )
         NestedPicker.Category -> PickerSheet(
             "Choose category",
-            listOf("Home", "Health", "People", "Growth", "Experiences", "Future", "Other", "Personal", "Travel", "Fitness", "Learning", "Work"),
+            categories.map { it.label },
             draft.categoryLabel,
-            { onDraft(draft.copy(categoryLabel = it, category = it)); onNested(NestedPicker.None) },
+            { label ->
+                val cat = categories.firstOrNull { it.label == label }
+                onDraft(draft.copy(categoryLabel = cat?.label.orEmpty(), category = cat?.label.orEmpty(), subcategoryLabel = ""))
+                onNested(NestedPicker.None)
+            },
             { onNested(NestedPicker.None) },
+            createLabel = "+ Add category",
+            onCreate = { onNested(NestedPicker.NewCategory) },
         )
+        NestedPicker.Subcategory -> {
+            val subs = categories.firstOrNull { it.label == draft.categoryLabel }?.subcategories.orEmpty()
+            PickerSheet(
+                "Choose subcategory",
+                subs.map { it.label },
+                draft.subcategoryLabel,
+                { label ->
+                    val sub = subs.firstOrNull { it.label == label }
+                    onDraft(draft.copy(subcategoryLabel = sub?.label.orEmpty()))
+                    onNested(NestedPicker.None)
+                },
+                { onNested(NestedPicker.None) },
+                createLabel = "+ Add subcategory",
+                onCreate = { onNested(NestedPicker.NewSubcategory) },
+            )
+        }
+        NestedPicker.NewCategory -> {
+            PersonalNewCategorySheet(
+                parent = null,
+                onCreate = { name -> onCreateCategory(name) },
+                onClose = { onNested(NestedPicker.None) },
+            )
+        }
+        NestedPicker.NewSubcategory -> {
+            PersonalNewSubcategorySheet(
+                parent = draft.categoryLabel,
+                onCreate = { name -> onCreateSubcategory(draft.categoryLabel, name) },
+                onClose = { onNested(NestedPicker.None) },
+            )
+        }
         NestedPicker.Kind -> {
             val kinds = when (draft.type) {
                 "Workout" -> listOf("Strength", "Walking", "Running", "Cycling", "Yoga", "Other")
@@ -516,8 +613,12 @@ fun PersonalAddAccountSheet(
         scene = "money",
         footer = {
             MomentraPrimaryButton(
-                if (saving) "Saving…" else "Add account",
-                enabled = !saving,
+                when {
+                    saving -> "Saving…"
+                    successId != null -> "Saved"
+                    else -> "Add account"
+                },
+                enabled = !saving && successId == null,
                 loading = saving,
                 onClick = onSubmit,
             )
@@ -568,7 +669,7 @@ fun PersonalWishlistSheet(
         PersonalField("Estimated cost", cost, onCost)
         PersonalField("Already saved", saved, onSaved)
         PersonalField("Months to target", months, onMonths)
-        PersonalField("Target date", target, onTarget)
+        PersonalDateRow("Target date", target, onTarget)
         PersonalMuted("Wishlist has no verified Personal command. The wish stays on this device until a route is approved.")
     }
 }
@@ -594,17 +695,97 @@ private fun PersonalWhenRow(date: String, onDate: (String) -> Unit) {
 }
 
 fun isoDate(date: String): String =
-    runCatching {
-        LocalDate.parse(date)
-            .atStartOfDay()
-            .atOffset(ZoneOffset.UTC)
-            .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
-    }.getOrElse { OffsetDateTime.now().format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME) }
+    personalOffsetDateTime(date)
+        ?: OffsetDateTime.now().format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 
 fun amountOk(amount: String, allowZero: Boolean): Boolean {
+    // Blank amount is a full refund / optional amount path when allowZero is true.
+    if (amount.isBlank()) return allowZero
     if (!amount.matches(Regex("""^\d+(\.\d{1,4})?$"""))) return false
     val n = amount.toDoubleOrNull() ?: return false
     return if (allowZero) n >= 0 else n > 0
 }
 
 fun accountUuidOk(accountId: String?): Boolean = !accountId.isNullOrBlank() && accountId.length >= 32
+
+private val moods = listOf("Happy", "Calm", "Focused", "Neutral", "Low")
+private val moodColors = listOf(Color(0xFFA9DCF4), Color(0xFFA8E6C7), Color(0xFFA9DCF4), Color(0xFFD5C5F5), Color(0xFFF4D8AC))
+
+@Composable
+fun MoodSmiley(mood: String, color: Color, selected: Boolean, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val center = Offset(size.width / 2f, size.height / 2f)
+        val radius = size.minDimension / 2f
+        drawCircle(
+            color = if (selected) color else Color(0xFF223346),
+            center = center, radius = radius
+        )
+        drawCircle(
+            color = if (selected) Color(0xFF142438).copy(alpha = 0.05f) else Color.Transparent,
+            center = center, radius = radius
+        )
+        drawCircle(
+            color = if (selected) Color(0xFF142438).copy(alpha = 0.02f) else Color.Transparent,
+            center = center, radius = radius * 0.9f
+        )
+        // Border
+        val border = 1f
+        val strokeColor = if (selected) Color(0xFF142438) else Color(0xFF304D64)
+        val strokeWidth = if (selected) 2f else border
+        drawArc(
+            color = strokeColor,
+            startAngle = 0f, sweepAngle = 360f,
+            useCenter = false,
+            topLeft = Offset(center.x - radius, center.y - radius),
+            size = Size(radius * 2f, radius * 2f),
+            style = Stroke(strokeWidth, cap = StrokeCap.Round)
+        )
+        // Eyes
+        val eyeRadius = size.width * 0.07f
+        val eyeY = center.y - size.height * 0.08f
+        drawCircle(color = Color(0xFF142438), center = Offset(center.x - size.width * 0.14f, eyeY), radius = eyeRadius)
+        drawCircle(color = Color(0xFF142438), center = Offset(center.x + size.width * 0.14f, eyeY), radius = eyeRadius)
+        // Mouth
+        val mouthY = center.y + size.height * 0.10f
+        when (mood) {
+            "Happy" -> drawArc(
+                color = Color(0xFF142438),
+                startAngle = 180f, sweepAngle = 180f,
+                useCenter = false,
+                topLeft = Offset(center.x - radius * 0.4f, mouthY - radius * 0.2f),
+                size = Size(radius * 0.8f, radius * 0.8f),
+                style = Stroke(size.width * 0.04f, cap = StrokeCap.Round)
+            )
+            "Calm" -> drawArc(
+                color = Color(0xFF142438),
+                startAngle = 0f, sweepAngle = 180f,
+                useCenter = false,
+                topLeft = Offset(center.x - radius * 0.4f, mouthY + radius * 0.22f),
+                size = Size(radius * 0.8f, radius * 0.8f),
+                style = Stroke(size.width * 0.04f, cap = StrokeCap.Round)
+            )
+            "Focused" -> {
+                drawRect(
+                    color = Color(0xFF142438),
+                    topLeft = Offset(center.x - radius * 0.15f, mouthY),
+                    size = Size(radius * 0.3f, size.width * 0.03f)
+                )
+            }
+            "Neutral" -> {
+                drawRect(
+                    color = Color(0xFF142438),
+                    topLeft = Offset(center.x - radius * 0.15f, mouthY),
+                    size = Size(radius * 0.3f, size.width * 0.025f)
+                )
+            }
+            "Low" -> drawArc(
+                color = Color(0xFF142438),
+                startAngle = 0f, sweepAngle = -180f,
+                useCenter = false,
+                topLeft = Offset(center.x - radius * 0.4f, mouthY - radius * 0.3f),
+                size = Size(radius * 0.8f, radius * 0.8f),
+                style = Stroke(size.width * 0.04f, cap = StrokeCap.Round)
+            )
+        }
+    }
+}

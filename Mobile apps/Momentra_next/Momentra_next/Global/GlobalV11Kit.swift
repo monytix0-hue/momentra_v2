@@ -50,7 +50,19 @@ struct GlobalV11PrimaryButton: View {
     }
 }
 
+private struct SignedInSettingsObsidianKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var signedInSettingsObsidian: Bool {
+        get { self[SignedInSettingsObsidianKey.self] }
+        set { self[SignedInSettingsObsidianKey.self] = newValue }
+    }
+}
+
 struct GlobalV11Field: View {
+    @Environment(\.signedInSettingsObsidian) private var settingsObsidian
     let label: String
     @Binding var value: String
     var placeholder: String = ""
@@ -59,7 +71,7 @@ struct GlobalV11Field: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(.jakarta(12, weight: .semibold)).foregroundStyle(Color(hex: 0xDFEAF7))
+            Text(label).font(.jakarta(12, weight: .semibold)).foregroundStyle(settingsObsidian ? UnifiedObsidian.textPrimary : Color(hex: 0xDFEAF7))
             Group {
                 if password {
                     SecureField(placeholder, text: $value)
@@ -71,10 +83,10 @@ struct GlobalV11Field: View {
             .foregroundStyle(Color(hex: 0xEDF6FF))
             .padding(.horizontal, 12)
             .frame(height: 46)
-            .background(GlobalV11Tokens.fieldBg)
+            .background(settingsObsidian ? UnifiedObsidian.control : GlobalV11Tokens.fieldBg)
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(error == nil ? GlobalV11Tokens.fieldBorder : Color(hex: 0xE48898), lineWidth: 1)
+                    .stroke(error == nil ? (settingsObsidian ? UnifiedObsidian.border : GlobalV11Tokens.fieldBorder) : Color(hex: 0xE48898), lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .accessibilityLabel(label)
@@ -90,10 +102,11 @@ struct GlobalV11SelectRow: View {
     let value: String
     let options: [String]
     var onSelect: (String) -> Void
+    @Environment(\.signedInSettingsObsidian) private var settingsObsidian
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(label).font(.jakarta(12, weight: .semibold)).foregroundStyle(Color(hex: 0xDFEAF7))
+            Text(label).font(.jakarta(12, weight: .semibold)).foregroundStyle(settingsObsidian ? UnifiedObsidian.textPrimary : Color(hex: 0xDFEAF7))
             ForEach(Array(options.chunked(2).enumerated()), id: \.offset) { _, row in
                 HStack(spacing: 8) {
                     ForEach(row, id: \.self) { opt in
@@ -106,7 +119,7 @@ struct GlobalV11SelectRow: View {
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 12)
-                                .background(opt == value ? GlobalV11Tokens.gold : GlobalV11Tokens.card)
+                                .background(opt == value ? GlobalV11Tokens.gold : (settingsObsidian ? UnifiedObsidian.control : GlobalV11Tokens.card))
                                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .buttonStyle(.plain)
@@ -322,10 +335,11 @@ struct GlobalV11ListRow: View {
 
 struct GlobalV11RowList<Content: View>: View {
     @ViewBuilder var content: () -> Content
+    @Environment(\.signedInSettingsObsidian) private var settingsObsidian
     var body: some View {
         VStack(spacing: 0, content: content)
-            .background(GlobalV11Tokens.rowList)
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(GlobalV11Tokens.rowBorder, lineWidth: 1))
+            .background(settingsObsidian ? UnifiedObsidian.raised : GlobalV11Tokens.rowList)
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(settingsObsidian ? UnifiedObsidian.border : GlobalV11Tokens.rowBorder, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
@@ -336,6 +350,7 @@ struct GlobalV11ToggleRow: View {
     let checked: Bool
     var icon: String? = nil
     var onToggle: () -> Void
+    @Environment(\.signedInSettingsObsidian) private var settingsObsidian
 
     var body: some View {
         Button(action: onToggle) {
@@ -351,7 +366,7 @@ struct GlobalV11ToggleRow: View {
                 }
                 Spacer()
                 ZStack(alignment: checked ? .trailing : .leading) {
-                    Capsule().fill(checked ? GlobalV11Tokens.gold : Color(hex: 0x405166)).frame(width: 43, height: 25)
+                    Capsule().fill(checked ? GlobalV11Tokens.gold : (settingsObsidian ? UnifiedObsidian.control : Color(hex: 0x405166))).frame(width: 43, height: 25)
                     Circle().fill(checked ? Color(hex: 0x412811) : Color(hex: 0xD1DBE4)).frame(width: 19, height: 19).padding(3)
                 }
             }
@@ -487,6 +502,7 @@ struct GlobalV11Sheet<Content: View>: View {
     let title: String
     var onClose: () -> Void
     @ViewBuilder var content: () -> Content
+    @Environment(\.signedInSettingsObsidian) private var settingsObsidian
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -505,7 +521,7 @@ struct GlobalV11Sheet<Content: View>: View {
             }
             .padding(16)
             .padding(.bottom, 48)
-            .background(GlobalV11Tokens.sheet)
+            .background(settingsObsidian ? UnifiedObsidian.raised : GlobalV11Tokens.sheet)
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
     }
@@ -514,8 +530,6 @@ struct GlobalV11Sheet<Content: View>: View {
 struct GlobalV11AuthHeader: View {
     var showBack: Bool
     var onBack: () -> Void
-    var gallery: Bool
-    var onGallery: (() -> Void)?
 
     var body: some View {
         HStack {
@@ -528,18 +542,7 @@ struct GlobalV11AuthHeader: View {
             Spacer()
             Image("MomentraLogo").resizable().scaledToFit().frame(maxWidth: 112, maxHeight: 44).accessibilityLabel("Momentra")
             Spacer()
-            if gallery, let onGallery {
-                Button("Screens", action: onGallery)
-                    .font(.jakarta(11, weight: .bold))
-                    .foregroundStyle(GlobalV11Tokens.light)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 7)
-                    .background(GlobalV11Tokens.galleryBtn)
-                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(GlobalV11Tokens.galleryBorder, lineWidth: 1))
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-            } else {
-                Color.clear.frame(width: 37, height: 37)
-            }
+            Color.clear.frame(width: 37, height: 37)
         }
         .frame(height: 44)
         .padding(.horizontal, 8)
@@ -547,27 +550,16 @@ struct GlobalV11AuthHeader: View {
 }
 
 struct GlobalV11TitledHeader: View {
-    let title: String
     var onBack: () -> Void
-    var gallery: Bool
-    var onGallery: (() -> Void)?
 
     var body: some View {
         HStack {
             Button(action: onBack) { Text("‹").font(.system(size: 22)).foregroundStyle(Color(hex: 0xE0EAFA)).frame(width: 37, height: 37) }
                 .accessibilityLabel("Back")
-            Text(title).font(.jakarta(15, weight: .bold)).foregroundStyle(GlobalV11Tokens.text).frame(maxWidth: .infinity)
-            if gallery, let onGallery {
-                Button("Screens", action: onGallery)
-                    .font(.jakarta(11, weight: .bold))
-                    .foregroundStyle(GlobalV11Tokens.light)
-                    .padding(.horizontal, 9)
-                    .padding(.vertical, 7)
-                    .background(GlobalV11Tokens.galleryBtn)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
-            } else {
-                Color.clear.frame(width: 37, height: 37)
-            }
+            Spacer()
+            Image("MomentraLogo").resizable().scaledToFit().frame(maxWidth: 112, maxHeight: 44).accessibilityLabel("Momentra")
+            Spacer()
+            Color.clear.frame(width: 37, height: 37)
         }
         .frame(height: 44)
         .padding(.horizontal, 8)
@@ -685,6 +677,7 @@ struct GlobalV11BottomNav: View {
 
 struct GlobalV11Scroll<Content: View>: View {
     @ViewBuilder var content: () -> Content
+    @Environment(\.signedInSettingsObsidian) private var settingsObsidian
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0, content: content)
@@ -692,11 +685,11 @@ struct GlobalV11Scroll<Content: View>: View {
                 .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(GlobalV11Tokens.phoneBg)
+        .background(settingsObsidian ? UnifiedObsidian.canvas : GlobalV11Tokens.phoneBg)
     }
 }
 
-private extension Array {
+extension Array {
     func chunked(_ size: Int) -> [[Element]] {
         stride(from: 0, to: count, by: size).map { Array(self[$0..<Swift.min($0 + size, count)]) }
     }

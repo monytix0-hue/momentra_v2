@@ -62,12 +62,15 @@ struct PersonalFloatIllustration: View {
     let id: String
     @Environment(\.accessibilityReduceMotion) private var reduce
     @State private var up = false
+    @State private var arrived = false
     var body: some View {
         PersonalIllustration(id: id)
             .offset(y: reduce ? 0 : (up ? -6 : 0))
+            .opacity(reduce ? 1 : (arrived ? 1 : 0))
             .onAppear {
                 guard !reduce else { return }
                 withAnimation(.easeInOut(duration: 2).repeatForever(autoreverses: true)) { up = true }
+                withAnimation(.easeInOut(duration: 0.4)) { arrived = true }
             }
     }
 }
@@ -170,13 +173,134 @@ func semanticIconName(_ name: String) -> String {
     if key.contains("wallet") { return "ic_cat_semantic_wallet" }
     if key.contains("save") { return "ic_cat_semantic_pig" }
     if key.contains("gift") { return "ic_cat_semantic_gift" }
-    if key.contains("bill") { return "ic_cat_semantic_receipt" }
+    if key.contains("bill") || key.contains("receipt") || key.contains("subscription") || key.contains("inbox") { return "ic_cat_semantic_receipt" }
     if key.contains("invest") { return "ic_cat_semantic_chart" }
     if key.contains("walk") { return "ic_cat_semantic_walk" }
     if key.contains("fitness") || key.contains("workout") || key.contains("gym") { return "ic_cat_semantic_fitness" }
     if key.contains("sleep") || key.contains("bed") { return "ic_cat_semantic_bed" }
     if key.contains("mood") || key.contains("calm") || key.contains("happy") { return "ic_cat_semantic_heart" }
+    if key.contains("calendar") || key.contains("plan") || key == "time" { return "ic_cat_semantic_calendar" }
+    if key.contains("target") || key.contains("budget") || key.contains("goal") || key.contains("future") { return "ic_cat_semantic_target" }
+    if key.contains("report") { return "ic_cat_semantic_report" }
+    if key.contains("milestone") || key.contains("trophy") { return "ic_cat_semantic_trophy" }
+    if key.contains("experience") { return "ic_cat_semantic_star" }
+    if key.contains("recovery") || key.contains("moon") { return "ic_cat_semantic_moon" }
     return "ic_cat_semantic_tag"
+}
+
+func personalSurfaceIcon(_ name: String) -> String {
+    switch name.lowercased() {
+    case "wallet", "money", "mymoney", "accounts", "savings", "loans", "net worth", "connections": return "ic_cat_semantic_wallet"
+    case "calendar", "time", "my time": return "ic_cat_semantic_calendar"
+    case "workout", "fitness", "my fitness": return "ic_cat_semantic_fitness"
+    case "sleep": return "ic_cat_semantic_bed"
+    case "recovery", "my recovery": return "ic_cat_semantic_moon"
+    case "growth", "learning", "my growth": return "ic_cat_semantic_sprout"
+    case "people", "my people", "connection": return "ic_cat_semantic_people"
+    case "experiences", "experience", "my experiences": return "ic_cat_semantic_mountain"
+    case "future", "my future": return "ic_cat_semantic_trophy"
+    case "target", "decision studio", "budgets", "investments": return "ic_cat_semantic_target"
+    case "receipt", "action center", "bills", "subscriptions", "money inbox": return "ic_cat_semantic_receipt"
+    case "transactions", "expense": return "ic_cat_quick_add_expense"
+    case "reports": return "ic_cat_semantic_report"
+    default:
+        let mapped = semanticIconName(name)
+        return mapped == "ic_cat_semantic_tag" ? PersonalQAIcons.catalogue(name) : mapped
+    }
+}
+
+func personalActivityIcon(_ row: PersonalActivityRow) -> String {
+    let type = PersonalActivityFilters.typeOf(row)
+    let hint = row.payload["subcategory"]
+        ?? row.payload["lifeSubcategoryCode"]
+        ?? row.payload["category"]
+        ?? row.payload["lifeAreaCode"]
+        ?? row.title
+    let fromHint = semanticIconName(hint)
+    if fromHint != "ic_cat_semantic_tag" { return fromHint }
+    let fromType = personalSurfaceIcon(type)
+    if fromType != "ic_cat_semantic_tag" { return fromType }
+    return PersonalQAIcons.catalogue(type)
+}
+
+func personalHistoryTrailing(_ row: PersonalActivityRow, hideBalances: Bool) -> String {
+    if let amount = row.amountLabel, !amount.isEmpty, amount != "—" {
+        return hideBalances && amount.contains(where: \.isNumber) ? "••••" : amount
+    }
+    if let minutes = PersonalPulseMapper.durationMinutes(row) { return "\(minutes) min" }
+    return "›"
+}
+
+struct PersonalHistoryRow: View {
+    let title: String
+    let meta: String
+    let trailing: String
+    let icon: String
+    var action: (() -> Void)? = nil
+    var body: some View {
+        let row = HStack(spacing: 10) {
+            PersonalCatalogueIcon(name: icon, size: 26)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.jakarta(14, weight: .semibold)).foregroundStyle(MomentraTokens.text)
+                Text(meta).font(.jakarta(11)).foregroundStyle(MomentraTokens.muted)
+            }
+            Spacer()
+            Text(trailing).font(.jakarta(13)).foregroundStyle(MomentraTokens.text)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 13)
+        .background(MomentraTokens.card)
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        if let action {
+            Button(action: action) { row }.buttonStyle(.plain)
+        } else {
+            row
+        }
+    }
+}
+
+struct PersonalMenuTile: View {
+    let title: String
+    let icon: String
+    var action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                PersonalCatalogueIcon(name: icon, size: 26)
+                Text(title).font(.jakarta(16, weight: .semibold)).foregroundStyle(MomentraTokens.text)
+                Text("Open")
+                    .font(.jakarta(15, weight: .semibold))
+                    .foregroundStyle(MomentraTokens.text)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(UnifiedObsidian.control)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(MomentraTokens.card)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+    }
+}
+
+struct PersonalCompactAction: View {
+    let label: String
+    var action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Text(label)
+                .font(.jakarta(13, weight: .semibold))
+                .foregroundStyle(MomentraTokens.text)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(UnifiedObsidian.control)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
 }
 
 func accountIconName(_ account: PersonalAccount?) -> String {

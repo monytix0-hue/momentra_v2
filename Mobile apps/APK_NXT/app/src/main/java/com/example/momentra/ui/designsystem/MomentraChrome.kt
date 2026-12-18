@@ -23,12 +23,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.momentra.ui.theme.AmbientDarkC
+import com.example.momentra.ui.theme.AmbientNavPlate
 import com.example.momentra.ui.theme.MasterTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
+import com.example.momentra.ui.theme.UnifiedObsidian
 
 @Composable
 fun MomentraSectionHeading(
@@ -100,8 +104,8 @@ fun MomentraContextSelector(
             .fillMaxWidth()
             .height(MasterTokens.Chrome.ContextSwitcherMinHeight)
             .clip(RoundedCornerShape(MasterTokens.Radius.Pill))
-            .background(colors.panel)
-            .border(1.dp, colors.border, RoundedCornerShape(MasterTokens.Radius.Pill))
+            .background(UnifiedObsidian.Control)
+            .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(MasterTokens.Radius.Pill))
             .padding(3.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
@@ -135,11 +139,26 @@ fun MomentraBottomNavBar(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
     centerAction: (@Composable () -> Unit)? = null,
+    unifiedChrome: Boolean = true,
 ) {
     val colors = LocalDesignSystemColors.current
+    val appearance = AmbientDarkC.ofAccent(accent)
+    val unselected = if (unifiedChrome) {
+        com.example.momentra.ui.theme.UnifiedObsidian.TextSecondary
+    } else {
+        colors.textSecondary
+    }
+    val selectedLabel = if (unifiedChrome) {
+        com.example.momentra.ui.theme.UnifiedObsidian.TextPrimary
+    } else {
+        colors.textPrimary
+    }
+    Box(modifier.fillMaxWidth()) {
+        AmbientNavPlate(appearance, Modifier.matchParentSize(), unified = unifiedChrome)
     NavigationBar(
-        modifier = modifier.fillMaxWidth(),
-        containerColor = colors.panel,
+        modifier = Modifier.fillMaxWidth(),
+        containerColor = Color.Transparent,
+        tonalElevation = 0.dp,
     ) {
         items.take(2).forEach { (id, label, selected) ->
             NavigationBarItem(
@@ -149,14 +168,14 @@ fun MomentraBottomNavBar(
                     MomentraCatalogueIcon(
                         id = id,
                         contentDescription = null,
-                        tint = if (selected) accent else colors.textSecondary,
+                        tint = if (selected) accent else unselected,
                         size = 22.dp,
                     )
                 },
                 label = {
                     Text(
                         label,
-                        color = if (selected) colors.textPrimary else colors.textSecondary,
+                        color = if (selected) selectedLabel else unselected,
                         fontFamily = PlusJakartaSans,
                         fontSize = MasterTokens.Type.Label,
                     )
@@ -164,9 +183,9 @@ fun MomentraBottomNavBar(
                 colors = NavigationBarItemDefaults.colors(
                     indicatorColor = accent.copy(alpha = 0.15f),
                     selectedIconColor = accent,
-                    selectedTextColor = colors.textPrimary,
-                    unselectedIconColor = colors.textSecondary,
-                    unselectedTextColor = colors.textSecondary,
+                    selectedTextColor = selectedLabel,
+                    unselectedIconColor = unselected,
+                    unselectedTextColor = unselected,
                 ),
             )
         }
@@ -189,14 +208,14 @@ fun MomentraBottomNavBar(
                     MomentraCatalogueIcon(
                         id = id,
                         contentDescription = null,
-                        tint = if (selected) accent else colors.textSecondary,
+                        tint = if (selected) accent else unselected,
                         size = 22.dp,
                     )
                 },
                 label = {
                     Text(
                         label,
-                        color = if (selected) colors.textPrimary else colors.textSecondary,
+                        color = if (selected) selectedLabel else unselected,
                         fontFamily = PlusJakartaSans,
                         fontSize = MasterTokens.Type.Label,
                     )
@@ -204,12 +223,13 @@ fun MomentraBottomNavBar(
                 colors = NavigationBarItemDefaults.colors(
                     indicatorColor = accent.copy(alpha = 0.15f),
                     selectedIconColor = accent,
-                    selectedTextColor = colors.textPrimary,
-                    unselectedIconColor = colors.textSecondary,
-                    unselectedTextColor = colors.textSecondary,
+                    selectedTextColor = selectedLabel,
+                    unselectedIconColor = unselected,
+                    unselectedTextColor = unselected,
                 ),
             )
         }
+    }
     }
 }
 
@@ -224,8 +244,8 @@ fun MomentraSettingsAction(
         modifier = modifier
             .size(MasterTokens.Chrome.TopActionCircle)
             .clip(CircleShape)
-            .background(colors.panel)
-            .border(1.dp, colors.border, CircleShape)
+            .background(UnifiedObsidian.Control)
+            .border(1.dp, UnifiedObsidian.Border, CircleShape)
             .clickable(onClick = onClick)
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,

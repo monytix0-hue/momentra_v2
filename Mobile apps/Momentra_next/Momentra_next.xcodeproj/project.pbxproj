@@ -40,7 +40,10 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
+				"Personal/PersonalChrome.sync-conflict-20261217-133835-FKRU2CM.swift",
 				"Personal/PersonalHost.sync-conflict-20261216-103839-FKRU2CM.swift",
+				"Personal/PersonalHost.sync-conflict-20261217-134054-FKRU2CM.swift",
+				"Shell/RootShellView.sync-conflict-20261217-134725-FKRU2CM.swift",
 			);
 			target = 87E2192230D1123E00A72E7A /* Momentra_next */;
 		};

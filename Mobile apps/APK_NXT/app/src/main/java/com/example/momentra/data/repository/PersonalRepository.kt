@@ -16,6 +16,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import retrofit2.HttpException
+import android.util.Log
 import java.io.IOException
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
@@ -77,6 +78,8 @@ data class PersonalLoadBundle(
     val budgets: List<PersonalPlanningRecord> = emptyList(),
     val bills: List<PersonalPlanningRecord> = emptyList(),
     val goals: List<PersonalPlanningRecord> = emptyList(),
+    val futureMomentId: String? = null,
+    val planningUnavailable: Boolean = false,
 )
 
 sealed class PersonalWriteResult {
@@ -93,13 +96,19 @@ class PersonalRepository {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: HttpException) {
-                errors += "$label HTTP ${e.code()}"
+                val raw = "$label HTTP ${e.code()}"
+                Log.w("MomentraPersonal", raw, e)
+                errors += raw
                 null
             } catch (e: IOException) {
-                errors += "$label offline"
+                val raw = "$label offline"
+                Log.w("MomentraPersonal", raw, e)
+                errors += raw
                 null
             } catch (e: Exception) {
-                errors += "$label ${e.message ?: "unavailable"}"
+                val raw = "$label ${e.message ?: "unavailable"}"
+                Log.w("MomentraPersonal", raw, e)
+                errors += raw
                 null
             }
 
@@ -128,7 +137,8 @@ class PersonalRepository {
             val budgets = parsePlanning(budgetsJob.await(), "budgetId", "name", "remainingAmount")
             val bills = parsePlanning(billsJob.await(), "billId", "title", "amount")
             val goals = parsePlanning(goalsJob.await(), "goalId", "title", "progressPercent")
-            val pulse = mapPulse(pulseJson, experience, moments, activity, errors.firstOrNull(), budgets)
+            val planningUnavailable = errors.any { it.startsWith("budgets ") || it.startsWith("bills ") || it.startsWith("goals ") }
+            val pulse = mapPulse(pulseJson, experience, moments, activity, errors.firstOrNull(), budgets, planningUnavailable)
             PersonalLoadBundle(
                 pulse = pulse,
                 activity = activity,
@@ -143,6 +153,8 @@ class PersonalRepository {
                 budgets = budgets,
                 bills = bills,
                 goals = goals,
+                futureMomentId = moments.firstOrNull { it.typeCode.startsWith("FUTURE_") }?.id,
+                planningUnavailable = planningUnavailable,
             )
         }
     }
@@ -319,12 +331,20 @@ class PersonalRepository {
             post("relationship") { ApiClient.personalApi.postRelationship(momentId, idempotencyKey, body).data }
         }
 
-    suspend fun createFutureItem(momentId: String, kind: String, title: String, note: String?, idempotencyKey: String): PersonalWriteResult =
+    suspend fun createFutureItem(
+        momentId: String,
+        kind: String,
+        title: String,
+        note: String?,
+        idempotencyKey: String,
+        targetDate: String? = null,
+    ): PersonalWriteResult =
         withContext(Dispatchers.IO) {
             val body = JsonObject().apply {
                 addProperty("kind", kind)
                 addProperty("title", title.ifBlank { kind }.take(500))
                 if (!note.isNullOrBlank()) addProperty("description", note.take(5000))
+                if (!targetDate.isNullOrBlank()) addProperty("targetDate", targetDate)
             }
             post("future") { ApiClient.personalApi.postFutureItem(momentId, idempotencyKey, body).data }
         }
@@ -377,28 +397,88 @@ class PersonalRepository {
         accountId: String,
         dueAt: String?,
         idempotencyKey: String,
+        existingBillId: String? = null,
     ): PersonalWriteResult = withContext(Dispatchers.IO) {
         if (!accountUuidOk(accountId)) {
             return@withContext PersonalWriteResult.Failed("Select an account before paying this bill.", false)
         }
-        val created = post("bill") {
-            val body = JsonObject().apply {
-                addProperty("momentId", momentId)
-                addProperty("title", title.ifBlank { "Bill" }.take(500))
-                addProperty("amount", amount)
-                addProperty("currencyCode", currency.uppercase())
-                addProperty("financialAccountId", accountId)
-                if (!dueAt.isNullOrBlank()) addProperty("dueAt", dueAt)
+        val billId = if (!existingBillId.isNullOrBlank()) {
+            existingBillId
+        } else {
+            val created = post("bill") {
+                val body = JsonObject().apply {
+                    addProperty("momentId", momentId)
+                    addProperty("title", title.ifBlank { "Bill" }.take(500))
+                    addProperty("amount", amount)
+                    addProperty("currencyCode", currency.uppercase())
+                    addProperty("financialAccountId", accountId)
+                    if (!dueAt.isNullOrBlank()) addProperty("dueAt", dueAt)
+                }
+                ApiClient.personalApi.postBill(idempotencyKey, body).data
             }
-            ApiClient.personalApi.postBill(idempotencyKey, body).data
+            if (created is PersonalWriteResult.Failed) return@withContext created
+            (created as PersonalWriteResult.Confirmed).resourceId
         }
-        if (created is PersonalWriteResult.Failed) return@withContext created
-        val billId = (created as PersonalWriteResult.Confirmed).resourceId
-        post("bill-pay") {
+        val paid = post("bill-pay") {
             val body = JsonObject().apply { addProperty("financialAccountId", accountId) }
             ApiClient.personalApi.markBillPaid(billId, "$idempotencyKey-pay", body).data
         }
+        if (paid is PersonalWriteResult.Failed) {
+            PersonalWriteResult.Failed("${paid.message} Bill $billId remains unpaid.", paid.recoverable)
+        } else {
+            paid
+        }
     }
+
+    suspend fun patchBudget(budgetId: String, name: String, amount: String, idempotencyKey: String): PersonalWriteResult =
+        withContext(Dispatchers.IO) {
+            val body = JsonObject().apply {
+                if (name.isNotBlank()) addProperty("name", name.take(200))
+                if (amount.isNotBlank()) addProperty("amount", amount)
+            }
+            post("budget") { ApiClient.personalApi.patchBudget(budgetId, idempotencyKey, body).data }
+        }
+
+    suspend fun patchBill(billId: String, title: String, amount: String, dueAt: String?, idempotencyKey: String): PersonalWriteResult =
+        withContext(Dispatchers.IO) {
+            val body = JsonObject().apply {
+                if (title.isNotBlank()) addProperty("title", title.take(500))
+                if (amount.isNotBlank()) addProperty("amount", amount)
+                if (!dueAt.isNullOrBlank()) addProperty("dueAt", dueAt)
+            }
+            post("bill") { ApiClient.personalApi.patchBill(billId, idempotencyKey, body).data }
+        }
+
+    suspend fun patchGoal(goalId: String, title: String, targetAt: String?, targetAmount: String?, idempotencyKey: String): PersonalWriteResult =
+        withContext(Dispatchers.IO) {
+            val body = JsonObject().apply {
+                if (title.isNotBlank()) addProperty("title", title.take(500))
+                if (!targetAt.isNullOrBlank()) addProperty("targetAt", targetAt)
+                if (!targetAmount.isNullOrBlank()) {
+                    addProperty("targetAmount", targetAmount)
+                    addProperty("currencyCode", "INR")
+                }
+            }
+            post("goal") { ApiClient.personalApi.patchGoal(goalId, idempotencyKey, body).data }
+        }
+
+    suspend fun ensureFutureMoment(existingId: String?, title: String, idempotencyKey: String): PersonalWriteResult =
+        withContext(Dispatchers.IO) {
+            if (!existingId.isNullOrBlank()) {
+                return@withContext PersonalWriteResult.Confirmed(existingId, JsonObject())
+            }
+            when (val created = activateSetup("FUTURE_BUILDING", title.ifBlank { "Goal" }, idempotencyKey)) {
+                is PersonalWriteResult.Confirmed -> {
+                    val momentId = created.raw.str("momentId")
+                    if (momentId.isNullOrBlank()) {
+                        PersonalWriteResult.Failed("Future setup did not return a moment id.", true)
+                    } else {
+                        PersonalWriteResult.Confirmed(momentId, created.raw)
+                    }
+                }
+                is PersonalWriteResult.Failed -> created
+            }
+        }
 
     suspend fun createBill(
         momentId: String,
@@ -443,6 +523,8 @@ class PersonalRepository {
     private suspend fun post(label: String, block: suspend () -> JsonObject): PersonalWriteResult = try {
         val data = block()
             val id = data.str("expenseId")
+            ?: data.str("paymentExpenseId")
+            ?: data.str("billId")
             ?: data.str("financialAccountId")
             ?: data.str("incomeId")
             ?: data.str("movementId")
@@ -454,7 +536,6 @@ class PersonalRepository {
             ?: data.str("goalId")
             ?: data.str("milestoneId")
             ?: data.str("budgetId")
-            ?: data.str("billId")
         if (id.isNullOrBlank()) {
             PersonalWriteResult.Failed("$label response missing resource id — not treated as saved", true)
         } else {
@@ -465,7 +546,9 @@ class PersonalRepository {
         val message = runCatching {
             JsonParser.parseString(raw).asJsonObject.get("message")?.asString
         }.getOrNull()
-        PersonalWriteResult.Failed(message?.takeIf { it.isNotBlank() } ?: "$label HTTP ${e.code()}", e.code() >= 500 || e.code() == 429)
+        val fallback = "$label HTTP ${e.code()}"
+        if (message.isNullOrBlank()) Log.w("MomentraPersonal", fallback, e)
+        PersonalWriteResult.Failed(message?.takeIf { it.isNotBlank() } ?: fallback, e.code() >= 500 || e.code() == 429)
     } catch (e: CancellationException) {
         throw e
     } catch (e: IOException) {
@@ -503,6 +586,7 @@ class PersonalRepository {
         activity: List<PersonalActivityRow>,
         loadError: String?,
         budgets: List<PersonalPlanningRecord>,
+        planningUnavailable: Boolean,
     ): PersonalPulseSnapshot {
         val payload = pulse?.obj("widgetPayload")
         val spend = payload?.obj("lifeOpsSpendByCurrency") ?: payload?.obj("spendByCurrency")
@@ -523,10 +607,15 @@ class PersonalRepository {
             ?.takeIf { it.isJsonObject }
             ?.asJsonObject
             ?.str("remainingAmount")
-        val remainingLabel = remainingFromPulse?.let { formatGroupedAmount(it) }
-            ?: budgets.firstOrNull()?.amountLabel
-            ?: "—"
+        val remainingLabel = when {
+            planningUnavailable && remainingFromPulse == null && budgets.isEmpty() -> "—"
+            remainingFromPulse != null -> formatGroupedAmount(remainingFromPulse)
+            budgets.firstOrNull()?.amountLabel != null -> budgets.first().amountLabel
+            else -> "—"
+        }
         val hint = when {
+            planningUnavailable && remainingFromPulse == null && budgets.isEmpty() ->
+                "Room in your spending plan"
             remainingLabel != "—" -> "Room in your spending plan · $remainingLabel remaining"
             moneyLabel == "—" -> "Room in your spending plan — no recorded spend yet"
             else -> "Room in your spending plan"
@@ -551,7 +640,7 @@ class PersonalRepository {
             journeys = moments.take(2),
             todayActivity = today,
             cold = (pulse?.int("projectionVersion") ?: 0) == 0 && activity.isEmpty(),
-            loadError = loadError,
+            loadError = loadError?.let { com.example.momentra.ui.personal.personalUserFacingError(it) },
         )
     }
 

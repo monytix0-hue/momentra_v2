@@ -12,10 +12,10 @@ fun WelcomeScreen(
     modifier: Modifier = Modifier,
     onOpenCatalogue: (() -> Unit)? = null,
 ) {
-    GlobalV11Host(initialId = "welcome", preview = true, onClose = onOpenCatalogue, modifier = modifier)
+    GlobalV11Host(initialId = "welcome", preview = false, onClose = onOpenCatalogue, modifier = modifier)
 }
 
 @Composable
 fun SplashBrandScreen(modifier: Modifier = Modifier) {
-    GlobalV11Host(initialId = "state-splash", preview = true, modifier = modifier)
+    GlobalV11Host(initialId = "state-splash", preview = false, modifier = modifier)
 }

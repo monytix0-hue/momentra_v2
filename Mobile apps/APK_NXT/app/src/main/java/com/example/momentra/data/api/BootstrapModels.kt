@@ -15,6 +15,22 @@ data class MeBootstrapDto(
     val capabilities: List<String>? = null,
     @SerializedName("supportedContexts") val supportedContexts: List<String>? = null,
     @SerializedName("featureFlags") val featureFlags: Map<String, Any?>? = null,
+    @SerializedName("activeMoments") val activeMoments: ActiveMomentsDto? = null,
+)
+
+data class ActiveMomentsDto(
+    val personal: List<BootstrapMomentDto>? = null,
+    val group: List<BootstrapMomentDto>? = null,
+    val business: List<BootstrapMomentDto>? = null,
+)
+
+data class BootstrapMomentDto(
+    @SerializedName("momentId") val momentId: String,
+    val title: String? = null,
+    val status: String? = null,
+    @SerializedName("momentTypeCode") val momentTypeCode: String? = null,
+    @SerializedName("domainCode") val domainCode: String? = null,
+    @SerializedName("participantCount") val participantCount: Int? = null,
 )
 
 data class BootstrapIdentity(
@@ -25,6 +41,7 @@ data class BootstrapIdentity(
     val capabilities: List<String>,
     val supportedContexts: List<String>,
     val businessRuntimeActive: Boolean,
+    val groupMoments: List<BootstrapMomentDto> = emptyList(),
 )
 
 fun MeBootstrapDto.toIdentity(): BootstrapIdentity {
@@ -42,5 +59,6 @@ fun MeBootstrapDto.toIdentity(): BootstrapIdentity {
         capabilities = capabilities.orEmpty(),
         supportedContexts = supportedContexts.orEmpty().ifEmpty { listOf("personal", "group", "business") },
         businessRuntimeActive = bizActive,
+        groupMoments = activeMoments?.group.orEmpty(),
     )
 }

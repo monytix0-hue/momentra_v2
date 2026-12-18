@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { travelCurrencyCodeSchema, optionalTravelCurrencyCodeSchema } from './travel-currencies';
 import Decimal from 'decimal.js';
 import { parseMoney } from './service';
+import { paymentMethodCodeSchema } from './financial-account';
 import {
   assertGroupMember,
   assertParticipantsOnMoment,
@@ -29,6 +30,42 @@ async function loadMomentLifecycleStatus(
 function shouldSuppressExpenseNotifications(momentStatus: string | null): boolean {
   const s = (momentStatus ?? '').toUpperCase();
   return s === 'COMPLETED' || s === 'CANCELLED' || s === 'ARCHIVED' || s === 'DELETED';
+}
+
+async function assertGroupExpenseTaxonomy(
+  client: PoolClient,
+  categoryCode: string | undefined,
+  subcategoryCode: string | undefined
+): Promise<void> {
+  if (!categoryCode && !subcategoryCode) return;
+  if (!categoryCode) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'subcategoryCode requires categoryCode.', 400);
+  }
+  const category = await client.query<{ category_code: string }>(
+    `SELECT category_code FROM finance.expense_category
+     WHERE category_code = $1 AND status = 'ACTIVE'`,
+    [categoryCode]
+  );
+  if (category.rows.length === 0) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Unknown expense category.', 400);
+  }
+  if (!subcategoryCode) return;
+  const subcategory = await client.query<{ subcategory_code: string }>(
+    `SELECT subcategory_code FROM finance.expense_subcategory
+     WHERE category_code = $1 AND subcategory_code = $2 AND status = 'ACTIVE'`,
+    [categoryCode, subcategoryCode]
+  );
+  if (subcategory.rows.length === 0) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Unknown expense subcategory.', 400);
+  }
+}
+
+function throwIfTaxonomyFk(err: unknown): never {
+  const code = (err as { code?: string }).code;
+  if (code === '23503' || code === '23514') {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Unknown expense category or subcategory.', 400);
+  }
+  throw err;
 }
 
 /** Canonical finance fields for recipient-aware notification copy (no recomputation in worker). */
@@ -145,6 +182,14 @@ export const createGroupExpenseSchema = z
     asDraft: z.boolean().optional(),
     /** Client Quick Add flow id; stamped onto expense_added for KPI_036 join. */
     quickAddFlowId: z.string().uuid().optional(),
+    categoryCode: z.string().max(100).optional(),
+    subcategoryCode: z.string().max(100).optional(),
+    paymentMethodCode: paymentMethodCodeSchema.optional(),
+    note: z.string().max(2000).optional(),
+    effectiveAt: z
+      .string()
+      .refine((s) => !Number.isNaN(Date.parse(s)), { message: 'Invalid ISO datetime' })
+      .optional(),
   })
   .strict()
   .superRefine((val, ctx) => {
@@ -153,6 +198,13 @@ export const createGroupExpenseSchema = z
         code: z.ZodIssueCode.custom,
         message: 'splitInputs requires at least one participant for non-POOLED splits.',
         path: ['splitInputs'],
+      });
+    }
+    if (val.subcategoryCode && !val.categoryCode) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'subcategoryCode requires categoryCode.',
+        path: ['subcategoryCode'],
       });
     }
   });
@@ -180,6 +232,12 @@ export interface GroupExpenseResult {
   version: number;
   paidByParticipantId: string;
   splitStrategy: string;
+  categoryCode?: string | null;
+  subcategoryCode?: string | null;
+  paymentMethodCode?: string | null;
+  note?: string | null;
+  effectiveAt?: string;
+  description?: string | null;
   shares: Array<{
     expenseShareId: string;
     participantId: string;
@@ -396,6 +454,7 @@ export async function createGroupExpense(
     ...body.splitInputs.map((s) => s.participantId),
   ];
   await assertParticipantsOnMoment(client, momentId, participantIds);
+  await assertGroupExpenseTaxonomy(client, body.categoryCode, body.subcategoryCode);
 
   const computed = computeGroupShares(body.splitStrategy, amount, body.splitInputs);
   if (body.splitStrategy !== 'POOLED') {
@@ -411,14 +470,33 @@ export async function createGroupExpense(
   }
 
   const expenseStatus = body.asDraft ? 'DRAFT' : 'POSTED';
-  const expenseInsert = await client.query<{ expense_id: string; version: string }>(
-    `INSERT INTO finance.expense (
-       moment_id, domain_code, created_by_user_id, description,
-       amount, currency_code, effective_at, status, posted_at, version
-     ) VALUES ($1, 'GROUP', $2, $3, $4, $5, now(), $6, CASE WHEN $6 = 'POSTED' THEN now() ELSE NULL END, 1)
-     RETURNING expense_id, version`,
-    [momentId, ctx.userId, body.description ?? null, amount.toFixed(4), body.currencyCode, expenseStatus]
-  );
+  let expenseInsert: { rows: Array<{ expense_id: string; version: string }> };
+  try {
+    expenseInsert = await client.query<{ expense_id: string; version: string }>(
+      `INSERT INTO finance.expense (
+         moment_id, domain_code, created_by_user_id, description,
+         category_code, subcategory_code, payment_method_code, note,
+         amount, currency_code, effective_at, status, posted_at, version
+       ) VALUES ($1, 'GROUP', $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10::timestamptz, now()), $11,
+                 CASE WHEN $11 = 'POSTED' THEN now() ELSE NULL END, 1)
+       RETURNING expense_id, version`,
+      [
+        momentId,
+        ctx.userId,
+        body.description ?? null,
+        body.categoryCode ?? null,
+        body.subcategoryCode ?? null,
+        body.paymentMethodCode ?? null,
+        body.note ?? null,
+        amount.toFixed(4),
+        body.currencyCode,
+        body.effectiveAt ?? null,
+        expenseStatus,
+      ]
+    );
+  } catch (err) {
+    throwIfTaxonomyFk(err);
+  }
   const expenseId = expenseInsert.rows[0].expense_id;
 
   await client.query(
@@ -572,6 +650,12 @@ export async function createGroupExpense(
     version: parseInt(expenseInsert.rows[0].version, 10),
     paidByParticipantId: body.paidByParticipantId,
     splitStrategy: body.splitStrategy,
+    categoryCode: body.categoryCode ?? null,
+    subcategoryCode: body.subcategoryCode ?? null,
+    paymentMethodCode: body.paymentMethodCode ?? null,
+    note: body.note ?? null,
+    effectiveAt: body.effectiveAt ?? new Date().toISOString(),
+    description: body.description ?? null,
     shares: shareRows,
     obligations: obligationRows,
   };
@@ -623,6 +707,9 @@ export async function listGroupExpenses(
     expenseId: string;
     description: string | null;
     categoryCode: string | null;
+    subcategoryCode: string | null;
+    paymentMethodCode: string | null;
+    note: string | null;
     amount: string;
     currencyCode: string;
     paidByParticipantId: string;
@@ -637,6 +724,9 @@ export async function listGroupExpenses(
     expense_id: string;
     description: string | null;
     category_code: string | null;
+    subcategory_code: string | null;
+    payment_method_code: string | null;
+    note: string | null;
     amount: string;
     currency_code: string;
     paid_by_participant_id: string;
@@ -644,7 +734,8 @@ export async function listGroupExpenses(
     effective_at: Date;
     attachment_count: string;
   }>(
-    `SELECT e.expense_id, e.description, e.category_code, e.amount::text, e.currency_code,
+    `SELECT e.expense_id, e.description, e.category_code, e.subcategory_code,
+            e.payment_method_code, e.note, e.amount::text, e.currency_code,
             g.paid_by_participant_id, e.effective_at,
             COALESCE(up.display_name, ep.display_name, mp.metadata->>'displayName') AS paid_by_display_name,
             (
@@ -670,6 +761,9 @@ export async function listGroupExpenses(
       expenseId: r.expense_id,
       description: r.description,
       categoryCode: r.category_code,
+      subcategoryCode: r.subcategory_code,
+      paymentMethodCode: r.payment_method_code,
+      note: r.note,
       amount: r.amount,
       currencyCode: r.currency_code,
       paidByParticipantId: r.paid_by_participant_id,
@@ -698,9 +792,15 @@ export async function getGroupExpense(
     description: string | null;
     paid_by_participant_id: string;
     split_strategy: string;
+    category_code: string | null;
+    subcategory_code: string | null;
+    payment_method_code: string | null;
+    note: string | null;
+    effective_at: Date;
   }>(
     `SELECT e.expense_id, e.moment_id, e.amount::text, e.currency_code, e.status, e.version::text,
-            e.description, g.paid_by_participant_id, g.split_strategy
+            e.description, e.category_code, e.subcategory_code, e.payment_method_code, e.note, e.effective_at,
+            g.paid_by_participant_id, g.split_strategy
      FROM finance.expense e
      INNER JOIN finance.group_expense_context g ON g.expense_id = e.expense_id
      WHERE e.expense_id = $1::uuid AND e.moment_id = $2::uuid AND e.domain_code = 'GROUP'`,
@@ -751,6 +851,11 @@ export async function getGroupExpense(
     status: e.status,
     version: parseInt(e.version, 10),
     description: e.description,
+    categoryCode: e.category_code,
+    subcategoryCode: e.subcategory_code,
+    paymentMethodCode: e.payment_method_code,
+    note: e.note,
+    effectiveAt: e.effective_at.toISOString(),
     paidByParticipantId: e.paid_by_participant_id,
     splitStrategy: e.split_strategy,
     shares: shares.rows.map((r) => ({
@@ -816,6 +921,7 @@ export async function updateGroupExpense(
     ...body.splitInputs.map((s) => s.participantId),
   ];
   await assertParticipantsOnMoment(client, momentId, participantIds);
+  await assertGroupExpenseTaxonomy(client, body.categoryCode, body.subcategoryCode);
 
   const computed = computeGroupShares(body.splitStrategy, amount, body.splitInputs);
   if (body.splitStrategy !== 'POOLED') {
@@ -853,13 +959,35 @@ export async function updateGroupExpense(
   );
   await client.query(`DELETE FROM finance.expense_share WHERE expense_id = $1::uuid`, [expenseId]);
 
-  const updated = await client.query<{ version: string }>(
-    `UPDATE finance.expense
-     SET description = $3, amount = $4, currency_code = $5, version = version + 1, updated_at = now()
-     WHERE expense_id = $1::uuid AND moment_id = $2::uuid
-     RETURNING version::text`,
-    [expenseId, momentId, body.description ?? null, amount.toFixed(4), body.currencyCode]
-  );
+  let updated: { rows: Array<{ version: string }> };
+  try {
+    updated = await client.query<{ version: string }>(
+      `UPDATE finance.expense
+       SET description = $3, amount = $4, currency_code = $5,
+           category_code = COALESCE($6, category_code),
+           subcategory_code = COALESCE($7, subcategory_code),
+           payment_method_code = COALESCE($8, payment_method_code),
+           note = COALESCE($9, note),
+           effective_at = COALESCE($10::timestamptz, effective_at),
+           version = version + 1, updated_at = now()
+       WHERE expense_id = $1::uuid AND moment_id = $2::uuid
+       RETURNING version::text`,
+      [
+        expenseId,
+        momentId,
+        body.description ?? null,
+        amount.toFixed(4),
+        body.currencyCode,
+        body.categoryCode ?? null,
+        body.subcategoryCode ?? null,
+        body.paymentMethodCode ?? null,
+        body.note ?? null,
+        body.effectiveAt ?? null,
+      ]
+    );
+  } catch (err) {
+    throwIfTaxonomyFk(err);
+  }
   await client.query(
     `UPDATE finance.group_expense_context
      SET paid_by_participant_id = $2, split_strategy = $3

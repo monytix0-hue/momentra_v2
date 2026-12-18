@@ -20,10 +20,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,15 +36,11 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.momentra.BuildConfig
 import com.example.momentra.R
 import com.example.momentra.ui.designsystem.DesignSystemTheme
 import com.example.momentra.ui.designsystem.DesignSystemThemeId
 import com.example.momentra.ui.designsystem.MomentraPrimaryButton
 import com.example.momentra.ui.designsystem.MomentraSecondaryButton
-import com.example.momentra.ui.reference.Nxt01ReferenceHost
-import com.example.momentra.ui.reference.Nxt02GlobalReferenceHost
-import com.example.momentra.ui.reference.Nxt03PersonalReferenceHost
 import com.example.momentra.ui.theme.MomentraTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
 
@@ -64,33 +56,6 @@ fun SignInScreen(
     onCreateAccount: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    var showNxt01References by remember { mutableStateOf(false) }
-    var showNxt02Global by remember { mutableStateOf(false) }
-    var showNxt03Personal by remember { mutableStateOf(false) }
-
-    if (BuildConfig.DEBUG && showNxt03Personal) {
-        Nxt03PersonalReferenceHost(
-            onClose = { showNxt03Personal = false },
-            modifier = modifier,
-        )
-        return
-    }
-
-    if (BuildConfig.DEBUG && showNxt02Global) {
-        Nxt02GlobalReferenceHost(
-            onClose = { showNxt02Global = false },
-            modifier = modifier,
-        )
-        return
-    }
-
-    if (BuildConfig.DEBUG && showNxt01References) {
-        Nxt01ReferenceHost(
-            onClose = { showNxt01References = false },
-            modifier = modifier,
-        )
-        return
-    }
 
     DesignSystemTheme(DesignSystemThemeId.GLOBAL) {
         Column(
@@ -188,33 +153,6 @@ fun SignInScreen(
                 }
             }
 
-            if (BuildConfig.DEBUG) {
-                Spacer(Modifier.height(16.dp))
-                TextButton(onClick = { showNxt03Personal = true }) {
-                    Text(
-                        "NXT-03 Personal gallery (DEBUG · PREVIEW_FIXTURE)",
-                        color = MomentraTokens.Muted,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 12.sp,
-                    )
-                }
-                TextButton(onClick = { showNxt02Global = true }) {
-                    Text(
-                        "NXT-02 Global gallery (DEBUG · PREVIEW_FIXTURE)",
-                        color = MomentraTokens.Muted,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 12.sp,
-                    )
-                }
-                TextButton(onClick = { showNxt01References = true }) {
-                    Text(
-                        "NXT-01 references (DEBUG · PREVIEW_FIXTURE)",
-                        color = MomentraTokens.Muted,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 12.sp,
-                    )
-                }
-            }
         }
     }
 }

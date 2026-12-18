@@ -45,6 +45,7 @@ import com.example.momentra.ui.shell.components.rememberMomentraWindowSize
 import com.example.momentra.ui.shell.components.sheetMaxHeight
 import com.example.momentra.ui.theme.MasterTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
+import com.example.momentra.ui.theme.UnifiedObsidian
 
 /** Sheet height contract aligned to Master / Trip Quick Add patterns. */
 enum class MomentraSheetHeight {
@@ -109,8 +110,8 @@ fun MomentraSheetHeader(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(colors.panel)
-                    .border(1.dp, colors.border, RoundedCornerShape(16.dp))
+                    .background(UnifiedObsidian.Control)
+                    .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(16.dp))
                     .clickable(onClick = onClose),
                 contentAlignment = Alignment.Center,
             ) {
@@ -134,7 +135,7 @@ fun MomentraFormSheet(
     subtitle: String? = null,
     height: MomentraSheetHeight = MomentraSheetHeight.Stacked,
     dirty: Boolean = false,
-    containerColor: Color = MasterTokens.Canvas.Surface,
+    containerColor: Color = UnifiedObsidian.Raised,
     primaryAction: (@Composable () -> Unit)? = null,
     secondaryAction: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
@@ -233,7 +234,7 @@ fun MomentraDiscardConfirmDialog(
                 Text("Keep editing", color = colors.accent, fontFamily = PlusJakartaSans)
             }
         },
-        containerColor = colors.panel,
+        containerColor = UnifiedObsidian.Raised,
     )
 }
 

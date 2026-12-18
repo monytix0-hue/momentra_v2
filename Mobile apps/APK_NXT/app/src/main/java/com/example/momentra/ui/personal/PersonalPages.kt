@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -130,13 +131,19 @@ fun PersonalAddPage(
         PersonalH1("Capture your life.")
         PersonalMuted("What would you like to capture?")
         Spacer(Modifier.height(8.dp))
+        PersonalCaptureStudioCard()
+        Spacer(Modifier.height(12.dp))
         liveQaFamilies.chunked(2).forEachIndexed { rowIndex, row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEachIndexed { col, fam ->
                     val i = rowIndex * 2 + col
                     PersonalCard(
-                        modifier = Modifier.weight(1f),
-                        onClick = { onFamily(if (selectedFamily == i) -1 else i) },
+                        modifier = Modifier.weight(1f).height(130.dp),
+                        onClick = {
+                            val expanding = selectedFamily != i
+                            onFamily(if (expanding) i else -1)
+                            if (expanding && fam.third.isNotEmpty()) onAction(fam.third.first())
+                        },
                     ) {
                         PersonalFloatIllustration(familyArt.getOrElse(i) { "book" }, fam.first, Modifier.fillMaxWidth().height(56.dp))
                         Text(fam.first, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
@@ -193,6 +200,7 @@ fun PersonalLifePage(
     onPeriod: (String) -> Unit,
     onMoney: () -> Unit,
     onDomain: (String) -> Unit,
+    onDecision: () -> Unit,
     onGear: () -> Unit = {},
 ) {
     val periodRows = PersonalPulseMapper.lifePeriodRows(bundle?.activity.orEmpty(), period)
@@ -236,22 +244,29 @@ fun PersonalLifePage(
         val workoutCount = periodRows.count { PersonalActivityFilters.typeOf(it) == "Workout" }
         val sleepMin = periodRows.filter { PersonalActivityFilters.typeOf(it) == "Sleep" }.mapNotNull { PersonalPulseMapper.durationMinutes(it) }.takeIf { it.isNotEmpty() }?.sum()
         val tiles = listOf(
-            LifeTile("Money", "MyMoney", if (hideBalances) "••••" else accountsNet, "Recorded net account balance", Color(0xFFA9DCF4)),
-            LifeTile("Time", "My Time", PersonalPulseMapper.pluralCount(timeCount, "plan", "plans", "No plans"), "Recorded plans", Color(0xFFF4D8AC)),
-            LifeTile("Fitness", "My Fitness", PersonalPulseMapper.pluralCount(workoutCount, "workout", "workouts", "No workouts"), "Recorded sessions", Color(0xFFA8E6C7)),
-            LifeTile("Recovery", "My Recovery", PersonalPulseMapper.durationLabel(sleepMin), "Recorded sleep", Color(0xFFD5C5F5)),
-            LifeTile("Growth", "My Growth", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["Growth"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFFC5E88C)),
-            LifeTile("People", "My People", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["People"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFFEBA7BB)),
-            LifeTile("Experiences", "My Experiences", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["Experiences"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFFFFC3AD)),
-            LifeTile("Future", "My Future", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["Future"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFF91A8FF)),
+            LifeTile("Money", "MyMoney", if (hideBalances) "••••" else accountsNet, "Recorded net account balance", Color(0xFFA9DCF4), "semantic-wallet"),
+            LifeTile("Time", "My Time", PersonalPulseMapper.pluralCount(timeCount, "plan", "plans", "No plans"), "Recorded plans", Color(0xFFF4D8AC), "semantic-calendar"),
+            LifeTile("Fitness", "My Fitness", PersonalPulseMapper.pluralCount(workoutCount, "workout", "workouts", "No workouts"), "Recorded sessions", Color(0xFFA8E6C7), "semantic-fitness"),
+            LifeTile("Recovery", "My Recovery", PersonalPulseMapper.durationLabel(sleepMin), "Recorded sleep", Color(0xFFD5C5F5), "semantic-bed"),
+            LifeTile("Growth", "My Growth", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["Growth"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFFC5E88C), "semantic-sprout"),
+            LifeTile("People", "My People", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["People"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFFEBA7BB), "semantic-people"),
+            LifeTile("Experiences", "My Experiences", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["Experiences"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFFFFC3AD), "semantic-mountain"),
+            LifeTile("Future", "My Future", PersonalPulseMapper.pluralCount(periodRows.count { PersonalActivityFilters.typeOf(it) in PersonalActivityFilters.htmlDomains35["Future"].orEmpty() }, "record", "records", "No records"), "Selected period", Color(0xFF91A8FF), "semantic-trophy"),
         )
         tiles.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { tile ->
-                    PersonalCard(modifier = Modifier.weight(1f), onClick = { onDomain(tile.key) }) {
-                        Text("›", color = MomentraTokens.Muted, modifier = Modifier.align(Alignment.End))
+                    PersonalCard(
+                        modifier = Modifier.weight(1f).heightIn(min = 132.dp),
+                        onClick = { if (tile.key == "Money") onMoney() else onDomain(tile.key) },
+                    ) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            MomentraCatalogueIcon(tile.icon, tile.title, tile.tone, size = 26.dp)
+                            Spacer(Modifier.weight(1f))
+                            Text("›", color = MomentraTokens.Muted, fontSize = 18.sp)
+                        }
                         Text(tile.title, color = MomentraTokens.Text, fontWeight = FontWeight.SemiBold)
-                        Text(tile.value, color = tile.tone, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(tile.value, color = tile.tone, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         PersonalMuted(tile.sub)
                     }
                 }
@@ -262,7 +277,7 @@ fun PersonalLifePage(
     }
 }
 
-private data class LifeTile(val key: String, val title: String, val value: String, val sub: String, val tone: Color)
+private data class LifeTile(val key: String, val title: String, val value: String, val sub: String, val tone: Color, val icon: String)
 
 @Composable
 private fun LifeSpendChart(entries: List<Pair<String, Double>>) {
@@ -317,15 +332,15 @@ fun PersonalMemoryPage(
     }
     val milestones = periodRows.filter { PersonalActivityFilters.typeOf(it).equals("Milestone", true) }
     val themes = listOf(
-        Triple("All", "My recap", Color(0xFFD5C5F5)),
-        Triple("Money", "Money", Color(0xFF76D9FA)),
-        Triple("Fitness", "Fitness", Color(0xFFA8E6C7)),
-        Triple("Experiences", "Experiences", Color(0xFFFFC3AD)),
-        Triple("Growth", "Growth", Color(0xFFC5E88C)),
-        Triple("Recovery", "Recovery", Color(0xFFD5C5F5)),
-        Triple("People", "People", Color(0xFFEBA7BB)),
-        Triple("Time", "My Time", Color(0xFFF4D8AC)),
-        Triple("Future", "My Future", Color(0xFF91A8FF)),
+        listOf("All", "My recap", "book", "D5C5F5", "30264B"),
+        listOf("Money", "Money", "money", "76D9FA", "102D40"),
+        listOf("Fitness", "Fitness", "fitness", "A8E6C7", "173B39"),
+        listOf("Experiences", "Experiences", "travel", "FFC3AD", "3B2C29"),
+        listOf("Growth", "Growth", "book", "C5E88C", "293322"),
+        listOf("Recovery", "Recovery", "moon", "D5C5F5", "30264B"),
+        listOf("People", "People", "heart", "EBA7BB", "39283B"),
+        listOf("Time", "My Time", "travel", "F4D8AC", "3A3023"),
+        listOf("Future", "My Future", "travel", "91A8FF", "252D49"),
     )
     PersonalPage {
         PersonalHeading("Memory", "Your journey, worth remembering.", onGear)
@@ -333,34 +348,28 @@ fun PersonalMemoryPage(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            themes.forEach { (key, label, tone) ->
+            themes.forEach { spec ->
+                val key = spec[0]
+                val label = spec[1]
+                val art = spec[2]
+                val tone = Color(("FF" + spec[3]).toLong(16))
+                val fill = Color(("FF" + spec[4]).toLong(16))
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.clickable { onStoryTheme(key) }.padding(4.dp),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { onStoryTheme(key) }
+                        .padding(4.dp),
                 ) {
                     Box(
                         Modifier
                             .size(64.dp)
                             .clip(CircleShape)
-                            .border(2.dp, tone, CircleShape)
-                            .background(Color(0xFF18283A)),
+                            .background(fill)
+                            .border(2.dp, tone, CircleShape),
                         contentAlignment = Alignment.Center,
                     ) {
-                        PersonalFloatIllustration(
-                            when (key) {
-                                "Money" -> "money"
-                                "Fitness" -> "fitness"
-                                "Recovery" -> "moon"
-                                "Experiences" -> "travel"
-                                "People" -> "heart"
-                                "Growth" -> "fitness"
-                                "Time" -> "sun"
-                                "Future" -> "book"
-                                else -> "book"
-                            },
-                            label,
-                            Modifier.size(36.dp),
-                        )
+                        PersonalFloatIllustration(art, label, Modifier.size(36.dp))
                     }
                     Text(label, color = MomentraTokens.Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
                 }
@@ -388,22 +397,7 @@ fun PersonalMemoryPage(
             if (previewFixture) PersonalMuted("PREVIEW_FIXTURE gallery uses live-shaped rows, never production seeds.")
             Text("$acts activities · $miles milestones", color = Color(0xFFD5C5F5), fontSize = 14.sp)
             Spacer(Modifier.height(8.dp))
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(Color(0xFFD5C5F5))
-                    .clickable(onClick = onStory)
-                    .padding(vertical = 12.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    "Relive my ${storyPeriod.lowercase()}",
-                    color = Color(0xFF142438),
-                    fontFamily = PlusJakartaSans,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            }
+            MomentraPrimaryButton(label = "Relive my ${storyPeriod.lowercase()}", onClick = onStory)
         }
         PersonalH2("Saved Stories")
         if (savedStories.isEmpty()) {
@@ -413,24 +407,37 @@ fun PersonalMemoryPage(
             PersonalGhostButton("Manage", onManageStories)
         }
         PersonalH2("Milestones")
-        if (milestones.isEmpty()) PersonalMuted("No milestones yet")
-        milestones.forEach { PersonalCard { Text(it.title, color = MomentraTokens.Text) } }
+        if (milestones.isEmpty()) {
+            PersonalMuted("Nothing recorded yet.")
+        } else {
+            milestones.forEach { row ->
+                PersonalHistoryRow(
+                    title = row.title,
+                    meta = "${PersonalActivityFilters.typeOf(row)} · ${row.occurredAt.take(10)}",
+                    trailing = personalHistoryTrailing(row, hideBalances = false),
+                    iconId = personalActivityIcon(row),
+                    onClick = onActivity,
+                )
+                Spacer(Modifier.height(6.dp))
+            }
+        }
         PersonalH2("Little moments")
-        rows.filter { PersonalActivityFilters.typeOf(it) in setOf("Memory", "Experience", "Reflection") }.forEach {
-            PersonalCard { Text(it.title, color = MomentraTokens.Text) }
-            Spacer(Modifier.height(6.dp))
+        val little = rows.filter { PersonalActivityFilters.typeOf(it) in setOf("Memory", "Experience", "Reflection") }
+        if (little.isEmpty()) {
+            PersonalMuted("Nothing recorded yet.")
+        } else {
+            little.forEach { row ->
+                PersonalHistoryRow(
+                    title = row.title,
+                    meta = "${PersonalActivityFilters.typeOf(row)} · ${row.occurredAt.take(10)}",
+                    trailing = personalHistoryTrailing(row, hideBalances = false),
+                    iconId = personalActivityIcon(row),
+                    onClick = onActivity,
+                )
+                Spacer(Modifier.height(6.dp))
+            }
         }
-        PersonalH2("Activity timeline")
-        PersonalChipRow(chips, filter, onFilter)
-        if (rows.isEmpty()) {
-            PersonalEmptyState("No memories saved", "Your next memory starts with a little moment.", "Add memory", onAdd)
-        }
-        rows.forEach { row ->
-            PersonalCard { Text("${row.title} · ${row.occurredAt.take(10)}", color = MomentraTokens.Text) }
-            Spacer(Modifier.height(6.dp))
-        }
-        PersonalGhostButton("Add memory", onAdd)
-        Spacer(Modifier.height(8.dp))
+        PersonalH2("Activity history")
         PersonalGhostButton("View all recorded activities", onActivity)
     }
 }
@@ -510,10 +517,44 @@ fun PersonalMoneyHome(
     onBack: () -> Unit,
 ) {
     val monthRows = PersonalPulseMapper.lifePeriodRows(bundle?.activity.orEmpty(), "Month")
-    val incomeAmt = monthRows.filter { PersonalActivityFilters.typeOf(it) == "Income" }
-        .sumOf { it.amountLabel?.filter { ch -> ch.isDigit() || ch == '.' }?.toDoubleOrNull() ?: 0.0 }
-    val spentAmt = monthRows.filter { PersonalActivityFilters.typeOf(it) == "Expense" }
-        .sumOf { it.amountLabel?.filter { ch -> ch.isDigit() || ch == '.' }?.toDoubleOrNull() ?: 0.0 }
+    val primaryCurrency = bundle?.accounts
+        ?.map { it.currency.trim().uppercase() }
+        ?.groupingBy { it }
+        ?.eachCount()
+        ?.maxByOrNull { it.value }
+        ?.key
+        ?: "INR"
+    fun rowCurrency(row: PersonalActivityRow): String =
+        row.payload["currencyCode"]?.trim()?.uppercase()
+            ?: row.amountLabel?.let { label ->
+                when {
+                    label.contains("₹") || label.contains("INR", true) -> "INR"
+                    label.contains("$") || label.contains("USD", true) -> "USD"
+                    label.contains("¥") || label.contains("JPY", true) -> "JPY"
+                    else -> null
+                }
+            }
+            ?: primaryCurrency
+    fun rowAmount(row: PersonalActivityRow): Double =
+        row.amountLabel?.filter { ch -> ch.isDigit() || ch == '.' }?.toDoubleOrNull() ?: 0.0
+    val incomeAmt = monthRows
+        .filter { PersonalActivityFilters.typeOf(it) == "Income" && rowCurrency(it) == primaryCurrency }
+        .sumOf { rowAmount(it) }
+    val spentTypes = setOf("Expense", "Pay bill")
+    val spentGross = monthRows
+        .filter {
+            PersonalActivityFilters.typeOf(it) in spentTypes &&
+                it.payload["status"] != "VOIDED" &&
+                rowCurrency(it) == primaryCurrency
+        }
+        .sumOf { rowAmount(it) }
+    val refundAmt = monthRows
+        .filter {
+            PersonalActivityFilters.typeOf(it).equals("Refund", true) &&
+                rowCurrency(it) == primaryCurrency
+        }
+        .sumOf { rowAmount(it) }
+    val spentAmt = (spentGross - refundAmt).coerceAtLeast(0.0)
     val balances = bundle?.accounts.orEmpty().mapNotNull { it.balanceLabel?.filter { ch -> ch.isDigit() || ch == '.' || ch == '-' }?.toDoubleOrNull() }
     val net = when {
         hideBalances -> "••••"
@@ -522,18 +563,31 @@ fun PersonalMoneyHome(
         else -> "${bundle?.accounts?.size} accounts"
     }
     val income = if (hideBalances) "••••" else if (incomeAmt == 0.0) "—" else com.example.momentra.ui.money.formatGroupedAmount(incomeAmt)
-    val spent = if (hideBalances) "••••" else if (spentAmt == 0.0) (monthRows.firstOrNull { PersonalActivityFilters.typeOf(it) == "Expense" }?.amountLabel ?: "—") else com.example.momentra.ui.money.formatGroupedAmount(spentAmt)
-    val plan = if (hideBalances) "••••" else (bundle?.pulse?.remainingLabel?.takeIf { it != "—" } ?: bundle?.pulse?.spendLabel ?: "—")
-    if (previewFixture) PersonalMuted("PREVIEW_FIXTURE · gallery composition, not production balances")
-    PersonalPage {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("‹", color = MomentraTokens.Text, fontSize = 22.sp, modifier = Modifier.clickable(onClick = onBack).padding(8.dp))
-            Column(Modifier.weight(1f)) {
-                PersonalH1("MyMoney")
-                PersonalMuted("Your financial picture")
-            }
-            PersonalFloatIllustration("money", "Money", Modifier.size(48.dp))
+    val spent = if (hideBalances) {
+        "••••"
+    } else if (spentAmt == 0.0) {
+        val hasSpendRows = monthRows.any {
+            PersonalActivityFilters.typeOf(it) in spentTypes &&
+                it.payload["status"] != "VOIDED" &&
+                rowCurrency(it) == primaryCurrency
         }
+        if (hasSpendRows) com.example.momentra.ui.money.formatGroupedAmount(0.0) else "—"
+    } else {
+        com.example.momentra.ui.money.formatGroupedAmount(spentAmt)
+    }
+    val remaining = bundle?.pulse?.remainingLabel
+    val planError = bundle?.errors?.firstOrNull { it.startsWith("budgets ") || it.startsWith("bills ") || it.startsWith("goals ") }
+    val plan = when {
+        hideBalances -> "••••"
+        bundle == null -> "Loading"
+        planError != null && (remaining.isNullOrBlank() || remaining == "—" || remaining == "Unavailable") -> "—"
+        remaining == "Unavailable" -> "—"
+        !remaining.isNullOrBlank() && remaining != "—" -> remaining
+        bundle.budgets.isEmpty() -> "—"
+        else -> remaining ?: "—"
+    }
+    PersonalSheet("MyMoney", onBack, scene = "money") {
+        if (previewFixture) PersonalMuted("PREVIEW_FIXTURE · gallery composition, not production balances")
         PersonalCard {
             Text("RECORDED NET BALANCE", color = MomentraTokens.Muted, fontSize = 12.sp)
             Text(net, color = MomentraTokens.Personal, fontWeight = FontWeight.Bold, fontSize = 32.sp)
@@ -548,7 +602,7 @@ fun PersonalMoneyHome(
                 }
             }
             Spacer(Modifier.height(8.dp))
-            PersonalMuted("Room in spending plan · $plan")
+            PersonalMuted("Spending plan · $plan")
         }
         PersonalH2("Your accounts")
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -558,6 +612,7 @@ fun PersonalMoneyHome(
             } else {
                 accounts.forEach { acc ->
                     PersonalCard(modifier = Modifier.width(120.dp), onClick = { onOpen("Accounts") }) {
+                        MomentraCatalogueIcon(accountIconFor(acc), acc.name, MomentraTokens.Personal, size = 22.dp)
                         Text(acc.name, color = MomentraTokens.Text, maxLines = 1)
                         PersonalMuted(acc.type)
                         Text(
@@ -571,16 +626,14 @@ fun PersonalMoneyHome(
         }
         PersonalH2("Manage your money")
         val finance = listOf("Accounts", "Transactions", "Budgets", "Bills", "Subscriptions", "Savings", "Investments", "Loans", "Net worth", "Reports", "Money Inbox")
-        finance.chunked(3).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        finance.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { name ->
-                    PersonalCard(modifier = Modifier.weight(1f), onClick = { onOpen(name) }) {
-                        Text(name, color = MomentraTokens.Text, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
-                    }
+                    PersonalMenuTile(name, personalSurfaceIcon(name), Modifier.weight(1f)) { onOpen(name) }
                 }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(10.dp))
         }
         MomentraPrimaryButton(label = "Record money", onClick = onRecord)
     }
@@ -613,7 +666,7 @@ fun PersonalMasterPage(kind: String, gated: String, onBack: () -> Unit) {
         PersonalEmptyState("No ${kind.lowercase()} yet", gated, "Back", onBack)
         PersonalField("Name", "", {}, "")
         PersonalField("Amount", "", {}, "")
-        PersonalField("Due / target date", "", {}, "")
+        PersonalDateRow("Due / target date", "", {})
         PersonalMuted("Create is gated until the matching HEAD route is verified.")
     }
 }
@@ -750,8 +803,8 @@ fun PersonalActivityDetail(
 
 @Composable
 fun PersonalDomainPage(domain: String, rows: List<PersonalActivityRow>, onCapture: () -> Unit, onMoney: () -> Unit, onBack: () -> Unit) {
-    PersonalPage {
-        PersonalH1(if (domain == "Money") "MyMoney" else "My $domain")
+    val title = if (domain == "Money") "MyMoney" else "My $domain"
+    PersonalSheet(title, onBack, scene = personalSceneFor(title)) {
         PersonalCard {
             Text("CAPTURED IN THIS WORKSPACE", color = MomentraTokens.Muted, fontSize = 12.sp)
             Text("${rows.size}", color = MomentraTokens.Personal, fontWeight = FontWeight.Bold, fontSize = 32.sp)
@@ -761,7 +814,6 @@ fun PersonalDomainPage(domain: String, rows: List<PersonalActivityRow>, onCaptur
         if (rows.isEmpty()) PersonalMuted("Nothing captured here yet.")
         rows.forEach { PersonalCard { Text(it.title, color = MomentraTokens.Text) }; Spacer(Modifier.height(6.dp)) }
         PersonalGhostButton("Capture something", onCapture)
-        PersonalGhostButton("Back", onBack)
     }
 }
 

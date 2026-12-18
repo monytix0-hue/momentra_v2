@@ -42,7 +42,7 @@ fun GlobalSettingsHost(
     }
     GlobalV11Host(
         initialId = id,
-        preview = true,
+        preview = false,
         onClose = onBack,
         onSignOut = onSignOut,
         settingsName = displayName,

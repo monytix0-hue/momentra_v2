@@ -53,6 +53,7 @@ fun PersonalHost(
     destination: ShellDestination,
     hideBalances: Boolean,
     previewFixture: Boolean = false,
+    fixtureMode: PersonalPulseFixture = PersonalPulseFixture.Live,
     openAddFromHeader: Boolean = false,
     onHeaderAddConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -101,6 +102,7 @@ fun PersonalHost(
     var wishTarget by rememberSaveable { mutableStateOf("") }
     var detailDesc by rememberSaveable { mutableStateOf("") }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
+    var pendingBillId by rememberSaveable { mutableStateOf<String?>(null) }
     var hideLocal by rememberSaveable { mutableStateOf(hideBalances) }
     var appLock by rememberSaveable { mutableStateOf(security.appLockEnabled) }
     var savedStories by remember { mutableStateOf(loadSavedStories(context)) }
@@ -124,9 +126,11 @@ fun PersonalHost(
             expense = expense.copy(accountId = "fx-bank", accountLabel = "Bank · ₹24,500")
         }
     }
-    LaunchedEffect(destination, openAddFromHeader) {
+    LaunchedEffect(destination) {
         overlay = Overlay.None
         nested = NestedPicker.None
+    }
+    LaunchedEffect(openAddFromHeader) {
         if (openAddFromHeader) {
             overlay = Overlay.NewMoment
             momentReview = false
@@ -150,15 +154,17 @@ fun PersonalHost(
         journeys = emptyList(),
         todayActivity = emptyList(),
         cold = true,
-        loadError = bundle?.errors?.firstOrNull(),
+        loadError = personalUserFacingError(bundle?.errors?.firstOrNull()),
     )
     val fixtureJourneys = listOf(
         PersonalMomentCard("fx-fit", "Getting fitter", "29 recorded workouts", "LIFE_OPERATIONS"),
         PersonalMomentCard("fx-hol", "My next holiday", "30,000 saved of 90,000", "LIFESTYLE"),
         PersonalMomentCard("fx-photo", "Learn photography", "Weekly practice sessions", "FUTURE_BUILDING"),
     )
-    val pulse = if (previewFixture) {
-        livePulse.copy(
+    val fixturePulse = personalPulseFixtureSnapshot(fixtureMode)
+    val pulse = when {
+        fixturePulse != null -> fixturePulse
+        previewFixture -> livePulse.copy(
             spendLabel = "₹6,000",
             moneyHint = "Room in your spending plan",
             workoutMinutes = 45,
@@ -170,7 +176,8 @@ fun PersonalHost(
             loadError = null,
             cold = false,
         )
-    } else livePulse
+        else -> livePulse
+    }
     val accounts = if (previewFixture) {
         listOf(
             com.example.momentra.data.repository.PersonalAccount("fx-bank", "Bank", "BANK", "INR"),
@@ -208,9 +215,12 @@ fun PersonalHost(
 
     fun startWrite() {
         if (saving) return
+        // Confirmed writes keep successId until the sheet closes or the mode changes.
+        // Clearing it here allowed a second Save to mint a new idempotency key and
+        // duplicate Pay bill / budget creates (NXT-03.2F sequential duplicate FAIL).
+        if (successId != null) return
         saving = true
         writeError = null
-        successId = null
     }
 
     fun finish(result: PersonalWriteResult) {
@@ -218,10 +228,11 @@ fun PersonalHost(
         when (result) {
             is PersonalWriteResult.Confirmed -> {
                 successId = result.resourceId
-                idem = repo.newIdempotencyKey()
+                // Keep the confirmed idempotency key until the sheet closes so a
+                // repeated Save cannot create a second bill/budget/expense effect.
                 refresh()
             }
-            is PersonalWriteResult.Failed -> writeError = result.message
+            is PersonalWriteResult.Failed -> writeError = personalFriendlyHttpError(result.message)
         }
     }
 
@@ -229,14 +240,59 @@ fun PersonalHost(
 
     Box(modifier.fillMaxSize()) {
         when {
-            overlay is Overlay.Money -> PersonalMoneyHome(viewBundle, hide, previewFixture, { name ->
-                overlay = when (name) {
-                    "Accounts", "Net worth" -> Overlay.Accounts
-                    "Transactions" -> Overlay.Activity
-                    "Money Inbox" -> Overlay.Inbox
-                    else -> Overlay.Master(name)
-                }
-            }, { overlay = Overlay.Qa("Expense") }, { overlay = Overlay.None })
+            destination == ShellDestination.Pulse -> PersonalPulseLive(
+                pulse = pulse,
+                loading = if (previewFixture) false else loading,
+                hideBalances = hide,
+                previewFixture = previewFixture,
+                todayRows = activityRows.filter { PersonalActivityFilters.parseDay(it.occurredAt) == java.time.LocalDate.now() },
+                onExploreMoney = { overlay = Overlay.Money },
+                onMovement = { overlay = Overlay.Domain("Fitness") },
+                onRecovery = { overlay = Overlay.Domain("Recovery") },
+                onComingUp = { overlay = Overlay.Domain("Time") },
+                onAllMoments = { overlay = Overlay.NewMoment },
+                onAllActivity = { overlay = Overlay.Activity },
+                onAsk = { overlay = Overlay.Decision },
+                onReviewAttention = { overlay = Overlay.Inbox },
+                onMoment = { id -> moments.firstOrNull { it.id == id }?.let { overlay = Overlay.MomentDetail(it) } },
+                onActionCenter = { overlay = Overlay.ActionCenter },
+                onDecisionStudio = { overlay = Overlay.Studio },
+                onConnections = { overlay = Overlay.Connections },
+                onGear = { openGear() },
+                onConnect = { overlay = Overlay.Connections },
+                onCapture = { overlay = Overlay.Qa("Expense") },
+                onRetry = { refresh() },
+            )
+            destination == ShellDestination.Moments -> PersonalMomentsPage(
+                moments, wishes, momentFilter, { momentFilter = it },
+                onNew = { overlay = Overlay.NewMoment; momentReview = false },
+                onWish = { overlay = Overlay.Qa("Wishlist") },
+                onOpen = { overlay = Overlay.MomentDetail(it) },
+                onExploreSuggestion = { momentName = "My travel adventure"; overlay = Overlay.NewMoment },
+                onGear = { openGear() },
+            )
+            destination == ShellDestination.Add -> PersonalAddPage(
+                family, smart, pulse.attentionCount,
+                onFamily = { family = it },
+                onAction = { overlay = Overlay.Qa(it); writeError = null; successId = null; nested = NestedPicker.None; generic = GenericDraft(it) },
+                onSmart = { smart = it },
+                onInterpret = { overlay = Overlay.Qa("Expense"); expense = expense.copy(description = smart.ifBlank { "Spent 450 on dinner" }) },
+                onInbox = { overlay = Overlay.Inbox },
+            )
+            destination == ShellDestination.Life -> PersonalLifePage(period, viewBundle, hide, { period = it }, { overlay = Overlay.Money }, { overlay = Overlay.Domain(it) }, { overlay = Overlay.Decision }, onGear = { openGear() })
+            else -> PersonalMemoryPage(
+                memFilter, storyPeriod, viewBundle, previewFixture,
+                { memFilter = it }, { storyPeriod = it },
+                { overlay = Overlay.Story; storyIndex = 0; storyOverlay = StoryOverlay.None },
+                { overlay = Overlay.Qa("Memory") }, { overlay = Overlay.Activity },
+                { key -> storyTheme = key; overlay = Overlay.Story; storyIndex = 0 },
+                onGear = { openGear() },
+                savedStories = savedStories,
+                onManageStories = { overlay = Overlay.ManageStories },
+            )
+        }
+
+        when {
             overlay is Overlay.Accounts -> PersonalAccountsSheet(accounts, hide, { overlay = Overlay.Qa("Add account") }, { overlay = Overlay.Money })
             overlay is Overlay.Master -> {
                 val kind = (overlay as Overlay.Master).kind
@@ -245,6 +301,7 @@ fun PersonalHost(
                     records = if (previewFixture) emptyList() else when (kind) {
                         "Budgets" -> bundle?.budgets.orEmpty()
                         "Bills" -> bundle?.bills.orEmpty()
+                        "Goals" -> bundle?.goals.orEmpty()
                         else -> emptyList()
                     },
                     previewFixture = previewFixture,
@@ -252,22 +309,43 @@ fun PersonalHost(
                     error = writeError,
                     successId = successId,
                     momentId = bundle?.setupMomentId,
-                    onSave = { name, amount, date ->
+                    onSave = { name, amount, date, editingId ->
                         if (previewFixture) return@PersonalMasterSheet
-                        if (saving) return@PersonalMasterSheet
+                        if (saving || successId != null) return@PersonalMasterSheet
                         startWrite()
                         scope.launch {
                             val result = when (kind) {
                                 "Budgets" -> {
                                     if (amount.filter { it.isDigit() || it == '.' }.isBlank()) {
                                         PersonalWriteResult.Failed("Enter a valid budget amount.", true)
-                                    } else repo.createBudget(name, amount, "INR", date.takeIf { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }, null, idem)
+                                    } else if (!editingId.isNullOrBlank()) {
+                                        repo.patchBudget(editingId, name, amount, idem)
+                                    } else repo.createBudget(name, amount, "INR", personalIsoLocalDate(date), null, idem)
                                 }
                                 "Bills" -> {
                                     val momentId = bundle?.setupMomentId
+                                    val due = personalOffsetDateTime(date)
                                     if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before saving a bill.", true)
                                     else if (amount.filter { it.isDigit() || it == '.' }.isBlank()) PersonalWriteResult.Failed("Enter a valid bill amount.", true)
-                                    else repo.createBill(momentId, name, amount, "INR", date.takeIf { it.isNotBlank() }?.let { if (it.contains("T")) it else "${it}T00:00:00.000Z" }, accounts.firstOrNull()?.id, idem)
+                                    else if (!editingId.isNullOrBlank()) repo.patchBill(editingId, name, amount, due, idem)
+                                    else repo.createBill(momentId, name, amount, "INR", due, null, idem)
+                                }
+                                "Goals" -> {
+                                    val futureId = bundle?.futureMomentId
+                                    if (!editingId.isNullOrBlank()) {
+                                        repo.patchGoal(editingId, name, personalOffsetDateTime(date), amount.takeIf { it.isNotBlank() }, idem)
+                                    } else {
+                                        val ensured = repo.ensureFutureMoment(futureId, name.ifBlank { "Goal" }, "$idem-future")
+                                        if (ensured is PersonalWriteResult.Failed) ensured
+                                        else repo.createGoal(
+                                            (ensured as PersonalWriteResult.Confirmed).resourceId,
+                                            name,
+                                            null,
+                                            idem,
+                                            targetAt = personalOffsetDateTime(date),
+                                            targetAmount = amount.takeIf { it.isNotBlank() },
+                                        )
+                                    }
                                 }
                                 else -> PersonalWriteResult.Failed("Create is gated until the matching HEAD route is verified.", true)
                             }
@@ -281,6 +359,7 @@ fun PersonalHost(
                             val result = when (kind) {
                                 "Budgets" -> repo.archiveBudget(id, idem)
                                 "Bills" -> repo.cancelBill(id, idem)
+                                "Goals" -> repo.archiveGoal(id, idem)
                                 else -> PersonalWriteResult.Failed("This collection stays fail-closed.", true)
                             }
                             finish(result)
@@ -315,7 +394,9 @@ fun PersonalHost(
                     if (row.activityCode.contains("EXPENSE", true) && row.id.length >= 32) {
                         startWrite()
                         scope.launch {
-                            finish(repo.patchExpense(row.payload["expenseId"] ?: row.id, "P1", "P1.1", detailDesc, null, idem))
+                            val area = row.payload["lifeAreaCode"] ?: row.payload["categoryCode"] ?: "P1"
+                            val subcategory = row.payload["lifeSubcategoryCode"] ?: row.payload["subcategoryCode"] ?: "P1.1"
+                            finish(repo.patchExpense(row.payload["expenseId"] ?: row.id, area, subcategory, detailDesc, null, idem))
                         }
                     } else {
                         writeError = "Edit persistence for this activity type is not confirmed until the matching PATCH route succeeds."
@@ -383,54 +464,18 @@ fun PersonalHost(
                 val rows = activityRows.filter { PersonalActivityFilters.typeOf(it) in types || key == "Money" && PersonalActivityFilters.matchesDomain(it, ActivityDomainFilter.Money) }
                 PersonalDomainPage(key, rows, { overlay = Overlay.Qa(types.firstOrNull() ?: "Expense") }, { overlay = Overlay.Money }, { overlay = Overlay.None })
             }
-            destination == ShellDestination.Pulse -> PersonalPulseLive(
-                pulse = pulse,
-                loading = if (previewFixture) false else loading,
-                hideBalances = hide,
-                previewFixture = previewFixture,
-                onExploreMoney = { overlay = Overlay.Money },
-                onMovement = { overlay = Overlay.Domain("Fitness") },
-                onRecovery = { overlay = Overlay.Domain("Recovery") },
-                onComingUp = { overlay = Overlay.Domain("Time") },
-                onAllMoments = { overlay = Overlay.NewMoment },
-                onAllActivity = { overlay = Overlay.Activity },
-                onAsk = { overlay = Overlay.Decision },
-                onReviewAttention = { overlay = Overlay.Inbox },
-                onMoment = { id -> moments.firstOrNull { it.id == id }?.let { overlay = Overlay.MomentDetail(it) } },
-                onActionCenter = { overlay = Overlay.ActionCenter },
-                onDecisionStudio = { overlay = Overlay.Studio },
-                onConnections = { overlay = Overlay.Connections },
-                onGear = { openGear() },
-                onConnect = { overlay = Overlay.Connections },
-                onCapture = { overlay = Overlay.Qa("Expense") },
-            )
-            destination == ShellDestination.Moments -> PersonalMomentsPage(
-                moments, wishes, momentFilter, { momentFilter = it },
-                onNew = { overlay = Overlay.NewMoment; momentReview = false },
-                onWish = { overlay = Overlay.Qa("Wishlist") },
-                onOpen = { overlay = Overlay.MomentDetail(it) },
-                onExploreSuggestion = { momentName = "My travel adventure"; overlay = Overlay.NewMoment },
-                onGear = { openGear() },
-            )
-            destination == ShellDestination.Add -> PersonalAddPage(
-                family, smart, pulse.attentionCount,
-                onFamily = { family = it },
-                onAction = { overlay = Overlay.Qa(it); writeError = null; successId = null; nested = NestedPicker.None; generic = GenericDraft(it) },
-                onSmart = { smart = it },
-                onInterpret = { overlay = Overlay.Qa("Expense"); expense = expense.copy(description = smart.ifBlank { "Spent 450 on dinner" }) },
-                onInbox = { overlay = Overlay.Inbox },
-            )
-            destination == ShellDestination.Life -> PersonalLifePage(period, viewBundle, hide, { period = it }, { overlay = Overlay.Money }, { overlay = Overlay.Domain(it) }, onGear = { openGear() })
-            else -> PersonalMemoryPage(
-                memFilter, storyPeriod, viewBundle, previewFixture,
-                { memFilter = it }, { storyPeriod = it },
-                { overlay = Overlay.Story; storyIndex = 0; storyOverlay = StoryOverlay.None },
-                { overlay = Overlay.Qa("Memory") }, { overlay = Overlay.Activity },
-                { key -> storyTheme = key; overlay = Overlay.Story; storyIndex = 0 },
-                onGear = { openGear() },
-                savedStories = savedStories,
-                onManageStories = { overlay = Overlay.ManageStories },
-            )
+            else -> Unit
+        }
+
+        if (overlay is Overlay.Money) {
+            PersonalMoneyHome(viewBundle, hide, previewFixture, { name ->
+                overlay = when (name) {
+                    "Accounts", "Net worth" -> Overlay.Accounts
+                    "Transactions" -> Overlay.Activity
+                    "Money Inbox" -> Overlay.Inbox
+                    else -> Overlay.Master(name)
+                }
+            }, { overlay = Overlay.Qa("Expense") }, { overlay = Overlay.None })
         }
 
         when (overlay) {
@@ -514,9 +559,27 @@ fun PersonalHost(
                             )
                         }
                     },
-                    onClose = { overlay = Overlay.None; nested = NestedPicker.None },
-                    onMode = { overlay = Overlay.Qa(it); nested = NestedPicker.None },
-                    onAddAccount = { overlay = Overlay.Qa("Add account"); nested = NestedPicker.None },
+                    onClose = {
+                        overlay = Overlay.None
+                        nested = NestedPicker.None
+                        successId = null
+                        writeError = null
+                        idem = repo.newIdempotencyKey()
+                    },
+                    onMode = {
+                        overlay = Overlay.Qa(it)
+                        nested = NestedPicker.None
+                        successId = null
+                        writeError = null
+                        idem = repo.newIdempotencyKey()
+                    },
+                    onAddAccount = {
+                        overlay = Overlay.Qa("Add account")
+                        nested = NestedPicker.None
+                        successId = null
+                        writeError = null
+                        idem = repo.newIdempotencyKey()
+                    },
                 )
                 "Add account" -> PersonalAddAccountSheet(
                     accName, accType, accOpen, accCur, saving, writeError, successId,
@@ -547,6 +610,7 @@ fun PersonalHost(
                     val gated = gatedReason(qa.type, bundle?.setupMomentId)
                     PersonalGenericQaSheet(
                         generic.copy(type = qa.type),
+                        categories,
                         accounts, true, saving, writeError, successId, gated, nested,
                         hideBalances = hide,
                         { generic = it }, { nested = it },
@@ -557,12 +621,24 @@ fun PersonalHost(
                             scope.launch {
                                 val result = when (qa.type) {
                                     "Refund" -> {
-                                        val expenseId = activityRows.firstOrNull {
-                                            it.activityCode.contains("EXPENSE", true) && it.id.length >= 32
-                                        }?.payload?.get("expenseId")
-                                            ?: activityRows.firstOrNull {
-                                                it.activityCode.contains("EXPENSE", true) && it.id.length >= 32
-                                            }?.id
+                                        val candidates = activityRows.filter {
+                                            (it.activityCode.contains("EXPENSE", true) ||
+                                                it.typeLabel.equals("Expense", true) ||
+                                                it.typeLabel.equals("Pay bill", true)) &&
+                                                !it.activityCode.contains("REFUND", true) &&
+                                                it.payload["status"] != "VOIDED"
+                                        }
+                                        val matched = generic.description.trim().takeIf { it.isNotBlank() }?.let { needle ->
+                                            candidates.firstOrNull { row ->
+                                                row.title.contains(needle, ignoreCase = true) ||
+                                                    row.payload["merchantName"]?.contains(needle, ignoreCase = true) == true
+                                            }
+                                        }
+                                        val target = matched
+                                            ?: candidates.maxByOrNull { it.occurredAt }
+                                        val expenseId = target?.payload?.get("expenseId")
+                                            ?: target?.payload?.get("paymentExpenseId")
+                                            ?: target?.id?.takeIf { it.length >= 32 }
                                         if (expenseId.isNullOrBlank()) {
                                             PersonalWriteResult.Failed("Refund needs a recorded expense id from the live activity feed.", true)
                                         } else if (!amountOk(generic.amount, true)) {
@@ -627,31 +703,43 @@ fun PersonalHost(
                                     }
                                     "Learning" -> {
                                         if (momentId == null) PersonalWriteResult.Failed("Activate Future Building before posting learning.", true)
-                                        else repo.createFutureItem(momentId, "LEARNING", generic.description, generic.notes, idem)
+                                        else repo.createFutureItem(momentId, "LEARNING", generic.description, generic.notes, idem, personalIsoLocalDate(generic.date))
                                     }
                                     "Milestone" -> {
-                                        if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before posting a milestone.", true)
-                                        else repo.createMilestone(momentId, generic.description, idem)
+                                        val futureId = bundle?.futureMomentId ?: momentId
+                                        if (futureId == null) PersonalWriteResult.Failed("Activate a Personal moment before posting a milestone.", true)
+                                        else repo.createMilestone(futureId, generic.description, idem)
                                     }
                                     "Pay bill" -> {
                                         if (previewFixture) PersonalWriteResult.Failed("Preview fixtures stay isolated from production writes.", true)
                                         else if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before paying a bill.", true)
                                         else if (!amountOk(generic.amount, false)) PersonalWriteResult.Failed("Enter a valid bill amount.", true)
                                         else if (generic.accountId.isBlank()) PersonalWriteResult.Failed("Select an account before paying this bill.", true)
-                                        else repo.payBill(
-                                            momentId,
-                                            generic.description,
-                                            generic.amount,
-                                            "INR",
-                                            generic.accountId,
-                                            isoDate(generic.date),
-                                            idem,
-                                        )
+                                        else {
+                                            val paid = repo.payBill(
+                                                momentId,
+                                                generic.description,
+                                                generic.amount,
+                                                "INR",
+                                                generic.accountId,
+                                                isoDate(generic.date),
+                                                idem,
+                                                pendingBillId,
+                                            )
+                                            if (paid is PersonalWriteResult.Failed) {
+                                                val recovered = Regex("Bill ([0-9a-fA-F-]{32,}) remains unpaid").find(paid.message)?.groupValues?.getOrNull(1)
+                                                if (!recovered.isNullOrBlank()) pendingBillId = recovered
+                                            } else {
+                                                pendingBillId = null
+                                            }
+                                            paid
+                                        }
                                     }
                                     "New goal" -> {
-                                        if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before posting a goal.", true)
+                                        val ensured = repo.ensureFutureMoment(bundle?.futureMomentId, generic.description.ifBlank { "Goal" }, "$idem-future")
+                                        if (ensured is PersonalWriteResult.Failed) ensured
                                         else repo.createGoal(
-                                            momentId,
+                                            (ensured as PersonalWriteResult.Confirmed).resourceId,
                                             generic.description,
                                             generic.notes.ifBlank { generic.extra },
                                             idem,
@@ -667,9 +755,30 @@ fun PersonalHost(
                                 finish(result)
                             }
                         },
-                        onClose = { overlay = Overlay.None; nested = NestedPicker.None },
-                        onMode = { overlay = Overlay.Qa(it); nested = NestedPicker.None; generic = GenericDraft(it) },
-                        onAddAccount = { overlay = Overlay.Qa("Add account"); nested = NestedPicker.None },
+                        onClose = {
+                            overlay = Overlay.None
+                            nested = NestedPicker.None
+                            successId = null
+                            writeError = null
+                            pendingBillId = null
+                            idem = repo.newIdempotencyKey()
+                        },
+                        onMode = {
+                            overlay = Overlay.Qa(it)
+                            nested = NestedPicker.None
+                            generic = GenericDraft(it)
+                            successId = null
+                            writeError = null
+                            pendingBillId = null
+                            idem = repo.newIdempotencyKey()
+                        },
+                        onAddAccount = {
+                            overlay = Overlay.Qa("Add account")
+                            nested = NestedPicker.None
+                            successId = null
+                            writeError = null
+                            idem = repo.newIdempotencyKey()
+                        },
                     )
                 }
             }

@@ -75,8 +75,8 @@ struct GlobalV11ToastSpec: Identifiable, Equatable {
 
 enum GlobalV11ToastTypes {
     static let all: [GlobalV11ToastSpec] = [
-        .init(id: "success", label: "Success", title: "Saved successfully", copy: "Your expense was recorded in this demo.", icon: "check", action: nil, durationMs: 3500),
-        .init(id: "info", label: "Information", title: "Invitation copied", copy: "Share the demo link with your group.", icon: "info", action: nil, durationMs: 3500),
+        .init(id: "success", label: "Success", title: "Saved successfully", copy: "Your record was saved.", icon: "check", action: nil, durationMs: 3500),
+        .init(id: "info", label: "Information", title: "Invitation copied", copy: "Share the invite link with your group.", icon: "info", action: nil, durationMs: 3500),
         .init(id: "warning", label: "Warning", title: "Budget almost used", copy: "Review the budget before adding another expense.", icon: "alert", action: "View budget", durationMs: 6000),
         .init(id: "error", label: "Error", title: "Couldn’t save changes", copy: "Your draft is still available.", icon: "alert", action: "Retry", durationMs: 0),
         .init(id: "undo", label: "Undo / reversible", title: "Task marked complete", copy: "You can undo this change.", icon: "check", action: "Undo", durationMs: 6500),
@@ -84,14 +84,14 @@ enum GlobalV11ToastTypes {
         .init(id: "offline", label: "Offline", title: "No connection", copy: "We’ll keep safe changes locally.", icon: "wifi", action: "View queue", durationMs: 0),
         .init(id: "queued", label: "Queued", title: "Change queued", copy: "Not posted until synchronization succeeds.", icon: "clock", action: "View queue", durationMs: 0),
         .init(id: "sync", label: "Syncing", title: "Syncing changes…", copy: "Please keep this screen open.", icon: "refresh", action: nil, durationMs: 0),
-        .init(id: "syncSuccess", label: "Sync complete", title: "You’re up to date", copy: "Demo queue is empty.", icon: "check", action: nil, durationMs: 3500),
+        .init(id: "syncSuccess", label: "Sync complete", title: "You’re up to date", copy: "The sync queue is empty.", icon: "check", action: nil, durationMs: 3500),
         .init(id: "permission", label: "Permission", title: "Access unavailable", copy: "You can still use manual entry.", icon: "secure", action: "Settings", durationMs: 0),
         .init(id: "validation", label: "Validation", title: "Check the required fields", copy: "Fix the highlighted inputs.", icon: "alert", action: "Edit", durationMs: 0),
         .init(id: "duplicate", label: "Duplicate prevented", title: "Already recorded", copy: "Review the existing record instead.", icon: "copy", action: "View", durationMs: 6000),
-        .init(id: "partial", label: "Partial success", title: "Some items saved", copy: "2 saved, 1 needs review in this example.", icon: "alert", action: "Review", durationMs: 0),
+        .init(id: "partial", label: "Partial success", title: "Some items saved", copy: "Some items still need review.", icon: "alert", action: "Review", durationMs: 0),
         .init(id: "announcement", label: "New announcement", title: "Workshop schedule updated", copy: "Check your Offsite agenda.", icon: "bell", action: "View update", durationMs: 6000),
         .init(id: "reminder", label: "Reminder", title: "Rent due tomorrow", copy: "Review your household bills.", icon: "clock", action: "View bill", durationMs: 6000),
-        .init(id: "upload", label: "Upload complete", title: "Attachment ready", copy: "File metadata saved in this preview.", icon: "check", action: "View", durationMs: 4500),
+        .init(id: "upload", label: "Upload complete", title: "Attachment ready", copy: "The attachment is ready.", icon: "check", action: "View", durationMs: 4500),
         .init(id: "access", label: "Access changed", title: "Your role was updated", copy: "Review your permissions before editing.", icon: "secure", action: "Details", durationMs: 0),
         .init(id: "payment", label: "Manual money record", title: "Contribution recorded", copy: "No money was transferred by Momentra.", icon: "money", action: "View record", durationMs: 5000),
         .init(id: "session", label: "Session expired", title: "Sign in to continue", copy: "Your protected workspace is locked.", icon: "secure", action: "Sign in", durationMs: 0),

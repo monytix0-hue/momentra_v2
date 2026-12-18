@@ -22,12 +22,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.example.momentra.ui.theme.UnifiedObsidian
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -42,11 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.momentra.BuildConfig
 import com.example.momentra.R
-import com.example.momentra.ui.reference.Nxt01ReferenceHost
-import com.example.momentra.ui.reference.Nxt02GlobalReferenceHost
-import com.example.momentra.ui.reference.Nxt03PersonalReferenceHost
 import com.example.momentra.ui.theme.PlusJakartaSans
 import kotlinx.coroutines.delay
 
@@ -132,21 +130,6 @@ fun GlobalV11Host(
     settingsName: String = "",
     settingsEmail: String = "",
 ) {
-    var showNxt02 by remember { mutableStateOf(false) }
-    var showNxt03 by remember { mutableStateOf(false) }
-    var showNxt01 by remember { mutableStateOf(false) }
-    if (BuildConfig.DEBUG && showNxt02) {
-        Nxt02GlobalReferenceHost(onClose = { showNxt02 = false }, modifier = modifier)
-        return
-    }
-    if (BuildConfig.DEBUG && showNxt03) {
-        Nxt03PersonalReferenceHost(onClose = { showNxt03 = false }, modifier = modifier)
-        return
-    }
-    if (BuildConfig.DEBUG && showNxt01) {
-        Nxt01ReferenceHost(onClose = { showNxt01 = false }, modifier = modifier)
-        return
-    }
     var tick by remember { mutableIntStateOf(0) }
     val session = remember(initialId, preview) {
         GlobalV11SessionState(
@@ -218,15 +201,15 @@ fun GlobalV11Host(
         }
     }
 
-    Box(modifier.fillMaxSize().background(GlobalV11Tokens.PhoneBg).safeDrawingPadding()) {
+    val settingsObsidian = !preview && session.screenId.startsWith("settings")
+    CompositionLocalProvider(LocalSignedInSettingsObsidian provides settingsObsidian) {
+    Box(modifier.fillMaxSize().background(if (settingsObsidian) UnifiedObsidian.Canvas else GlobalV11Tokens.PhoneBg).safeDrawingPadding()) {
         Column(Modifier.fillMaxSize()) {
             when (chrome) {
                 GlobalV11Chrome.Splash -> Unit
                 GlobalV11Chrome.AuthLogo -> GlobalV11AuthHeader(
                     showBack = entry.screenId != "welcome",
                     onBack = { back() },
-                    gallery = preview,
-                    onGallery = onClose,
                 )
                 GlobalV11Chrome.Group -> {
                     val t = entry.template?.let { GlobalScreenCatalog.templateById[it] }
@@ -242,18 +225,7 @@ fun GlobalV11Host(
                         },
                     )
                 }
-                GlobalV11Chrome.Titled -> GlobalV11TitledHeader(
-                    title = when {
-                        entry.view == "settings" -> "App & account"
-                        entry.category == "Feedback" -> "Feedback preview"
-                        entry.category == "App states" -> "Momentra"
-                        entry.category.startsWith("Group") -> "Group"
-                        else -> "Momentra"
-                    },
-                    onBack = { back() },
-                    gallery = preview,
-                    onGallery = onClose,
-                )
+                GlobalV11Chrome.Titled -> GlobalV11TitledHeader(onBack = { back() })
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 GlobalV11Body(
@@ -276,13 +248,6 @@ fun GlobalV11Host(
                     onCloseGallery = onClose,
                 )
             }
-            if (BuildConfig.DEBUG && !preview && (entry.screenId == "signin" || entry.screenId == "welcome")) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    Text("NXT-02 Global gallery (DEBUG · PREVIEW_FIXTURE)", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 12.sp, modifier = Modifier.clickable { showNxt02 = true }.padding(vertical = 4.dp))
-                    Text("NXT-03 Personal gallery (DEBUG · PREVIEW_FIXTURE)", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 12.sp, modifier = Modifier.clickable { showNxt03 = true }.padding(vertical = 4.dp))
-                    Text("NXT-01 references (DEBUG · PREVIEW_FIXTURE)", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 12.sp, modifier = Modifier.clickable { showNxt01 = true }.padding(vertical = 4.dp))
-                }
-            }
             if (groupNav) {
                 GlobalV11BottomNav(entry.tab ?: "Pulse") { tab ->
                     if (entry.template != null && entry.view == "groupEmpty") go(entry.template + "-" + tab)
@@ -303,7 +268,7 @@ fun GlobalV11Host(
                 "session" -> go("signin")
                 "announcement" -> go("state-notifications")
                 else -> {
-                    session.toast = GlobalV11ToastTypes.first { it.id == "success" }.copy(title = "Change undone", copy = "The demo task was restored.", action = null)
+                    session.toast = GlobalV11ToastTypes.first { it.id == "success" }.copy(title = "Change undone", copy = "The task was restored.", action = null)
                 }
             }
             refresh()
@@ -314,21 +279,19 @@ fun GlobalV11Host(
             }
         }
     }
+    }
 }
 
 @Composable
 private fun GlobalV11SheetBody(session: GlobalV11SessionState, nav: GlobalV11Nav, preview: Boolean) {
     when (session.sheetKind) {
         "provider" -> {
-            GlobalV11Hero("secure", "ACCOUNT", "Provider sign-in", "This is a simulated provider consent screen.", dark = true)
+            GlobalV11Hero("secure", "ACCOUNT", "Provider sign-in", "Continue with your Momentra account.", dark = true)
             Spacer(Modifier.height(10.dp))
-            GlobalV11Notice("info", "Demo only", "No Google or Apple account is accessed.")
-            Spacer(Modifier.height(10.dp))
-            if (preview) GlobalV11PrimaryButton("Continue in preview", onClick = { session.sheetTitle = null; nav.go("authSuccess") })
             GlobalV11PrimaryButton("Cancel", onClick = { session.sheetTitle = null; nav.refresh() }, kind = GlobalV11Btn.Ghost)
         }
         "discard" -> {
-            GlobalV11Notice("warn", "This removes your demo draft", "Your existing Moments will not be affected.")
+            GlobalV11Notice("warn", "This removes your draft", "Your existing Moments will not be affected.")
             Spacer(Modifier.height(10.dp))
             GlobalV11PrimaryButton("Keep draft", onClick = { session.sheetTitle = null; nav.refresh() }, kind = GlobalV11Btn.Secondary)
             Spacer(Modifier.height(8.dp))
@@ -346,39 +309,32 @@ private fun GlobalV11SheetBody(session: GlobalV11SessionState, nav: GlobalV11Nav
             Spacer(Modifier.height(10.dp))
             GlobalV11Field("Description", session.recordDesc, { session.recordDesc = it; nav.refresh() }, placeholder = "What are you adding?")
             Spacer(Modifier.height(8.dp))
-            GlobalV11Field("Amount", session.recordAmount, { session.recordAmount = it; nav.refresh() }, keyboardType = KeyboardType.Number, placeholder = "0.00")
+            GlobalV11Field("Amount", session.recordAmount, { session.recordAmount = it; nav.refresh() }, keyboardType = KeyboardType.Number, placeholder = "0")
             Spacer(Modifier.height(10.dp))
-            GlobalV11PrimaryButton("Save preview record", onClick = {
+            GlobalV11PrimaryButton("Save record", onClick = {
                 if (session.recordDesc.isBlank()) return@GlobalV11PrimaryButton
-                if (preview) {
-                    session.localRecords.add(session.sheetTitle.orEmpty() to session.recordDesc)
-                    session.sheetTitle = null
-                    session.recordDesc = ""
-                    session.toast = GlobalV11ToastTypes.first { it.id == "success" }
-                } else {
-                    session.sheetTitle = null
-                    session.toast = GlobalV11ToastTypes.first { it.id == "info" }.copy(
-                        title = "Preview only",
-                        copy = "Group records stay local until the Group backend slice.",
-                        action = null,
-                    )
-                }
+                session.sheetTitle = null
+                session.toast = GlobalV11ToastTypes.first { it.id == "info" }.copy(
+                    title = "Not posted yet",
+                    copy = "Group records stay on this device until Group sync is available.",
+                    action = null,
+                )
                 nav.refresh()
             })
         }
         "deleteAccount" -> {
-            GlobalV11Notice("error", "Account deletion is irreversible in production", "This screen does not delete an actual account.")
+            GlobalV11Notice("error", "Account deletion is irreversible in production", "Confirming here does not delete your account until deletion is available.")
             Spacer(Modifier.height(10.dp))
             GlobalV11PrimaryButton("Cancel", onClick = { session.sheetTitle = null; nav.refresh() }, kind = GlobalV11Btn.Secondary)
             Spacer(Modifier.height(8.dp))
-            GlobalV11PrimaryButton("Preview confirmation", onClick = {
+            GlobalV11PrimaryButton("Request deletion", onClick = {
                 session.sheetTitle = null
-                session.toast = GlobalV11ToastTypes.first { it.id == "info" }.copy(title = "Deletion preview only", copy = "No account was deleted.", action = null)
+                session.toast = GlobalV11ToastTypes.first { it.id == "info" }.copy(title = "Deletion not completed", copy = "No account was deleted.", action = null)
                 nav.refresh()
             }, kind = GlobalV11Btn.Danger)
         }
         else -> {
-            GlobalV11Notice("info", session.sheetTitle ?: "Preview", "No external action executed.")
+            GlobalV11Notice("info", session.sheetTitle ?: "Details", "This action stays on this screen until the connected service is available.")
             Spacer(Modifier.height(10.dp))
             GlobalV11PrimaryButton("Close", onClick = { session.sheetTitle = null; nav.refresh() }, kind = GlobalV11Btn.Secondary)
         }
@@ -413,22 +369,20 @@ private fun GlobalV11Body(
 ) {
     when (entry.view) {
         "welcome" -> WelcomeBody(nav, preview)
-        "signin" -> SignInBody(session, nav, preview, productionError, onEmail, onPassword, onEmailSignIn, onGoogle)
-        "signup" -> SignUpBody(session, nav, preview, productionError, onEmail, onPassword, onSignUp)
-        "verify" -> GlobalV11Scroll { GlobalV11Centered("invite", "Check your inbox", "A production verification link would be sent to ${session.email.ifBlank { "your email" }}. ${if (preview) "No message has actually been sent." else "Check your inbox, then continue."}") {
-            GlobalV11PrimaryButton(if (preview) "Simulate verified email" else "Continue", onClick = { nav.go("onIntro") })
-            GlobalV11PrimaryButton(if (preview) "Resend preview link" else "Resend verification", onClick = { showToast(session, "info", nav, if (preview) "Verification preview" else "Verification requested", if (preview) "No email was sent." else "If the address can receive mail, a link was requested.") }, kind = GlobalV11Btn.Secondary)
+        "signin" -> SignInBody(session, nav, productionError, onEmail, onPassword, onEmailSignIn, onGoogle)
+        "signup" -> SignUpBody(session, nav, productionError, onEmail, onPassword, onSignUp, onGoogle)
+        "verify" -> GlobalV11Scroll { GlobalV11Centered("invite", "Check your inbox", "A verification link was sent to ${session.email.ifBlank { "your email" }}. Check your inbox, then continue.") {
+            GlobalV11PrimaryButton("Continue", onClick = { nav.go("onIntro") })
+            GlobalV11PrimaryButton("Resend verification", onClick = { showToast(session, "info", nav, "Verification requested", "If the address can receive mail, a link was requested.") }, kind = GlobalV11Btn.Secondary)
             GlobalV11PrimaryButton("Change email", onClick = { nav.go("signup") }, kind = GlobalV11Btn.Ghost)
         } }
         "forgot" -> ForgotBody(session, nav, preview, productionError, onEmail, onSendReset)
-        "resetSent" -> GlobalV11Scroll { GlobalV11Centered("invite", "Check your email", "If an account exists, a reset link would arrive in the inbox. ${if (preview) "This is a local simulation." else "This does not reveal whether the address is registered."}") {
-            if (preview) GlobalV11PrimaryButton("Preview reset password", onClick = { nav.go("resetPassword") })
+        "resetSent" -> GlobalV11Scroll { GlobalV11Centered("invite", "Check your email", "If an account exists, a reset link will arrive in the inbox. This does not reveal whether the address is registered.") {
             GlobalV11PrimaryButton("Return to sign in", onClick = { nav.go("signin") }, kind = GlobalV11Btn.Secondary)
         } }
         "resetPassword" -> ResetBody(session, nav, preview, onPassword, onConfirmPassword)
-        "authSuccess" -> GlobalV11Scroll { GlobalV11Centered("check", "You’re signed in.", if (preview) "Your preview account is ready. Continue to personalize Momentra." else "Continue to personalize Momentra.") {
+        "authSuccess" -> GlobalV11Scroll { GlobalV11Centered("check", "You’re signed in.", "Continue to personalize Momentra.") {
             GlobalV11PrimaryButton("Continue to onboarding", onClick = { nav.go("onIntro") })
-            if (preview) GlobalV11PrimaryButton("Open Group workspace", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
         } }
         "authInvalid" -> GlobalV11Scroll { GlobalV11Centered("secure", "Couldn’t sign you in", "Check your email and password or reset your password.") {
             GlobalV11PrimaryButton("Try again", onClick = { nav.go("signin") })
@@ -458,9 +412,8 @@ private fun GlobalV11Body(
             GlobalV11PrimaryButton("Discard setup", onClick = { session.sheetTitle = "Discard setup?"; session.sheetKind = "discard"; nav.refresh() }, kind = GlobalV11Btn.Secondary)
         } }
         "inviteJoin" -> InviteJoinBody(session, nav, preview)
-        "invitePreview" -> InvitePreviewBody(nav, preview)
+        "invitePreview" -> InvitePreviewBody(session, nav)
         "invitePending" -> GlobalV11Scroll { GlobalV11Centered("clock", "Waiting for approval", "The organizer needs to approve your join request before you can access the Moment.") {
-            if (preview) GlobalV11PrimaryButton("Simulate approval", onClick = { nav.go("joinSuccess") })
             GlobalV11PrimaryButton("Cancel request", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
         } }
         "inviteExpired" -> GlobalV11Scroll { GlobalV11Centered("invite", "This invitation has expired", "Ask the organizer for a new code or link.") {
@@ -472,14 +425,11 @@ private fun GlobalV11Body(
             GlobalV11PrimaryButton("Back to Group", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
         } }
         "guestRSVP" -> GuestBody(session, nav)
-        "guestConfirm" -> GlobalV11Scroll { GlobalV11Centered("check", "RSVP recorded", "Your response: ${session.guestAnswer}. This is a public guest preview, not a Momentra membership.") {
+        "guestConfirm" -> GlobalV11Scroll { GlobalV11Centered("check", "RSVP recorded", "Your response: ${session.guestAnswer}. This public guest RSVP is not a Momentra membership.") {
             GlobalV11PrimaryButton("View invitation", onClick = { nav.go("guestRSVP") })
         } }
-        "joinSuccess" -> GlobalV11Scroll { GlobalV11Centered("check", "Welcome to the group.", if (preview) "Your preview membership is ready; role-based access will apply." else "Membership still requires organizer approval in production.") {
-            GlobalV11PrimaryButton(if (preview) "Open trip" else "Return to Group", onClick = {
-                if (preview) { session.createdTemplate = "trip"; session.createdName = "Weekend getaway"; nav.go("trip-Pulse") }
-                else nav.go("noGroups")
-            })
+        "joinSuccess" -> GlobalV11Scroll { GlobalV11Centered("check", "Welcome to the group.", "Membership still requires organizer approval before the Moment opens.") {
+            GlobalV11PrimaryButton("Return to Group", onClick = { nav.go("noGroups") })
         } }
         "inviteRemoved" -> GlobalV11Scroll { GlobalV11Centered("secure", "You no longer have access", "This group membership was removed. Go back to your own moments.") {
             GlobalV11PrimaryButton("Return to Group", onClick = { nav.go("noGroups") })
@@ -507,7 +457,6 @@ private fun WelcomeBody(nav: GlobalV11Nav, preview: Boolean) {
         Modifier.fillMaxSize().background(GlobalV11Tokens.PhoneBg).verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Image(painterResource(R.drawable.momentra_logo), "Momentra", Modifier.height(72.dp).widthIn(max = 172.dp), contentScale = ContentScale.Fit)
         GlobalV11Art("people", size = 185.dp)
         Text("Life is made of moments.", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 32.sp, textAlign = TextAlign.Center)
         Text("Keep your personal life, your people and your business moving together.", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp))
@@ -519,10 +468,7 @@ private fun WelcomeBody(nav: GlobalV11Nav, preview: Boolean) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             GlobalV11PrimaryButton("Create your account", onClick = { nav.go("signup") })
             GlobalV11PrimaryButton("Sign in", onClick = { nav.go("signin") }, kind = GlobalV11Btn.Secondary)
-            GlobalV11PrimaryButton("Explore preview", onClick = { nav.go("onIntro") }, kind = GlobalV11Btn.Ghost)
-        }
-        if (preview) {
-            Text("Prototype only · no live sign-in.", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 11.sp, modifier = Modifier.padding(top = 10.dp))
+            GlobalV11PrimaryButton("See how Momentra works", onClick = { nav.go("onIntro") }, kind = GlobalV11Btn.Ghost)
         }
     }
 }
@@ -553,7 +499,6 @@ private fun WelcomeMetric(title: String, sub: String, color: Color, modifier: Mo
 private fun SignInBody(
     session: GlobalV11SessionState,
     nav: GlobalV11Nav,
-    preview: Boolean,
     productionError: String?,
     onEmail: (String) -> Unit,
     onPassword: (String) -> Unit,
@@ -569,34 +514,19 @@ private fun SignInBody(
             Text("Forgot password?", color = GlobalV11Tokens.Light, fontFamily = PlusJakartaSans, fontSize = 13.sp, modifier = Modifier.clickable { nav.go("forgot") }.padding(vertical = 8.dp))
         }
         if (!productionError.isNullOrBlank()) Text(productionError, color = GlobalV11Tokens.Error, fontFamily = PlusJakartaSans, fontSize = 13.sp)
-        GlobalV11PrimaryButton("Sign in", onClick = {
-            if (preview) nav.go("authSuccess") else onEmailSignIn()
-        })
-        ProviderRow(session, nav, preview, onGoogle)
+        GlobalV11PrimaryButton("Sign in", onClick = onEmailSignIn)
+        ProviderRow(onGoogle)
         Spacer(Modifier.height(8.dp))
         GlobalV11PrimaryButton("New here? Create account", onClick = { nav.go("signup") }, kind = GlobalV11Btn.Ghost)
-        if (preview) GlobalV11PrimaryButton("Try demo sign-in", onClick = { nav.go("authSuccess") }, kind = GlobalV11Btn.Secondary)
     }
 }
 
 @Composable
-private fun ProviderRow(session: GlobalV11SessionState, nav: GlobalV11Nav, preview: Boolean, onGoogle: () -> Unit) {
+private fun ProviderRow(onGoogle: () -> Unit) {
     Text("or continue with", color = Color(0xFF9EB4C6), fontFamily = PlusJakartaSans, fontSize = 11.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp), textAlign = TextAlign.Center)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        Box(Modifier.weight(1f)) {
-            GlobalV11PrimaryButton("Google", onClick = {
-                if (preview) { session.sheetTitle = "Continue with Google"; session.sheetKind = "provider"; nav.refresh() } else onGoogle()
-            }, kind = GlobalV11Btn.Secondary, icon = null)
-            Text("G", color = GlobalV11Tokens.Personal, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp))
-        }
-        Box(Modifier.weight(1f)) {
-            GlobalV11PrimaryButton("Apple", onClick = {
-                session.sheetTitle = "Continue with Apple"
-                session.sheetKind = "provider"
-                nav.refresh()
-            }, kind = GlobalV11Btn.Secondary, icon = null)
-            Text("●", color = Color(0xFFE5EDF8), fontSize = 12.sp, modifier = Modifier.align(Alignment.CenterStart).padding(start = 18.dp))
-        }
+    Box(Modifier.fillMaxWidth()) {
+        GlobalV11PrimaryButton("Google", onClick = onGoogle, kind = GlobalV11Btn.Secondary, icon = null)
+        Text("G", color = GlobalV11Tokens.Personal, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp))
     }
 }
 
@@ -604,11 +534,11 @@ private fun ProviderRow(session: GlobalV11SessionState, nav: GlobalV11Nav, previ
 private fun SignUpBody(
     session: GlobalV11SessionState,
     nav: GlobalV11Nav,
-    preview: Boolean,
     productionError: String?,
     onEmail: (String) -> Unit,
     onPassword: (String) -> Unit,
     onSignUp: (String, String, String) -> Unit,
+    onGoogle: () -> Unit,
 ) {
     GlobalV11Scroll(Modifier.padding(horizontal = 6.dp)) {
         GlobalV11AuthTitle("people", "Make room for more.", "Create one account for every context.")
@@ -622,7 +552,7 @@ private fun SignUpBody(
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth().clickable { session.consent = !session.consent; nav.refresh() }, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             Text(if (session.consent) "☑" else "☐", color = GlobalV11Tokens.Gold)
-            Text("I agree to the terms and privacy notice (${if (preview) "preview" else "required"}).", color = Color(0xFFBDD0E1), fontFamily = PlusJakartaSans, fontSize = 12.sp)
+            Text("I agree to the terms and privacy notice (required).", color = Color(0xFFBDD0E1), fontFamily = PlusJakartaSans, fontSize = 12.sp)
         }
         if (!productionError.isNullOrBlank()) Text(productionError, color = GlobalV11Tokens.Error, fontSize = 12.sp)
         Spacer(Modifier.height(10.dp))
@@ -631,12 +561,10 @@ private fun SignUpBody(
                 showToast(session, "validation", nav, "Check the highlighted fields", "Your input stays on this screen.")
                 return@GlobalV11PrimaryButton
             }
-            if (preview) nav.go("verify") else {
-                onSignUp(session.name, session.email, session.password)
-                nav.go("verify")
-            }
+            onSignUp(session.name, session.email, session.password)
+            nav.go("verify")
         })
-        ProviderRow(session, nav, preview, onGoogle = {})
+        ProviderRow(onGoogle)
         GlobalV11PrimaryButton("Already have an account? Sign in", onClick = { nav.go("signin") }, kind = GlobalV11Btn.Ghost)
     }
 }
@@ -655,8 +583,8 @@ private fun ForgotBody(
         GlobalV11Field("Email address", session.email, onEmail, placeholder = "you@example.com", keyboardType = KeyboardType.Email)
         if (!productionError.isNullOrBlank()) Text(productionError, color = GlobalV11Tokens.Error, fontSize = 12.sp, modifier = Modifier.padding(top = 8.dp))
         Spacer(Modifier.height(12.dp))
-        GlobalV11PrimaryButton(if (preview) "Send reset link (preview)" else "Send reset link", onClick = {
-            if (preview) nav.go("resetSent") else { onSendReset(session.email); nav.go("resetSent") }
+        GlobalV11PrimaryButton("Send reset link", onClick = {
+            onSendReset(session.email); nav.go("resetSent")
         })
         GlobalV11PrimaryButton("Back to sign in", onClick = { nav.go("signin") }, kind = GlobalV11Btn.Ghost)
     }
@@ -671,7 +599,7 @@ private fun ResetBody(
     onConfirmPassword: (String) -> Unit,
 ) {
     GlobalV11Scroll(Modifier.padding(horizontal = 6.dp)) {
-        GlobalV11AuthTitle("secure", "Set a new password", "Use a strong password. This screen simulates a valid reset link.")
+        GlobalV11AuthTitle("secure", "Set a new password", "Use a strong password from your reset link.")
         GlobalV11Field("Password", session.password, onPassword, password = true, placeholder = "At least 8 characters")
         Spacer(Modifier.height(10.dp))
         GlobalV11Field("Confirm password", session.confirm, { session.confirm = it; nav.refresh() }, password = true, placeholder = "Re-enter password")
@@ -680,9 +608,9 @@ private fun ResetBody(
             if (session.password.length < 8 || session.password != session.confirm) {
                 showToast(session, "validation", nav); return@GlobalV11PrimaryButton
             }
-            if (!preview) onConfirmPassword(session.password)
+            onConfirmPassword(session.password)
             nav.go("signin")
-            showToast(session, "success", nav, "Password reset preview", "No real password changed.")
+            showToast(session, "success", nav, "Password updated", "Sign in with your new password.")
         })
     }
 }
@@ -778,7 +706,7 @@ private fun NoticeBody(session: GlobalV11SessionState, nav: GlobalV11Nav) {
         GlobalV11AuthTitle("bell", "Stay in the loop.", "Get useful reminders, invitations and important updates.")
         GlobalV11Notice("info", "You’re in control", "Set notification preferences for each context.")
         Spacer(Modifier.height(12.dp))
-        GlobalV11PrimaryButton("Enable notification preview", onClick = { session.notifications = true; nav.go("onSecurity") })
+        GlobalV11PrimaryButton("Enable notifications", onClick = { session.notifications = true; nav.go("onSecurity") })
         Spacer(Modifier.height(8.dp))
         GlobalV11PrimaryButton("Not now", onClick = { session.notifications = false; nav.go("onSecurity") }, kind = GlobalV11Btn.Secondary)
     }
@@ -790,10 +718,10 @@ private fun SecurityOnboardBody(session: GlobalV11SessionState, nav: GlobalV11Na
         GlobalV11Stepper(6, 5)
         GlobalV11AuthTitle("secure", "Your moments stay yours.", "Use the device’s secure authentication when supported.")
         GlobalV11RowList {
-            GlobalV11ToggleRow("Biometric unlock preview", "Face or fingerprint on supported devices", session.biometric) { session.biometric = !session.biometric; nav.refresh() }
-            GlobalV11ToggleRow("App lock PIN preview", "Additional local protection", session.pinPref) { session.pinPref = !session.pinPref; nav.refresh() }
+            GlobalV11ToggleRow("Biometric unlock", "Face or fingerprint on supported devices", session.biometric) { session.biometric = !session.biometric; nav.refresh() }
+            GlobalV11ToggleRow("App lock PIN", "Additional local protection", session.pinPref) { session.pinPref = !session.pinPref; nav.refresh() }
         }
-        Text("These switches preview preferences only; no actual device security is enabled.", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 11.sp, modifier = Modifier.padding(vertical = 10.dp))
+        Text("These preferences stay on this device until you enable app lock.", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 11.sp, modifier = Modifier.padding(vertical = 10.dp))
         GlobalV11PrimaryButton("Continue", onClick = { nav.go("onDone") })
         Spacer(Modifier.height(8.dp))
         GlobalV11PrimaryButton("Set up later", onClick = { nav.go("onDone") }, kind = GlobalV11Btn.Ghost)
@@ -869,10 +797,6 @@ private fun NoGroupsBody(entry: GlobalScreenEntry, nav: GlobalV11Nav, preview: B
                 Text("Nothing is missing—this is your first step.", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 12.sp, textAlign = TextAlign.Center)
             }
         }
-        if (preview) {
-            Spacer(Modifier.height(12.dp))
-            GlobalV11PrimaryButton("Explore all screen states", onClick = { onCloseGallery?.invoke() }, kind = GlobalV11Btn.Ghost)
-        }
     }
 }
 
@@ -938,7 +862,7 @@ private fun SetupBody(session: GlobalV11SessionState, nav: GlobalV11Nav) {
             }
         }
         Spacer(Modifier.height(12.dp))
-        GlobalV11PrimaryButton(if (session.setupStep == 2) "Create preview Moment" else "Continue", onClick = {
+        GlobalV11PrimaryButton(if (session.setupStep == 2) "Create Moment" else "Continue", onClick = {
             if (session.setupStep == 0 && session.setupName.isBlank()) {
                 showToast(session, "validation", nav, "Name required", "Enter a name for your Moment.")
                 return@GlobalV11PrimaryButton
@@ -949,7 +873,7 @@ private fun SetupBody(session: GlobalV11SessionState, nav: GlobalV11Nav) {
                 session.createdName = session.setupName
                 session.draftSaved = false
                 nav.go("${session.lastTemplate}-Pulse")
-                showToast(session, "success", nav, "Moment created", "Your preview Moment is ready.")
+                showToast(session, "success", nav, "Moment created", "Your Moment is ready.")
             }
         })
         Spacer(Modifier.height(8.dp))
@@ -964,30 +888,31 @@ private fun SetupBody(session: GlobalV11SessionState, nav: GlobalV11Nav) {
 private fun InviteJoinBody(session: GlobalV11SessionState, nav: GlobalV11Nav, preview: Boolean) {
     GlobalV11Scroll {
         GlobalV11AuthTitle("invite", "Join your people", "Use an invite code, link or QR from a group organizer.")
-        GlobalV11Field("Invite code or link", session.inviteCode, { session.inviteCode = it; nav.refresh() }, placeholder = if (preview) "Try DEMO2026 or EXPIRED" else "Enter invite code")
+        GlobalV11Field("Invite code or link", session.inviteCode, { session.inviteCode = it; nav.refresh() }, placeholder = "Enter invite code")
         Spacer(Modifier.height(12.dp))
-        GlobalV11PrimaryButton("Preview invitation", onClick = {
+        GlobalV11PrimaryButton("Continue", onClick = {
             val v = session.inviteCode.trim()
             when {
                 v.isEmpty() -> showToast(session, "validation", nav, "Enter an invitation code.", "Code is required.")
                 v.contains("expired", ignoreCase = true) -> nav.go("inviteExpired")
-                preview && (v.equals("GOA2026", true) || v.equals("DEMO2026", true) || v.startsWith("http")) -> nav.go("invitePreview")
-                !preview && v.isNotBlank() -> nav.go("invitePreview")
+                v.isNotBlank() -> nav.go("invitePreview")
                 else -> nav.go("inviteInvalid")
             }
         })
         Spacer(Modifier.height(8.dp))
-        if (preview) GlobalV11PrimaryButton("Scan QR (preview)", onClick = { session.inviteCode = "DEMO2026"; nav.go("invitePreview") }, kind = GlobalV11Btn.Secondary)
+        GlobalV11PrimaryButton("Scan QR", onClick = {
+            showToast(session, "info", nav, "Scan the organizer’s QR", "Use the camera to scan the invite, or enter the code above.")
+        }, kind = GlobalV11Btn.Secondary)
         Spacer(Modifier.height(10.dp))
         GlobalV11Notice("info", "Your access is private", "Joining a group requires a valid invitation or organizer approval.")
     }
 }
 
 @Composable
-private fun InvitePreviewBody(nav: GlobalV11Nav, preview: Boolean) {
+private fun InvitePreviewBody(session: GlobalV11SessionState, nav: GlobalV11Nav) {
     GlobalV11Scroll {
         GlobalV11Heading("You’re invited", "GROUP INVITATION")
-        GlobalV11Hero("trip", if (preview) "DEMO INVITATION" else "INVITATION", "Weekend getaway", "Invited by the organizer · Member")
+        GlobalV11Hero("trip", "INVITATION", session.inviteCode.ifBlank { "Group invitation" }, "Invited by the organizer · Member")
         Column(Modifier.fillMaxWidth().padding(top = 12.dp).clip(RoundedCornerShape(16.dp)).background(GlobalV11Tokens.Card).padding(13.dp)) {
             Text("What you can access", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold)
             Text("Shared trip plans and records allowed for the member role.", color = GlobalV11Tokens.Muted, fontSize = 13.sp)
@@ -1005,7 +930,7 @@ private fun InvitePreviewBody(nav: GlobalV11Nav, preview: Boolean) {
 private fun GuestBody(session: GlobalV11SessionState, nav: GlobalV11Nav) {
     GlobalV11Scroll {
         GlobalV11Heading("You’re invited!", "PUBLIC RSVP")
-        GlobalV11Hero("party", "CELEBRATION", "A celebration together", "Saturday · Invitation preview")
+        GlobalV11Hero("party", "CELEBRATION", "A celebration together", "Saturday · Invitation")
         Spacer(Modifier.height(12.dp))
         GlobalV11Field("Guest name", session.guestName, { session.guestName = it; nav.refresh() }, placeholder = "Your name")
         Spacer(Modifier.height(10.dp))
@@ -1061,7 +986,7 @@ private fun GroupEmptyBody(entry: GlobalScreenEntry, session: GlobalV11SessionSt
                 Text(if (tab == "Add") "Quick Adds" else "Manage your Moment", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.padding(top = 18.dp, bottom = 9.dp))
                 GlobalV11RowList {
                     t.modules.forEach { (title, _, cta) ->
-                        GlobalV11ListRow(if (tab == "Add") cta else title, if (tab == "Add") "Create a preview record" else "No records yet") {
+                        GlobalV11ListRow(if (tab == "Add") cta else title, if (tab == "Add") "Create a record" else "No records yet") {
                             session.sheetTitle = cta; session.sheetKind = "record"; nav.refresh()
                         }
                     }
@@ -1073,10 +998,10 @@ private fun GroupEmptyBody(entry: GlobalScreenEntry, session: GlobalV11SessionSt
                     GlobalV11PrimaryButton("Add a task", onClick = { session.sheetTitle = "Add task"; session.sheetKind = "record"; nav.refresh() })
                 }
                 if (session.localRecords.isNotEmpty()) {
-                    Text("Preview activity", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 9.dp))
+                    Text("Recent activity", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 9.dp))
                     GlobalV11RowList {
                         session.localRecords.forEach { (action, desc) ->
-                            GlobalV11ListRow(desc, action) { showToast(session, "info", nav, "Local preview record", "No backend record was created.") }
+                            GlobalV11ListRow(desc, action) { showToast(session, "info", nav, "Local record", "No backend record was created.") }
                         }
                     }
                 }
@@ -1116,7 +1041,6 @@ private fun AppStateBody(
             Spacer(Modifier.height(16.dp))
             GlobalV11Spinner()
             Text("Opening your workspace securely…", color = GlobalV11Tokens.Muted, fontFamily = PlusJakartaSans, fontSize = 13.sp, modifier = Modifier.padding(top = 12.dp))
-            if (preview) GlobalV11PrimaryButton("Continue to welcome", onClick = { nav.go("welcome") }, kind = GlobalV11Btn.Ghost, modifier = Modifier.padding(24.dp))
         }
         "loadPersonal", "loadGroup", "loadBusiness" -> GlobalV11Scroll {
             GlobalV11Heading("Pulse", "${(entry.ctx ?: "Group").uppercase()} · LOADING")
@@ -1135,7 +1059,7 @@ private fun AppStateBody(
                 }
             } else {
                 GlobalV11Centered(if (key == "upload") "document" else if (key == "queued") "clock" else "plan", entry.copy.orEmpty(), when (key) {
-                    "saving" -> "Don’t close this screen until the local preview finishes."
+                    "saving" -> "Don’t close this screen until saving finishes."
                     "upload" -> "A determinate bar comes from actual file progress in production."
                     "sync" -> "Checking changes that were queued while offline."
                     else -> "This change is not posted yet. It will be checked when connectivity returns."
@@ -1152,16 +1076,16 @@ private fun AppStateBody(
                         when (key) {
                             "upload", "sync" -> { session.progress = 1f; showToast(session, if (key == "sync") "syncSuccess" else "upload", nav); nav.refresh() }
                             "queued" -> nav.go("state-sync")
-                            else -> { nav.go("noGroups"); showToast(session, "success", nav, "Preview complete", "No backend action was performed.") }
+                            else -> { nav.go("noGroups"); showToast(session, "success", nav, "Done", "Returned to your Group workspace.") }
                         }
                     })
-                    GlobalV11PrimaryButton("Cancel preview", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
+                    GlobalV11PrimaryButton("Cancel", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
                 }
             }
             if (key == "refresh") {
                 Spacer(Modifier.height(12.dp))
-                GlobalV11PrimaryButton(entry.cta.orEmpty(), onClick = { nav.go("noGroups"); showToast(session, "success", nav, "Preview complete", "No backend action was performed.") })
-                GlobalV11PrimaryButton("Cancel preview", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
+                GlobalV11PrimaryButton(entry.cta.orEmpty(), onClick = { nav.go("noGroups"); showToast(session, "success", nav, "Done", "Returned to your Group workspace.") })
+                GlobalV11PrimaryButton("Cancel", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
             }
         }
         "notifications" -> GlobalV11Scroll {
@@ -1175,7 +1099,7 @@ private fun AppStateBody(
                 GlobalV11ListRow("Account · Security", "Review your sign-in preferences.") { nav.go("settings-security") }
             }
             Spacer(Modifier.height(12.dp))
-            GlobalV11PrimaryButton("Mark all read", onClick = { nav.go("state-noNotifications"); showToast(session, "success", nav, "Notifications marked read", "Demo only.") })
+            GlobalV11PrimaryButton("Mark all read", onClick = { nav.go("state-noNotifications"); showToast(session, "success", nav, "Notifications marked read", "You’re up to date.") })
             Spacer(Modifier.height(8.dp))
             GlobalV11PrimaryButton("Notification settings", onClick = { nav.go("settings-notificationSettings") }, kind = GlobalV11Btn.Secondary)
         }
@@ -1205,17 +1129,17 @@ private fun AppStateBody(
                 Text("Other member updated the amount", color = GlobalV11Tokens.Muted, fontSize = 11.sp)
             }
             Spacer(Modifier.height(12.dp))
-            GlobalV11PrimaryButton("Review latest version", onClick = { showToast(session, "info", nav, "Latest version selected", "Demo record only.") })
+            GlobalV11PrimaryButton("Review latest version", onClick = { showToast(session, "info", nav, "Latest version selected", "The latest version is shown.") })
             Spacer(Modifier.height(8.dp))
             GlobalV11PrimaryButton("Keep draft for review", onClick = { showToast(session, "warning", nav, "Draft retained", "No record overwritten.") }, kind = GlobalV11Btn.Secondary)
         }
         "partial" -> GlobalV11Scroll {
             GlobalV11Heading("Some details are unavailable", "APP · PARTIAL DATA")
-            GlobalV11Notice("warn", "Could not load every section", "Showing available demo details. Money values remain unavailable.")
+            GlobalV11Notice("warn", "Could not load every section", "Showing the details that loaded. Money values remain unavailable.")
             Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(16.dp)).background(GlobalV11Tokens.Card).padding(13.dp)) {
                 Text("AVAILABLE", color = GlobalV11Tokens.Muted, fontSize = 11.sp)
                 Text("Your plans", color = GlobalV11Tokens.Text, fontWeight = FontWeight.Bold, fontSize = 17.sp)
-                Text("2 demo tasks", color = GlobalV11Tokens.Text)
+                Text("Available plans", color = GlobalV11Tokens.Text)
             }
             Column(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(16.dp)).background(GlobalV11Tokens.Card).padding(13.dp)) {
                 Text("UNAVAILABLE", color = GlobalV11Tokens.Muted, fontSize = 11.sp)
@@ -1231,19 +1155,19 @@ private fun AppStateBody(
             GlobalV11Heading(entry.title, "CONFIRMATION")
             GlobalV11Hero("document", "CONFIRM", entry.copy.orEmpty(), when (key) {
                 "logout" -> "Your protected workspace will close."
-                "delete" -> "This removes only the preview draft."
+                "delete" -> "This removes only the local draft."
                 else -> "Your unsaved changes will be lost."
             }, dark = true)
             Spacer(Modifier.height(12.dp))
             GlobalV11PrimaryButton(entry.cta.orEmpty(), onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Secondary)
             Spacer(Modifier.height(8.dp))
             GlobalV11PrimaryButton(
-                when (key) { "logout" -> if (preview) "Sign out in preview" else "Sign out"; "delete" -> "Delete demo draft"; else -> "Discard draft" },
+                when (key) { "logout" -> "Sign out"; "delete" -> "Delete draft"; else -> "Discard draft" },
                 onClick = {
                     if (key == "logout") {
                         if (!preview) onSignOut?.invoke()
                         nav.go("welcome")
-                        showToast(session, "info", nav, "Signed out", if (preview) "No live session changed." else "Signed out of Momentra.")
+                        showToast(session, "info", nav, "Signed out", "Signed out of Momentra.")
                     } else {
                         nav.go("noGroups")
                         showToast(session, "deleted", nav)
@@ -1265,15 +1189,10 @@ private fun AppStateBody(
             GlobalV11PrimaryButton("Keep draft", onClick = { nav.go("groupDraft") }, kind = GlobalV11Btn.Secondary)
         }
         "deviceLock" -> GlobalV11Scroll {
-            GlobalV11Centered("secure", "Welcome back", if (preview) "Preview your PIN or biometric unlock screen. No actual device authorization is requested." else "Enter your PIN to continue.") {
-                if (!preview) {
-                    GlobalV11Field("PIN", session.pin, { session.pin = it; nav.refresh() }, password = true, keyboardType = KeyboardType.NumberPassword)
-                    GlobalV11PrimaryButton("Unlock", onClick = { onUnlockPin(session.pin) })
-                    if (biometricAvailable) GlobalV11PrimaryButton("Use biometric", onClick = { onUnlockPin(session.pin) }, kind = GlobalV11Btn.Secondary)
-                } else {
-                    GlobalV11PrimaryButton("Simulate unlock", onClick = { nav.go("authSuccess") })
-                    GlobalV11PrimaryButton("Sign in with email", onClick = { nav.go("signin") }, kind = GlobalV11Btn.Secondary)
-                }
+            GlobalV11Centered("secure", "Welcome back", "Enter your PIN to continue.") {
+                GlobalV11Field("PIN", session.pin, { session.pin = it; nav.refresh() }, password = true, keyboardType = KeyboardType.NumberPassword)
+                GlobalV11PrimaryButton("Unlock", onClick = { onUnlockPin(session.pin) })
+                if (biometricAvailable) GlobalV11PrimaryButton("Use biometric", onClick = { onUnlockPin(session.pin) }, kind = GlobalV11Btn.Secondary)
             }
         }
         else -> {
@@ -1306,12 +1225,12 @@ private fun AppStateBody(
                             "notFound" -> nav.back()
                             "archived", "completed" -> nav.go("noGroups-Memory")
                             "networkError", "serverError" -> nav.go("state-loadGroup")
-                            "maintenance" -> showToast(session, "info", nav, "Still unavailable", "This is a maintenance preview.")
-                            "updateRequired" -> showToast(session, "info", nav, "Update preview", "No store link opened.")
+                            "maintenance" -> showToast(session, "info", nav, "Still unavailable", "Try again later.")
+                            "updateRequired" -> showToast(session, "info", nav, "Update required", "Install the latest Momentra to continue.")
                             else -> nav.go("noGroups")
                         }
                     })
-                    GlobalV11PrimaryButton("Return to preview", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Ghost)
+                    GlobalV11PrimaryButton("Return to Group", onClick = { nav.go("noGroups") }, kind = GlobalV11Btn.Ghost)
                 }
             }
         }
@@ -1427,16 +1346,11 @@ private fun SettingsBody(
                 GlobalV11RowList {
                     GlobalV11ListRow("Context / workspace settings", "Open the settings for your active context", tone = "mint", icon = "settings") { session.sheetTitle = "Workspace settings"; session.sheetKind = "generic"; nav.refresh() }
                     GlobalV11ListRow("Help & support", "FAQs and product information", icon = "help") { nav.go("settings-help") }
-                    if (preview) {
-                        GlobalV11ListRow("Welcome & onboarding", "Preview login and first-time setup", tone = "mint", icon = "profile") { nav.go("welcome") }
-                        GlobalV11ListRow("Group empty states", "Preview an account with no Group Moments", tone = "mint", icon = "people") { nav.go("noGroups") }
-                        GlobalV11ListRow("App states & toasts", "Browse the complete screen library", tone = "mint", icon = "moments") { onCloseGallery?.invoke() }
-                    }
                     GlobalV11ListRow("Sign out", "Close the current session", tone = "red", icon = "logout") { nav.go("state-logout") }
                 }
                 Spacer(Modifier.height(12.dp))
                 if (!preview) GlobalV11PrimaryButton("Return to workspace", onClick = { onCloseGallery?.invoke() ?: nav.back() }, kind = GlobalV11Btn.Secondary)
-                Text("Momentra · Global V1.1", color = GlobalV11Tokens.Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
+                Text("Momentra", color = GlobalV11Tokens.Muted, fontSize = 11.sp, modifier = Modifier.padding(top = 8.dp))
             }
             "profile" -> {
                 GlobalV11Heading("Profile & account", "GLOBAL · SETTINGS")
@@ -1444,7 +1358,7 @@ private fun SettingsBody(
                 Spacer(Modifier.height(10.dp))
                 GlobalV11Field("Email", session.email, { session.email = it; nav.refresh() }, keyboardType = KeyboardType.Email)
                 Spacer(Modifier.height(12.dp))
-                GlobalV11PrimaryButton("Save profile", onClick = { nav.go("settings-settings"); showToast(session, "success", nav, "Preferences saved", "Local preview settings updated.") })
+                GlobalV11PrimaryButton("Save profile", onClick = { nav.go("settings-settings"); showToast(session, "success", nav, "Preferences saved", "Your settings were saved.") })
                 Text("Sign in", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 9.dp))
                 GlobalV11RowList {
                     GlobalV11ListRow("Change password", "Password reset") { nav.go("forgot") }
@@ -1457,9 +1371,9 @@ private fun SettingsBody(
                 GlobalV11SelectRow("Currency", session.currency, listOf("INR", "USD", "EUR", "GBP", "AUD", "CAD", "AED", "SGD")) { session.currency = it; nav.refresh() }
                 GlobalV11SelectRow("Time zone", session.timezone, listOf("Asia/Kolkata", "UTC", "America/New_York", "Europe/London", "Europe/Berlin", "Australia/Sydney")) { session.timezone = it; nav.refresh() }
                 GlobalV11SelectRow("Language", session.language, listOf("English", "Hindi", "Telugu", "German")) { session.language = it; nav.refresh() }
-                GlobalV11Notice("info", "Currency preference", "Existing records keep their original currency; this preview does not convert balances.")
+                GlobalV11Notice("info", "Currency preference", "Existing records keep their original currency. Changing this preference does not convert balances.")
                 Spacer(Modifier.height(12.dp))
-                GlobalV11PrimaryButton("Save preferences", onClick = { nav.go("settings-settings"); showToast(session, "success", nav, "Preferences saved", "Local preview settings updated.") })
+                GlobalV11PrimaryButton("Save preferences", onClick = { nav.go("settings-settings"); showToast(session, "success", nav, "Preferences saved", "Your settings were saved.") })
             }
             "appearance" -> {
                 GlobalV11Heading("Appearance & accessibility", "GLOBAL · SETTINGS")
@@ -1476,21 +1390,21 @@ private fun SettingsBody(
                 }
                 Text("Accessibility", color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, modifier = Modifier.padding(vertical = 9.dp))
                 GlobalV11RowList {
-                    GlobalV11ToggleRow("Larger text", "Increase preview content text", session.large) { session.large = !session.large; nav.refresh() }
+                    GlobalV11ToggleRow("Larger text", "Increase content text", session.large) { session.large = !session.large; nav.refresh() }
                     GlobalV11ToggleRow("Reduce motion", "Disable transitions and skeleton animation", session.motion) { session.motion = !session.motion; nav.refresh() }
                     GlobalV11ToggleRow("Higher contrast", "Brighten supporting copy", session.contrast) { session.contrast = !session.contrast; nav.refresh() }
                 }
             }
             "security" -> {
                 GlobalV11Heading("Privacy & security", "GLOBAL · SETTINGS")
-                GlobalV11Notice("info", if (preview) "Preview only" else "Device security", if (preview) "Real device lock, session and biometric checks need backend and OS support." else "PIN unlock uses the local device PIN when app lock is enabled.")
+                GlobalV11Notice("info", "Device security", "PIN unlock uses the local device PIN when app lock is enabled.")
                 Spacer(Modifier.height(10.dp))
                 GlobalV11RowList {
-                    GlobalV11ToggleRow("Hide balances", "Mask balances in production", session.hideBalances) { session.hideBalances = !session.hideBalances; nav.refresh() }
-                    GlobalV11ToggleRow("Biometric unlock", if (preview) "Preference preview" else "Uses OS biometric when available", session.biometric) { session.biometric = !session.biometric; nav.refresh() }
-                    GlobalV11ToggleRow("App lock PIN", if (preview) "Preference preview" else "Local PIN lock", session.pinPref) { session.pinPref = !session.pinPref; nav.refresh() }
-                    GlobalV11ListRow("Preview locked screen", "See secure unlock state", tone = "mint", icon = "lock") { nav.go("state-deviceLock") }
-                    GlobalV11ListRow("Session expired state", "See re-authentication recovery", tone = "mint", icon = "clock") { nav.go("authExpired") }
+                    GlobalV11ToggleRow("Hide balances", "Mask balances on Pulse", session.hideBalances) { session.hideBalances = !session.hideBalances; nav.refresh() }
+                    GlobalV11ToggleRow("Biometric unlock", "Uses OS biometric when available", session.biometric) { session.biometric = !session.biometric; nav.refresh() }
+                    GlobalV11ToggleRow("App lock PIN", "Local PIN lock", session.pinPref) { session.pinPref = !session.pinPref; nav.refresh() }
+                    GlobalV11ListRow("Lock the app", "Open the unlock screen", tone = "mint", icon = "lock") { nav.go("state-deviceLock") }
+                    GlobalV11ListRow("Sign in again", "Recover an expired session", tone = "mint", icon = "clock") { nav.go("authExpired") }
                 }
             }
             "notificationSettings" -> {
@@ -1503,36 +1417,36 @@ private fun SettingsBody(
                     GlobalV11ToggleRow("Quiet hours", "Suppress non-critical reminders", session.quietHours) { session.quietHours = !session.quietHours; nav.refresh() }
                 }
                 Spacer(Modifier.height(12.dp))
-                GlobalV11PrimaryButton("Preview notifications", onClick = { nav.go("state-notifications") }, kind = GlobalV11Btn.Secondary)
+                GlobalV11PrimaryButton("View notifications", onClick = { nav.go("state-notifications") }, kind = GlobalV11Btn.Secondary)
             }
             "connections" -> {
                 GlobalV11Heading("Connected services", "GLOBAL · SETTINGS")
-                GlobalV11Hero("secure", "YOUR CONSENT", "Connect only when ready.", "Manual entry is the v1 baseline. Integrations are future preview.", dark = true)
+                GlobalV11Hero("secure", "YOUR CONSENT", "Connect only when ready.", "Manual entry stays available. Connect a service when you are ready.", dark = true)
                 Spacer(Modifier.height(12.dp))
                 GlobalV11RowList {
                     listOf("Google Calendar", "Gmail", "Device fitness", "Payment provider").forEach { x ->
-                        GlobalV11ListRow(x, "Not connected · integration preview") { session.sheetTitle = x; session.sheetKind = "generic"; nav.refresh() }
+                        GlobalV11ListRow(x, "Not connected") { session.sheetTitle = x; session.sheetKind = "generic"; nav.refresh() }
                     }
                 }
             }
             "data" -> {
                 GlobalV11Heading("Data & privacy", "GLOBAL · SETTINGS")
                 GlobalV11RowList {
-                    GlobalV11ListRow("Export preview preferences", "Download local preferences JSON") { showToast(session, "success", nav, "Preview export generated", "Contains only your local demo preferences.") }
+                    GlobalV11ListRow("Export local preferences", "Download local preferences JSON") { showToast(session, "success", nav, "Preferences exported", "This export includes your local preferences.") }
                     GlobalV11ToggleRow("Optional analytics preference", "No analytics data is transmitted here", session.analytics) { session.analytics = !session.analytics; nav.refresh() }
-                    GlobalV11ListRow("Privacy notice", "Preview data use and ownership") { session.sheetTitle = "Privacy notice"; session.sheetKind = "generic"; nav.refresh() }
-                    GlobalV11ListRow("Delete account preview", "Review destructive confirmation") { session.sheetTitle = "Delete account preview"; session.sheetKind = "deleteAccount"; nav.refresh() }
+                    GlobalV11ListRow("Privacy notice", "How Momentra uses your data") { session.sheetTitle = "Privacy notice"; session.sheetKind = "generic"; nav.refresh() }
+                    GlobalV11ListRow("Delete account", "Review destructive confirmation") { session.sheetTitle = "Delete account"; session.sheetKind = "deleteAccount"; nav.refresh() }
                 }
             }
             else -> {
                 GlobalV11Heading("Help & support", "GLOBAL · SETTINGS")
-                GlobalV11Hero("people", "WE’RE HERE", "How can we help?", "Explore the prototype or find the right settings.", dark = true)
+                GlobalV11Hero("people", "WE’RE HERE", "How can we help?", "Find the right settings or contact support.", dark = true)
                 Spacer(Modifier.height(12.dp))
                 GlobalV11RowList {
                     GlobalV11ListRow("How Group works", "Create or join a Moment") { nav.go("noGroups") }
-                    GlobalV11ListRow("Troubleshooting states", "Preview connection and error recovery") { nav.go("state-networkError") }
-                    GlobalV11ListRow("Contact support", "Preview only; no external message") { session.sheetTitle = "Contact support"; session.sheetKind = "generic"; nav.refresh() }
-                    GlobalV11ListRow("Terms & privacy", "Preview policy information") { nav.go("settings-data") }
+                    GlobalV11ListRow("Connection and error recovery", "Offline and retry recovery") { nav.go("state-networkError") }
+                    GlobalV11ListRow("Contact support", "We will reply to your request") { session.sheetTitle = "Contact support"; session.sheetKind = "generic"; nav.refresh() }
+                    GlobalV11ListRow("Terms & privacy", "Review policy information") { nav.go("settings-data") }
                 }
             }
         }

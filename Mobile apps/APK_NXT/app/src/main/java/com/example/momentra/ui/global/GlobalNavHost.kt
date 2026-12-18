@@ -11,7 +11,6 @@ import com.example.momentra.ui.shell.AppContext
 
 /**
  * Production Global navigation for signed-out and first-use setup.
- * DEBUG reference catalogue remains reachable from SignIn only.
  */
 @Composable
 fun GlobalSignedOutHost(

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Personal V4.5 Pulse — full prototype composition from HTML `pulse=`.
 /// PREVIEW_FIXTURE values only — not live production balances.
-struct PersonalPulseFixture {
+struct PersonalPulseScreenFixture {
     var availableLabel = "₹6,000"
     var spendingPlanHint = "Room in your spending plan"
     var workoutMinutes = 45
@@ -23,7 +23,7 @@ struct PersonalPulseFixture {
 }
 
 struct PersonalPulseScreen: View {
-    var fixture = PersonalPulseFixture()
+    var fixture = PersonalPulseScreenFixture()
     @State private var context: AppContextKind = .personal
 
     private var pct: Int {

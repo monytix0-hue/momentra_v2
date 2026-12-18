@@ -1,8 +1,10 @@
 package com.example.momentra.ui.personal
 
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -15,33 +17,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.max
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -53,18 +46,27 @@ import androidx.compose.ui.unit.sp
 import android.provider.Settings
 import com.example.momentra.data.repository.PersonalAccount
 import com.example.momentra.ui.designsystem.MomentraCatalogueIcon
+import com.example.momentra.ui.designsystem.MomentraContextCard
+import com.example.momentra.ui.designsystem.MomentraContextChipRow
+import com.example.momentra.ui.designsystem.MomentraContextChrome
+import com.example.momentra.ui.designsystem.MomentraContextDateRow
+import com.example.momentra.ui.designsystem.MomentraContextEmptyState
+import com.example.momentra.ui.designsystem.MomentraContextField
+import com.example.momentra.ui.designsystem.MomentraContextModeTile
+import com.example.momentra.ui.designsystem.MomentraContextProgressBar
+import com.example.momentra.ui.designsystem.MomentraContextSelector
+import com.example.momentra.ui.designsystem.MomentraContextSheet
+import com.example.momentra.ui.designsystem.MomentraContextStatusBanner
 import com.example.momentra.ui.designsystem.MomentraFieldLabel
 import com.example.momentra.ui.designsystem.MomentraIllustration
 import com.example.momentra.ui.designsystem.MomentraPrimaryButton
 import com.example.momentra.ui.designsystem.MomentraSettingsAction
-import com.example.momentra.ui.designsystem.MomentraTextInput
 import com.example.momentra.ui.theme.MomentraTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
+import com.example.momentra.ui.theme.UnifiedObsidian
+import java.time.LocalDate
 
-private val SheetFill = Color(0xFF101B2B)
-private val QaChoiceFill = Color(0xFF223346)
-private val QaChoiceOnFill = Color(0xFF193B50)
-private val SheetScrim = Color(0x99000000)
+private val PersonalChrome = MomentraContextChrome.Personal
 
 @Composable
 fun rememberReduceMotion(): Boolean {
@@ -80,10 +82,11 @@ fun PersonalPage(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier
+        modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 4.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
         content = content,
     )
 }
@@ -141,7 +144,49 @@ fun PersonalFloatIllustration(id: String, desc: String?, modifier: Modifier = Mo
             label = "floatY",
         ).value
     }
-    MomentraIllustration(id, desc, modifier.offset(y = y.dp))
+    val arrived = animateFloatAsState(
+        targetValue = 1f,
+        animationSpec = tween(if (reduce) 0 else 400, easing = FastOutSlowInEasing),
+        label = "floatArrive",
+    ).value
+    MomentraIllustration(id, desc, modifier.offset(y = y.dp).alpha(arrived))
+}
+
+@Composable
+fun PersonalCaptureStudioCard(
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(28.dp))
+            .background(UnifiedObsidian.Raised)
+            .padding(16.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            PersonalFloatIllustration(
+                id = "heart",
+                desc = "Capture studio scene",
+                Modifier.size(80.dp),
+            )
+            Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                Text(
+                    "Little things count.",
+                    color = MomentraTokens.Text,
+                    fontFamily = PlusJakartaSans,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 28.sp,
+                )
+                Text(
+                    "Capture your everyday moments into something worth remembering.",
+                    color = MomentraTokens.Muted,
+                    fontFamily = PlusJakartaSans,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -150,15 +195,7 @@ fun PersonalCard(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(MomentraTokens.Sheet)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(14.dp),
-        content = content,
-    )
+    MomentraContextCard(PersonalChrome, modifier = modifier, onClick = onClick, content = content)
 }
 
 @Composable
@@ -167,32 +204,7 @@ fun PersonalChipRow(
     selected: String,
     onSelect: (String) -> Unit,
 ) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
-    ) {
-        labels.forEach { label ->
-            val on = label == selected
-            Box(
-                Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(if (on) MomentraTokens.Personal else MomentraTokens.Card)
-                    .clickable { onSelect(label) }
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                    .semantics { contentDescription = label },
-            ) {
-                Text(
-                    label,
-                    color = if (on) MomentraTokens.InkOnAccent else MomentraTokens.Text,
-                    fontFamily = PlusJakartaSans,
-                    fontSize = 12.sp,
-                )
-            }
-        }
-    }
+    MomentraContextChipRow(PersonalChrome, labels, selected, onSelect, verticalPadding = 8.dp)
 }
 
 @Composable
@@ -201,7 +213,7 @@ fun PersonalGhostButton(label: String, onClick: () -> Unit) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(MomentraTokens.Card)
+            .background(UnifiedObsidian.Control)
             .clickable(onClick = onClick)
             .padding(vertical = 14.dp),
         contentAlignment = Alignment.Center,
@@ -212,42 +224,15 @@ fun PersonalGhostButton(label: String, onClick: () -> Unit) {
 
 @Composable
 fun PersonalEmptyState(title: String, body: String, action: String, onAction: () -> Unit) {
-    PersonalCard {
-        Text(title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+    MomentraContextEmptyState(PersonalChrome, title, body, action, onAction) {
         Spacer(Modifier.height(8.dp))
         PersonalMuted(body)
-        Spacer(Modifier.height(12.dp))
-        MomentraPrimaryButton(label = action, onClick = onAction)
     }
 }
 
 @Composable
 fun PersonalProgressBar(progress: Float, modifier: Modifier = Modifier) {
-    val reduce = rememberReduceMotion()
-    val shown by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = progress.coerceIn(0f, 1f),
-        animationSpec = if (reduce) {
-            androidx.compose.animation.core.snap()
-        } else {
-            androidx.compose.animation.core.tween(400)
-        },
-        label = "progressBar",
-    )
-    Box(
-        modifier
-            .fillMaxWidth()
-            .height(6.dp)
-            .clip(RoundedCornerShape(99.dp))
-            .background(Color(0xFF285853)),
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(shown)
-                .height(6.dp)
-                .clip(RoundedCornerShape(99.dp))
-                .background(Color(0xFFA8E6C7)),
-        )
-    }
+    MomentraContextProgressBar(progress, fill = Color(0xFFA8E6C7), modifier = modifier, label = "progressBar")
 }
 
 @Composable
@@ -258,119 +243,64 @@ fun PersonalSheet(
     footer: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Dialog(
-        onDismissRequest = onClose,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false,
-        ),
-    ) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(SheetScrim)
-                .clickable(onClick = onClose),
-        ) {
-            val reportedNav = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-            // Dialog windows often report 0 even when the gesture bar still covers the footer.
-            val navBottom = max(reportedNav, 48.dp)
-            Column(
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.88f)
-                    .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                    .background(SheetFill)
-                    .clickable(enabled = false, onClick = {})
-                    .padding(bottom = navBottom),
-            ) {
-                Column(
+    MomentraContextSheet(
+        chrome = PersonalChrome,
+        title = title,
+        onClose = onClose,
+        scene = scene,
+        footer = footer,
+        imePad = true,
+        illustration = scene?.let {
+            {
+                PersonalFloatIllustration(
+                    it,
+                    title,
                     Modifier
-                        .fillMaxWidth()
-                        .background(SheetFill)
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                ) {
-                    Box(
-                        Modifier
-                            .align(Alignment.CenterHorizontally)
-                            .width(38.dp)
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(9.dp))
-                            .background(Color(0xFF526B80)),
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                "PERSONAL / MOMENTRA",
-                                color = MomentraTokens.Muted,
-                                fontFamily = PlusJakartaSans,
-                                fontSize = 11.sp,
-                            )
-                            Text(
-                                title,
-                                color = MomentraTokens.Text,
-                                fontFamily = PlusJakartaSans,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 20.sp,
-                            )
-                        }
-                        if (scene != null) {
-                            PersonalFloatIllustration(
-                                scene,
-                                title,
-                                Modifier
-                                    .width(105.dp)
-                                    .height(65.dp),
-                            )
-                        }
-                        Box(
-                            Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
-                                .border(1.dp, Color(0xFF304D64), CircleShape)
-                                .background(Color(0xFF19354B))
-                                .clickable(onClick = onClose)
-                                .semantics { contentDescription = "Close" },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text("✕", color = MomentraTokens.Text, fontSize = 16.sp, fontFamily = PlusJakartaSans)
-                        }
-                    }
-                }
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 18.dp, vertical = 8.dp),
-                    content = content,
+                        .width(105.dp)
+                        .height(65.dp),
                 )
-                if (footer != null) {
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .background(SheetFill)
-                            .padding(horizontal = 18.dp, vertical = 12.dp),
-                    ) {
-                        footer()
-                    }
-                }
             }
-        }
-    }
+        },
+        content = content,
+    )
 }
 
 @Composable
 fun PersonalField(label: String, value: String, onChange: (String) -> Unit, placeholder: String = "") {
-    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-        MomentraFieldLabel(label)
-        MomentraTextInput(value = value, onValueChange = onChange, placeholder = placeholder)
-    }
+    MomentraContextField(label, value, onChange, placeholder)
+}
+
+fun personalLocalDate(raw: String): java.time.LocalDate? {
+    val text = raw.trim()
+    if (text.isEmpty()) return null
+    runCatching { return java.time.LocalDate.parse(text.take(10)) }
+    val mdy = Regex("""^(\d{1,2})/(\d{1,2})/(\d{4})$""").matchEntire(text) ?: return null
+    return runCatching {
+        java.time.LocalDate.of(mdy.groupValues[3].toInt(), mdy.groupValues[1].toInt(), mdy.groupValues[2].toInt())
+    }.getOrNull()
+}
+
+fun personalIsoLocalDate(raw: String): String? =
+    personalLocalDate(raw)?.format(java.time.format.DateTimeFormatter.ISO_LOCAL_DATE)
+
+fun personalOffsetDateTime(raw: String): String? {
+    val text = raw.trim()
+    if (text.isEmpty()) return null
+    if (text.contains("T")) return text
+    val day = personalIsoLocalDate(text) ?: return null
+    return "${day}T00:00:00.000Z"
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PersonalDateRow(label: String, value: String, onChange: (String) -> Unit) {
+    MomentraContextDateRow(
+        chrome = PersonalChrome,
+        label = label,
+        value = personalIsoLocalDate(value) ?: value,
+        onChange = onChange,
+        display = personalIsoLocalDate(value) ?: value.ifBlank { "Choose" },
+    )
 }
 
 @Composable
@@ -380,29 +310,7 @@ fun PersonalSelector(
     iconId: String = semanticIconFor(value),
     onClick: () -> Unit,
 ) {
-    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-        MomentraFieldLabel(label)
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .border(1.dp, Color(0xFF304D64), RoundedCornerShape(14.dp))
-                .background(Color(0xFF19354B))
-                .clickable(onClick = onClick)
-                .padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            MomentraCatalogueIcon(iconId, label, MomentraTokens.Personal, size = 22.dp)
-            Text(
-                value.ifBlank { "Choose" },
-                color = MomentraTokens.Text,
-                fontFamily = PlusJakartaSans,
-                modifier = Modifier.weight(1f),
-            )
-            Text("›", color = MomentraTokens.Muted, fontSize = 18.sp)
-        }
-    }
+    MomentraContextSelector(PersonalChrome, label, value, iconId, onClick)
 }
 
 @Composable
@@ -417,8 +325,8 @@ fun PersonalAmountChips(amount: String, onAmount: (String) -> Unit) {
             Box(
                 Modifier
                     .clip(RoundedCornerShape(14.dp))
-                    .border(1.dp, Color(0xFF304D64), RoundedCornerShape(14.dp))
-                    .background(Color(0xFF19354B))
+                    .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(14.dp))
+                    .background(UnifiedObsidian.Control)
                     .clickable {
                         val cur = amount.toDoubleOrNull() ?: 0.0
                         onAmount((cur + n).toString().removeSuffix(".0"))
@@ -431,8 +339,8 @@ fun PersonalAmountChips(amount: String, onAmount: (String) -> Unit) {
         Box(
             Modifier
                 .clip(RoundedCornerShape(14.dp))
-                .border(1.dp, Color(0xFF304D64), RoundedCornerShape(14.dp))
-                .background(Color(0xFF19354B))
+                .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(14.dp))
+                .background(UnifiedObsidian.Control)
                 .clickable { onAmount("") }
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
@@ -451,32 +359,14 @@ fun PersonalModeGrid(
     modes.chunked(columns).forEach { row ->
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             row.forEach { (type, label) ->
-                val on = type == selected
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .heightIn(min = 58.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .border(if (on) 2.dp else 1.dp, if (on) MomentraTokens.Personal else Color(0xFF304D64), RoundedCornerShape(14.dp))
-                        .background(if (on) QaChoiceOnFill else QaChoiceFill)
-                        .clickable { onMode(type) }
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    MomentraCatalogueIcon(
-                        qaCatalogueId(type),
-                        label,
-                        if (on) MomentraTokens.Personal else MomentraTokens.Text,
-                        size = 22.dp,
-                    )
-                    Text(
-                        label,
-                        color = if (on) MomentraTokens.Personal else MomentraTokens.Text,
-                        fontFamily = PlusJakartaSans,
-                        fontSize = 11.sp,
-                    )
-                }
+                MomentraContextModeTile(
+                    chrome = PersonalChrome,
+                    label = label,
+                    selected = type == selected,
+                    iconId = qaCatalogueId(type),
+                    onClick = { onMode(type) },
+                    modifier = Modifier.weight(1f),
+                )
             }
             repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
         }
@@ -497,16 +387,39 @@ fun PersonalAddAccountLink(label: String = "+ Add account", onClick: () -> Unit)
 }
 
 @Composable
-fun PersonalStatusBanner(text: String, tone: Color = MomentraTokens.Personal) {
-    Text(
-        text,
-        color = tone,
-        fontFamily = PlusJakartaSans,
-        fontSize = 12.sp,
+fun PersonalInlineError(text: String, onRetry: () -> Unit) {
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 6.dp),
-    )
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .semantics { contentDescription = text },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text,
+            color = Color(0xFFFF9CAE),
+            fontFamily = PlusJakartaSans,
+            fontSize = 12.sp,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        Text(
+            "Retry",
+            color = MomentraTokens.Personal,
+            fontFamily = PlusJakartaSans,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 12.sp,
+            modifier = Modifier
+                .clickable(onClick = onRetry)
+                .padding(vertical = 2.dp)
+                .semantics { contentDescription = "Retry" },
+        )
+    }
+}
+
+@Composable
+fun PersonalStatusBanner(text: String, tone: Color = MomentraTokens.Personal) {
+    MomentraContextStatusBanner(text, tone)
 }
 
 fun personalSceneFor(title: String): String = when {
@@ -620,15 +533,129 @@ fun semanticIconFor(name: String): String {
         key.contains("wallet") -> "semantic-wallet"
         key.contains("save") || key.contains("pig") -> "semantic-pig"
         key.contains("gift") -> "semantic-gift"
-        key.contains("bill") || key.contains("receipt") -> "semantic-receipt"
+        key.contains("bill") || key.contains("receipt") || key.contains("subscription") || key.contains("inbox") -> "semantic-receipt"
         key.contains("invest") -> "semantic-chart"
         key.contains("walk") -> "semantic-walk"
         key.contains("run") || key.contains("fitness") || key.contains("gym") || key.contains("workout") -> "semantic-fitness"
         key.contains("sleep") || key.contains("bed") -> "semantic-bed"
-        key.contains("moon") -> "semantic-moon"
+        key.contains("moon") || key.contains("recovery") -> "semantic-moon"
         key.contains("mood") || key.contains("happy") || key.contains("calm") -> "semantic-heart"
+        key.contains("calendar") || key.contains("plan") || key == "time" -> "semantic-calendar"
+        key.contains("target") || key.contains("budget") || key.contains("goal") || key.contains("future") -> "semantic-target"
+        key.contains("report") -> "semantic-report"
+        key.contains("milestone") || key.contains("trophy") -> "semantic-trophy"
+        key.contains("experience") -> "semantic-star"
         else -> "semantic-tag"
     }
+}
+
+fun personalSurfaceIcon(name: String): String {
+    val key = name.lowercase()
+    return when (key) {
+        "wallet", "money", "mymoney", "accounts", "savings", "loans", "net worth", "connections" -> "semantic-wallet"
+        "calendar", "time", "my time" -> "semantic-calendar"
+        "workout", "fitness", "my fitness" -> "semantic-fitness"
+        "sleep", "recovery", "my recovery" -> if (key == "sleep") "semantic-bed" else "semantic-moon"
+        "growth", "learning", "my growth" -> "semantic-sprout"
+        "people", "my people", "connection" -> "semantic-people"
+        "experiences", "experience", "my experiences" -> "semantic-mountain"
+        "future", "my future" -> "semantic-trophy"
+        "target" -> "semantic-target"
+        "receipt", "action center", "bills", "subscriptions", "money inbox" -> "semantic-receipt"
+        "decision studio", "budgets", "investments" -> "semantic-target"
+        "transactions", "expense" -> "quick-add-expense"
+        "reports" -> "semantic-report"
+        else -> {
+            val mapped = semanticIconFor(name)
+            if (mapped != "semantic-tag") mapped else qaCatalogueId(name).takeIf { name in liveQaFamilies.flatMap { it.third } } ?: "semantic-tag"
+        }
+    }
+}
+
+fun personalActivityIcon(row: PersonalActivityRow): String {
+    val type = PersonalActivityFilters.typeOf(row)
+    val hint = row.payload["subcategory"]
+        ?: row.payload["lifeSubcategoryCode"]
+        ?: row.payload["category"]
+        ?: row.payload["lifeAreaCode"]
+        ?: row.title
+    val fromHint = semanticIconFor(hint)
+    if (fromHint != "semantic-tag") return fromHint
+    val fromType = personalSurfaceIcon(type)
+    if (fromType != "semantic-tag") return fromType
+    return qaCatalogueId(type)
+}
+
+@Composable
+fun PersonalCompactAction(label: String, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(UnifiedObsidian.Control)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+    }
+}
+
+@Composable
+fun PersonalHistoryRow(
+    title: String,
+    meta: String,
+    trailing: String,
+    iconId: String,
+    onClick: (() -> Unit)? = null,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MomentraTokens.Card)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 10.dp, vertical = 13.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        MomentraCatalogueIcon(iconId, title, MomentraTokens.Personal, size = 26.dp)
+        Column(Modifier.weight(1f)) {
+            Text(title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(meta, color = MomentraTokens.Muted, fontFamily = PlusJakartaSans, fontSize = 11.sp)
+        }
+        Text(trailing, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontSize = 13.sp)
+    }
+}
+
+@Composable
+fun PersonalMenuTile(
+    title: String,
+    iconId: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(MomentraTokens.Card)
+            .clickable(onClick = onClick)
+            .padding(14.dp)
+            .semantics { contentDescription = title },
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MomentraCatalogueIcon(iconId, title, MomentraTokens.Personal, size = 26.dp)
+        Text(title, color = MomentraTokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
+        PersonalGhostButton("Open", onClick)
+    }
+}
+
+fun personalHistoryTrailing(row: PersonalActivityRow, hideBalances: Boolean): String {
+    val amount = row.amountLabel
+    if (!amount.isNullOrBlank() && amount != "—") return if (hideBalances && amount.any { it.isDigit() }) "••••" else amount
+    val minutes = com.example.momentra.data.repository.PersonalPulseMapper.durationMinutes(row)
+    if (minutes != null) return "$minutes min"
+    return "›"
 }
 
 fun accountIconFor(account: PersonalAccount?): String = when (account?.type?.uppercase()) {

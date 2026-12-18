@@ -32,6 +32,7 @@ struct GenericDraft {
     var wake = "06:30"
     var quality = "Okay"
     var categoryLabel = ""
+    var subcategoryLabel = ""
     var kind = ""
     var intensity = "Moderate"
     var moreOpen = false
@@ -39,7 +40,7 @@ struct GenericDraft {
     var date = Date()
 }
 
-enum NestedPicker { case none, category, subcategory, account, toAccount, kind }
+enum NestedPicker { case none, category, subcategory, account, toAccount, kind, newCategory, newSubcategory }
 
 struct PersonalExpenseSheet: View {
     @Binding var draft: ExpenseDraft
@@ -55,6 +56,8 @@ struct PersonalExpenseSheet: View {
     var onClose: () -> Void
     var onMode: (String) -> Void = { _ in }
     var onAddAccount: () -> Void = {}
+    var onCreateCategory: (String) -> Void = { _ in }
+    var onCreateSubcategory: (String, String) -> Void = { _, _ in }
 
     private var selectedAccount: PersonalAccount? {
         accounts.first(where: { $0.id == draft.accountId }) ?? accounts.first(where: { $0.name == draft.accountLabel })
@@ -66,7 +69,12 @@ struct PersonalExpenseSheet: View {
 
     var body: some View {
         PersonalSheet(title: "Money", scene: "money", onClose: onClose, footer: {
-            MomentraPrimaryButton(title: saving ? "Saving…" : "Save Expense", accent: MomentraTokens.personal, action: onSubmit)
+            MomentraPrimaryButton(
+                title: saving ? "Saving…" : (successId != nil ? "Saved" : "Save Expense"),
+                accent: MomentraTokens.personal,
+                enabled: !saving && successId == nil,
+                action: onSubmit
+            )
         }) {
             PersonalModeGrid(modes: qaFamilyModes("Expense"), selected: "Expense", columns: 4, onMode: onMode)
             PersonalField(label: "What did you buy? (optional)", value: $draft.description, placeholder: "Add a short description")
@@ -86,7 +94,7 @@ struct PersonalExpenseSheet: View {
                 if chip == "Today" { draft.date = Date() }
                 if chip == "Yesterday" { draft.date = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date() }
             }
-            DatePicker("Date", selection: $draft.date, displayedComponents: .date).foregroundStyle(MomentraTokens.text)
+            PersonalDateValueRow(label: "Date", date: $draft.date)
             Button(draft.moreOpen ? "More details ▾" : "More details ▸") { draft.moreOpen.toggle() }.foregroundStyle(MomentraTokens.text)
             if draft.moreOpen {
                 PersonalField(label: "Link to Moment", value: $draft.momentLink)
@@ -177,6 +185,7 @@ struct PersonalPickerSheet: View {
 
 struct PersonalGenericQaSheet: View {
     @Binding var draft: GenericDraft
+    let categories: [PersonalCategory]
     let accounts: [PersonalAccount]
     var saving: Bool
     var error: String?
@@ -188,6 +197,8 @@ struct PersonalGenericQaSheet: View {
     var onClose: () -> Void
     var onMode: (String) -> Void = { _ in }
     var onAddAccount: () -> Void = {}
+    var onCreateCategory: (String) -> Void = { _ in }
+    var onCreateSubcategory: (String, String) -> Void = { _, _ in }
 
     private var financial: Bool {
         ["Income", "Transfer", "Save money", "Pay bill", "Refund", "Investment", "Adjust balance", "Gift"].contains(draft.type)
@@ -204,7 +215,12 @@ struct PersonalGenericQaSheet: View {
 
     var body: some View {
         PersonalSheet(title: qaFamilyTitle(draft.type), scene: qaFamilyScene(draft.type), onClose: onClose, footer: {
-            MomentraPrimaryButton(title: saving ? "Saving…" : "Save \(draft.type)", accent: MomentraTokens.personal, action: onSubmit)
+            MomentraPrimaryButton(
+                title: saving ? "Saving…" : (successId != nil ? "Saved" : "Save \(draft.type)"),
+                accent: MomentraTokens.personal,
+                enabled: !saving && successId == nil,
+                action: onSubmit
+            )
         }) {
             PersonalModeGrid(modes: qaFamilyModes(draft.type), selected: draft.type, columns: qaModeColumns(draft.type), onMode: onMode)
             PersonalField(label: qaPrompt(draft.type), value: $draft.description)
@@ -219,6 +235,7 @@ struct PersonalGenericQaSheet: View {
                 }
                 if ["Pay bill", "Gift"].contains(draft.type) {
                     PersonalSelector(label: "Category", value: draft.categoryLabel, icon: semanticIconName(draft.categoryLabel)) { nested = .category }
+                    PersonalSelector(label: "Subcategory", value: draft.subcategoryLabel, icon: semanticIconName(draft.subcategoryLabel)) { nested = .subcategory }
                 }
                 if draft.type == "Save money" {
                     PersonalSelector(label: "Saving towards", value: draft.extra.isEmpty ? "Choose" : draft.extra, icon: "ic_cat_semantic_pig") {}
@@ -237,15 +254,11 @@ struct PersonalGenericQaSheet: View {
             }
             if draft.type == "Mood" {
                 HStack {
-                    ForEach(["Happy", "Calm", "Focused", "Neutral", "Low"], id: \.self) { mood in
+                    ForEach(Array(moods.enumerated()), id: \.offset) { i, mood in
                         let on = draft.mood == mood || (draft.mood.isEmpty && mood == "Calm")
                         Button { draft.mood = mood } label: {
-                            VStack {
-                                Circle()
-                                    .fill(on ? MomentraTokens.qaChoiceOn : MomentraTokens.qaChoice)
-                                    .overlay(Circle().stroke(on ? MomentraTokens.personal : MomentraTokens.border, lineWidth: on ? 2 : 1))
-                                    .frame(width: 44, height: 44)
-                                    .overlay(Text(String(mood.prefix(1))).foregroundStyle(on ? MomentraTokens.personal : MomentraTokens.text))
+                            VStack(spacing: 6) {
+                                MoodSmiley(mood: mood, colors: moodColors[i % moodColors.count], selected: on)
                                 Text(mood).font(.jakarta(11)).foregroundStyle(MomentraTokens.muted)
                             }
                         }.buttonStyle(.plain)
@@ -274,7 +287,7 @@ struct PersonalGenericQaSheet: View {
                 if chip == "Today" { draft.date = Date() }
                 if chip == "Yesterday" { draft.date = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date() }
             }
-            DatePicker("Date", selection: $draft.date, displayedComponents: .date).foregroundStyle(MomentraTokens.text)
+            PersonalDateValueRow(label: "Date", date: $draft.date)
             Button(draft.moreOpen ? "More details ▾" : "More details ▸") { draft.moreOpen.toggle() }.foregroundStyle(MomentraTokens.text)
             if draft.moreOpen {
                 PersonalField(label: "Link to Moment", value: $draft.momentLink)
@@ -317,7 +330,29 @@ struct PersonalGenericQaSheet: View {
             )
         }
         if nested == .category {
-            PersonalPickerSheet(title: "Choose category", items: ["Home", "Health", "People", "Growth", "Experiences", "Future", "Other", "Personal", "Travel", "Fitness", "Learning", "Work"], current: draft.categoryLabel, onChoose: { draft.categoryLabel = $0; nested = .none }, onClose: { nested = .none })
+            PersonalPickerSheet(title: "Choose category", items: categories.map(\.label), current: draft.categoryLabel, onChoose: { label in
+                if let cat = categories.first(where: { $0.label == label }) {
+                    draft.categoryLabel = cat.label
+                    draft.subcategoryLabel = ""
+                }
+                nested = .none
+            }, onClose: { nested = .none }, createLabel: "+ Add category", onCreate: { nested = .newCategory })
+        }
+        if nested == .subcategory {
+            let subs = categories.first(where: { $0.label == draft.categoryLabel })?.subcategories.map(\.label) ?? []
+            PersonalPickerSheet(title: "Choose subcategory", items: subs, current: draft.subcategoryLabel, onChoose: { draft.subcategoryLabel = $0; nested = .none }, onClose: { nested = .none }, createLabel: "+ Add subcategory", onCreate: { nested = .newSubcategory })
+        }
+        if nested == .newCategory {
+            PersonalNewCategorySheet(onCommit: { name in
+                onCreateCategory(name)
+                nested = .none
+            }, onClose: { nested = .none })
+        }
+        if nested == .newSubcategory {
+            PersonalNewSubcategorySheet(onCommit: { name in
+                onCreateSubcategory(draft.categoryLabel, name)
+                nested = .none
+            }, onClose: { nested = .none })
         }
         if nested == .kind {
             let kinds = draft.type == "Workout" ? ["Strength", "Walking", "Running", "Cycling", "Yoga", "Other"] : (draft.type == "Learning" ? ["Reading", "Course", "Practice"] : (draft.type == "Sleep" ? ["Good", "Okay", "Poor", "Great"] : ["Rest", "Meditation", "Stretching"]))
@@ -390,8 +425,85 @@ struct PersonalWishlistSheet: View {
             PersonalField(label: "Estimated cost", value: $cost)
             PersonalField(label: "Already saved", value: $saved)
             PersonalField(label: "Months to target", value: $months)
-            PersonalField(label: "Target date", value: $target)
+            PersonalDateRow(label: "Target date", value: $target)
             PersonalMuted(text: "Wishlist has no verified Personal command. The wish stays on this device until a route is approved.")
+        }
+    }
+}
+
+private let moods = ["Happy", "Calm", "Focused", "Neutral", "Low"]
+private let moodColors: [Color] = [Color(hex: 0xFFA9DCF4), Color(hex: 0xFFA8E6C7), Color(hex: 0xFFA9DCF4), Color(hex: 0xFFD5C5F5), Color(hex: 0xFFF4D8AC)]
+
+struct PersonalNewCategorySheet: View {
+    var onCommit: (String) -> Void
+    var onClose: () -> Void
+    @State private var name = ""
+    var body: some View {
+        PersonalSheet(title: "New category", scene: "money", onClose: onClose, footer: {
+            MomentraPrimaryButton(title: "Create", accent: MomentraTokens.personal, action: { if !name.trimmingCharacters(in: .whitespaces).isEmpty { onCommit(name.trimmingCharacters(in: .whitespaces)) } })
+        }) {
+            PersonalMuted(text: "This category is added for you only, on this account.")
+            PersonalField(label: "Name", value: $name, placeholder: "e.g. Household")
+        }
+    }
+}
+
+struct PersonalNewSubcategorySheet: View {
+    var onCommit: (String) -> Void
+    var onClose: () -> Void
+    @State private var name = ""
+    var body: some View {
+        PersonalSheet(title: "New subcategory", scene: "money", onClose: onClose, footer: {
+            MomentraPrimaryButton(title: "Create", accent: MomentraTokens.personal, action: { if !name.trimmingCharacters(in: .whitespaces).isEmpty { onCommit(name.trimmingCharacters(in: .whitespaces)) } })
+        }) {
+            PersonalMuted(text: "This subcategory is added for you only, on this account.")
+            PersonalField(label: "Name", value: $name, placeholder: "e.g. Groceries")
+        }
+    }
+}
+
+struct MoodSmiley: View {
+    let mood: String
+    let colors: Color
+    let selected: Bool
+    var body: some View {
+        ZStack {
+            Circle()
+                .fill(selected ? colors : Color(hex: 0x223346))
+                .frame(width: 56, height: 56)
+            Circle()
+                .stroke(selected ? MomentraTokens.personal : MomentraTokens.border, lineWidth: selected ? 2 : 1)
+                .frame(width: 56, height: 56)
+            // Eyes
+            Circle().fill(Color(hex: 0x142438)).frame(width: 4, height: 4).offset(x: -8, y: -4)
+            Circle().fill(Color(hex: 0x142438)).frame(width: 4, height: 4).offset(x: 8, y: -4)
+            // Mouth
+            switch mood {
+            case "Happy":
+                Path { p in p.addArc(center: .zero, radius: 10, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: false) }
+                    .stroke(Color(hex: 0x142438), lineWidth: 2)
+                    .frame(width: 20, height: 20)
+                    .offset(y: 6)
+            case "Calm":
+                Path { p in p.addArc(center: .zero, radius: 10, startAngle: .degrees(0), endAngle: .degrees(180), clockwise: true) }
+                    .stroke(Color(hex: 0x142438), lineWidth: 2)
+                    .frame(width: 20, height: 20)
+                    .offset(y: 10)
+            case "Focused":
+                RoundedRectangle(cornerRadius: 2).frame(width: 16, height: 2)
+                    .foregroundStyle(Color(hex: 0x142438))
+                    .offset(y: 10)
+            case "Neutral":
+                Capsule().frame(width: 16, height: 2)
+                    .foregroundStyle(Color(hex: 0x142438))
+                    .offset(y: 10)
+            case "Low":
+                Path { p in p.addArc(center: .zero, radius: 10, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false) }
+                    .stroke(Color(hex: 0x142438), lineWidth: 2)
+                    .frame(width: 20, height: 20)
+                    .offset(y: 12)
+            default: EmptyView()
+            }
         }
     }
 }

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.ui.theme.MasterTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
+import com.example.momentra.ui.theme.UnifiedObsidian
 import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
@@ -99,8 +100,8 @@ fun MomentraSecondaryButton(
             .fillMaxWidth()
             .height(48.dp)
             .clip(shape)
-            .border(BorderStroke(1.dp, colors.border), shape)
-            .background(colors.panel)
+            .border(BorderStroke(1.dp, colors.accent), shape)
+            .background(UnifiedObsidian.Control)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = MasterTokens.Space.S4),
         verticalAlignment = Alignment.CenterVertically,
@@ -108,7 +109,7 @@ fun MomentraSecondaryButton(
     ) {
         Text(
             text = label,
-            color = if (enabled) colors.textPrimary else colors.textSecondary.copy(alpha = 0.5f),
+            color = if (enabled) colors.accent else colors.textSecondary.copy(alpha = 0.5f),
             fontFamily = PlusJakartaSans,
             fontWeight = FontWeight.Medium,
             fontSize = MasterTokens.Type.BodyLarge,
@@ -177,9 +178,9 @@ fun MomentraTextInput(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(shape)
-                    .background(colors.panel)
+                    .background(UnifiedObsidian.Control)
                     .border(
-                        BorderStroke(1.dp, if (isError) colors.error else colors.border),
+                        BorderStroke(1.dp, if (isError) colors.error else UnifiedObsidian.Border),
                         shape,
                     )
                     .padding(horizontal = MasterTokens.Space.S3, vertical = MasterTokens.Space.S3),
@@ -215,8 +216,8 @@ fun MomentraAmountInput(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(colors.panel)
-            .border(BorderStroke(1.dp, if (isError) colors.error else colors.border), shape)
+            .background(UnifiedObsidian.Control)
+            .border(BorderStroke(1.dp, if (isError) colors.error else UnifiedObsidian.Border), shape)
             .padding(horizontal = MasterTokens.Space.S3, vertical = MasterTokens.Space.S3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -277,8 +278,8 @@ fun MomentraCategoryChip(
         overflow = TextOverflow.Ellipsis,
         modifier = modifier
             .clip(shape)
-            .background(if (selected) colors.accent else MasterTokens.Canvas.QaChoice)
-            .border(BorderStroke(1.dp, if (selected) colors.accent else colors.border), shape)
+            .background(if (selected) colors.accent else UnifiedObsidian.Control)
+            .border(BorderStroke(1.dp, if (selected) colors.accent else UnifiedObsidian.Border), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),
     )
@@ -297,8 +298,8 @@ fun MomentraSelectionRow(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (selected) colors.accent.copy(alpha = 0.18f) else colors.panel)
-            .border(BorderStroke(1.5.dp, if (selected) colors.accent else colors.border), shape)
+            .background(if (selected) colors.accent.copy(alpha = 0.18f) else UnifiedObsidian.Control)
+            .border(BorderStroke(1.5.dp, if (selected) colors.accent else UnifiedObsidian.Border), shape)
             .clickable(onClick = onClick)
             .padding(MasterTokens.Space.S3),
         verticalAlignment = Alignment.CenterVertically,

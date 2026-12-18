@@ -12,7 +12,7 @@ fun OnboardingProfileScreen(
     onSkip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "onProfile", preview = true, productionName = displayName, modifier = modifier)
+    GlobalV11Host(initialId = "onProfile", preview = false, productionName = displayName, modifier = modifier)
 }
 
 @Composable
@@ -24,7 +24,7 @@ fun OnboardingRegionScreen(
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "onRegion", preview = true, modifier = modifier)
+    GlobalV11Host(initialId = "onRegion", preview = false, modifier = modifier)
 }
 
 @Composable
@@ -34,7 +34,7 @@ fun OnboardingContextScreen(
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "onContext", preview = true, modifier = modifier)
+    GlobalV11Host(initialId = "onContext", preview = false, modifier = modifier)
 }
 
 @Composable
@@ -43,7 +43,7 @@ fun OnboardingNoticeScreen(
     onNotNow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "onNotice", preview = true, modifier = modifier)
+    GlobalV11Host(initialId = "onNotice", preview = false, modifier = modifier)
 }
 
 @Composable
@@ -52,7 +52,7 @@ fun OnboardingSecurityScreen(
     onSkip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "onSecurity", preview = true, modifier = modifier)
+    GlobalV11Host(initialId = "onSecurity", preview = false, modifier = modifier)
 }
 
 @Composable
@@ -61,5 +61,5 @@ fun OnboardingDoneScreen(
     onEnter: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    GlobalV11Host(initialId = "onDone", preview = true, onClose = onEnter, modifier = modifier)
+    GlobalV11Host(initialId = "onDone", preview = false, onClose = onEnter, modifier = modifier)
 }

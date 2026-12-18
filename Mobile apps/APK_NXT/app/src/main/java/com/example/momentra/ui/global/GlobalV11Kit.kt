@@ -32,8 +32,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import com.example.momentra.ui.theme.UnifiedObsidian
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -52,6 +54,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.R
 import com.example.momentra.ui.theme.PlusJakartaSans
+
+val LocalSignedInSettingsObsidian = compositionLocalOf { false }
 
 enum class GlobalV11Chrome { Splash, AuthLogo, Titled, Group }
 
@@ -114,16 +118,17 @@ fun GlobalV11Field(
     error: String? = null,
 ) {
     val shape = RoundedCornerShape(12.dp)
+    val obsidian = LocalSignedInSettingsObsidian.current
     Column(modifier.fillMaxWidth()) {
-        Text(label, color = Color(0xFFDFEAF7), fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+        Text(label, color = if (obsidian) UnifiedObsidian.TextPrimary else Color(0xFFDFEAF7), fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
         Spacer(Modifier.height(6.dp))
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(46.dp)
                 .clip(shape)
-                .background(GlobalV11Tokens.FieldBg)
-                .border(1.dp, if (error != null) Color(0xFFE48898) else GlobalV11Tokens.FieldBorder, shape)
+                .background(if (obsidian) UnifiedObsidian.Control else GlobalV11Tokens.FieldBg)
+                .border(1.dp, if (error != null) Color(0xFFE48898) else if (obsidian) UnifiedObsidian.Border else GlobalV11Tokens.FieldBorder, shape)
                 .padding(horizontal = 12.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
@@ -152,8 +157,9 @@ fun GlobalV11Field(
 
 @Composable
 fun GlobalV11SelectRow(label: String, value: String, options: List<String>, onSelect: (String) -> Unit) {
+    val obsidian = LocalSignedInSettingsObsidian.current
     Column(Modifier.fillMaxWidth()) {
-        Text(label, color = Color(0xFFDFEAF7), fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+        Text(label, color = if (obsidian) UnifiedObsidian.TextPrimary else Color(0xFFDFEAF7), fontFamily = PlusJakartaSans, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
         Spacer(Modifier.height(6.dp))
         options.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -161,13 +167,13 @@ fun GlobalV11SelectRow(label: String, value: String, options: List<String>, onSe
                     val on = opt == value
                     Text(
                         opt,
-                        color = if (on) GlobalV11Tokens.Ink else GlobalV11Tokens.Text,
+                        color = if (on) GlobalV11Tokens.Ink else if (obsidian) UnifiedObsidian.TextPrimary else GlobalV11Tokens.Text,
                         fontFamily = PlusJakartaSans,
                         fontSize = 12.sp,
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(12.dp))
-                            .background(if (on) GlobalV11Tokens.Gold else GlobalV11Tokens.Card)
+                            .background(if (on) GlobalV11Tokens.Gold else if (obsidian) UnifiedObsidian.Control else GlobalV11Tokens.Card)
                             .clickable { onSelect(opt) }
                             .padding(horizontal = 10.dp, vertical = 12.dp)
                             .semantics { contentDescription = "$label $opt" },
@@ -308,12 +314,13 @@ fun GlobalV11ListRow(title: String, desc: String?, tone: String = "brand", icon:
 
 @Composable
 fun GlobalV11RowList(content: @Composable () -> Unit) {
+    val obsidian = LocalSignedInSettingsObsidian.current
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(GlobalV11Tokens.RowList)
-            .border(1.dp, GlobalV11Tokens.RowBorder, RoundedCornerShape(16.dp)),
+            .background(if (obsidian) UnifiedObsidian.Raised else GlobalV11Tokens.RowList)
+            .border(1.dp, if (obsidian) UnifiedObsidian.Border else GlobalV11Tokens.RowBorder, RoundedCornerShape(16.dp)),
     ) { content() }
 }
 
@@ -336,7 +343,7 @@ fun GlobalV11ToggleRow(title: String, desc: String, checked: Boolean, icon: Stri
                 .width(43.dp)
                 .height(25.dp)
                 .clip(RoundedCornerShape(14.dp))
-                .background(if (checked) GlobalV11Tokens.Gold else Color(0xFF405166))
+                .background(if (checked) GlobalV11Tokens.Gold else if (LocalSignedInSettingsObsidian.current) UnifiedObsidian.Control else Color(0xFF405166))
                 .padding(3.dp),
             contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
@@ -450,8 +457,8 @@ fun GlobalV11Sheet(title: String, onClose: () -> Unit, content: @Composable () -
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
-                .background(GlobalV11Tokens.Sheet)
-                .border(1.dp, Color(0xFF344B63), RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                .background(if (LocalSignedInSettingsObsidian.current) UnifiedObsidian.Raised else GlobalV11Tokens.Sheet)
+                .border(1.dp, if (LocalSignedInSettingsObsidian.current) UnifiedObsidian.Border else Color(0xFF344B63), RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
                 .clickable(enabled = false) {}
                 .padding(16.dp)
                 .padding(bottom = 48.dp),
@@ -469,7 +476,7 @@ fun GlobalV11Sheet(title: String, onClose: () -> Unit, content: @Composable () -
 }
 
 @Composable
-fun GlobalV11AuthHeader(showBack: Boolean, onBack: () -> Unit, gallery: Boolean, onGallery: (() -> Unit)?) {
+fun GlobalV11AuthHeader(showBack: Boolean, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         if (showBack) {
             Box(Modifier.size(37.dp).clickable(onClick = onBack).semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
@@ -486,47 +493,25 @@ fun GlobalV11AuthHeader(showBack: Boolean, onBack: () -> Unit, gallery: Boolean,
                 modifier = Modifier.height(44.dp).widthIn(max = 112.dp),
             )
         }
-        if (gallery && onGallery != null) {
-            Text(
-                "Screens",
-                color = GlobalV11Tokens.Light,
-                fontFamily = PlusJakartaSans,
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(GlobalV11Tokens.GalleryBtn)
-                    .border(1.dp, GlobalV11Tokens.GalleryBorder, RoundedCornerShape(10.dp))
-                    .clickable(onClick = onGallery)
-                    .padding(horizontal = 9.dp, vertical = 7.dp),
-            )
-        } else {
-            Spacer(Modifier.width(37.dp))
-        }
+        Spacer(Modifier.width(37.dp))
     }
 }
 
 @Composable
-fun GlobalV11TitledHeader(title: String, onBack: () -> Unit, gallery: Boolean, onGallery: (() -> Unit)?) {
+fun GlobalV11TitledHeader(onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(37.dp).clickable(onClick = onBack).semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
             Text("‹", color = Color(0xFFE0EAFA), fontSize = 22.sp)
         }
-        Text(title, color = GlobalV11Tokens.Text, fontFamily = PlusJakartaSans, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-        if (gallery && onGallery != null) {
-            Text(
-                "Screens",
-                color = GlobalV11Tokens.Light,
-                fontFamily = PlusJakartaSans,
-                fontWeight = FontWeight.Bold,
-                fontSize = 11.sp,
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(GlobalV11Tokens.GalleryBtn)
-                    .clickable(onClick = onGallery)
-                    .padding(horizontal = 9.dp, vertical = 7.dp),
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            Image(
+                painter = painterResource(R.drawable.momentra_logo),
+                contentDescription = "Momentra",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.height(44.dp).widthIn(max = 112.dp),
             )
-        } else Spacer(Modifier.width(37.dp))
+        }
+        Spacer(Modifier.width(37.dp))
     }
 }
 
@@ -631,7 +616,7 @@ fun GlobalV11Scroll(modifier: Modifier = Modifier, content: @Composable () -> Un
     Column(
         modifier
             .fillMaxSize()
-            .background(GlobalV11Tokens.PhoneBg)
+            .background(if (LocalSignedInSettingsObsidian.current) UnifiedObsidian.Canvas else GlobalV11Tokens.PhoneBg)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 10.dp),
     ) { content() }

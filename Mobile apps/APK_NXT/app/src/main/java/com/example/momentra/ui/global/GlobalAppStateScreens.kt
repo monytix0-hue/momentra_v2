@@ -12,5 +12,5 @@ fun GlobalAppStateScreen(
 ) {
     val id = if (stateId.startsWith("state-")) stateId else "state-$stateId"
     val resolved = if (GlobalScreenCatalog.byId(id) != null) id else "state-offline"
-    GlobalV11Host(initialId = resolved, preview = true, onClose = onAction, modifier = modifier)
+    GlobalV11Host(initialId = resolved, preview = false, onClose = onAction, modifier = modifier)
 }

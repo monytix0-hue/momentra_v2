@@ -8,6 +8,22 @@ struct MeBootstrapDTO: Decodable {
     let capabilities: [String]?
     let supportedContexts: [String]?
     let featureFlags: [String: AnyCodable]?
+    let activeMoments: ActiveMomentsDTO?
+}
+
+struct ActiveMomentsDTO: Decodable {
+    let personal: [BootstrapMomentDTO]?
+    let group: [BootstrapMomentDTO]?
+    let business: [BootstrapMomentDTO]?
+}
+
+struct BootstrapMomentDTO: Decodable, Equatable {
+    let momentId: String
+    let title: String?
+    let status: String?
+    let momentTypeCode: String?
+    let domainCode: String?
+    let participantCount: Int?
 }
 
 struct SuccessEnvelope<T: Decodable>: Decodable {
@@ -23,6 +39,7 @@ struct BootstrapIdentity: Equatable {
     let capabilities: [String]
     let supportedContexts: [String]
     let businessRuntimeActive: Bool
+    let groupMoments: [BootstrapMomentDTO]
 }
 
 extension MeBootstrapDTO {
@@ -44,7 +61,8 @@ extension MeBootstrapDTO {
             supportedContexts: (supportedContexts?.isEmpty == false)
                 ? (supportedContexts ?? [])
                 : ["personal", "group", "business"],
-            businessRuntimeActive: bizActive
+            businessRuntimeActive: bizActive,
+            groupMoments: activeMoments?.group ?? []
         )
     }
 }

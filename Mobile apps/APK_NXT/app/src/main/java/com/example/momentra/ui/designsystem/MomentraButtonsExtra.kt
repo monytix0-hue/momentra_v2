@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.momentra.ui.theme.MasterTokens
 import com.example.momentra.ui.theme.PlusJakartaSans
+import com.example.momentra.ui.theme.UnifiedObsidian
 
 @Composable
 fun MomentraTertiaryButton(
@@ -118,8 +119,8 @@ fun MomentraSegmentedControl(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(colors.panel)
-            .border(BorderStroke(1.dp, colors.border), shape)
+            .background(UnifiedObsidian.Control)
+            .border(BorderStroke(1.dp, UnifiedObsidian.Border), shape)
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {

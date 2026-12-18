@@ -1,10 +1,12 @@
 package com.example.momentra.ui.shell
 
+import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,15 +18,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.unit.min
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.example.momentra.ui.designsystem.DesignSystemTheme
+import com.example.momentra.ui.designsystem.DesignSystemThemeId
 import com.example.momentra.ui.designsystem.MomentraBottomNavBar
 import com.example.momentra.ui.designsystem.MomentraCatalogueIcon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,8 +40,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -46,9 +54,18 @@ import com.example.momentra.R
 import com.example.momentra.data.api.BootstrapIdentity
 import com.example.momentra.data.preferences.LocalSecurityPreferences
 import com.example.momentra.ui.global.GlobalV11Host
+import com.example.momentra.ui.group.GroupHost
+import androidx.core.view.WindowCompat
 import com.example.momentra.ui.personal.PersonalHost
-import com.example.momentra.ui.reference.Nxt01ReferenceHost
+import com.example.momentra.ui.personal.PersonalPulseFixturePreview
+import com.example.momentra.ui.theme.AmbientDarkC
 import com.example.momentra.ui.theme.MomentraTokens
+import com.example.momentra.ui.theme.PersonalContentCanvas
+import com.example.momentra.ui.theme.UnifiedContentCanvas
+import com.example.momentra.ui.theme.UnifiedObsidian
+import com.example.momentra.ui.theme.ambientCard
+import com.example.momentra.ui.theme.shellCanvas
+import com.example.momentra.ui.theme.shellHeader
 
 @Composable
 fun RootShell(
@@ -61,21 +78,28 @@ fun RootShell(
     var context by rememberSaveable { mutableStateOf(initialContext) }
     var destination by rememberSaveable { mutableStateOf(ShellDestination.Pulse) }
     var headerAction by remember { mutableStateOf<String?>(null) }
-    var showNxt01References by rememberSaveable { mutableStateOf(false) }
     var headerAdd by rememberSaveable { mutableStateOf(false) }
+    var headerInvite by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
-    var groupScreen by rememberSaveable { mutableStateOf("noGroups") }
     var showSignOutConfirm by rememberSaveable { mutableStateOf(false) }
     val security = remember(appContext) { LocalSecurityPreferences(appContext) }
     var appLockEnabled by rememberSaveable { mutableStateOf(security.appLockEnabled) }
     var hideBalances by rememberSaveable { mutableStateOf(security.hideBalances) }
-    // QR only when authorized + relevant — never on Personal (NR01: no QR/360/Refer).
-    val showContextualQr = false
+    // Group invite QR is authorized on Group. Personal still has no QR/360/Refer.
+    val showContextualQr = context == AppContext.Group
 
     val contextFill = when (context) {
         AppContext.Personal -> MomentraTokens.Personal
         AppContext.Group -> MomentraTokens.Group
         AppContext.Business -> MomentraTokens.Business
+    }
+    val appearance = AmbientDarkC.of(context)
+    val view = LocalView.current
+    SideEffect {
+        val window = (view.context as? Activity)?.window ?: return@SideEffect
+        window.statusBarColor = UnifiedObsidian.StatusBar.toArgb()
+        window.navigationBarColor = UnifiedObsidian.BottomNav.toArgb()
+        WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
     }
 
     if (showSignOutConfirm) {
@@ -105,57 +129,69 @@ fun RootShell(
         return
     }
 
-    if (context == AppContext.Group) {
-        GlobalV11Host(
-            initialId = groupScreen,
-            preview = false,
-            settingsName = identity?.displayName.orEmpty(),
-            settingsEmail = identity?.email.orEmpty(),
-            onContextSwitch = { next ->
-                context = when (next) {
-                    "Personal" -> AppContext.Personal
-                    "Business" -> AppContext.Business
-                    else -> AppContext.Group
-                }
-            },
-            modifier = modifier,
-        )
-        return
+    val themeId = when (context) {
+        AppContext.Personal -> DesignSystemThemeId.PERSONAL
+        AppContext.Group -> DesignSystemThemeId.GROUP
+        AppContext.Business -> DesignSystemThemeId.BUSINESS
     }
-
+    DesignSystemTheme(themeId) {
     Scaffold(
         modifier = modifier
             .fillMaxSize()
-            .background(MomentraTokens.Canvas),
-        containerColor = MomentraTokens.Canvas,
+            .shellCanvas(context, appearance),
+        containerColor = Color.Transparent,
         topBar = {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MomentraTokens.Canvas)
+                    .shellHeader(context, appearance)
                     .statusBarsPadding()
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             ) {
                 // Single header row: trailing actions + centered logo (no redundant title row / collapse gap)
-                Box(
+                BoxWithConstraints(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
                 ) {
+                    val trailingWidth = when {
+                        context == AppContext.Group -> 144.dp
+                        context == AppContext.Personal -> 96.dp
+                        else -> 0.dp
+                    }
+                    val logoWidth = min(160.dp, (maxWidth - trailingWidth - 8.dp).coerceAtLeast(96.dp))
                     Image(
                         painter = painterResource(R.drawable.momentra_logo),
                         contentDescription = "Momentra",
-                        contentScale = ContentScale.Crop,
+                        contentScale = ContentScale.Fit,
                         modifier = Modifier
                             .align(Alignment.Center)
                             .height(48.dp)
-                            .width(160.dp),
+                            .width(logoWidth),
                     )
-                    if (context == AppContext.Personal) {
+                    if (context == AppContext.Personal || context == AppContext.Group) {
                         Row(
                             modifier = Modifier.align(Alignment.CenterEnd),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            if (showContextualQr) {
+                                IconButton(
+                                    onClick = {
+                                        headerAction = null
+                                        headerInvite = true
+                                    },
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .semantics { contentDescription = "Join or invite" },
+                                ) {
+                                    MomentraCatalogueIcon(
+                                        id = "navigation-qr",
+                                        contentDescription = "Join or invite",
+                                        tint = MomentraTokens.Group,
+                                        size = 24.dp,
+                                    )
+                                }
+                            }
                             IconButton(
                                 onClick = {
                                     headerAction = null
@@ -168,7 +204,7 @@ fun RootShell(
                                 MomentraCatalogueIcon(
                                     id = "navigation-add",
                                     contentDescription = "Create a Moment",
-                                    tint = Color(0xFF76D9FA),
+                                    tint = if (context == AppContext.Group) MomentraTokens.Group else Color(0xFF76D9FA),
                                     size = 24.dp,
                                 )
                             }
@@ -189,8 +225,6 @@ fun RootShell(
                                 )
                             }
                         }
-                    } else if (showContextualQr) {
-                        // Reserved: Group/Business invite QR when authorized (not NR01).
                     }
                 }
 
@@ -218,21 +252,16 @@ fun RootShell(
             )
         },
     ) { innerPadding ->
-        if (showNxt01References) {
-            Nxt01ReferenceHost(
-                onClose = { showNxt01References = false },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            )
-            return@Scaffold
-        }
-
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding),
         ) {
+            if (context == AppContext.Personal) {
+                PersonalContentCanvas(Modifier.matchParentSize())
+            } else {
+                UnifiedContentCanvas(Modifier.matchParentSize())
+            }
             when {
                 headerAction != null -> {
                     UnavailablePanel(
@@ -252,14 +281,6 @@ fun RootShell(
                         accent = contextFill,
                         footer = {
                             Column {
-                                if (headerAction == "New") {
-                                    TextButton(onClick = {
-                                        headerAction = null
-                                        showNxt01References = true
-                                    }) {
-                                        Text("Open NXT references (DEBUG)", color = MomentraTokens.GlobalPrimary)
-                                    }
-                                }
                                 TextButton(onClick = { headerAction = null }) {
                                     Text("Close", color = MomentraTokens.Muted)
                                 }
@@ -284,9 +305,22 @@ fun RootShell(
                     PersonalHost(
                         destination = destination,
                         hideBalances = hideBalances,
-                        previewFixture = false,
+                        previewFixture = PersonalPulseFixturePreview.resolved() != com.example.momentra.ui.personal.PersonalPulseFixture.Live,
+                        fixtureMode = PersonalPulseFixturePreview.resolved(),
                         openAddFromHeader = headerAdd,
                         onHeaderAddConsumed = { headerAdd = false },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+
+                context == AppContext.Group -> {
+                    GroupHost(
+                        destination = destination,
+                        hideBalances = hideBalances,
+                        openAddFromHeader = headerAdd,
+                        onHeaderAddConsumed = { headerAdd = false },
+                        openInviteFromHeader = headerInvite,
+                        onHeaderInviteConsumed = { headerInvite = false },
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -301,6 +335,7 @@ fun RootShell(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -313,7 +348,7 @@ private fun ContextSwitcher(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(MomentraTokens.Sheet)
+            .background(UnifiedObsidian.ContextSwitcher)
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -336,7 +371,11 @@ private fun ContextSwitcher(
             ) {
                 Text(
                     text = ctx.name,
-                    color = if (active) MomentraTokens.InkOnAccent else MomentraTokens.Muted,
+                    color = if (active) {
+                        MomentraTokens.InkOnAccent
+                    } else {
+                        UnifiedObsidian.TextSecondary
+                    },
                     fontSize = 13.sp,
                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                 )
@@ -407,8 +446,7 @@ fun UnavailablePanel(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MomentraTokens.Card)
+            .ambientCard(AmbientDarkC.ofAccent(accent), radius = 20.dp)
             .padding(20.dp),
     ) {
         Box(

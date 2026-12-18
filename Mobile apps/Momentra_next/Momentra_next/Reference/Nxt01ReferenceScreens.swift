@@ -482,26 +482,6 @@ private struct EmptyStatePreview: View {
     }
 }
 
-struct MomentraPrimaryButton: View {
-    let title: String
-    var accent: Color = MomentraTokens.personal
-    var action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(MomentraTokens.inkOnAccent)
-                .frame(maxWidth: .infinity)
-                .frame(height: 48)
-                .background(accent)
-                .clipShape(RoundedRectangle(cornerRadius: MomentraTokens.Radius.control, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(title)
-    }
-}
-
 struct MomentraTertiaryButton: View {
     let title: String
     var action: () -> Void
@@ -513,29 +493,6 @@ struct MomentraTertiaryButton: View {
                 .foregroundStyle(MomentraTokens.muted)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(title)
-    }
-}
-
-struct MomentraSecondaryButton: View {
-    let title: String
-    var action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text(title)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(MomentraTokens.text)
-                .frame(maxWidth: .infinity)
-                .frame(height: 48)
-                .background(MomentraTokens.sheet)
-                .overlay(
-                    RoundedRectangle(cornerRadius: MomentraTokens.Radius.control, style: .continuous)
-                        .stroke(MomentraTokens.border, lineWidth: 1)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: MomentraTokens.Radius.control, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(title)

@@ -60,8 +60,10 @@ struct MomentraSurfaceCard<Content: View>: View {
 struct MomentraChip: View {
     let label: String
     var selected: Bool = false
-    var accent: Color = MomentraTokens.personal
+    var accent: Color? = nil
     var action: () -> Void = {}
+    @Environment(\.momentraAccent) private var envAccent
+    private var resolvedAccent: Color { accent ?? envAccent }
 
     var body: some View {
         Button(action: action) {
@@ -70,7 +72,7 @@ struct MomentraChip: View {
                 .foregroundStyle(selected ? MomentraTokens.inkOnAccent : MomentraTokens.text)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(selected ? accent : MomentraTokens.sheet)
+                .background(selected ? resolvedAccent : UnifiedObsidian.control)
                 .clipShape(RoundedRectangle(cornerRadius: MomentraTokens.Radius.chip, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -81,7 +83,9 @@ struct MomentraChip: View {
 struct MomentraSegmentedControl: View {
     let options: [String]
     @Binding var selected: String
-    var accent: Color = MomentraTokens.personal
+    var accent: Color? = nil
+    @Environment(\.momentraAccent) private var envAccent
+    private var resolvedAccent: Color { accent ?? envAccent }
 
     var body: some View {
         HStack(spacing: 4) {
@@ -92,17 +96,17 @@ struct MomentraSegmentedControl: View {
                 } label: {
                     Text(option)
                         .font(.system(size: 13, weight: active ? .semibold : .medium))
-                        .foregroundStyle(active ? MomentraTokens.inkOnAccent : MomentraTokens.muted)
+                        .foregroundStyle(active ? MomentraTokens.inkOnAccent : UnifiedObsidian.textSecondary)
                         .frame(maxWidth: .infinity)
                         .frame(height: 36)
-                        .background(active ? accent : Color.clear)
+                        .background(active ? resolvedAccent : Color.clear)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(4)
-        .background(MomentraTokens.sheet)
+        .background(UnifiedObsidian.control)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 }
@@ -128,11 +132,11 @@ struct MomentraTextField: View {
             .foregroundStyle(MomentraTokens.text)
             .padding(.horizontal, 14)
             .frame(height: 52)
-            .background(MomentraTokens.card)
+            .background(UnifiedObsidian.control)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(MomentraTokens.border, lineWidth: 1)
+                    .stroke(UnifiedObsidian.border, lineWidth: 1)
             )
         }
     }
@@ -170,6 +174,56 @@ struct MomentraAppStateView: View {
             }
         }
         .accessibilityLabel("\(kind): \(title)")
+    }
+}
+
+struct MomentraPrimaryButton: View {
+    let title: String
+    var accent: Color? = nil
+    var enabled: Bool = true
+    var action: () -> Void
+    @Environment(\.momentraAccent) private var envAccent
+    private var resolvedAccent: Color { accent ?? envAccent }
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.jakarta(15, weight: .semibold))
+                .foregroundStyle(MomentraTokens.inkOnAccent)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .background(enabled ? resolvedAccent : resolvedAccent.opacity(0.35))
+                .clipShape(RoundedRectangle(cornerRadius: MomentraTokens.Radius.control, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel(title)
+    }
+}
+
+struct MomentraSecondaryButton: View {
+    let title: String
+    var accent: Color? = nil
+    var enabled: Bool = true
+    var action: () -> Void
+    @Environment(\.momentraAccent) private var envAccent
+    private var resolvedAccent: Color { accent ?? envAccent }
+    var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(.jakarta(15, weight: .semibold))
+                .foregroundStyle(enabled ? resolvedAccent : UnifiedObsidian.textSecondary.opacity(0.5))
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .background(UnifiedObsidian.control)
+                .overlay(
+                    RoundedRectangle(cornerRadius: MomentraTokens.Radius.control, style: .continuous)
+                        .stroke(resolvedAccent, lineWidth: 1)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: MomentraTokens.Radius.control, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .accessibilityLabel(title)
     }
 }
 

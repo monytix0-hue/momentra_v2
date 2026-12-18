@@ -130,3 +130,7 @@ V129__user_profile_account_fields.sql
 V130__personal_money_goal_target_and_bill.sql
 V133__planning_item_packing_fields.sql
 V134__wedding_records.sql
+V135__group_records.sql
+V136__trip_expense_taxonomy.sql
+
+V137__personal_custom_expense_categories.sql

@@ -70,6 +70,7 @@ struct GlobalV11Host: View {
     var onPassword: (String) -> Void = { _ in }
     var onEmailSignIn: () -> Void = {}
     var onGoogle: () -> Void = {}
+    var onApple: () -> Void = {}
     var onSignUp: (String, String, String) -> Void = { _, _, _ in }
     var onSendReset: (String) -> Void = { _ in }
     var onConfirmPassword: (String) -> Void = { _ in }
@@ -80,11 +81,10 @@ struct GlobalV11Host: View {
     var onContextSwitch: ((String) -> Void)? = nil
     var settingsName: String = ""
     var settingsEmail: String = ""
+    var hidesGroupBottomNav: Bool = false
+    var sharedSession: GlobalV11Session? = nil
 
-    @StateObject private var session: GlobalV11Session
-    @State private var showGallery = false
-    @State private var showNxt03 = false
-    @State private var showNxt01 = false
+    @StateObject private var ownedSession: GlobalV11Session
 
     init(
         initialId: String,
@@ -99,6 +99,7 @@ struct GlobalV11Host: View {
         onPassword: @escaping (String) -> Void = { _ in },
         onEmailSignIn: @escaping () -> Void = {},
         onGoogle: @escaping () -> Void = {},
+        onApple: @escaping () -> Void = {},
         onSignUp: @escaping (String, String, String) -> Void = { _, _, _ in },
         onSendReset: @escaping (String) -> Void = { _ in },
         onConfirmPassword: @escaping (String) -> Void = { _ in },
@@ -108,7 +109,9 @@ struct GlobalV11Host: View {
         onSignOut: (() -> Void)? = nil,
         onContextSwitch: ((String) -> Void)? = nil,
         settingsName: String = "",
-        settingsEmail: String = ""
+        settingsEmail: String = "",
+        hidesGroupBottomNav: Bool = false,
+        sharedSession: GlobalV11Session? = nil
     ) {
         self.initialId = initialId
         self.preview = preview
@@ -122,6 +125,7 @@ struct GlobalV11Host: View {
         self.onPassword = onPassword
         self.onEmailSignIn = onEmailSignIn
         self.onGoogle = onGoogle
+        self.onApple = onApple
         self.onSignUp = onSignUp
         self.onSendReset = onSendReset
         self.onConfirmPassword = onConfirmPassword
@@ -132,13 +136,82 @@ struct GlobalV11Host: View {
         self.onContextSwitch = onContextSwitch
         self.settingsName = settingsName
         self.settingsEmail = settingsEmail
-        let s = GlobalV11Session(screenId: initialId, preview: preview)
-        s.email = productionEmail.isEmpty ? settingsEmail : productionEmail
-        s.password = productionPassword
-        s.name = settingsName.isEmpty ? productionName : settingsName
-        s.pin = productionPin
-        _session = StateObject(wrappedValue: s)
+        self.hidesGroupBottomNav = hidesGroupBottomNav
+        self.sharedSession = sharedSession
+        // Do not write @Published session fields here. SwiftUI recreates this view
+        // during body, and RootShellView observes the shared Group session, so a
+        // publish from init re-enters body and freezes the Group tab.
+        let owned = GlobalV11Session(screenId: initialId, preview: preview)
+        if sharedSession == nil {
+            owned.email = productionEmail.isEmpty ? settingsEmail : productionEmail
+            owned.password = productionPassword
+            owned.name = settingsName.isEmpty ? productionName : settingsName
+            owned.pin = productionPin
+        }
+        _ownedSession = StateObject(wrappedValue: owned)
     }
+
+    var body: some View {
+        GlobalV11HostContent(
+            initialId: initialId,
+            preview: preview,
+            onClose: onClose,
+            productionEmail: productionEmail,
+            productionPassword: productionPassword,
+            productionName: productionName,
+            productionPin: productionPin,
+            productionError: productionError,
+            onEmail: onEmail,
+            onPassword: onPassword,
+            onEmailSignIn: onEmailSignIn,
+            onGoogle: onGoogle,
+            onApple: onApple,
+            onSignUp: onSignUp,
+            onSendReset: onSendReset,
+            onConfirmPassword: onConfirmPassword,
+            onUnlockPin: onUnlockPin,
+            biometricAvailable: biometricAvailable,
+            onFinishedSetup: onFinishedSetup,
+            onSignOut: onSignOut,
+            onContextSwitch: onContextSwitch,
+            settingsName: settingsName,
+            settingsEmail: settingsEmail,
+            hidesGroupBottomNav: hidesGroupBottomNav,
+            session: sharedSession ?? ownedSession
+        )
+    }
+}
+
+private struct GlobalV11HostContent: View {
+    let initialId: String
+    var preview: Bool
+    var onClose: (() -> Void)? = nil
+    var productionEmail: String = ""
+    var productionPassword: String = ""
+    var productionName: String = ""
+    var productionPin: String = ""
+    var productionError: String? = nil
+    var onEmail: (String) -> Void = { _ in }
+    var onPassword: (String) -> Void = { _ in }
+    var onEmailSignIn: () -> Void = {}
+    var onGoogle: () -> Void = {}
+    var onApple: () -> Void = {}
+    var onSignUp: (String, String, String) -> Void = { _, _, _ in }
+    var onSendReset: (String) -> Void = { _ in }
+    var onConfirmPassword: (String) -> Void = { _ in }
+    var onUnlockPin: (String) -> Void = { _ in }
+    var biometricAvailable: Bool = false
+    var onFinishedSetup: ((String) -> Void)? = nil
+    var onSignOut: (() -> Void)? = nil
+    var onContextSwitch: ((String) -> Void)? = nil
+    var settingsName: String = ""
+    var settingsEmail: String = ""
+    var hidesGroupBottomNav: Bool = false
+
+    @ObservedObject var session: GlobalV11Session
+    @State private var showGallery = false
+    @State private var showNxt03 = false
+    @State private var showNxt01 = false
 
     var body: some View {
         #if DEBUG
@@ -171,13 +244,13 @@ struct GlobalV11Host: View {
 
     private var hostBody: some View {
         ZStack {
-            GlobalV11Tokens.phoneBg.ignoresSafeArea()
+            ( !preview && session.screenId.hasPrefix("settings") ? UnifiedObsidian.canvas : GlobalV11Tokens.phoneBg ).ignoresSafeArea()
             VStack(spacing: 0) {
                 switch chrome {
                 case .splash:
                     EmptyView()
                 case .authLogo:
-                    GlobalV11AuthHeader(showBack: entry.screenId != "welcome", onBack: back, gallery: preview, onGallery: onClose)
+                    GlobalV11AuthHeader(showBack: entry.screenId != "welcome", onBack: back)
                 case .group:
                     let t = entry.template.flatMap { id in GlobalScreenCatalog.templates.first { $0.id == id } }
                     GlobalV11GroupHeader(
@@ -193,12 +266,7 @@ struct GlobalV11Host: View {
                         }
                     )
                 case .titled:
-                    GlobalV11TitledHeader(
-                        title: titledHeaderTitle,
-                        onBack: back,
-                        gallery: preview,
-                        onGallery: onClose
-                    )
+                    GlobalV11TitledHeader(onBack: back)
                 }
                 GlobalV11Body(
                     session: session,
@@ -208,6 +276,7 @@ struct GlobalV11Host: View {
                     onPassword: { session.password = $0; onPassword($0) },
                     onEmailSignIn: onEmailSignIn,
                     onGoogle: onGoogle,
+                    onApple: onApple,
                     onSignUp: onSignUp,
                     onSendReset: onSendReset,
                     onConfirmPassword: onConfirmPassword,
@@ -231,7 +300,7 @@ struct GlobalV11Host: View {
                     .padding(.vertical, 4)
                 }
                 #endif
-                if groupNav {
+                if groupNav && !hidesGroupBottomNav {
                     GlobalV11BottomNav(selected: entry.tab ?? "Pulse") { tab in
                         if let template = entry.template, entry.view == "groupEmpty" {
                             go("\(template)-\(tab)")
@@ -248,13 +317,14 @@ struct GlobalV11Host: View {
                 }
             }
         }
-        .onAppear {
-            if !productionEmail.isEmpty { session.email = productionEmail }
-            if !productionPassword.isEmpty { session.password = productionPassword }
-            if !settingsName.isEmpty { session.name = settingsName }
-            else if !productionName.isEmpty { session.name = productionName }
-            if !settingsEmail.isEmpty { session.email = settingsEmail }
-        }
+        .environment(\.signedInSettingsObsidian, !preview && session.screenId.hasPrefix("settings"))
+        .onAppear { seedSessionFromHostInputs() }
+        .onChange(of: productionEmail) { _, _ in seedSessionFromHostInputs() }
+        .onChange(of: productionPassword) { _, _ in seedSessionFromHostInputs() }
+        .onChange(of: productionName) { _, _ in seedSessionFromHostInputs() }
+        .onChange(of: productionPin) { _, _ in seedSessionFromHostInputs() }
+        .onChange(of: settingsName) { _, _ in seedSessionFromHostInputs() }
+        .onChange(of: settingsEmail) { _, _ in seedSessionFromHostInputs() }
         .onChange(of: productionError) { _, err in
             guard !preview, let err, !err.isEmpty else { return }
             let e = err.lowercased()
@@ -283,12 +353,32 @@ struct GlobalV11Host: View {
         return "Momentra"
     }
 
+    private func seedSessionFromHostInputs() {
+        if !productionEmail.isEmpty, session.email != productionEmail {
+            session.email = productionEmail
+        }
+        if !productionPassword.isEmpty, session.password != productionPassword {
+            session.password = productionPassword
+        }
+        if !settingsName.isEmpty {
+            if session.name != settingsName { session.name = settingsName }
+        } else if !productionName.isEmpty, session.name != productionName {
+            session.name = productionName
+        }
+        if !settingsEmail.isEmpty, session.email != settingsEmail {
+            session.email = settingsEmail
+        }
+        if !productionPin.isEmpty, session.pin != productionPin {
+            session.pin = productionPin
+        }
+    }
+
     private func go(_ id: String) {
         guard GlobalScreenCatalog.byId(id) != nil else { return }
         if id != session.screenId { session.history.append(session.screenId) }
-        session.screenId = id
-        session.toast = nil
-        session.sheetTitle = nil
+        if session.screenId != id { session.screenId = id }
+        if session.toast != nil { session.toast = nil }
+        if session.sheetTitle != nil { session.sheetTitle = nil }
     }
 
     private func back() {
@@ -400,6 +490,7 @@ private struct GlobalV11Body: View {
     var onPassword: (String) -> Void
     var onEmailSignIn: () -> Void
     var onGoogle: () -> Void
+    var onApple: () -> Void
     var onSignUp: (String, String, String) -> Void
     var onSendReset: (String) -> Void
     var onConfirmPassword: (String) -> Void
@@ -564,7 +655,6 @@ private struct GlobalV11Body: View {
     private var welcome: some View {
         ScrollView {
             VStack(spacing: 8) {
-                Image("MomentraLogo").resizable().scaledToFit().frame(maxWidth: 172, maxHeight: 72).accessibilityLabel("Momentra")
                 GlobalV11Art(kind: "people", size: 185)
                 Text("Life is made of moments.").font(.jakarta(32, weight: .bold)).foregroundStyle(GlobalV11Tokens.text).multilineTextAlignment(.center)
                 Text("Keep your personal life, your people and your business moving together.").font(.jakarta(13)).foregroundStyle(GlobalV11Tokens.muted).multilineTextAlignment(.center)
@@ -638,8 +728,12 @@ private struct GlobalV11Body: View {
                 }
                 ZStack(alignment: .leading) {
                     GlobalV11PrimaryButton(label: "Apple", kind: .secondary, icon: "") {
-                        session.sheetTitle = "Continue with Apple"
-                        session.sheetKind = "provider"
+                        if preview {
+                            session.sheetTitle = "Continue with Apple"
+                            session.sheetKind = "provider"
+                        } else {
+                            onApple()
+                        }
                     }
                     Text("●").font(.system(size: 12)).foregroundStyle(Color(hex: 0xE5EDF8)).padding(.leading, 18)
                 }
