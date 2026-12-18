@@ -3645,6 +3645,176 @@ v1Router.post('/moments/:momentId/attendance', requireIdempotencyKey, async (req
   }
 });
 
+v1Router.post('/moments/:momentId/series', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(groupCollab.seriesSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'ACTIVITY_SERIES_CREATE',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'ACTIVITY_SERIES',
+      execute: async (client, b) => {
+        const r = await groupCollab.createSeriesCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          b as z.infer<typeof groupCollab.seriesSchema>
+        );
+        return { result: r, resourceId: r.seriesId };
+      },
+    });
+    const hints = ['group.activity', 'group.pulse'] as const;
+    publishProjectionUpdated(ctx.userId, hints.map((h) => h.toUpperCase().replace('.', '_')), ctx.correlationId);
+    res.status(201).json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints([...hints], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.post('/moments/:momentId/series/:seriesId/occurrences', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(groupCollab.occurrenceSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'ACTIVITY_OCCURRENCE_CREATE',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'ACTIVITY_OCCURRENCE',
+      execute: async (client, b) => {
+        const r = await groupCollab.createOccurrenceCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          param(req.params.seriesId),
+          b as z.infer<typeof groupCollab.occurrenceSchema>
+        );
+        return { result: r, resourceId: r.occurrenceId };
+      },
+    });
+    const hints = ['group.activity', 'group.pulse'] as const;
+    publishProjectionUpdated(ctx.userId, hints.map((h) => h.toUpperCase().replace('.', '_')), ctx.correlationId);
+    res.status(201).json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints([...hints], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.patch(
+  '/moments/:momentId/series/:seriesId/occurrences/:occurrenceId',
+  requireIdempotencyKey,
+  async (req, res, next) => {
+    try {
+      const ctx = req.requestContext!;
+      const body = parseBody(groupCollab.occurrenceUpdateSchema, req.body);
+      const result = await runCommand({
+        operationCode: 'ACTIVITY_OCCURRENCE_UPDATE',
+        idempotencyKey: req.idempotencyKey!,
+        body,
+        ctx,
+        resourceType: 'ACTIVITY_OCCURRENCE',
+        execute: async (client, b) => {
+          const r = await groupCollab.updateOccurrenceCommand(
+            client,
+            ctx,
+            param(req.params.momentId),
+            param(req.params.seriesId),
+            param(req.params.occurrenceId),
+            b as z.infer<typeof groupCollab.occurrenceUpdateSchema>
+          );
+          return { result: r, resourceId: r.occurrenceId };
+        },
+      });
+      const hints = ['group.activity', 'group.pulse'] as const;
+      publishProjectionUpdated(ctx.userId, hints.map((h) => h.toUpperCase().replace('.', '_')), ctx.correlationId);
+      res.json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints([...hints], 'refresh') }));
+    } catch (e) {
+      next(e);
+    }
+  }
+);
+
+v1Router.post('/moments/:momentId/occurrences/:occurrenceId/rsvp', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const body = parseBody(groupCollab.rsvpSchema, req.body);
+    const result = await runCommand({
+      operationCode: 'RSVP_REGISTER',
+      idempotencyKey: req.idempotencyKey!,
+      body,
+      ctx,
+      resourceType: 'ACTIVITY_REGISTRATION',
+      execute: async (client, b) => {
+        const r = await groupCollab.registerRsvpCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          param(req.params.occurrenceId),
+          b as z.infer<typeof groupCollab.rsvpSchema>
+        );
+        return { result: r, resourceId: r.registrationId };
+      },
+    });
+    const hints = ['group.activity', 'group.pulse'] as const;
+    publishProjectionUpdated(ctx.userId, hints.map((h) => h.toUpperCase().replace('.', '_')), ctx.correlationId);
+    res.status(201).json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints([...hints], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.delete('/moments/:momentId/occurrences/:occurrenceId/rsvp', requireIdempotencyKey, async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const result = await runCommand({
+      operationCode: 'RSVP_CANCEL',
+      idempotencyKey: req.idempotencyKey!,
+      body: {},
+      ctx,
+      resourceType: 'ACTIVITY_REGISTRATION',
+      execute: async (client, b) => {
+        const r = await groupCollab.cancelRsvpCommand(
+          client,
+          ctx,
+          param(req.params.momentId),
+          param(req.params.occurrenceId),
+          ctx.userId
+        );
+        return { result: r, resourceId: r.occurrenceId };
+      },
+    });
+    const hints = ['group.activity', 'group.pulse'] as const;
+    publishProjectionUpdated(ctx.userId, hints.map((h) => h.toUpperCase().replace('.', '_')), ctx.correlationId);
+    res.json(commandEnvelope(result, ctx.correlationId, { projectionHints: toProjectionHints([...hints], 'refresh') }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.get('/moments/:momentId/occurrences/:occurrenceId/registrations', async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const data = await withDb((client) =>
+      groupCollab.listRegistrations(client, ctx, param(req.params.momentId), param(req.params.occurrenceId))
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+v1Router.get('/group/moments/:momentId/activities', async (req, res, next) => {
+  try {
+    const ctx = req.requestContext!;
+    const data = await withDb((client) => groupCollab.listSeries(client, ctx, param(req.params.momentId)));
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
 v1Router.get('/group/moments/:momentId/living-rules', async (req, res, next) => {
   try {
     const ctx = req.requestContext!;

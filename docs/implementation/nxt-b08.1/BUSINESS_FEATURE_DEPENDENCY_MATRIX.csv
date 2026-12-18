@@ -1,0 +1,14 @@
+feature,depends_on_schema,depends_on_commands,affected_industries,existing_schema_workaround,gate_status,phase1_priority
+Change a plan,V141 plan/target,ReviseBusinessPlan/Target + optional approval,Trading Retail Mfg Marketing,gated Save disabled,BLOCKED,P0
+Targets / progress widgets,V141,Define/ReviseBusinessTarget + pulse read,All,pulse unavailable slot,BLOCKED,P0
+Share update,V142,Post/CorrectBusinessUpdate,All,gated,BLOCKED,P0
+Document Center browse,V143,Register/Archive + GET documents,All,media upload only incomplete UX,BLOCKED,P0
+Marketing creative/calendar/activity/result,V144,Record* + CorrectCampaignResult,Client+Own Campaign,gated; financial Gate A intact,BLOCKED,P0
+Creative approval engine,V144 + V111,SubmitCreativeForApproval DecideCreativeApproval,Client+Own,deferred P28 ids fail-closed,BLOCKED,P1
+Generic Moment link UI,V145 optional,Link/UnlinkMomentRelationship,All eligible pairs,stock_transfer Connected Moments PASS,OPTIONAL,P2
+Action Center,none new,existing approval cmds,All,IMPLEMENTED,PASS,done
+Connected Moments (ops),V127 stock_transfer,transfer cmds,Trading Retail Mfg,IMPLEMENTED,PASS,done
+Business Search masters+attention,none new,GET search,All,IMPLEMENTED (+ OpenAPI),PASS,done
+Intelligence facts,none new,GET intelligence-facts,All,IMPLEMENTED,PASS,done
+Reports composition,none new,existing pulse/obligations/accounts,All,PARTIAL entry points,PARTIAL,P2
+Notification delivery,none new,worker wiring,All,stub in tests,PARTIAL,P2

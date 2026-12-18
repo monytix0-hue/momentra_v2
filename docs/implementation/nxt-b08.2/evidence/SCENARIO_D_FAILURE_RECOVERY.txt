@@ -1,0 +1,1 @@
+Scenario D: initial V141 syntax failure left ledger without V141; resume applied V141–V144 cleanly. Forward-repair: fix SQL then re-run install-only (IF NOT EXISTS + ledger skip).

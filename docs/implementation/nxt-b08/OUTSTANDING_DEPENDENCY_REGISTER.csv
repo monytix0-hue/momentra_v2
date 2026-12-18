@@ -1,20 +1,20 @@
 dep_id,requirement,html_locator,backend_cmd_or_query,schema_support,impl_status,minimum_change,affected_moments,auth_requirement,acceptance_test
-D01,Business plans,industry + company workspace,none,none,BLOCKED,biz.business_plan + Create/Revise/Archive,ALL_INDUSTRY,membership + plan ACL,create/revise/archive history
-D02,Goals and targets,pulse/targets,none,none,BLOCKED,biz.business_target versioned,ALL_INDUSTRY,role,versioning + ops-backed progress
-D03,Plan revisions,Change a plan,none,none,BLOCKED,revision table + effective_from,ALL_INDUSTRY,approver,old version immutable
-D04,Change a plan,Action Center / QA,none,none,BLOCKED,gated until D01,ALL_INDUSTRY,submitter,request→approve→revise
-D05,Share update,collaboration HTML,none,none,BLOCKED,biz.business_update + PostBusinessUpdate,ALL_INDUSTRY,Moment write,visibility + edit history
+D01,Business plans,industry + company workspace,Create/Revise/ArchiveBusinessPlan,V141,IMPLEMENTED,none,ALL_INDUSTRY,PERM-PLAN-WRITE,B08.2 journeys
+D02,Goals and targets,pulse/targets,Define/ReviseBusinessTarget,V141,IMPLEMENTED,pulse widget bind B08.3,ALL_INDUSTRY,PERM-PLAN-WRITE,B08.2 journeys
+D03,Plan revisions,Change a plan,ReviseBusinessPlan,V141,IMPLEMENTED,none,ALL_INDUSTRY,PERM-PLAN-WRITE,revision rows
+D04,Change a plan,Action Center / QA,Revise* cmds,V141,IMPLEMENTED,native Save ungating B08.3,ALL_INDUSTRY,PERM-PLAN-WRITE,API ready
+D05,Share update,collaboration HTML,Post/CorrectBusinessUpdate,V142,IMPLEMENTED,native Save ungating B08.3,ALL_INDUSTRY,PERM-ACT-WRITE,B08.2 journeys
 D06,Review requests,Action Center,Submit/Approve/Reject/Withdraw,biz.approval_request,IMPLEMENTED,none,ALL_INDUSTRY,policy,Journey C
 D07,Approval workflows,governance,P28 approval cmds,present,IMPLEMENTED,policy config only,ALL_INDUSTRY,policy,threshold/self-approve
-D08,Marketing creative,Marketing V6,none,none,BLOCKED,creative table + cmds,CLIENT+OWN_CAMPAIGN,Moment write,persist creative no ledger
-D09,Marketing calendar,Marketing V6,none,none,BLOCKED,calendar_entry table,CLIENT+OWN_CAMPAIGN,Moment write,calendar CRUD
-D10,Campaign activity recording,Marketing V6,partial notes,insufficient,BLOCKED,activity cmd + table,CLIENT+OWN_CAMPAIGN,Moment write,create/update activity
-D11,Campaign result recording,Marketing V6,none,none,BLOCKED,RecordCampaignResult + evidence,CLIENT+OWN_CAMPAIGN,Moment write,persist result no auto AR/sale/stock
+D08,Marketing creative,Marketing V6,RecordCampaignCreative + approval,V144,IMPLEMENTED,native B08.3,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.2
+D09,Marketing calendar,Marketing V6,UpsertCampaignCalendarEntry,V144,IMPLEMENTED,native B08.3,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.2
+D10,Campaign activity recording,Marketing V6,RecordCampaignActivity,V144,IMPLEMENTED,native B08.3,CLIENT+OWN_CAMPAIGN,PERM-MKT-CREATIVE,B08.2
+D11,Campaign result recording,Marketing V6,Record/CorrectCampaignResult,V144,IMPLEMENTED,zero-posting enforced,CLIENT+OWN_CAMPAIGN,PERM-MKT-RESULTS,B08.2
 D12,Missing industry projections,industry HTML,partial pulse,present,PARTIAL,close query gaps only,TRADING/RETAIL/MFG/MKT,Moment ACL,zero vs unavailable vs forbidden
 D13,Company settings,company workspace,UpdateCompanySettings,present,IMPLEMENTED,none,COMPANY,admin,pre-existing
-D14,Document handling,reports/docs HTML,attachments only,insufficient,BLOCKED,document index query + ACL,ALL_INDUSTRY,doc ACL,preview/download deny
+D14,Document handling,reports/docs HTML,Register/Archive + GET documents,V143+media_upload,IMPLEMENTED,mediated download polish B08.3,ALL_INDUSTRY,PERM-ACT-WRITE,B08.2
 D15,Notification dependencies,Share/approvals,notification worker,present,PARTIAL,wire events; stub external in tests,ALL_INDUSTRY,membership,isolated stubs
-D16,Generic Connected Moment link,connected_moments HTML,stock_transfer edges only,no generic link,BLOCKED_FOR_GENERIC,optional biz.moment_relationship,eligible pairs,both Moments,link/unlink without ledger
+D16,Generic Connected Moment link,connected_moments HTML,stock_transfer edges only,no generic link,DEFERRED,PROPOSED_V145 not applied,eligible pairs,both Moments,B08.2 E deferred
 D17,Reports composition,reports HTML,industry reads,present,PARTIAL,compose entry points only,ALL_INDUSTRY,Moment ACL,reconcile to pulse fixtures
 D18,Transaction/order search + OpenAPI export,action_center_search HTML,companyBusinessSearch masters-only,present masters,PARTIAL,extend search types only with approved queries; export OpenAPI paths,ALL_INDUSTRY,Moment ACL,txn hits + OpenAPI validate
 D19,Intelligence beyond approvals/obligations,intelligence HTML,intelligence-facts 3 insights,partial,PARTIAL,no invented metrics; vertical facts when projections exist,ALL_INDUSTRY,Moment ACL,lineage CSV only

@@ -381,6 +381,26 @@ export async function companyBusinessSearchQuery(
     }
   }
 
+  // Approvals + obligations from existing Action Center sources (no new schema).
+  try {
+    const center = await actionCenterQuery(client, ctx, companyId, {
+      momentId: opts.momentId ?? null,
+    });
+    for (const row of center.items) {
+      const hay = `${row.title} ${row.subtitle} ${row.sourceRecordId}`.toLowerCase();
+      if (!hay.includes(qLower)) continue;
+      items.push({
+        entityType: row.kind === 'APPROVAL' ? 'APPROVAL' : 'OBLIGATION',
+        entityId: row.sourceRecordId,
+        displayName: row.title,
+        momentId: row.momentId,
+        subtitle: row.subtitle,
+      });
+    }
+  } catch {
+    /* membership already asserted; skip attention hits on unexpected errors */
+  }
+
   // Dedupe by entityType+entityId
   const seen = new Set<string>();
   const deduped: BusinessSearchHit[] = [];

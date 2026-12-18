@@ -639,6 +639,58 @@ enum BusinessAPI {
         return try await getJSON(path)
     }
 
+    /// NXT-B08.2 prepared contracts — native Save remains gated until B08.3.
+    static func listBusinessPlans(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/plans"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "?momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
+    static func listBusinessTargets(companyId: String, momentId: String? = nil, includeSuperseded: Bool = false) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/targets?includeSuperseded=\(includeSuperseded)"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "&momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
+    static func listBusinessUpdates(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/updates"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "?momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
+    static func listBusinessDocuments(companyId: String, momentId: String? = nil, categoryCode: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/documents"
+        var q: [String] = []
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            q.append("momentId=\(mid)")
+        }
+        if let categoryCode {
+            let c = categoryCode.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? categoryCode
+            q.append("categoryCode=\(c)")
+        }
+        if !q.isEmpty { path += "?" + q.joined(separator: "&") }
+        return try await getJSON(path)
+    }
+
+    static func getCampaignExecution(companyId: String, momentId: String? = nil) async throws -> [String: Any] {
+        var path = "v1/biz/companies/\(companyId)/campaign-execution"
+        if let momentId {
+            let mid = momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId
+            path += "?momentId=\(mid)"
+        }
+        return try await getJSON(path)
+    }
+
     static func postCommand(
         commandType: String,
         companyId: String,

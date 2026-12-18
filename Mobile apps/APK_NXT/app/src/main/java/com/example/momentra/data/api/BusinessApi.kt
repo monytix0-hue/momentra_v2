@@ -225,6 +225,39 @@ interface BusinessApiService {
         @Query("momentId") momentId: String? = null,
     ): SuccessEnvelope<BizIntelligenceFactsDto>
 
+    /** NXT-B08.2 — prepared contracts; native Save remains gated until B08.3. */
+    @GET("v1/biz/companies/{companyId}/plans")
+    suspend fun listBusinessPlans(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/companies/{companyId}/targets")
+    suspend fun listBusinessTargets(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+        @Query("includeSuperseded") includeSuperseded: Boolean? = null,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/companies/{companyId}/updates")
+    suspend fun listBusinessUpdates(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/companies/{companyId}/documents")
+    suspend fun listBusinessDocuments(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+        @Query("categoryCode") categoryCode: String? = null,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/companies/{companyId}/campaign-execution")
+    suspend fun getCampaignExecution(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+    ): SuccessEnvelope<JsonObject>
+
     @POST("v1/biz/commands")
     suspend fun postCommand(
         @Header("Idempotency-Key") idempotencyKey: String,

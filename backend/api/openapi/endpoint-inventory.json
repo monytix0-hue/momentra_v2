@@ -1606,5 +1606,49 @@
     "occ": false,
     "pagination": false,
     "implStatus": "IMPLEMENTED"
+  },
+  {
+    "path": "/v1/biz/companies/{companyId}/action-center",
+    "operationId": "getBizActionCenter",
+    "domain": "Biz",
+    "kind": "read",
+    "auth": true,
+    "idempotency": false,
+    "occ": false,
+    "pagination": false,
+    "implStatus": "IMPLEMENTED"
+  },
+  {
+    "path": "/v1/biz/companies/{companyId}/connected-moments",
+    "operationId": "getBizConnectedMoments",
+    "domain": "Biz",
+    "kind": "read",
+    "auth": true,
+    "idempotency": false,
+    "occ": false,
+    "pagination": false,
+    "implStatus": "IMPLEMENTED"
+  },
+  {
+    "path": "/v1/biz/companies/{companyId}/search",
+    "operationId": "getBizCompanySearch",
+    "domain": "Biz",
+    "kind": "read",
+    "auth": true,
+    "idempotency": false,
+    "occ": false,
+    "pagination": false,
+    "implStatus": "IMPLEMENTED"
+  },
+  {
+    "path": "/v1/biz/companies/{companyId}/intelligence-facts",
+    "operationId": "getBizIntelligenceFacts",
+    "domain": "Biz",
+    "kind": "read",
+    "auth": true,
+    "idempotency": false,
+    "occ": false,
+    "pagination": false,
+    "implStatus": "IMPLEMENTED"
   }
 ]

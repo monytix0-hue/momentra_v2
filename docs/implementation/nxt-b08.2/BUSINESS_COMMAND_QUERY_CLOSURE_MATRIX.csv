@@ -1,0 +1,20 @@
+operation,status,notes
+CreateBusinessPlan,EXECUTABLE,P28
+ReviseBusinessPlan,EXECUTABLE,OCC+revision
+ArchiveBusinessPlan,EXECUTABLE,
+DefineBusinessTarget,EXECUTABLE,supersedes prior ACTIVE
+ReviseBusinessTarget,EXECUTABLE,immutable history
+PostBusinessUpdate,EXECUTABLE,
+CorrectBusinessUpdate,EXECUTABLE,
+RegisterBusinessDocument,EXECUTABLE,requires COMPLETED media
+ArchiveBusinessDocument,EXECUTABLE,
+RecordCampaignCreative,EXECUTABLE,CLIENT|OWN only
+UpsertCampaignCalendarEntry,EXECUTABLE,
+RecordCampaignActivity,EXECUTABLE,
+RecordCampaignResult,EXECUTABLE,zero-posting enforced
+CorrectCampaignResult,EXECUTABLE,zero-posting enforced
+SubmitCreativeForApproval,EXECUTABLE,was deferred; now wired
+DecideCreativeApproval,EXECUTABLE,was deferred; now wired
+LinkMomentRelationship,DEFERRED,E
+GET /plans,/targets,/updates,/documents,/campaign-execution,EXECUTABLE,ACL filtered
+P28_IMPLEMENTED_COMMANDS.length,86,was 70

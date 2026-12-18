@@ -53,6 +53,13 @@ import {
   connectedMomentsQuery,
 } from './shared-modules-queries';
 import {
+  listBusinessDocumentsQuery,
+  listBusinessPlansQuery,
+  listBusinessTargetsQuery,
+  listBusinessUpdatesQuery,
+  listCampaignExecutionQuery,
+} from './closure-queries';
+import {
   commandRegistrationInventory,
   P28_IMPLEMENTED_COMMANDS,
 } from './command-registry';
@@ -1009,6 +1016,89 @@ bizRouter.get('/companies/:companyId/intelligence-facts', async (req, res, next)
     const companyId = param(req.params.companyId);
     const data = await withDb((client) =>
       businessIntelligenceFactsQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+// NXT-B08.2 — A–D closure reads
+bizRouter.get('/companies/:companyId/plans', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listBusinessPlansQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/targets', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listBusinessTargetsQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+        includeSuperseded: req.query.includeSuperseded === '1' || req.query.includeSuperseded === 'true',
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/updates', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listBusinessUpdatesQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/documents', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listBusinessDocumentsQuery(client, ctx, companyId, {
+        momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
+        categoryCode: typeof req.query.categoryCode === 'string' ? req.query.categoryCode : null,
+      })
+    );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+bizRouter.get('/companies/:companyId/campaign-execution', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb((client) =>
+      listCampaignExecutionQuery(client, ctx, companyId, {
         momentId: typeof req.query.momentId === 'string' ? req.query.momentId : null,
       })
     );

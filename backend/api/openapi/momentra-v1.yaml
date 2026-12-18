@@ -509,6 +509,130 @@ paths:
           $ref: './schemas/responses.yaml#/Error404'
         '500':
           $ref: './schemas/responses.yaml#/Error500'
+  /biz/companies/{companyId}/action-center:
+    get:
+      operationId: getBizActionCenter
+      summary: "Company Action Center from pending approvals and open obligations"
+      tags: ["Biz"]
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: '#/components/parameters/companyIdParam'
+        - name: momentId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/correlationIdHeader'
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/common.yaml#/ProjectionEnvelope'
+        '401':
+          $ref: './schemas/responses.yaml#/Error401'
+        '403':
+          $ref: './schemas/responses.yaml#/Error403'
+        '500':
+          $ref: './schemas/responses.yaml#/Error500'
+  /biz/companies/{companyId}/connected-moments:
+    get:
+      operationId: getBizConnectedMoments
+      summary: "Connected Moments edges from authorized stock transfers"
+      tags: ["Biz"]
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: '#/components/parameters/companyIdParam'
+        - name: momentId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/correlationIdHeader'
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/common.yaml#/ProjectionEnvelope'
+        '401':
+          $ref: './schemas/responses.yaml#/Error401'
+        '403':
+          $ref: './schemas/responses.yaml#/Error403'
+        '500':
+          $ref: './schemas/responses.yaml#/Error500'
+  /biz/companies/{companyId}/search:
+    get:
+      operationId: getBizCompanySearch
+      summary: "Company-scoped Business Search over authorized masters and attention items"
+      tags: ["Biz"]
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: '#/components/parameters/companyIdParam'
+        - name: q
+          in: query
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: momentId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 80 }
+        - $ref: '#/components/parameters/correlationIdHeader'
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/common.yaml#/ProjectionEnvelope'
+        '401':
+          $ref: './schemas/responses.yaml#/Error401'
+        '403':
+          $ref: './schemas/responses.yaml#/Error403'
+        '500':
+          $ref: './schemas/responses.yaml#/Error500'
+  /biz/companies/{companyId}/intelligence-facts:
+    get:
+      operationId: getBizIntelligenceFacts
+      summary: "Deterministic Intelligence facts from approvals and obligations"
+      tags: ["Biz"]
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: '#/components/parameters/companyIdParam'
+        - name: momentId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/correlationIdHeader'
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/common.yaml#/ProjectionEnvelope'
+        '401':
+          $ref: './schemas/responses.yaml#/Error401'
+        '403':
+          $ref: './schemas/responses.yaml#/Error403'
+        '500':
+          $ref: './schemas/responses.yaml#/Error500'
   /biz/company-invites/{code}/accept:
     post:
       operationId: acceptBizCompanyInvite

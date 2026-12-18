@@ -1,0 +1,7 @@
+volume=momentra_nxt032f_pgdata
+postgres=127.0.0.1:55432
+redis=127.0.0.1:56380
+legacy_business_update_present=true
+biz_company_present=true
+platform_media_upload_present=true
+note=legacy business.business_update NOT used by NXT /v1/biz write path

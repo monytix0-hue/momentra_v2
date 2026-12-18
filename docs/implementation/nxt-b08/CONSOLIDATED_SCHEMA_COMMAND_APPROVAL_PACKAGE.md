@@ -1,6 +1,7 @@
 # Consolidated Schema / Command Approval Package — NXT-B08
 
 **Status:** AWAITING HUMAN APPROVAL — **do not execute migrations**.  
+**DDL detail + decision register:** `docs/implementation/nxt-b08.1/` (NXT-B08.1). Keep this file as the dependency register; do not open competing registries.  
 **Supersedes competing draft registries** for shared B00–B07 carry-forwards listed below. Update in place only.
 
 ## Isolation reminder

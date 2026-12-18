@@ -15,6 +15,24 @@ import {
   submitApprovalRequestCommand,
   withdrawApprovalRequestCommand,
 } from './approval-commands';
+import {
+  archiveBusinessDocumentCommand,
+  archiveBusinessPlanCommand,
+  correctBusinessUpdateCommand,
+  correctCampaignResultCommand,
+  createBusinessPlanCommand,
+  decideCreativeApprovalCommand,
+  defineBusinessTargetCommand,
+  postBusinessUpdateCommand,
+  recordCampaignActivityCommand,
+  recordCampaignCreativeCommand,
+  recordCampaignResultCommand,
+  registerBusinessDocumentCommand,
+  reviseBusinessPlanCommand,
+  reviseBusinessTargetCommand,
+  submitCreativeForApprovalCommand,
+  upsertCampaignCalendarEntryCommand,
+} from './closure-commands';
 import { assertApprovalGateOrThrow } from './approval-policy';
 import { classifyCommandRisk } from './risk-classification';
 import {
@@ -1351,6 +1369,70 @@ export async function dispatchBizDomainCommand(
       );
       const r = await correctPhysicalMovementCommand(client, ctx, body);
       return { result: r, resourceId: String(r.correctionId) };
+    }
+    case 'CreateBusinessPlan': {
+      const r = await createBusinessPlanCommand(client, ctx, merged);
+      return { result: r, resourceId: r.planId };
+    }
+    case 'ReviseBusinessPlan': {
+      const r = await reviseBusinessPlanCommand(client, ctx, merged);
+      return { result: r, resourceId: r.planId };
+    }
+    case 'ArchiveBusinessPlan': {
+      const r = await archiveBusinessPlanCommand(client, ctx, merged);
+      return { result: r, resourceId: r.planId };
+    }
+    case 'DefineBusinessTarget': {
+      const r = await defineBusinessTargetCommand(client, ctx, merged);
+      return { result: r, resourceId: r.targetId };
+    }
+    case 'ReviseBusinessTarget': {
+      const r = await reviseBusinessTargetCommand(client, ctx, merged);
+      return { result: r, resourceId: r.targetId };
+    }
+    case 'PostBusinessUpdate': {
+      const r = await postBusinessUpdateCommand(client, ctx, merged);
+      return { result: r, resourceId: r.updateId };
+    }
+    case 'CorrectBusinessUpdate': {
+      const r = await correctBusinessUpdateCommand(client, ctx, merged);
+      return { result: r, resourceId: r.updateId };
+    }
+    case 'RegisterBusinessDocument': {
+      const r = await registerBusinessDocumentCommand(client, ctx, merged);
+      return { result: r, resourceId: r.documentId };
+    }
+    case 'ArchiveBusinessDocument': {
+      const r = await archiveBusinessDocumentCommand(client, ctx, merged);
+      return { result: r, resourceId: r.documentId };
+    }
+    case 'RecordCampaignCreative': {
+      const r = await recordCampaignCreativeCommand(client, ctx, merged);
+      return { result: r, resourceId: r.creativeId };
+    }
+    case 'UpsertCampaignCalendarEntry': {
+      const r = await upsertCampaignCalendarEntryCommand(client, ctx, merged);
+      return { result: r, resourceId: r.calendarEntryId };
+    }
+    case 'RecordCampaignActivity': {
+      const r = await recordCampaignActivityCommand(client, ctx, merged);
+      return { result: r, resourceId: r.activityId };
+    }
+    case 'RecordCampaignResult': {
+      const r = await recordCampaignResultCommand(client, ctx, merged);
+      return { result: r, resourceId: r.resultId };
+    }
+    case 'CorrectCampaignResult': {
+      const r = await correctCampaignResultCommand(client, ctx, merged);
+      return { result: r, resourceId: r.resultId };
+    }
+    case 'SubmitCreativeForApproval': {
+      const r = await submitCreativeForApprovalCommand(client, ctx, merged);
+      return { result: r, resourceId: r.creativeId };
+    }
+    case 'DecideCreativeApproval': {
+      const r = await decideCreativeApprovalCommand(client, ctx, merged);
+      return { result: r as Record<string, unknown>, resourceId: String((r as { approvalRequestId?: string }).approvalRequestId ?? 'creative') };
     }
     default: {
       const _exhaustive: never = commandType;

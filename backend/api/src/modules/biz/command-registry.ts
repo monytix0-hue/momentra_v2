@@ -28,6 +28,7 @@ import { P_COMMERCIAL_COMMANDS } from './commercial-commands';
 import { P_PRODUCTION_COST_COMMANDS } from './production-cost-commands';
 import { P_PRODUCTION_COMMANDS } from './production-commands';
 import { P_PHYSICAL_CORRECTION_COMMANDS } from './physical-correction-commands';
+import { P_B082_CLOSURE_COMMANDS } from './closure-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
 /**
@@ -94,6 +95,7 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P_PRODUCTION_COST_COMMANDS,
   ...P_PRODUCTION_COMMANDS,
   ...P_PHYSICAL_CORRECTION_COMMANDS,
+  ...P_B082_CLOSURE_COMMANDS,
 ] as const;
 
 export type P28ImplementedCommand = (typeof P28_IMPLEMENTED_COMMANDS)[number];
@@ -190,6 +192,22 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   DispatchCustody: 'ONLINE_REQUIRED',
   ReceiveCustody: 'ONLINE_REQUIRED',
   CorrectPhysicalMovement: 'ONLINE_REQUIRED',
+  CreateBusinessPlan: 'ONLINE_REQUIRED',
+  ReviseBusinessPlan: 'ONLINE_REQUIRED',
+  ArchiveBusinessPlan: 'ONLINE_REQUIRED',
+  DefineBusinessTarget: 'ONLINE_REQUIRED',
+  ReviseBusinessTarget: 'ONLINE_REQUIRED',
+  PostBusinessUpdate: 'ONLINE_REQUIRED',
+  CorrectBusinessUpdate: 'ONLINE_REQUIRED',
+  RegisterBusinessDocument: 'ONLINE_REQUIRED',
+  ArchiveBusinessDocument: 'ONLINE_REQUIRED',
+  RecordCampaignCreative: 'ONLINE_REQUIRED',
+  UpsertCampaignCalendarEntry: 'ONLINE_REQUIRED',
+  RecordCampaignActivity: 'ONLINE_REQUIRED',
+  RecordCampaignResult: 'ONLINE_REQUIRED',
+  CorrectCampaignResult: 'ONLINE_REQUIRED',
+  SubmitCreativeForApproval: 'ONLINE_REQUIRED',
+  DecideCreativeApproval: 'ONLINE_REQUIRED',
 };
 
 export type CommandRegistrationState =
