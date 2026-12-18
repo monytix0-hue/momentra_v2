@@ -1,10 +1,10 @@
 moment_type,quick_add_or_action,source,functional_rule,backend_command_candidate,gst_allowed,inventory_effect,financial_effect,status
-TRADING_DISTRIBUTION,Record a sale,empty_states_v3 kind metadata + Trading V5.1,Invoice/sale posts approved financial effects; orders are commitments only,TBD_OPENAPI_BIND (not infer from HTML),CONDITIONAL_PER_CONTRACT,On eligible handover/issue only,On invoice not order,CONTRACT_ONLY
+TRADING_DISTRIBUTION,Record a sale,empty_states_v3 kind metadata + Trading V5.1,Invoice/sale posts approved financial effects; orders are commitments only,RecordSale MISSING_COMMAND (not exposed as Quick Add NXT-B03),CONDITIONAL_PER_CONTRACT,On eligible handover/issue only,On invoice not order,MISSING_COMMAND
 TRADING_DISTRIBUTION,Buy something,Trading V5.1,Purchase → receipt → payment separation,RecordPurchase / ReceiveGoods / PaySomeone,CONDITIONAL_ON_PURCHASE,On accepted receipt,On authorized purchase/payment,BACKEND_PARTIAL
 TRADING_DISTRIBUTION,Add product,Trading + master data,Master create,CreateProduct,NO,NO,NO,BACKEND_PRESENT
 TRADING_DISTRIBUTION,Collect money,Trading V5.1,Settles source obligations; not a sale,CollectMoney,NO_INDEPENDENT_GST,NO,Settles AR,BACKEND_PRESENT
 TRADING_DISTRIBUTION,Pay someone,Trading V5.1,Settles AP/source,PaySomeone,NO_INDEPENDENT_GST,NO,Settles AP,BACKEND_PRESENT
-TRADING_DISTRIBUTION,Record expense,Trading V5.1,Expense posting per finance contracts,TBD (AllocateProductionCost blocked),PER_CONTRACT,NO,Expense journal when approved,GAP
+TRADING_DISTRIBUTION,Record expense,Trading V5.1,Expense posting per finance contracts,RecordExpense MISSING_COMMAND (AllocateProductionCost blocked; not exposed NXT-B03),PER_CONTRACT,NO,Expense journal when approved,MISSING_COMMAND
 RETAIL_STORE,Fast Sell,Retail V2.3/V6.0,Counter-first product basket,TBD_SELL_CMD,CONDITIONAL,Itemized handover may issue stock once,Invoice effects,BACKEND_GAP_OR_UNBOUND
 RETAIL_STORE,Quick Sale,Retail V6.0,Value-only; cannot create stock movement,TBD,CONDITIONAL,FORBIDDEN_AMOUNT_ONLY,Financial only,CONTRACT_ONLY
 RETAIL_STORE,Itemized Sale,Retail V6.0,Detailed lines; eligible issue once on handover,TBD,CONDITIONAL,YES_IF_HANDOVER,Invoice effects,CONTRACT_ONLY

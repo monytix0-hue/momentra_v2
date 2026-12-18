@@ -40,6 +40,8 @@ fun BusinessMomentLanding(
     destination: ShellDestination,
     onSwitchMoment: (String) -> Unit,
     onCreateAnother: () -> Unit,
+    onQuickAdd: () -> Unit = {},
+    onMasterData: () -> Unit = {},
     onBackToCompany: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -87,8 +89,8 @@ fun BusinessMomentLanding(
         ) {
             Text("Your journey starts here", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
             Text(
-                "No business records yet. Eligible Quick Adds and industry workflows arrive in later packages. " +
-                    "This empty state matches the approved Business empty composition.",
+                "Shared master data and eligible Quick Adds are available for this Moment. " +
+                    "Architecture-only sale/expense commands stay hidden until backend-executable.",
                 color = UnifiedObsidian.TextSecondary,
                 fontSize = 13.sp,
             )
@@ -99,6 +101,9 @@ fun BusinessMomentLanding(
                 fontWeight = FontWeight.Medium,
             )
         }
+
+        MomentraPrimaryButton(label = "Quick Add", onClick = onQuickAdd)
+        MomentraSecondaryButton(label = "Business essentials", onClick = onMasterData)
 
         if (moments.size > 1) {
             Text("Switch Moment", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)

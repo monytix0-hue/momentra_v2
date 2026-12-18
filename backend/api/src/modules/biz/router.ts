@@ -44,6 +44,7 @@ import {
   getApprovalRequestQuery,
 } from './approval-queries';
 import { listCompanyObligations } from './obligation-queries';
+import { listCompanyAccounts } from './financial-accounts';
 import {
   commandRegistrationInventory,
   P28_IMPLEMENTED_COMMANDS,
@@ -815,6 +816,30 @@ bizRouter.get('/companies/:companyId/uoms', async (req, res, next) => {
         limit: req.query.limit ? Number(req.query.limit) : undefined,
       })
     );
+    res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
+  } catch (e) {
+    next(e);
+  }
+});
+
+/** NXT-B03: expose existing listCompanyAccounts for payment-account pickers (no new persistence). */
+bizRouter.get('/companies/:companyId/accounts', async (req, res, next) => {
+  try {
+    assertBizV1RuntimeActive();
+    const ctx = req.requestContext!;
+    const companyId = param(req.params.companyId);
+    const data = await withDb(async (client) => {
+      await assertActiveCompanyMember(client, ctx, companyId);
+      const items = await listCompanyAccounts(client, companyId);
+      const enabledOnly = req.query.enabledOnly === 'false' ? false : true;
+      const filtered = enabledOnly ? items.filter((a) => a.enabled) : items;
+      return {
+        queryId: 'listCompanyAccounts',
+        companyId,
+        totalCount: filtered.length,
+        items: filtered,
+      };
+    });
     res.json(projectionEnvelope(data, ctx.correlationId, { status: 'OK' }));
   } catch (e) {
     next(e);

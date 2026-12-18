@@ -105,6 +105,68 @@ interface BusinessApiService {
         @Header("Idempotency-Key") idempotencyKey: String,
         @Body body: ActivateBizMomentBody,
     ): SuccessEnvelope<BizMomentDto>
+
+    // --- NXT-B03 master data searches + command gateway ---
+
+    @GET("v1/biz/moments/{momentId}/products")
+    suspend fun searchProducts(
+        @Path("momentId") momentId: String,
+        @Query("companyId") companyId: String,
+        @Query("q") q: String? = null,
+        @Query("status") status: String? = null,
+        @Query("categoryId") categoryId: String? = null,
+        @Query("productKind") productKind: String? = null,
+        @Query("limit") limit: Int = 50,
+    ): SuccessEnvelope<BizProductListDto>
+
+    @GET("v1/biz/moments/{momentId}/categories")
+    suspend fun searchCategories(
+        @Path("momentId") momentId: String,
+        @Query("companyId") companyId: String,
+        @Query("q") q: String? = null,
+        @Query("status") status: String? = null,
+        @Query("parentCategoryId") parentCategoryId: String? = null,
+        @Query("limit") limit: Int = 50,
+    ): SuccessEnvelope<BizCategoryListDto>
+
+    @GET("v1/biz/moments/{momentId}/parties")
+    suspend fun searchParties(
+        @Path("momentId") momentId: String,
+        @Query("companyId") companyId: String,
+        @Query("q") q: String? = null,
+        @Query("status") status: String? = null,
+        @Query("partyKind") partyKind: String? = null,
+        @Query("role") role: String? = null,
+        @Query("limit") limit: Int = 50,
+    ): SuccessEnvelope<BizPartyListDto>
+
+    @GET("v1/biz/moments/{momentId}/locations")
+    suspend fun searchLocations(
+        @Path("momentId") momentId: String,
+        @Query("companyId") companyId: String,
+        @Query("q") q: String? = null,
+        @Query("status") status: String? = null,
+        @Query("locationKind") locationKind: String? = null,
+        @Query("limit") limit: Int = 50,
+    ): SuccessEnvelope<BizLocationListDto>
+
+    @GET("v1/biz/companies/{companyId}/uoms")
+    suspend fun listUoms(
+        @Path("companyId") companyId: String,
+        @Query("limit") limit: Int = 100,
+    ): SuccessEnvelope<BizUomListDto>
+
+    @GET("v1/biz/companies/{companyId}/accounts")
+    suspend fun listAccounts(
+        @Path("companyId") companyId: String,
+        @Query("enabledOnly") enabledOnly: Boolean = true,
+    ): SuccessEnvelope<BizAccountListDto>
+
+    @POST("v1/biz/commands")
+    suspend fun postCommand(
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: BizCommandRequestBody,
+    ): SuccessEnvelope<JsonObject>
 }
 
 data class BizFoundationDto(
@@ -254,4 +316,74 @@ data class ActivateBizMomentBody(
 data class BizSetupValidateDto(
     val valid: Boolean? = null,
     val errors: List<String>? = null,
+)
+
+data class BizProductListDto(val items: List<BizProductDto> = emptyList(), val totalCount: Int? = null)
+data class BizCategoryListDto(val items: List<BizCategoryDto> = emptyList(), val totalCount: Int? = null)
+data class BizPartyListDto(val items: List<BizPartyDto> = emptyList(), val totalCount: Int? = null)
+data class BizLocationListDto(val items: List<BizLocationDto> = emptyList(), val totalCount: Int? = null)
+data class BizUomListDto(val items: List<BizUomDto> = emptyList(), val totalCount: Int? = null)
+data class BizAccountListDto(val items: List<BizAccountDto> = emptyList(), val totalCount: Int? = null)
+
+data class BizProductDto(
+    @SerializedName("productId") val productId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("skuCode") val skuCode: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("productKind") val productKind: String? = null,
+    @SerializedName("categoryId") val categoryId: String? = null,
+    @SerializedName("baseUomId") val baseUomId: String? = null,
+    val status: String? = null,
+    val version: Int? = null,
+)
+
+data class BizCategoryDto(
+    @SerializedName("categoryId") val categoryId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("parentCategoryId") val parentCategoryId: String? = null,
+    val status: String? = null,
+)
+
+data class BizPartyDto(
+    @SerializedName("partyId") val partyId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("partyKind") val partyKind: String? = null,
+    val roles: List<String>? = null,
+    val status: String? = null,
+)
+
+data class BizLocationDto(
+    @SerializedName("locationId") val locationId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("locationKind") val locationKind: String? = null,
+    val status: String? = null,
+)
+
+data class BizUomDto(
+    @SerializedName("uomId") val uomId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    val code: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("decimalScale") val decimalScale: Int? = null,
+)
+
+data class BizAccountDto(
+    @SerializedName("companyAccountId") val companyAccountId: String,
+    @SerializedName("accountCode") val accountCode: String? = null,
+    @SerializedName("accountInstanceKey") val accountInstanceKey: String? = null,
+    val enabled: Boolean? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("accountClass") val accountClass: String? = null,
+)
+
+data class BizCommandRequestBody(
+    @SerializedName("commandType") val commandType: String,
+    @SerializedName("schemaVersion") val schemaVersion: String = "biz.v1",
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("momentId") val momentId: String? = null,
+    val payload: Map<String, Any?> = emptyMap(),
+    @SerializedName("clientCommandId") val clientCommandId: String? = null,
 )

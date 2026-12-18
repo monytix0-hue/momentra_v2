@@ -394,6 +394,74 @@ enum BusinessAPI {
         }
     }
 
+    // MARK: - Master data & commands (NXT-B03)
+
+    static func searchProducts(companyId: String, momentId: String, q: String? = nil, status: String? = "ACTIVE") async throws -> [[String: Any]] {
+        var path = "v1/biz/moments/\(momentId)/products?companyId=\(companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId)&limit=50"
+        if let q, !q.isEmpty { path += "&q=\(q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? q)" }
+        if let status { path += "&status=\(status)" }
+        let data = try await getJSON(path)
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    static func searchCategories(companyId: String, momentId: String, q: String? = nil, status: String? = "ACTIVE") async throws -> [[String: Any]] {
+        var path = "v1/biz/moments/\(momentId)/categories?companyId=\(companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId)&limit=50"
+        if let q, !q.isEmpty { path += "&q=\(q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? q)" }
+        if let status { path += "&status=\(status)" }
+        let data = try await getJSON(path)
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    static func searchParties(companyId: String, momentId: String, q: String? = nil, role: String? = nil, status: String? = "ACTIVE") async throws -> [[String: Any]] {
+        var path = "v1/biz/moments/\(momentId)/parties?companyId=\(companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId)&limit=50"
+        if let q, !q.isEmpty { path += "&q=\(q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? q)" }
+        if let role { path += "&role=\(role)" }
+        if let status { path += "&status=\(status)" }
+        let data = try await getJSON(path)
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    static func searchLocations(companyId: String, momentId: String, q: String? = nil, status: String? = "ACTIVE") async throws -> [[String: Any]] {
+        var path = "v1/biz/moments/\(momentId)/locations?companyId=\(companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId)&limit=50"
+        if let q, !q.isEmpty { path += "&q=\(q.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? q)" }
+        if let status { path += "&status=\(status)" }
+        let data = try await getJSON(path)
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    static func listUoms(companyId: String) async throws -> [[String: Any]] {
+        let data = try await getJSON("v1/biz/companies/\(companyId)/uoms?limit=100")
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    static func listAccounts(companyId: String, enabledOnly: Bool = true) async throws -> [[String: Any]] {
+        let data = try await getJSON("v1/biz/companies/\(companyId)/accounts?enabledOnly=\(enabledOnly)")
+        return (data["items"] as? [[String: Any]]) ?? []
+    }
+
+    static func postCommand(
+        commandType: String,
+        companyId: String,
+        momentId: String?,
+        payload: [String: Any] = [:],
+        idempotencyKey: String = UUID().uuidString,
+        clientCommandId: String? = nil
+    ) async throws -> [String: Any] {
+        var body: [String: Any] = [
+            "commandType": commandType,
+            "schemaVersion": "biz.v1",
+            "companyId": companyId,
+            "payload": payload,
+        ]
+        if let momentId { body["momentId"] = momentId }
+        if let clientCommandId { body["clientCommandId"] = clientCommandId }
+        do {
+            return try await PersonalAPI.postJSON("v1/biz/commands", body: body, idempotencyKey: idempotencyKey)
+        } catch let error as NSError {
+            throw mapHTTP(error)
+        }
+    }
+
     private static func getJSON(_ path: String) async throws -> [String: Any] {
         do {
             return try await PersonalAPI.getJSON(path)

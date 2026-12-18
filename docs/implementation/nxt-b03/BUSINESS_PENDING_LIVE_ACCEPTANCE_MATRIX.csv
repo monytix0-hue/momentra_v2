@@ -1,0 +1,12 @@
+scenario,gate,status,blocker,notes
+A_MasterRecords,Live create/search/edit/archive,BLOCKED,Docker sock missing / disposable PG unavailable,Native UI + API bindings present
+B_CommercialLifecycle,Sale/purchase/settlement outstanding,BLOCKED,same + RecordSale MISSING_COMMAND,Purchase/Collect/Pay wired; sale gap documented
+C_InventoryLifecycle,Receive/move/issue/adjust qty,BLOCKED,Docker unavailable,Commands mapped to ReceiveGoods/DispatchGoods/RequestStockTransfer/AdjustStock
+D_ReturnsCorrections,Source-linked return + correction,BLOCKED,Docker unavailable,ReturnGoods + CorrectOrReversePostedRecord exist server-side
+E_Concurrency,Idempotent duplicate protection,BLOCKED,Docker unavailable,Client preserves Idempotency-Key on retry
+F_TenantIsolation,Two companies no cross-leak,BLOCKED,Docker unavailable,Picker filters companyId; bumpGeneration clears cache on switch
+G_IndustryRestrictions,Retail no orders; Own no client AR,PASS_STATIC,Unit tests BusinessCommandEligibilityTest,Live reject still BLOCKED
+H_Reliability,Offline/retry/stale/restart,BLOCKED,Docker unavailable,Saving/Saved UX + draft preserve on failure in Quick Add
+B01_LiveJourneys,Company create/join/switch,BLOCKED,carried from B01,Close when disposable runtime returns
+B02_LiveJourneys,Draft validate activate 5 types,BLOCKED,carried from B02,Close when disposable runtime returns
+ProtectedOutbox_498,Read-only verify only,NOT_EXECUTED,no authorized DB,Must not process 498|0|40489f…

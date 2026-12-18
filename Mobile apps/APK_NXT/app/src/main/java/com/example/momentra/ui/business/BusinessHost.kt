@@ -54,6 +54,8 @@ private enum class BusinessOverlay {
     Invite,
     CreateMoment,
     GuidedSetup,
+    MasterData,
+    QuickAdd,
 }
 
 @Composable
@@ -354,10 +356,56 @@ fun BusinessHost(
                 overlay = BusinessOverlay.CreateMoment
             }
         }
+        BusinessOverlay.MasterData -> {
+            val cid = selectedCompanyId
+            val mid = selectedMomentId
+                ?: snapshot.moments.firstOrNull {
+                    it.lifecycleStatus.equals("ACTIVE", ignoreCase = true)
+                }?.momentId
+            if (cid != null && mid != null) {
+                BusinessMasterDataHost(
+                    companyId = cid,
+                    companyName = snapshot.selected?.displayName,
+                    momentId = mid,
+                    repo = repo,
+                    onBack = { overlay = BusinessOverlay.None },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                overlay = BusinessOverlay.None
+                banner = "Select an active Moment before opening master data."
+            }
+        }
+        BusinessOverlay.QuickAdd -> {
+            val cid = selectedCompanyId
+            val moment = snapshot.moments.firstOrNull { it.momentId == selectedMomentId }
+                ?: snapshot.moments.firstOrNull {
+                    it.lifecycleStatus.equals("ACTIVE", ignoreCase = true)
+                }
+            if (cid != null && moment != null) {
+                BusinessQuickAddHost(
+                    companyId = cid,
+                    momentId = moment.momentId,
+                    momentType = moment.momentType,
+                    companyName = snapshot.selected?.displayName,
+                    repo = repo,
+                    onBack = { overlay = BusinessOverlay.None },
+                    onOpenMasterData = { overlay = BusinessOverlay.MasterData },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                overlay = BusinessOverlay.None
+                banner = "Select an active Moment before Quick Add."
+            }
+        }
         BusinessOverlay.None -> Unit
     }
 
-    if (overlay == BusinessOverlay.CreateMoment || overlay == BusinessOverlay.GuidedSetup) {
+    if (overlay == BusinessOverlay.CreateMoment ||
+        overlay == BusinessOverlay.GuidedSetup ||
+        overlay == BusinessOverlay.MasterData ||
+        overlay == BusinessOverlay.QuickAdd
+    ) {
         return
     }
 
@@ -464,6 +512,14 @@ fun BusinessHost(
                                 showLanding = false
                                 resumeDraft = null
                                 overlay = BusinessOverlay.CreateMoment
+                            },
+                            onQuickAdd = {
+                                selectedMomentId = active.momentId
+                                overlay = BusinessOverlay.QuickAdd
+                            },
+                            onMasterData = {
+                                selectedMomentId = active.momentId
+                                overlay = BusinessOverlay.MasterData
                             },
                             onBackToCompany = { showLanding = false },
                             modifier = Modifier.fillMaxSize(),

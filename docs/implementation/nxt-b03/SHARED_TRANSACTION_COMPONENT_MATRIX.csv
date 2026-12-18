@@ -1,0 +1,17 @@
+component,android_path,ios_path,backend_binding,gst_fields,physical_movement,industry_notes,status
+QuickAddChooser,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,eligibility filter only,N/A,N/A,Executable actions only,SOURCE_PASS
+RecordPurchase,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,RecordPurchase,YES,NO,Trading/Retail/Mfg,IMPLEMENTED_UNVERIFIED
+CollectMoney,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,CollectMoney,NO,NO,Not Own Campaign as primary AR,IMPLEMENTED_UNVERIFIED
+PaySomeone,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,PaySomeone,NO,NO,All eligible Moments,IMPLEMENTED_UNVERIFIED
+CreateCustomerOrder,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,CreateCustomerOrder,YES,NO,Not Retail V2.3,IMPLEMENTED_UNVERIFIED
+CreateSupplierOrder,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,CreateSupplierOrder,YES,NO,Not Retail V2.3,IMPLEMENTED_UNVERIFIED
+ReceiveGoods,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,ReceiveGoods,NO,YES,Stock receipt,IMPLEMENTED_UNVERIFIED
+DispatchGoods(Issue),BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,DispatchGoods,NO,YES,Maps UI Issue stock,IMPLEMENTED_UNVERIFIED
+AdjustStock,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,AdjustStock,NO,YES,,IMPLEMENTED_UNVERIFIED
+RequestStockTransfer,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,RequestStockTransfer,NO,YES,Move goods entry,IMPLEMENTED_UNVERIFIED
+ReturnGoods,BusinessQuickAddHost.kt,BusinessQuickAddHost.swift,ReturnGoods,NO_INDEPENDENT,NO,Source-linked,IMPLEMENTED_UNVERIFIED
+RecordSale,hidden,hidden,MISSING_COMMAND,CONDITIONAL,N/A,Architecture only — not exposed,MISSING_COMMAND
+RecordExpense,hidden,hidden,MISSING_COMMAND,NO,NO,Expense journal not activated,MISSING_COMMAND
+SearchablePicker,BusinessSearchablePicker.kt,BusinessSearchablePicker.swift,company+moment scoped GETs,N/A,N/A,Cross-company filtered,SOURCE_PASS
+MasterDataHost,BusinessMasterDataHost.kt,BusinessMasterDataHost.swift,masters + GET accounts,N/A,N/A,Accounts list read-only,SOURCE_PASS
+IdempotentSave,BusinessRepository.postCommand,BusinessAPI.postCommand,Idempotency-Key + clientCommandId,N/A,N/A,Retry preserves key,SOURCE_PASS

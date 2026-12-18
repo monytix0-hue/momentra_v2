@@ -7,6 +7,8 @@ struct BusinessMomentLanding: View {
     let destination: ShellDestination
     let onSwitchMoment: (String) -> Void
     let onCreateAnother: () -> Void
+    var onQuickAdd: () -> Void = {}
+    var onMasterData: () -> Void = {}
     let onBackToCompany: () -> Void
 
     private var spec: BizMomentTypeSpec? { BusinessMomentCatalog.byApiCode(moment.momentType ?? "") }
@@ -33,7 +35,7 @@ struct BusinessMomentLanding: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your journey starts here")
                         .font(.jakarta(15, weight: .semibold)).foregroundStyle(UnifiedObsidian.textPrimary)
-                    Text("No business records yet. Eligible Quick Adds and industry workflows arrive in later packages. This empty state matches the approved Business empty composition.")
+                    Text("Shared master data and eligible Quick Adds are available for this Moment. Architecture-only sale/expense commands stay hidden until backend-executable.")
                         .font(.jakarta(13)).foregroundStyle(UnifiedObsidian.textSecondary)
                     Text(spec?.headline ?? "You're ready to go.")
                         .font(.jakarta(13, weight: .medium))
@@ -43,6 +45,9 @@ struct BusinessMomentLanding: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(UnifiedObsidian.raised)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+                MomentraPrimaryButton(title: "Quick Add", action: onQuickAdd)
+                MomentraSecondaryButton(title: "Business essentials", action: onMasterData)
 
                 if moments.count > 1 {
                     Text("Switch Moment").font(.jakarta(15, weight: .semibold)).foregroundStyle(UnifiedObsidian.textPrimary)

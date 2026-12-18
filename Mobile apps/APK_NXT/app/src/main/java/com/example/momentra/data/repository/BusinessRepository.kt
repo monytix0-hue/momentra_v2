@@ -2,16 +2,23 @@ package com.example.momentra.data.repository
 
 import com.example.momentra.data.api.ActivateBizMomentBody
 import com.example.momentra.data.api.ApiClient
+import com.example.momentra.data.api.BizAccountDto
+import com.example.momentra.data.api.BizCategoryDto
+import com.example.momentra.data.api.BizCommandRequestBody
 import com.example.momentra.data.api.BizCompanyContextDto
 import com.example.momentra.data.api.BizCompanyDto
 import com.example.momentra.data.api.BizCompanyScopedBody
 import com.example.momentra.data.api.BizCompanySummaryDto
 import com.example.momentra.data.api.BizFoundationDto
 import com.example.momentra.data.api.BizInviteResultDto
+import com.example.momentra.data.api.BizLocationDto
 import com.example.momentra.data.api.BizMembershipDto
 import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.api.BizPartyDto
+import com.example.momentra.data.api.BizProductDto
 import com.example.momentra.data.api.BizRedeemInviteResultDto
 import com.example.momentra.data.api.BizSetupValidateDto
+import com.example.momentra.data.api.BizUomDto
 import com.example.momentra.data.api.CreateBizCompanyBody
 import com.example.momentra.data.api.CreateBizCompanyResultDto
 import com.example.momentra.data.api.CreateBizSetupDraftBody
@@ -19,6 +26,7 @@ import com.example.momentra.data.api.InviteBizMemberBody
 import com.example.momentra.data.api.RevokeBizAccessBody
 import com.example.momentra.data.api.UpdateBizCompanySettingsBody
 import com.example.momentra.data.api.UpdateBizSetupBody
+import com.google.gson.JsonObject
 import retrofit2.HttpException
 import java.util.UUID
 
@@ -211,6 +219,97 @@ class BusinessRepository(
                 body = ActivateBizMomentBody(
                     companyId = companyId,
                     expectedVersion = expectedVersion,
+                ),
+            ).data
+        }
+    }
+
+    suspend fun searchProducts(
+        companyId: String,
+        momentId: String,
+        q: String? = null,
+        status: String? = "ACTIVE",
+    ): Result<List<BizProductDto>> = runCatching {
+        mapHttp { api.searchProducts(momentId, companyId, q = q, status = status).data.items }
+    }
+
+    suspend fun searchCategories(
+        companyId: String,
+        momentId: String,
+        q: String? = null,
+        status: String? = "ACTIVE",
+        parentCategoryId: String? = null,
+    ): Result<List<BizCategoryDto>> = runCatching {
+        mapHttp {
+            api.searchCategories(
+                momentId = momentId,
+                companyId = companyId,
+                q = q,
+                status = status,
+                parentCategoryId = parentCategoryId,
+            ).data.items
+        }
+    }
+
+    suspend fun searchParties(
+        companyId: String,
+        momentId: String,
+        q: String? = null,
+        role: String? = null,
+        status: String? = "ACTIVE",
+    ): Result<List<BizPartyDto>> = runCatching {
+        mapHttp {
+            api.searchParties(momentId, companyId, q = q, status = status, role = role).data.items
+        }
+    }
+
+    suspend fun searchLocations(
+        companyId: String,
+        momentId: String,
+        q: String? = null,
+        locationKind: String? = null,
+        status: String? = "ACTIVE",
+    ): Result<List<BizLocationDto>> = runCatching {
+        mapHttp {
+            api.searchLocations(
+                momentId = momentId,
+                companyId = companyId,
+                q = q,
+                status = status,
+                locationKind = locationKind,
+            ).data.items
+        }
+    }
+
+    suspend fun listUoms(companyId: String): Result<List<BizUomDto>> = runCatching {
+        mapHttp { api.listUoms(companyId).data.items }
+    }
+
+    suspend fun listAccounts(companyId: String): Result<List<BizAccountDto>> = runCatching {
+        mapHttp { api.listAccounts(companyId).data.items }
+    }
+
+    /**
+     * Typed command gateway. Payload fields are merged with companyId/momentId at the envelope
+     * level — do not spoof actorUserId / ownerUserId from the client.
+     */
+    suspend fun postCommand(
+        commandType: String,
+        companyId: String,
+        momentId: String? = null,
+        payload: Map<String, Any?> = emptyMap(),
+        idempotencyKey: String = newIdempotencyKey(),
+        clientCommandId: String? = idempotencyKey,
+    ): Result<JsonObject> = runCatching {
+        mapHttp {
+            api.postCommand(
+                idempotencyKey = idempotencyKey,
+                body = BizCommandRequestBody(
+                    commandType = commandType,
+                    companyId = companyId,
+                    momentId = momentId,
+                    payload = payload,
+                    clientCommandId = clientCommandId,
                 ),
             ).data
         }

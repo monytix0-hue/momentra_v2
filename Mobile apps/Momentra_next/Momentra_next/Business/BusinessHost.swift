@@ -8,6 +8,8 @@ private enum BusinessOverlay: Equatable {
     case settings
     case createMoment
     case guidedSetup
+    case masterData
+    case quickAdd
 }
 
 struct BusinessHost: View {
@@ -56,6 +58,10 @@ struct BusinessHost: View {
         Group {
             if overlay == .createMoment || overlay == .guidedSetup {
                 setupFlow
+            } else if overlay == .masterData {
+                masterDataFlow
+            } else if overlay == .quickAdd {
+                quickAddFlow
             } else {
                 VStack(spacing: 0) {
                     chrome
@@ -67,6 +73,46 @@ struct BusinessHost: View {
         .momentraTheme(.business)
         .background(UnifiedObsidian.canvas)
         .task(id: identity?.userId) { await refresh() }
+    }
+
+    @ViewBuilder
+    private var masterDataFlow: some View {
+        let mid = selectedMomentId
+            ?? moments.first(where: { $0.lifecycleStatus?.caseInsensitiveCompare("ACTIVE") == .orderedSame })?.momentId
+        if let cid = selectedCompanyId, let mid {
+            BusinessMasterDataHost(
+                companyId: cid,
+                companyName: snapshot.selected?.displayName,
+                momentId: mid,
+                onBack: { overlay = .none }
+            )
+        } else {
+            Color.clear.onAppear {
+                banner = "Select an active Moment before opening master data."
+                overlay = .none
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var quickAddFlow: some View {
+        let moment = moments.first(where: { $0.momentId == selectedMomentId })
+            ?? moments.first(where: { $0.lifecycleStatus?.caseInsensitiveCompare("ACTIVE") == .orderedSame })
+        if let cid = selectedCompanyId, let moment {
+            BusinessQuickAddHost(
+                companyId: cid,
+                momentId: moment.momentId,
+                momentType: moment.momentType,
+                companyName: snapshot.selected?.displayName,
+                onBack: { overlay = .none },
+                onOpenMasterData: { overlay = .masterData }
+            )
+        } else {
+            Color.clear.onAppear {
+                banner = "Select an active Moment before Quick Add."
+                overlay = .none
+            }
+        }
     }
 
     @ViewBuilder
@@ -296,6 +342,14 @@ struct BusinessHost: View {
                         showLanding = false
                         resumeDraft = nil
                         overlay = .createMoment
+                    },
+                    onQuickAdd: {
+                        selectedMomentId = active.momentId
+                        overlay = .quickAdd
+                    },
+                    onMasterData: {
+                        selectedMomentId = active.momentId
+                        overlay = .masterData
                     },
                     onBackToCompany: { showLanding = false }
                 )
