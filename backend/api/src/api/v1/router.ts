@@ -73,6 +73,7 @@ import { resolveCapabilityForMomentType } from '../../modules/governance/resolve
 import { executeActionProposal } from '../../modules/ai/action-proposal.command';
 import { telemetryRouter } from './telemetry-router';
 import { leanAnalyticsRouter } from './lean-analytics-router';
+import { bizRouter } from '../../modules/biz/router';
 
 export const v1Router = Router();
 
@@ -83,6 +84,9 @@ v1Router.use(authMiddleware);
 v1Router.use(
   rateLimitMiddleware((req) => req.requestContext?.userId ?? req.ip ?? 'unknown')
 );
+
+/** Isolated NXT Business V1 namespace. Production `/v1/business` stays mounted. Runtime fail-closed unless BIZ_V1_RUNTIME_ENABLED. */
+v1Router.use('/biz', bizRouter);
 
 async function withDb<T>(fn: (client: import('pg').PoolClient) => Promise<T>): Promise<T> {
   const userId = currentRequestUserId();
