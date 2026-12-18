@@ -359,7 +359,9 @@ struct BusinessQuickAddHost: View {
     private func supportsEffectiveDate(_ action: BizQuickAddAction) -> Bool {
         switch action {
         case .recordSale, .recordPurchase, .collectMoney, .paySomeone, .recordExpense,
-             .customerOrder, .supplierOrder, .receiveGoods, .issueStock:
+             .customerOrder, .supplierOrder, .receiveGoods, .issueStock,
+             .recordMaterialConsumption, .recordProductionOutput,
+             .dispatchCustody, .receiveCustody, .allocateProductionCost:
             return true
         case .adjustStock, .transferStock, .returnGoods:
             return false
@@ -389,6 +391,12 @@ struct BusinessQuickAddHost: View {
             transferStockFormSection
         case .returnGoods:
             returnGoodsFormSection
+        case .recordMaterialConsumption, .recordProductionOutput:
+            manufacturingProductionFormSection(for: action)
+        case .dispatchCustody, .receiveCustody:
+            manufacturingCustodyFormSection(for: action)
+        case .allocateProductionCost:
+            manufacturingCostFormSection
         }
     }
 
@@ -1022,6 +1030,129 @@ struct BusinessQuickAddHost: View {
                 subtitle: "Confirm if returning uncosted stock layers.",
                 checked: draft.unknownCostAcknowledged
             ) { draft.unknownCostAcknowledged.toggle() }
+        }
+    }
+
+    private func manufacturingProductionFormSection(for action: BizQuickAddAction) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(
+                action == .recordMaterialConsumption
+                    ? "Actual material consumption — no finished stock invented."
+                    : "Accepted production output — quantity only until costing posts."
+            )
+            .font(.jakarta(12))
+            .foregroundStyle(UnifiedObsidian.textSecondary)
+
+            pickerRow(
+                label: "Location *",
+                value: draft.locationLabel ?? "Choose location",
+                isPlaceholder: draft.locationLabel == nil
+            ) { activePicker = .location(forDestination: false) }
+
+            pickerRow(
+                label: action == .recordMaterialConsumption ? "Material *" : "Product *",
+                value: draft.singleProductLabel ?? "Choose item",
+                isPlaceholder: draft.singleProductLabel == nil
+            ) { activePicker = .singleProduct }
+
+            pickerRow(
+                label: "Unit (UOM) *",
+                value: draft.singleUomLabel ?? "Select unit",
+                isPlaceholder: draft.singleUomLabel == nil
+            ) { activePicker = .singleUom }
+
+            BizSetupField(label: "Quantity *", value: decimalBinding(\.physicalQuantity), placeholder: "0")
+
+            if action == .recordMaterialConsumption {
+                toggleRow(
+                    title: "Acknowledge unknown cost",
+                    subtitle: "Required when FIFO layers are unknown-cost.",
+                    checked: draft.unknownCostAcknowledged
+                ) { draft.unknownCostAcknowledged.toggle() }
+            }
+
+            BizSetupField(
+                label: "Production batch id (optional UUID)",
+                value: $draft.productionBatchId,
+                placeholder: "Leave blank to create a new batch"
+            )
+            BizSetupField(label: "Notes", value: $draft.notes, placeholder: "Optional")
+        }
+    }
+
+    private func manufacturingCustodyFormSection(for action: BizQuickAddAction) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(
+                action == .dispatchCustody
+                    ? "Outward custody — not a sale. Ownership preserved per mode."
+                    : "Inward custody — customer-owned stock stays customer-owned."
+            )
+            .font(.jakarta(12))
+            .foregroundStyle(UnifiedObsidian.textSecondary)
+
+            pickerRow(
+                label: "Party *",
+                value: draft.partyLabel ?? "Processor or customer",
+                isPlaceholder: draft.partyLabel == nil
+            ) { activePicker = .party(roleFilter: nil) }
+
+            pickerRow(
+                label: "Location *",
+                value: draft.locationLabel ?? "Choose location",
+                isPlaceholder: draft.locationLabel == nil
+            ) { activePicker = .location(forDestination: false) }
+
+            pickerRow(
+                label: "Product / material *",
+                value: draft.singleProductLabel ?? "Choose item",
+                isPlaceholder: draft.singleProductLabel == nil
+            ) { activePicker = .singleProduct }
+
+            pickerRow(
+                label: "Unit (UOM) *",
+                value: draft.singleUomLabel ?? "Select unit",
+                isPlaceholder: draft.singleUomLabel == nil
+            ) { activePicker = .singleUom }
+
+            BizSetupField(label: "Quantity *", value: decimalBinding(\.physicalQuantity), placeholder: "0")
+
+            sectionCard("Ownership mode") {
+                BizChipRow(
+                    options: [
+                        ("COMPANY_TO_PROCESSOR", "To processor"),
+                        ("CUSTOMER_OWNED", "Customer-owned"),
+                    ],
+                    selected: [draft.custodyOwnershipMode],
+                    onToggle: { draft.custodyOwnershipMode = $0 }
+                )
+            }
+
+            toggleRow(
+                title: "Acknowledge unknown cost",
+                subtitle: "Required when company stock lacks cost layers.",
+                checked: draft.unknownCostAcknowledged
+            ) { draft.unknownCostAcknowledged.toggle() }
+        }
+    }
+
+    private var manufacturingCostFormSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Allocate a posted expense journal into WIP. Does not invent overhead.")
+                .font(.jakarta(12))
+                .foregroundStyle(UnifiedObsidian.textSecondary)
+            BizSetupField(
+                label: "Source expense journal entry UUID *",
+                value: Binding(
+                    get: { draft.productionBatchId.isEmpty ? draft.recognitionId : draft.productionBatchId },
+                    set: { draft.productionBatchId = $0; draft.recognitionId = $0 }
+                ),
+                placeholder: "UUID of posted expense journal"
+            )
+            BizSetupField(
+                label: "Amount (\(draft.currencyCode)) *",
+                value: decimalBinding(\.quickAmount),
+                placeholder: "0.00"
+            )
         }
     }
 

@@ -1048,6 +1048,75 @@ export const allocateProductionCostSchema = z
 
 export type AllocateProductionCostSchemaInput = z.infer<typeof allocateProductionCostSchema>;
 
+const productionLineSchema = z
+  .object({
+    productId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid(),
+  })
+  .strict();
+
+/** NXT-B06 — Material consumption into a production batch. */
+export const recordMaterialConsumptionSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    lines: z.array(productionLineSchema).min(1).max(100),
+    productionBatchId: z.string().uuid().optional().nullable(),
+    customerOrderId: z.string().uuid().optional().nullable(),
+    unknownCostAcknowledged: z.boolean().optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordMaterialConsumptionSchemaInput = z.infer<typeof recordMaterialConsumptionSchema>;
+
+/** NXT-B06 — Finished / semi-finished production output. */
+export const recordProductionOutputSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    lines: z.array(productionLineSchema).min(1).max(100),
+    productionBatchId: z.string().uuid().optional().nullable(),
+    customerOrderId: z.string().uuid().optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordProductionOutputSchemaInput = z.infer<typeof recordProductionOutputSchema>;
+
+const custodyMovementSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    locationId: z.string().uuid(),
+    productId: z.string().uuid(),
+    quantity: requiredMoneyDecimal,
+    uomId: z.string().uuid(),
+    partyId: z.string().uuid(),
+    ownershipMode: z.enum(['COMPANY_TO_PROCESSOR', 'CUSTOMER_OWNED']),
+    productionBatchId: z.string().uuid().optional().nullable(),
+    unknownCostAcknowledged: z.boolean().optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export const dispatchCustodySchema = custodyMovementSchema;
+export const receiveCustodySchema = custodyMovementSchema;
+export type DispatchCustodySchemaInput = z.infer<typeof dispatchCustodySchema>;
+export type ReceiveCustodySchemaInput = z.infer<typeof receiveCustodySchema>;
+
 /** NXT-B04 — RecordSale (JT_SALE_ACCRUAL). */
 export const recordSaleSchema = z
   .object({

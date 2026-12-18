@@ -101,6 +101,13 @@ import {
 import { adjustStockCommand, returnGoodsCommand } from './return-adjust-commands';
 import { linkInvoiceToSourceLinesCommand, recordPurchaseCommand } from './acquisition-commands';
 import { recordExpenseCommand, recordSaleCommand } from './commercial-commands';
+import { allocateProductionCostCommand } from './production-cost-commands';
+import {
+  dispatchCustodyCommand,
+  receiveCustodyCommand,
+  recordMaterialConsumptionCommand,
+  recordProductionOutputCommand,
+} from './production-commands';
 import { correctPhysicalMovementCommand } from './physical-correction-commands';
 import {
   recordOpeningBankCommand,
@@ -165,6 +172,11 @@ import {
   recordPurchaseSchema,
   recordSaleSchema,
   recordExpenseSchema,
+  allocateProductionCostSchema,
+  recordMaterialConsumptionSchema,
+  recordProductionOutputSchema,
+  dispatchCustodySchema,
+  receiveCustodySchema,
   updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
   updateMomentSetupSchema,
@@ -221,6 +233,15 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
   }
   if (commandType === 'RecordSale') return 'SALE_INVOICE';
   if (commandType === 'RecordExpense') return 'OPERATING_EXPENSE';
+  if (commandType === 'AllocateProductionCost') return 'PRODUCTION_COST';
+  if (
+    commandType === 'RecordMaterialConsumption' ||
+    commandType === 'RecordProductionOutput' ||
+    commandType === 'DispatchCustody' ||
+    commandType === 'ReceiveCustody'
+  ) {
+    return 'PRODUCTION_INVENTORY';
+  }
   if (
     commandType === 'RedeemCompanyInvite' ||
     commandType === 'RevokeAccess' ||
@@ -1182,6 +1203,113 @@ export async function dispatchBizDomainCommand(
       );
       const r = await recordExpenseCommand(client, ctx, body);
       return { result: r, resourceId: String(r.expenseDocumentId) };
+    }
+    case 'AllocateProductionCost': {
+      rejectIndependentGstFields(merged, 'AllocateProductionCost');
+      const body = parseStrict(
+        allocateProductionCostSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'sourceJournalEntryId',
+          'amount',
+          'currencyCode',
+          'businessEffectiveOn',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await allocateProductionCostCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.allocationId) };
+    }
+    case 'RecordMaterialConsumption': {
+      rejectIndependentGstFields(merged, 'RecordMaterialConsumption');
+      const body = parseStrict(
+        recordMaterialConsumptionSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'locationId',
+          'lines',
+          'productionBatchId',
+          'customerOrderId',
+          'unknownCostAcknowledged',
+          'businessEffectiveOn',
+          'notes',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordMaterialConsumptionCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.productionBatchId) };
+    }
+    case 'RecordProductionOutput': {
+      rejectIndependentGstFields(merged, 'RecordProductionOutput');
+      const body = parseStrict(
+        recordProductionOutputSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'locationId',
+          'lines',
+          'productionBatchId',
+          'customerOrderId',
+          'businessEffectiveOn',
+          'notes',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordProductionOutputCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.productionBatchId) };
+    }
+    case 'DispatchCustody': {
+      rejectIndependentGstFields(merged, 'DispatchCustody');
+      const body = parseStrict(
+        dispatchCustodySchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'locationId',
+          'productId',
+          'quantity',
+          'uomId',
+          'partyId',
+          'ownershipMode',
+          'productionBatchId',
+          'unknownCostAcknowledged',
+          'businessEffectiveOn',
+          'notes',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await dispatchCustodyCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.movementId) };
+    }
+    case 'ReceiveCustody': {
+      rejectIndependentGstFields(merged, 'ReceiveCustody');
+      const body = parseStrict(
+        receiveCustodySchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'locationId',
+          'productId',
+          'quantity',
+          'uomId',
+          'partyId',
+          'ownershipMode',
+          'productionBatchId',
+          'unknownCostAcknowledged',
+          'businessEffectiveOn',
+          'notes',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await receiveCustodyCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.movementId) };
     }
     case 'LinkInvoiceToSourceLines': {
       const body = parseStrict(

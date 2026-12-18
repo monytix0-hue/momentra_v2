@@ -6,10 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -95,6 +93,24 @@ fun BusinessMomentLanding(
         )
         return
     }
+    if (moment.momentType.equals("MANUFACTURING", ignoreCase = true) && resolvedCompanyId.isNotBlank()) {
+        ManufacturingSurfaceHost(
+            companyId = resolvedCompanyId,
+            companyName = companyName,
+            currencyCode = currencyCode,
+            moment = moment,
+            moments = moments,
+            destination = destination,
+            repo = repo,
+            onSwitchMoment = onSwitchMoment,
+            onCreateAnother = onCreateAnother,
+            onQuickAdd = onQuickAddAction,
+            onMasterData = onMasterData,
+            onBackToCompany = onBackToCompany,
+            modifier = modifier,
+        )
+        return
+    }
 
     val spec = BusinessMomentCatalog.byApiCode(moment.momentType.orEmpty())
     val surfaceLabel = when (destination) {
@@ -110,32 +126,34 @@ fun BusinessMomentLanding(
             .fillMaxSize()
             .background(UnifiedObsidian.Canvas)
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(
-            companyName ?: "Company",
-            color = UnifiedObsidian.TextSecondary,
-            fontSize = 12.sp,
-        )
-        Text(
-            moment.displayName ?: "Business Moment",
-            color = UnifiedObsidian.TextPrimary,
-            fontWeight = FontWeight.Bold,
-            fontSize = 24.sp,
-        )
-        Text(
-            listOfNotNull(spec?.category, moment.lifecycleStatus, surfaceLabel).joinToString(" · "),
-            color = UnifiedObsidian.TextSecondary,
-            fontSize = 13.sp,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                companyName ?: "Company",
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 12.sp,
+            )
+            Text(
+                moment.displayName ?: "Business Moment",
+                color = UnifiedObsidian.TextPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+            )
+            Text(
+                listOfNotNull(spec?.category, moment.lifecycleStatus, surfaceLabel).joinToString(" · "),
+                color = UnifiedObsidian.TextSecondary,
+                fontSize = 13.sp,
+            )
+        }
 
         Column(
             Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
                 .background(UnifiedObsidian.Raised)
-                .padding(16.dp),
+                .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text("Your journey starts here", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
@@ -186,7 +204,6 @@ fun BusinessMomentLanding(
                 }
         }
 
-        Spacer(Modifier.height(8.dp))
         MomentraPrimaryButton(label = "Create another Moment", onClick = onCreateAnother)
         MomentraSecondaryButton(label = "Company overview", onClick = onBackToCompany)
     }

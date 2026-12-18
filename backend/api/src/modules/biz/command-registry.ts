@@ -25,6 +25,8 @@ import { P47_TRANSFER_COMMANDS } from './transfer-commands';
 import { P48_RETURN_ADJUST_COMMANDS } from './return-adjust-commands';
 import { P_ACQUISITION_COMMANDS } from './acquisition-commands';
 import { P_COMMERCIAL_COMMANDS } from './commercial-commands';
+import { P_PRODUCTION_COST_COMMANDS } from './production-cost-commands';
+import { P_PRODUCTION_COMMANDS } from './production-commands';
 import { P_PHYSICAL_CORRECTION_COMMANDS } from './physical-correction-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
@@ -89,8 +91,8 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P48_RETURN_ADJUST_COMMANDS,
   ...P_ACQUISITION_COMMANDS,
   ...P_COMMERCIAL_COMMANDS,
-  // AllocateProductionCost remains deactivated until Manufacturing activates it (NXT-B06).
-  // RecordExpense (NXT-B04) supplies the shared expense journal dependency.
+  ...P_PRODUCTION_COST_COMMANDS,
+  ...P_PRODUCTION_COMMANDS,
   ...P_PHYSICAL_CORRECTION_COMMANDS,
 ] as const;
 
@@ -182,6 +184,11 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   LinkInvoiceToSourceLines: 'ONLINE_REQUIRED',
   RecordSale: 'ONLINE_REQUIRED',
   RecordExpense: 'ONLINE_REQUIRED',
+  AllocateProductionCost: 'ONLINE_REQUIRED',
+  RecordMaterialConsumption: 'ONLINE_REQUIRED',
+  RecordProductionOutput: 'ONLINE_REQUIRED',
+  DispatchCustody: 'ONLINE_REQUIRED',
+  ReceiveCustody: 'ONLINE_REQUIRED',
   CorrectPhysicalMovement: 'ONLINE_REQUIRED',
 };
 

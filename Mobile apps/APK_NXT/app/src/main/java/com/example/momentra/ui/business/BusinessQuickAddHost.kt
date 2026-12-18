@@ -864,6 +864,34 @@ fun BusinessQuickAddHost(
                     recentMovementIds = recentMovementIds,
                     onPickLocation = { activePicker = BizActivePicker.Location(forDestination = false) },
                 )
+
+                BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION,
+                BizQuickAddAction.RECORD_PRODUCTION_OUTPUT,
+                -> ManufacturingProductionFormSection(
+                    action = action,
+                    draft = draft,
+                    onDraft = { draft = it },
+                    onPickProduct = { activePicker = BizActivePicker.SingleProduct },
+                    onPickUom = { activePicker = BizActivePicker.SingleUom },
+                    onPickLocation = { activePicker = BizActivePicker.Location(forDestination = false) },
+                )
+
+                BizQuickAddAction.DISPATCH_CUSTODY,
+                BizQuickAddAction.RECEIVE_CUSTODY,
+                -> ManufacturingCustodyFormSection(
+                    action = action,
+                    draft = draft,
+                    onDraft = { draft = it },
+                    onPickParty = { activePicker = BizActivePicker.Party(null) },
+                    onPickProduct = { activePicker = BizActivePicker.SingleProduct },
+                    onPickUom = { activePicker = BizActivePicker.SingleUom },
+                    onPickLocation = { activePicker = BizActivePicker.Location(forDestination = false) },
+                )
+
+                BizQuickAddAction.ALLOCATE_PRODUCTION_COST -> ManufacturingCostFormSection(
+                    draft = draft,
+                    onDraft = { draft = it },
+                )
             }
 
             // Date selector for commands that accept businessEffectiveOn
@@ -2468,6 +2496,162 @@ private fun PickerRow(
             Text("›", color = UnifiedObsidian.TextSecondary, fontSize = 18.sp)
         }
     }
+}
+
+@Composable
+private fun ManufacturingProductionFormSection(
+    action: BizQuickAddAction,
+    draft: BizQuickAddFormDraft,
+    onDraft: (BizQuickAddFormDraft) -> Unit,
+    onPickProduct: () -> Unit,
+    onPickUom: () -> Unit,
+    onPickLocation: () -> Unit,
+) {
+    Text(
+        if (action == BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION) {
+            "Actual material consumption — no finished stock invented."
+        } else {
+            "Accepted production output — quantity only until costing posts."
+        },
+        color = UnifiedObsidian.TextSecondary,
+        fontSize = 12.sp,
+    )
+    PickerRow(
+        label = "Location *",
+        value = draft.locationLabel ?: "Choose location",
+        placeholder = draft.locationLabel == null,
+        onClick = onPickLocation,
+    )
+    PickerRow(
+        label = if (action == BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION) "Material *" else "Product *",
+        value = draft.singleProductLabel ?: "Choose item",
+        placeholder = draft.singleProductLabel == null,
+        onClick = onPickProduct,
+    )
+    PickerRow(
+        label = "Unit (UOM) *",
+        value = draft.singleUomLabel ?: "Select unit",
+        placeholder = draft.singleUomLabel == null,
+        onClick = onPickUom,
+    )
+    BizSetupField(
+        label = "Quantity *",
+        value = draft.physicalQuantity,
+        onValueChange = { onDraft(draft.copy(physicalQuantity = sanitizeDecimal(it))) },
+        placeholder = "0",
+    )
+    if (action == BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION) {
+        ToggleRow(
+            title = "Acknowledge unknown cost",
+            subtitle = "Required when FIFO layers are unknown-cost.",
+            checked = draft.unknownCostAcknowledged,
+            onToggle = { onDraft(draft.copy(unknownCostAcknowledged = !draft.unknownCostAcknowledged)) },
+        )
+    }
+    BizSetupField(
+        label = "Production batch id (optional UUID)",
+        value = draft.productionBatchId,
+        onValueChange = { onDraft(draft.copy(productionBatchId = it.trim())) },
+        placeholder = "Leave blank to create a new batch",
+    )
+    BizSetupField(
+        label = "Notes",
+        value = draft.notes,
+        onValueChange = { onDraft(draft.copy(notes = it)) },
+        placeholder = "Optional",
+    )
+}
+
+@Composable
+private fun ManufacturingCustodyFormSection(
+    action: BizQuickAddAction,
+    draft: BizQuickAddFormDraft,
+    onDraft: (BizQuickAddFormDraft) -> Unit,
+    onPickParty: () -> Unit,
+    onPickProduct: () -> Unit,
+    onPickUom: () -> Unit,
+    onPickLocation: () -> Unit,
+) {
+    Text(
+        if (action == BizQuickAddAction.DISPATCH_CUSTODY) {
+            "Outward custody — not a sale. Ownership preserved per mode."
+        } else {
+            "Inward custody — customer-owned stock stays customer-owned."
+        },
+        color = UnifiedObsidian.TextSecondary,
+        fontSize = 12.sp,
+    )
+    PickerRow(
+        label = "Party *",
+        value = draft.partyLabel ?: "Processor or customer",
+        placeholder = draft.partyLabel == null,
+        onClick = onPickParty,
+    )
+    PickerRow(
+        label = "Location *",
+        value = draft.locationLabel ?: "Choose location",
+        placeholder = draft.locationLabel == null,
+        onClick = onPickLocation,
+    )
+    PickerRow(
+        label = "Product / material *",
+        value = draft.singleProductLabel ?: "Choose item",
+        placeholder = draft.singleProductLabel == null,
+        onClick = onPickProduct,
+    )
+    PickerRow(
+        label = "Unit (UOM) *",
+        value = draft.singleUomLabel ?: "Select unit",
+        placeholder = draft.singleUomLabel == null,
+        onClick = onPickUom,
+    )
+    BizSetupField(
+        label = "Quantity *",
+        value = draft.physicalQuantity,
+        onValueChange = { onDraft(draft.copy(physicalQuantity = sanitizeDecimal(it))) },
+        placeholder = "0",
+    )
+    SectionCard("Ownership mode") {
+        BizChipRow(
+            options = listOf(
+                "COMPANY_TO_PROCESSOR" to "To processor",
+                "CUSTOMER_OWNED" to "Customer-owned",
+            ),
+            selected = setOf(draft.custodyOwnershipMode),
+            onToggle = { onDraft(draft.copy(custodyOwnershipMode = it)) },
+            multi = false,
+        )
+    }
+    ToggleRow(
+        title = "Acknowledge unknown cost",
+        subtitle = "Required when company stock lacks cost layers.",
+        checked = draft.unknownCostAcknowledged,
+        onToggle = { onDraft(draft.copy(unknownCostAcknowledged = !draft.unknownCostAcknowledged)) },
+    )
+}
+
+@Composable
+private fun ManufacturingCostFormSection(
+    draft: BizQuickAddFormDraft,
+    onDraft: (BizQuickAddFormDraft) -> Unit,
+) {
+    Text(
+        "Allocate a posted expense journal into WIP. Does not invent overhead.",
+        color = UnifiedObsidian.TextSecondary,
+        fontSize = 12.sp,
+    )
+    BizSetupField(
+        label = "Source expense journal entry UUID *",
+        value = draft.productionBatchId.ifBlank { draft.recognitionId },
+        onValueChange = { onDraft(draft.copy(productionBatchId = it.trim(), recognitionId = it.trim())) },
+        placeholder = "UUID of posted expense journal",
+    )
+    BizSetupField(
+        label = "Amount (${draft.currencyCode}) *",
+        value = draft.quickAmount,
+        onValueChange = { onDraft(draft.copy(quickAmount = sanitizeDecimal(it))) },
+        placeholder = "0.00",
+    )
 }
 
 private fun sanitizeDecimal(raw: String): String {

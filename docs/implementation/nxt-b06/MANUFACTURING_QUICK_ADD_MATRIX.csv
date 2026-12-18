@@ -1,0 +1,21 @@
+action_label,BizQuickAddAction,commandType,gst_fields,android_form,ios_form,payload_builder,executable,notes
+Sell something,recordSale / RECORD_SALE,RecordSale,yes,shared,shared,shared,yes,commercial only
+Buy something,recordPurchase / RECORD_PURCHASE,RecordPurchase,yes,shared,shared,shared,yes,
+Collect money,collectMoney / COLLECT_MONEY,CollectMoney,no,shared,shared,shared,yes,
+Pay someone,paySomeone / PAY_SOMEONE,PaySomeone,no,shared,shared,shared,yes,
+Add expense,recordExpense / RECORD_EXPENSE,RecordExpense,no,shared,shared,shared,yes,
+Customer order,customerOrder / CUSTOMER_ORDER,CreateCustomerOrder,yes,shared,shared,shared,yes,MTO commitment
+Supplier order,supplierOrder / SUPPLIER_ORDER,CreateSupplierOrder,yes,shared,shared,shared,yes,
+Receive goods,receiveGoods / RECEIVE_GOODS,ReceiveGoods,no,shared,shared,shared,yes,
+Dispatch goods,issueStock / ISSUE_STOCK,DispatchGoods,no,shared,shared,shared,yes,
+Update stock,adjustStock / ADJUST_STOCK,AdjustStock,no,shared,shared,shared,yes,scrap/waste via reason
+Move goods,transferStock / TRANSFER_STOCK,RequestStockTransfer,no,shared,shared,shared,yes,
+Return goods,returnGoods / RETURN_GOODS,ReturnGoods,no,shared,shared,shared,yes,
+Materials used,recordMaterialConsumption / RECORD_MATERIAL_CONSUMPTION,RecordMaterialConsumption,no,ManufacturingProductionFormSection,manufacturingProductionFormSection,lines+batch,yes,actual consume only
+Record output,recordProductionOutput / RECORD_PRODUCTION_OUTPUT,RecordProductionOutput,no,ManufacturingProductionFormSection,manufacturingProductionFormSection,lines+batch,yes,no FIFO invent
+Send job materials,dispatchCustody / DISPATCH_CUSTODY,DispatchCustody,no,ManufacturingCustodyFormSection,manufacturingCustodyFormSection,ownershipMode,yes,not a sale
+Receive job materials,receiveCustody / RECEIVE_CUSTODY,ReceiveCustody,no,ManufacturingCustodyFormSection,manufacturingCustodyFormSection,ownershipMode,yes,
+Production cost,allocateProductionCost / ALLOCATE_PRODUCTION_COST,AllocateProductionCost,no,ManufacturingCostFormSection,manufacturingCostFormSection,sourceJournalEntryId,yes,posted expense only
+Change a plan,—,—,no,not a /v1/biz cmd,not a /v1/biz cmd,—,no,V8.1 UX; no unauthorized planning cmd invented
+Share update,—,—,no,not a /v1/biz cmd,not a /v1/biz cmd,—,no,Activity/share deferred
+Review requests,—,—,no,not a /v1/biz cmd,not a /v1/biz cmd,—,no,approvals reuse gated utilities

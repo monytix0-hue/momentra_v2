@@ -79,6 +79,23 @@ struct BusinessMomentLanding: View {
                 onMasterData: onMasterData,
                 onBackToCompany: onBackToCompany
             )
+        } else if moment.momentType?.caseInsensitiveCompare("MANUFACTURING") == .orderedSame,
+                  !resolvedCompanyId.isEmpty {
+            ManufacturingSurfaceHost(
+                companyId: resolvedCompanyId,
+                companyName: companyName,
+                currencyCode: currencyCode,
+                moment: moment,
+                moments: moments,
+                destination: destination,
+                onSwitchMoment: onSwitchMoment,
+                onCreateAnother: onCreateAnother,
+                onQuickAdd: { action in
+                    if let onQuickAddAction { onQuickAddAction(action) } else { onQuickAdd() }
+                },
+                onMasterData: onMasterData,
+                onBackToCompany: onBackToCompany
+            )
         } else {
             genericLanding
         }

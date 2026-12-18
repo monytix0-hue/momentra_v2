@@ -1,0 +1,14 @@
+fixture,product_role,location,owner_kind,step,qty_delta,expected_on_hand,actual_source,verdict
+stock_A_B,raw,Shop Floor,COMPANY,opening,100,100,biz.inventory_balance,PASS
+stock_A_B,raw,Shop Floor,COMPANY,purchase_or_receive,+20,120_or_100_if_purchase_unavailable,HTTP+balance,PASS
+stock_A_B,raw,Shop Floor,COMPANY,consume,-40,rawBefore-40,RecordMaterialConsumption,PASS
+stock_A_B,finished,Shop Floor,COMPANY,output,+15,15,RecordProductionOutput,PASS
+stock_A_B,raw,Shop Floor,COMPANY,dup_consume,0,rawBefore-40,idempotency/ledger,PASS
+stock_A_B,raw,Shop Floor,COMPANY,scrap,-5,rawBefore-45_when_adjust_ok,AdjustStock SCRAP,PASS
+mto_C,raw,Shop Floor,COMPANY,opening+consume+output,fixture,within_source,Journey C,PASS
+job_D,raw,Shop Floor,COMPANY,dispatch_custody,-qty,company_onhand_down_external_up,DispatchCustody,PASS
+job_D,raw,processor_custody,COMPANY,receive_custody,+qty,lineage_preserved,ReceiveCustody,PASS
+cust_E,material,Shop Floor,CUSTOMER,receive_customer_owned,+qty,customer_balance_only,ReceiveCustody CUSTOMER_OWNED,PASS
+cust_E,material,Shop Floor,COMPANY,contamination_check,0,company_unchanged,Journey E asserts,PASS
+partial_G,raw,Shop Floor,COMPANY,partial_consume,subset,remaining_positive,Journey G,PASS
+concurr_I,raw,Shop Floor,COMPANY,competing_consume,exclusive,one_pass_one_fail_no_neg,Journey I,PASS

@@ -42,6 +42,47 @@ enum class BizQuickAddAction(
     // Transfer starts as a request; dispatch/receive are follow-on commands.
     TRANSFER_STOCK("RequestStockTransfer", "Move goods", "Request stock transfer between locations", false, true, true),
     RETURN_GOODS("ReturnGoods", "Return goods", "Source-linked return", false, false, true),
+    /** NXT-B06 Manufacturing production inventory. */
+    RECORD_MATERIAL_CONSUMPTION(
+        "RecordMaterialConsumption",
+        "Materials used",
+        "Actual material consumption into a production batch",
+        false,
+        true,
+        true,
+    ),
+    RECORD_PRODUCTION_OUTPUT(
+        "RecordProductionOutput",
+        "Record output",
+        "Accepted finished / semi-finished production output",
+        false,
+        true,
+        true,
+    ),
+    DISPATCH_CUSTODY(
+        "DispatchCustody",
+        "Send job materials",
+        "Outward custody — processor or customer-owned",
+        false,
+        true,
+        true,
+    ),
+    RECEIVE_CUSTODY(
+        "ReceiveCustody",
+        "Receive job materials",
+        "Inward custody — processed return or customer intake",
+        false,
+        true,
+        true,
+    ),
+    ALLOCATE_PRODUCTION_COST(
+        "AllocateProductionCost",
+        "Production cost",
+        "Allocate posted expense into WIP (JT_PRODUCTION_COST)",
+        false,
+        false,
+        true,
+    ),
 }
 
 object BusinessCommandEligibility {
@@ -80,6 +121,11 @@ object BusinessCommandEligibility {
                 BizQuickAddAction.ADJUST_STOCK,
                 BizQuickAddAction.TRANSFER_STOCK,
                 BizQuickAddAction.RETURN_GOODS,
+                BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION,
+                BizQuickAddAction.RECORD_PRODUCTION_OUTPUT,
+                BizQuickAddAction.DISPATCH_CUSTODY,
+                BizQuickAddAction.RECEIVE_CUSTODY,
+                BizQuickAddAction.ALLOCATE_PRODUCTION_COST,
             )
             "CLIENT_CAMPAIGN" -> listOf(
                 BizQuickAddAction.RECORD_SALE,
@@ -103,7 +149,6 @@ object BusinessCommandEligibility {
     fun showGstFields(action: BizQuickAddAction): Boolean = action.allowsGstFields && action.executable
 
     val deferredArchitectureOnly = listOf(
-        "AllocateProductionCost",
         "RejectRetailOrderCreation",
     )
 

@@ -19,3 +19,6 @@ Keep Retail Gate B open; Story remains B09.
 
 ## Stop
 Hold formal NXT-B06 kickoff until human review of this pack.
+
+## Update (NXT-B06 executed)
+Gate A Manufacturing foundation closed — see `docs/implementation/nxt-b06/NXT_B06_EXIT_REPORT.md` (Gate A PASS / Gate B PARTIAL / overall PARTIAL). Stop before NXT-B07.

@@ -15,6 +15,11 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
     case adjustStock
     case transferStock
     case returnGoods
+    case recordMaterialConsumption
+    case recordProductionOutput
+    case dispatchCustody
+    case receiveCustody
+    case allocateProductionCost
 
     var id: String { rawValue }
 
@@ -32,6 +37,11 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
         case .adjustStock: return "AdjustStock"
         case .transferStock: return "RequestStockTransfer"
         case .returnGoods: return "ReturnGoods"
+        case .recordMaterialConsumption: return "RecordMaterialConsumption"
+        case .recordProductionOutput: return "RecordProductionOutput"
+        case .dispatchCustody: return "DispatchCustody"
+        case .receiveCustody: return "ReceiveCustody"
+        case .allocateProductionCost: return "AllocateProductionCost"
         }
     }
 
@@ -49,6 +59,11 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
         case .adjustStock: return "Update stock"
         case .transferStock: return "Move goods"
         case .returnGoods: return "Return goods"
+        case .recordMaterialConsumption: return "Materials used"
+        case .recordProductionOutput: return "Record output"
+        case .dispatchCustody: return "Send job materials"
+        case .receiveCustody: return "Receive job materials"
+        case .allocateProductionCost: return "Production cost"
         }
     }
 
@@ -66,6 +81,11 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
         case .adjustStock: return "Count or reconcile stock"
         case .transferStock: return "Request stock transfer between locations"
         case .returnGoods: return "Source-linked return"
+        case .recordMaterialConsumption: return "Actual material consumption into a production batch"
+        case .recordProductionOutput: return "Accepted finished / semi-finished production output"
+        case .dispatchCustody: return "Outward custody — processor or customer-owned"
+        case .receiveCustody: return "Inward custody — processed return or customer intake"
+        case .allocateProductionCost: return "Allocate posted expense into WIP"
         }
     }
 
@@ -78,7 +98,9 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
 
     var isPhysicalMovement: Bool {
         switch self {
-        case .receiveGoods, .issueStock, .adjustStock, .transferStock: return true
+        case .receiveGoods, .issueStock, .adjustStock, .transferStock,
+             .recordMaterialConsumption, .recordProductionOutput, .dispatchCustody, .receiveCustody:
+            return true
         default: return false
         }
     }
@@ -106,6 +128,8 @@ enum BusinessCommandEligibility {
                 .recordSale, .recordPurchase, .collectMoney, .paySomeone, .recordExpense,
                 .customerOrder, .supplierOrder, .receiveGoods, .issueStock, .adjustStock,
                 .transferStock, .returnGoods,
+                .recordMaterialConsumption, .recordProductionOutput,
+                .dispatchCustody, .receiveCustody, .allocateProductionCost,
             ]
         case "CLIENT_CAMPAIGN":
             return [.recordSale, .collectMoney, .recordExpense, .paySomeone]
@@ -125,6 +149,6 @@ enum BusinessCommandEligibility {
     }
 
     static let deferredArchitectureOnly = [
-        "AllocateProductionCost", "RejectRetailOrderCreation",
+        "RejectRetailOrderCreation",
     ]
 }

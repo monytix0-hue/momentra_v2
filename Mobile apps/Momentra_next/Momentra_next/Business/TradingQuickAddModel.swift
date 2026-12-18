@@ -234,6 +234,8 @@ struct BizQuickAddFormDraft: Equatable {
     var effectiveDateChoice: String = "TODAY"
     var customDateIso: String = ""
     var notes: String = ""
+    var productionBatchId: String = ""
+    var custodyOwnershipMode: String = "OWNED"
 }
 
 enum TradingQuickAddEngine {
@@ -357,7 +359,9 @@ enum TradingQuickAddEngine {
                 return draft.receiveCostStatus == "KNOWN" ? parseDecimal(draft.receiveCostAmount) : nil
             case .adjustStock:
                 return draft.postFinancialGain ? parseDecimal(draft.gainAmount) : nil
-            case .issueStock, .transferStock, .returnGoods:
+            case .issueStock, .transferStock, .returnGoods,
+                 .recordMaterialConsumption, .recordProductionOutput,
+                 .dispatchCustody, .receiveCustody:
                 return nil
             default:
                 return parseDecimal(draft.quickAmount)
@@ -408,6 +412,30 @@ enum TradingQuickAddEngine {
             return validateTransferStock(draft)
         case .returnGoods:
             return validateReturnGoods(draft)
+        case .recordMaterialConsumption, .recordProductionOutput:
+            if (draft.locationId ?? "").isEmpty { return "Select a manufacturing location." }
+            if (draft.singleProductId ?? "").isEmpty { return "Select a material or product." }
+            if (draft.singleUomId ?? "").isEmpty { return "Select a unit." }
+            guard let qty = parseDecimal(draft.physicalQuantity), qty > 0 else {
+                return "Enter a quantity greater than zero."
+            }
+            return nil
+        case .dispatchCustody, .receiveCustody:
+            if (draft.locationId ?? "").isEmpty { return "Select a location." }
+            if (draft.partyId ?? "").isEmpty { return "Select a processor or customer." }
+            if (draft.singleProductId ?? "").isEmpty { return "Select a product or material." }
+            if (draft.singleUomId ?? "").isEmpty { return "Select a unit." }
+            guard let qty = parseDecimal(draft.physicalQuantity), qty > 0 else {
+                return "Enter a custody quantity greater than zero."
+            }
+            return nil
+        case .allocateProductionCost:
+            let source = draft.productionBatchId.isEmpty ? draft.recognitionId : draft.productionBatchId
+            guard isUuid(source) else { return "Enter the source expense journal entry UUID." }
+            guard let amount = parseDecimal(draft.quickAmount), amount > 0 else {
+                return "Enter an allocation amount greater than zero."
+            }
+            return nil
         }
     }
 
@@ -860,7 +888,76 @@ enum TradingQuickAddEngine {
             if let loc = draft.locationId, !loc.isEmpty { body["locationId"] = loc }
             if draft.unknownCostAcknowledged { body["unknownCostAcknowledged"] = true }
             return body
+
+        case .recordMaterialConsumption:
+            return buildProductionLinesPayload(draft: draft, effectiveOn: effectiveOn, consume: true)
+
+        case .recordProductionOutput:
+            return buildProductionLinesPayload(draft: draft, effectiveOn: effectiveOn, consume: false)
+
+        case .dispatchCustody, .receiveCustody:
+            var body: [String: Any] = [
+                "productId": draft.singleProductId ?? "",
+                "quantity": formatQty(parseDecimal(draft.physicalQuantity) ?? Decimal(0)),
+                "uomId": draft.singleUomId ?? "",
+                "locationId": draft.locationId ?? "",
+                "partyId": draft.partyId ?? "",
+                "ownershipMode": draft.custodyOwnershipMode,
+            ]
+            let batch = draft.productionBatchId.trimmingCharacters(in: .whitespacesAndNewlines)
+            if isUuid(batch) { body["productionBatchId"] = batch }
+            body["unknownCostAcknowledged"] = draft.unknownCostAcknowledged
+            if let effectiveOn { body["businessEffectiveOn"] = effectiveOn }
+            let notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !notes.isEmpty { body["notes"] = notes }
+            return body
+
+        case .allocateProductionCost:
+            let source = draft.productionBatchId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                ? draft.recognitionId.trimmingCharacters(in: .whitespacesAndNewlines)
+                : draft.productionBatchId.trimmingCharacters(in: .whitespacesAndNewlines)
+            var body: [String: Any] = [
+                "sourceJournalEntryId": source,
+                "amount": formatMoney(parseDecimal(draft.quickAmount) ?? Decimal(0)),
+                "currencyCode": currency,
+            ]
+            if let effectiveOn { body["businessEffectiveOn"] = effectiveOn }
+            return body
         }
+    }
+
+    private static func buildProductionLinesPayload(
+        draft: BizQuickAddFormDraft,
+        effectiveOn: String?,
+        consume: Bool
+    ) -> [String: Any] {
+        var body: [String: Any] = [:]
+        if let loc = draft.locationId, !loc.isEmpty { body["locationId"] = loc }
+        let lines: [[String: Any]] = {
+            let filtered = draft.lines.filter { !$0.productId.isEmpty }
+            if !filtered.isEmpty {
+                return filtered.map { line in
+                    [
+                        "productId": line.productId,
+                        "quantity": formatQty(parseDecimal(line.quantity) ?? Decimal(1)),
+                        "uomId": line.uomId,
+                    ]
+                }
+            }
+            return [[
+                "productId": draft.singleProductId ?? "",
+                "quantity": formatQty(parseDecimal(draft.physicalQuantity) ?? Decimal(1)),
+                "uomId": draft.singleUomId ?? "",
+            ]]
+        }()
+        body["lines"] = lines
+        let batch = draft.productionBatchId.trimmingCharacters(in: .whitespacesAndNewlines)
+        if isUuid(batch) { body["productionBatchId"] = batch }
+        if consume { body["unknownCostAcknowledged"] = draft.unknownCostAcknowledged }
+        if let effectiveOn { body["businessEffectiveOn"] = effectiveOn }
+        let notes = draft.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !notes.isEmpty { body["notes"] = notes }
+        return body
     }
 
     static func parseServerConfirmed(

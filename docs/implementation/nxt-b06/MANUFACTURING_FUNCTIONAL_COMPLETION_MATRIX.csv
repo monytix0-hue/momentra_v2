@@ -1,0 +1,17 @@
+area,capability,source_authority,backend_command,native_android,native_ios,gate_a,gate_b,notes
+Guided setup,unified MANUFACTURING moment,V8.1 + B02,setup-drafts/capabilities/activate,BusinessMomentCatalog stages,BusinessMomentCatalog stages,PASS,PARTIAL,SETUP_OPENING_BALANCES required
+Operating caps,STANDARD_PRODUCTION/MTO/GIVE/TAKE,V8.1 capabilities API,PUT capabilities,eligibility catalog,eligibility catalog,PASS,PARTIAL,single Moment not split nav
+Master data,products/locations/parties/UOM,B03 shared,CreateProduct/CreateLocation/CreateParty,shared master host,shared master host,PASS,PARTIAL,no invented BOM UI
+Stock production,consume materials,V8.1,RecordMaterialConsumption,QA form+payload,QA form+payload,PASS,PARTIAL,
+Stock production,accept output,V8.1,RecordProductionOutput,QA form+payload,QA form+payload,PASS,PARTIAL,UNKNOWN_COST layers
+Stock production,waste/scrap,V8.1,AdjustStock SCRAP,shared adjust,shared adjust,PASS,PARTIAL,
+MTO,customer order + production,V8.1,CreateCustomerOrder+consume/output+RecordSale,shared order/sale,shared order/sale,PASS,PARTIAL,order not auto-revenue
+Job work out,dispatch custody,V8.1,DispatchCustody,QA custody form,QA custody form,PASS,PARTIAL,not a sale
+Job work in,receive custody,V8.1,ReceiveCustody,QA custody form,QA custody form,PASS,PARTIAL,
+Customer-owned,CUSTOMER_OWNED mode,V8.1,Dispatch/ReceiveCustody ownershipMode,chip ownership,chip ownership,PASS,PARTIAL,no company inventory contamination
+Costing,allocate expense to WIP,V8.1,AllocateProductionCost,cost form,cost form,PASS,PARTIAL,no invented overhead
+Pulse,production pulse widgets,V8.1 HTML,trading-pulse reuse,ManufacturingSurfaceHost,ManufacturingSurfaceHost,PARTIAL,PARTIAL,dedicated mfg metrics limited
+Moments,plans/orders/work,V8.1,existing planning cmds only,surface host,surface host,PARTIAL,PARTIAL,no unauthorized target schema
+Life,materials/FG/parties/locations,V8.1,shared life reads,surface host,surface host,PARTIAL,PARTIAL,
+Memory,history/journal entry,V8.1,shared memory reads,surface host,surface host,PARTIAL,PARTIAL,Story B09
+GST boundary,no GST on consume/output/custody,V8.1,rejectIndependentGstFields,allowsGstFields=false,allowsGstFields=false,PASS,PASS,

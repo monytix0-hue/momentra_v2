@@ -184,6 +184,10 @@ data class BizQuickAddFormDraft(
     val stockReasonCode: String = "STOCK_COUNT",
     val stockConditionCode: String = "USABLE",
     val unknownCostAcknowledged: Boolean = false,
+    /** NXT-B06 custody: COMPANY_TO_PROCESSOR | CUSTOMER_OWNED */
+    val custodyOwnershipMode: String = "COMPANY_TO_PROCESSOR",
+    /** Optional production batch / source journal UUID for manufacturing commands. */
+    val productionBatchId: String = "",
     val postFinancialWriteOff: Boolean = false,
     val postFinancialGain: Boolean = false,
     val gainAmount: String = "",
@@ -364,7 +368,59 @@ object TradingQuickAddEngine {
             BizQuickAddAction.ADJUST_STOCK -> validateAdjustStock(draft)
             BizQuickAddAction.TRANSFER_STOCK -> validateTransferStock(draft)
             BizQuickAddAction.RETURN_GOODS -> validateReturnGoods(draft)
+            BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION,
+            BizQuickAddAction.RECORD_PRODUCTION_OUTPUT,
+            -> validateProductionLines(draft)
+            BizQuickAddAction.DISPATCH_CUSTODY,
+            BizQuickAddAction.RECEIVE_CUSTODY,
+            -> validateCustody(draft)
+            BizQuickAddAction.ALLOCATE_PRODUCTION_COST -> validateAllocateProductionCost(draft)
         }
+    }
+
+    private fun validateProductionLines(draft: BizQuickAddFormDraft): String? {
+        if (draft.locationId.isNullOrBlank()) return "Select a manufacturing location."
+        val lines = draft.lines.ifEmpty {
+            listOf(
+                BizQuickAddLineDraft(
+                    productId = draft.singleProductId.orEmpty(),
+                    productLabel = draft.singleProductLabel.orEmpty(),
+                    quantity = draft.physicalQuantity.ifBlank { "1" },
+                    uomId = draft.singleUomId.orEmpty(),
+                    uomLabel = draft.singleUomLabel.orEmpty(),
+                ),
+            )
+        }
+        if (lines.none { it.productId.isNotBlank() }) return "Select at least one material or product."
+        lines.forEachIndexed { i, line ->
+            if (line.productId.isBlank()) return "Select a product on line ${i + 1}."
+            if (line.uomId.isBlank()) return "Select a unit on line ${i + 1}."
+            val qty = parseDecimalOrNull(line.quantity)
+            if (qty == null || qty <= BigDecimal.ZERO) return "Enter a quantity > 0 on line ${i + 1}."
+        }
+        return null
+    }
+
+    private fun validateCustody(draft: BizQuickAddFormDraft): String? {
+        if (draft.locationId.isNullOrBlank()) return "Select a location."
+        if (draft.partyId.isNullOrBlank()) return "Select a processor or customer."
+        if (draft.singleProductId.isNullOrBlank()) return "Select a product or material."
+        if (draft.singleUomId.isNullOrBlank()) return "Select a unit."
+        val qty = parseDecimalOrNull(draft.physicalQuantity)
+        if (qty == null || qty <= BigDecimal.ZERO) return "Enter a custody quantity greater than zero."
+        if (draft.custodyOwnershipMode !in setOf("COMPANY_TO_PROCESSOR", "CUSTOMER_OWNED")) {
+            return "Choose ownership mode: company→processor or customer-owned."
+        }
+        return null
+    }
+
+    private fun validateAllocateProductionCost(draft: BizQuickAddFormDraft): String? {
+        if (!isUuid(draft.productionBatchId.ifBlank { draft.recognitionId })) {
+            return "Enter the source expense journal entry UUID."
+        }
+        val amount = parseDecimalOrNull(draft.quickAmount)
+        if (amount == null || amount <= BigDecimal.ZERO) return "Enter an allocation amount greater than zero."
+        return null
     }
 
     private fun validateSale(draft: BizQuickAddFormDraft): String? {
@@ -618,7 +674,77 @@ object TradingQuickAddEngine {
             BizQuickAddAction.ADJUST_STOCK -> buildAdjustStockPayload(draft, currency)
             BizQuickAddAction.TRANSFER_STOCK -> buildTransferPayload(momentId, draft)
             BizQuickAddAction.RETURN_GOODS -> buildReturnPayload(draft)
+            BizQuickAddAction.RECORD_MATERIAL_CONSUMPTION ->
+                buildProductionLinesPayload(draft, effectiveOn, consume = true)
+            BizQuickAddAction.RECORD_PRODUCTION_OUTPUT ->
+                buildProductionLinesPayload(draft, effectiveOn, consume = false)
+            BizQuickAddAction.DISPATCH_CUSTODY,
+            BizQuickAddAction.RECEIVE_CUSTODY,
+            -> buildCustodyPayload(draft, effectiveOn)
+            BizQuickAddAction.ALLOCATE_PRODUCTION_COST ->
+                buildAllocateProductionCostPayload(draft, currency, effectiveOn)
         }
+    }
+
+    private fun buildProductionLinesPayload(
+        draft: BizQuickAddFormDraft,
+        effectiveOn: String?,
+        consume: Boolean,
+    ): Map<String, Any?> = buildMap {
+        draft.locationId?.let { put("locationId", it) }
+        val lines = draft.lines.filter { it.productId.isNotBlank() }.ifEmpty {
+            listOf(
+                BizQuickAddLineDraft(
+                    productId = draft.singleProductId.orEmpty(),
+                    quantity = draft.physicalQuantity.ifBlank { "1" },
+                    uomId = draft.singleUomId.orEmpty(),
+                ),
+            )
+        }
+        put(
+            "lines",
+            lines.map { line ->
+                mapOf(
+                    "productId" to line.productId,
+                    "quantity" to formatQty(parseDecimalOrNull(line.quantity) ?: BigDecimal.ONE),
+                    "uomId" to line.uomId,
+                )
+            },
+        )
+        draft.productionBatchId.trim().takeIf { isUuid(it) }?.let { put("productionBatchId", it) }
+        if (consume) put("unknownCostAcknowledged", draft.unknownCostAcknowledged)
+        effectiveOn?.let { put("businessEffectiveOn", it) }
+        draft.notes.trim().takeIf { it.isNotEmpty() }?.let { put("notes", it) }
+    }
+
+    private fun buildCustodyPayload(
+        draft: BizQuickAddFormDraft,
+        effectiveOn: String?,
+    ): Map<String, Any?> = buildMap {
+        draft.locationId?.let { put("locationId", it) }
+        draft.singleProductId?.let { put("productId", it) }
+        put("quantity", formatQty(parseDecimalOrNull(draft.physicalQuantity) ?: BigDecimal.ONE))
+        draft.singleUomId?.let { put("uomId", it) }
+        draft.partyId?.let { put("partyId", it) }
+        put("ownershipMode", draft.custodyOwnershipMode)
+        draft.productionBatchId.trim().takeIf { isUuid(it) }?.let { put("productionBatchId", it) }
+        put("unknownCostAcknowledged", draft.unknownCostAcknowledged)
+        effectiveOn?.let { put("businessEffectiveOn", it) }
+        draft.notes.trim().takeIf { it.isNotEmpty() }?.let { put("notes", it) }
+    }
+
+    private fun buildAllocateProductionCostPayload(
+        draft: BizQuickAddFormDraft,
+        currency: String,
+        effectiveOn: String?,
+    ): Map<String, Any?> = buildMap {
+        put(
+            "sourceJournalEntryId",
+            draft.productionBatchId.trim().ifBlank { draft.recognitionId.trim() },
+        )
+        put("amount", formatMoney(parseDecimalOrNull(draft.quickAmount) ?: BigDecimal.ZERO))
+        put("currencyCode", currency)
+        effectiveOn?.let { put("businessEffectiveOn", it) }
     }
 
     private fun serializeCommercialLines(lines: List<BizQuickAddLineDraft>): List<Map<String, Any?>> =

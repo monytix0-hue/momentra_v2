@@ -1,11 +1,9 @@
 /**
- * AMD-INT-001 / C4 — AllocateProductionCost dependency disposition (Classification B)
- * & shared EXPENSE_CLEARING / WIP allocation infrastructure primitive verification.
+ * AMD-INT-001 / C4 — AllocateProductionCost + shared EXPENSE_CLEARING / WIP primitives.
  *
- * IMPORTANT: AllocateProductionCost remains DEACTIVATED in the public command registry
- * (not operationally ready; P7 Manufacturing + RecordExpense deferred).
+ * NXT-B06 activates AllocateProductionCost in the public command registry (Manufacturing).
  * These tests verify:
- * 1. AllocateProductionCost remains deactivated (501 BIZ_OPERATION_UNAVAILABLE) at /v1/biz/commands.
+ * 1. AllocateProductionCost is registered and classifies as executable.
  * 2. EXPENSE_CLEARING is strictly restricted to JT_PRODUCTION_COST lifecycle (no unrestricted posting).
  * 3. The shared infrastructure primitive (allocateProductionCostCommand) satisfies DEC-INT-EXP-CLEAR-01
  *    using test-only fixture journals: zero EXPENSE_CLEARING residual, partial + full allocation,
@@ -132,15 +130,16 @@ describe('AMD-INT-001 C4 AllocateProductionCost dependency & shared clearing pri
     await closePool();
   });
 
-  it('AllocateProductionCost remains deactivated at command registry and HTTP gateway (Classification B)', async () => {
+  it('AllocateProductionCost is activated at command registry (NXT-B06 Manufacturing)', async () => {
     assert.ok(
-      !(P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('AllocateProductionCost'),
-      'AllocateProductionCost must remain excluded from P28_IMPLEMENTED_COMMANDS'
+      (P28_IMPLEMENTED_COMMANDS as readonly string[]).includes('AllocateProductionCost'),
+      'AllocateProductionCost must be included in P28_IMPLEMENTED_COMMANDS after NXT-B06'
     );
-    assert.equal(classifyCommand('AllocateProductionCost').state, 'UNSUPPORTED');
+    assert.equal(classifyCommand('AllocateProductionCost').state, 'EXECUTABLE');
 
-    const owner = `c4-deact-${randomUUID()}`;
+    const owner = `c4-act-${randomUUID()}`;
     const { companyId, momentId } = await setupCompanyAndMoment(owner);
+    // Missing/invalid source expense still fails closed — not UNSUPPORTED_COMMAND.
     const res = await request(app)
       .post('/v1/biz/commands')
       .set(auth(owner))
@@ -156,8 +155,8 @@ describe('AMD-INT-001 C4 AllocateProductionCost dependency & shared clearing pri
           currencyCode: 'INR',
         },
       });
-    assert.equal(res.status, 400, JSON.stringify(res.body));
-    assert.equal(res.body.details?.reasonCode, 'UNSUPPORTED_COMMAND');
+    assert.notEqual(res.body.details?.reasonCode, 'UNSUPPORTED_COMMAND');
+    assert.ok([400, 404].includes(res.status), JSON.stringify(res.body));
   });
 
   it('EXPENSE_CLEARING rejects unrestricted journal postings outside JT_PRODUCTION_COST', async () => {

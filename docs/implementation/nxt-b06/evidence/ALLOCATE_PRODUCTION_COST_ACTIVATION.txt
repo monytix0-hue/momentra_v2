@@ -1,0 +1,92 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (11) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ⌁ auth for agents [www.vestauth.com]
+{"timestamp":"2026-12-18T13:47:34.493Z","level":"info","requestId":"1b6d980b-0cb2-40e0-b065-71d9ac84f4b0","correlationId":"1b6d980b-0cb2-40e0-b065-71d9ac84f4b0","route":"/companies","method":"POST","status":201,"durationMs":26,"canonicalUserId":"438a2cbf-2d51-5e77-963b-eead1d864902"}
+{"timestamp":"2026-12-18T13:47:34.509Z","level":"info","requestId":"61f929d2-1301-4dcb-8343-0f38f44b30db","correlationId":"61f929d2-1301-4dcb-8343-0f38f44b30db","route":"/companies/:companyId/setup-drafts","method":"POST","status":201,"durationMs":12,"canonicalUserId":"438a2cbf-2d51-5e77-963b-eead1d864902"}
+{"timestamp":"2026-12-18T13:47:34.518Z","level":"info","requestId":"03c36c9e-5e2a-4ce5-9c43-82d53d33ab6e","correlationId":"03c36c9e-5e2a-4ce5-9c43-82d53d33ab6e","route":"/moments/:momentId/capabilities","method":"PUT","status":200,"durationMs":8,"canonicalUserId":"438a2cbf-2d51-5e77-963b-eead1d864902"}
+{"timestamp":"2026-12-18T13:47:34.526Z","level":"info","requestId":"40cbb190-0275-4c32-8106-4fb046a1fcfd","correlationId":"40cbb190-0275-4c32-8106-4fb046a1fcfd","route":"/moments/:momentId/activate","method":"POST","status":200,"durationMs":6,"canonicalUserId":"438a2cbf-2d51-5e77-963b-eead1d864902"}
+{"level":"warn","msg":"app_error","correlationId":"60c58478-fdad-4630-944f-7dc11cc5637d","route":"/v1/biz/commands","method":"POST","status":404,"errorCode":"RESOURCE_NOT_FOUND","message":"Posted expense journal not found."}
+{"timestamp":"2026-12-18T13:47:34.541Z","level":"warn","requestId":"60c58478-fdad-4630-944f-7dc11cc5637d","correlationId":"60c58478-fdad-4630-944f-7dc11cc5637d","route":"/commands","method":"POST","status":404,"durationMs":13,"canonicalUserId":"438a2cbf-2d51-5e77-963b-eead1d864902"}
+▶ AMD-INT-001 C4 AllocateProductionCost dependency & shared clearing primitive
+  ✔ AllocateProductionCost is activated at command registry (NXT-B06 Manufacturing) (91.953832ms)
+{"timestamp":"2026-12-18T13:47:34.549Z","level":"info","requestId":"75f2184c-5317-495d-94df-f6b19db0c483","correlationId":"75f2184c-5317-495d-94df-f6b19db0c483","route":"/companies","method":"POST","status":201,"durationMs":5,"canonicalUserId":"57494af9-12c2-5419-ac0e-1a6aac708f7c"}
+{"timestamp":"2026-12-18T13:47:34.556Z","level":"info","requestId":"ba983214-e4cb-4af9-b90a-389081c47374","correlationId":"ba983214-e4cb-4af9-b90a-389081c47374","route":"/companies/:companyId/setup-drafts","method":"POST","status":201,"durationMs":6,"canonicalUserId":"57494af9-12c2-5419-ac0e-1a6aac708f7c"}
+{"timestamp":"2026-12-18T13:47:34.564Z","level":"info","requestId":"49963eb2-784d-47d0-a7c4-93e57194490d","correlationId":"49963eb2-784d-47d0-a7c4-93e57194490d","route":"/moments/:momentId/capabilities","method":"PUT","status":200,"durationMs":7,"canonicalUserId":"57494af9-12c2-5419-ac0e-1a6aac708f7c"}
+{"timestamp":"2026-12-18T13:47:34.571Z","level":"info","requestId":"d267fdef-b577-4652-8732-e4310034696f","correlationId":"d267fdef-b577-4652-8732-e4310034696f","route":"/moments/:momentId/activate","method":"POST","status":200,"durationMs":6,"canonicalUserId":"57494af9-12c2-5419-ac0e-1a6aac708f7c"}
+  ✔ EXPENSE_CLEARING rejects unrestricted journal postings outside JT_PRODUCTION_COST (32.031767ms)
+{"timestamp":"2026-12-18T13:47:34.581Z","level":"info","requestId":"f207e1cf-aaf4-4df9-ad48-982cf6f66e50","correlationId":"f207e1cf-aaf4-4df9-ad48-982cf6f66e50","route":"/companies","method":"POST","status":201,"durationMs":5,"canonicalUserId":"80b0a6d7-fca3-577d-919c-2a5064720dce"}
+{"timestamp":"2026-12-18T13:47:34.588Z","level":"info","requestId":"429915f6-caeb-4001-ab6e-9cb21dde595e","correlationId":"429915f6-caeb-4001-ab6e-9cb21dde595e","route":"/companies/:companyId/setup-drafts","method":"POST","status":201,"durationMs":6,"canonicalUserId":"80b0a6d7-fca3-577d-919c-2a5064720dce"}
+{"timestamp":"2026-12-18T13:47:34.594Z","level":"info","requestId":"059b4170-ae8a-456b-b345-7b94ff860239","correlationId":"059b4170-ae8a-456b-b345-7b94ff860239","route":"/moments/:momentId/capabilities","method":"PUT","status":200,"durationMs":6,"canonicalUserId":"80b0a6d7-fca3-577d-919c-2a5064720dce"}
+{"timestamp":"2026-12-18T13:47:34.600Z","level":"info","requestId":"12647d8b-4610-47b3-a257-0ea0b9d6f215","correlationId":"12647d8b-4610-47b3-a257-0ea0b9d6f215","route":"/moments/:momentId/activate","method":"POST","status":200,"durationMs":5,"canonicalUserId":"80b0a6d7-fca3-577d-919c-2a5064720dce"}
+{"timestamp":"2026-12-18T13:47:34.605Z","level":"info","requestId":"fced0862-f893-43da-bfca-ae764575037f","correlationId":"fced0862-f893-43da-bfca-ae764575037f","route":"/companies","method":"POST","status":201,"durationMs":4,"canonicalUserId":"d3e22b1a-767f-5ef9-be3e-f7753e945837"}
+{"timestamp":"2026-12-18T13:47:34.611Z","level":"info","requestId":"5599ace9-c570-4f31-bcad-1630814e975d","correlationId":"5599ace9-c570-4f31-bcad-1630814e975d","route":"/companies/:companyId/setup-drafts","method":"POST","status":201,"durationMs":5,"canonicalUserId":"d3e22b1a-767f-5ef9-be3e-f7753e945837"}
+{"timestamp":"2026-12-18T13:47:34.617Z","level":"info","requestId":"12415620-6ccd-443f-8fd1-ef61e2082d2f","correlationId":"12415620-6ccd-443f-8fd1-ef61e2082d2f","route":"/moments/:momentId/capabilities","method":"PUT","status":200,"durationMs":5,"canonicalUserId":"d3e22b1a-767f-5ef9-be3e-f7753e945837"}
+{"timestamp":"2026-12-18T13:47:34.623Z","level":"info","requestId":"60c7ac78-d03f-41a3-abe5-2fe3f56897e0","correlationId":"60c7ac78-d03f-41a3-abe5-2fe3f56897e0","route":"/moments/:momentId/activate","method":"POST","status":200,"durationMs":5,"canonicalUserId":"d3e22b1a-767f-5ef9-be3e-f7753e945837"}
+  ✔ shared clearing primitive enforces atomic zero-residual clearing, over-allocation block, and concurrency (103.877151ms)
+✔ AMD-INT-001 C4 AllocateProductionCost dependency & shared clearing primitive (261.250735ms)
+◇ injected env (1) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (11) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+▶ WP-P2.9-C event delivery integrity checkpoint
+  ✖ exact inventory: 39 REGISTERED + 20 EXTENSION + 1 SECURITY; 54 commands
+  ✖ concurrent dispatcher claims: no overlapping ownership
+  ✖ stale claimant cannot finalize after reclaim by another dispatcher
+  ✖ crash-after-publish: enqueue without ack, recover, stable event identity
+  ✖ consumer crash A: fail before commit, retry commits once
+  ✖ consumer crash B: succeed then redelivery skips without second effect
+✖ WP-P2.9-C event delivery integrity checkpoint (34.033511ms)
+ℹ tests 9
+ℹ suites 2
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 6
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1183.736604
+
+✖ failing tests:
+
+test at tests/biz-events-outbox-checkpoint.test.ts:112:3
+✖ exact inventory: 39 REGISTERED + 20 EXTENSION + 1 SECURITY; 54 commands
+  'test did not finish before its parent and was cancelled'
+
+test at tests/biz-events-outbox-checkpoint.test.ts:146:3
+✖ concurrent dispatcher claims: no overlapping ownership
+  'test did not finish before its parent and was cancelled'
+
+test at tests/biz-events-outbox-checkpoint.test.ts:182:3
+✖ stale claimant cannot finalize after reclaim by another dispatcher
+  'test did not finish before its parent and was cancelled'
+
+test at tests/biz-events-outbox-checkpoint.test.ts:224:3
+✖ crash-after-publish: enqueue without ack, recover, stable event identity
+  'test did not finish before its parent and was cancelled'
+
+test at tests/biz-events-outbox-checkpoint.test.ts:299:3
+✖ consumer crash A: fail before commit, retry commits once
+  'test did not finish before its parent and was cancelled'
+
+test at tests/biz-events-outbox-checkpoint.test.ts:350:3
+✖ consumer crash B: succeed then redelivery skips without second effect
+  'test did not finish before its parent and was cancelled'
+
+test at tests/biz-events-outbox-checkpoint.test.ts:93:1
+✖ WP-P2.9-C event delivery integrity checkpoint (34.033511ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '56380' !== '56379'
+  
+      at SuiteContext.<anonymous> (/mnt/Coding/momentra/backend/api/tests/biz-events-outbox-checkpoint.test.ts:102:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestHook.run (node:internal/test_runner/test:1409:7)
+      at async Suite.runHook (node:internal/test_runner/test:1289:9)
+      at async Suite.run (node:internal/test_runner/test:1899:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '56380',
+    expected: '56379',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
