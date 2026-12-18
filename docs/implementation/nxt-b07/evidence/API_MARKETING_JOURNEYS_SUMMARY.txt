@@ -1,0 +1,9 @@
+17:  ✔ Journey A — Client Campaign setup + activation (156.220883ms)
+31:  ✔ Journey B — Own Business Campaign setup without external client (86.227329ms)
+48:  ✔ Journey D+E — Client spend, invoice, partial+final collection recon (134.313476ms)
+65:  ✔ Journey F — Own Business rejects client commercial ops; spend allowed (95.140567ms)
+79:  ✔ Journey H — attributed outcome note must not auto-post sale/inventory (72.155072ms)
+95:  ✔ Journey K — competing CollectMoney cannot over-settle client receivable (104.752165ms)
+119:  ✔ Journey M — tenant isolation on Client invoice (138.709904ms)
+121:ℹ tests 7
+123:ℹ pass 7

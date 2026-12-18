@@ -1,0 +1,12 @@
+logical_action,moment_types,BizQuickAddAction,commandType,core_vs_extend,android,ios,executable,notes
+Record client invoice,CLIENT_CAMPAIGN,RECORD_SALE,RecordSale,core_10,shared sale sheet,shared,yes,QA-05; Own forbidden server+UI
+Record collection,CLIENT_CAMPAIGN,COLLECT_MONEY,CollectMoney,core_10,shared collect sheet,shared,yes,QA-06; Own COLLECTION forbidden
+Record campaign expense,CLIENT_CAMPAIGN|OWN_BUSINESS_CAMPAIGN,RECORD_EXPENSE,RecordExpense,core_10|core_8,shared expense sheet,shared,yes,no independent GST fields
+Pay vendor / settle payable,CLIENT_CAMPAIGN|OWN_BUSINESS_CAMPAIGN,PAY_SOMEONE,PaySomeone,core_10|core_8,shared pay sheet,shared,yes,Own vendor settle allowed
+Record campaign activity,CLIENT|OWN,—,—,core logical,unavailable gated,unavailable gated,no,needs approved activity cmd — do not invent
+Record creative / deliverable,CLIENT|OWN,—,—,extend entry,unavailable gated,unavailable gated,no,approval package
+Content calendar entry,CLIENT|OWN,—,—,extend entry,unavailable gated,unavailable gated,no,no social publish integrations
+Record campaign result / observation,CLIENT|OWN,—,—,core logical,unavailable gated,unavailable gated,no,RecordCampaignResult not in P28
+Master data (party/channel),CLIENT|OWN,via MasterDataHost,CreateCustomer/CreateSupplier/CreateChannel,extend,shared masters,shared,yes,existing B03
+Approvals utility,CLIENT|OWN,shared approval queue,existing approval cmds,extend,BusinessQuickAddHost utilities,shared,partial,policy config per setup notes
+Attributed sales note,OWN,—,must not RecordSale,core restriction,UI hidden,UI hidden,n/a,Journey H verifies no auto inventory

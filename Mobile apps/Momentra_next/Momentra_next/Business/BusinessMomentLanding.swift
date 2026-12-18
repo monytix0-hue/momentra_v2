@@ -96,6 +96,25 @@ struct BusinessMomentLanding: View {
                 onMasterData: onMasterData,
                 onBackToCompany: onBackToCompany
             )
+        } else if let type = moment.momentType,
+                  (type.caseInsensitiveCompare("CLIENT_CAMPAIGN") == .orderedSame ||
+                    type.caseInsensitiveCompare("OWN_BUSINESS_CAMPAIGN") == .orderedSame),
+                  !resolvedCompanyId.isEmpty {
+            MarketingSurfaceHost(
+                companyId: resolvedCompanyId,
+                companyName: companyName,
+                currencyCode: currencyCode,
+                moment: moment,
+                moments: moments,
+                destination: destination,
+                onSwitchMoment: onSwitchMoment,
+                onCreateAnother: onCreateAnother,
+                onQuickAdd: { action in
+                    if let onQuickAddAction { onQuickAddAction(action) } else { onQuickAdd() }
+                },
+                onMasterData: onMasterData,
+                onBackToCompany: onBackToCompany
+            )
         } else {
             genericLanding
         }

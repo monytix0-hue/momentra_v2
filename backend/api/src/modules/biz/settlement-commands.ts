@@ -55,7 +55,8 @@ async function assertSettlementActor(
   client: PoolClient,
   ctx: RequestContext,
   companyId: string,
-  momentId: string
+  momentId: string,
+  kind: 'COLLECTION' | 'PAYMENT'
 ) {
   const { company, membership } = await assertActiveCompanyMember(client, ctx, companyId);
   if (company.status !== 'ACTIVE') {
@@ -70,10 +71,12 @@ async function assertSettlementActor(
       reasonCode: 'MOMENT_NOT_ACTIVE',
     });
   }
-  if (moment.momentType === 'OWN_BUSINESS_CAMPAIGN') {
+  // Own Business Campaign: forbid client collections only. Vendor PaySomeone remains allowed
+  // so campaign spend can settle without inventing client receivables.
+  if (moment.momentType === 'OWN_BUSINESS_CAMPAIGN' && kind === 'COLLECTION') {
     throw new AppError(
       ErrorCode.GOVERNANCE_DENIED,
-      'Client collection/payment is forbidden for Own Business Campaign.',
+      'Client collection is forbidden for Own Business Campaign.',
       403,
       { reasonCode: 'OWN_CAMPAIGN_COLLECTION_FORBIDDEN' }
     );
@@ -323,7 +326,7 @@ async function settle(
 ) {
   const companyId = body.companyId;
   const momentId = body.momentId;
-  await assertSettlementActor(client, ctx, companyId, momentId);
+  await assertSettlementActor(client, ctx, companyId, momentId, kind);
 
   const company = await loadCompany(client, companyId);
   if (!company) throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Company not found.', 404);

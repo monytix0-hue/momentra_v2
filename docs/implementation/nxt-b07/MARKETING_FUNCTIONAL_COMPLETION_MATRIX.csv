@@ -1,0 +1,21 @@
+area,capability,source_authority,backend_command,native_android,native_ios,gate_a,gate_b,notes
+Two-Moment lock,CLIENT vs OWN types,Marketing V6.0,moment-types + setup-drafts,BusinessMomentCatalog distinct stages,BusinessMomentCatalog distinct stages,PASS,PARTIAL,not a cosmetic toggle
+Guided setup Client,external client through activate,V6.0 + marketing setup.html,CreateMomentSetupDraft/Update/Activate,BusinessGuidedSetupHost,BusinessGuidedSetupHost,PASS,PARTIAL,audience/schedule/approvals/commercial stages
+Guided setup Own,no external client,V6.0,same,Own stages without client/commercial,same,PASS,PARTIAL,MKT_CLIENT_INVOICE rejected
+Pulse Client,spend/billing/AR widgets,V1.0 HTML,trading-pulse facts,MarketingSurfaceHost Client branch,MarketingSurfaceHost,PARTIAL,PARTIAL,no invented ROAS
+Pulse Own,spend only; hide AR,V6.0 Own,trading-pulse,Own branch hides receivable,same,PASS,PARTIAL,
+Moments,plan/execution surfaces,V6.0,lifecycle only,MarketingSurfaceHost Moments,same,PARTIAL,PARTIAL,no invented publish integrations
+Quick Adds Client,core commercial+spend,V6.0 ten logical,RecordSale/CollectMoney/RecordExpense/PaySomeone,eligibility 4 executable,same,PASS,PARTIAL,creative/result entry points gated
+Quick Adds Own,spend+vendor settle,V6.0 eight logical,RecordExpense/PaySomeone,eligibility 2 executable,same,PASS,PARTIAL,no sale/collect UI
+Campaign spend,P0 expense,V6.0,RecordExpense,shared QA sheet,shared,PASS,PARTIAL,no independent GST on expense
+Client invoice,QA-05,V6.0,RecordSale on CLIENT_CAMPAIGN,RECORD_SALE,same,PASS,PARTIAL,agency fee not inventory sale
+Client collection,QA-06,V6.0,CollectMoney,COLLECT_MONEY,same,PASS,PARTIAL,separate from invoice revenue
+Own restrictions,reject client commercial,V6.0,commercial+settlement guards,UI hides + API 403,same,PASS,PASS,
+Attribution,observed results != accounting,V6.0,no RecordCampaignResult,H journey blocks sale,same,PASS,PARTIAL,approval package for result cmd
+Budgets/targets,setup notes + revisions,V6.0 + B04.3,setupConfig notes only,setup stages,setup stages,PARTIAL,PARTIAL,no new target migrations
+Creative/calendar/media,approved screens,V1.0/V6.0,unsupported → unavailable,gated copy,gated copy,PARTIAL,PARTIAL,no ad-platform integrations
+Permissions/approvals,role + policy,V6.0,existing approval foundation,shared utilities,shared,PARTIAL,PARTIAL,campaign-specific policies deferred
+Life,clients/vendors/channels profiles,V6.0,shared masters + life,MarketingSurfaceHost Life,same,PARTIAL,PARTIAL,Client-only client profiles
+Memory,history/journal,V6.0,shared memory reads,MarketingSurfaceHost Memory,same,PARTIAL,PARTIAL,Story B09; Own hides client billing summaries
+Analytics,cost-per-result etc,V6.0,authoritative projections only,no local invented engine,same,PARTIAL,PARTIAL,insufficient evidence → unavailable
+Financial integrity,idempotency/concurrency,V6.0,journeys D+E K,API tests,API tests,PASS,PARTIAL,

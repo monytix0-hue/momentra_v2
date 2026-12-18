@@ -1,0 +1,14 @@
+fixture,moment_type,step,expected,actual_source,verdict,notes
+client_DE,CLIENT_CAMPAIGN,opening_cash_seed,500000_company,Trading companion RecordOpeningCash,PASS,campaign cannot RecordOpeningCash
+client_DE,CLIENT_CAMPAIGN,spend,30000_expense,RecordExpense+journal,PASS,vendor associated
+client_DE,CLIENT_CAMPAIGN,invoice,80000_sale,RecordSale,PASS,agency fee not stock
+client_DE,CLIENT_CAMPAIGN,collect_partial,50000,CollectMoney,PASS,AR reduced
+client_DE,CLIENT_CAMPAIGN,collect_final,30000,CollectMoney,PASS,obligation settled
+client_DE,CLIENT_CAMPAIGN,budget_vs_spend_vs_AR,distinct,recon assert,PASS,not interchangeable
+client_K,CLIENT_CAMPAIGN,competing_collect,one_pass_one_fail,CollectMoney x2,PASS,no over-settle
+own_F,OWN_BUSINESS_CAMPAIGN,RecordSale,403,commercial-commands,PASS,OWN_CAMPAIGN_SALE_FORBIDDEN
+own_F,OWN_BUSINESS_CAMPAIGN,CollectMoney,403,settlement-commands,PASS,OWN_CAMPAIGN_COLLECTION_FORBIDDEN
+own_F,OWN_BUSINESS_CAMPAIGN,RecordExpense,200,RecordExpense,PASS,spend allowed
+own_H,OWN_BUSINESS_CAMPAIGN,fake_attributed_sale,403_no_inventory,RecordSale attempt,PASS,no auto stock
+own_B,OWN_BUSINESS_CAMPAIGN,MKT_CLIENT_INVOICE,reject,capabilities PUT,PASS,
+tenant_M,CLIENT_CAMPAIGN,cross_company_invoice,deny,404/deny,PASS,

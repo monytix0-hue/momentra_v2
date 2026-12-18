@@ -30,11 +30,18 @@ class BusinessMomentCatalogTest {
         val own = BusinessMomentCatalog.byApiCode("OWN_BUSINESS_CAMPAIGN")
         assertNotNull(client)
         assertNotNull(own)
-        assertFalse(client!!.stages.any { it.id == "client" && own!!.stages.any { s -> s.id == "client" } && false })
-        assertTrue(client.stages.any { it.id == "client" })
+        assertTrue(client!!.stages.any { it.id == "client" })
+        assertTrue(client.stages.any { it.id == "commercial" })
+        assertTrue(client.stages.any { it.id == "audience" })
+        assertTrue(client.stages.any { it.id == "schedule" })
+        assertTrue(client.stages.any { it.id == "approvals" })
         assertTrue(own!!.stages.any { it.id == "brand" })
+        assertTrue(own.stages.any { it.id == "audience" })
+        assertTrue(own.stages.any { it.id == "approvals" })
         assertFalse(own.stages.any { it.id == "client" })
         assertFalse(own.stages.any { it.id == "commercial" })
+        assertEquals("review", client.stages.last().id)
+        assertEquals("review", own.stages.last().id)
     }
 
     @Test

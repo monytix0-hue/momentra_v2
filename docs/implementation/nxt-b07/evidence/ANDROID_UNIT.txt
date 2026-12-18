@@ -1,0 +1,6 @@
+BusinessMomentCatalogTest: tests=4 failures=0 errors=0 skipped=0
+PASS marketingTypes_areDistinct
+PASS fiveCanonicalTypes_present
+PASS manufacturing_isUnifiedNotSplitStdMto
+PASS trading_hasCapabilityAndReviewStages
+timestamp=2026-12-18T13:57:52Z

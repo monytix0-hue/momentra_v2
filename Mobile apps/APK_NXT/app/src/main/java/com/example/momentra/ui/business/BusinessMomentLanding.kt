@@ -111,6 +111,30 @@ fun BusinessMomentLanding(
         )
         return
     }
+    if (
+        (
+            moment.momentType.equals("CLIENT_CAMPAIGN", ignoreCase = true) ||
+                moment.momentType.equals("OWN_BUSINESS_CAMPAIGN", ignoreCase = true)
+            ) &&
+        resolvedCompanyId.isNotBlank()
+    ) {
+        MarketingSurfaceHost(
+            companyId = resolvedCompanyId,
+            companyName = companyName,
+            currencyCode = currencyCode,
+            moment = moment,
+            moments = moments,
+            destination = destination,
+            repo = repo,
+            onSwitchMoment = onSwitchMoment,
+            onCreateAnother = onCreateAnother,
+            onQuickAdd = onQuickAddAction,
+            onMasterData = onMasterData,
+            onBackToCompany = onBackToCompany,
+            modifier = modifier,
+        )
+        return
+    }
 
     val spec = BusinessMomentCatalog.byApiCode(moment.momentType.orEmpty())
     val surfaceLabel = when (destination) {

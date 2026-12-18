@@ -15,10 +15,11 @@ RETAIL_STORE,New Customer/Purchase Order,Retail V6.0 obsolete23,Explicitly block
 MANUFACTURING,Plan/start production,Mfg V8.1,Preserve source lineage,TBD production cmds,PER_CONTRACT,YES_ON_AUTHORIZED,Cost rules; AllocateProductionCost NOT activated,GAP
 MANUFACTURING,Job work give/take,Mfg V8.1,Optional; custody ≠ ownership,TBD,PER_CONTRACT,CUSTODY_TAGS,NO_UNAPPROVED_COGS,CONTRACT_ONLY
 MANUFACTURING,Add material/product,Mfg + masters,Master create,CreateMaterial CreateProduct,NO,NO,NO,BACKEND_PRESENT
-CLIENT_CAMPAIGN,Campaign activity/creative/result,Marketing V6.0,Client commercial allowed,TBD,PER_CONTRACT,NO_AUTO_STOCK,Client invoice/collection allowed when approved,GAP
-CLIENT_CAMPAIGN,Client invoice/collection,Marketing V6.0,External client AR,TBD,PER_CONTRACT,NO,AR,GAP
-OWN_BUSINESS_CAMPAIGN,Campaign activity/spend,Marketing V6.0,Own promotion only,TBD,PER_CONTRACT,NO,Marketing spend,GAP
-OWN_BUSINESS_CAMPAIGN,Client invoice/collection/receivable,Marketing V6.0 + capability catalog,FORBIDDEN,MKT_CLIENT_INVOICE forbidden,N/A,N/A,N/A,BACKEND_FORBID_PRESENT
-OWN_BUSINESS_CAMPAIGN,Marketing-attributed sales,Marketing V6.0,Not automatic accounting sales,N/A,N/A,N/A,MUST_NOT_AUTO_POST_SALE,INVARIANT
+CLIENT_CAMPAIGN,Campaign activity/creative/result,Marketing V6.0,Client commercial allowed; result cmd not invented,RecordCampaignResult MISSING (approval package),PER_CONTRACT,NO_AUTO_STOCK,Client invoice/collection when approved,GAP_APPROVAL
+CLIENT_CAMPAIGN,Client invoice/collection,Marketing V6.0,External client AR,RecordSale + CollectMoney,PER_CONTRACT,NO,AR,NXT_B07_PASS
+CLIENT_CAMPAIGN,Campaign spend / vendor pay,Marketing V6.0,Expense + PaySomeone,RecordExpense + PaySomeone,NO_INDEPENDENT_GST,NO,Expense/AP settle,NXT_B07_PASS
+OWN_BUSINESS_CAMPAIGN,Campaign activity/spend,Marketing V6.0,Own promotion only; activity/result cmds gated,RecordExpense + PaySomeone,NO_INDEPENDENT_GST,NO,Marketing spend,NXT_B07_PARTIAL
+OWN_BUSINESS_CAMPAIGN,Client invoice/collection/receivable,Marketing V6.0 + capability catalog,FORBIDDEN,RecordSale/CollectMoney + MKT_CLIENT_INVOICE forbidden,N/A,N/A,N/A,NXT_B07_PASS
+OWN_BUSINESS_CAMPAIGN,Marketing-attributed sales,Marketing V6.0,Not automatic accounting sales,N/A,N/A,N/A,MUST_NOT_AUTO_POST_SALE,NXT_B07_PASS
 SHARED,Idempotent save,Master + biz router,Repeated commands must not duplicate effects,Idempotency-Key on mutations,N/A,N/A,N/A,PLATFORM_PRESENT
 MARKETING_SUPPORT,quickadds v6.6 ten vs eight,supporting HTML vs V6.0 DOCX,DOCX interpretation: ten logical core types not all hub buttons,N/A,N/A,N/A,N/A,CONFLICT_LOGGED
