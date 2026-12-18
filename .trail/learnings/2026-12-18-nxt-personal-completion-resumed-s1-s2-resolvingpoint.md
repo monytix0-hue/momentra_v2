@@ -3,7 +3,7 @@ title: "NXT Personal completion resumed: S1/S2 and bill dup-pay closed; Personal
 author: Resolvingpoint-dot
 date: 2026-12-18
 branch: business-v4-clean
-cost: { minutes: 90, tokens: 1309294 }
+cost: { minutes: 166, tokens: 3236564 }
 id: l-5e1168ea
 scope: repo
 status: active
@@ -30,6 +30,8 @@ NXT-03.3 local checkpoint committed as 9812b552 (S1/S2 + evidence). Concurrent m
 Slice 1 for the Community vertical is scoped to **full Trip-level depth**, with the finished Trip vertical as the depth reference — NOT a thin single-template pilot. Concretely: all 8 Community type cards stay selectable in the 4-step setup, and every Community record kind (activities, rsvp, issues, initiatives, resources, reservations, shifts, committees, funds, fees, claims, help, feedback, linkedMoments, documents) is wired end-to-end via the generic group_record path. Backend is the anchor; Android leads, iOS mirrors.
 NXT-03.4 concurrent mark-paid must claim the unpaid bill under FOR UPDATE before createPersonalLifeExpense. Lost claim throws VERSION_CONFLICT so runCommand rolls back — never create-then-void. Orphan void is not proof of atomic financial correctness.
 Community V2.3 Slice 1 (backend anchor) needs zero new backend code or migration. Cause: the generic GROUP create path inserts group_moment_context from the moment type's category_code; COMMUNITY_COORDINATION is a valid group_family (V004 CHECK); and V135's group_record kind CHECK already lists all 15 Community kinds matching KINDS_BY_TYPE[COMMUNITY_COORDINATION]. Choice: defer V138 to Slice 2 money ledger rather than create it speculatively. Only app delta this session: explicit COMMUNITY_COORDINATION adapter branch (replacing bare catch-all) on both GroupVerticalCatalog.kt (APK_NXT) and GroupVerticalCatalog.swift (Momentra_next), both uncommitted pending execution approval.
+APK_NXT / Momentra_next Business empty surfaces follow Implementation Pack `empty_states_v3` for copy and composition (Ambient Dark C + mint). Master V1.6 embedded Global V1.3 `bizEmpty*` is scenario-matrix coverage only — prefer pack wording where they diverge (e.g. pack “Big things start small.” over Master “Give your business a home.” / `NO COMPANY YET` chips). CTAs open pack-shaped Create company / Create Moment sheets; persistence stays honest fail-closed when Business APIs are absent. Do not ship sample company/moment data. Active Business hub remains out of scope.
+NXT-B00 treats Momentra_Business_Implementation_Pack_Complete as binding Business product authority (32/32 SHA-256). Product model locks five moment types matching biz.moment-types. Production Business stays fail-closed. Personal checkpoint f59ed16b preserved; Personal not COMPLETE and feature work frozen. Deliverables live under docs/implementation/nxt-b00/. Native hosts are APK_NXT/Momentra_next only.
 
 ## Tried and ruled out
 Treating Add-page Money text nodes as clickable — labels are clickable=false; tap the card illustration / subtitle region or Quick shortcut. Opening category picker via the first Choose when Account already shows NXT Bank.
@@ -42,6 +44,8 @@ Relying on voidPersonalLifeExpense after a lost PAID update; asserting only POST
 - New V138 migration for Slice 1: ruled out — nothing is missing; V138 belongs to Slice 2 money ledger.
 - Re-proving Trip/Wedding: ruled out — accepted complete baseline per user decision.
 - Single-template thin pilot: ruled out — user scoped Slice 1 to full Trip-level depth (all 8 templates, every record kind), Trip as reference.
+Replacing empty UI with WebView of the HTML pack; grafting old `apk`/`momentra` BusinessSetupShell ERP tree; keeping `UnavailablePanel` (“Business unavailable”) as the only Business shell content when runtime is inactive.
+Inferring deployed routes from HTML/DOCX; grafting legacy apk Business ERP; enabling Business globally; inventing Restaurant/Services; inventing screen IDs; committing mass apk/ deletions with the B00 checkpoint.
 
 ## Watch out
 JAVA_HOME may be unset in bare shells; use /home/santosh/.local/jdk/jdk-17.0.13+11. Isolated API process must be restarted after backend fixes. Wireless ADB 192.168.29.36:38053. Title typing via keyevents often fails on Pay bill — amount chips are reliable.
@@ -64,3 +68,5 @@ Test-DB topology lies: host 127.0.0.1:55432 is served by momentra-nxt032f-postgr
 - backend kinds: backend/api/src/modules/collaboration/group-records.ts KINDS_BY_TYPE[COMMUNITY_COORDINATION]
 - migration constraint: frds/migrations/group/V135__group_records.sql
 - app branches: GroupVerticalCatalog.kt (APK_NXT), GroupVerticalCatalog.swift (Momentra_next) — edited, uncommitted
+`BootstrapIdentity` has no company id — company presence is inferred from `businessMoments` (and local id only after a real create). No company-create API on NXT HEAD. iOS Mac compile stays `NOT_EXECUTED` on Linux. Do not declare Business COMPLETE.
+Bundled OpenAPI currently exports 0 /v1/biz paths while runtime mounts ~33 — regenerate before B01 client binding. Architecture catalogs 133 commands vs 63 P28 executable. Outbox 498|0|40489f42212fcb4e17f5809956b979aa must stay untouched. Unified Obsidian #101012 vs AmbientDarkC #081426 is an open theme conflict (C-01).
