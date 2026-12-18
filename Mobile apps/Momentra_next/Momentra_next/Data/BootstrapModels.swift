@@ -40,6 +40,7 @@ struct BootstrapIdentity: Equatable {
     let supportedContexts: [String]
     let businessRuntimeActive: Bool
     let groupMoments: [BootstrapMomentDTO]
+    let businessMoments: [BootstrapMomentDTO]
 }
 
 extension MeBootstrapDTO {
@@ -62,7 +63,8 @@ extension MeBootstrapDTO {
                 ? (supportedContexts ?? [])
                 : ["personal", "group", "business"],
             businessRuntimeActive: bizActive,
-            groupMoments: activeMoments?.group ?? []
+            groupMoments: activeMoments?.group ?? [],
+            businessMoments: activeMoments?.business ?? []
         )
     }
 }

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import com.example.momentra.R
 import com.example.momentra.data.api.BootstrapIdentity
 import com.example.momentra.data.preferences.LocalSecurityPreferences
+import com.example.momentra.ui.business.BusinessEmptyHost
 import com.example.momentra.ui.global.GlobalV11Host
 import com.example.momentra.ui.group.GroupHost
 import androidx.core.view.WindowCompat
@@ -292,15 +293,6 @@ fun RootShell(
                     )
                 }
 
-                context == AppContext.Business && identity?.businessRuntimeActive != true -> {
-                    UnavailablePanel(
-                        title = "Business unavailable",
-                        body = "Business runtime is inactive. Capabilities fail closed. " +
-                            "No fictitious company or sample records.",
-                        accent = MomentraTokens.Business,
-                    )
-                }
-
                 context == AppContext.Personal -> {
                     PersonalHost(
                         destination = destination,
@@ -321,6 +313,14 @@ fun RootShell(
                         onHeaderAddConsumed = { headerAdd = false },
                         openInviteFromHeader = headerInvite,
                         onHeaderInviteConsumed = { headerInvite = false },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+
+                context == AppContext.Business -> {
+                    BusinessEmptyHost(
+                        destination = destination,
+                        identity = identity,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }

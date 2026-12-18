@@ -242,12 +242,6 @@ struct RootShellView: View {
                     }
                 }
             )
-        } else if context == .business && identity?.businessRuntimeActive != true {
-            UnavailablePanel(
-                title: "Business unavailable",
-                message: "Business runtime is inactive. Capabilities fail closed. No fictitious company or sample records.",
-                accent: MomentraTokens.business
-            )
         } else if context == .personal {
             PersonalHost(
                 destination: dest,
@@ -267,6 +261,11 @@ struct RootShellView: View {
                 openInviteFromHeader: headerInvite,
                 onHeaderInviteConsumed: { headerInvite = false },
                 repo: groupRepo
+            )
+        } else if context == .business {
+            BusinessEmptyHost(
+                destination: dest,
+                identity: identity
             )
         } else {
             UnavailablePanel(

@@ -98,11 +98,20 @@ data class MomentraContextChrome(
             chipOnAccent = MomentraTokens.InkOnAccent,
             selectedOnAccent = MomentraTokens.Ink.OnLavenderSelected,
         )
+        val Business = MomentraContextChrome(
+            themeId = DesignSystemThemeId.BUSINESS,
+            appContext = AppContext.Business,
+            eyebrow = "BUSINESS / MOMENTRA",
+            accent = MomentraTokens.Business,
+            chipOnAccent = MomentraTokens.InkOnAccent,
+            selectedOnAccent = MomentraTokens.Ink.OnMintSelected,
+        )
     }
 }
 
 fun momentraContextChrome(themeId: DesignSystemThemeId): MomentraContextChrome = when (themeId) {
     DesignSystemThemeId.GROUP -> MomentraContextChrome.Group
+    DesignSystemThemeId.BUSINESS -> MomentraContextChrome.Business
     else -> MomentraContextChrome.Personal
 }
 

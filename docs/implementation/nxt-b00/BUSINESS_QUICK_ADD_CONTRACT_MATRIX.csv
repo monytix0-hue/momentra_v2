@@ -1,0 +1,24 @@
+moment_type,quick_add_or_action,source,functional_rule,backend_command_candidate,gst_allowed,inventory_effect,financial_effect,status
+TRADING_DISTRIBUTION,Record a sale,empty_states_v3 kind metadata + Trading V5.1,Invoice/sale posts approved financial effects; orders are commitments only,TBD_OPENAPI_BIND (not infer from HTML),CONDITIONAL_PER_CONTRACT,On eligible handover/issue only,On invoice not order,CONTRACT_ONLY
+TRADING_DISTRIBUTION,Buy something,Trading V5.1,Purchase → receipt → payment separation,RecordPurchase / ReceiveGoods / PaySomeone,CONDITIONAL_ON_PURCHASE,On accepted receipt,On authorized purchase/payment,BACKEND_PARTIAL
+TRADING_DISTRIBUTION,Add product,Trading + master data,Master create,CreateProduct,NO,NO,NO,BACKEND_PRESENT
+TRADING_DISTRIBUTION,Collect money,Trading V5.1,Settles source obligations; not a sale,CollectMoney,NO_INDEPENDENT_GST,NO,Settles AR,BACKEND_PRESENT
+TRADING_DISTRIBUTION,Pay someone,Trading V5.1,Settles AP/source,PaySomeone,NO_INDEPENDENT_GST,NO,Settles AP,BACKEND_PRESENT
+TRADING_DISTRIBUTION,Record expense,Trading V5.1,Expense posting per finance contracts,TBD (AllocateProductionCost blocked),PER_CONTRACT,NO,Expense journal when approved,GAP
+RETAIL_STORE,Fast Sell,Retail V2.3/V6.0,Counter-first product basket,TBD_SELL_CMD,CONDITIONAL,Itemized handover may issue stock once,Invoice effects,BACKEND_GAP_OR_UNBOUND
+RETAIL_STORE,Quick Sale,Retail V6.0,Value-only; cannot create stock movement,TBD,CONDITIONAL,FORBIDDEN_AMOUNT_ONLY,Financial only,CONTRACT_ONLY
+RETAIL_STORE,Itemized Sale,Retail V6.0,Detailed lines; eligible issue once on handover,TBD,CONDITIONAL,YES_IF_HANDOVER,Invoice effects,CONTRACT_ONLY
+RETAIL_STORE,Direct purchase,Retail V6.0,No PO/order nav (obsolete23 blocked),RecordPurchase,CONDITIONAL,On accepted receipt,Authorized purchase,BACKEND_PARTIAL
+RETAIL_STORE,Unified stock Receive/Adjust/Move/Request,Retail V6.0,One entry point,ReceiveGoods AdjustStock transfer cmds,NO_INDEPENDENT_GST,YES,NO_AUTO_SALE,BACKEND_PARTIAL
+RETAIL_STORE,Source-linked returns,Retail V6.0,Retain original source lineage,ReturnGoods,NO_INDEPENDENT_TAX_INPUT,Optional qty,Credit/refund per source,BACKEND_PARTIAL
+RETAIL_STORE,New Customer/Purchase Order,Retail V6.0 obsolete23,Explicitly blocked,RejectRetailOrderCreation (ui_only),N/A,N/A,N/A,UI_BLOCK_PRESENT
+MANUFACTURING,Plan/start production,Mfg V8.1,Preserve source lineage,TBD production cmds,PER_CONTRACT,YES_ON_AUTHORIZED,Cost rules; AllocateProductionCost NOT activated,GAP
+MANUFACTURING,Job work give/take,Mfg V8.1,Optional; custody ≠ ownership,TBD,PER_CONTRACT,CUSTODY_TAGS,NO_UNAPPROVED_COGS,CONTRACT_ONLY
+MANUFACTURING,Add material/product,Mfg + masters,Master create,CreateMaterial CreateProduct,NO,NO,NO,BACKEND_PRESENT
+CLIENT_CAMPAIGN,Campaign activity/creative/result,Marketing V6.0,Client commercial allowed,TBD,PER_CONTRACT,NO_AUTO_STOCK,Client invoice/collection allowed when approved,GAP
+CLIENT_CAMPAIGN,Client invoice/collection,Marketing V6.0,External client AR,TBD,PER_CONTRACT,NO,AR,GAP
+OWN_BUSINESS_CAMPAIGN,Campaign activity/spend,Marketing V6.0,Own promotion only,TBD,PER_CONTRACT,NO,Marketing spend,GAP
+OWN_BUSINESS_CAMPAIGN,Client invoice/collection/receivable,Marketing V6.0 + capability catalog,FORBIDDEN,MKT_CLIENT_INVOICE forbidden,N/A,N/A,N/A,BACKEND_FORBID_PRESENT
+OWN_BUSINESS_CAMPAIGN,Marketing-attributed sales,Marketing V6.0,Not automatic accounting sales,N/A,N/A,N/A,MUST_NOT_AUTO_POST_SALE,INVARIANT
+SHARED,Idempotent save,Master + biz router,Repeated commands must not duplicate effects,Idempotency-Key on mutations,N/A,N/A,N/A,PLATFORM_PRESENT
+MARKETING_SUPPORT,quickadds v6.6 ten vs eight,supporting HTML vs V6.0 DOCX,DOCX interpretation: ten logical core types not all hub buttons,N/A,N/A,N/A,N/A,CONFLICT_LOGGED

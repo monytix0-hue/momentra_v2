@@ -42,6 +42,7 @@ data class BootstrapIdentity(
     val supportedContexts: List<String>,
     val businessRuntimeActive: Boolean,
     val groupMoments: List<BootstrapMomentDto> = emptyList(),
+    val businessMoments: List<BootstrapMomentDto> = emptyList(),
 )
 
 fun MeBootstrapDto.toIdentity(): BootstrapIdentity {
@@ -60,5 +61,6 @@ fun MeBootstrapDto.toIdentity(): BootstrapIdentity {
         supportedContexts = supportedContexts.orEmpty().ifEmpty { listOf("personal", "group", "business") },
         businessRuntimeActive = bizActive,
         groupMoments = activeMoments?.group.orEmpty(),
+        businessMoments = activeMoments?.business.orEmpty(),
     )
 }

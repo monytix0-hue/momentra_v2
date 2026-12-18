@@ -1,0 +1,236 @@
+{
+  "verified_at": "2026-12-18",
+  "zip_path": "momentra screens/momentra business screens/Momentra_Business_Implementation_Pack_Complete.zip",
+  "zip_sha256": "9bd92961a144a5f035f1509f59efe90c8a6bdf0032c7e95992e442410035591d",
+  "zip_file_count": 34,
+  "pack_file_count": 34,
+  "manifest_entries": 32,
+  "matches": 32,
+  "mismatches": 0,
+  "entries": [
+    {
+      "pack_path": "00_start_here/README.md",
+      "expected_sha256": "69346fa7b58fa3bdd7a24957a14ee8b61a2b8edeb10a3e45cbe67b63b255899b",
+      "actual_sha256": "69346fa7b58fa3bdd7a24957a14ee8b61a2b8edeb10a3e45cbe67b63b255899b",
+      "match": true,
+      "bytes": 2617
+    },
+    {
+      "pack_path": "00_start_here/architecture/Momentra_Business_V6_Master_UI_UX_Architecture_Implementation_Contract.docx",
+      "expected_sha256": "e8b9bcf92f4b8f659f52881f4ef437398acd54e514b7bb1cdc33e6715acd5f55",
+      "actual_sha256": "e8b9bcf92f4b8f659f52881f4ef437398acd54e514b7bb1cdc33e6715acd5f55",
+      "match": true,
+      "bytes": 145256
+    },
+    {
+      "pack_path": "00_start_here/architecture/Momentra_Business_V6_Visual_UI_UX_Architecture_Handbook.docx",
+      "expected_sha256": "12c20607aafa14d87907cda286dd878d855060ff29a970d8da8c32d2cad4e7aa",
+      "actual_sha256": "12c20607aafa14d87907cda286dd878d855060ff29a970d8da8c32d2cad4e7aa",
+      "match": true,
+      "bytes": 504623
+    },
+    {
+      "pack_path": "01_foundation/account/momentra_account_app_management_v1.html",
+      "expected_sha256": "9b7fe56ccf10ceeb1b5954106882c4a477cac9f8c750216ab98ec8ee524cb01e",
+      "actual_sha256": "9b7fe56ccf10ceeb1b5954106882c4a477cac9f8c750216ab98ec8ee524cb01e",
+      "match": true,
+      "bytes": 13285
+    },
+    {
+      "pack_path": "01_foundation/app_states/momentra_business_app_states_v2.html",
+      "expected_sha256": "1c8f7f7afdbe00328b60408c8ce01849ea090d4f06746157676324166570ff09",
+      "actual_sha256": "1c8f7f7afdbe00328b60408c8ce01849ea090d4f06746157676324166570ff09",
+      "match": true,
+      "bytes": 21196
+    },
+    {
+      "pack_path": "01_foundation/design_system/assets/momentra_topbar_logo.png",
+      "expected_sha256": "3c91aa200ae962618e4dab0fc81e78e475fdba8c1a8ae3b7fe1a92d78980fde0",
+      "actual_sha256": "3c91aa200ae962618e4dab0fc81e78e475fdba8c1a8ae3b7fe1a92d78980fde0",
+      "match": true,
+      "bytes": 16842
+    },
+    {
+      "pack_path": "01_foundation/design_system/momentra_global_theme_v1.html",
+      "expected_sha256": "b2df0622fead5cd61a112bb45f1eea12ad60df0b0f438d5b0abcfecc9c7f9810",
+      "actual_sha256": "b2df0622fead5cd61a112bb45f1eea12ad60df0b0f438d5b0abcfecc9c7f9810",
+      "match": true,
+      "bytes": 39099
+    },
+    {
+      "pack_path": "02_workspace/company/momentra_company_workspace_v1.html",
+      "expected_sha256": "408884704212178b0a5da07ff9d0694fe50d5d64e957aee830d4f15bc33cb9c8",
+      "actual_sha256": "408884704212178b0a5da07ff9d0694fe50d5d64e957aee830d4f15bc33cb9c8",
+      "match": true,
+      "bytes": 13281
+    },
+    {
+      "pack_path": "02_workspace/create_moment/momentra_create_moment_v1.html",
+      "expected_sha256": "e28ee2d3cb38d0b36012beedf5aaab07a16eefef68a6a9aa6ab015df30ea835c",
+      "actual_sha256": "e28ee2d3cb38d0b36012beedf5aaab07a16eefef68a6a9aa6ab015df30ea835c",
+      "match": true,
+      "bytes": 13247
+    },
+    {
+      "pack_path": "02_workspace/empty_states/momentra_business_empty_states_v3.html",
+      "expected_sha256": "1d9ba43f492e651fec45be828e70ddac9888843f067753505320ddf647f2c6ce",
+      "actual_sha256": "1d9ba43f492e651fec45be828e70ddac9888843f067753505320ddf647f2c6ce",
+      "match": true,
+      "bytes": 17039
+    },
+    {
+      "pack_path": "03_shared_modules/action_center_search/momentra_action_center_search_v1.html",
+      "expected_sha256": "7e6bc2ac76acbdcb97e97d0836be1fac541e00dcf3dd1ba324597959bd487e0b",
+      "actual_sha256": "7e6bc2ac76acbdcb97e97d0836be1fac541e00dcf3dd1ba324597959bd487e0b",
+      "match": true,
+      "bytes": 10437
+    },
+    {
+      "pack_path": "03_shared_modules/connected_moments/momentra_connected_moments_v1.html",
+      "expected_sha256": "55d12203a1b3bde6278612c1e50fdcfc05a12b182c0e9c7a7780c98133fc64e0",
+      "actual_sha256": "55d12203a1b3bde6278612c1e50fdcfc05a12b182c0e9c7a7780c98133fc64e0",
+      "match": true,
+      "bytes": 9069
+    },
+    {
+      "pack_path": "03_shared_modules/intelligence/momentra_intelligence_v1.html",
+      "expected_sha256": "c4050b7ead0fa3fe30e3f83f310aea3cc2fa37ad81dd695eceff02165e3ee8c8",
+      "actual_sha256": "c4050b7ead0fa3fe30e3f83f310aea3cc2fa37ad81dd695eceff02165e3ee8c8",
+      "match": true,
+      "bytes": 11788
+    },
+    {
+      "pack_path": "03_shared_modules/master_data/momentra_shared_master_data_v1.html",
+      "expected_sha256": "08f44fcac35e0a366a82e91c492802385b8855844ed69e97802174d1200ab593",
+      "actual_sha256": "08f44fcac35e0a366a82e91c492802385b8855844ed69e97802174d1200ab593",
+      "match": true,
+      "bytes": 13807
+    },
+    {
+      "pack_path": "03_shared_modules/reports/momentra_reports_document_center_v1.html",
+      "expected_sha256": "df9cff205edfc95fa09235fd47476387f7e53e262d705b8487a27653b5b655b2",
+      "actual_sha256": "df9cff205edfc95fa09235fd47476387f7e53e262d705b8487a27653b5b655b2",
+      "match": true,
+      "bytes": 13020
+    },
+    {
+      "pack_path": "03_shared_modules/transactions/momentra_transaction_lifecycle_v1.html",
+      "expected_sha256": "e6cfe48520d07b8bf9534a4ce4a444b1c99989e95e64da753feae41dac9f4fe1",
+      "actual_sha256": "e6cfe48520d07b8bf9534a4ce4a444b1c99989e95e64da753feae41dac9f4fe1",
+      "match": true,
+      "bytes": 14595
+    },
+    {
+      "pack_path": "04_industries/01_trading_distribution/contracts/Momentra_Trading_Distribution_V5_1_Integrated_Functional_Specification.docx",
+      "expected_sha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "actual_sha256": "edcb8fd0f5af6974c026d374c120397c07799bb119b1664b520fd4292b2d1067",
+      "match": true,
+      "bytes": 66903
+    },
+    {
+      "pack_path": "04_industries/01_trading_distribution/prototypes/momentra_trading_distribution_v5_0.html",
+      "expected_sha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "actual_sha256": "0bbd9ce791ebf26c1e1e228f184f1f09c739e51dc2194ed5da725e6d36d98b47",
+      "match": true,
+      "bytes": 1462765
+    },
+    {
+      "pack_path": "04_industries/02_retail/contracts/Momentra_Retail_Store_V6_0_Integrated_Functional_Specification.docx",
+      "expected_sha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "actual_sha256": "ed614f69c4e23ffdd2cb27abd7b94e4b92d838153f37203dd3bb9fff5d496a56",
+      "match": true,
+      "bytes": 57463
+    },
+    {
+      "pack_path": "04_industries/02_retail/prototypes/momentra_retail_v2_3.html",
+      "expected_sha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "actual_sha256": "bde2b30dd963b8e1b7b15f2541d10f1be1c6ea034d2200031735d5d359249a3f",
+      "match": true,
+      "bytes": 572124
+    },
+    {
+      "pack_path": "04_industries/03_manufacturing/contracts/Momentra_Manufacturing_V8_1_Integrated_Functional_Specification.docx",
+      "expected_sha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "actual_sha256": "7584c14db874d36f76d97e69d46406e278c0a5da3537ba50bc0d43a300c412f7",
+      "match": true,
+      "bytes": 57982
+    },
+    {
+      "pack_path": "04_industries/03_manufacturing/prototypes/momentra_manufacturing_v8_1.html",
+      "expected_sha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "actual_sha256": "983de5bd7baf92f59a90fa6faff0ac036f7d7c6de5f00c7fa3707335181a80bf",
+      "match": true,
+      "bytes": 364547
+    },
+    {
+      "pack_path": "04_industries/04_marketing/contracts/Momentra_Marketing_Campaigns_V6_0_Integrated_Functional_Specification.docx",
+      "expected_sha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "actual_sha256": "29b68eb435477be92c908f4bd668815d5afcbe0c20535950c558e6cbd8244bb0",
+      "match": true,
+      "bytes": 102816
+    },
+    {
+      "pack_path": "04_industries/04_marketing/prototypes/momentra_marketing_campaigns_v1_0.html",
+      "expected_sha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "actual_sha256": "7278b17e6ec5778938b2b576e298117c0ef64304c79d7f3de36b259bde741701",
+      "match": true,
+      "bytes": 863872
+    },
+    {
+      "pack_path": "04_industries/04_marketing/supporting_prototypes/marketing setup.html",
+      "expected_sha256": "cf766e602c698340c0fcc227b08af65660571d3ac7506964ab4f334f6463703b",
+      "actual_sha256": "cf766e602c698340c0fcc227b08af65660571d3ac7506964ab4f334f6463703b",
+      "match": true,
+      "bytes": 34763
+    },
+    {
+      "pack_path": "04_industries/04_marketing/supporting_prototypes/quickadds v6.6.html",
+      "expected_sha256": "0ad4f06b7b31d1327eb677f145e48396ef6d8059ecabdcc2f9ef1c18ed612bf1",
+      "actual_sha256": "0ad4f06b7b31d1327eb677f145e48396ef6d8059ecabdcc2f9ef1c18ed612bf1",
+      "match": true,
+      "bytes": 94517
+    },
+    {
+      "pack_path": "05_business_stories/contracts/01_trading_distribution/Momentra_Trading_Distribution_Moment_Story_v3_Unified_Design_Backend_Contract.docx",
+      "expected_sha256": "0f99b3a2dcf0eb67481184f9559a447ea0fe9113b7e2125a3b679f0a7b573418",
+      "actual_sha256": "0f99b3a2dcf0eb67481184f9559a447ea0fe9113b7e2125a3b679f0a7b573418",
+      "match": true,
+      "bytes": 47994
+    },
+    {
+      "pack_path": "05_business_stories/contracts/02_retail/Momentra_Retail_Food_Consumer_Moment_Story_v2_Unified_Design_Backend_Contract.docx",
+      "expected_sha256": "6b65f6bb081a2cead7810ea0e42dda41d5812e9263b2453d2eb9676fe35074d9",
+      "actual_sha256": "6b65f6bb081a2cead7810ea0e42dda41d5812e9263b2453d2eb9676fe35074d9",
+      "match": true,
+      "bytes": 50988
+    },
+    {
+      "pack_path": "05_business_stories/contracts/03_manufacturing/Momentra_Manufacturing_MTO_Moment_Story_v2_Unified_Implementation_Contract.docx",
+      "expected_sha256": "f262e5a6f63f1a31e390ddc6c3bea88982c6dd892f9c217f903c20592e8c1a39",
+      "actual_sha256": "f262e5a6f63f1a31e390ddc6c3bea88982c6dd892f9c217f903c20592e8c1a39",
+      "match": true,
+      "bytes": 52449
+    },
+    {
+      "pack_path": "05_business_stories/contracts/04_marketing/Momentra_Marketing_Campaigns_Business_Moment_Stories_v2_0.docx",
+      "expected_sha256": "b0ef0364a1f6a70eba9ca88f8771cd14f531c7c52bbbb916fbe0e9c795f9028c",
+      "actual_sha256": "b0ef0364a1f6a70eba9ca88f8771cd14f531c7c52bbbb916fbe0e9c795f9028c",
+      "match": true,
+      "bytes": 52330
+    },
+    {
+      "pack_path": "05_business_stories/momentra_business_stories_v1.html",
+      "expected_sha256": "dee860b0252231179a59775c43d90f82e5654e30d8864e8b9e40e66299f73d03",
+      "actual_sha256": "dee860b0252231179a59775c43d90f82e5654e30d8864e8b9e40e66299f73d03",
+      "match": true,
+      "bytes": 14868
+    },
+    {
+      "pack_path": "06_unified_reference/momentra_business_unified_v6.html",
+      "expected_sha256": "d8e4e598439246b1cd181574bf1007591e0eb986e19b401f8397e3b8136471b8",
+      "actual_sha256": "d8e4e598439246b1cd181574bf1007591e0eb986e19b401f8397e3b8136471b8",
+      "match": true,
+      "bytes": 4084972
+    }
+  ]
+}

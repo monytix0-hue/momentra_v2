@@ -1,0 +1,29 @@
+area,item,source_authority,backend_location,openapi_status,runtime_status,impl_status,notes
+Gate,biz_v1_runtime feature gate,NXT-B00 + feature-gate.ts,backend/api/src/modules/biz/feature-gate.ts,N/A,DEFAULT_OFF,PRESENT,Fail-closed; not authorization
+Gate,Legacy /v1/business/* retired,P0-B/P0-C,businessRetiredHttp on v1 router,UNAVAILABLE (501),FAIL_CLOSED,PRESENT,Do not use for NXT Business
+HTTP,Mount /v1/biz,WP-P2.x,v1Router.use('/biz' bizRouter),NOT_IN_BUNDLED_OPENAPI_PATHS,MOUNTED,PARTIAL,Critical gap: runtime routes exist; bundled OpenAPI has 0 /v1/biz paths
+HTTP,GET /v1/biz/foundation,biz router,modules/biz/router.ts,NOT_EXPORTED,IMPLEMENTED,PRESENT,Foundation probe
+HTTP,Company CRUD/membership/invites/roles (8 routes),biz router,company-commands + router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Requires runtime gate + authz
+HTTP,Moment types discovery,moment-types.ts,GET /v1/biz/moment-types,NOT_EXPORTED,IMPLEMENTED,PRESENT,Five canonical types; industryWorkflowsImplemented=false
+HTTP,Moment setup/activate/lifecycle/capabilities,moment-commands,router moment routes,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Company workspace Phase 2
+HTTP,POST /v1/biz/commands,command-executor,router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Gateway for domain commands
+HTTP,Master queries (products/categories/parties/locations/channels/uoms),master-queries,router GETs,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Shared master data reads
+HTTP,Approvals queue/policies/requests,approval-*,router GETs,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Lifecycle cmds present; some domain approval engines deferred
+HTTP,Obligations list,obligation-queries,GET obligations,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Opening AR/AP foundation
+Commands,Architecture persistent catalog count,P1.2/P2 docs,ARCHITECTURE_PERSISTENT_COMMAND_COUNT=133,N/A,N/A,CONTRACT,Target catalog size
+Commands,P27 company/moment/master set,command-registry,24 cmds in P27_IMPLEMENTED,N/A,EXECUTABLE_IF_RUNTIME,PRESENT,Includes CreateCompany ActivateMoment masters
+Commands,P28 executable set (through F-P32-OPEN+),command-registry,63 cmds in P28_IMPLEMENTED,N/A,EXECUTABLE_IF_RUNTIME,PARTIAL,63 of 133 architecture commands
+Commands,Approval-domain deferred engines,APPROVAL_ENGINE_COMMANDS,3 deferred,N/A,FAIL_CLOSED,GAP,Do not fake success
+Commands,AllocateProductionCost,AMD-INT-001,explicitly NOT activated,N/A,FAIL_CLOSED,GAP,Missing posted EXPENSE journal dependency
+Commands,UI-only RejectRetailOrderCreation,Retail V6.0,ui_only nonpersistent,N/A,NONPERSISTENT,PRESENT,Blocks obsolete retail order creation
+Schema,biz.* tables (company moment inventory finance),FRDS business migrations,frds/migrations/business/,N/A,EXISTS_IN_REPO,PRESENT,No unauthorized migrations in NXT-B00
+Events/Outbox,Protected original outbox,NXT-03.2x evidence,498|0|40489f42212fcb4e17f5809956b979aa,N/A,MUST_PRESERVE,CONSTRAINT,No replay/repair/purge/ack
+Idempotency,requireIdempotencyKey on writes,biz router,platform idempotency,N/A,ENFORCED_ON_MUTATIONS,PRESENT,Verify per-command in B01+
+Authz,membership-authz / roles,biz authz,membership-authz.ts roles.ts,N/A,PRESENT,PRESENT,Do not bypass
+Financial invariants,Posting separation (orders≠sales etc),Trading/Retail/Mfg/Mkt DOCX,journal/settlement/order modules,N/A,PARTIAL_ENGINE,PARTIAL,Preserve DOCX posting rules; do not invent GST where prohibited
+Inventory invariants,Ownership vs custody,Trading V5.1 + Mfg V8.1,inventory-ledger + transfer/return cmds,N/A,PARTIAL_ENGINE,PARTIAL,Third-party custody ≠ owned stock
+Native client,APK_NXT Biz API client,/v1/biz,Mobile apps/APK_NXT data layer,N/A,ABSENT,GAP,No company API on NXT HEAD; empty sheets fail-closed
+Native client,Momentra_next Biz API client,/v1/biz,Momentra_next Data,N/A,ABSENT,GAP,Parity with Android gap
+OpenAPI export,Actual export from target implementation,Pack README outstanding input,backend/api/openapi/*,STALE_FOR_BIZ,PARTIAL,GAP,P0-C marked legacy business UNAVAILABLE; /v1/biz not fully exported — regenerate before B01 coding against OpenAPI
+Acceptance tests,Biz module tests,docs/business-rebuild evidence,backend/api/tests,N/A,EXIST_FOR_REBUILD,PARTIAL,Reuse; do not invent coverage counts
+Restaurant/Services APIs,Separate verticals,Missing authorities,N/A,N/A,N/A,BLOCKED_MISSING_AUTHORITY,Do not invent

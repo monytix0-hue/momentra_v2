@@ -19,6 +19,12 @@ struct MomentraContextChrome {
         eyebrow: "GROUP / MOMENTRA",
         accent: MomentraTokens.group
     )
+    static let business = MomentraContextChrome(
+        theme: .business,
+        context: .business,
+        eyebrow: "BUSINESS / MOMENTRA",
+        accent: MomentraTokens.business
+    )
 }
 
 struct MomentraContextCard<Content: View>: View {
