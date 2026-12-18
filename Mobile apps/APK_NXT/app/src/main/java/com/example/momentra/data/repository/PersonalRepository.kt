@@ -136,7 +136,7 @@ class PersonalRepository {
             val experience = expJob.await()
             val budgets = parsePlanning(budgetsJob.await(), "budgetId", "name", "remainingAmount")
             val bills = parsePlanning(billsJob.await(), "billId", "title", "amount")
-            val goals = parsePlanning(goalsJob.await(), "goalId", "title", "progressPercent")
+            val goals = parsePlanning(goalsJob.await(), "goalId", "title", "targetAmount", preferProgressDetail = true)
             val planningUnavailable = errors.any { it.startsWith("budgets ") || it.startsWith("bills ") || it.startsWith("goals ") }
             val pulse = mapPulse(pulseJson, experience, moments, activity, errors.firstOrNull(), budgets, planningUnavailable)
             PersonalLoadBundle(
@@ -449,16 +449,31 @@ class PersonalRepository {
             post("bill") { ApiClient.personalApi.patchBill(billId, idempotencyKey, body).data }
         }
 
-    suspend fun patchGoal(goalId: String, title: String, targetAt: String?, targetAmount: String?, idempotencyKey: String): PersonalWriteResult =
+    suspend fun patchGoal(
+        goalId: String,
+        title: String,
+        targetAt: String?,
+        targetAmount: String?,
+        idempotencyKey: String,
+        currencyCode: String = "INR",
+        status: String? = null,
+    ): PersonalWriteResult =
         withContext(Dispatchers.IO) {
             val body = JsonObject().apply {
                 if (title.isNotBlank()) addProperty("title", title.take(500))
                 if (!targetAt.isNullOrBlank()) addProperty("targetAt", targetAt)
                 if (!targetAmount.isNullOrBlank()) {
                     addProperty("targetAmount", targetAmount)
-                    addProperty("currencyCode", "INR")
+                    addProperty("currencyCode", currencyCode.uppercase())
                 }
+                if (!status.isNullOrBlank()) addProperty("status", status)
             }
+            post("goal") { ApiClient.personalApi.patchGoal(goalId, idempotencyKey, body).data }
+        }
+
+    suspend fun completeGoal(goalId: String, idempotencyKey: String): PersonalWriteResult =
+        withContext(Dispatchers.IO) {
+            val body = JsonObject().apply { addProperty("status", "COMPLETED") }
             post("goal") { ApiClient.personalApi.patchGoal(goalId, idempotencyKey, body).data }
         }
 
@@ -557,7 +572,13 @@ class PersonalRepository {
         PersonalWriteResult.Failed(e.message ?: "$label failed", true)
     }
 
-    private fun parsePlanning(data: JsonElement?, idKey: String, titleKey: String, amountKey: String): List<PersonalPlanningRecord> {
+    private fun parsePlanning(
+        data: JsonElement?,
+        idKey: String,
+        titleKey: String,
+        amountKey: String,
+        preferProgressDetail: Boolean = false,
+    ): List<PersonalPlanningRecord> {
         val array = when {
             data == null || data.isJsonNull -> return emptyList()
             data.isJsonArray -> data.asJsonArray
@@ -568,12 +589,34 @@ class PersonalRepository {
             if (!el.isJsonObject) return@mapNotNull null
             val o = el.asJsonObject
             val id = o.str(idKey) ?: return@mapNotNull null
-            val amount = o.str(amountKey)?.let { formatGroupedAmount(it) } ?: "—"
+            val amount = o.str(amountKey)?.let { formatGroupedAmount(it) }
+                ?: if (preferProgressDetail) {
+                    (o.str("progressPercent") ?: o.int("progressPercent")?.toString())?.let { "$it%" } ?: "—"
+                } else {
+                    "—"
+                }
+            val milestoneTotal = o.int("milestoneCount")
+            val milestoneDone = o.int("completedMilestoneCount")
             PersonalPlanningRecord(
                 id = id,
                 title = o.str(titleKey) ?: "Record",
                 amountLabel = amount,
-                detail = listOfNotNull(o.str("currencyCode"), o.str("status"), o.str("dueAt"), o.str("targetDate")).joinToString(" · "),
+                detail = listOfNotNull(
+                    o.str("currencyCode"),
+                    o.str("status"),
+                    if (preferProgressDetail) {
+                        (o.str("progressPercent") ?: o.int("progressPercent")?.toString())?.let { "Progress $it%" }
+                    } else {
+                        null
+                    },
+                    o.str("dueAt"),
+                    o.str("targetDate"),
+                    if (preferProgressDetail && milestoneTotal != null) {
+                        "Milestones ${milestoneDone ?: 0}/$milestoneTotal"
+                    } else {
+                        null
+                    },
+                ).joinToString(" · "),
                 status = o.str("status").orEmpty(),
             )
         }
@@ -602,14 +645,26 @@ class PersonalRepository {
             !spendAmt.isNullOrBlank() -> formatGroupedAmount(spendAmt)
             else -> "—"
         }
-        val remainingFromPulse = payload?.arr("planningBudgets")
-            ?.firstOrNull()
-            ?.takeIf { it.isJsonObject }
-            ?.asJsonObject
-            ?.str("remainingAmount")
+        val planningBudgets = payload?.arr("planningBudgets")
+            ?.mapNotNull { el -> el.takeIf { it.isJsonObject }?.asJsonObject }
+            .orEmpty()
+        val preferredBudget = planningBudgets.firstOrNull { row ->
+            val status = row.str("status").orEmpty()
+            status.isBlank() || status.equals("ACTIVE", true)
+        }?.let { active ->
+            currency?.let { code ->
+                planningBudgets.firstOrNull { row ->
+                    (row.str("status").isNullOrBlank() || row.str("status").equals("ACTIVE", true)) &&
+                        row.str("currencyCode").equals(code, true)
+                }
+            } ?: active
+        } ?: planningBudgets.firstOrNull()
+        val remainingFromPulse = preferredBudget?.str("remainingAmount")
         val remainingLabel = when {
             planningUnavailable && remainingFromPulse == null && budgets.isEmpty() -> "—"
             remainingFromPulse != null -> formatGroupedAmount(remainingFromPulse)
+            budgets.firstOrNull { it.status.isBlank() || it.status.equals("ACTIVE", true) }?.amountLabel != null ->
+                budgets.first { it.status.isBlank() || it.status.equals("ACTIVE", true) }.amountLabel
             budgets.firstOrNull()?.amountLabel != null -> budgets.first().amountLabel
             else -> "—"
         }

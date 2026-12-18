@@ -1,0 +1,8 @@
+goals_before=2
+goals_after=3
+created_title=DeviceGoa500
+created_status=ACTIVE
+payment_api=POST /moments/:momentId/goals 201
+footer_after=Saved
+apk_sha256=d78ccbd4e8426a7bed4c9bbdb859cd519442e18f5f44f38516ee2a3916acbbde
+note=Hide IME before Save. Target amount optional left null due to flaky field focus; Amount unit + currency chips visible. INFORMATIONAL_CHECKIN backend suite separate.

@@ -260,7 +260,10 @@ fun MomentraContextSheet(
                         .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
                         .background(MomentraContextSheetFill)
                         .clickable(enabled = false, onClick = {})
-                        .padding(bottom = navBottom),
+                        .padding(bottom = navBottom)
+                        // Keep Save/footer above the IME — do not pad only the scroll body
+                        // (that left the primary action under the keyboard on New goal / amounts).
+                        .then(if (imePad) Modifier.imePadding() else Modifier),
                 ) {
                     Column(
                         Modifier
@@ -331,8 +334,7 @@ fun MomentraContextSheet(
                             .weight(1f)
                             .fillMaxWidth()
                             .verticalScroll(rememberScrollState())
-                            .padding(horizontal = 18.dp, vertical = 8.dp)
-                            .then(if (imePad) Modifier.imePadding() else Modifier),
+                            .padding(horizontal = 18.dp, vertical = 8.dp),
                         content = content,
                     )
                     if (footer != null) {

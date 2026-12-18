@@ -1,0 +1,40 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (11) from ../.env // tip: ⌘ override existing { override: true }
+◇ injected env (15) from ../.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+{"timestamp":"2026-12-18T05:48:00.030Z","level":"info","requestId":"073e97d6-df15-497c-9122-b8a46017d644","correlationId":"073e97d6-df15-497c-9122-b8a46017d644","route":"/financial-accounts","method":"POST","status":201,"durationMs":11,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+{"timestamp":"2026-12-18T05:48:00.060Z","level":"info","requestId":"cfa59d7a-fee3-4d96-9705-71d8ed6f9e80","correlationId":"cfa59d7a-fee3-4d96-9705-71d8ed6f9e80","route":"/moments","method":"POST","status":201,"durationMs":26,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+{"timestamp":"2026-12-18T05:48:00.073Z","level":"info","requestId":"310cf867-27b3-4a58-bcc6-fd90deae92aa","correlationId":"310cf867-27b3-4a58-bcc6-fd90deae92aa","route":"/personal/bills","method":"POST","status":201,"durationMs":12,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+{"timestamp":"2026-12-18T05:48:00.112Z","level":"info","requestId":"3af1bf07-f07a-4076-843b-d8955a9550e4","correlationId":"3af1bf07-f07a-4076-843b-d8955a9550e4","route":"/personal/bills/:billId/mark-paid","method":"POST","status":201,"durationMs":37,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+{"timestamp":"2026-12-18T05:48:00.114Z","level":"info","requestId":"6dc0761f-0c55-4d36-86fa-8ec61b6ce996","correlationId":"6dc0761f-0c55-4d36-86fa-8ec61b6ce996","route":"/personal/bills/:billId/mark-paid","method":"POST","status":201,"durationMs":39,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+{"timestamp":"2026-12-18T05:48:00.117Z","level":"info","requestId":"ff1b1c5f-5eed-4e96-b8bd-8e11b47382ca","correlationId":"ff1b1c5f-5eed-4e96-b8bd-8e11b47382ca","route":"/personal/bills/:billId","method":"GET","status":200,"durationMs":2,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+{"timestamp":"2026-12-18T05:48:00.127Z","level":"info","requestId":"9f1e24a6-5ff4-4464-be05-5d06c82ab906","correlationId":"9f1e24a6-5ff4-4464-be05-5d06c82ab906","route":"/personal/bills/:billId/mark-paid","method":"POST","status":201,"durationMs":3,"canonicalUserId":"e5bf5ca8-9a3f-562d-9d2c-15343c4b892e"}
+▶ NXT-03.3 bill concurrent mark-paid
+  ✔ simultaneous mark-paid on unpaid bill creates one POSTED BILL_PAYMENT (135.299833ms)
+✔ NXT-03.3 bill concurrent mark-paid (159.398552ms)
+◇ injected env (1) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (11) from ../.env // tip: ⌘ override existing { override: true }
+◇ injected env (15) from ../.env // tip: ⌘ override existing { override: true }
+{"timestamp":"2026-12-18T05:48:00.053Z","level":"info","requestId":"2d822225-c13e-4d7d-bcdc-c23222704119","correlationId":"2d822225-c13e-4d7d-bcdc-c23222704119","route":"/moments","method":"POST","status":201,"durationMs":32,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.067Z","level":"info","requestId":"2be5a139-8c5e-401c-9477-d45bda297c4d","correlationId":"2be5a139-8c5e-401c-9477-d45bda297c4d","route":"/moments","method":"POST","status":201,"durationMs":10,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"level":"warn","msg":"app_error","correlationId":"c81f8e0a-bb23-461c-b1c3-72e4519715cf","route":"/v1/moments/3e1cf238-e3de-48ec-986c-a7174539b5a6/goals","method":"POST","status":403,"errorCode":"GOVERNANCE_DENIED","message":"Capability not enabled for this moment type."}
+{"timestamp":"2026-12-18T05:48:00.078Z","level":"warn","requestId":"c81f8e0a-bb23-461c-b1c3-72e4519715cf","correlationId":"c81f8e0a-bb23-461c-b1c3-72e4519715cf","route":"/moments/:momentId/goals","method":"POST","status":403,"durationMs":10,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.098Z","level":"info","requestId":"2f8de14e-3b3b-44cb-b59f-d102c73315fe","correlationId":"2f8de14e-3b3b-44cb-b59f-d102c73315fe","route":"/moments/:momentId/goals","method":"POST","status":201,"durationMs":19,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.106Z","level":"info","requestId":"61e30641-b2cb-4b05-b575-72ce805c6d0f","correlationId":"61e30641-b2cb-4b05-b575-72ce805c6d0f","route":"/personal/goals/:goalId","method":"GET","status":200,"durationMs":7,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.115Z","level":"info","requestId":"293cffc2-2a94-4568-b6b9-47c28ff473ed","correlationId":"293cffc2-2a94-4568-b6b9-47c28ff473ed","route":"/moments/:momentId/milestones","method":"POST","status":201,"durationMs":8,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.122Z","level":"info","requestId":"4068d47b-c9c0-4b70-beea-c1b2f2beee20","correlationId":"4068d47b-c9c0-4b70-beea-c1b2f2beee20","route":"/personal/goals","method":"GET","status":200,"durationMs":6,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.126Z","level":"info","requestId":"e982b871-b874-4e05-a6f4-fafa3fc50324","correlationId":"e982b871-b874-4e05-a6f4-fafa3fc50324","route":"/personal/activity","method":"GET","status":200,"durationMs":3,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.145Z","level":"info","requestId":"6779eced-88f3-4621-b8de-887cd8cdae17","correlationId":"6779eced-88f3-4621-b8de-887cd8cdae17","route":"/personal/goals/:goalId","method":"PATCH","status":200,"durationMs":17,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.161Z","level":"info","requestId":"537ff0eb-e04c-40fb-af55-b9b67c581b32","correlationId":"537ff0eb-e04c-40fb-af55-b9b67c581b32","route":"/personal/goals/:goalId","method":"PATCH","status":200,"durationMs":14,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+{"timestamp":"2026-12-18T05:48:00.177Z","level":"info","requestId":"fa3a867b-b6ab-4017-b2a7-0014294344c9","correlationId":"fa3a867b-b6ab-4017-b2a7-0014294344c9","route":"/personal/goals/:goalId","method":"PATCH","status":200,"durationMs":15,"canonicalUserId":"f53f6ad3-9ccc-518e-a38a-c9933a3c954a"}
+▶ NXT-03.3 FUTURE_GOAL lifecycle
+  ✔ creates goal with amount/currency/date, milestone progress, edit, complete, archive (182.230566ms)
+✔ NXT-03.3 FUTURE_GOAL lifecycle (217.360955ms)
+ℹ tests 2
+ℹ suites 2
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1020.560752

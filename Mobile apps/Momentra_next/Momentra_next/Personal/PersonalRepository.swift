@@ -121,7 +121,7 @@ final class PersonalRepository: ObservableObject {
         next.attentionItems = ((attentionJson?["items"] as? [[String: Any]]) ?? []).compactMap { $0["title"] as? String ?? $0["message"] as? String }
         next.budgets = parsePlanning(budgetsJson, idKey: "budgetId", titleKey: "name", amountKey: "remainingAmount")
         next.bills = parsePlanning(billsJson, idKey: "billId", titleKey: "title", amountKey: "amount")
-        next.goals = parsePlanning(goalsJson, idKey: "goalId", titleKey: "title", amountKey: "progressPercent")
+        next.goals = parsePlanning(goalsJson, idKey: "goalId", titleKey: "title", amountKey: "targetAmount", preferProgressDetail: true)
         next.pulse = mapPulse(pulseJson, experienceJson, next.moments, next.activity, errors.first, next.budgets, next.planningUnavailable)
         next.errors = errors
         bundle = next
@@ -369,16 +369,24 @@ final class PersonalRepository: ObservableObject {
         } catch { return .failed(PersonalAPI.writeMessage(error, label: "bill")) }
     }
 
-    func patchGoal(_ goalId: String, title: String, targetAt: String?, targetAmount: String?, idem: String) async -> PersonalWriteResult {
+    func patchGoal(_ goalId: String, title: String, targetAt: String?, targetAmount: String?, idem: String, currencyCode: String = "INR", status: String? = nil) async -> PersonalWriteResult {
         var body: [String: Any] = [:]
         if !title.isEmpty { body["title"] = title }
         if let targetAt, !targetAt.isEmpty { body["targetAt"] = targetAt }
         if let targetAmount, !targetAmount.isEmpty {
             body["targetAmount"] = targetAmount
-            body["currencyCode"] = "INR"
+            body["currencyCode"] = currencyCode.uppercased()
         }
+        if let status, !status.isEmpty { body["status"] = status }
         do {
             let data = try await PersonalAPI.patchJSON("v1/personal/goals/\(goalId)", body: body, idempotencyKey: idem)
+            return PersonalAPI.confirm(data, label: "goal")
+        } catch { return .failed(PersonalAPI.writeMessage(error, label: "goal")) }
+    }
+
+    func completeGoal(_ goalId: String, idem: String) async -> PersonalWriteResult {
+        do {
+            let data = try await PersonalAPI.patchJSON("v1/personal/goals/\(goalId)", body: ["status": "COMPLETED"], idempotencyKey: idem)
             return PersonalAPI.confirm(data, label: "goal")
         } catch { return .failed(PersonalAPI.writeMessage(error, label: "goal")) }
     }
@@ -465,16 +473,32 @@ final class PersonalRepository: ObservableObject {
         }
     }
 
-    private func parsePlanning(_ data: Any?, idKey: String, titleKey: String, amountKey: String) -> [PersonalPlanningRecord] {
+    private func parsePlanning(_ data: Any?, idKey: String, titleKey: String, amountKey: String, preferProgressDetail: Bool = false) -> [PersonalPlanningRecord] {
         let rows: [[String: Any]]
         if let arr = data as? [[String: Any]] { rows = arr }
         else if let obj = data as? [String: Any], let arr = obj["items"] as? [[String: Any]] { rows = arr }
         else { return [] }
         return rows.compactMap { o in
             guard let id = o[idKey] as? String else { return nil }
-            let amount = o[amountKey].map { MoneyFormat.grouped("\($0)") } ?? "—"
-            let detail = [o["currencyCode"], o["status"], o["dueAt"], o["targetDate"]].compactMap { $0 }.map { "\($0)" }.joined(separator: " · ")
-            return PersonalPlanningRecord(id: id, title: (o[titleKey] as? String) ?? "Record", amountLabel: amount, detail: detail, status: (o["status"] as? String) ?? "")
+            let amount: String
+            if let raw = o[amountKey], "\(raw)" != "<null>", !"\(raw)".isEmpty {
+                amount = MoneyFormat.grouped("\(raw)")
+            } else if preferProgressDetail, let progress = o["progressPercent"] {
+                amount = "\(progress)%"
+            } else {
+                amount = "—"
+            }
+            var detailParts = [o["currencyCode"], o["status"]].compactMap { $0 }.map { "\($0)" }
+            if preferProgressDetail, let progress = o["progressPercent"] {
+                detailParts.append("Progress \(progress)%")
+            }
+            if let due = o["dueAt"] { detailParts.append("\(due)") }
+            if let target = o["targetDate"] { detailParts.append("\(target)") }
+            if preferProgressDetail, let total = o["milestoneCount"] {
+                let done = o["completedMilestoneCount"] ?? 0
+                detailParts.append("Milestones \(done)/\(total)")
+            }
+            return PersonalPlanningRecord(id: id, title: (o[titleKey] as? String) ?? "Record", amountLabel: amount, detail: detailParts.joined(separator: " · "), status: (o["status"] as? String) ?? "")
         }
     }
 
@@ -490,9 +514,22 @@ final class PersonalRepository: ObservableObject {
         } else if let first = spend?.first {
             snap.spendLabel = MoneyFormat.grouped("\(first.value)")
         }
-        if let firstBudget = (payload?["planningBudgets"] as? [[String: Any]])?.first, let remaining = firstBudget["remainingAmount"] {
+        let spendCurrency = spend?.keys.first
+        let planningBudgets = payload?["planningBudgets"] as? [[String: Any]] ?? []
+        let preferredBudget: [String: Any]? = {
+            let active = planningBudgets.filter { row in
+                let status = (row["status"] as? String) ?? ""
+                return status.isEmpty || status.caseInsensitiveCompare("ACTIVE") == .orderedSame
+            }
+            if let spendCurrency,
+               let matched = active.first(where: { (($0["currencyCode"] as? String) ?? "").caseInsensitiveCompare(spendCurrency) == .orderedSame }) {
+                return matched
+            }
+            return active.first ?? planningBudgets.first
+        }()
+        if let remaining = preferredBudget?["remainingAmount"] {
             snap.remainingLabel = MoneyFormat.grouped("\(remaining)")
-        } else if let first = budgets.first {
+        } else if let first = budgets.first(where: { $0.status.isEmpty || $0.status.caseInsensitiveCompare("ACTIVE") == .orderedSame }) ?? budgets.first {
             snap.remainingLabel = first.amountLabel
         } else if planningUnavailable {
             snap.remainingLabel = "—"

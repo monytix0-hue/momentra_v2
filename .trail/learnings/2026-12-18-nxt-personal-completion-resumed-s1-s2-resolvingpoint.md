@@ -3,7 +3,7 @@ title: "NXT Personal completion resumed: S1/S2 and bill dup-pay closed; Personal
 author: Resolvingpoint-dot
 date: 2026-12-18
 branch: business-v4-clean
-cost: { minutes: 87, tokens: 1223942 }
+cost: { minutes: 89, tokens: 1305116 }
 id: l-5e1168ea
 scope: repo
 status: active
@@ -28,6 +28,7 @@ Committed the Group + Community foundation as a clean baseline (32a6b671). Trip 
 Slicing: one Community template end-to-end, backend-led, Android leads iOS per team learning (Dec 16). Slice 1 = Community workspace + setup + Quick Add via existing generic create path. Slice 2+ = dedicated record-entry sheets (Fund/Fee/Claim/Contribution/Split/RSVP/Poll/Committee/Update/Attendance) + backend ledger enforcement.
 NXT-03.3 local checkpoint committed as 9812b552 (S1/S2 + evidence). Concurrent mark-paid hardened with FOR UPDATE + orphan expense void; tests/nxt-03.3-bill-concurrency.test.ts PASS. FUTURE_GOAL lifecycle backend PASS (amount/currency/date, milestone MILESTONE_RECORDED, edit/complete/archive, INFORMATIONAL_CHECKIN). Android/iOS source adds Target unit picker, currency chips, Complete/Archive, Pulse remaining prefers ACTIVE budget matching spend currency. Missing-schema approval package written; no migrations. Original backlog still 498|0|40489f… . Overall Personal NOT COMPLETE; do not push; do not start NXT-04.
 Slice 1 for the Community vertical is scoped to **full Trip-level depth**, with the finished Trip vertical as the depth reference — NOT a thin single-template pilot. Concretely: all 8 Community type cards stay selectable in the 4-step setup, and every Community record kind (activities, rsvp, issues, initiatives, resources, reservations, shifts, committees, funds, fees, claims, help, feedback, linkedMoments, documents) is wired end-to-end via the generic group_record path. Backend is the anchor; Android leads, iOS mirrors.
+NXT-03.4 concurrent mark-paid must claim the unpaid bill under FOR UPDATE before createPersonalLifeExpense. Lost claim throws VERSION_CONFLICT so runCommand rolls back — never create-then-void. Orphan void is not proof of atomic financial correctness.
 
 ## Tried and ruled out
 Treating Add-page Money text nodes as clickable — labels are clickable=false; tap the card illustration / subtitle region or Quick shortcut. Opening category picker via the first Choose when Account already shows NXT Bank.
@@ -36,6 +37,7 @@ Relying only on native Save disable for concurrent mark-paid — backend must se
 - **Neighbourhood-only thin pilot (one template, create+setup+one record type):** dropped — user explicitly wanted the whole vertical at the same completeness bar as the finished Trip vertical, not a subset.
 - **Pilot on a specific single Community template (Sports & fitness etc.):** dropped — same reason; Trip is the reference, not a Community template.
 - **Android-only first, iOS later:** dropped in favor of doing the Android delta now and mirroring iOS in the same pass.
+Relying on voidPersonalLifeExpense after a lost PAID update; asserting only POSTED count while VOIDED orphans remain.
 
 ## Watch out
 JAVA_HOME may be unset in bare shells; use /home/santosh/.local/jdk/jdk-17.0.13+11. Isolated API process must be restarted after backend fixes. Wireless ADB 192.168.29.36:38053. Title typing via keyevents often fails on Pay bill — amount chips are reliable.
@@ -50,3 +52,4 @@ In the code:
 - Android branch: Mobile apps/APK_NXT/.../ui/group/GroupVerticalCatalog.kt (explicit "COMMUNITY_COORDINATION" case before else)
 - iOS mirror: Mobile apps/Momentra_next/Momentra_next/Group/GroupVerticalCatalog.swift (explicit case "COMMUNITY_COORDINATION")
 - Backend kinds: backend/api/src/modules/collaboration/group-records.ts KINDS_BY_TYPE[COMMUNITY_COORDINATION] + frds/migrations/group/V135__group_records.sql constraint
+Disposable tests use momentra-nxt032f-postgres:55432; original protected backlog is momentra-test-postgres / momentra_wp_p21_test (498|0|40489f…). Do not confuse the two. Sheet Save under keyboard needs imePadding / keyboard pad on the whole sheet including footer, not scroll body alone.

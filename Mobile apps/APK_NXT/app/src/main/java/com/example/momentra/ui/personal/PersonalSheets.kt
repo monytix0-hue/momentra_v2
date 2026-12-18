@@ -81,9 +81,19 @@ data class GenericDraft(
     val subcategoryLabel: String = "",
     val moreOpen: Boolean = false,
     val momentLink: String = "None",
+    val currency: String = "INR",
 )
 
-enum class NestedPicker { None, Category, Subcategory, Account, ToAccount, Kind, NewCategory, NewSubcategory }
+/** Defaults that match V4.5 semantics per Quick Add type (esp. New goal target unit). */
+fun genericDraftFor(type: String): GenericDraft = when (type) {
+    // Default New goal to Amount so optional currency target persists without requiring the nested picker.
+    "New goal" -> GenericDraft(type = type, intensity = "Amount", duration = "")
+    "Challenge" -> GenericDraft(type = type, intensity = "Sessions", duration = "")
+    "Workout", "Recovery", "Meditation" -> GenericDraft(type = type, intensity = "Moderate", duration = "45")
+    else -> GenericDraft(type = type)
+}
+
+enum class NestedPicker { None, Category, Subcategory, Account, ToAccount, Kind, TargetUnit, NewCategory, NewSubcategory }
 
 @Composable
 fun PersonalExpenseSheet(
@@ -460,7 +470,20 @@ fun PersonalGenericQaSheet(
         }
         if (draft.type in setOf("Plan", "Important date", "Challenge", "New goal")) {
             PersonalField("Time (optional)", draft.extra, { onDraft(draft.copy(extra = it)) })
-            PersonalField("Target / duration (optional)", draft.duration, { onDraft(draft.copy(duration = it.filter { ch -> ch.isDigit() })) })
+            val targetLabel = when {
+                draft.type == "New goal" && draft.intensity.equals("Amount", true) -> "Target amount (optional)"
+                else -> "Target / duration (optional)"
+            }
+            PersonalField(targetLabel, draft.duration, {
+                onDraft(
+                    draft.copy(
+                        duration = it.filter { ch ->
+                            if (draft.type == "New goal" && draft.intensity.equals("Amount", true)) ch.isDigit() || ch == '.'
+                            else ch.isDigit()
+                        },
+                    ),
+                )
+            })
         }
         if (draft.type == "Important date") {
             PersonalSelector("Repeat", draft.kind.ifBlank { "Every year" }) { }
@@ -469,7 +492,10 @@ fun PersonalGenericQaSheet(
             PersonalSelector("Reminder", draft.kind.ifBlank { "None" }) { }
         }
         if (draft.type in setOf("New goal", "Challenge")) {
-            PersonalSelector("Target unit", draft.intensity.ifBlank { "Sessions" }) { }
+            PersonalSelector("Target unit", draft.intensity.ifBlank { "Sessions" }) { onNested(NestedPicker.TargetUnit) }
+            if (draft.type == "New goal" && draft.intensity.equals("Amount", true)) {
+                PersonalChipRow(listOf("INR", "USD", "JPY"), draft.currency) { onDraft(draft.copy(currency = it)) }
+            }
         }
         if (draft.type == "Memory") {
             PersonalMuted("Photo stays local until a media command is mounted.")
@@ -587,6 +613,16 @@ fun PersonalGenericQaSheet(
                 { onNested(NestedPicker.None) },
             )
         }
+        NestedPicker.TargetUnit -> PickerSheet(
+            "Target unit",
+            listOf("Sessions", "Amount", "Percent"),
+            draft.intensity.ifBlank { "Sessions" },
+            {
+                onDraft(draft.copy(intensity = it, duration = if (it.equals("Amount", true)) draft.duration.filter { ch -> ch.isDigit() || ch == '.' } else draft.duration.filter { ch -> ch.isDigit() }))
+                onNested(NestedPicker.None)
+            },
+            { onNested(NestedPicker.None) },
+        )
         else -> Unit
     }
 }

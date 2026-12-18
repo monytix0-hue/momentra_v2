@@ -1,77 +1,51 @@
 # PERSONAL_FINAL_EXIT_REPORT
 
-**Program:** NXT Personal Completion (resume from NXT-03.2F review stop)  
-**Previous package:** NXT-03.2F.1 PASS WITH GAPS  
-**Branch HEAD (uncommitted work):** `f5799b2c` + local Personal completion changes  
-**Committed:** no  
+**Program:** NXT-03.4 Personal Full Functional, Visual and Integration Closure  
+**Prior checkpoint:** `9812b552` (NXT-03.3 S1/S2 + sequential financial fixes)  
+**Branch:** `business-v4-clean` + in-progress Personal closure  
 **Push:** not performed  
-**NXT-04 / Group next:** not started  
-**Original backlog processed:** no  
+**NXT-04 / Group:** not started  
+**Original backlog:** `498 | 0 | 40489f42212fcb4e17f5809956b979aa` (canonical hash; untouched)
 
 ## Verdicts
 
 | Gate | Verdict |
 |---|---|
-| Android Personal | **PASS WITH GAPS** — financial dup-pay closed on device; S1/S2 backend closed; remaining feature/fidelity work and some native gaps remain |
-| iOS Personal | **NOT_EXECUTED** for compile / simulator / device / visual (Linux host). Source parity updates applied for dup-pay / refund / amountOk |
-| Backend | **PASS WITH GAPS** — S1 and S2 PASS on isolated disposable DB; Business remain fail-closed; historical worker/backlog items unchanged |
-| Visual fidelity | **PASS WITH GAPS** — Unified Obsidian captures continue from 03.2F; full screen-by-screen HTML parity not re-audited this session |
-| Security and privacy | **PASS WITH GAPS** — isolated API `ALLOW_DEV_AUTH=0`; installed debug APK uses loopback only; account deletion / PII deep audit not re-run |
-| **Overall Personal** | **NOT COMPLETE** — stop for review. Do not declare Personal COMPLETE. Do not start NXT-04 |
+| Android Personal | **PASS WITH GAPS** — concurrent mark-paid atomic (claim-before-expense + TX rollback); goal/IME Save footer lift; device depth still open for full B1–B8 |
+| iOS Personal | **NOT_EXECUTED** compile/simulator/device — source parity + keyboard footer lift; Linux host |
+| Backend | **PASS WITH GAPS** — concurrent bill-pay atomic PASS; FUTURE_GOAL lifecycle PASS; S1/S2 PASS; Business fail-closed unchanged |
+| Visual fidelity | **PASS WITH GAPS** — Unified Obsidian preserved; no redesign |
+| Security / privacy | **PASS WITH GAPS** — disposable writes only; original backlog protected |
+| **Overall Personal** | **NOT COMPLETE** |
 
-## What was executed this session
+## NXT-03.4 executed (this stretch)
 
-### Workstream A — NXT-03.2F continuation
-- Isolated Postgres still up (`127.0.0.1:55432`); API restarted with `ALLOW_DEV_AUTH=0`
-- Original protected backlog verified: `498 | 0 | 40489f42212fcb4e17f5809956b979aa` (`evidence/sql/original_backlog_protection.txt`)
-- A059 unlocked; APK rebuilt and installed
-  - SHA-256 `ee74ea2da202cd89b2c49fc1118339fe4a47937a52a85d60d2a891d96984b1f4`
-  - Loopback `http://127.0.0.1:3000/` present; production HTTPS absent from debug artifact
-  - `adb reverse tcp:3000` active
-- **Duplicate sequential Pay bill:** source fix + device proof
-  - Before `BILL_PAYMENT` count 8 → after 9 (delta 1)
-  - New PAID bill `Bill` / 100 with payment expense
-  - Footer became `Saved`; second tap did not create another payment
-  - Evidence: `evidence/device/65_first.png`, `66_second.png`, `dup_pay_final.txt`
+### Concurrent mark-paid atomicity (checkpoint gate)
+- Replaced create-then-void with **claim unpaid row under `FOR UPDATE` before expense create**.
+- Lost claim / lost PAID link throws `VERSION_CONFLICT` so `runCommand` **rolls back** expense, Activity, outbox, and pulse — no VOIDED orphan rows.
+- Test asserts: exactly one `BILL_PAYMENT` expense of any status; zero VOIDED; selected account; exactly one Activity for payment expense; safe retry.
+- Evidence: `evidence/tests/concurrent-mark-paid-atomic.log`
 
-### Workstream C — Defect closure
-- **S1 409:** root-caused to life-system uniqueness vs moment-type category; fixed assert + test type selection — **PASS**
-- **S2 score null:** empty Life score is confirmed `0` — **PASS**
-- Evidence: `evidence/tests/s1-s2-pass.log` (10/10)
+### Goal / Save keyboard
+- Android: `MomentraContextSheet` applies `imePadding` to the **whole sheet including footer** so Save stays above IME (New goal amount no longer requires manual hide).
+- iOS: wire keyboard frame notifications; pad entire sheet including footer (keyboardHeight was previously never updated).
 
-### Native / iOS source fixes (also serve Workstream A/B gaps)
-- Block re-submit after confirmed write; keep idempotency key until sheet close
-- Disable Save after success (Expense / QA / Add account / Master)
-- Blank refund amount allowed; refund targets matched/latest expense
-- MyMoney Spent: primary currency, include Pay bill, subtract refunds
-- Resource id extraction includes `paymentExpenseId`
-- iOS parity for the same write guards
+### Regression
+- S1/S2 PASS (`evidence/tests/s1-s2-recheck-03.4.log`)
+- Goal lifecycle PASS
+- Original backlog re-verified on `momentra-test-postgres` / `momentra_wp_p21_test`
+
+### Schema
+- `MISSING_SCHEMA_APPROVAL_PACKAGE.md` still awaiting approval — no migrations applied
 
 ## Still open (do not claim COMPLETE)
 
-- Full Workstream B feature coverage matrix (Pulse widgets, all Quick Adds, Moments lifecycle, Memory stories, Global auth deep E2E)
-- Goal amount/currency, edit/archive navigation
-- Pulse remaining first-budget ordering
-- Concurrent mark-paid on device
-- Cached offline UI / session timeout relaunch
-- iOS Mac compile / simulator / device / visual
-- Category/subcategory budgets, bill recurrence/reminders — MISSING_SCHEMA (approval package not opened)
-- Historical 498 backlog / 434 routing / Activity gaps / GRANT restore — unauthorized to process; carry forward
-- Wedding → NXT-04
-
-## Deliverables under `docs/implementation/nxt-personal-completion/`
-
-| File | Status |
-|---|---|
-| PERSONAL_FINAL_EXIT_REPORT.md | This file |
-| PERSONAL_DEFECT_CLOSURE_REPORT.md | Written |
-| PERSONAL_MASTER_COMPLETION_MATRIX.csv | Seeded from 03.2F + this session |
-| CARRY_FORWARD_DEFECT_REGISTER.md | Written |
-| ANDROID_FINAL_ACCEPTANCE_REPORT.md | Written |
-| IOS_FINAL_ACCEPTANCE_REPORT.md | Written |
-| FINANCIAL_INTEGRITY_REPORT.md | Written |
-| Remaining report stubs | Point to evidence + 03.2F package for continuity |
+- Full B1–B8 device/visual journeys (Pulse states, all Quick Adds persistence, Moments lifecycle, Memory stories E2E, Global auth deep)
+- Life Ops five-tab enumeration vs Add-page `qaFamilies` (Money / My day / Make a plan / Life & memories) — map and close remaining gated modes without inventing APIs
+- iOS Mac compile / device
+- MISSING_SCHEMA items
+- Historical 498 backlog drain — unauthorized
 
 ## Stop
 
-Do not commit without review. Do not push. Do not start NXT-04. Do not process the original backlog.
+Do not push. Do not start NXT-04. Do not process the original backlog. Do not declare Personal COMPLETE.

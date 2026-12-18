@@ -79,7 +79,7 @@ fun PersonalHost(
     var kind by rememberSaveable { mutableStateOf(ActivityKindFilter.Any.name) }
     var storyIndex by rememberSaveable { mutableIntStateOf(0) }
     var expense by remember { mutableStateOf(ExpenseDraft()) }
-    var generic by remember { mutableStateOf(GenericDraft("Workout")) }
+    var generic by remember { mutableStateOf(genericDraftFor("Workout")) }
     var nested by remember { mutableStateOf(NestedPicker.None) }
     var saving by remember { mutableStateOf(false) }
     var writeError by remember { mutableStateOf<String?>(null) }
@@ -274,7 +274,7 @@ fun PersonalHost(
             destination == ShellDestination.Add -> PersonalAddPage(
                 family, smart, pulse.attentionCount,
                 onFamily = { family = it },
-                onAction = { overlay = Overlay.Qa(it); writeError = null; successId = null; nested = NestedPicker.None; generic = GenericDraft(it) },
+                onAction = { overlay = Overlay.Qa(it); writeError = null; successId = null; nested = NestedPicker.None; generic = genericDraftFor(it) },
                 onSmart = { smart = it },
                 onInterpret = { overlay = Overlay.Qa("Expense"); expense = expense.copy(description = smart.ifBlank { "Spent 450 on dinner" }) },
                 onInbox = { overlay = Overlay.Inbox },
@@ -309,18 +309,19 @@ fun PersonalHost(
                     error = writeError,
                     successId = successId,
                     momentId = bundle?.setupMomentId,
-                    onSave = { name, amount, date, editingId ->
+                    onSave = { name, amount, date, editingId, currency ->
                         if (previewFixture) return@PersonalMasterSheet
                         if (saving || successId != null) return@PersonalMasterSheet
                         startWrite()
                         scope.launch {
+                            val currencyCode = currency.ifBlank { bundle?.accounts?.firstOrNull()?.currency ?: "INR" }
                             val result = when (kind) {
                                 "Budgets" -> {
                                     if (amount.filter { it.isDigit() || it == '.' }.isBlank()) {
                                         PersonalWriteResult.Failed("Enter a valid budget amount.", true)
                                     } else if (!editingId.isNullOrBlank()) {
                                         repo.patchBudget(editingId, name, amount, idem)
-                                    } else repo.createBudget(name, amount, "INR", personalIsoLocalDate(date), null, idem)
+                                    } else repo.createBudget(name, amount, currencyCode, personalIsoLocalDate(date), null, idem)
                                 }
                                 "Bills" -> {
                                     val momentId = bundle?.setupMomentId
@@ -328,12 +329,19 @@ fun PersonalHost(
                                     if (momentId == null) PersonalWriteResult.Failed("Activate a Personal moment before saving a bill.", true)
                                     else if (amount.filter { it.isDigit() || it == '.' }.isBlank()) PersonalWriteResult.Failed("Enter a valid bill amount.", true)
                                     else if (!editingId.isNullOrBlank()) repo.patchBill(editingId, name, amount, due, idem)
-                                    else repo.createBill(momentId, name, amount, "INR", due, null, idem)
+                                    else repo.createBill(momentId, name, amount, currencyCode, due, null, idem)
                                 }
                                 "Goals" -> {
                                     val futureId = bundle?.futureMomentId
                                     if (!editingId.isNullOrBlank()) {
-                                        repo.patchGoal(editingId, name, personalOffsetDateTime(date), amount.takeIf { it.isNotBlank() }, idem)
+                                        repo.patchGoal(
+                                            editingId,
+                                            name,
+                                            personalOffsetDateTime(date),
+                                            amount.takeIf { it.isNotBlank() },
+                                            idem,
+                                            currencyCode = currencyCode,
+                                        )
                                     } else {
                                         val ensured = repo.ensureFutureMoment(futureId, name.ifBlank { "Goal" }, "$idem-future")
                                         if (ensured is PersonalWriteResult.Failed) ensured
@@ -344,6 +352,7 @@ fun PersonalHost(
                                             idem,
                                             targetAt = personalOffsetDateTime(date),
                                             targetAmount = amount.takeIf { it.isNotBlank() },
+                                            currencyCode = currencyCode,
                                         )
                                     }
                                 }
@@ -364,6 +373,11 @@ fun PersonalHost(
                             }
                             finish(result)
                         }
+                    },
+                    onComplete = { id ->
+                        if (previewFixture || saving || kind != "Goals") return@PersonalMasterSheet
+                        startWrite()
+                        scope.launch { finish(repo.completeGoal(id, idem)) }
                     },
                     onClose = { overlay = Overlay.Money },
                 )
@@ -745,6 +759,7 @@ fun PersonalHost(
                                             idem,
                                             targetAt = isoDate(generic.date),
                                             targetAmount = generic.duration.takeIf { generic.intensity.equals("Amount", true) && it.isNotBlank() },
+                                            currencyCode = generic.currency.ifBlank { "INR" },
                                         )
                                     }
                                     else -> PersonalWriteResult.Failed(
@@ -766,7 +781,7 @@ fun PersonalHost(
                         onMode = {
                             overlay = Overlay.Qa(it)
                             nested = NestedPicker.None
-                            generic = GenericDraft(it)
+                            generic = genericDraftFor(it)
                             successId = null
                             writeError = null
                             pendingBillId = null

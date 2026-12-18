@@ -289,6 +289,8 @@ export async function markPersonalBillPaid(
   billId: string,
   body: z.infer<typeof markPersonalBillPaidSchema>
 ): Promise<PersonalBillView> {
+  // Exclusive row lock: concurrent losers wait, then re-read PAID and exit before any expense write.
+  // Never create-then-void: a lost claim throws so runCommand rolls back the whole transaction.
   const current = await loadOwnedBill(client, ctx.userId, billId, true);
   if (current.status === 'PAID') {
     return mapBill(current);
@@ -305,6 +307,30 @@ export async function markPersonalBillPaid(
       400
     );
   }
+
+  // Claim the unpaid row under the same lock before posting any financial effect.
+  const claimed = await client.query<BillRow>(
+    `UPDATE personal.bill
+     SET version = version + 1,
+         updated_at = now()
+     WHERE bill_id = $1 AND user_id = $2 AND status <> 'PAID'
+       AND status NOT IN ('VOIDED', 'CANCELLED')
+       AND payment_expense_id IS NULL
+     RETURNING ${billColumns}`,
+    [billId, ctx.userId]
+  );
+  if (!claimed.rows[0]) {
+    const latest = await loadOwnedBill(client, ctx.userId, billId);
+    if (latest.status === 'PAID') {
+      return mapBill(latest);
+    }
+    throw new AppError(
+      ErrorCode.VERSION_CONFLICT,
+      'Bill payment could not be claimed. Retry with the same request once the prior attempt settles.',
+      409
+    );
+  }
+
   const expense = await createPersonalLifeExpense(client, ctx, {
     amount: new Decimal(current.amount).toFixed(4),
     currencyCode: current.currency_code.trim(),
@@ -325,13 +351,18 @@ export async function markPersonalBillPaid(
          financial_account_id = COALESCE(financial_account_id, $4),
          version = version + 1,
          updated_at = now()
-     WHERE bill_id = $1 AND user_id = $2 AND status <> 'PAID'
+     WHERE bill_id = $1 AND user_id = $2 AND status <> 'PAID' AND payment_expense_id IS NULL
      RETURNING ${billColumns}`,
     [billId, ctx.userId, expense.expenseId, accountId ?? null]
   );
   const row = updated.rows[0];
   if (!row) {
-    return mapBill(await loadOwnedBill(client, ctx.userId, billId));
+    // Abort: expense/activity/outbox/pulse must not commit without a linked PAID bill.
+    throw new AppError(
+      ErrorCode.VERSION_CONFLICT,
+      'Bill payment could not be confirmed. Retry with the same request once the prior attempt settles.',
+      409
+    );
   }
   const bill = mapBill(row);
   const { domainEventId } = await insertDomainEventAndOutbox(client, ctx, {

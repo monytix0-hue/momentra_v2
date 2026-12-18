@@ -38,9 +38,24 @@ struct GenericDraft {
     var moreOpen = false
     var momentLink = "None"
     var date = Date()
+    var currency = "INR"
 }
 
-enum NestedPicker { case none, category, subcategory, account, toAccount, kind, newCategory, newSubcategory }
+func genericDraftFor(_ type: String) -> GenericDraft {
+    switch type {
+    case "New goal":
+        // Default to Amount so optional currency target persists without requiring the nested picker.
+        return GenericDraft(type: type, duration: "", intensity: "Amount")
+    case "Challenge":
+        return GenericDraft(type: type, duration: "", intensity: "Sessions")
+    case "Workout", "Recovery", "Meditation":
+        return GenericDraft(type: type, duration: "45", intensity: "Moderate")
+    default:
+        return GenericDraft(type: type)
+    }
+}
+
+enum NestedPicker { case none, category, subcategory, account, toAccount, kind, targetUnit, newCategory, newSubcategory }
 
 struct PersonalExpenseSheet: View {
     @Binding var draft: ExpenseDraft
@@ -274,11 +289,19 @@ struct PersonalGenericQaSheet: View {
             }
             if ["Plan", "Important date", "Challenge", "New goal"].contains(draft.type) {
                 PersonalField(label: "Time (optional)", value: $draft.extra)
-                PersonalField(label: "Target / duration (optional)", value: $draft.duration)
+                let targetLabel = draft.type == "New goal" && draft.intensity.caseInsensitiveCompare("Amount") == .orderedSame
+                    ? "Target amount (optional)"
+                    : "Target / duration (optional)"
+                PersonalField(label: targetLabel, value: $draft.duration)
             }
             if draft.type == "Important date" { PersonalSelector(label: "Repeat", value: draft.kind.isEmpty ? "Every year" : draft.kind) {} }
             if draft.type == "Plan" { PersonalSelector(label: "Reminder", value: draft.kind.isEmpty ? "None" : draft.kind) {} }
-            if ["New goal", "Challenge"].contains(draft.type) { PersonalSelector(label: "Target unit", value: draft.intensity.isEmpty ? "Sessions" : draft.intensity) {} }
+            if ["New goal", "Challenge"].contains(draft.type) {
+                PersonalSelector(label: "Target unit", value: draft.intensity.isEmpty ? "Sessions" : draft.intensity) { nested = .targetUnit }
+                if draft.type == "New goal" && draft.intensity.caseInsensitiveCompare("Amount") == .orderedSame {
+                    PersonalChipRow(labels: ["INR", "USD", "JPY"], selected: draft.currency) { draft.currency = $0 }
+                }
+            }
             if draft.type == "Memory" { PersonalMuted(text: "Photo stays local until a media command is mounted.") }
             if !financial && !fitness && draft.type != "Mood" && draft.type != "Reflection" {
                 PersonalField(label: "Details", value: $draft.notes, placeholder: "Optional details")
@@ -358,6 +381,12 @@ struct PersonalGenericQaSheet: View {
             let kinds = draft.type == "Workout" ? ["Strength", "Walking", "Running", "Cycling", "Yoga", "Other"] : (draft.type == "Learning" ? ["Reading", "Course", "Practice"] : (draft.type == "Sleep" ? ["Good", "Okay", "Poor", "Great"] : ["Rest", "Meditation", "Stretching"]))
             PersonalPickerSheet(title: draft.type == "Sleep" ? "Choose quality" : "Choose activity", items: kinds, current: draft.type == "Sleep" ? draft.quality : draft.kind, onChoose: {
                 if draft.type == "Sleep" { draft.quality = $0 } else { draft.kind = $0 }
+                nested = .none
+            }, onClose: { nested = .none })
+        }
+        if nested == .targetUnit {
+            PersonalPickerSheet(title: "Target unit", items: ["Sessions", "Amount", "Percent"], current: draft.intensity.isEmpty ? "Sessions" : draft.intensity, onChoose: {
+                draft.intensity = $0
                 nested = .none
             }, onClose: { nested = .none })
         }

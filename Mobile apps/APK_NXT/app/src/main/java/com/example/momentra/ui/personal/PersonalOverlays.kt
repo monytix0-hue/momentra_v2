@@ -149,14 +149,16 @@ fun PersonalMasterSheet(
     error: String? = null,
     successId: String? = null,
     momentId: String? = null,
-    onSave: (String, String, String, String?) -> Unit = { _, _, _, _ -> },
+    onSave: (String, String, String, String?, String) -> Unit = { _, _, _, _, _ -> },
     onArchive: (String) -> Unit = {},
+    onComplete: (String) -> Unit = {},
     onClose: () -> Unit,
 ) {
     var name by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
     var date by remember { mutableStateOf("") }
     var editingId by remember { mutableStateOf<String?>(null) }
+    var currency by remember { mutableStateOf("INR") }
     val liveKind = kind == "Budgets" || kind == "Bills" || kind == "Goals"
     PersonalSheet(if (kind == "Reports") "Money reports" else kind, onClose, scene = "money") {
         if (previewFixture) PersonalMuted("PREVIEW_FIXTURE · gallery composition, not production planning records")
@@ -180,15 +182,19 @@ fun PersonalMasterSheet(
         } else {
             records.forEach { row ->
                 PersonalCard(onClick = {
-                    if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED")) {
+                    if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED", "COMPLETED")) {
                         editingId = row.id
                         name = row.title
                         amount = row.amountLabel.filter { it.isDigit() || it == '.' }
+                        currency = row.detail.split(" · ").firstOrNull { it.length == 3 && it.all { ch -> ch.isLetter() } } ?: currency
                     }
                 }) {
                     Text(row.title, color = MomentraTokens.Text)
                     PersonalMuted("${row.amountLabel} · ${row.detail.ifBlank { row.status }}")
-                    if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED")) {
+                    if (!previewFixture && row.status !in setOf("ARCHIVED", "CANCELLED", "PAID", "VOIDED", "COMPLETED")) {
+                        if (kind == "Goals") {
+                            PersonalGhostButton("Complete") { onComplete(row.id) }
+                        }
                         PersonalGhostButton(
                             when (kind) {
                                 "Budgets" -> "Archive"
@@ -202,8 +208,16 @@ fun PersonalMasterSheet(
             }
         }
         PersonalField("Name", name, { name = it })
-        PersonalField("Amount", amount, { amount = it.filter { ch -> ch.isDigit() || ch == '.' } })
-        PersonalDateRow("Due / target date", date, { date = it })
+        PersonalField(
+            if (kind == "Goals") "Target amount (optional)" else "Amount",
+            amount,
+            { amount = it.filter { ch -> ch.isDigit() || ch == '.' } },
+        )
+        if (kind == "Goals") {
+            PersonalChipRow(listOf("INR", "USD", "JPY"), currency) { currency = it }
+            PersonalMuted("Goals stay informational check-ins. Milestones drive progress — no contribution ledger.")
+        }
+        PersonalDateRow(if (kind == "Goals") "Target date" else "Due / target date", date, { date = it })
         if (kind == "Bills" && momentId == null) PersonalMuted("Activate a Personal moment before saving a bill.")
         if (editingId != null) PersonalMuted("Editing $editingId")
         if (error != null) PersonalMuted(error)
@@ -216,7 +230,7 @@ fun PersonalMasterSheet(
                 else -> "Save"
             },
         ) {
-            if (!previewFixture && !saving && successId == null) onSave(name, amount, date, editingId)
+            if (!previewFixture && !saving && successId == null) onSave(name, amount, date, editingId, currency)
         }
     }
 }

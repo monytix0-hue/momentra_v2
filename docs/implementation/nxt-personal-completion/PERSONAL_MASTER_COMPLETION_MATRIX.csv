@@ -1,12 +1,14 @@
 surface,prototype_locator,android_impl,android_build,android_device,android_visual,android_interaction,ios_impl,ios_compile,ios_device,ios_visual,backend,security_ownership,blockers,status
-Pulse,"Personal V4.5 Pulse",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,remaining_first_budget_ordering,PASS_WITH_GAPS
-Quick Add Money,"V4.5 Money modes",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,dup_pay_fixed_device,PASS_WITH_GAPS
+Pulse,"Personal V4.5 Pulse",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,remaining_prefers_active_currency_budget_source_fixed_device_pending,PASS_WITH_GAPS
+Quick Add Money,"V4.5 Money modes",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,full_five_Life_Ops_tabs_device_depth,PASS_WITH_GAPS
 Pay bill duplicate guard,"QA Pay bill sequential Save",yes,PASS,PASS,PASS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,,PASS
+Concurrent mark-paid,"same unpaid bill independent keys",n/a,n/a,NOT_EXECUTED,n/a,n/a,n/a,NOT_EXECUTED,NOT_EXECUTED,n/a,PASS,PASS,claim_before_expense_TX_rollback_no_void_orphan,PASS
 Refund,"QA Refund",yes,PASS,PARTIAL,PARTIAL,PARTIAL,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,device_reverify_pending,IMPLEMENTED_UNVERIFIED
 MyMoney Spent,"MyMoney home",yes,PASS,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PARTIAL,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,device_reverify_pending,IMPLEMENTED_UNVERIFIED
 Budgets,"MyMoney Budgets",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,category_subcategory_MISSING_SCHEMA,PASS_WITH_GAPS
-Bills,"MyMoney Bills",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,recurrence_reminders_MISSING_SCHEMA;concurrent_mark_paid_NOT_EXECUTED,PASS_WITH_GAPS
-Goals,"MyMoney Goals / New goal",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,amount_currency_edit_archive,PASS_WITH_GAPS
+Bills,"MyMoney Bills",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,recurrence_reminders_MISSING_SCHEMA,PASS_WITH_GAPS
+Goals,"MyMoney Goals / New goal",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,IME_footer_lift_source_done;device_reverify_pending;iOS_NOT_EXECUTED,PASS_WITH_GAPS
+Sheet IME Save,"Context sheet keyboard vs footer",yes,PASS,NOT_EXECUTED,PASS_WITH_GAPS,NOT_EXECUTED,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,n/a,n/a,android_imePadding_whole_sheet;iOS_keyboard_frame_wired,IMPLEMENTED_UNVERIFIED
 Moments,"Personal Moments",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,full_lifecycle_audit_pending,PASS_WITH_GAPS
 Life,"Personal Life",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,S2_score_fixed,PASS_WITH_GAPS
 Activity,"Unified Activity",yes,PASS,PASS_WITH_GAPS,PASS_WITH_GAPS,PASS_WITH_GAPS,yes,NOT_EXECUTED,NOT_EXECUTED,NOT_EXECUTED,PASS,PASS,,PASS_WITH_GAPS

@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct MomentraContextChrome {
     let theme: DesignSystemThemeId
@@ -276,7 +277,8 @@ struct MomentraContextSheet<Content: View, Footer: View, Illustration: View, Hea
             ZStack(alignment: .bottom) {
                 MomentraTokens.overlay.ignoresSafeArea().onTapGesture(perform: onClose)
                 sheetColumn(geo: geo)
-                    .padding(.bottom, max(geo.safeAreaInsets.bottom, bottomPad))
+                    // Lift entire sheet (including Save footer) above the keyboard.
+                    .padding(.bottom, max(geo.safeAreaInsets.bottom, bottomPad) + (keyboardInset ? keyboardHeight : 0))
                     .background(UnifiedObsidian.raised)
                     .modifier(MomentraContextSheetClip(roundAllCorners: roundAllCorners))
                     .offset(y: rise && !risen ? 48 : 0)
@@ -288,6 +290,17 @@ struct MomentraContextSheet<Content: View, Footer: View, Illustration: View, Hea
         }
         .ignoresSafeArea()
         .momentraTheme(chrome.theme)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillChangeFrameNotification)) { note in
+            guard keyboardInset else { return }
+            let end = (note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect) ?? .zero
+            let screenH = UIScreen.main.bounds.height
+            let visible = max(0, screenH - end.origin.y)
+            withAnimation(.easeOut(duration: 0.2)) { keyboardHeight = visible }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            guard keyboardInset else { return }
+            withAnimation(.easeOut(duration: 0.2)) { keyboardHeight = 0 }
+        }
     }
 
     @ViewBuilder
@@ -326,7 +339,6 @@ struct MomentraContextSheet<Content: View, Footer: View, Illustration: View, Hea
                 }
                 .padding(.horizontal, 18)
                 .padding(.vertical, 8)
-                .padding(.bottom, keyboardInset ? keyboardHeight : 0)
             }
             if footerVisible {
                 footer()
