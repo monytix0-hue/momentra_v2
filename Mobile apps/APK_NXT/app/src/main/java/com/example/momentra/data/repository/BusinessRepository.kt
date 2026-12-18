@@ -1,0 +1,180 @@
+package com.example.momentra.data.repository
+
+import com.example.momentra.data.api.ApiClient
+import com.example.momentra.data.api.BizCompanyContextDto
+import com.example.momentra.data.api.BizCompanyDto
+import com.example.momentra.data.api.BizCompanySummaryDto
+import com.example.momentra.data.api.BizFoundationDto
+import com.example.momentra.data.api.BizInviteResultDto
+import com.example.momentra.data.api.BizMembershipDto
+import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.api.BizRedeemInviteResultDto
+import com.example.momentra.data.api.CreateBizCompanyBody
+import com.example.momentra.data.api.CreateBizCompanyResultDto
+import com.example.momentra.data.api.InviteBizMemberBody
+import com.example.momentra.data.api.RevokeBizAccessBody
+import com.example.momentra.data.api.UpdateBizCompanySettingsBody
+import retrofit2.HttpException
+import java.util.UUID
+
+sealed class BusinessApiError(message: String) : Exception(message) {
+    class RuntimeInactive(message: String) : BusinessApiError(message)
+    class Unauthorized(message: String) : BusinessApiError(message)
+    class NotFound(message: String) : BusinessApiError(message)
+    class Conflict(message: String) : BusinessApiError(message)
+    class Failed(message: String) : BusinessApiError(message)
+}
+
+class BusinessRepository(
+    private val api: com.example.momentra.data.api.BusinessApiService = ApiClient.businessApi,
+) {
+    fun newIdempotencyKey(): String = UUID.randomUUID().toString()
+
+    suspend fun foundation(): Result<BizFoundationDto> = runCatching {
+        mapHttp { api.getFoundation().data }
+    }
+
+    suspend fun listCompanies(): Result<List<BizCompanySummaryDto>> = runCatching {
+        mapHttp { api.listCompanies().data.items }
+    }
+
+    suspend fun createCompany(
+        displayName: String,
+        baseCurrencyCode: String = "INR",
+        countryCode: String? = null,
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<CreateBizCompanyResultDto> = runCatching {
+        val settings = buildMap<String, Any?> {
+            if (!countryCode.isNullOrBlank()) put("countryCode", countryCode.uppercase())
+        }
+        mapHttp {
+            api.createCompany(
+                idempotencyKey = idempotencyKey,
+                body = CreateBizCompanyBody(
+                    displayName = displayName.trim(),
+                    baseCurrencyCode = baseCurrencyCode.uppercase(),
+                    settings = settings,
+                ),
+            ).data
+        }
+    }
+
+    suspend fun getCompany(companyId: String): Result<BizCompanyDto> = runCatching {
+        mapHttp { api.getCompany(companyId).data }
+    }
+
+    suspend fun selectContext(companyId: String): Result<BizCompanyContextDto> = runCatching {
+        mapHttp { api.selectContext(companyId).data }
+    }
+
+    suspend fun updateDisplayName(
+        companyId: String,
+        displayName: String,
+        expectedVersion: Int,
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<Unit> = runCatching {
+        mapHttp {
+            api.updateSettings(
+                companyId = companyId,
+                idempotencyKey = idempotencyKey,
+                body = UpdateBizCompanySettingsBody(
+                    displayName = displayName.trim(),
+                    expectedVersion = expectedVersion,
+                ),
+            )
+            Unit
+        }
+    }
+
+    suspend fun listMemberships(companyId: String): Result<List<BizMembershipDto>> = runCatching {
+        mapHttp { api.listMemberships(companyId).data.items }
+    }
+
+    suspend fun inviteMember(
+        companyId: String,
+        roleCode: String = "ROLE-TPL-VIEWER",
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<BizInviteResultDto> = runCatching {
+        mapHttp {
+            api.createInvite(
+                companyId = companyId,
+                idempotencyKey = idempotencyKey,
+                body = InviteBizMemberBody(roleCode = roleCode),
+            ).data
+        }
+    }
+
+    suspend fun acceptInvite(
+        code: String,
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<BizRedeemInviteResultDto> = runCatching {
+        mapHttp { api.acceptInvite(code = code.trim(), idempotencyKey = idempotencyKey).data }
+    }
+
+    suspend fun revokeAccess(
+        companyId: String,
+        membershipId: String,
+        expectedVersion: Int? = null,
+        idempotencyKey: String = newIdempotencyKey(),
+    ): Result<Unit> = runCatching {
+        mapHttp {
+            api.revokeAccess(
+                companyId = companyId,
+                idempotencyKey = idempotencyKey,
+                body = RevokeBizAccessBody(membershipId = membershipId, expectedVersion = expectedVersion),
+            )
+            Unit
+        }
+    }
+
+    suspend fun listMoments(companyId: String): Result<List<BizMomentDto>> = runCatching {
+        mapHttp { api.listMoments(companyId).data.items }
+    }
+
+    private inline fun <T> mapHttp(block: () -> T): T {
+        try {
+            return block()
+        } catch (e: HttpException) {
+            val raw = e.response()?.errorBody()?.string().orEmpty()
+            val msg = humanizeBizErrorBody(raw, e.message().orEmpty(), e.code())
+            throw when (e.code()) {
+                501 -> BusinessApiError.RuntimeInactive(
+                    if (msg.contains("BIZ_RUNTIME", ignoreCase = true) || msg.contains("inactive", ignoreCase = true)) {
+                        "Business runtime is inactive. Capabilities fail closed."
+                    } else {
+                        msg.ifBlank { "Business operation unavailable (501)." }
+                    },
+                )
+                401, 403 -> BusinessApiError.Unauthorized(msg.ifBlank { "Not authorized for this company workspace." })
+                404 -> BusinessApiError.NotFound(msg.ifBlank { "Company or membership not found." })
+                409 -> BusinessApiError.Conflict(msg.ifBlank { "Version conflict. Refresh and retry." })
+                else -> BusinessApiError.Failed(msg.ifBlank { "Business request failed (${e.code()})." })
+            }
+        }
+    }
+}
+
+/** Never surface Express/HTML error pages in the Business shell. */
+internal fun humanizeBizErrorBody(raw: String, fallback: String, code: Int): String {
+    val trimmed = raw.trim()
+    if (trimmed.isEmpty()) return fallback
+    if (trimmed.startsWith("{")) {
+        // Prefer JSON message when present.
+        val messageMatch = Regex("\"message\"\\s*:\\s*\"([^\"]+)\"").find(trimmed)
+        if (messageMatch != null) return messageMatch.groupValues[1]
+    }
+    val pre = Regex("(?is)<pre[^>]*>(.*?)</pre>").find(trimmed)?.groupValues?.getOrNull(1)?.trim()
+    val plain = when {
+        !pre.isNullOrBlank() -> pre
+        trimmed.contains("<html", ignoreCase = true) || trimmed.contains("<!DOCTYPE", ignoreCase = true) ->
+            trimmed.replace(Regex("(?is)<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()
+        else -> trimmed
+    }
+    return when {
+        plain.contains("Cannot GET /v1/biz", ignoreCase = true) ||
+            plain.contains("Cannot POST /v1/biz", ignoreCase = true) ->
+            "Business workspace API is not available on this server yet (HTTP $code)."
+        plain.length > 240 -> plain.take(240).trimEnd() + "…"
+        else -> plain.ifBlank { fallback }
+    }
+}

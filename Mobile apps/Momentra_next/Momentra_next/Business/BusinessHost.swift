@@ -1,0 +1,455 @@
+import SwiftUI
+
+private enum BusinessOverlay: Equatable {
+    case none
+    case switcher
+    case createCompany
+    case joinCompany
+    case settings
+}
+
+struct BusinessHost: View {
+    let destination: ShellDestination
+    let identity: BootstrapIdentity?
+
+    @State private var loading = true
+    @State private var offline = false
+    @State private var runtimeInactive = false
+    @State private var error: Error?
+    @State private var companies: [BizCompanySummary] = []
+    @State private var moments: [BizMoment] = []
+    @State private var memberships: [BizMembership] = []
+    @State private var selectedCompanyId: String?
+    @State private var selectedMomentId: String?
+    @State private var generation: Int64 = 0
+    @State private var overlay: BusinessOverlay = .none
+    @State private var banner: String?
+    @State private var createName = ""
+    @State private var createCurrency = "INR"
+    @State private var createCountry = "IN"
+    @State private var joinCode = ""
+    @State private var settingsName = ""
+    @State private var settingsVersion = 1
+    @State private var inviteCodeOnce: String?
+    @State private var saving = false
+
+    private var snapshot: BusinessWorkspaceSnapshot {
+        BusinessEntryResolver.resolve(
+            loading: loading,
+            offline: offline,
+            sessionExpired: false,
+            runtimeInactive: runtimeInactive,
+            error: error,
+            companies: companies,
+            selectedCompanyId: selectedCompanyId,
+            moments: moments,
+            generation: generation
+        )
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            chrome
+            content
+        }
+        .task(id: identity?.userId) { await refresh() }
+        .overlay {
+            switch overlay {
+            case .createCompany:
+                BusinessWorkspaceCreateSheet(
+                    name: $createName,
+                    currency: $createCurrency,
+                    country: $createCountry,
+                    saving: saving,
+                    error: banner,
+                    onClose: { overlay = .none; banner = nil },
+                    onSubmit: { Task { await submitCreate() } }
+                )
+            case .joinCompany:
+                BusinessWorkspaceJoinSheet(
+                    code: $joinCode,
+                    saving: saving,
+                    error: banner,
+                    onClose: { overlay = .none; banner = nil },
+                    onSubmit: { Task { await submitJoin() } }
+                )
+            case .switcher:
+                BusinessSwitcherSheet(
+                    companies: companies,
+                    selectedId: selectedCompanyId,
+                    onSelect: { id in
+                        if id != selectedCompanyId {
+                            bumpGeneration()
+                            selectedCompanyId = id
+                            overlay = .none
+                            Task { await refresh(selectId: id) }
+                        } else {
+                            overlay = .none
+                        }
+                    },
+                    onCreate: { overlay = .createCompany },
+                    onJoin: { overlay = .joinCompany },
+                    onSettings: { overlay = .settings },
+                    onClose: { overlay = .none }
+                )
+            case .settings:
+                BusinessSettingsSheet(
+                    company: snapshot.selected,
+                    displayName: $settingsName,
+                    memberships: memberships,
+                    inviteCodeOnce: inviteCodeOnce,
+                    saving: saving,
+                    error: banner,
+                    canAdmin: isOwnerOrAdmin(snapshot.selected?.viewerRoleCode),
+                    onInvite: { Task { await submitInvite() } },
+                    onSave: { Task { await submitSettings() } },
+                    onClose: { overlay = .none; banner = nil; inviteCodeOnce = nil }
+                )
+            case .none:
+                EmptyView()
+            }
+        }
+    }
+
+    private var chrome: some View {
+        HStack(spacing: 8) {
+            Button { overlay = .switcher } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("COMPANY WORKSPACE")
+                        .font(.jakarta(11, weight: .medium))
+                        .foregroundStyle(MomentraTokens.muted)
+                    Text(snapshot.selected?.displayName?.nilIfEmpty ?? (companies.isEmpty ? "No company yet" : "Select company"))
+                        .font(.jakarta(15, weight: .semibold))
+                        .foregroundStyle(UnifiedObsidian.textPrimary)
+                    if let role = snapshot.selected?.viewerRoleCode, !role.isEmpty {
+                        Text(role)
+                            .font(.jakarta(11))
+                            .foregroundStyle(MomentraTokens.business)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .buttonStyle(.plain)
+
+            chromeChip("Switch") { overlay = .switcher }
+            chromeChip("Settings") {
+                if snapshot.selected != nil { overlay = .settings }
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(UnifiedObsidian.topBar)
+    }
+
+    private func chromeChip(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.jakarta(12, weight: .semibold))
+                .foregroundStyle(title == "Switch" ? MomentraTokens.business : UnifiedObsidian.textSecondary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(UnifiedObsidian.control)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch snapshot.kind {
+        case .loading:
+            VStack(spacing: 12) {
+                ProgressView().tint(MomentraTokens.business)
+                Text("Loading company workspace…")
+                    .font(.jakarta(13))
+                    .foregroundStyle(MomentraTokens.muted)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        case .runtimeUnavailable, .recoverableError, .unauthorized, .offline, .sessionExpired,
+             .companySuspended, .companyArchivedUnavailable:
+            BusinessStatusPanel(
+                title: statusTitle(snapshot.kind),
+                detail: snapshot.message ?? "This is not an empty company state. Fix the cause and retry.",
+                retryLabel: "Retry",
+                onRetry: { Task { await refresh() } },
+                onCreate: nil,
+                onJoin: nil
+            )
+        case .multiCompanyNoSelection:
+            BusinessStatusPanel(
+                title: "Choose a company",
+                detail: "You belong to more than one company. Select a workspace to continue.",
+                retryLabel: "Open company switcher",
+                onRetry: { overlay = .switcher },
+                onCreate: { overlay = .createCompany },
+                onJoin: { overlay = .joinCompany }
+            )
+        case .noCompany, .pendingInvitationHint:
+            BusinessEmptyHost(
+                destination: destination,
+                identity: identity,
+                onRequestCreateCompany: { overlay = .createCompany },
+                onRequestJoinCompany: { overlay = .joinCompany }
+            )
+        case .singleCompanyNoMoments, .multiCompanySelectedNoMoments:
+            BusinessEmptyHost(
+                destination: destination,
+                identity: identity,
+                forcedScenario: .noActiveMoment,
+                companyReadyId: snapshot.selected?.companyId,
+                onRequestCreateMoment: {
+                    banner = "Create Moment guided setup ships in NXT-B02. Moment types are discoverable via /v1/biz/moment-types."
+                }
+            )
+        case .singleCompanyWithMoments, .multiCompanySelectedWithMoments:
+            BusinessCompanyOverview(
+                company: snapshot.selected,
+                moments: snapshot.moments,
+                destination: destination,
+                selectedMomentId: selectedMomentId,
+                note: banner,
+                onOpenMoment: { selectedMomentId = $0 }
+            )
+        }
+    }
+
+    private func statusTitle(_ kind: BusinessEntryKind) -> String {
+        switch kind {
+        case .runtimeUnavailable: return "Business unavailable"
+        case .unauthorized: return "Access denied"
+        case .offline: return "Offline"
+        case .sessionExpired: return "Session expired"
+        case .companySuspended: return "Membership suspended"
+        case .companyArchivedUnavailable: return "Company unavailable"
+        default: return "Something went wrong"
+        }
+    }
+
+    private func bumpGeneration() {
+        generation += 1
+        moments = []
+        memberships = []
+        selectedMomentId = nil
+        inviteCodeOnce = nil
+        banner = nil
+    }
+
+    @MainActor
+    private func refresh(selectId: String? = nil) async {
+        let genAtStart = generation
+        loading = true
+        error = nil
+        offline = false
+        do {
+            let foundation = try await BusinessAPI.foundation()
+            if genAtStart != generation { return }
+            runtimeInactive = foundation.runtimeEnabled == false
+            if runtimeInactive {
+                loading = false
+                return
+            }
+            let items = try await BusinessAPI.listCompanies()
+            if genAtStart != generation { return }
+            companies = items
+            let pick = (selectId ?? selectedCompanyId).flatMap { id in items.first { $0.companyId == id }?.companyId }
+                ?? items.first?.companyId
+            selectedCompanyId = pick
+            if let pick {
+                try? await BusinessAPI.selectContext(companyId: pick)
+                if genAtStart != generation { return }
+                moments = (try? await BusinessAPI.listMoments(companyId: pick)) ?? []
+                memberships = (try? await BusinessAPI.listMemberships(companyId: pick)) ?? []
+                if let company = items.first(where: { $0.companyId == pick }) {
+                    settingsName = company.displayName ?? ""
+                    settingsVersion = company.version ?? 1
+                }
+            } else {
+                moments = []
+                memberships = []
+            }
+        } catch {
+            if genAtStart != generation { return }
+            if let biz = error as? BusinessAPIError, case .runtimeInactive = biz {
+                runtimeInactive = true
+            }
+            self.error = error
+        }
+        loading = false
+    }
+
+    @MainActor
+    private func submitCreate() async {
+        saving = true
+        banner = nil
+        defer { saving = false }
+        do {
+            let companyId = try await BusinessAPI.createCompany(
+                displayName: createName,
+                baseCurrencyCode: createCurrency,
+                countryCode: createCountry
+            )
+            overlay = .none
+            createName = ""
+            bumpGeneration()
+            await refresh(selectId: companyId)
+        } catch {
+            banner = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func submitJoin() async {
+        saving = true
+        banner = nil
+        defer { saving = false }
+        do {
+            let companyId = try await BusinessAPI.acceptInvite(code: joinCode)
+            overlay = .none
+            joinCode = ""
+            bumpGeneration()
+            await refresh(selectId: companyId)
+        } catch {
+            banner = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func submitInvite() async {
+        guard let companyId = selectedCompanyId else { return }
+        saving = true
+        banner = nil
+        defer { saving = false }
+        do {
+            let code = try await BusinessAPI.inviteMember(companyId: companyId)
+            inviteCodeOnce = code
+            banner = (code?.isEmpty == false)
+                ? "Invite code (copy now): \(code!)"
+                : "Invite created. Code is only shown once; replay responses redact it."
+        } catch {
+            banner = error.localizedDescription
+        }
+    }
+
+    @MainActor
+    private func submitSettings() async {
+        guard let companyId = selectedCompanyId else { return }
+        saving = true
+        banner = nil
+        defer { saving = false }
+        do {
+            try await BusinessAPI.updateDisplayName(
+                companyId: companyId,
+                displayName: settingsName,
+                expectedVersion: settingsVersion
+            )
+            banner = "Settings saved."
+            await refresh(selectId: companyId)
+        } catch {
+            banner = error.localizedDescription
+        }
+    }
+}
+
+private func isOwnerOrAdmin(_ role: String?) -> Bool {
+    let r = (role ?? "").uppercased()
+    return r.contains("OWNER") || r.contains("ADMIN")
+}
+
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
+}
+
+private struct BusinessStatusPanel: View {
+    let title: String
+    let detail: String
+    var retryLabel: String = "Retry"
+    let onRetry: () -> Void
+    let onCreate: (() -> Void)?
+    let onJoin: (() -> Void)?
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(title)
+                    .font(.jakarta(22, weight: .bold))
+                    .foregroundStyle(UnifiedObsidian.textPrimary)
+                Text(detail)
+                    .font(.jakarta(14))
+                    .foregroundStyle(UnifiedObsidian.textSecondary)
+                MomentraPrimaryButton(title: retryLabel, action: onRetry)
+                if let onCreate {
+                    MomentraSecondaryButton(title: "Create company", action: onCreate)
+                }
+                if let onJoin {
+                    MomentraSecondaryButton(title: "Join with invite code", action: onJoin)
+                }
+            }
+            .padding(16)
+        }
+    }
+}
+
+private struct BusinessCompanyOverview: View {
+    let company: BizCompanySummary?
+    let moments: [BizMoment]
+    let destination: ShellDestination
+    let selectedMomentId: String?
+    let note: String?
+    let onOpenMoment: (String) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("COMPANY OVERVIEW")
+                    .font(.jakarta(11, weight: .medium))
+                    .foregroundStyle(MomentraTokens.muted)
+                Text(company?.displayName ?? "Company")
+                    .font(.jakarta(24, weight: .bold))
+                    .foregroundStyle(UnifiedObsidian.textPrimary)
+                Text("Company-level overview stays separate from Moment Pulse. No invented balances.")
+                    .font(.jakarta(13))
+                    .foregroundStyle(UnifiedObsidian.textSecondary)
+                Text("Active Moments")
+                    .font(.jakarta(15, weight: .semibold))
+                    .foregroundStyle(UnifiedObsidian.textPrimary)
+                if moments.isEmpty {
+                    Text("No Moments in this company.")
+                        .font(.jakarta(13))
+                        .foregroundStyle(MomentraTokens.muted)
+                } else {
+                    ForEach(moments) { moment in
+                        let selected = moment.momentId == selectedMomentId
+                        Button { onOpenMoment(moment.momentId) } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(moment.displayName ?? "Moment")
+                                    .font(.jakarta(15, weight: .semibold))
+                                    .foregroundStyle(UnifiedObsidian.textPrimary)
+                                Text([moment.momentType, moment.lifecycleStatus].compactMap { $0 }.joined(separator: " · "))
+                                    .font(.jakarta(12))
+                                    .foregroundStyle(MomentraTokens.muted)
+                            }
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(selected ? MomentraTokens.business.opacity(0.16) : UnifiedObsidian.raised)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                    .stroke(selected ? MomentraTokens.business : UnifiedObsidian.border, lineWidth: 1)
+                            )
+                            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                Text("Shell tab: \(destination.rawValue). Industry hubs ship from NXT-B02 onward.")
+                    .font(.jakarta(12))
+                    .foregroundStyle(MomentraTokens.muted)
+                if let note {
+                    Text(note)
+                        .font(.jakarta(12))
+                        .foregroundStyle(MomentraTokens.business)
+                }
+            }
+            .padding(12)
+        }
+    }
+}

@@ -69,3 +69,8 @@ Business production runtime remains **fail-closed**. Personal is **not** COMPLET
 ## Next
 
 Human review of NXT-B00. On approval, NXT-B01 = Foundation only (theme/account/app states), after OpenAPI `/v1/biz` export plan is accepted.
+
+
+## NXT-B01 follow-up (2026-12-18)
+
+OpenAPI `/v1/biz` workspace gap closed — see `docs/implementation/nxt-b01/BUSINESS_OPENAPI_RECONCILIATION_REPORT.md`. Matrix rows above updated in place (not duplicated).

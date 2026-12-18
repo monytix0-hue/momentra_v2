@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.sp
 import com.example.momentra.R
 import com.example.momentra.data.api.BootstrapIdentity
 import com.example.momentra.data.preferences.LocalSecurityPreferences
-import com.example.momentra.ui.business.BusinessEmptyHost
+import com.example.momentra.ui.business.BusinessHost
 import com.example.momentra.ui.global.GlobalV11Host
 import com.example.momentra.ui.group.GroupHost
 import androidx.core.view.WindowCompat
@@ -318,7 +318,7 @@ fun RootShell(
                 }
 
                 context == AppContext.Business -> {
-                    BusinessEmptyHost(
+                    BusinessHost(
                         destination = destination,
                         identity = identity,
                         modifier = Modifier.fillMaxSize(),

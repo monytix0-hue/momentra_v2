@@ -21,6 +21,16 @@ info:
     rebuild.
 
     Historical Business path inventory: docs/business-rebuild/historical/.
+
+    NXT-B01: Authoritative Business V1 company workspace is /biz/* (tag Biz).
+
+    Runtime is fail-closed unless biz_v1_runtime / BIZ_V1_RUNTIME_ENABLED is
+    enabled.
+
+    POST /biz/commands exposes only the executable P28 command set —
+    architecture-only
+
+    commands remain unavailable and must not be assumed by clients.
 servers:
   - url: /v1
     description: Product API
@@ -63,6 +73,534 @@ paths:
           $ref: "#/paths/~1me/get/responses/404"
         "409":
           $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/commands:
+    post:
+      operationId: executeBizCommand
+      summary: Biz command gateway (P28 executable set only)
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies:
+    get:
+      operationId: listBizCompanies
+      summary: List authorized companies for the caller
+      tags:
+        - Biz
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+    post:
+      operationId: createBizCompany
+      summary: Create company and owner membership
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}:
+    get:
+      operationId: getBizCompany
+      summary: Get company projection for an authorized member
+      tags:
+        - Biz
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/access/revoke:
+    post:
+      operationId: revokeBizCompanyAccess
+      summary: Revoke company membership
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/context:
+    post:
+      operationId: selectBizCompanyContext
+      summary: Revalidate and select company workspace context
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/invites:
+    post:
+      operationId: inviteBizCompanyMember
+      summary: Mint company invitation (raw code once)
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/memberships:
+    get:
+      operationId: listBizCompanyMemberships
+      summary: List company memberships
+      tags:
+        - Biz
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/moments:
+    get:
+      operationId: listBizCompanyMoments
+      summary: List visible Business Moments for a company
+      tags:
+        - Biz
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-pagination: cursor
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/cursorQuery"
+        - $ref: "#/components/parameters/limitQuery"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/roles:
+    post:
+      operationId: assignBizCompanyRole
+      summary: Assign canonical role template to membership
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/settings:
+    patch:
+      operationId: updateBizCompanySettings
+      summary: Update company profile/settings (OCC)
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      x-momentra-occ: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/companies/{companyId}/setup-drafts:
+    post:
+      operationId: createBizMomentSetupDraft
+      summary: Create Moment setup draft (NXT-B02 entry)
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/companyIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/company-invites/{code}/accept:
+    post:
+      operationId: acceptBizCompanyInvite
+      summary: Redeem company invitation by code
+      tags:
+        - Biz
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/codeParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/foundation:
+    get:
+      operationId: getBizFoundation
+      summary: Business V1 foundation / feature-gate snapshot
+      tags:
+        - Biz
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /biz/moment-types:
+    get:
+      operationId: listBizMomentTypes
+      summary: Discover canonical Business Moment types
+      tags:
+        - Biz
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
   /business/moments:
@@ -1319,6 +1857,36 @@ paths:
           $ref: "#/paths/~1me/get/responses/404"
         "500":
           $ref: "#/paths/~1me/get/responses/500"
+  /group/moments/{momentId}/group-records:
+    get:
+      operationId: listGroupRecords
+      summary: List live specialist group records
+      tags:
+        - Group
+      x-momentra-kind: read
+      x-momentra-impl: IMPLEMENTED
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectionEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
   /group/moments/{momentId}/life:
     get:
       operationId: getGroupMomentLife
@@ -2420,6 +2988,121 @@ paths:
               type: object
       responses:
         "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/group-records:
+    post:
+      operationId: createGroupRecord
+      summary: Create group record
+      tags:
+        - Group
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "201":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+  /moments/{momentId}/group-records/{groupRecordId}:
+    patch:
+      operationId: updateGroupRecord
+      summary: Update group record
+      tags:
+        - Group
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/groupRecordIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommandEnvelope"
+        "400":
+          $ref: "#/paths/~1me/get/responses/400"
+        "401":
+          $ref: "#/paths/~1me/get/responses/401"
+        "403":
+          $ref: "#/paths/~1me/get/responses/403"
+        "404":
+          $ref: "#/paths/~1me/get/responses/404"
+        "409":
+          $ref: "#/paths/~1moments/post/responses/409"
+        "500":
+          $ref: "#/paths/~1me/get/responses/500"
+    delete:
+      operationId: deleteGroupRecord
+      summary: Delete group record
+      tags:
+        - Group
+      x-momentra-kind: command
+      x-momentra-impl: IMPLEMENTED
+      x-momentra-idempotency: required
+      parameters:
+        - $ref: "#/components/parameters/momentIdParam"
+        - $ref: "#/components/parameters/groupRecordIdParam"
+        - $ref: "#/components/parameters/idempotencyKeyHeader"
+        - $ref: "#/components/parameters/correlationIdHeader"
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
           description: Success
           content:
             application/json:
@@ -3627,6 +4310,13 @@ components:
         format: uuid
     weddingRecordIdParam:
       name: weddingRecordId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    groupRecordIdParam:
+      name: groupRecordId
       in: path
       required: true
       schema:

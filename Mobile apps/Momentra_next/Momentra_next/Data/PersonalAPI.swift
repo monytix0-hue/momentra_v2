@@ -40,7 +40,10 @@ enum PersonalAPI {
         let request = try await authorizedRequest(path: path)
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
-            throw NSError(domain: "MomentraNext", code: (response as? HTTPURLResponse)?.statusCode ?? -1, userInfo: [NSLocalizedDescriptionKey: "PERSONAL_HTTP"])
+            let status = (response as? HTTPURLResponse)?.statusCode ?? -1
+            let body = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let message = body.isEmpty ? "PERSONAL_HTTP" : body
+            throw NSError(domain: "MomentraNext", code: status, userInfo: [NSLocalizedDescriptionKey: message])
         }
         let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         return obj?["data"] ?? [:]
@@ -76,8 +79,16 @@ enum PersonalAPI {
     }
 
     static func writeError(_ data: Data, status: Int) -> NSError {
-        let message = ((try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["message"] as? String)
-            ?? "PERSONAL_WRITE_HTTP"
+        let jsonMessage = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["message"] as? String
+        let raw = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let message: String
+        if let jsonMessage, !jsonMessage.isEmpty {
+            message = jsonMessage
+        } else if let raw, !raw.isEmpty {
+            message = raw
+        } else {
+            message = "PERSONAL_WRITE_HTTP"
+        }
         return NSError(domain: "MomentraNext", code: status, userInfo: [NSLocalizedDescriptionKey: message])
     }
 

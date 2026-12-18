@@ -82,4 +82,6 @@ object ApiClient {
     val personalApi: PersonalApiService = retrofit.create(PersonalApiService::class.java)
 
     val groupApi: GroupApiService = retrofit.create(GroupApiService::class.java)
+
+    val businessApi: BusinessApiService = retrofit.create(BusinessApiService::class.java)
 }

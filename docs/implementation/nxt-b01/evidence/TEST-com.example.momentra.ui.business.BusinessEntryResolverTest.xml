@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.momentra.ui.business.BusinessEntryResolverTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-18T06:37:47.475Z" hostname="santosh-B450M-DS3H-WIFI" time="0.029">
+  <properties/>
+  <testcase name="singleCompany_noMoments" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.006"/>
+  <testcase name="runtimeInactive_surfacesUnavailable" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.0"/>
+  <testcase name="archivedMoments_doNotCountAsActive" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.014"/>
+  <testcase name="multiCompany_requiresSelection" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.001"/>
+  <testcase name="noCompany_whenListEmptyAndRuntimeOn" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.0"/>
+  <testcase name="apiFailure_isNotEmptyCompany" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.001"/>
+  <testcase name="activeMoments_selectWithMoments" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.0"/>
+  <testcase name="loading_beats_emptyCompany" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.0"/>
+  <testcase name="unauthorized_isNotEmptyCompany" classname="com.example.momentra.ui.business.BusinessEntryResolverTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -263,7 +263,7 @@ struct RootShellView: View {
                 repo: groupRepo
             )
         } else if context == .business {
-            BusinessEmptyHost(
+            BusinessHost(
                 destination: dest,
                 identity: identity
             )

@@ -59,6 +59,10 @@ const ENDPOINTS: EndpointDef[] = [
   { method: 'post', path: '/moments/{momentId}/wedding-records', operationId: 'createWeddingRecord', summary: 'Create wedding record', tags: ['Group', 'Wedding'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
   { method: 'patch', path: '/moments/{momentId}/wedding-records/{weddingRecordId}', operationId: 'updateWeddingRecord', summary: 'Update wedding record', tags: ['Group', 'Wedding'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
   { method: 'delete', path: '/moments/{momentId}/wedding-records/{weddingRecordId}', operationId: 'deleteWeddingRecord', summary: 'Delete wedding record', tags: ['Group', 'Wedding'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/group/moments/{momentId}/group-records', operationId: 'listGroupRecords', summary: 'List live specialist group records', tags: ['Group'], kind: 'read', implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/moments/{momentId}/group-records', operationId: 'createGroupRecord', summary: 'Create group record', tags: ['Group'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'patch', path: '/moments/{momentId}/group-records/{groupRecordId}', operationId: 'updateGroupRecord', summary: 'Update group record', tags: ['Group'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'delete', path: '/moments/{momentId}/group-records/{groupRecordId}', operationId: 'deleteGroupRecord', summary: 'Delete group record', tags: ['Group'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
   { method: 'get', path: '/moments/{momentId}/settlements', operationId: 'listSettlements', summary: 'List group settlements', tags: ['Finance'], kind: 'read', implStatus: 'IMPLEMENTED' },
   { method: 'post', path: '/moments/{momentId}/updates', operationId: 'postUpdate', summary: 'Post group update', tags: ['Collaboration'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
   { method: 'post', path: '/moments/{momentId}/participants', operationId: 'addParticipant', summary: 'Add participant', tags: ['Collaboration'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
@@ -146,6 +150,24 @@ const ENDPOINTS: EndpointDef[] = [
   { method: 'get', path: '/companies/{companyId}/operating-price-lists', operationId: 'listOperatingPriceLists', summary: '[UNAVAILABLE] List operating price lists', tags: ['Business'], kind: 'read', implStatus: 'UNAVAILABLE' },
   { method: 'post', path: '/companies/{companyId}/operating-price-lists', operationId: 'createOperatingPriceList', summary: '[UNAVAILABLE] Create operating price list', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
   { method: 'patch', path: '/companies/{companyId}/operating-price-lists/{priceListId}', operationId: 'updateOperatingPriceList', summary: '[UNAVAILABLE] Update operating price list', tags: ['Business'], kind: 'command', idempotency: true, implStatus: 'UNAVAILABLE' },
+
+  // NXT-B01 — Biz V1 company workspace (mounted at /v1/biz/*). Runtime gated by biz_v1_runtime.
+  // Architecture-only industry commands are NOT listed here; use POST /biz/commands for executed set.
+  { method: 'get', path: '/biz/foundation', operationId: 'getBizFoundation', summary: 'Business V1 foundation / feature-gate snapshot', tags: ['Biz'], kind: 'read', implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/biz/companies', operationId: 'listBizCompanies', summary: 'List authorized companies for the caller', tags: ['Biz'], kind: 'read', implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/companies', operationId: 'createBizCompany', summary: 'Create company and owner membership', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/biz/companies/{companyId}', operationId: 'getBizCompany', summary: 'Get company projection for an authorized member', tags: ['Biz'], kind: 'read', implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/companies/{companyId}/context', operationId: 'selectBizCompanyContext', summary: 'Revalidate and select company workspace context', tags: ['Biz'], kind: 'command', implStatus: 'IMPLEMENTED' },
+  { method: 'patch', path: '/biz/companies/{companyId}/settings', operationId: 'updateBizCompanySettings', summary: 'Update company profile/settings (OCC)', tags: ['Biz'], kind: 'command', idempotency: true, occ: true, implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/biz/companies/{companyId}/memberships', operationId: 'listBizCompanyMemberships', summary: 'List company memberships', tags: ['Biz'], kind: 'read', implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/companies/{companyId}/invites', operationId: 'inviteBizCompanyMember', summary: 'Mint company invitation (raw code once)', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/company-invites/{code}/accept', operationId: 'acceptBizCompanyInvite', summary: 'Redeem company invitation by code', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/companies/{companyId}/access/revoke', operationId: 'revokeBizCompanyAccess', summary: 'Revoke company membership', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/companies/{companyId}/roles', operationId: 'assignBizCompanyRole', summary: 'Assign canonical role template to membership', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/biz/moment-types', operationId: 'listBizMomentTypes', summary: 'Discover canonical Business Moment types', tags: ['Biz'], kind: 'read', implStatus: 'IMPLEMENTED' },
+  { method: 'get', path: '/biz/companies/{companyId}/moments', operationId: 'listBizCompanyMoments', summary: 'List visible Business Moments for a company', tags: ['Biz'], kind: 'read', pagination: true, implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/companies/{companyId}/setup-drafts', operationId: 'createBizMomentSetupDraft', summary: 'Create Moment setup draft (NXT-B02 entry)', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
+  { method: 'post', path: '/biz/commands', operationId: 'executeBizCommand', summary: 'Biz command gateway (P28 executable set only)', tags: ['Biz'], kind: 'command', idempotency: true, implStatus: 'IMPLEMENTED' },
 ];
 
 function pathParams(path: string): string[] {
@@ -317,6 +339,13 @@ components:
       schema:
         type: string
         format: uuid
+    groupRecordIdParam:
+      name: groupRecordId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     companyIdParam:
       name: companyId
       in: path
@@ -434,6 +463,10 @@ info:
     P0-C: Legacy Business routes (/business/*, /companies/*, /company/invites/*) are
     temporarily UNAVAILABLE (HTTP 501 BUSINESS_UNAVAILABLE) pending unified rebuild.
     Historical Business path inventory: docs/business-rebuild/historical/.
+    NXT-B01: Authoritative Business V1 company workspace is /biz/* (tag Biz).
+    Runtime is fail-closed unless biz_v1_runtime / BIZ_V1_RUNTIME_ENABLED is enabled.
+    POST /biz/commands exposes only the executable P28 command set — architecture-only
+    commands remain unavailable and must not be assumed by clients.
 servers:
   - url: /v1
     description: Product API

@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,6 +52,11 @@ fun BusinessEmptyHost(
     destination: ShellDestination,
     identity: BootstrapIdentity?,
     modifier: Modifier = Modifier,
+    forcedScenario: BusinessEmptyScenario? = null,
+    companyReadyId: String? = null,
+    onRequestCreateCompany: (() -> Unit)? = null,
+    onRequestJoinCompany: (() -> Unit)? = null,
+    onRequestCreateMoment: (() -> Unit)? = null,
 ) {
     val bootstrapMoments = remember(identity?.businessMoments) {
         identity?.businessMoments.orEmpty().map {
@@ -66,25 +72,54 @@ fun BusinessEmptyHost(
     var sheet by remember { mutableStateOf(BusinessEmptySheet.None) }
     var toast by remember { mutableStateOf<String?>(null) }
 
-    val hasCompany = !localCompanyId.isNullOrBlank() || bootstrapMoments.isNotEmpty()
-    val scenario = BusinessEmptyCatalog.resolveScenario(hasCompany, bootstrapMoments, selectedMomentId)
+    LaunchedEffect(companyReadyId) {
+        if (!companyReadyId.isNullOrBlank()) localCompanyId = companyReadyId
+    }
+
+    val hasCompany = !localCompanyId.isNullOrBlank() ||
+        !companyReadyId.isNullOrBlank() ||
+        bootstrapMoments.isNotEmpty() ||
+        forcedScenario == BusinessEmptyScenario.NoActiveMoment
+    val scenario = forcedScenario
+        ?: BusinessEmptyCatalog.resolveScenario(hasCompany, bootstrapMoments, selectedMomentId)
 
     when (sheet) {
-        BusinessEmptySheet.CreateCompany -> BusinessCreateCompanySheet(
-            onClose = { sheet = BusinessEmptySheet.None },
-            onFailClosed = { toast = it },
-        )
-        BusinessEmptySheet.CreateMoment -> BusinessCreateMomentSheet(
-            onClose = { sheet = BusinessEmptySheet.None },
-            onFailClosed = { toast = it },
-        )
+        BusinessEmptySheet.CreateCompany -> {
+            if (onRequestCreateCompany != null) {
+                LaunchedEffect(Unit) {
+                    sheet = BusinessEmptySheet.None
+                    onRequestCreateCompany()
+                }
+            } else {
+                BusinessCreateCompanySheet(
+                    onClose = { sheet = BusinessEmptySheet.None },
+                    onFailClosed = { toast = it },
+                )
+            }
+        }
+        BusinessEmptySheet.CreateMoment -> {
+            if (onRequestCreateMoment != null) {
+                LaunchedEffect(Unit) {
+                    sheet = BusinessEmptySheet.None
+                    onRequestCreateMoment()
+                }
+            } else {
+                BusinessCreateMomentSheet(
+                    onClose = { sheet = BusinessEmptySheet.None },
+                    onFailClosed = { toast = it },
+                )
+            }
+        }
         BusinessEmptySheet.SelectMoment -> BusinessSelectMomentSheet(
             moments = bootstrapMoments,
             onSelect = {
                 selectedMomentId = it
                 sheet = BusinessEmptySheet.None
             },
-            onCreate = { sheet = BusinessEmptySheet.CreateMoment },
+            onCreate = {
+                if (onRequestCreateMoment != null) onRequestCreateMoment()
+                else sheet = BusinessEmptySheet.CreateMoment
+            },
             onClose = { sheet = BusinessEmptySheet.None },
         )
         BusinessEmptySheet.None -> Unit
@@ -93,7 +128,7 @@ fun BusinessEmptyHost(
     if (scenario == null) {
         BusinessActivePlaceholder(
             momentTitle = bootstrapMoments.firstOrNull { it.id == selectedMomentId }?.title,
-            companyId = localCompanyId,
+            companyId = localCompanyId ?: companyReadyId,
             modifier = modifier,
         )
         return
@@ -117,7 +152,7 @@ fun BusinessEmptyHost(
             fontSize = 28.sp,
         )
 
-        if (!localCompanyId.isNullOrBlank()) {
+        if (!localCompanyId.isNullOrBlank() || !companyReadyId.isNullOrBlank()) {
             Text(
                 "COMPANY READY",
                 color = MomentraTokens.Business,
@@ -142,18 +177,33 @@ fun BusinessEmptyHost(
                 }
                 MomentraPrimaryButton(
                     label = copy.primaryCta,
-                    onClick = { sheet = BusinessEmptySheet.CreateCompany },
+                    onClick = {
+                        if (onRequestCreateCompany != null) onRequestCreateCompany()
+                        else sheet = BusinessEmptySheet.CreateCompany
+                    },
                 )
+                if (onRequestJoinCompany != null) {
+                    MomentraSecondaryButton(
+                        label = "Join with invite code",
+                        onClick = onRequestJoinCompany,
+                    )
+                }
             }
             BusinessEmptyScenario.NoActiveMoment -> {
                 if (destination == ShellDestination.Pulse || destination == ShellDestination.Moments) {
-                    BusinessKindChooser(onPick = { sheet = BusinessEmptySheet.CreateMoment })
+                    BusinessKindChooser(onPick = {
+                        if (onRequestCreateMoment != null) onRequestCreateMoment()
+                        else sheet = BusinessEmptySheet.CreateMoment
+                    })
                 } else if (destination == ShellDestination.Add) {
                     BusinessLockedAdds()
                 }
                 MomentraPrimaryButton(
                     label = copy.primaryCta,
-                    onClick = { sheet = BusinessEmptySheet.CreateMoment },
+                    onClick = {
+                        if (onRequestCreateMoment != null) onRequestCreateMoment()
+                        else sheet = BusinessEmptySheet.CreateMoment
+                    },
                 )
             }
             BusinessEmptyScenario.MomentsUnselected -> {
@@ -164,7 +214,10 @@ fun BusinessEmptyHost(
                 Spacer(Modifier.height(0.dp))
                 MomentraSecondaryButton(
                     label = "Create another Moment",
-                    onClick = { sheet = BusinessEmptySheet.CreateMoment },
+                    onClick = {
+                        if (onRequestCreateMoment != null) onRequestCreateMoment()
+                        else sheet = BusinessEmptySheet.CreateMoment
+                    },
                 )
             }
         }

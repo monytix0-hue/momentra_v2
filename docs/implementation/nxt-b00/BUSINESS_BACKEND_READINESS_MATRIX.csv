@@ -1,12 +1,12 @@
 area,item,source_authority,backend_location,openapi_status,runtime_status,impl_status,notes
 Gate,biz_v1_runtime feature gate,NXT-B00 + feature-gate.ts,backend/api/src/modules/biz/feature-gate.ts,N/A,DEFAULT_OFF,PRESENT,Fail-closed; not authorization
 Gate,Legacy /v1/business/* retired,P0-B/P0-C,businessRetiredHttp on v1 router,UNAVAILABLE (501),FAIL_CLOSED,PRESENT,Do not use for NXT Business
-HTTP,Mount /v1/biz,WP-P2.x,v1Router.use('/biz' bizRouter),NOT_IN_BUNDLED_OPENAPI_PATHS,MOUNTED,PARTIAL,Critical gap: runtime routes exist; bundled OpenAPI has 0 /v1/biz paths
-HTTP,GET /v1/biz/foundation,biz router,modules/biz/router.ts,NOT_EXPORTED,IMPLEMENTED,PRESENT,Foundation probe
-HTTP,Company CRUD/membership/invites/roles (8 routes),biz router,company-commands + router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Requires runtime gate + authz
-HTTP,Moment types discovery,moment-types.ts,GET /v1/biz/moment-types,NOT_EXPORTED,IMPLEMENTED,PRESENT,Five canonical types; industryWorkflowsImplemented=false
+HTTP,Mount /v1/biz,WP-P2.x,v1Router.use('/biz' bizRouter),EXPORTED_NXT_B01,MOUNTED,PRESENT,NXT-B01: workspace Biz paths in OpenAPI (15 inventory rows); validate PASS 115 paths
+HTTP,GET /v1/biz/foundation,biz router,modules/biz/router.ts,EXPORTED_NXT_B01,IMPLEMENTED,PRESENT,Foundation probe
+HTTP,Company CRUD/membership/invites/roles (8 routes),biz router,company-commands + router,EXPORTED_NXT_B01,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Requires runtime gate + authz; OpenAPI reconciled in NXT-B01
+HTTP,Moment types discovery,moment-types.ts,GET /v1/biz/moment-types,EXPORTED_NXT_B01,IMPLEMENTED,PRESENT,Five canonical types; industryWorkflowsImplemented=false
 HTTP,Moment setup/activate/lifecycle/capabilities,moment-commands,router moment routes,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Company workspace Phase 2
-HTTP,POST /v1/biz/commands,command-executor,router,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Gateway for domain commands
+HTTP,POST /v1/biz/commands,command-executor,router,EXPORTED_NXT_B01,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Gateway for domain commands; architecture-only cmds not fabricated as REST
 HTTP,Master queries (products/categories/parties/locations/channels/uoms),master-queries,router GETs,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PRESENT,Shared master data reads
 HTTP,Approvals queue/policies/requests,approval-*,router GETs,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Lifecycle cmds present; some domain approval engines deferred
 HTTP,Obligations list,obligation-queries,GET obligations,NOT_EXPORTED,IMPLEMENTED_WHEN_RUNTIME_ON,PARTIAL,Opening AR/AP foundation

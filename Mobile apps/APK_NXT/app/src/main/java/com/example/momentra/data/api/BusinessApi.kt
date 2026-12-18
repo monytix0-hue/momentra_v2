@@ -1,0 +1,195 @@
+package com.example.momentra.data.api
+
+import com.google.gson.JsonObject
+import com.google.gson.annotations.SerializedName
+import retrofit2.http.Body
+import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.PATCH
+import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
+
+/**
+ * Authoritative Biz V1 workspace routes under /v1/biz.
+ * Runtime fail-closed unless biz_v1_runtime / BIZ_V1_RUNTIME_ENABLED.
+ * Do not call legacy /v1/companies or /v1/business paths.
+ */
+interface BusinessApiService {
+    @GET("v1/biz/foundation")
+    suspend fun getFoundation(): SuccessEnvelope<BizFoundationDto>
+
+    @GET("v1/biz/companies")
+    suspend fun listCompanies(): SuccessEnvelope<BizCompanyListDto>
+
+    @POST("v1/biz/companies")
+    suspend fun createCompany(
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: CreateBizCompanyBody,
+    ): SuccessEnvelope<CreateBizCompanyResultDto>
+
+    @GET("v1/biz/companies/{companyId}")
+    suspend fun getCompany(@Path("companyId") companyId: String): SuccessEnvelope<BizCompanyDto>
+
+    @POST("v1/biz/companies/{companyId}/context")
+    suspend fun selectContext(
+        @Path("companyId") companyId: String,
+        @Body body: JsonObject = JsonObject(),
+    ): SuccessEnvelope<BizCompanyContextDto>
+
+    @PATCH("v1/biz/companies/{companyId}/settings")
+    suspend fun updateSettings(
+        @Path("companyId") companyId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: UpdateBizCompanySettingsBody,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/companies/{companyId}/memberships")
+    suspend fun listMemberships(
+        @Path("companyId") companyId: String,
+    ): SuccessEnvelope<BizMembershipListDto>
+
+    @POST("v1/biz/companies/{companyId}/invites")
+    suspend fun createInvite(
+        @Path("companyId") companyId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: InviteBizMemberBody,
+    ): SuccessEnvelope<BizInviteResultDto>
+
+    @POST("v1/biz/company-invites/{code}/accept")
+    suspend fun acceptInvite(
+        @Path("code") code: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: JsonObject = JsonObject(),
+    ): SuccessEnvelope<BizRedeemInviteResultDto>
+
+    @POST("v1/biz/companies/{companyId}/access/revoke")
+    suspend fun revokeAccess(
+        @Path("companyId") companyId: String,
+        @Header("Idempotency-Key") idempotencyKey: String,
+        @Body body: RevokeBizAccessBody,
+    ): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/moment-types")
+    suspend fun listMomentTypes(): SuccessEnvelope<JsonObject>
+
+    @GET("v1/biz/companies/{companyId}/moments")
+    suspend fun listMoments(
+        @Path("companyId") companyId: String,
+        @Query("limit") limit: Int = 50,
+    ): SuccessEnvelope<BizMomentListDto>
+}
+
+data class BizFoundationDto(
+    val status: String? = null,
+    @SerializedName("runtimeEnabled") val runtimeEnabled: Boolean? = null,
+    @SerializedName("canonicalMomentTypes") val canonicalMomentTypes: List<String>? = null,
+)
+
+data class BizCompanyListDto(
+    val items: List<BizCompanySummaryDto> = emptyList(),
+    val count: Int = 0,
+)
+
+data class BizCompanySummaryDto(
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("baseCurrencyCode") val baseCurrencyCode: String? = null,
+    val status: String? = null,
+    val version: Int? = null,
+    @SerializedName("viewerRoleCode") val viewerRoleCode: String? = null,
+    @SerializedName("membershipId") val membershipId: String? = null,
+)
+
+data class BizCompanyDto(
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("baseCurrencyCode") val baseCurrencyCode: String? = null,
+    val status: String? = null,
+    val settings: Map<String, Any?>? = null,
+    val version: Int? = null,
+    @SerializedName("viewerRoleCode") val viewerRoleCode: String? = null,
+)
+
+data class BizCompanyContextDto(
+    @SerializedName("companyId") val companyId: String,
+    val status: String? = null,
+    @SerializedName("viewerRoleCode") val viewerRoleCode: String? = null,
+    @SerializedName("membershipId") val membershipId: String? = null,
+    @SerializedName("membershipStatus") val membershipStatus: String? = null,
+)
+
+data class CreateBizCompanyBody(
+    @SerializedName("displayName") val displayName: String,
+    @SerializedName("baseCurrencyCode") val baseCurrencyCode: String = "INR",
+    val settings: Map<String, Any?> = emptyMap(),
+)
+
+data class CreateBizCompanyResultDto(
+    @SerializedName("companyId") val companyId: String,
+    @SerializedName("membershipId") val membershipId: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("baseCurrencyCode") val baseCurrencyCode: String? = null,
+    @SerializedName("roleCode") val roleCode: String? = null,
+    val version: Int? = null,
+    val status: String? = null,
+)
+
+data class UpdateBizCompanySettingsBody(
+    @SerializedName("displayName") val displayName: String? = null,
+    val settings: Map<String, Any?>? = null,
+    @SerializedName("expectedVersion") val expectedVersion: Int,
+)
+
+data class InviteBizMemberBody(
+    @SerializedName("roleCode") val roleCode: String = "ROLE-TPL-VIEWER",
+    @SerializedName("expiresInHours") val expiresInHours: Int = 168,
+)
+
+data class BizInviteResultDto(
+    @SerializedName("inviteId") val inviteId: String? = null,
+    @SerializedName("inviteCode") val inviteCode: String? = null,
+    @SerializedName("invitePath") val invitePath: String? = null,
+    @SerializedName("expiresAt") val expiresAt: String? = null,
+    @SerializedName("roleCode") val roleCode: String? = null,
+)
+
+data class BizRedeemInviteResultDto(
+    @SerializedName("membershipId") val membershipId: String? = null,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("roleCode") val roleCode: String? = null,
+)
+
+data class RevokeBizAccessBody(
+    @SerializedName("membershipId") val membershipId: String,
+    @SerializedName("expectedVersion") val expectedVersion: Int? = null,
+)
+
+data class BizMembershipListDto(
+    @SerializedName("companyId") val companyId: String? = null,
+    val items: List<BizMembershipDto> = emptyList(),
+    val count: Int = 0,
+)
+
+data class BizMembershipDto(
+    @SerializedName("membershipId") val membershipId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("userId") val userId: String? = null,
+    @SerializedName("roleCode") val roleCode: String? = null,
+    val status: String? = null,
+    val version: Int? = null,
+)
+
+data class BizMomentListDto(
+    val items: List<BizMomentDto> = emptyList(),
+    val count: Int? = null,
+)
+
+data class BizMomentDto(
+    @SerializedName("momentId") val momentId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("momentType") val momentType: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("lifecycleStatus") val lifecycleStatus: String? = null,
+    @SerializedName("setupStatus") val setupStatus: String? = null,
+)

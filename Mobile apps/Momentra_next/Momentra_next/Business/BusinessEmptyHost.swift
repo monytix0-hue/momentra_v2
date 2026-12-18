@@ -9,6 +9,11 @@ private enum BusinessEmptySheetKind {
 struct BusinessEmptyHost: View {
     let destination: ShellDestination
     let identity: BootstrapIdentity?
+    var forcedScenario: BusinessEmptyScenario? = nil
+    var companyReadyId: String? = nil
+    var onRequestCreateCompany: (() -> Void)? = nil
+    var onRequestJoinCompany: (() -> Void)? = nil
+    var onRequestCreateMoment: (() -> Void)? = nil
 
     @State private var localCompanyId: String?
     @State private var selectedMomentId: String?
@@ -26,11 +31,15 @@ struct BusinessEmptyHost: View {
     }
 
     private var hasCompany: Bool {
-        !(localCompanyId ?? "").isEmpty || !bootstrapMoments.isEmpty
+        !(localCompanyId ?? "").isEmpty
+            || !(companyReadyId ?? "").isEmpty
+            || !bootstrapMoments.isEmpty
+            || forcedScenario == .noActiveMoment
     }
 
     private var scenario: BusinessEmptyScenario? {
-        BusinessEmptyCatalog.resolveScenario(
+        if let forcedScenario { return forcedScenario }
+        return BusinessEmptyCatalog.resolveScenario(
             hasCompany: hasCompany,
             moments: bootstrapMoments,
             selectedMomentId: selectedMomentId
@@ -47,15 +56,29 @@ struct BusinessEmptyHost: View {
             if let sheet {
                 switch sheet {
                 case .createCompany:
-                    BusinessCreateCompanySheet(
-                        onClose: { self.sheet = nil },
-                        onFailClosed: { toast = $0 }
-                    )
+                    if let onRequestCreateCompany {
+                        Color.clear.onAppear {
+                            sheet = nil
+                            onRequestCreateCompany()
+                        }
+                    } else {
+                        BusinessCreateCompanySheet(
+                            onClose: { self.sheet = nil },
+                            onFailClosed: { toast = $0 }
+                        )
+                    }
                 case .createMoment:
-                    BusinessCreateMomentSheet(
-                        onClose: { self.sheet = nil },
-                        onFailClosed: { toast = $0 }
-                    )
+                    if let onRequestCreateMoment {
+                        Color.clear.onAppear {
+                            sheet = nil
+                            onRequestCreateMoment()
+                        }
+                    } else {
+                        BusinessCreateMomentSheet(
+                            onClose: { self.sheet = nil },
+                            onFailClosed: { toast = $0 }
+                        )
+                    }
                 case .selectMoment:
                     BusinessSelectMomentSheet(
                         moments: bootstrapMoments,
@@ -63,7 +86,10 @@ struct BusinessEmptyHost: View {
                             selectedMomentId = $0
                             self.sheet = nil
                         },
-                        onCreate: { self.sheet = .createMoment },
+                        onCreate: {
+                            if let onRequestCreateMoment { onRequestCreateMoment() }
+                            else { self.sheet = .createMoment }
+                        },
                         onClose: { self.sheet = nil }
                     )
                 }
@@ -83,7 +109,7 @@ struct BusinessEmptyHost: View {
                     .font(.jakarta(28, weight: .bold))
                     .foregroundStyle(MomentraTokens.text)
 
-                if let localCompanyId, !localCompanyId.isEmpty {
+                if (!(localCompanyId ?? "").isEmpty || !(companyReadyId ?? "").isEmpty) {
                     Text("COMPANY READY")
                         .font(.jakarta(11, weight: .semibold))
                         .foregroundStyle(MomentraTokens.business)
@@ -99,16 +125,28 @@ struct BusinessEmptyHost: View {
                 case .noCompany:
                     if destination == .pulse { pulseTiles }
                     if destination == .add { lockedAdds }
-                    MomentraPrimaryButton(title: copy.primaryCta) { sheet = .createCompany }
+                    MomentraPrimaryButton(title: copy.primaryCta) {
+                        if let onRequestCreateCompany { onRequestCreateCompany() }
+                        else { sheet = .createCompany }
+                    }
+                    if let onRequestJoinCompany {
+                        MomentraSecondaryButton(title: "Join with invite code", action: onRequestJoinCompany)
+                    }
                 case .noActiveMoment:
                     if destination == .pulse || destination == .moments {
                         kindChooser
                     }
                     if destination == .add { lockedAdds }
-                    MomentraPrimaryButton(title: copy.primaryCta) { sheet = .createMoment }
+                    MomentraPrimaryButton(title: copy.primaryCta) {
+                        if let onRequestCreateMoment { onRequestCreateMoment() }
+                        else { sheet = .createMoment }
+                    }
                 case .momentsUnselected:
                     MomentraPrimaryButton(title: copy.primaryCta) { sheet = .selectMoment }
-                    MomentraSecondaryButton(title: "Create another Moment") { sheet = .createMoment }
+                    MomentraSecondaryButton(title: "Create another Moment") {
+                        if let onRequestCreateMoment { onRequestCreateMoment() }
+                        else { sheet = .createMoment }
+                    }
                 }
 
                 if let toast {
@@ -182,7 +220,10 @@ struct BusinessEmptyHost: View {
                 .foregroundStyle(MomentraTokens.text)
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 9) {
                 ForEach(BusinessEmptyCatalog.kinds) { kind in
-                    Button { sheet = .createMoment } label: {
+                    Button {
+                        if let onRequestCreateMoment { onRequestCreateMoment() }
+                        else { sheet = .createMoment }
+                    } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             GlobalV11Art(kind: BusinessEmptyCatalog.artKind(kind.icon), size: 56)
                                 .frame(maxWidth: .infinity, alignment: .trailing)
