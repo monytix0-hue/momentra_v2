@@ -191,7 +191,7 @@ describe('WP-P3.4 settlement foundation', () => {
        WHERE table_schema='biz' AND table_type='BASE TABLE'`
     );
     assert.ok(tables.rows[0].n >= 25);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CollectMoney'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('PaySomeone'));
   });

@@ -1,0 +1,3 @@
+Disposable fingerprints (must differ from protected)
+Container: momentra-nxt032f-postgres Volume: momentra_nxt032f_pgdata
+pending|processing|hash = 4572|44|95f1c8c84544f9de33c84140de3d1a45

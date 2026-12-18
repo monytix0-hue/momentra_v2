@@ -1,0 +1,16 @@
+B04.3 combined Trading regression excerpt
+  ✖ V122 correction_record; commands 54; risk HIGH; inventory blocked path UNAVAILABLE (79.181577ms)
+✖ AMD-FIN-002 F-P37 corrections (422.358167ms)
+✔ NXT-B04.1 live journeys A/B/D (isolated) (493.144632ms)
+✔ NXT-B04.2 inventory / returns / concurrency (1113.284252ms)
+✔ NXT-B04.2 supplier lifecycle (492.313949ms)
+✔ NXT-B04.3 concurrency and reconciliation (1306.464517ms)
+✔ NXT-B04.3 financial returns and refunds (1298.417845ms)
+✔ NXT-B04 RecordSale / RecordExpense (844.152768ms)
+✔ NXT-B04.1 Trading Pulse projection (1754.702939ms)
+ℹ pass 22
+ℹ fail 1
+✖ failing tests:
+✖ V122 correction_record; commands 54; risk HIGH; inventory blocked path UNAVAILABLE (79.181577ms)
+---
+Count-fix re-run: pass 35 fail 0 (correction + moment lifecycle + authz)

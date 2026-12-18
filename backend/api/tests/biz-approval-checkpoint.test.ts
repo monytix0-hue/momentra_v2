@@ -121,7 +121,7 @@ describe('WP-P2.8-C approval governance checkpoint', () => {
   });
 
   it('registry: exact 60-command set equality + aliases', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     const expected = new Set([
       'CreateCompany',
       'UpdateCompanySettings',

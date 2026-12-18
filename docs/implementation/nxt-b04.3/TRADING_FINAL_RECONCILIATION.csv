@@ -1,0 +1,18 @@
+metric,expected_inr,actual_inr,source,status
+opening_cash,100000.00,100000.00,RecordOpeningCash,PASS
+purchase_ap_ibr,500.00 / 500.00,AP=-500 then settled; IBR cleared on receive,RecordPurchase PENDING_RECEIPT + ReceiveGoods,PASS
+inventory_qty_after_receive,10,10,inventory_balance,PASS
+sale_ar_sales,800.00 / 800.00,AR=800 SALES=-800 then voided,RecordSale TAX_EXTRA,PASS
+dispatch_qty,4 units out → on_hand 6,6,DispatchGoods,PASS
+collect_cash_delta,+800.00,cash mid 100100 after collect/pay/expense,CollectMoney,PASS
+pay_supplier_delta,-500.00,included in mid cash,PaySomeone,PASS
+expense_delta,-200.00,EXPENSE >= 200,RecordExpense,PASS
+cash_after_refund,99300.00,99300.00,SETTLEMENT reverse,PASS
+ar_after_credit,0.00,0.00,JOURNAL_ENTRY void,PASS
+sales_after_credit,0.00,0.00,reversal journal,PASS
+ap_final,0.00,0.00,paid + supplier credit void,PASS
+inventory_qty_after_supplier_return,4,4,ReturnGoods 2 of remaining 6,PASS
+trial_balance_debits_credits,equal,equal,all POSTED journals,PASS
+orphan_open_obligations,0,0,biz.obligation,PASS
+trading_pulse_http,200,200,GET /v1/biz/companies/:id/trading-pulse,PASS
+partial_credit_without_void,N/A,NOT_SUPPORTED,schema/command gap,GATED

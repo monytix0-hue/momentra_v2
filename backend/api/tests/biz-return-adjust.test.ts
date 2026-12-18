@@ -137,7 +137,7 @@ describe('INV-H WP-P4.8 returns and AdjustStock', () => {
   });
 
   it('commands include ReturnGoods and AdjustStock (60)', () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReturnGoods'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('AdjustStock'));
   });

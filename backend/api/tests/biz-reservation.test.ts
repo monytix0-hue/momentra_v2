@@ -144,7 +144,7 @@ describe('INV-D WP-P4.4 reservations', () => {
   });
 
   it('V125 stock_reservation; commands 54; risk LOW with eligibility facts', async () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReserveStock'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('ReleaseReservation'));
     const t = await pool.query(

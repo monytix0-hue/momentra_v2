@@ -1,17 +1,23 @@
-# TRADING_REMAINING_BLOCKERS
+# TRADING_REMAINING_BLOCKERS (updated NXT-B04.3)
 
-## Block Retail (NXT-B05)
+## Still block Gate B (Trading product)
 
-1. **Device acceptance** — A059 Android + iOS simulator/device journeys NOT_EXECUTED  
-2. **Visual HTML fidelity** — side-by-side evidence NOT_EXECUTED  
-3. **Change a plan / Share update** — no approved write commands/schema; remain GATED  
-4. **Targets / budgets** — no tables; pulse reports `unavailable` honestly  
-5. **Customer return → refund** — physical return PASS; financial refund path not fully journey-tested as a dedicated fixture  
-6. **Broader concurrency** — returns/dispatch/transfer races and injected rollback NOT_EXECUTED  
+1. **Device visual acceptance** — A059 available and APK installed; interactive HTML comparison NOT_EXECUTED (lockscreen). Emulator is not A059 hardware proof.
+2. **iOS build/simulator/device** — NOT_EXECUTED (no macOS in this environment).
+3. **Change a plan / Share update** — no approved write commands/schema; remain GATED (approval package in `docs/implementation/nxt-b04.3/`).
+4. **Targets / budgets** — no tables; pulse reports `unavailable` honestly.
 
-## Non-blockers (honest unavailable)
+## Closed in B04.3 (no longer Gate A blockers)
+
+5. ~~Customer return → refund~~ — financial refund/credit journeys PASS; ReturnGoods remains inventory-only.
+6. ~~Broader concurrency~~ — Sale/Purchase/Pay/Dispatch/Transfer/Return/Refund competing keys PASS.
+
+## Non-blockers
 
 - Story export → B09  
 - Independent GST on non-tax commands → already rejected  
+- Partial credit-without-void → approval package (optional enhancement)
 
-## Do not start NXT-B05 until mandatory device + remaining commercial gates are accepted.
+## Retail
+
+Gate A PASS. Do not start NXT-B05 until review accepts Gate A and explicitly defers Gate B gaps.

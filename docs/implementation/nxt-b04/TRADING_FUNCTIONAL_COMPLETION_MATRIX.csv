@@ -16,3 +16,9 @@ Lifecycle,B04.2,Inventory receive→transfer→adjust→dispatch,EXECUTABLE,P28,
 Lifecycle,B04.2,Returns over-return/GST,EXECUTABLE,P28,PASS_ISOLATED_PHYSICAL,
 Lifecycle,B04.2,Competing-key concurrency,EXECUTABLE,P28,PASS_ISOLATED_SUBSET,
 Commands,B04.2,RecordPurchase PaySomeone journal link,EXECUTABLE,FIXED,PASS_ISOLATED,
+Lifecycle,B04.3,Financial returns and refunds,EXECUTABLE,CORRECT_OR_REVERSE+VOID,PASS_ISOLATED,ReturnGoods never auto-refunds
+Lifecycle,B04.3,Extended concurrency Sale/Purchase/Pay/Dispatch/Transfer/Return/Refund,EXECUTABLE,P28,PASS_ISOLATED,
+Lifecycle,B04.3,Deterministic multi-tx reconciliation,EXECUTABLE,P28,PASS_ISOLATED,trial balance + cash/AR/AP
+Planning,B04.3,Targets Change-a-plan Share-update,GATED_CHROME,NO_COMMAND,APPROVAL_PACKAGE,See nxt-b04.3 approval package
+Gate,B04.3,Gate A shared commercial foundation,N/A,VERIFIED,PASS,
+Gate,B04.3,Gate B Trading product completion,PARTIAL,PARTIAL,PARTIAL,A059 lockscreen; iOS NOT_EXECUTED

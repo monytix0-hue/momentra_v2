@@ -117,7 +117,7 @@ describe('INV-E WP-P4.5 orders and quotations', () => {
   });
 
   it('V126 tables; commands 54; no automatic financial posting', async () => {
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     for (const c of [
       'CreateQuotation',
       'IssueQuotation',

@@ -116,7 +116,7 @@ describe('WP-P2.9-C event delivery integrity checkpoint', () => {
     assert.equal(inv.securityAudit, 1);
     // 64 defined (includes AllocateProductionCost, defined but NOT executable); 63 executable.
     assert.equal(inv.foundationDefined, 64);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.equal(
       BIZ_FOUNDATION_EVENT_DEFINITIONS.filter((d) => d.eventName === 'MaterialUpserted').length,
       1

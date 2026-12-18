@@ -169,7 +169,7 @@ describe('AMD-FIN-002 F-P32-OPEN opening cash/bank', () => {
     }
     assert.ok(!systems.some((a) => a.accountCode === 'OVERDRAFT_LIABILITY'));
     assert.ok(systems.some((a) => a.accountCode === 'EXPENSE_CLEARING'));
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningCash'));
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('RecordOpeningBank'));
 

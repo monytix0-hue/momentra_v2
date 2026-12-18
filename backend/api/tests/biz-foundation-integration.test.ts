@@ -113,8 +113,8 @@ describe('WP-P2.10 foundation integration gate', () => {
     assert.equal(foundation.status, 200);
     assert.equal(foundation.body.workPackage, 'AMD-D12-001');
     assert.equal(foundation.body.status, 'D12_JOURNAL_SCAFFOLDING');
-    assert.equal(foundation.body.operationalCommandsRegistered, 63);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(foundation.body.operationalCommandsRegistered, 65);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.deepEqual(foundation.body.operationalCommands, [...P28_IMPLEMENTED_COMMANDS]);
     assert.equal(foundation.body.financialEndpointsRegistered, 0);
     assert.equal(foundation.body.inventoryEndpointsRegistered, 0);

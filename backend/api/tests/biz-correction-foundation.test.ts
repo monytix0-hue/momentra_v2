@@ -19,7 +19,7 @@ process.env.MOMENTRA_TEST_DATABASE_URL =
 process.env.MOMENTRA_TEST_DB_INSTANCE_ID =
   process.env.MOMENTRA_TEST_DB_INSTANCE_ID ?? 'momentra-local-disposable-wp-p21';
 process.env.MOMENTRA_TEST_REDIS_URL =
-  process.env.MOMENTRA_TEST_REDIS_URL ?? 'redis://127.0.0.1:56379/15';
+  process.env.MOMENTRA_TEST_REDIS_URL ?? 'redis://127.0.0.1:56380/15';
 process.env.REDIS_URL = process.env.REDIS_URL ?? process.env.MOMENTRA_TEST_REDIS_URL;
 process.env.ALLOW_DEV_AUTH = '1';
 process.env.BIZ_V1_RUNTIME_ENABLED = '1';
@@ -113,7 +113,7 @@ describe('AMD-FIN-002 F-P37 corrections', () => {
        WHERE table_schema='biz' AND table_name='correction_record'`
     );
     assert.equal(tables.rows[0].n, 1);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
     assert.ok(P28_IMPLEMENTED_COMMANDS.includes('CorrectOrReversePostedRecord'));
 
     const risk = classifyCommandRisk({

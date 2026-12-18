@@ -460,12 +460,87 @@ export async function correctOrReversePostedRecordCommand(
       );
     }
 
+    // Full financial credit on an unpaid accrual journal: void the linked OPEN obligation.
+    // Partial credits (reduce-without-void) are not supported on this path — reverse settlements first.
+    const linkedObl = await client.query<{
+      obligation_id: string;
+      status: string;
+      outstanding_amount: string;
+      original_amount: string;
+      version: string;
+    }>(
+      `SELECT o.obligation_id::text, o.status, o.outstanding_amount::text,
+              o.original_amount::text, o.version::text
+       FROM biz.obligation o
+       JOIN biz.journal_entry je ON je.journal_entry_id = $1 AND je.company_id = $2
+       WHERE o.company_id = $2
+         AND o.status <> 'VOID'
+         AND (
+           o.journal_entry_id = je.journal_entry_id
+           OR (je.source_document_id IS NOT NULL AND o.obligation_id = je.source_document_id)
+         )
+       FOR UPDATE OF o`,
+      [body.targetId, body.companyId]
+    );
+
+    for (const obl of linkedObl.rows) {
+      const postedSettlements = await client.query<{ n: string }>(
+        `SELECT COUNT(*)::text AS n
+         FROM biz.settlement_allocation a
+         JOIN biz.settlement s ON s.settlement_id = a.settlement_id
+         WHERE a.obligation_id = $1 AND s.status = 'POSTED'`,
+        [obl.obligation_id]
+      );
+      if (Number(postedSettlements.rows[0]?.n ?? '0') > 0) {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'Cannot reverse accrual journal while POSTED settlements remain; reverse settlements first.',
+          400,
+          { reasonCode: 'DEPENDENT_RECORD_PROTECTION', obligationId: obl.obligation_id }
+        );
+      }
+      if (obl.status !== 'OPEN' || compareMoney(obl.outstanding_amount, obl.original_amount) !== 0) {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'Full journal reversal requires an unpaid OPEN obligation; reverse settlements or use settlement reversal for refunds.',
+          400,
+          {
+            reasonCode: 'OBLIGATION_NOT_FULLY_OPEN',
+            obligationId: obl.obligation_id,
+            status: obl.status,
+          }
+        );
+      }
+    }
+
     const reversalJournalEntryId = await reverseJournalEntry(client, ctx, {
       companyId: body.companyId,
       originalJournalEntryId,
       correctionId,
       reason,
     });
+
+    for (const obl of linkedObl.rows) {
+      const upd = await client.query(
+        `UPDATE biz.obligation
+         SET outstanding_amount = 0,
+             status = 'VOID',
+             version = version + 1,
+             updated_at = now(),
+             updated_by_user_id = $2
+         WHERE obligation_id = $1 AND version = $3 AND status = 'OPEN'
+         RETURNING obligation_id::text`,
+        [obl.obligation_id, ctx.userId, obl.version]
+      );
+      if (!upd.rows[0]) {
+        throw new AppError(ErrorCode.VERSION_CONFLICT, 'Obligation version conflict during void.', 409, {
+          reasonCode: 'OBLIGATION_VERSION_CONFLICT',
+          obligationId: obl.obligation_id,
+        });
+      }
+      restoredObligationId = obl.obligation_id;
+      restoredOutstanding = '0';
+    }
 
     await client.query(
       `INSERT INTO biz.correction_record (
@@ -491,6 +566,8 @@ export async function correctOrReversePostedRecordCommand(
       targetId: body.targetId,
       originalJournalEntryId,
       reversalJournalEntryId,
+      restoredObligationId,
+      restoredOutstanding,
       immutableOriginal: true,
       inventoryDependent: false,
     };

@@ -124,7 +124,7 @@ describe('WP-P3.3 obligation foundation', () => {
       `SELECT has_table_privilege('public','biz.obligation','SELECT') AS ok`
     );
     assert.equal(pub.rows[0]!.ok, false);
-    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 63);
+    assert.equal(P28_IMPLEMENTED_COMMANDS.length, 65);
   });
 
   it('AT-CMD-RecordOpeningReceivable/Payable: journal-backed; list completeness', async () => {
