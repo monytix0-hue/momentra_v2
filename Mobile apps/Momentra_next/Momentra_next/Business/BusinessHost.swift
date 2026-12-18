@@ -20,6 +20,8 @@ private enum BusinessOverlay: Equatable {
     case guidedSetup
     case masterData
     case quickAdd
+    case fastSell
+    case stock
 }
 
 struct BusinessHost: View {
@@ -50,6 +52,7 @@ struct BusinessHost: View {
     @State private var setupType: BizMomentTypeId?
     @State private var resumeDraft: BizMoment?
     @State private var quickAddInitialAction: BizQuickAddAction?
+    @State private var quickAddPreferredMode: BizSalePurchaseMode?
 
     private var selectedCompanyId: String? {
         get { selection.selectedCompanyId }
@@ -88,6 +91,10 @@ struct BusinessHost: View {
                 masterDataFlow
             } else if overlay == .quickAdd {
                 quickAddFlow
+            } else if overlay == .fastSell {
+                fastSellFlow
+            } else if overlay == .stock {
+                stockFlow
             } else {
                 VStack(spacing: 0) {
                     chrome
@@ -131,27 +138,71 @@ struct BusinessHost: View {
         let moment = moments.first(where: { $0.momentId == selectedMomentId })
             ?? moments.first(where: { $0.lifecycleStatus?.caseInsensitiveCompare("ACTIVE") == .orderedSame })
         if let cid = selectedCompanyId, let moment {
+            let preferred: BizSalePurchaseMode? = {
+                if let quickAddPreferredMode { return quickAddPreferredMode }
+                if moment.momentType?.caseInsensitiveCompare("RETAIL_STORE") == .orderedSame,
+                   quickAddInitialAction == .recordSale {
+                    return .quickAmount
+                }
+                return nil
+            }()
             BusinessQuickAddHost(
                 companyId: cid,
                 momentId: moment.momentId,
                 momentType: moment.momentType,
                 companyName: snapshot.selected?.displayName,
                 initialAction: quickAddInitialAction,
+                preferredSalePurchaseMode: preferred,
                 onBack: {
                     quickAddInitialAction = nil
+                    quickAddPreferredMode = nil
                     overlay = .none
                 },
                 onOpenMasterData: {
                     quickAddInitialAction = nil
+                    quickAddPreferredMode = nil
                     overlay = .masterData
                 }
             )
         } else {
             Color.clear.onAppear {
                 banner = "Select an active Moment before Quick Add."
+                quickAddPreferredMode = nil
                 overlay = .none
             }
         }
+    }
+
+    @ViewBuilder
+    private var fastSellFlow: some View {
+        let moment = moments.first(where: { $0.momentId == selectedMomentId })
+            ?? moments.first(where: { $0.lifecycleStatus?.caseInsensitiveCompare("ACTIVE") == .orderedSame })
+        if let cid = selectedCompanyId, let moment {
+            RetailFastSellHost(
+                companyId: cid,
+                momentId: moment.momentId,
+                currencyCode: snapshot.selected?.baseCurrencyCode ?? "INR",
+                onBack: { overlay = .none },
+                onOpenMasterData: { overlay = .masterData }
+            )
+        } else {
+            Color.clear.onAppear {
+                banner = "Select an active Retail Moment before Fast Sell."
+                overlay = .none
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var stockFlow: some View {
+        RetailStockHost(
+            onBack: { overlay = .none },
+            onAction: { action in
+                quickAddInitialAction = action
+                quickAddPreferredMode = nil
+                overlay = .quickAdd
+            }
+        )
     }
 
     @ViewBuilder
@@ -207,7 +258,7 @@ struct BusinessHost: View {
                     onSave: { Task { await submitSettings() } },
                     onClose: { overlay = .none; banner = nil; inviteCodeOnce = nil }
                 )
-            case .createMoment, .guidedSetup, .masterData, .quickAdd, .none:
+            case .createMoment, .guidedSetup, .masterData, .quickAdd, .fastSell, .stock, .none:
                 EmptyView()
             }
     }
@@ -387,12 +438,28 @@ struct BusinessHost: View {
                     onQuickAdd: {
                         selectedMomentId = active.momentId
                         quickAddInitialAction = nil
+                        quickAddPreferredMode = nil
                         overlay = .quickAdd
                     },
                     onQuickAddAction: { action in
                         selectedMomentId = active.momentId
                         quickAddInitialAction = action
+                        quickAddPreferredMode = nil
                         overlay = .quickAdd
+                    },
+                    onRetailQuickAdd: { action, mode in
+                        selectedMomentId = active.momentId
+                        quickAddInitialAction = action
+                        quickAddPreferredMode = mode
+                        overlay = .quickAdd
+                    },
+                    onFastSell: {
+                        selectedMomentId = active.momentId
+                        overlay = .fastSell
+                    },
+                    onStock: {
+                        selectedMomentId = active.momentId
+                        overlay = .stock
                     },
                     onMasterData: {
                         selectedMomentId = active.momentId

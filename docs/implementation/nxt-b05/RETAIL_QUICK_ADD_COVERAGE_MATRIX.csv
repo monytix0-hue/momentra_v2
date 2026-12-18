@@ -1,0 +1,15 @@
+action,command,retail_eligible,mode,android_entry,ios_entry,gst_independent_fields,status
+Fast Sell,RecordSale,YES,ITEMIZED_LINES,RetailFastSellHost,RetailFastSellHost,Conditional on sale only,PARTIAL
+Quick Sale,RecordSale,YES,QUICK_AMOUNT,Pulse/Add preferred mode,same,Conditional on sale only,PASS
+Itemized Sale,RecordSale,YES,ITEMIZED,Pulse/Add preferred mode,same,Conditional on sale only,PARTIAL
+Buy stock,RecordPurchase,YES,ITEMIZED_or_QUICK,Pulse/Add,same,Conditional on purchase only,PARTIAL
+Collect money,CollectMoney,YES,TYPED,Pulse/Moments,same,Forbidden,PASS
+Pay someone,PaySomeone,YES,TYPED,Life/Add,same,Forbidden,PASS
+Add expense,RecordExpense,YES,TYPED,Pulse,same,Forbidden,PASS
+Return goods,ReturnGoods,YES,TYPED,Pulse/Moments,same,Forbidden (lineage),PARTIAL
+Receive goods,ReceiveGoods,YES,TYPED,RetailStockHost,Moments tile,Forbidden,PASS
+Adjust stock,AdjustStock,YES,TYPED,RetailStockHost,Moments tile,Forbidden,PASS
+Move stock,RequestStockTransfer,YES,TYPED,RetailStockHost,Moments tile,Forbidden,PASS
+Issue/dispatch,DispatchGoods,YES,TYPED,RetailStockHost,shared QA,Forbidden,PASS
+Customer order,CreateCustomerOrder,NO,BLOCKED,Hidden+server,Hidden+server,N/A,PASS
+Purchase order,CreateSupplierOrder,NO,BLOCKED,Hidden+server,Hidden+server,N/A,PASS

@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Industry Moment landing.
 /// - TRADING_DISTRIBUTION renders the V5 Trading Pulse / Moments / Life / Memory compositions (NXT-B04).
+/// - RETAIL_STORE renders counter-first Retail Pulse / Fast Sell entry (NXT-B05).
 /// - Other industry types retain the approved empty landing until their respective NXT packages ship.
 struct BusinessMomentLanding: View {
     var companyId: String = ""
@@ -14,6 +15,9 @@ struct BusinessMomentLanding: View {
     let onCreateAnother: () -> Void
     var onQuickAdd: () -> Void = {}
     var onQuickAddAction: ((BizQuickAddAction?) -> Void)? = nil
+    var onRetailQuickAdd: ((BizQuickAddAction?, BizSalePurchaseMode?) -> Void)? = nil
+    var onFastSell: () -> Void = {}
+    var onStock: () -> Void = {}
     var onMasterData: () -> Void = {}
     let onBackToCompany: () -> Void
 
@@ -47,6 +51,31 @@ struct BusinessMomentLanding: View {
                 onQuickAdd: { action in
                     if let onQuickAddAction { onQuickAddAction(action) } else { onQuickAdd() }
                 },
+                onMasterData: onMasterData,
+                onBackToCompany: onBackToCompany
+            )
+        } else if moment.momentType?.caseInsensitiveCompare("RETAIL_STORE") == .orderedSame,
+                  !resolvedCompanyId.isEmpty {
+            RetailSurfaceHost(
+                companyId: resolvedCompanyId,
+                companyName: companyName,
+                currencyCode: currencyCode,
+                moment: moment,
+                moments: moments,
+                destination: destination,
+                onSwitchMoment: onSwitchMoment,
+                onCreateAnother: onCreateAnother,
+                onQuickAdd: { action, mode in
+                    if let onRetailQuickAdd {
+                        onRetailQuickAdd(action, mode)
+                    } else if let onQuickAddAction {
+                        onQuickAddAction(action)
+                    } else {
+                        onQuickAdd()
+                    }
+                },
+                onFastSell: onFastSell,
+                onStock: onStock,
                 onMasterData: onMasterData,
                 onBackToCompany: onBackToCompany
             )

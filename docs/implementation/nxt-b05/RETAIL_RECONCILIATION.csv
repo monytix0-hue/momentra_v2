@@ -1,0 +1,10 @@
+metric,expected,actual,source,status
+retail_activate,ACTIVE RETAIL_STORE,ACTIVE,setupRetail,PASS
+obsolete_create_customer_order,400 RETAIL_ORDER_FORBIDDEN,400 RETAIL_ORDER_FORBIDDEN,Journey A,PASS
+quick_sale_amount,250.00 posted,200 OK,Journey C RecordSale,PASS
+quick_sale_sale_issue_count,0,0,inventory_movement,PASS
+fast_sell_itemized_idempotent,1 sale document,1,Journey B,PASS
+fast_sell_sale_issue_count,0 (gated),0,inventory_movement,PASS
+expense_ops_75,posted with companyAccountId,200 OK,Journey F,PASS
+cross_company_sale,401/403/404,404,Journey K,PASS
+opening_stock_through_returns_full_fixture,independent expected TB,NOT_RUN,B05-H1/P1,NOT_EXECUTED

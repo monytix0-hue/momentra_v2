@@ -1,0 +1,16 @@
+RetailFastSellModelTest — 2026-12-18
+GRADLE_USER_HOME=/tmp/nxt-b05-gradle-home
+JAVA_HOME=/home/santosh/.local/jdk/jdk-17.0.13+11
+
+./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --tests com.example.momentra.ui.business.RetailFastSellModelTest --rerun-tasks --no-daemon
+
+Result: BUILD SUCCESSFUL
+tests=6 failures=0 errors=0 skipped=0
+
+Cases:
+- basketUpsertAndTotal
+- validateCheckoutRequiresAccountForPaidNow
+- validateCheckoutRequiresCustomerForPayLater
+- amountOnlySaleDoesNotInventLines
+- buildRecordSalePayloadFullTender
+- productUnitPriceReadsListPrice

@@ -75,6 +75,7 @@ fun BusinessQuickAddHost(
     companyName: String?,
     repo: BusinessRepository = remember { BusinessRepository() },
     initialAction: BizQuickAddAction? = null,
+    preferredSalePurchaseMode: BizSalePurchaseMode? = null,
     onBack: () -> Unit,
     onOpenMasterData: () -> Unit,
     modifier: Modifier = Modifier,
@@ -82,6 +83,7 @@ fun BusinessQuickAddHost(
     val scope = rememberCoroutineScope()
     val actions = remember(momentType) { BusinessCommandEligibility.quickAddsFor(momentType) }
     val isTrading = momentType.equals("TRADING_DISTRIBUTION", ignoreCase = true)
+    val isRetail = momentType.equals("RETAIL_STORE", ignoreCase = true)
 
     var selected by remember(initialAction, momentType) {
         mutableStateOf(
@@ -133,9 +135,16 @@ fun BusinessQuickAddHost(
     fun resetFormForAction(action: BizQuickAddAction) {
         selected = action
         selectedUtility = null
+        val mode = when {
+            preferredSalePurchaseMode != null &&
+                (action == BizQuickAddAction.RECORD_SALE || action == BizQuickAddAction.RECORD_PURCHASE) ->
+                preferredSalePurchaseMode
+            isRetail && action == BizQuickAddAction.RECORD_SALE -> BizSalePurchaseMode.QUICK_AMOUNT
+            else -> BizSalePurchaseMode.ITEMIZED
+        }
         draft = BizQuickAddFormDraft(
             currencyCode = "INR",
-            salePurchaseMode = BizSalePurchaseMode.ITEMIZED,
+            salePurchaseMode = mode,
             destinationMomentId = momentId,
             destinationMomentLabel = "Current Moment",
         )
@@ -144,6 +153,13 @@ fun BusinessQuickAddHost(
         serverConfirmed = null
         banner = null
         idem = UUID.randomUUID().toString()
+    }
+
+    // Apply preferred Quick Sale / Itemized mode when opened from Retail Pulse.
+    LaunchedEffect(initialAction, preferredSalePurchaseMode, isRetail) {
+        val action = initialAction?.takeIf { BusinessCommandEligibility.isEligible(momentType, it) }
+            ?: return@LaunchedEffect
+        resetFormForAction(action)
     }
 
     fun loadApprovalQueue() {

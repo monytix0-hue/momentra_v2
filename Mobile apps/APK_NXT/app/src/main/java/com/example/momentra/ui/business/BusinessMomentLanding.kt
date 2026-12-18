@@ -33,6 +33,7 @@ import com.example.momentra.ui.theme.UnifiedObsidian
 /**
  * Industry Moment landing.
  * - TRADING_DISTRIBUTION renders the V5 Trading Pulse / Moments / Life / Memory compositions (NXT-B04).
+ * - RETAIL_STORE renders counter-first Retail Pulse / Fast Sell entry (NXT-B05).
  * - Other industry types retain the approved empty landing until their respective NXT packages ship.
  */
 @Composable
@@ -48,6 +49,9 @@ fun BusinessMomentLanding(
     onCreateAnother: () -> Unit,
     onQuickAdd: () -> Unit = {},
     onQuickAddAction: (BizQuickAddAction?) -> Unit = { onQuickAdd() },
+    onRetailQuickAdd: (BizQuickAddAction?, BizSalePurchaseMode?) -> Unit = { action, _ -> onQuickAddAction(action) },
+    onFastSell: () -> Unit = {},
+    onStock: () -> Unit = {},
     onMasterData: () -> Unit = {},
     onBackToCompany: () -> Unit,
     modifier: Modifier = Modifier,
@@ -65,6 +69,26 @@ fun BusinessMomentLanding(
             onSwitchMoment = onSwitchMoment,
             onCreateAnother = onCreateAnother,
             onQuickAdd = onQuickAddAction,
+            onMasterData = onMasterData,
+            onBackToCompany = onBackToCompany,
+            modifier = modifier,
+        )
+        return
+    }
+    if (moment.momentType.equals("RETAIL_STORE", ignoreCase = true) && resolvedCompanyId.isNotBlank()) {
+        RetailSurfaceHost(
+            companyId = resolvedCompanyId,
+            companyName = companyName,
+            currencyCode = currencyCode,
+            moment = moment,
+            moments = moments,
+            destination = destination,
+            repo = repo,
+            onSwitchMoment = onSwitchMoment,
+            onCreateAnother = onCreateAnother,
+            onQuickAdd = onRetailQuickAdd,
+            onFastSell = onFastSell,
+            onStock = onStock,
             onMasterData = onMasterData,
             onBackToCompany = onBackToCompany,
             modifier = modifier,

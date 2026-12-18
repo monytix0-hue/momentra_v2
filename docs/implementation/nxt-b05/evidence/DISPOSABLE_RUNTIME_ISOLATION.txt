@@ -1,0 +1,5 @@
+Container: momentra-nxt032f-postgres
+Volume: momentra_nxt032f_pgdata  
+Ports: 127.0.0.1:55432
+Redis: momentra-nxt032f-redis-c @ 127.0.0.1:56380
+Protected original: 498|0|40489f42212fcb4e17f5809956b979aa — NOT replayed (read-only policy)

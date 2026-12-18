@@ -56,6 +56,8 @@ private enum class BusinessOverlay {
     GuidedSetup,
     MasterData,
     QuickAdd,
+    FastSell,
+    Stock,
 }
 
 @Composable
@@ -92,6 +94,7 @@ fun BusinessHost(
     var resumeDraft by remember { mutableStateOf<BizMomentDto?>(null) }
     var showLanding by remember { mutableStateOf(false) }
     var quickAddInitialAction by remember { mutableStateOf<BizQuickAddAction?>(null) }
+    var quickAddPreferredMode by remember { mutableStateOf<BizSalePurchaseMode?>(null) }
 
     fun bumpGeneration() {
         generation += 1
@@ -399,21 +402,65 @@ fun BusinessHost(
                     companyName = snapshot.selected?.displayName,
                     repo = repo,
                     initialAction = quickAddInitialAction,
+                    preferredSalePurchaseMode = quickAddPreferredMode
+                        ?: if (
+                            moment.momentType.equals("RETAIL_STORE", ignoreCase = true) &&
+                            quickAddInitialAction == BizQuickAddAction.RECORD_SALE
+                        ) {
+                            BizSalePurchaseMode.QUICK_AMOUNT
+                        } else {
+                            null
+                        },
                     onBack = {
                         quickAddInitialAction = null
+                        quickAddPreferredMode = null
                         overlay = BusinessOverlay.None
                     },
                     onOpenMasterData = {
                         quickAddInitialAction = null
+                        quickAddPreferredMode = null
                         overlay = BusinessOverlay.MasterData
                     },
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
                 quickAddInitialAction = null
+                quickAddPreferredMode = null
                 overlay = BusinessOverlay.None
                 banner = "Select an active Moment before Quick Add."
             }
+        }
+        BusinessOverlay.FastSell -> {
+            val cid = selectedCompanyId
+            val moment = snapshot.moments.firstOrNull { it.momentId == selectedMomentId }
+                ?: snapshot.moments.firstOrNull {
+                    it.lifecycleStatus.equals("ACTIVE", ignoreCase = true)
+                }
+            if (cid != null && moment != null) {
+                RetailFastSellHost(
+                    companyId = cid,
+                    momentId = moment.momentId,
+                    currencyCode = snapshot.selected?.baseCurrencyCode ?: "INR",
+                    repo = repo,
+                    onBack = { overlay = BusinessOverlay.None },
+                    onOpenMasterData = { overlay = BusinessOverlay.MasterData },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                overlay = BusinessOverlay.None
+                banner = "Select an active Retail Moment before Fast Sell."
+            }
+        }
+        BusinessOverlay.Stock -> {
+            RetailStockHost(
+                onBack = { overlay = BusinessOverlay.None },
+                onAction = { action ->
+                    quickAddInitialAction = action
+                    quickAddPreferredMode = null
+                    overlay = BusinessOverlay.QuickAdd
+                },
+                modifier = Modifier.fillMaxSize(),
+            )
         }
         BusinessOverlay.None -> Unit
     }
@@ -421,7 +468,9 @@ fun BusinessHost(
     if (overlay == BusinessOverlay.CreateMoment ||
         overlay == BusinessOverlay.GuidedSetup ||
         overlay == BusinessOverlay.MasterData ||
-        overlay == BusinessOverlay.QuickAdd
+        overlay == BusinessOverlay.QuickAdd ||
+        overlay == BusinessOverlay.FastSell ||
+        overlay == BusinessOverlay.Stock
     ) {
         return
     }
@@ -536,12 +585,28 @@ fun BusinessHost(
                             onQuickAdd = {
                                 selectedMomentId = active.momentId
                                 quickAddInitialAction = null
+                                quickAddPreferredMode = null
                                 overlay = BusinessOverlay.QuickAdd
                             },
                             onQuickAddAction = { action ->
                                 selectedMomentId = active.momentId
                                 quickAddInitialAction = action
+                                quickAddPreferredMode = null
                                 overlay = BusinessOverlay.QuickAdd
+                            },
+                            onRetailQuickAdd = { action, mode ->
+                                selectedMomentId = active.momentId
+                                quickAddInitialAction = action
+                                quickAddPreferredMode = mode
+                                overlay = BusinessOverlay.QuickAdd
+                            },
+                            onFastSell = {
+                                selectedMomentId = active.momentId
+                                overlay = BusinessOverlay.FastSell
+                            },
+                            onStock = {
+                                selectedMomentId = active.momentId
+                                overlay = BusinessOverlay.Stock
                             },
                             onMasterData = {
                                 selectedMomentId = active.momentId

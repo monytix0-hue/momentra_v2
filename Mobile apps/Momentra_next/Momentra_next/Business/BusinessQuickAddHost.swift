@@ -24,6 +24,7 @@ struct BusinessQuickAddHost: View {
     let momentType: String?
     let companyName: String?
     var initialAction: BizQuickAddAction? = nil
+    var preferredSalePurchaseMode: BizSalePurchaseMode? = nil
     let onBack: () -> Void
     let onOpenMasterData: () -> Void
 
@@ -31,7 +32,7 @@ struct BusinessQuickAddHost: View {
     @State private var selectedUtility: BizTradingHubUtilityAction?
     @State private var hubQuery = ""
 
-    @State private var draft = BizQuickAddFormDraft()
+    @State private var draft: BizQuickAddFormDraft
     @State private var activePicker: BizActivePicker?
     @State private var selectedProductCategoryId: String?
     @State private var categories: [(id: String, name: String)] = []
@@ -64,6 +65,7 @@ struct BusinessQuickAddHost: View {
         momentType: String?,
         companyName: String?,
         initialAction: BizQuickAddAction? = nil,
+        preferredSalePurchaseMode: BizSalePurchaseMode? = nil,
         onBack: @escaping () -> Void,
         onOpenMasterData: @escaping () -> Void
     ) {
@@ -72,16 +74,33 @@ struct BusinessQuickAddHost: View {
         self.momentType = momentType
         self.companyName = companyName
         self.initialAction = initialAction
+        self.preferredSalePurchaseMode = preferredSalePurchaseMode
         self.onBack = onBack
         self.onOpenMasterData = onOpenMasterData
         let eligibleInitial = initialAction.flatMap {
             BusinessCommandEligibility.isEligible(momentType: momentType, action: $0) ? $0 : nil
         }
         _selected = State(initialValue: eligibleInitial)
+        let isRetail = momentType?.caseInsensitiveCompare("RETAIL_STORE") == .orderedSame
+        let mode: BizSalePurchaseMode = {
+            if let preferredSalePurchaseMode,
+               eligibleInitial == .recordSale || eligibleInitial == .recordPurchase {
+                return preferredSalePurchaseMode
+            }
+            if isRetail, eligibleInitial == .recordSale { return .quickAmount }
+            return .itemized
+        }()
+        _draft = State(initialValue: BizQuickAddFormDraft(
+            currencyCode: "INR",
+            salePurchaseMode: mode,
+            destinationMomentId: momentId,
+            destinationMomentLabel: "Current Moment"
+        ))
     }
 
     private var actions: [BizQuickAddAction] { BusinessCommandEligibility.quickAdds(for: momentType) }
     private var isTrading: Bool { momentType?.caseInsensitiveCompare("TRADING_DISTRIBUTION") == .orderedSame }
+    private var isRetail: Bool { momentType?.caseInsensitiveCompare("RETAIL_STORE") == .orderedSame }
 
     private var topTitle: String {
         if let util = selectedUtility { return util.title }
@@ -166,9 +185,17 @@ struct BusinessQuickAddHost: View {
     private func resetForm(for action: BizQuickAddAction) {
         selected = action
         selectedUtility = nil
+        let mode: BizSalePurchaseMode = {
+            if let preferredSalePurchaseMode,
+               action == .recordSale || action == .recordPurchase {
+                return preferredSalePurchaseMode
+            }
+            if isRetail, action == .recordSale { return .quickAmount }
+            return .itemized
+        }()
         draft = BizQuickAddFormDraft(
             currencyCode: "INR",
-            salePurchaseMode: .itemized,
+            salePurchaseMode: mode,
             destinationMomentId: momentId,
             destinationMomentLabel: "Current Moment"
         )

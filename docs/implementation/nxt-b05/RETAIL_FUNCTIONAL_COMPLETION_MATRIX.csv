@@ -1,0 +1,15 @@
+area,required,android,ios,api,notes,status
+Guided setup Retail stages,YES,YES,YES,YES,Catalog stages V2.3/V6,PASS
+Fast Sell,YES,YES,YES,YES,Handover physical GATED,PARTIAL
+Quick Sale amount-only,YES,YES,YES,YES,No inventory movement,PASS
+Itemized Sale,YES,YES,YES,YES,Preferred ITEMIZED mode,PARTIAL
+Direct purchase,YES,SHARED_QA,SHARED_QA,YES,Shared RecordPurchase forms,PARTIAL
+Unified stock entry,YES,YES,PARTIAL,YES,RetailStockHost Android,PARTIAL
+Collect/Pay/Expense,YES,SHARED_QA,SHARED_QA,YES,Shared commands,PASS
+Returns/refunds,YES,SHARED_QA,SHARED_QA,YES,B04.3 semantics; Retail UX polish open,PARTIAL
+Retail Pulse widgets,YES,YES,PARTIAL,YES,trading-pulse mapped; not Trading rename,PARTIAL
+Retail Moments,YES,YES,PARTIAL,YES,No obsolete order boards; plans gated,PARTIAL
+Retail Life,YES,PARTIAL,PARTIAL,YES,Master data + actions; not full entity profiles,PARTIAL
+Retail Memory,YES,PARTIAL,PARTIAL,NO,Honest coverage copy; Story B09,PARTIAL
+Obsolete order reject,YES,YES,YES,YES,RETAIL_ORDER_FORBIDDEN,PASS
+Tenant isolation,YES,N/A,N/A,YES,Journey K,PASS
