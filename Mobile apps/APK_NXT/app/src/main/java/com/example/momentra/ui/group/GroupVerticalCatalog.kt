@@ -49,6 +49,10 @@ object GroupVerticalCatalog {
         "SHARED_GOAL" -> pursuits("goals", "SHARED GOALS", "Work towards the outcome", listOf("milestones", "checkins", "evidence", "documents"), true)
         "GROUP_PURCHASE", "GIFT_POOL", "SHARED_ASSET", "FAMILY_PURCHASE", "COMMUNITY_PURCHASE", "PURCHASE", "SHARED_PURCHASE" ->
             pursuits("purchase", "SHARED PURCHASE", "Buy and own together", listOf("options", "quotations", "delivery", "documents"), true)
+        // Community is an explicit vertical: all 8 community type cards map to
+        // COMMUNITY_COORDINATION and share this adapter. Do not rely on the
+        // catch-all below to route Community.
+        "COMMUNITY_COORDINATION" -> community()
         else -> community()
     }
 

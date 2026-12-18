@@ -49,6 +49,11 @@ enum GroupVerticalCatalog {
             return pursuits("goals", "SHARED GOALS", "Work towards the outcome", ["milestones", "checkins", "evidence", "documents"], true)
         case "GROUP_PURCHASE", "GIFT_POOL", "SHARED_ASSET", "FAMILY_PURCHASE", "COMMUNITY_PURCHASE", "PURCHASE", "SHARED_PURCHASE":
             return pursuits("purchase", "SHARED PURCHASE", "Buy and own together", ["options", "quotations", "delivery", "documents"], true)
+        // Community is an explicit vertical: all 8 community type cards map to
+        // COMMUNITY_COORDINATION and share this adapter (do not rely on the
+        // catch-all below to route Community). Mirrors APK_NXT GroupVerticalCatalog.
+        case "COMMUNITY_COORDINATION":
+            return community()
         default:
             return community()
         }
