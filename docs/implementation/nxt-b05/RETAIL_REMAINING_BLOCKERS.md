@@ -12,3 +12,7 @@
 | B05-T1 | Plans/targets | Remain gated (B04.3 approval package) | No simulated success |
 
 Trading Gate A remains PASS. Trading overall remains PARTIAL — not relabeled COMPLETE.
+
+
+## Superseded by B05.1
+Sale-linked SALE_ISSUE implemented via RecordSale.physicalHandover (see docs/implementation/nxt-b05.1/).

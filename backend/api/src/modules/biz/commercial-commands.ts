@@ -1,9 +1,10 @@
 /**
- * NXT-B04 — RecordSale / RecordExpense (minimum authoritative handlers).
+ * NXT-B04 / B05.1 — RecordSale / RecordExpense (minimum authoritative handlers).
  *
  * Templates: JT_SALE_ACCRUAL (AR / SALES[+TAX] or SUSPENSE), JT_EXPENSE (EXPENSE / CASH|BANK|AP).
- * No automatic stock movement. No independent GST rate invention on expenses.
- * Uses existing biz.obligation + biz.journal_entry — no new schema.
+ * Optional physical handover on itemized RecordSale posts SALE_ISSUE once, linked to SALE_INVOICE
+ * (no customer order / order-line dispatch). Quick Sale amount-only never invents stock.
+ * Uses existing biz.obligation + biz.journal_entry + inventory ledger — no new schema.
  */
 import { randomUUID } from 'crypto';
 import type { PoolClient } from 'pg';
@@ -28,6 +29,10 @@ import { persistBalancedJournalEntry } from './journal-foundation';
 import { recordBizCommandSideEffects } from './events';
 import { assertActiveCompanyMember, loadCompany } from './membership-authz';
 import { loadBusinessMoment } from './moment-commands';
+import { appendInventoryMovement } from './inventory-ledger';
+import { consumeFifoLayers } from './fifo-allocation';
+
+export const JT_COGS_FIFO = 'JT_COGS_FIFO' as const;
 
 export const P_COMMERCIAL_COMMANDS = ['RecordSale', 'RecordExpense'] as const;
 export type PCommercialCommand = (typeof P_COMMERCIAL_COMMANDS)[number];
@@ -70,6 +75,14 @@ export interface RecordSaleInput {
   /** Optional immediate collection against this sale (does not repost revenue). */
   amountReceivedNow?: string | number | null;
   settlementCompanyAccountId?: string | null;
+  /**
+   * When true, itemized lines issue SALE_ISSUE against locationId in the same transaction,
+   * sourced to this SALE_INVOICE (no order-line dispatch).
+   */
+  physicalHandover?: boolean | null;
+  /** Required when physicalHandover is true. */
+  locationId?: string | null;
+  unknownCostAcknowledged?: boolean | null;
   notes?: string | null;
   businessEffectiveOn?: string | null;
   ownerUserId?: string;
@@ -182,19 +195,182 @@ function taxComplete(treatment: CommercialTaxTreatment): boolean {
   return treatment === 'TAX_INCLUDED' || treatment === 'TAX_EXTRA';
 }
 
+async function assertActiveLocation(
+  client: PoolClient,
+  companyId: string,
+  locationId: string
+): Promise<void> {
+  const loc = await client.query<{ company_id: string; status: string }>(
+    `SELECT company_id, status FROM biz.location WHERE location_id = $1`,
+    [locationId]
+  );
+  if (!loc.rows[0] || loc.rows[0].company_id !== companyId || loc.rows[0].status !== 'ACTIVE') {
+    throw new AppError(ErrorCode.RESOURCE_NOT_FOUND, 'Location not eligible.', 404, {
+      reasonCode: 'LOCATION_NOT_FOUND',
+    });
+  }
+}
+
+async function resolveProductUom(
+  client: PoolClient,
+  companyId: string,
+  productId: string,
+  uomId: string | null | undefined
+): Promise<string> {
+  if (uomId) return uomId;
+  const r = await client.query<{ base_uom_id: string }>(
+    `SELECT base_uom_id::text FROM biz.product WHERE product_id = $1 AND company_id = $2 AND status = 'ACTIVE'`,
+    [productId, companyId]
+  );
+  if (!r.rows[0]?.base_uom_id) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Product UOM is required for stock issue.', 400, {
+      reasonCode: 'UOM_REQUIRED_FOR_HANDOVER',
+      productId,
+    });
+  }
+  return r.rows[0].base_uom_id;
+}
+
+/**
+ * Issue company-owned stock for an itemized SALE_INVOICE handover.
+ * Reuses appendInventoryMovement + FIFO COGS — does not create orders or order lines.
+ */
+async function issueStockForSaleHandover(
+  client: PoolClient,
+  ctx: RequestContext,
+  input: {
+    companyId: string;
+    momentId: string;
+    saleDocumentId: string;
+    locationId: string;
+    businessEffectiveOn: string;
+    unknownCostAcknowledged?: boolean;
+    lines: Array<{ productId: string; quantity: string; uomId: string | null }>;
+  }
+): Promise<
+  Array<{
+    movementId: string;
+    productId: string;
+    quantity: string;
+    journalEntryId: string | null;
+    fullyCosted: boolean;
+  }>
+> {
+  await assertActiveLocation(client, input.companyId, input.locationId);
+  const issued: Array<{
+    movementId: string;
+    productId: string;
+    quantity: string;
+    journalEntryId: string | null;
+    fullyCosted: boolean;
+  }> = [];
+
+  let lineIndex = 0;
+  for (const line of input.lines) {
+    const qty = parseQuantityDecimal(line.quantity, { field: 'lines.quantity' });
+    if (Number(qty) <= 0) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'Handover line quantity must be positive.', 400, {
+        reasonCode: 'HANDOVER_QTY_INVALID',
+      });
+    }
+    const uomId = await resolveProductUom(client, input.companyId, line.productId, line.uomId);
+    const sourceLineId = randomUUID();
+    const moved = await appendInventoryMovement(client, {
+      companyId: input.companyId,
+      momentId: input.momentId,
+      movementType: 'SALE_ISSUE',
+      productId: line.productId,
+      locationId: input.locationId,
+      quantity: `-${qty}`,
+      uomId,
+      businessEffectiveOn: input.businessEffectiveOn,
+      actorUserId: ctx.userId,
+      sourceDocumentType: 'SALE_INVOICE',
+      sourceDocumentId: input.saleDocumentId,
+      sourceLineId,
+      valuationStatus: 'KNOWN_COST_PENDING',
+      idempotencyKey: `sale-issue:${input.saleDocumentId}:${line.productId}:${lineIndex}`,
+    });
+
+    const fifo = await consumeFifoLayers(client, {
+      companyId: input.companyId,
+      productId: line.productId,
+      locationId: input.locationId,
+      quantity: qty,
+      movementId: moved.movementId,
+      actorUserId: ctx.userId,
+      unknownCostAcknowledged: input.unknownCostAcknowledged === true,
+    });
+
+    let journalEntryId: string | null = null;
+    if (fifo.fullyCosted && fifo.totalCostBase && fifo.currencyCode) {
+      await enableCompanyAccounts(client, {
+        companyId: input.companyId,
+        accountCodes: ['COGS', 'INVENTORY'],
+        actorUserId: ctx.userId,
+      });
+      await assertJournalAccountEligible(client, input.companyId, 'COGS');
+      await assertJournalAccountEligible(client, input.companyId, 'INVENTORY');
+      const journal = await persistBalancedJournalEntry(client, {
+        companyId: input.companyId,
+        momentId: input.momentId,
+        businessEffectiveOn: input.businessEffectiveOn,
+        baseCurrencyCode: fifo.currencyCode,
+        sourceCommandId: `RecordSale:${input.saleDocumentId}:SALE_ISSUE:${moved.movementId}`,
+        sourceDocumentType: 'SALE_INVOICE',
+        sourceDocumentId: input.saleDocumentId,
+        memo: `${JT_COGS_FIFO} sale handover`,
+        lines: [
+          { accountCode: 'COGS', debitBase: fifo.totalCostBase, creditBase: '0', lineMemo: 'COGS FIFO' },
+          {
+            accountCode: 'INVENTORY',
+            debitBase: '0',
+            creditBase: fifo.totalCostBase,
+            lineMemo: 'Inventory relief',
+          },
+        ],
+        actorUserId: ctx.userId,
+        status: 'POSTED',
+      });
+      journalEntryId = journal.journalEntryId;
+      await client.query(
+        `UPDATE biz.inventory_movement SET valuation_status='JOURNAL_BACKED' WHERE movement_id=$1`,
+        [moved.movementId]
+      );
+    } else if (fifo.hasUnknownCost) {
+      await client.query(
+        `UPDATE biz.inventory_movement SET valuation_status='UNKNOWN_COST' WHERE movement_id=$1`,
+        [moved.movementId]
+      );
+    }
+
+    issued.push({
+      movementId: moved.movementId,
+      productId: line.productId,
+      quantity: qty,
+      journalEntryId,
+      fullyCosted: fifo.fullyCosted,
+    });
+    lineIndex += 1;
+  }
+
+  return issued;
+}
+
 /**
  * RecordSale — posts JT_SALE_ACCRUAL, opens AR obligation. Optional amountReceivedNow settles AR only.
- * Does not dispatch stock.
+ * Optional physicalHandover issues SALE_ISSUE once for itemized lines (same TX, SALE_INVOICE lineage).
  */
 export async function recordSaleCommand(
   client: PoolClient,
   ctx: RequestContext,
   body: RecordSaleInput
 ): Promise<Record<string, unknown>> {
-  await assertCommercialActor(client, ctx, body.companyId, body.momentId, 'RecordSale', [
-    'PERM-COMM-SALE-WRITE',
-    'PERM-FIN-POST',
-  ]);
+  const physicalHandover = body.physicalHandover === true;
+  const salePerms = physicalHandover
+    ? (['PERM-COMM-SALE-WRITE', 'PERM-FIN-POST', 'PERM-INV-MOVE'] as const)
+    : (['PERM-COMM-SALE-WRITE', 'PERM-FIN-POST'] as const);
+  await assertCommercialActor(client, ctx, body.companyId, body.momentId, 'RecordSale', salePerms);
   await assertCustomerParty(client, body.companyId, body.partyId);
 
   const company = await loadCompany(client, body.companyId);
@@ -259,6 +435,43 @@ export async function recordSaleCommand(
   const primaryProductId = body.productId ?? normalizedLines?.[0]?.productId ?? null;
   const primaryQuantity = body.quantity ?? normalizedLines?.[0]?.quantity ?? null;
   const primaryUomId = body.uomId ?? normalizedLines?.[0]?.uomId ?? null;
+
+  let handoverLines: Array<{ productId: string; quantity: string; uomId: string | null }> | null =
+    null;
+  if (physicalHandover) {
+    if (!body.locationId) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'physicalHandover requires locationId.',
+        400,
+        { reasonCode: 'HANDOVER_LOCATION_REQUIRED' }
+      );
+    }
+    handoverLines =
+      normalizedLines && normalizedLines.length > 0
+        ? normalizedLines.map((l) => ({
+            productId: l.productId,
+            quantity: l.quantity,
+            uomId: l.uomId,
+          }))
+        : primaryProductId && primaryQuantity
+          ? [
+              {
+                productId: primaryProductId,
+                quantity: String(primaryQuantity),
+                uomId: primaryUomId,
+              },
+            ]
+          : null;
+    if (!handoverLines || handoverLines.length === 0) {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'physicalHandover requires itemized product quantities; amount-only Quick Sale cannot invent stock.',
+        400,
+        { reasonCode: 'HANDOVER_REQUIRES_ITEMIZATION' }
+      );
+    }
+  }
 
   const saleDocumentId = randomUUID();
   const obligationId = randomUUID();
@@ -470,6 +683,25 @@ export async function recordSaleCommand(
     }
   }
 
+  let inventoryIssues: Array<{
+    movementId: string;
+    productId: string;
+    quantity: string;
+    journalEntryId: string | null;
+    fullyCosted: boolean;
+  }> = [];
+  if (physicalHandover && handoverLines && body.locationId) {
+    inventoryIssues = await issueStockForSaleHandover(client, ctx, {
+      companyId: body.companyId,
+      momentId: body.momentId,
+      saleDocumentId,
+      locationId: body.locationId,
+      businessEffectiveOn: effectiveOn,
+      unknownCostAcknowledged: body.unknownCostAcknowledged === true,
+      lines: handoverLines,
+    });
+  }
+
   const snapshot = {
     commandId: 'RecordSale' as const,
     companyId: body.companyId,
@@ -494,7 +726,10 @@ export async function recordSaleCommand(
     settlementJournalEntryId,
     postingTemplateId: JT_SALE_ACCRUAL,
     postsFinancial: true,
-    postsInventory: false,
+    postsInventory: inventoryIssues.length > 0,
+    physicalHandover,
+    locationId: physicalHandover ? body.locationId ?? null : null,
+    inventoryIssues,
     notes: body.notes ?? null,
   };
 

@@ -109,18 +109,16 @@ object RetailFastSellEngine {
     }
 
     /**
-     * V6: itemized/Fast Sell with handover should issue stock once.
-     * Canonical SALE_ISSUE today requires order-linked DispatchGoods; Retail forbids new orders.
-     * Until an approved sale-linked issue command ships, handover is recorded as intent only —
-     * never invent AdjustStock/DispatchGoods side effects.
+     * V6: itemized/Fast Sell with handover posts SALE_ISSUE once via RecordSale.physicalHandover
+     * (SALE_INVOICE lineage — no customer order / DispatchGoods).
      */
     fun handoverNote(handedOver: Boolean, locationId: String?): String? {
-        if (!handedOver) return "Handover deferred — stock unchanged until approved issue path."
+        if (!handedOver) return "Handover deferred — stock unchanged."
         val loc = locationId?.takeIf { it.isNotBlank() }
         return if (loc != null) {
-            "Handed over now · locationId=$loc · physical issue GATED (sale-linked SALE_ISSUE pending approval)."
+            "Handed over now · locationId=$loc"
         } else {
-            "Handed over now · physical issue GATED (sale-linked SALE_ISSUE pending approval)."
+            "Handed over now"
         }
     }
 
@@ -140,7 +138,8 @@ object RetailFastSellEngine {
         val lines = basket.values.sortedBy { it.productLabel.lowercase() }
         val total = basketTotal(basket)
         val first = lines.first()
-        val handover = handoverNote(handedOver, locationId)
+        val loc = locationId?.takeIf { it.isNotBlank() }
+        val handover = handoverNote(handedOver, loc)
         val mergedNotes = listOfNotNull(notes?.trim()?.takeIf { it.isNotEmpty() }, handover)
             .joinToString(" · ")
             .ifBlank { null }
@@ -179,6 +178,11 @@ object RetailFastSellEngine {
                     accountId?.let { put("settlementCompanyAccountId", it) }
                 }
                 RetailTenderMode.LATER -> Unit
+            }
+            put("physicalHandover", handedOver && loc != null)
+            if (handedOver && loc != null) {
+                put("locationId", loc)
+                put("unknownCostAcknowledged", true)
             }
             if (!mergedNotes.isNullOrBlank()) put("notes", mergedNotes)
         }

@@ -1,0 +1,12 @@
+metric,expected,actual,verdict
+opening_stock,20,20,PASS
+direct_purchase_receipt,10,10,PASS
+on_hand_after_purchase,30,30,PASS
+fast_sell_handover,-3,-3,PASS
+itemized_sale_handover,-2,-2,PASS
+quick_sale_stock_effect,0,0,PASS
+on_hand_before_returns,25,25,PASS
+customer_physical_return,1,1,PASS
+supplier_physical_return,-2,-2,PASS
+closing_on_hand,24,24,PASS
+invented_customer_orders,0,0,PASS

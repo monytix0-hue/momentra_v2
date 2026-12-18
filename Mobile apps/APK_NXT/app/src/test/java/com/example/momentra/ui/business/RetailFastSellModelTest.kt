@@ -158,10 +158,11 @@ class RetailFastSellModelTest {
     }
 
     @Test
-    fun handoverNoteIsGatedAndDoesNotInventIssue() {
-        val note = RetailFastSellEngine.handoverNote(handedOver = true, locationId = "loc-1")
+    fun handoverPostsPhysicalHandoverFieldsWithoutOrderLine() {
+        val locId = "ffffffff-ffff-4fff-8fff-ffffffffffff"
+        val note = RetailFastSellEngine.handoverNote(handedOver = true, locationId = locId)
         assertNotNull(note)
-        assertTrue(note!!.contains("GATED"))
+        assertTrue(note!!.contains("Handed over now"))
         val deferred = RetailFastSellEngine.handoverNote(handedOver = false, locationId = null)
         assertTrue(deferred!!.contains("stock unchanged", ignoreCase = true))
         val basket = RetailFastSellEngine.upsertLine(
@@ -177,10 +178,22 @@ class RetailFastSellModelTest {
             amountReceived = null,
             accountId = acctCash,
             handedOver = true,
-            locationId = "loc-1",
+            locationId = locId,
         )
-        val notes = payload["notes"] as String
-        assertTrue(notes.contains("GATED"))
+        assertEquals(true, payload["physicalHandover"])
+        assertEquals(locId, payload["locationId"])
         assertTrue(!payload.containsKey("orderLineId"))
+        val deferredPayload = RetailFastSellEngine.buildRecordSalePayload(
+            basket = basket,
+            partyId = partyId,
+            currencyCode = "INR",
+            tender = RetailTenderMode.FULL,
+            amountReceived = null,
+            accountId = acctCash,
+            handedOver = false,
+            locationId = locId,
+        )
+        assertEquals(false, deferredPayload["physicalHandover"])
+        assertTrue(!deferredPayload.containsKey("locationId"))
     }
 }

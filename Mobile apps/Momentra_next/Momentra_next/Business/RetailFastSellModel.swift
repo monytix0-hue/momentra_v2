@@ -144,6 +144,14 @@ enum RetailFastSellEngine {
         return nil
     }
 
+    static func handoverNote(handedOver: Bool, locationId: String?) -> String? {
+        if !handedOver { return "Handover deferred — stock unchanged." }
+        if let loc = locationId, !loc.isEmpty {
+            return "Handed over now · locationId=\(loc)"
+        }
+        return "Handed over now"
+    }
+
     static func buildRecordSalePayload(
         basket: [String: RetailBasketLine],
         partyId: String,
@@ -153,11 +161,15 @@ enum RetailFastSellEngine {
         accountId: String?,
         taxTreatment: BizTaxTreatment = .notRecorded,
         taxAmount: Decimal? = nil,
-        notes: String? = nil
+        notes: String? = nil,
+        handedOver: Bool = true,
+        locationId: String? = nil
     ) -> [String: Any] {
         let lines = basket.values.sorted { $0.productLabel.lowercased() < $1.productLabel.lowercased() }
         let total = basketTotal(basket)
         guard let first = lines.first else { return [:] }
+        let trimmedLoc = locationId?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let loc: String? = trimmedLoc.isEmpty ? nil : trimmedLoc
         var payload: [String: Any] = [
             "partyId": partyId,
             "amount": TradingQuickAddEngine.formatMoney(total),
@@ -192,9 +204,18 @@ enum RetailFastSellEngine {
         case .later:
             break
         }
-        if let notes, !notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            payload["notes"] = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        let doHandover = handedOver && loc != nil
+        payload["physicalHandover"] = doHandover
+        if doHandover, let loc {
+            payload["locationId"] = loc
+            payload["unknownCostAcknowledged"] = true
         }
+        let trimmedNotes = notes?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let noteParts = [
+            trimmedNotes.isEmpty ? nil : trimmedNotes,
+            handoverNote(handedOver: handedOver, locationId: loc),
+        ].compactMap { $0 }
+        if !noteParts.isEmpty { payload["notes"] = noteParts.joined(separator: " · ") }
         return payload
     }
 }

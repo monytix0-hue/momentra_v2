@@ -1,0 +1,4 @@
+volume=momentra_nxt032f_pgdata
+postgres=127.0.0.1:55432 (momentra-nxt032f-postgres)
+redis=127.0.0.1:56380 (momentra-nxt032f-redis-c)
+protected_backlog=498|0|40489f42212fcb4e17f5809956b979aa (untouched)

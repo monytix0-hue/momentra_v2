@@ -1,0 +1,29 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (11) from ../.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (15) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+▶ NXT-B05.1 Retail sale-issue + recon
+  ✔ itemized sale with physicalHandover posts exactly one SALE_ISSUE per line (213.029823ms)
+  ✔ Quick Sale amount-only rejects physicalHandover inventing stock (117.117647ms)
+  ✔ idempotent replay of handover sale does not double-issue stock (102.121659ms)
+  ✔ competing sales against limited stock — at most available qty issued (125.407921ms)
+  ✔ deterministic recon fixture: open 20 + purchase 10 − fast 3 − itemized 2 + return path qty check (178.793202ms)
+✔ NXT-B05.1 Retail sale-issue + recon (763.493166ms)
+◇ injected env (1) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (11) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ◈ encrypted .env [www.dotenvx.com]
+▶ NXT-B05 Retail journeys
+  ✔ Journey A — activate Retail Moment and reject obsolete customer order (161.122708ms)
+  ✔ Journey C — Quick Sale amount-only posts financials without inventing inventory lines (90.709508ms)
+  ✔ Journey B — Fast Sell itemized RecordSale with idempotent retry (83.736287ms)
+  ✔ Journey F — expense with selected cash account (69.417595ms)
+  ✔ Journey K — cross-company RecordSale rejected (122.700854ms)
+✔ NXT-B05 Retail journeys (563.512713ms)
+ℹ tests 10
+ℹ suites 2
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1762.106117

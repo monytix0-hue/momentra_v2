@@ -244,7 +244,8 @@ describe('NXT-B05 Retail journeys', () => {
         ],
         amountReceivedNow: '40.00',
         settlementCompanyAccountId: ctx.cashAccountId,
-        notes: 'Handed over now · physical issue GATED',
+        physicalHandover: false,
+        notes: 'Itemized Fast Sell without handover — stock unchanged',
       },
     };
     const first = await request(app).post('/v1/biz/commands').set(auth(owner)).set(idem(key)).send(payload);
@@ -252,11 +253,12 @@ describe('NXT-B05 Retail journeys', () => {
     const replay = await request(app).post('/v1/biz/commands').set(auth(owner)).set(idem(key)).send(payload);
     assert.equal(replay.status, 200, replay.text);
     assert.equal(first.body.data.saleDocumentId, replay.body.data.saleDocumentId);
+    assert.equal(first.body.data.postsInventory, false);
     const moves = await pool.query(
       `SELECT COUNT(*)::int AS c FROM biz.inventory_movement WHERE company_id = $1 AND movement_type = 'SALE_ISSUE'`,
       [ctx.companyId],
     );
-    assert.equal(moves.rows[0].c, 0, 'handover physical issue remains GATED — no SALE_ISSUE without approved path');
+    assert.equal(moves.rows[0].c, 0, 'without physicalHandover, no SALE_ISSUE');
   });
 
   it('Journey F — expense with selected cash account', async () => {

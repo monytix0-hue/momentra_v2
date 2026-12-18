@@ -1067,6 +1067,10 @@ export const recordSaleSchema = z
     lines: z.array(commercialItemLineSchema).min(1).max(100).optional().nullable(),
     amountReceivedNow: requiredMoneyDecimal.optional().nullable(),
     settlementCompanyAccountId: z.string().uuid().optional().nullable(),
+    /** Itemized sale physical handover — posts SALE_ISSUE linked to SALE_INVOICE (no order). */
+    physicalHandover: z.boolean().optional().nullable(),
+    locationId: z.string().uuid().optional().nullable(),
+    unknownCostAcknowledged: z.boolean().optional().nullable(),
     notes: z.string().trim().max(2000).optional().nullable(),
     businessEffectiveOn: z.string().date().optional().nullable(),
     ownerUserId: z.string().uuid().optional(),
