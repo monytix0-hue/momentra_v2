@@ -1,0 +1,22 @@
+area,authority_source,required_item,native_status,backend_status,live_acceptance,notes
+Pulse,V5.0 HTML + V5.1 §6,Finance widget,IMPLEMENTED_UI,PROJECTION_UNAVAILABLE,NOT_EXECUTED,Shows insufficient-data; live obligations used for AR/AP tiles where wired
+Pulse,V5.0 HTML + V5.1 §6,Needs attention,IMPLEMENTED_UI,PARTIAL_APPROVAL_QUEUE,NOT_EXECUTED,Approval queue read wired when permitted
+Pulse,V5.0 HTML + V5.1 §6,Payment readiness,IMPLEMENTED_UI,OBLIGATIONS_READ,NOT_EXECUTED,Receivables/payables from obligations
+Pulse,V5.0 HTML + V5.1 §6,Target & budget,IMPLEMENTED_UI,PROJECTION_UNAVAILABLE,NOT_EXECUTED,No client-invented targets
+Pulse,V5.0 HTML + V5.1 §6,Distribution overview,IMPLEMENTED_UI_GATED,CAPABILITIES_READ,NOT_EXECUTED,Hidden without DISTRIBUTE/DEALERSHIP
+Pulse,V5.0 HTML + V5.1 §6,Recent activity,IMPLEMENTED_UI,PROJECTION_UNAVAILABLE,NOT_EXECUTED,
+Pulse,V5.0 HTML + V5.1 §6,GST position,IMPLEMENTED_UI_GATED,PROJECTION_UNAVAILABLE,NOT_EXECUTED,Tax capability gate
+Moments,V5.0 HTML,Customer/Supplier orders,IMPLEMENTED_UI,PROJECTION_UNAVAILABLE,NOT_EXECUTED,
+Moments,V5.0 HTML,Open commitments,IMPLEMENTED_UI,OBLIGATIONS_PARTIAL,NOT_EXECUTED,
+Moments,V5.0 HTML,Stock & products,IMPLEMENTED_UI,MASTERS_READ,NOT_EXECUTED,Products list; qty projections unavailable
+Moments,V5.0 HTML,People & network,IMPLEMENTED_UI,PARTIES_READ,NOT_EXECUTED,
+Moments,V5.0 HTML,Dealer network,IMPLEMENTED_UI_GATED,PARTIES_FILTER,NOT_EXECUTED,
+Moments,V5.0 HTML,Warehouse & logistics,IMPLEMENTED_UI,LOCATIONS_READ,NOT_EXECUTED,
+Life,V5.0 HTML,Six Life domains,IMPLEMENTED_UI,MIXED,NOT_EXECUTED,Territory gated
+Memory,V5.0 HTML,History surfaces + period,IMPLEMENTED_UI,PROJECTION_UNAVAILABLE,NOT_EXECUTED,
+Memory,V5.0 HTML,Business Story entry,CONTRACT_ONLY,DEFERRED_B09,NOT_EXECUTED,8-page contract preserved
+Quick Add,V5 hub,Sell/Buy/Collect/Pay/Expense/Orders/Move/Stock/Return,IMPLEMENTED_EXECUTABLE,P28,PARTIAL_API_TESTS,Sale/Expense API tests PASS
+Quick Add,V5 hub,Change a plan / Share update / Review requests,NOT_STARTED,DEFERRED,NOT_EXECUTED,Not invented
+Commands,B04 brief,RecordSale,EXECUTABLE,IMPLEMENTED,PASS_ISOLATED,
+Commands,B04 brief,RecordExpense,EXECUTABLE,IMPLEMENTED,PASS_ISOLATED,
+Lifecycle,V5.1,Sales/Purchases/Returns journeys A–K,PARTIAL_UI,COMMANDS_EXIST,NOT_EXECUTED_E2E,

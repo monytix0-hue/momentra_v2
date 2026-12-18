@@ -1,0 +1,13 @@
+NXT-B04 disposable runtime identity (2026-12-18)
+
+Postgres container: momentra-nxt032f-postgres
+  bind: 127.0.0.1:55432 -> 5432
+  database: momentra_wp_p21_test
+  marker: momentra-local-disposable-wp-p21 (public.momentra_disposable_test_marker)
+
+Redis container: momentra-nxt032f-redis-c
+  bind: 127.0.0.1:56380 -> 6379
+  PING: PONG
+
+Production DATABASE_URL (Supabase pooler) was NOT used for B04 acceptance tests.
+Protected outbox key 498|0|40489f42212fcb4e17f5809956b979aa was NOT processed.

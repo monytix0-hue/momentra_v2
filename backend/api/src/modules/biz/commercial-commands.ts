@@ -1,0 +1,613 @@
+/**
+ * NXT-B04 — RecordSale / RecordExpense (minimum authoritative handlers).
+ *
+ * Templates: JT_SALE_ACCRUAL (AR / SALES[+TAX] or SUSPENSE), JT_EXPENSE (EXPENSE / CASH|BANK|AP).
+ * No automatic stock movement. No independent GST rate invention on expenses.
+ * Uses existing biz.obligation + biz.journal_entry — no new schema.
+ */
+import { randomUUID } from 'crypto';
+import type { PoolClient } from 'pg';
+import { AppError, ErrorCode } from '../../platform/errors/errors';
+import type { RequestContext } from '../../platform/request-context/context';
+import { assertAuthorized } from './authz/authorize';
+import { normalizeRoleTemplateId } from './authz/role-templates';
+import {
+  assertIsoCurrencyCode,
+  moneyToMinorUnits,
+  minorUnitsToMoney,
+  parseMoneyDecimal,
+} from './decimal';
+import {
+  assertCompanyAccountOwned,
+  assertJournalAccountEligible,
+  enableCompanyAccounts,
+  lockCompanyAccountForUpdate,
+} from './financial-accounts';
+import { persistBalancedJournalEntry } from './journal-foundation';
+import { recordBizCommandSideEffects } from './events';
+import { assertActiveCompanyMember, loadCompany } from './membership-authz';
+import { loadBusinessMoment } from './moment-commands';
+
+export const P_COMMERCIAL_COMMANDS = ['RecordSale', 'RecordExpense'] as const;
+export type PCommercialCommand = (typeof P_COMMERCIAL_COMMANDS)[number];
+
+const DOMAIN = 'BUSINESS';
+export const JT_SALE_ACCRUAL = 'JT_SALE_ACCRUAL' as const;
+export const JT_EXPENSE = 'JT_EXPENSE' as const;
+
+export type CommercialTaxTreatment =
+  | 'NOT_APPLICABLE'
+  | 'NOT_RECORDED'
+  | 'TAX_INCLUDED'
+  | 'TAX_EXTRA';
+
+export interface RecordSaleInput {
+  companyId: string;
+  momentId: string;
+  partyId: string;
+  amount: string | number;
+  currencyCode: string;
+  taxTreatment?: CommercialTaxTreatment | null;
+  /** Required when taxTreatment is TAX_INCLUDED or TAX_EXTRA — authoritative tax amount, not client-invented rate. */
+  taxAmount?: string | number | null;
+  productId?: string | null;
+  quantity?: string | number | null;
+  uomId?: string | null;
+  /** Optional immediate collection against this sale (does not repost revenue). */
+  amountReceivedNow?: string | number | null;
+  settlementCompanyAccountId?: string | null;
+  notes?: string | null;
+  businessEffectiveOn?: string | null;
+  ownerUserId?: string;
+  actorUserId?: string;
+}
+
+export interface RecordExpenseInput {
+  companyId: string;
+  momentId: string;
+  amount: string | number;
+  currencyCode: string;
+  /** CASH/BANK settlement account, or omit when creating a payable. */
+  companyAccountId?: string | null;
+  partyId?: string | null;
+  categoryCode?: string | null;
+  subcategoryCode?: string | null;
+  description?: string | null;
+  notes?: string | null;
+  businessEffectiveOn?: string | null;
+  ownerUserId?: string;
+  actorUserId?: string;
+}
+
+async function assertCommercialActor(
+  client: PoolClient,
+  ctx: RequestContext,
+  companyId: string,
+  momentId: string,
+  action: PCommercialCommand,
+  requiredPermissions: readonly string[]
+) {
+  const { company, membership } = await assertActiveCompanyMember(client, ctx, companyId);
+  if (company.status !== 'ACTIVE') {
+    throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Company is not active.', 403);
+  }
+  const moment = await loadBusinessMoment(client, companyId, momentId, true);
+  if (!moment || (moment.lifecycleStatus !== 'ACTIVE' && moment.lifecycleStatus !== 'REOPENED')) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Moment must be active.', 400, {
+      reasonCode: 'MOMENT_NOT_ACTIVE',
+    });
+  }
+  if (action === 'RecordSale' && moment.momentType === 'OWN_BUSINESS_CAMPAIGN') {
+    throw new AppError(
+      ErrorCode.GOVERNANCE_DENIED,
+      'RecordSale is forbidden for Own Business Campaign.',
+      403,
+      { reasonCode: 'OWN_CAMPAIGN_SALE_FORBIDDEN' }
+    );
+  }
+  const roleId = normalizeRoleTemplateId(membership.roleCode);
+  if (!roleId) throw new AppError(ErrorCode.GOVERNANCE_DENIED, 'Invalid role.', 403);
+  assertAuthorized({
+    actorUserId: ctx.userId,
+    companyId,
+    membershipStatus: 'ACTIVE',
+    roleId,
+    action,
+    requiredPermissions: [...requiredPermissions],
+    resource: {
+      companyId,
+      momentId,
+      accessMode: moment.accessMode,
+      financialSensitivity: 'operational',
+      capabilityAvailable: true,
+      state: 'ACTIVE',
+    },
+  });
+  return { company, moment };
+}
+
+async function assertCustomerParty(client: PoolClient, companyId: string, partyId: string) {
+  const r = await client.query<{ party_kind: string; status: string }>(
+    `SELECT party_kind, status FROM biz.party WHERE party_id = $1 AND company_id = $2`,
+    [partyId, companyId]
+  );
+  const row = r.rows[0];
+  if (!row || row.status !== 'ACTIVE' || row.party_kind !== 'CUSTOMER') {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Customer party is not eligible.', 400, {
+      reasonCode: 'CUSTOMER_NOT_ELIGIBLE',
+    });
+  }
+}
+
+async function assertPartyInCompany(client: PoolClient, companyId: string, partyId: string) {
+  const r = await client.query(`SELECT 1 FROM biz.party WHERE party_id = $1 AND company_id = $2 AND status = 'ACTIVE'`, [
+    partyId,
+    companyId,
+  ]);
+  if (!r.rows[0]) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Party is not eligible for this company.', 400, {
+      reasonCode: 'PARTY_NOT_ELIGIBLE',
+    });
+  }
+}
+
+function taxComplete(treatment: CommercialTaxTreatment): boolean {
+  return treatment === 'TAX_INCLUDED' || treatment === 'TAX_EXTRA';
+}
+
+/**
+ * RecordSale — posts JT_SALE_ACCRUAL, opens AR obligation. Optional amountReceivedNow settles AR only.
+ * Does not dispatch stock.
+ */
+export async function recordSaleCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  body: RecordSaleInput
+): Promise<Record<string, unknown>> {
+  await assertCommercialActor(client, ctx, body.companyId, body.momentId, 'RecordSale', [
+    'PERM-COMM-SALE-WRITE',
+    'PERM-FIN-POST',
+  ]);
+  await assertCustomerParty(client, body.companyId, body.partyId);
+
+  const company = await loadCompany(client, body.companyId);
+  const currencyCode = assertIsoCurrencyCode(body.currencyCode);
+  if (!company || currencyCode !== company.baseCurrencyCode) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Cross-currency sale is blocked.', 400, {
+      reasonCode: 'CROSS_CURRENCY_SETTLEMENT_BLOCKED',
+    });
+  }
+
+  const gross = parseMoneyDecimal(body.amount, currencyCode, { allowZero: false, field: 'amount' });
+  const treatment = (body.taxTreatment ?? 'NOT_RECORDED') as CommercialTaxTreatment;
+  const effectiveOn = body.businessEffectiveOn ?? new Date().toISOString().slice(0, 10);
+  const saleDocumentId = randomUUID();
+  const obligationId = randomUUID();
+  const sourceCommandId = `RecordSale:${saleDocumentId}`;
+
+  let taxAmount = '0';
+  let netAmount = gross;
+  const complete = taxComplete(treatment);
+  if (complete) {
+    if (body.taxAmount == null || body.taxAmount === '') {
+      throw new AppError(
+        ErrorCode.VALIDATION_FAILED,
+        'taxAmount is required when taxTreatment is TAX_INCLUDED or TAX_EXTRA.',
+        400,
+        { reasonCode: 'TAX_AMOUNT_REQUIRED' }
+      );
+    }
+    taxAmount = parseMoneyDecimal(body.taxAmount, currencyCode, { allowZero: true, field: 'taxAmount' });
+    const grossMinor = moneyToMinorUnits(gross, currencyCode);
+    const taxMinor = moneyToMinorUnits(taxAmount, currencyCode);
+    if (taxMinor < 0n || taxMinor > grossMinor) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'taxAmount must be within gross amount.', 400, {
+        reasonCode: 'TAX_AMOUNT_OUT_OF_RANGE',
+      });
+    }
+    netAmount = minorUnitsToMoney(grossMinor - taxMinor, currencyCode);
+  }
+
+  await enableCompanyAccounts(client, {
+    companyId: body.companyId,
+    accountCodes: complete
+      ? (['AR', 'SALES', 'TAX_PAYABLE'] as const)
+      : (['AR', 'SUSPENSE'] as const),
+    actorUserId: ctx.userId,
+  });
+  await assertJournalAccountEligible(client, body.companyId, 'AR');
+  if (complete) {
+    await assertJournalAccountEligible(client, body.companyId, 'SALES');
+    await assertJournalAccountEligible(client, body.companyId, 'TAX_PAYABLE');
+  } else {
+    await assertJournalAccountEligible(client, body.companyId, 'SUSPENSE');
+  }
+
+  const lines: Array<{
+    accountCode: string;
+    debitBase: string;
+    creditBase: string;
+    partyId?: string;
+    lineMemo: string;
+  }> = [
+    {
+      accountCode: 'AR',
+      debitBase: gross,
+      creditBase: '0',
+      partyId: body.partyId,
+      lineMemo: complete ? 'Sale accrual AR' : 'Sale accrual AR (tax incomplete)',
+    },
+  ];
+  if (complete) {
+    const salesCredit =
+      moneyToMinorUnits(taxAmount, currencyCode) > 0n ? netAmount : gross;
+    lines.push({
+      accountCode: 'SALES',
+      debitBase: '0',
+      creditBase: salesCredit,
+      lineMemo: 'Sale revenue',
+    });
+    if (moneyToMinorUnits(taxAmount, currencyCode) > 0n) {
+      lines.push({
+        accountCode: 'TAX_PAYABLE',
+        debitBase: '0',
+        creditBase: taxAmount,
+        lineMemo: 'Sale tax payable',
+      });
+    }
+  } else {
+    lines.push({
+      accountCode: 'SUSPENSE',
+      debitBase: '0',
+      creditBase: gross,
+      lineMemo: 'Tax classification suspense — amount preserved',
+    });
+  }
+
+  await client.query(
+    `INSERT INTO biz.obligation (
+       obligation_id, company_id, moment_id, obligation_kind, party_id, source_document_id,
+       currency_code, original_amount, outstanding_amount, status, journal_entry_id,
+       version, created_by_user_id, updated_by_user_id
+     ) VALUES (
+       $1,$2,$3,'RECEIVABLE',$4,$5,$6,$7::numeric,$7::numeric,'OPEN',NULL,1,$8,$8
+     )`,
+    [
+      obligationId,
+      body.companyId,
+      body.momentId,
+      body.partyId,
+      saleDocumentId,
+      currencyCode,
+      gross,
+      ctx.userId,
+    ]
+  );
+
+  const { journalEntryId } = await persistBalancedJournalEntry(client, {
+    companyId: body.companyId,
+    momentId: body.momentId,
+    businessEffectiveOn: effectiveOn,
+    baseCurrencyCode: currencyCode,
+    sourceCommandId,
+    sourceDocumentType: 'SALE_INVOICE',
+    sourceDocumentId: saleDocumentId,
+    memo: `${JT_SALE_ACCRUAL} RecordSale`,
+    lines,
+    actorUserId: ctx.userId,
+    status: 'POSTED',
+  });
+
+  await client.query(
+    `UPDATE biz.obligation
+     SET journal_entry_id = $2, updated_at = now(), updated_by_user_id = $3
+     WHERE obligation_id = $1`,
+    [obligationId, journalEntryId, ctx.userId]
+  );
+
+  let amountReceivedNow = '0';
+  let settlementJournalEntryId: string | null = null;
+  let outstanding = gross;
+
+  if (body.amountReceivedNow != null && body.amountReceivedNow !== '') {
+    amountReceivedNow = parseMoneyDecimal(body.amountReceivedNow, currencyCode, {
+      allowZero: true,
+      field: 'amountReceivedNow',
+    });
+    const receivedMinor = moneyToMinorUnits(amountReceivedNow, currencyCode);
+    const grossMinor = moneyToMinorUnits(gross, currencyCode);
+    if (receivedMinor < 0n || receivedMinor > grossMinor) {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'amountReceivedNow must be within sale amount.', 400, {
+        reasonCode: 'RECEIVED_OUT_OF_RANGE',
+      });
+    }
+    if (receivedMinor > 0n) {
+      if (!body.settlementCompanyAccountId) {
+        throw new AppError(
+          ErrorCode.VALIDATION_FAILED,
+          'settlementCompanyAccountId is required when amountReceivedNow > 0.',
+          400,
+          { reasonCode: 'SETTLEMENT_ACCOUNT_REQUIRED' }
+        );
+      }
+      const acct = await assertCompanyAccountOwned(client, {
+        companyId: body.companyId,
+        companyAccountId: body.settlementCompanyAccountId,
+        requireEnabled: true,
+      });
+      if (acct.accountCode !== 'CASH' && acct.accountCode !== 'BANK') {
+        throw new AppError(ErrorCode.VALIDATION_FAILED, 'Settlement account must be CASH or BANK.', 400, {
+          reasonCode: 'SETTLEMENT_ACCOUNT_CLASS',
+        });
+      }
+      await enableCompanyAccounts(client, {
+        companyId: body.companyId,
+        accountCodes: [acct.accountCode, 'AR'],
+        actorUserId: ctx.userId,
+      });
+      await lockCompanyAccountForUpdate(client, body.settlementCompanyAccountId);
+      const settleCmd = `RecordSale:${saleDocumentId}:COLLECTION`;
+      const settled = await persistBalancedJournalEntry(client, {
+        companyId: body.companyId,
+        momentId: body.momentId,
+        businessEffectiveOn: effectiveOn,
+        baseCurrencyCode: currencyCode,
+        sourceCommandId: settleCmd,
+        sourceDocumentType: 'COLLECTION',
+        sourceDocumentId: obligationId,
+        memo: 'JT_COLLECTION immediate sale receipt (settlement only)',
+        lines: [
+          {
+            accountCode: acct.accountCode,
+            debitBase: amountReceivedNow,
+            creditBase: '0',
+            lineMemo: 'Cash/bank receipt',
+          },
+          {
+            accountCode: 'AR',
+            debitBase: '0',
+            creditBase: amountReceivedNow,
+            partyId: body.partyId,
+            lineMemo: 'AR settlement — no revenue repost',
+          },
+        ],
+        actorUserId: ctx.userId,
+        status: 'POSTED',
+      });
+      settlementJournalEntryId = settled.journalEntryId;
+      outstanding = minorUnitsToMoney(grossMinor - receivedMinor, currencyCode);
+      const status = receivedMinor === grossMinor ? 'SETTLED' : 'PARTIAL';
+      await client.query(
+        `UPDATE biz.obligation
+         SET outstanding_amount = $2::numeric,
+             status = $3,
+             updated_at = now(),
+             updated_by_user_id = $4
+         WHERE obligation_id = $1`,
+        [obligationId, outstanding, status, ctx.userId]
+      );
+    }
+  }
+
+  const snapshot = {
+    commandId: 'RecordSale' as const,
+    companyId: body.companyId,
+    momentId: body.momentId,
+    saleDocumentId,
+    obligationId,
+    partyId: body.partyId,
+    productId: body.productId ?? null,
+    quantity: body.quantity ?? null,
+    uomId: body.uomId ?? null,
+    currencyCode,
+    grossAmount: gross,
+    netAmount: complete ? netAmount : null,
+    taxAmount: complete ? taxAmount : null,
+    taxTreatment: treatment,
+    taxComplete: complete,
+    amountReceivedNow,
+    outstandingAmount: outstanding,
+    journalEntryId,
+    settlementJournalEntryId,
+    postingTemplateId: JT_SALE_ACCRUAL,
+    postsFinancial: true,
+    postsInventory: false,
+    notes: body.notes ?? null,
+  };
+
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
+    commandId: 'RecordSale',
+    companyId: body.companyId,
+    momentId: body.momentId,
+    eventName: 'SaleRecorded',
+    domainCode: DOMAIN,
+    aggregateType: 'SALE_INVOICE',
+    aggregateId: saleDocumentId,
+    aggregateVersion: 1,
+    scopeType: 'COMPANY',
+    scopeId: body.companyId,
+    payload: snapshot,
+    auditActionCode: 'BIZ_RECORD_SALE',
+    auditResourceType: 'SALE_INVOICE',
+    auditResourceId: saleDocumentId,
+    afterSnapshot: snapshot,
+  });
+
+  return { ...snapshot, domainEventId };
+}
+
+/**
+ * RecordExpense — JT_EXPENSE. Settles via CASH/BANK account or opens AP when partyId given without cash account.
+ * No GST rate fields.
+ */
+export async function recordExpenseCommand(
+  client: PoolClient,
+  ctx: RequestContext,
+  body: RecordExpenseInput
+): Promise<Record<string, unknown>> {
+  await assertCommercialActor(client, ctx, body.companyId, body.momentId, 'RecordExpense', [
+    'PERM-COMM-EXPENSE-WRITE',
+    'PERM-FIN-POST',
+  ]);
+
+  const company = await loadCompany(client, body.companyId);
+  const currencyCode = assertIsoCurrencyCode(body.currencyCode);
+  if (!company || currencyCode !== company.baseCurrencyCode) {
+    throw new AppError(ErrorCode.VALIDATION_FAILED, 'Cross-currency expense is blocked.', 400, {
+      reasonCode: 'CROSS_CURRENCY_SETTLEMENT_BLOCKED',
+    });
+  }
+
+  const amount = parseMoneyDecimal(body.amount, currencyCode, { allowZero: false, field: 'amount' });
+  const effectiveOn = body.businessEffectiveOn ?? new Date().toISOString().slice(0, 10);
+  const expenseDocumentId = randomUUID();
+  const sourceCommandId = `RecordExpense:${expenseDocumentId}`;
+
+  const hasCash = Boolean(body.companyAccountId);
+  const hasParty = Boolean(body.partyId);
+  if (!hasCash && !hasParty) {
+    throw new AppError(
+      ErrorCode.VALIDATION_FAILED,
+      'Provide companyAccountId (cash/bank) or partyId (payable).',
+      400,
+      { reasonCode: 'EXPENSE_SETTLEMENT_REQUIRED' }
+    );
+  }
+  if (hasParty) {
+    await assertPartyInCompany(client, body.companyId, body.partyId!);
+  }
+
+  let creditAccountCode: string;
+  let companyAccountId: string | null = null;
+  let obligationId: string | null = null;
+
+  if (hasCash) {
+    const acct = await assertCompanyAccountOwned(client, {
+      companyId: body.companyId,
+      companyAccountId: body.companyAccountId!,
+      requireEnabled: true,
+    });
+    if (acct.accountCode !== 'CASH' && acct.accountCode !== 'BANK') {
+      throw new AppError(ErrorCode.VALIDATION_FAILED, 'Expense settlement account must be CASH or BANK.', 400, {
+        reasonCode: 'EXPENSE_ACCOUNT_CLASS',
+      });
+    }
+    creditAccountCode = acct.accountCode;
+    companyAccountId = body.companyAccountId!;
+    await enableCompanyAccounts(client, {
+      companyId: body.companyId,
+      accountCodes: ['EXPENSE', creditAccountCode],
+      actorUserId: ctx.userId,
+    });
+    await lockCompanyAccountForUpdate(client, companyAccountId);
+  } else {
+    creditAccountCode = 'AP';
+    await enableCompanyAccounts(client, {
+      companyId: body.companyId,
+      accountCodes: ['EXPENSE', 'AP'],
+      actorUserId: ctx.userId,
+    });
+    obligationId = randomUUID();
+    await client.query(
+      `INSERT INTO biz.obligation (
+         obligation_id, company_id, moment_id, obligation_kind, party_id, source_document_id,
+         currency_code, original_amount, outstanding_amount, status, journal_entry_id,
+         version, created_by_user_id, updated_by_user_id
+       ) VALUES (
+         $1,$2,$3,'PAYABLE',$4,$5,$6,$7::numeric,$7::numeric,'OPEN',NULL,1,$8,$8
+       )`,
+      [
+        obligationId,
+        body.companyId,
+        body.momentId,
+        body.partyId,
+        expenseDocumentId,
+        currencyCode,
+        amount,
+        ctx.userId,
+      ]
+    );
+  }
+
+  await assertJournalAccountEligible(client, body.companyId, 'EXPENSE');
+  await assertJournalAccountEligible(client, body.companyId, creditAccountCode);
+
+  const { journalEntryId } = await persistBalancedJournalEntry(client, {
+    companyId: body.companyId,
+    momentId: body.momentId,
+    businessEffectiveOn: effectiveOn,
+    baseCurrencyCode: currencyCode,
+    sourceCommandId,
+    sourceDocumentType: 'OPERATING_EXPENSE',
+    sourceDocumentId: expenseDocumentId,
+    memo: `${JT_EXPENSE} RecordExpense`,
+    lines: [
+      {
+        accountCode: 'EXPENSE',
+        debitBase: amount,
+        creditBase: '0',
+        lineMemo: body.description?.trim() || 'Operating expense',
+      },
+      {
+        accountCode: creditAccountCode,
+        debitBase: '0',
+        creditBase: amount,
+        partyId: hasCash ? undefined : body.partyId ?? undefined,
+        lineMemo: hasCash ? 'Expense paid' : 'Expense payable',
+      },
+    ],
+    actorUserId: ctx.userId,
+    status: 'POSTED',
+  });
+
+  if (obligationId) {
+    await client.query(
+      `UPDATE biz.obligation
+       SET journal_entry_id = $2, updated_at = now(), updated_by_user_id = $3
+       WHERE obligation_id = $1`,
+      [obligationId, journalEntryId, ctx.userId]
+    );
+  }
+
+  const snapshot = {
+    commandId: 'RecordExpense' as const,
+    companyId: body.companyId,
+    momentId: body.momentId,
+    expenseDocumentId,
+    obligationId,
+    partyId: body.partyId ?? null,
+    companyAccountId,
+    creditAccountCode,
+    currencyCode,
+    amount,
+    categoryCode: body.categoryCode ?? null,
+    subcategoryCode: body.subcategoryCode ?? null,
+    description: body.description ?? null,
+    journalEntryId,
+    postingTemplateId: JT_EXPENSE,
+    postsFinancial: true,
+    postsInventory: false,
+    gstFieldsAccepted: false,
+    notes: body.notes ?? null,
+  };
+
+  const { domainEventId } = await recordBizCommandSideEffects(client, ctx, {
+    commandId: 'RecordExpense',
+    companyId: body.companyId,
+    momentId: body.momentId,
+    eventName: 'ExpenseRecorded',
+    domainCode: DOMAIN,
+    aggregateType: 'OPERATING_EXPENSE',
+    aggregateId: expenseDocumentId,
+    aggregateVersion: 1,
+    scopeType: 'COMPANY',
+    scopeId: body.companyId,
+    payload: snapshot,
+    auditActionCode: 'BIZ_RECORD_EXPENSE',
+    auditResourceType: 'OPERATING_EXPENSE',
+    auditResourceId: expenseDocumentId,
+    afterSnapshot: snapshot,
+  });
+
+  return { ...snapshot, domainEventId };
+}

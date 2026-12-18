@@ -1,7 +1,7 @@
 import Foundation
 
-/// B03 eligibility — Trading baseline; industry contracts gate exceptions.
-/// Architecture-only sale/expense are not exposed as functioning Quick Adds.
+/// B03/B04 eligibility — Trading baseline; industry contracts gate exceptions.
+/// RecordSale / RecordExpense are executable; AllocateProductionCost stays deferred.
 enum BizQuickAddAction: String, CaseIterable, Identifiable {
     case recordSale
     case recordPurchase
@@ -37,16 +37,16 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .recordSale: return "Record sale"
-        case .recordPurchase: return "Record purchase"
+        case .recordSale: return "Sell something"
+        case .recordPurchase: return "Buy something"
         case .collectMoney: return "Collect money"
         case .paySomeone: return "Pay someone"
-        case .recordExpense: return "Record expense"
+        case .recordExpense: return "Add expense"
         case .customerOrder: return "Customer order"
         case .supplierOrder: return "Supplier order"
         case .receiveGoods: return "Receive goods"
-        case .issueStock: return "Issue stock"
-        case .adjustStock: return "Adjust stock"
+        case .issueStock: return "Dispatch goods"
+        case .adjustStock: return "Update stock"
         case .transferStock: return "Move goods"
         case .returnGoods: return "Return goods"
         }
@@ -54,17 +54,17 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
 
     var subtitle: String {
         switch self {
-        case .recordSale: return "Posted commercial sale — backend command not executable yet"
-        case .recordPurchase: return "Posted commercial purchase"
-        case .collectMoney: return "Settle an eligible receivable"
-        case .paySomeone: return "Settle an eligible payable"
-        case .recordExpense: return "Operating expense — backend command not executable yet"
+        case .recordSale: return "Posted commercial sale — AR accrual; stock only on dispatch"
+        case .recordPurchase: return "Stock up — posted commercial purchase"
+        case .collectMoney: return "Money received — settle an eligible receivable"
+        case .paySomeone: return "Money paid — settle an eligible payable"
+        case .recordExpense: return "Everyday spending — JT_EXPENSE; no independent GST rate"
         case .customerOrder: return "Commercial commitment"
         case .supplierOrder: return "Purchase commitment"
-        case .receiveGoods: return "Stock receipt"
+        case .receiveGoods: return "Incoming stock receipt"
         case .issueStock: return "Dispatch / issue owned stock"
-        case .adjustStock: return "Stock adjustment"
-        case .transferStock: return "Request stock transfer"
+        case .adjustStock: return "Count or reconcile stock"
+        case .transferStock: return "Request stock transfer between locations"
         case .returnGoods: return "Source-linked return"
         }
     }
@@ -84,12 +84,7 @@ enum BizQuickAddAction: String, CaseIterable, Identifiable {
     }
 
     /// False = architecture catalog only; must not submit.
-    var executable: Bool {
-        switch self {
-        case .recordSale, .recordExpense: return false
-        default: return true
-        }
-    }
+    var executable: Bool { true }
 }
 
 enum BusinessCommandEligibility {
@@ -130,6 +125,6 @@ enum BusinessCommandEligibility {
     }
 
     static let deferredArchitectureOnly = [
-        "RecordSale", "RecordExpense", "AllocateProductionCost", "RejectRetailOrderCreation",
+        "AllocateProductionCost", "RejectRetailOrderCreation",
     ]
 }

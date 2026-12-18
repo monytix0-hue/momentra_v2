@@ -1,15 +1,25 @@
 import SwiftUI
 
+/// Industry Moment landing.
+/// - TRADING_DISTRIBUTION renders the V5 Trading Pulse / Moments / Life / Memory compositions (NXT-B04).
+/// - Other industry types retain the approved empty landing until their respective NXT packages ship.
 struct BusinessMomentLanding: View {
+    var companyId: String = ""
     let companyName: String?
+    var currencyCode: String = "INR"
     let moment: BizMoment
     let moments: [BizMoment]
     let destination: ShellDestination
     let onSwitchMoment: (String) -> Void
     let onCreateAnother: () -> Void
     var onQuickAdd: () -> Void = {}
+    var onQuickAddAction: ((BizQuickAddAction?) -> Void)? = nil
     var onMasterData: () -> Void = {}
     let onBackToCompany: () -> Void
+
+    private var resolvedCompanyId: String {
+        companyId.isEmpty ? (moment.companyId ?? "") : companyId
+    }
 
     private var spec: BizMomentTypeSpec? { BusinessMomentCatalog.byApiCode(moment.momentType ?? "") }
     private var surfaceLabel: String {
@@ -23,6 +33,29 @@ struct BusinessMomentLanding: View {
     }
 
     var body: some View {
+        if moment.momentType?.caseInsensitiveCompare("TRADING_DISTRIBUTION") == .orderedSame,
+           !resolvedCompanyId.isEmpty {
+            TradingSurfaceHost(
+                companyId: resolvedCompanyId,
+                companyName: companyName,
+                currencyCode: currencyCode,
+                moment: moment,
+                moments: moments,
+                destination: destination,
+                onSwitchMoment: onSwitchMoment,
+                onCreateAnother: onCreateAnother,
+                onQuickAdd: { action in
+                    if let onQuickAddAction { onQuickAddAction(action) } else { onQuickAdd() }
+                },
+                onMasterData: onMasterData,
+                onBackToCompany: onBackToCompany
+            )
+        } else {
+            genericLanding
+        }
+    }
+
+    private var genericLanding: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text((companyName?.isEmpty == false ? companyName : nil) ?? "Company")
@@ -35,7 +68,7 @@ struct BusinessMomentLanding: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your journey starts here")
                         .font(.jakarta(15, weight: .semibold)).foregroundStyle(UnifiedObsidian.textPrimary)
-                    Text("Shared master data and eligible Quick Adds are available for this Moment. Architecture-only sale/expense commands stay hidden until backend-executable.")
+                    Text("Shared master data and Quick Adds post through authoritative /v1/biz commands. Pulse widgets use server projections only.")
                         .font(.jakarta(13)).foregroundStyle(UnifiedObsidian.textSecondary)
                     Text(spec?.headline ?? "You're ready to go.")
                         .font(.jakarta(13, weight: .medium))

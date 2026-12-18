@@ -478,6 +478,20 @@ export const BIZ_FOUNDATION_EVENT_DEFINITIONS: readonly BizEventDefinition[] = [
     producers: ['RecordPurchase'],
   },
   {
+    eventName: 'SaleRecorded',
+    canonicalEventType: 'biz.v1.finance.SaleRecorded',
+    family: 'finance',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['RecordSale'],
+  },
+  {
+    eventName: 'ExpenseRecorded',
+    canonicalEventType: 'biz.v1.finance.ExpenseRecorded',
+    family: 'finance',
+    freezeStatus: 'EXTENSION_EVIDENCE',
+    producers: ['RecordExpense'],
+  },
+  {
     eventName: 'InvoiceSourceLinesLinked',
     canonicalEventType: 'biz.v1.finance.InvoiceSourceLinesLinked',
     family: 'finance',

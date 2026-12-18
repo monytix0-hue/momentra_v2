@@ -1,0 +1,9 @@
+Command:
+  npx tsx --test tests/biz-nxt-b04-record-sale-expense.test.ts
+  (with MOMENTRA_TEST_DATABASE_URL @ 55432, REDIS_URL @ 56380, BIZ_V1_RUNTIME_ENABLED=1)
+
+Result:
+  ✔ RecordSale posts AR accrual without inventory and supports idempotent replay
+  ✔ RecordExpense posts EXPENSE/CASH without GST fields and rejects Own Campaign sale
+  ✔ concurrent RecordSale with same idempotency key yields one obligation
+  tests 3 / pass 3 / fail 0

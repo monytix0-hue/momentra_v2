@@ -100,6 +100,7 @@ import {
 } from './transfer-commands';
 import { adjustStockCommand, returnGoodsCommand } from './return-adjust-commands';
 import { linkInvoiceToSourceLinesCommand, recordPurchaseCommand } from './acquisition-commands';
+import { recordExpenseCommand, recordSaleCommand } from './commercial-commands';
 import { correctPhysicalMovementCommand } from './physical-correction-commands';
 import {
   recordOpeningBankCommand,
@@ -162,6 +163,8 @@ import {
   correctPhysicalMovementSchema,
   linkInvoiceToSourceLinesSchema,
   recordPurchaseSchema,
+  recordSaleSchema,
+  recordExpenseSchema,
   updateAuthorizedMomentSettingsSchema,
   updateCompanySettingsSchema,
   updateMomentSetupSchema,
@@ -216,6 +219,8 @@ function resourceTypeFor(commandType: P28ImplementedCommand): string {
   if (commandType === 'RecordPurchase' || commandType === 'LinkInvoiceToSourceLines') {
     return 'ACQUISITION';
   }
+  if (commandType === 'RecordSale') return 'SALE_INVOICE';
+  if (commandType === 'RecordExpense') return 'OPERATING_EXPENSE';
   if (
     commandType === 'RedeemCompanyInvite' ||
     commandType === 'RevokeAccess' ||
@@ -1081,6 +1086,53 @@ export async function dispatchBizDomainCommand(
         result: r,
         resourceId: String(r.obligationId ?? r.matchLineId ?? r.movementId ?? r.recognitionId),
       };
+    }
+    case 'RecordSale': {
+      const body = parseStrict(
+        recordSaleSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'partyId',
+          'amount',
+          'currencyCode',
+          'taxTreatment',
+          'taxAmount',
+          'productId',
+          'quantity',
+          'uomId',
+          'amountReceivedNow',
+          'settlementCompanyAccountId',
+          'notes',
+          'businessEffectiveOn',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordSaleCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.saleDocumentId) };
+    }
+    case 'RecordExpense': {
+      const body = parseStrict(
+        recordExpenseSchema,
+        pick(merged, [
+          'companyId',
+          'momentId',
+          'amount',
+          'currencyCode',
+          'companyAccountId',
+          'partyId',
+          'categoryCode',
+          'subcategoryCode',
+          'description',
+          'notes',
+          'businessEffectiveOn',
+          'ownerUserId',
+          'actorUserId',
+        ])
+      );
+      const r = await recordExpenseCommand(client, ctx, body);
+      return { result: r, resourceId: String(r.expenseDocumentId) };
     }
     case 'LinkInvoiceToSourceLines': {
       const body = parseStrict(

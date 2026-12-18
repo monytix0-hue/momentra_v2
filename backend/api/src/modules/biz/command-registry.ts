@@ -24,6 +24,7 @@ import { P46_FULFILMENT_COMMANDS } from './fulfilment-commands';
 import { P47_TRANSFER_COMMANDS } from './transfer-commands';
 import { P48_RETURN_ADJUST_COMMANDS } from './return-adjust-commands';
 import { P_ACQUISITION_COMMANDS } from './acquisition-commands';
+import { P_COMMERCIAL_COMMANDS } from './commercial-commands';
 import { P_PHYSICAL_CORRECTION_COMMANDS } from './physical-correction-commands';
 import { OFFLINE_AUTHZ_WINDOWS } from './authz/offline-windows';
 
@@ -87,8 +88,9 @@ export const P28_IMPLEMENTED_COMMANDS = [
   ...P47_TRANSFER_COMMANDS,
   ...P48_RETURN_ADJUST_COMMANDS,
   ...P_ACQUISITION_COMMANDS,
-  // AllocateProductionCost is NOT activated: its source-expense dependency (a posted EXPENSE
-  // journal produced by an approved command) does not exist yet. See AMD-INT-001 C4 evidence.
+  ...P_COMMERCIAL_COMMANDS,
+  // AllocateProductionCost remains deactivated until Manufacturing activates it (NXT-B06).
+  // RecordExpense (NXT-B04) supplies the shared expense journal dependency.
   ...P_PHYSICAL_CORRECTION_COMMANDS,
 ] as const;
 
@@ -178,6 +180,8 @@ export const IMPLEMENTED_OFFLINE_ELIGIBILITY: Readonly<
   AdjustStock: 'ONLINE_REQUIRED',
   RecordPurchase: 'ONLINE_REQUIRED',
   LinkInvoiceToSourceLines: 'ONLINE_REQUIRED',
+  RecordSale: 'ONLINE_REQUIRED',
+  RecordExpense: 'ONLINE_REQUIRED',
   CorrectPhysicalMovement: 'ONLINE_REQUIRED',
 };
 

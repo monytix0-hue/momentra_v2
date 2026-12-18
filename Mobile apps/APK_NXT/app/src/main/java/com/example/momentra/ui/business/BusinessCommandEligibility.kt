@@ -1,9 +1,9 @@
 package com.example.momentra.ui.business
 
 /**
- * B03 command eligibility — Trading commercial baseline; industry contracts gate exceptions.
- * Only executable P28 commands are exposed as functioning Quick Adds.
- * Architecture-only / missing sale & expense stay unavailable (B03 §7).
+ * B03/B04 command eligibility — Trading commercial baseline; industry contracts gate exceptions.
+ * Only executable commands are exposed as functioning Quick Adds.
+ * AllocateProductionCost remains architecture-only until expense-source contracts activate.
  */
 enum class BizQuickAddAction(
     val commandType: String,
@@ -14,35 +14,33 @@ enum class BizQuickAddAction(
     /** False = architecture catalog only; must not submit. */
     val executable: Boolean,
 ) {
-    // RecordSale is architecture-defined but not in P28_IMPLEMENTED_COMMANDS.
     RECORD_SALE(
         "RecordSale",
-        "Record sale",
-        "Posted commercial sale — backend command not executable yet",
+        "Sell something",
+        "Posted commercial sale — AR accrual; stock only on dispatch",
         true,
         false,
-        false,
+        true,
     ),
-    RECORD_PURCHASE("RecordPurchase", "Record purchase", "Posted commercial purchase", true, false, true),
-    COLLECT_MONEY("CollectMoney", "Collect money", "Settle an eligible receivable", false, false, true),
-    PAY_SOMEONE("PaySomeone", "Pay someone", "Settle an eligible payable", false, false, true),
-    // Expense journal command not activated (AllocateProductionCost blocked on missing expense source).
+    RECORD_PURCHASE("RecordPurchase", "Buy something", "Stock up — posted commercial purchase", true, false, true),
+    COLLECT_MONEY("CollectMoney", "Collect money", "Money received — settle an eligible receivable", false, false, true),
+    PAY_SOMEONE("PaySomeone", "Pay someone", "Money paid — settle an eligible payable", false, false, true),
     RECORD_EXPENSE(
         "RecordExpense",
-        "Record expense",
-        "Operating expense — backend command not executable yet",
+        "Add expense",
+        "Everyday spending — JT_EXPENSE; no independent GST rate",
         false,
         false,
-        false,
+        true,
     ),
     CUSTOMER_ORDER("CreateCustomerOrder", "Customer order", "Commercial commitment", true, false, true),
     SUPPLIER_ORDER("CreateSupplierOrder", "Supplier order", "Purchase commitment", true, false, true),
-    RECEIVE_GOODS("ReceiveGoods", "Receive goods", "Stock receipt", false, true, true),
+    RECEIVE_GOODS("ReceiveGoods", "Receive goods", "Incoming stock receipt", false, true, true),
     // Physical issue uses DispatchGoods (owned stock out), not a fictional IssueStock.
-    ISSUE_STOCK("DispatchGoods", "Issue stock", "Dispatch / issue owned stock", false, true, true),
-    ADJUST_STOCK("AdjustStock", "Adjust stock", "Stock adjustment", false, true, true),
+    ISSUE_STOCK("DispatchGoods", "Dispatch goods", "Dispatch / issue owned stock", false, true, true),
+    ADJUST_STOCK("AdjustStock", "Update stock", "Count or reconcile stock", false, true, true),
     // Transfer starts as a request; dispatch/receive are follow-on commands.
-    TRANSFER_STOCK("RequestStockTransfer", "Move goods", "Request stock transfer", false, true, true),
+    TRANSFER_STOCK("RequestStockTransfer", "Move goods", "Request stock transfer between locations", false, true, true),
     RETURN_GOODS("ReturnGoods", "Return goods", "Source-linked return", false, false, true),
 }
 
@@ -105,8 +103,6 @@ object BusinessCommandEligibility {
     fun showGstFields(action: BizQuickAddAction): Boolean = action.allowsGstFields && action.executable
 
     val deferredArchitectureOnly = listOf(
-        "RecordSale",
-        "RecordExpense",
         "AllocateProductionCost",
         "RejectRetailOrderCreation",
     )

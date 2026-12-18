@@ -1025,6 +1025,54 @@ export const allocateProductionCostSchema = z
 
 export type AllocateProductionCostSchemaInput = z.infer<typeof allocateProductionCostSchema>;
 
+/** NXT-B04 — RecordSale (JT_SALE_ACCRUAL). */
+export const recordSaleSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    partyId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    taxTreatment: z
+      .enum(['NOT_APPLICABLE', 'NOT_RECORDED', 'TAX_INCLUDED', 'TAX_EXTRA'])
+      .optional()
+      .default('NOT_RECORDED'),
+    taxAmount: requiredMoneyDecimal.optional().nullable(),
+    productId: z.string().uuid().optional().nullable(),
+    quantity: requiredMoneyDecimal.optional().nullable(),
+    uomId: z.string().uuid().optional().nullable(),
+    amountReceivedNow: requiredMoneyDecimal.optional().nullable(),
+    settlementCompanyAccountId: z.string().uuid().optional().nullable(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordSaleSchemaInput = z.infer<typeof recordSaleSchema>;
+
+/** NXT-B04 — RecordExpense (JT_EXPENSE). No GST rate fields. */
+export const recordExpenseSchema = z
+  .object({
+    companyId: z.string().uuid(),
+    momentId: z.string().uuid(),
+    amount: requiredMoneyDecimal,
+    currencyCode: z.string().trim().length(3),
+    companyAccountId: z.string().uuid().optional().nullable(),
+    partyId: z.string().uuid().optional().nullable(),
+    categoryCode: z.string().trim().max(80).optional().nullable(),
+    subcategoryCode: z.string().trim().max(80).optional().nullable(),
+    description: z.string().trim().max(500).optional().nullable(),
+    notes: z.string().trim().max(2000).optional().nullable(),
+    businessEffectiveOn: z.string().date().optional().nullable(),
+    ownerUserId: z.string().uuid().optional(),
+    actorUserId: z.string().uuid().optional(),
+  })
+  .strict();
+
+export type RecordExpenseSchemaInput = z.infer<typeof recordExpenseSchema>;
+
 export const correctPhysicalMovementSchema = z
   .object({
     companyId: z.string().uuid(),

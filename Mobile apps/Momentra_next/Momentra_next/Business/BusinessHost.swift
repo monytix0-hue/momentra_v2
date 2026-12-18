@@ -1,4 +1,14 @@
+import Combine
 import SwiftUI
+
+/// Keeps selected company/moment/landing synchronized across RootShellView's per-tab BusinessHost instances.
+@MainActor
+private final class BusinessShellSelection: ObservableObject {
+    static let shared = BusinessShellSelection()
+    @Published var selectedCompanyId: String?
+    @Published var selectedMomentId: String?
+    @Published var showLanding: Bool = false
+}
 
 private enum BusinessOverlay: Equatable {
     case none
@@ -15,7 +25,10 @@ private enum BusinessOverlay: Equatable {
 struct BusinessHost: View {
     let destination: ShellDestination
     let identity: BootstrapIdentity?
+    var openInviteFromHeader: Bool = false
+    var onHeaderInviteConsumed: () -> Void = {}
 
+    @ObservedObject private var selection = BusinessShellSelection.shared
     @State private var loading = true
     @State private var offline = false
     @State private var runtimeInactive = false
@@ -23,8 +36,6 @@ struct BusinessHost: View {
     @State private var companies: [BizCompanySummary] = []
     @State private var moments: [BizMoment] = []
     @State private var memberships: [BizMembership] = []
-    @State private var selectedCompanyId: String?
-    @State private var selectedMomentId: String?
     @State private var generation: Int64 = 0
     @State private var overlay: BusinessOverlay = .none
     @State private var banner: String?
@@ -38,7 +49,22 @@ struct BusinessHost: View {
     @State private var saving = false
     @State private var setupType: BizMomentTypeId?
     @State private var resumeDraft: BizMoment?
-    @State private var showLanding = false
+    @State private var quickAddInitialAction: BizQuickAddAction?
+
+    private var selectedCompanyId: String? {
+        get { selection.selectedCompanyId }
+        nonmutating set { selection.selectedCompanyId = newValue }
+    }
+
+    private var selectedMomentId: String? {
+        get { selection.selectedMomentId }
+        nonmutating set { selection.selectedMomentId = newValue }
+    }
+
+    private var showLanding: Bool {
+        get { selection.showLanding }
+        nonmutating set { selection.showLanding = newValue }
+    }
 
     private var snapshot: BusinessWorkspaceSnapshot {
         BusinessEntryResolver.resolve(
@@ -73,6 +99,12 @@ struct BusinessHost: View {
         .momentraTheme(.business)
         .background(UnifiedObsidian.canvas)
         .task(id: identity?.userId) { await refresh() }
+        .onChange(of: openInviteFromHeader) { _, open in
+            if open {
+                overlay = .joinCompany
+                onHeaderInviteConsumed()
+            }
+        }
     }
 
     @ViewBuilder
@@ -104,8 +136,15 @@ struct BusinessHost: View {
                 momentId: moment.momentId,
                 momentType: moment.momentType,
                 companyName: snapshot.selected?.displayName,
-                onBack: { overlay = .none },
-                onOpenMasterData: { overlay = .masterData }
+                initialAction: quickAddInitialAction,
+                onBack: {
+                    quickAddInitialAction = nil
+                    overlay = .none
+                },
+                onOpenMasterData: {
+                    quickAddInitialAction = nil
+                    overlay = .masterData
+                }
             )
         } else {
             Color.clear.onAppear {
@@ -168,7 +207,7 @@ struct BusinessHost: View {
                     onSave: { Task { await submitSettings() } },
                     onClose: { overlay = .none; banner = nil; inviteCodeOnce = nil }
                 )
-            case .createMoment, .guidedSetup, .none:
+            case .createMoment, .guidedSetup, .masterData, .quickAdd, .none:
                 EmptyView()
             }
     }
@@ -330,7 +369,9 @@ struct BusinessHost: View {
                 ?? snapshot.moments.first { $0.lifecycleStatus?.caseInsensitiveCompare("ACTIVE") == .orderedSame }
             if showLanding, let active {
                 BusinessMomentLanding(
+                    companyId: snapshot.selected?.companyId ?? selectedCompanyId ?? "",
                     companyName: snapshot.selected?.displayName,
+                    currencyCode: snapshot.selected?.baseCurrencyCode ?? "INR",
                     moment: active,
                     moments: snapshot.moments,
                     destination: destination,
@@ -345,6 +386,12 @@ struct BusinessHost: View {
                     },
                     onQuickAdd: {
                         selectedMomentId = active.momentId
+                        quickAddInitialAction = nil
+                        overlay = .quickAdd
+                    },
+                    onQuickAddAction: { action in
+                        selectedMomentId = active.momentId
+                        quickAddInitialAction = action
                         overlay = .quickAdd
                     },
                     onMasterData: {

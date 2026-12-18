@@ -62,6 +62,8 @@ private enum class BusinessOverlay {
 fun BusinessHost(
     destination: ShellDestination,
     identity: BootstrapIdentity?,
+    openInviteFromHeader: Boolean = false,
+    onHeaderInviteConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val repo = remember { BusinessRepository() }
@@ -89,6 +91,7 @@ fun BusinessHost(
     var setupType by remember { mutableStateOf<BizMomentTypeId?>(null) }
     var resumeDraft by remember { mutableStateOf<BizMomentDto?>(null) }
     var showLanding by remember { mutableStateOf(false) }
+    var quickAddInitialAction by remember { mutableStateOf<BizQuickAddAction?>(null) }
 
     fun bumpGeneration() {
         generation += 1
@@ -159,6 +162,12 @@ fun BusinessHost(
     }
 
     LaunchedEffect(identity?.userId) { refresh() }
+    LaunchedEffect(openInviteFromHeader) {
+        if (openInviteFromHeader) {
+            overlay = BusinessOverlay.JoinCompany
+            onHeaderInviteConsumed()
+        }
+    }
 
     val snapshot = BusinessEntryResolver.resolve(
         loading = loading,
@@ -389,11 +398,19 @@ fun BusinessHost(
                     momentType = moment.momentType,
                     companyName = snapshot.selected?.displayName,
                     repo = repo,
-                    onBack = { overlay = BusinessOverlay.None },
-                    onOpenMasterData = { overlay = BusinessOverlay.MasterData },
+                    initialAction = quickAddInitialAction,
+                    onBack = {
+                        quickAddInitialAction = null
+                        overlay = BusinessOverlay.None
+                    },
+                    onOpenMasterData = {
+                        quickAddInitialAction = null
+                        overlay = BusinessOverlay.MasterData
+                    },
                     modifier = Modifier.fillMaxSize(),
                 )
             } else {
+                quickAddInitialAction = null
                 overlay = BusinessOverlay.None
                 banner = "Select an active Moment before Quick Add."
             }
@@ -500,10 +517,13 @@ fun BusinessHost(
                         }
                     if (showLanding && active != null) {
                         BusinessMomentLanding(
+                            companyId = snapshot.selected?.companyId ?: selectedCompanyId.orEmpty(),
                             companyName = snapshot.selected?.displayName,
+                            currencyCode = snapshot.selected?.baseCurrencyCode ?: "INR",
                             moment = active,
                             moments = snapshot.moments,
                             destination = destination,
+                            repo = repo,
                             onSwitchMoment = {
                                 selectedMomentId = it
                                 showLanding = true
@@ -515,6 +535,12 @@ fun BusinessHost(
                             },
                             onQuickAdd = {
                                 selectedMomentId = active.momentId
+                                quickAddInitialAction = null
+                                overlay = BusinessOverlay.QuickAdd
+                            },
+                            onQuickAddAction = { action ->
+                                selectedMomentId = active.momentId
+                                quickAddInitialAction = action
                                 overlay = BusinessOverlay.QuickAdd
                             },
                             onMasterData = {

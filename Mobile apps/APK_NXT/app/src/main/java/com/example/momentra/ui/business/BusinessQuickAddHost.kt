@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,13 +46,18 @@ fun BusinessQuickAddHost(
     momentType: String?,
     companyName: String?,
     repo: BusinessRepository = remember { BusinessRepository() },
+    initialAction: BizQuickAddAction? = null,
     onBack: () -> Unit,
     onOpenMasterData: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
     val actions = remember(momentType) { BusinessCommandEligibility.quickAddsFor(momentType) }
-    var selected by remember { mutableStateOf<BizQuickAddAction?>(null) }
+    var selected by remember(initialAction, momentType) {
+        mutableStateOf(
+            initialAction?.takeIf { BusinessCommandEligibility.isEligible(momentType, it) },
+        )
+    }
     var amount by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
     var partyLabel by remember { mutableStateOf<String?>(null) }
@@ -166,32 +172,112 @@ fun BusinessQuickAddHost(
         ) {
             Text(companyName ?: "Company", color = UnifiedObsidian.TextSecondary, fontSize = 12.sp)
             if (selected == null) {
-                Text("What happened?", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
+                Text("Make a move.", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 24.sp)
+                Text("What happened in your business today?", color = UnifiedObsidian.TextSecondary, fontSize = 13.sp)
                 if (actions.isEmpty()) {
                     Text(
                         "No Quick Adds for this Moment type yet, or Moment is not active.",
                         color = UnifiedObsidian.TextSecondary,
                     )
-                }
-                actions.forEach { action ->
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(UnifiedObsidian.Raised)
-                            .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(16.dp))
-                            .clickable {
-                                selected = action
-                                saved = false
-                                banner = null
-                                idem = UUID.randomUUID().toString()
+                } else if (momentType.equals("TRADING_DISTRIBUTION", ignoreCase = true)) {
+                    fun pickAction(action: BizQuickAddAction) {
+                        selected = action
+                        saved = false
+                        banner = null
+                        idem = UUID.randomUUID().toString()
+                    }
+                    val heroActions = actions.filter {
+                        it == BizQuickAddAction.RECORD_SALE || it == BizQuickAddAction.RECORD_PURCHASE
+                    }
+                    val moneyActions = actions.filter {
+                        it == BizQuickAddAction.COLLECT_MONEY ||
+                            it == BizQuickAddAction.PAY_SOMEONE ||
+                            it == BizQuickAddAction.RECORD_EXPENSE
+                    }
+                    val opsActions = actions.filterNot { it in heroActions || it in moneyActions }
+
+                    if (heroActions.isNotEmpty()) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            heroActions.forEach { action ->
+                                val tint = if (action == BizQuickAddAction.RECORD_SALE) {
+                                    MomentraTokens.Business
+                                } else {
+                                    MomentraTokens.Signal.Warning
+                                }
+                                Column(
+                                    Modifier
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(16.dp))
+                                        .background(tint.copy(alpha = 0.14f))
+                                        .border(1.dp, tint.copy(alpha = 0.45f), RoundedCornerShape(16.dp))
+                                        .clickable { pickAction(action) }
+                                        .padding(14.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    Text(action.title, color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                                    Text(action.subtitle, color = UnifiedObsidian.TextSecondary, fontSize = 11.sp)
+                                }
                             }
-                            .padding(14.dp),
-                    ) {
-                        Text(action.title, color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
-                        Text(action.subtitle, color = UnifiedObsidian.TextSecondary, fontSize = 12.sp)
+                        }
+                    }
+
+                    if (moneyActions.isNotEmpty()) {
+                        Text("Manage your money", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                        moneyActions.forEach { action ->
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(UnifiedObsidian.Raised)
+                                    .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(16.dp))
+                                    .clickable { pickAction(action) }
+                                    .padding(14.dp),
+                            ) {
+                                Text(action.title, color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
+                                Text(action.subtitle, color = UnifiedObsidian.TextSecondary, fontSize = 12.sp)
+                            }
+                        }
+                    }
+
+                    if (opsActions.isNotEmpty()) {
+                        Text("Orders & products", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                        opsActions.forEach { action ->
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .background(UnifiedObsidian.Raised)
+                                    .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(16.dp))
+                                    .clickable { pickAction(action) }
+                                    .padding(14.dp),
+                            ) {
+                                Text(action.title, color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
+                                Text(action.subtitle, color = UnifiedObsidian.TextSecondary, fontSize = 12.sp)
+                            }
+                        }
+                    }
+                } else {
+                    actions.forEach { action ->
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(16.dp))
+                                .background(UnifiedObsidian.Raised)
+                                .border(1.dp, UnifiedObsidian.Border, RoundedCornerShape(16.dp))
+                                .clickable {
+                                    selected = action
+                                    saved = false
+                                    banner = null
+                                    idem = UUID.randomUUID().toString()
+                                }
+                                .padding(14.dp),
+                        ) {
+                            Text(action.title, color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
+                            Text(action.subtitle, color = UnifiedObsidian.TextSecondary, fontSize = 12.sp)
+                        }
                     }
                 }
+                Text("Your business essentials", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                 MomentraSecondaryButton(label = "Manage master data", onClick = onOpenMasterData)
             } else {
                 val action = selected!!
@@ -252,6 +338,21 @@ fun BusinessQuickAddHost(
                         banner = "Action not eligible for this Moment type."
                         return
                     }
+                    when (action) {
+                        BizQuickAddAction.RECORD_SALE,
+                        BizQuickAddAction.RECORD_PURCHASE,
+                        BizQuickAddAction.CUSTOMER_ORDER,
+                        BizQuickAddAction.SUPPLIER_ORDER,
+                        -> if (partyId.isNullOrBlank()) {
+                            banner = "Select a party"
+                            return
+                        }
+                        BizQuickAddAction.RECORD_EXPENSE -> if (accountId.isNullOrBlank() && partyId.isNullOrBlank()) {
+                            banner = "Select a financial account (or party for payable expense)"
+                            return
+                        }
+                        else -> Unit
+                    }
                     scope.launch {
                         saving = true
                         banner = null
@@ -261,7 +362,13 @@ fun BusinessQuickAddHost(
                             partyId?.let { put("partyId", it) }
                             productId?.let { put("productId", it) }
                             accountId?.let { put("companyAccountId", it) }
-                            if (notes.isNotBlank()) put("notes", notes)
+                            if (notes.isNotBlank()) {
+                                put("notes", notes)
+                                if (action == BizQuickAddAction.RECORD_EXPENSE) put("description", notes)
+                            }
+                            if (action == BizQuickAddAction.RECORD_SALE || action == BizQuickAddAction.RECORD_PURCHASE) {
+                                put("taxTreatment", "NOT_RECORDED")
+                            }
                         }
                         val result = repo.postCommand(
                             commandType = action.commandType,

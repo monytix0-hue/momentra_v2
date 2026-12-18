@@ -1,0 +1,17 @@
+hub_label,command_type,executable,gst_fields,android,ios,form_status,api_verified,notes
+Sell something,RecordSale,YES,YES,YES,YES,MINIMUM_AMOUNT_PARTY,PASS_ISOLATED,Stock only on dispatch
+Buy something,RecordPurchase,YES,YES,YES,YES,MINIMUM_AMOUNT_PARTY,PRIOR_P28,Mode-dependent backend
+Collect money,CollectMoney,YES,NO,YES,YES,MINIMUM,PRIOR_P28,No GST
+Pay someone,PaySomeone,YES,NO,YES,YES,MINIMUM,PRIOR_P28,No GST
+Add expense,RecordExpense,YES,NO,YES,YES,MINIMUM_ACCOUNT_OR_PARTY,PASS_ISOLATED,No GST rate fields
+Customer order,CreateCustomerOrder,YES,YES,YES,YES,MINIMUM,PRIOR_P28,Split from New order hub tile
+Supplier order,CreateSupplierOrder,YES,YES,YES,YES,MINIMUM,PRIOR_P28,
+Receive goods,ReceiveGoods,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
+Dispatch goods,DispatchGoods,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
+Update stock,AdjustStock,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
+Move goods,RequestStockTransfer,YES,NO,YES,YES,MINIMUM,PRIOR_P28,
+Return goods,ReturnGoods,YES,NO_INDEPENDENT,YES,YES,MINIMUM,PRIOR_P28,Source lineage required server-side
+Change a plan,—,NO,—,NO,NO,NOT_STARTED,N/A,Not invented
+Share an update,—,NO,—,NO,NO,NOT_STARTED,N/A,Not invented
+Review requests,—,NO,—,NO,NO,NOT_STARTED,N/A,Approvals surface via Pulse attention when available
+Add product/customer/supplier/location,NAV_MASTER,N/A,N/A,YES,YES,MASTER_HOST,PRIOR_B03,Via Business essentials

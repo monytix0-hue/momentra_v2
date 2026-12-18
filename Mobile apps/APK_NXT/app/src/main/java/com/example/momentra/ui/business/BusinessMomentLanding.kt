@@ -16,12 +16,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.repository.BusinessRepository
 import com.example.momentra.ui.designsystem.MomentraPrimaryButton
 import com.example.momentra.ui.designsystem.MomentraSecondaryButton
 import com.example.momentra.ui.shell.ShellDestination
@@ -29,22 +31,47 @@ import com.example.momentra.ui.theme.MomentraTokens
 import com.example.momentra.ui.theme.UnifiedObsidian
 
 /**
- * Minimum industry landing after activation — approved empty Pulse composition only.
- * Operational widgets are not represented as working (NXT-B02 §12).
+ * Industry Moment landing.
+ * - TRADING_DISTRIBUTION renders the V5 Trading Pulse / Moments / Life / Memory compositions (NXT-B04).
+ * - Other industry types retain the approved empty landing until their respective NXT packages ship.
  */
 @Composable
 fun BusinessMomentLanding(
+    companyId: String = "",
     companyName: String?,
+    currencyCode: String = "INR",
     moment: BizMomentDto,
     moments: List<BizMomentDto>,
     destination: ShellDestination,
+    repo: BusinessRepository = remember { BusinessRepository() },
     onSwitchMoment: (String) -> Unit,
     onCreateAnother: () -> Unit,
     onQuickAdd: () -> Unit = {},
+    onQuickAddAction: (BizQuickAddAction?) -> Unit = { onQuickAdd() },
     onMasterData: () -> Unit = {},
     onBackToCompany: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val resolvedCompanyId = companyId.ifBlank { moment.companyId.orEmpty() }
+    if (moment.momentType.equals("TRADING_DISTRIBUTION", ignoreCase = true) && resolvedCompanyId.isNotBlank()) {
+        TradingSurfaceHost(
+            companyId = resolvedCompanyId,
+            companyName = companyName,
+            currencyCode = currencyCode,
+            moment = moment,
+            moments = moments,
+            destination = destination,
+            repo = repo,
+            onSwitchMoment = onSwitchMoment,
+            onCreateAnother = onCreateAnother,
+            onQuickAdd = onQuickAddAction,
+            onMasterData = onMasterData,
+            onBackToCompany = onBackToCompany,
+            modifier = modifier,
+        )
+        return
+    }
+
     val spec = BusinessMomentCatalog.byApiCode(moment.momentType.orEmpty())
     val surfaceLabel = when (destination) {
         ShellDestination.Pulse -> "Pulse"
@@ -89,8 +116,8 @@ fun BusinessMomentLanding(
         ) {
             Text("Your journey starts here", color = UnifiedObsidian.TextPrimary, fontWeight = FontWeight.SemiBold)
             Text(
-                "Shared master data and eligible Quick Adds are available for this Moment. " +
-                    "Architecture-only sale/expense commands stay hidden until backend-executable.",
+                "Shared master data and Quick Adds post through authoritative /v1/biz commands. " +
+                    "Pulse widgets use server projections only.",
                 color = UnifiedObsidian.TextSecondary,
                 fontSize = 13.sp,
             )

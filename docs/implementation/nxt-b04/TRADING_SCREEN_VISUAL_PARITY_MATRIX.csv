@@ -1,0 +1,15 @@
+surface,authority_frame_or_label,native_host,obsidian_tokens,visual_status,screenshot_evidence,notes
+Pulse hub,420:1887,TradingPulseSurface / TradingSurfaceHost,Canvas #101012 + Business #00DCA0,SOURCE_IMPLEMENTED,NOT_CAPTURED,Legacy TradingAlivePulse gradients adapted; no WebView
+Pulse Finance,425:1519,TradingPulseSurface,Raised/Control,SOURCE_IMPLEMENTED,NOT_CAPTURED,Unavailable when projection null
+Pulse Needs attention,425:1637,TradingPulseSurface,Raised,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Pulse Payment readiness,425:1769,TradingPulseSurface,Raised,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Pulse Target & budget,425:1839,TradingPulseSurface,Raised,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Pulse Distribution,425:1907,TradingPulseSurface,Raised,SOURCE_IMPLEMENTED_GATED,NOT_CAPTURED,
+Pulse Activity,425:2040,TradingPulseSurface,Raised,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Pulse GST,425:2178,TradingPulseSurface,Raised,SOURCE_IMPLEMENTED_GATED,NOT_CAPTURED,
+Moments hub,439:1532,TradingMomentsSurface,Canvas,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Life hub,446:1660,TradingLifeSurface,Canvas,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Memory hub,447:1558,TradingMemorySurface,Canvas,SOURCE_IMPLEMENTED,NOT_CAPTURED,
+Quick Add hub,481:1592,BusinessQuickAddHost,Canvas,SOURCE_IMPLEMENTED,NOT_CAPTURED,V5 grouped chooser
+Sale sheet,481:1742,BusinessQuickAddHost form,Control/Raised,PARTIAL_VS_ITEMIZED,NOT_CAPTURED,Minimum amount form; full line-item sheet still thin vs V5
+Expense sheet,481:2246,BusinessQuickAddHost form,Control/Raised,PARTIAL,NOT_CAPTURED,No GST fields by design

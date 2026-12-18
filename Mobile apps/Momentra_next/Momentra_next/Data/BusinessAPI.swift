@@ -159,6 +159,107 @@ struct BizSetupValidate: Equatable {
     }
 }
 
+struct BizMomentCapabilities: Equatable {
+    let momentId: String?
+    let companyId: String?
+    let momentType: String?
+    let enabledCapabilities: [String]
+    let availableActions: [String]
+    let permittedActions: [String]
+
+    static func parse(_ dict: [String: Any]) -> BizMomentCapabilities {
+        BizMomentCapabilities(
+            momentId: dict["momentId"] as? String,
+            companyId: dict["companyId"] as? String,
+            momentType: dict["momentType"] as? String,
+            enabledCapabilities: dict["enabledCapabilities"] as? [String] ?? [],
+            availableActions: dict["availableActions"] as? [String] ?? [],
+            permittedActions: dict["permittedActions"] as? [String] ?? []
+        )
+    }
+}
+
+struct BizChannel: Identifiable, Equatable {
+    let channelId: String
+    let companyId: String?
+    let displayName: String?
+    let channelKind: String?
+    let status: String?
+
+    var id: String { channelId }
+
+    static func parse(_ dict: [String: Any]) -> BizChannel? {
+        guard let channelId = dict["channelId"] as? String, !channelId.isEmpty else { return nil }
+        return BizChannel(
+            channelId: channelId,
+            companyId: dict["companyId"] as? String,
+            displayName: dict["displayName"] as? String,
+            channelKind: dict["channelKind"] as? String,
+            status: dict["status"] as? String
+        )
+    }
+}
+
+struct BizObligation: Identifiable, Equatable {
+    let obligationId: String
+    let companyId: String?
+    let momentId: String?
+    let obligationKind: String?
+    let partyId: String?
+    let currencyCode: String?
+    let originalAmount: String?
+    let outstandingAmount: String?
+    let status: String?
+    let dueOn: String?
+    let accountingCompleteness: String?
+    let settlementEligible: Bool?
+
+    var id: String { obligationId }
+
+    static func parse(_ dict: [String: Any]) -> BizObligation? {
+        guard let obligationId = dict["obligationId"] as? String, !obligationId.isEmpty else { return nil }
+        return BizObligation(
+            obligationId: obligationId,
+            companyId: dict["companyId"] as? String,
+            momentId: dict["momentId"] as? String,
+            obligationKind: dict["obligationKind"] as? String,
+            partyId: dict["partyId"] as? String,
+            currencyCode: dict["currencyCode"] as? String,
+            originalAmount: dict["originalAmount"] as? String,
+            outstandingAmount: dict["outstandingAmount"] as? String,
+            status: dict["status"] as? String,
+            dueOn: dict["dueOn"] as? String,
+            accountingCompleteness: dict["accountingCompleteness"] as? String,
+            settlementEligible: dict["settlementEligible"] as? Bool
+        )
+    }
+}
+
+struct BizApprovalRequest: Identifiable, Equatable {
+    let approvalRequestId: String
+    let companyId: String?
+    let momentId: String?
+    let actionCode: String?
+    let status: String?
+    let submittedByUserId: String?
+    let createdAt: String?
+
+    var id: String { approvalRequestId }
+
+    static func parse(_ dict: [String: Any]) -> BizApprovalRequest? {
+        guard let id = dict["approvalRequestId"] as? String, !id.isEmpty else { return nil }
+        return BizApprovalRequest(
+            approvalRequestId: id,
+            companyId: dict["companyId"] as? String,
+            momentId: dict["momentId"] as? String,
+            actionCode: dict["actionCode"] as? String,
+            status: dict["status"] as? String,
+            submittedByUserId: dict["submittedByUserId"] as? String,
+            createdAt: dict["createdAt"] as? String
+        )
+    }
+}
+
 enum BusinessAPI {
     static func foundation() async throws -> (runtimeEnabled: Bool, status: String?) {
         do {
@@ -439,6 +540,52 @@ enum BusinessAPI {
         return (data["items"] as? [[String: Any]]) ?? []
     }
 
+    // MARK: - Live Trading read projections (NXT-B04, existing /v1/biz routes only)
+
+    static func getMomentCapabilities(companyId: String, momentId: String) async throws -> BizMomentCapabilities {
+        let cid = companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId
+        let data = try await getJSON("v1/biz/moments/\(momentId)/capabilities?companyId=\(cid)")
+        return BizMomentCapabilities.parse(data)
+    }
+
+    static func listChannels(companyId: String, momentId: String, status: String? = "ACTIVE") async throws -> [BizChannel] {
+        let cid = companyId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? companyId
+        var path = "v1/biz/moments/\(momentId)/channels?companyId=\(cid)&limit=50"
+        if let status { path += "&status=\(status)" }
+        let data = try await getJSON(path)
+        let items = (data["items"] as? [[String: Any]]) ?? []
+        return items.compactMap(BizChannel.parse)
+    }
+
+    static func listObligations(
+        companyId: String,
+        momentId: String? = nil,
+        obligationKind: String? = nil,
+        status: String? = nil
+    ) async throws -> [BizObligation] {
+        var query: [String] = []
+        if let momentId { query.append("momentId=\(momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId)") }
+        if let obligationKind { query.append("obligationKind=\(obligationKind)") }
+        if let status { query.append("status=\(status)") }
+        let suffix = query.isEmpty ? "" : "?\(query.joined(separator: "&"))"
+        let data = try await getJSON("v1/biz/companies/\(companyId)/obligations\(suffix)")
+        let items = (data["items"] as? [[String: Any]]) ?? []
+        return items.compactMap(BizObligation.parse)
+    }
+
+    static func listApprovalQueue(
+        companyId: String,
+        momentId: String? = nil,
+        status: String? = "PENDING"
+    ) async throws -> [BizApprovalRequest] {
+        var query: [String] = []
+        if let momentId { query.append("momentId=\(momentId.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? momentId)") }
+        if let status { query.append("status=\(status)") }
+        let suffix = query.isEmpty ? "" : "?\(query.joined(separator: "&"))"
+        let items = try await getJSONArray("v1/biz/companies/\(companyId)/approval-queue\(suffix)")
+        return items.compactMap(BizApprovalRequest.parse)
+    }
+
     static func postCommand(
         commandType: String,
         companyId: String,
@@ -465,6 +612,17 @@ enum BusinessAPI {
     private static func getJSON(_ path: String) async throws -> [String: Any] {
         do {
             return try await PersonalAPI.getJSON(path)
+        } catch let error as NSError {
+            throw mapHTTP(error)
+        }
+    }
+
+    private static func getJSONArray(_ path: String) async throws -> [[String: Any]] {
+        do {
+            let any = try await PersonalAPI.getJSONAny(path)
+            if let arr = any as? [[String: Any]] { return arr }
+            if let dict = any as? [String: Any], let items = dict["items"] as? [[String: Any]] { return items }
+            return []
         } catch let error as NSError {
             throw mapHTTP(error)
         }

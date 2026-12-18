@@ -3,7 +3,9 @@ package com.example.momentra.data.repository
 import com.example.momentra.data.api.ActivateBizMomentBody
 import com.example.momentra.data.api.ApiClient
 import com.example.momentra.data.api.BizAccountDto
+import com.example.momentra.data.api.BizApprovalRequestDto
 import com.example.momentra.data.api.BizCategoryDto
+import com.example.momentra.data.api.BizChannelDto
 import com.example.momentra.data.api.BizCommandRequestBody
 import com.example.momentra.data.api.BizCompanyContextDto
 import com.example.momentra.data.api.BizCompanyDto
@@ -13,7 +15,9 @@ import com.example.momentra.data.api.BizFoundationDto
 import com.example.momentra.data.api.BizInviteResultDto
 import com.example.momentra.data.api.BizLocationDto
 import com.example.momentra.data.api.BizMembershipDto
+import com.example.momentra.data.api.BizMomentCapabilitiesDto
 import com.example.momentra.data.api.BizMomentDto
+import com.example.momentra.data.api.BizObligationDto
 import com.example.momentra.data.api.BizPartyDto
 import com.example.momentra.data.api.BizProductDto
 import com.example.momentra.data.api.BizRedeemInviteResultDto
@@ -287,6 +291,51 @@ class BusinessRepository(
 
     suspend fun listAccounts(companyId: String): Result<List<BizAccountDto>> = runCatching {
         mapHttp { api.listAccounts(companyId).data.items }
+    }
+
+    suspend fun getMomentCapabilities(
+        companyId: String,
+        momentId: String,
+    ): Result<BizMomentCapabilitiesDto> = runCatching {
+        mapHttp { api.getMomentCapabilities(momentId = momentId, companyId = companyId).data }
+    }
+
+    suspend fun listChannels(
+        companyId: String,
+        momentId: String,
+        status: String? = "ACTIVE",
+    ): Result<List<BizChannelDto>> = runCatching {
+        mapHttp { api.listChannels(momentId = momentId, companyId = companyId, status = status).data.items }
+    }
+
+    suspend fun listObligations(
+        companyId: String,
+        momentId: String? = null,
+        obligationKind: String? = null,
+        status: String? = null,
+    ): Result<List<BizObligationDto>> = runCatching {
+        mapHttp {
+            api.listObligations(
+                companyId = companyId,
+                momentId = momentId,
+                obligationKind = obligationKind,
+                status = status,
+            ).data.items
+        }
+    }
+
+    suspend fun listApprovalQueue(
+        companyId: String,
+        momentId: String? = null,
+        status: String? = "PENDING",
+    ): Result<List<BizApprovalRequestDto>> = runCatching {
+        mapHttp {
+            api.listApprovalQueue(
+                companyId = companyId,
+                momentId = momentId,
+                status = status,
+            ).data
+        }
     }
 
     /**

@@ -162,6 +162,37 @@ interface BusinessApiService {
         @Query("enabledOnly") enabledOnly: Boolean = true,
     ): SuccessEnvelope<BizAccountListDto>
 
+    // --- NXT-B04 live Trading read projections (existing /v1/biz routes only) ---
+
+    @GET("v1/biz/moments/{momentId}/capabilities")
+    suspend fun getMomentCapabilities(
+        @Path("momentId") momentId: String,
+        @Query("companyId") companyId: String,
+    ): SuccessEnvelope<BizMomentCapabilitiesDto>
+
+    @GET("v1/biz/moments/{momentId}/channels")
+    suspend fun listChannels(
+        @Path("momentId") momentId: String,
+        @Query("companyId") companyId: String,
+        @Query("status") status: String? = null,
+        @Query("limit") limit: Int = 50,
+    ): SuccessEnvelope<BizChannelListDto>
+
+    @GET("v1/biz/companies/{companyId}/obligations")
+    suspend fun listObligations(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+        @Query("obligationKind") obligationKind: String? = null,
+        @Query("status") status: String? = null,
+    ): SuccessEnvelope<BizObligationListDto>
+
+    @GET("v1/biz/companies/{companyId}/approval-queue")
+    suspend fun listApprovalQueue(
+        @Path("companyId") companyId: String,
+        @Query("momentId") momentId: String? = null,
+        @Query("status") status: String? = "PENDING",
+    ): SuccessEnvelope<List<BizApprovalRequestDto>>
+
     @POST("v1/biz/commands")
     suspend fun postCommand(
         @Header("Idempotency-Key") idempotencyKey: String,
@@ -386,4 +417,55 @@ data class BizCommandRequestBody(
     @SerializedName("momentId") val momentId: String? = null,
     val payload: Map<String, Any?> = emptyMap(),
     @SerializedName("clientCommandId") val clientCommandId: String? = null,
+)
+
+data class BizMomentCapabilitiesDto(
+    @SerializedName("momentId") val momentId: String? = null,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("momentType") val momentType: String? = null,
+    @SerializedName("enabledCapabilities") val enabledCapabilities: List<String> = emptyList(),
+    @SerializedName("availableActions") val availableActions: List<String> = emptyList(),
+    @SerializedName("permittedActions") val permittedActions: List<String> = emptyList(),
+)
+
+data class BizChannelListDto(
+    val items: List<BizChannelDto> = emptyList(),
+    val totalCount: Int? = null,
+)
+
+data class BizChannelDto(
+    @SerializedName("channelId") val channelId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("displayName") val displayName: String? = null,
+    @SerializedName("channelKind") val channelKind: String? = null,
+    val status: String? = null,
+)
+
+data class BizObligationListDto(
+    val items: List<BizObligationDto> = emptyList(),
+)
+
+data class BizObligationDto(
+    @SerializedName("obligationId") val obligationId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("momentId") val momentId: String? = null,
+    @SerializedName("obligationKind") val obligationKind: String? = null,
+    @SerializedName("partyId") val partyId: String? = null,
+    @SerializedName("currencyCode") val currencyCode: String? = null,
+    @SerializedName("originalAmount") val originalAmount: String? = null,
+    @SerializedName("outstandingAmount") val outstandingAmount: String? = null,
+    val status: String? = null,
+    @SerializedName("dueOn") val dueOn: String? = null,
+    @SerializedName("accountingCompleteness") val accountingCompleteness: String? = null,
+    @SerializedName("settlementEligible") val settlementEligible: Boolean? = null,
+)
+
+data class BizApprovalRequestDto(
+    @SerializedName("approvalRequestId") val approvalRequestId: String,
+    @SerializedName("companyId") val companyId: String? = null,
+    @SerializedName("momentId") val momentId: String? = null,
+    @SerializedName("actionCode") val actionCode: String? = null,
+    val status: String? = null,
+    @SerializedName("submittedByUserId") val submittedByUserId: String? = null,
+    @SerializedName("createdAt") val createdAt: String? = null,
 )
