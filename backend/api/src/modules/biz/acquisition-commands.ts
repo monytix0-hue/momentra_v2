@@ -519,11 +519,14 @@ async function insertPayable(
     currencyCode: string;
     amount: string;
     journalEntryId: string;
+    /** Commercial lineage (invoice/recognition/movement). Distinct from journal.source_document_id. */
     sourceDocumentId: string;
     actorUserId: string;
+    /** When set, must match the accrual journal's source_document_id (DEC-FIN-SETTLE-ELIG-01). */
+    obligationId?: string;
   }
 ): Promise<string> {
-  const obligationId = randomUUID();
+  const obligationId = input.obligationId ?? randomUUID();
   await client.query(
     `INSERT INTO biz.obligation (
        obligation_id, company_id, moment_id, obligation_kind, party_id, source_document_id,
@@ -931,6 +934,7 @@ async function matchGrni(
   await assertJournalAccountEligible(client, input.companyId, 'AP');
 
   const matchLineId = randomUUID();
+  const obligationId = randomUUID();
   const { journalEntryId } = await persistBalancedJournalEntry(client, {
     companyId: input.companyId,
     momentId: input.momentId,
@@ -938,7 +942,7 @@ async function matchGrni(
     baseCurrencyCode: input.currencyCode,
     sourceCommandId: `${input.commandId}:${matchLineId}`,
     sourceDocumentType: 'GRNI_MATCH',
-    sourceDocumentId: matchLineId,
+    sourceDocumentId: obligationId,
     memo: `${JT_GRNI_MATCH_INVOICE} explicit source-line match`,
     lines: [
       {
@@ -1073,7 +1077,7 @@ async function matchGrni(
     };
   }
 
-  const obligationId = await insertPayable(client, {
+  await insertPayable(client, {
     companyId: input.companyId,
     momentId: input.momentId,
     partyId: input.partyId,
@@ -1082,6 +1086,7 @@ async function matchGrni(
     journalEntryId,
     sourceDocumentId: matchLineId,
     actorUserId: ctx.userId,
+    obligationId,
   });
 
   try {
@@ -1164,6 +1169,8 @@ async function recognizePending(
   await assertJournalAccountEligible(client, body.companyId, 'AP');
 
   const recognitionId = randomUUID();
+  const obligationId = randomUUID();
+  // Settlement eligibility requires journal.source_document_id === obligation_id.
   const { journalEntryId } = await persistBalancedJournalEntry(client, {
     companyId: body.companyId,
     momentId: body.momentId,
@@ -1171,7 +1178,7 @@ async function recognizePending(
     baseCurrencyCode: currencyCode,
     sourceCommandId: `RecordPurchase:${recognitionId}:IBR`,
     sourceDocumentType: 'PENDING_RECEIPT',
-    sourceDocumentId: recognitionId,
+    sourceDocumentId: obligationId,
     memo: `${JT_IBR_RECOGNIZE} invoice before receipt`,
     lines: [
       {
@@ -1190,7 +1197,7 @@ async function recognizePending(
     ],
     actorUserId: ctx.userId,
   });
-  const obligationId = await insertPayable(client, {
+  await insertPayable(client, {
     companyId: body.companyId,
     momentId: body.momentId,
     partyId: body.partyId,
@@ -1199,6 +1206,7 @@ async function recognizePending(
     journalEntryId,
     sourceDocumentId: recognitionId,
     actorUserId: ctx.userId,
+    obligationId,
   });
   await client.query(
     `INSERT INTO biz.acquisition_recognition (
@@ -1307,6 +1315,7 @@ async function directAcquire(
   });
   await assertJournalAccountEligible(client, body.companyId, 'INVENTORY');
   await assertJournalAccountEligible(client, body.companyId, 'AP');
+  const obligationId = randomUUID();
   const { journalEntryId } = await persistBalancedJournalEntry(client, {
     companyId: body.companyId,
     momentId: body.momentId,
@@ -1314,7 +1323,7 @@ async function directAcquire(
     baseCurrencyCode: currencyCode,
     sourceCommandId: `RecordPurchase:${sourceId}:DIRECT`,
     sourceDocumentType: 'DIRECT_ACQUIRE',
-    sourceDocumentId: moved.movementId,
+    sourceDocumentId: obligationId,
     memo: `${JT_ACQ_DIRECT} simultaneous acquire`,
     lines: [
       { accountCode: 'INVENTORY', debitBase: amount, creditBase: '0', lineMemo: 'Direct inventory' },
@@ -1328,7 +1337,7 @@ async function directAcquire(
     ],
     actorUserId: ctx.userId,
   });
-  const obligationId = await insertPayable(client, {
+  await insertPayable(client, {
     companyId: body.companyId,
     momentId: body.momentId,
     partyId: body.partyId,
@@ -1337,6 +1346,7 @@ async function directAcquire(
     journalEntryId,
     sourceDocumentId: moved.movementId,
     actorUserId: ctx.userId,
+    obligationId,
   });
   return {
     movementId: moved.movementId,

@@ -1,0 +1,14 @@
+NXT-B04.2 outbox fingerprints 2026-12-18T08:41:16Z
+=== PROTECTED ===
+ pending | processing |               hash               
+---------+------------+----------------------------------
+     498 |          0 | 40489f42212fcb4e17f5809956b979aa
+(1 row)
+
+=== DISPOSABLE ===
+ pending | processing |               hash               
+---------+------------+----------------------------------
+    2139 |         43 | b8e2e44ec4eb5c1cc89e288dfa0dc694
+(1 row)
+
+Volume: momentra_nxt032f_pgdata @ 55432 / Redis 56380

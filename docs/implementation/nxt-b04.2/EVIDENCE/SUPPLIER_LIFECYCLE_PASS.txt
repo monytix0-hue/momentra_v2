@@ -1,0 +1,35 @@
+npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+◇ injected env (1) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (11) from ../.env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (15) from ../.env // tip: ⌘ override existing { override: true }
+{"timestamp":"2026-12-18T08:40:05.888Z","level":"info","requestId":"251fa8c5-f418-4b17-bc55-1f3c3a8532d7","correlationId":"251fa8c5-f418-4b17-bc55-1f3c3a8532d7","route":"/companies","method":"POST","status":201,"durationMs":31,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.913Z","level":"info","requestId":"9f8a1185-3519-4d8c-8ae2-9d61e2a2b13d","correlationId":"9f8a1185-3519-4d8c-8ae2-9d61e2a2b13d","route":"/commands","method":"POST","status":200,"durationMs":19,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.928Z","level":"info","requestId":"0bc04f32-96a7-4058-8bfe-27790e5d06f2","correlationId":"0bc04f32-96a7-4058-8bfe-27790e5d06f2","route":"/companies/:companyId/setup-drafts","method":"POST","status":201,"durationMs":13,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.940Z","level":"info","requestId":"ab3acb9b-10fe-4038-9984-bb6cb6a0a2f5","correlationId":"ab3acb9b-10fe-4038-9984-bb6cb6a0a2f5","route":"/moments/:momentId/capabilities","method":"PUT","status":200,"durationMs":10,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.952Z","level":"info","requestId":"c05c1a7c-5ac5-48c5-ab02-00d057e17803","correlationId":"c05c1a7c-5ac5-48c5-ab02-00d057e17803","route":"/moments/:momentId/activate","method":"POST","status":200,"durationMs":9,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.968Z","level":"info","requestId":"17db6bd3-74f9-483d-aff5-5919a64cdd23","correlationId":"17db6bd3-74f9-483d-aff5-5919a64cdd23","route":"/commands","method":"POST","status":200,"durationMs":14,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.981Z","level":"info","requestId":"c1fcea72-e32a-4fe2-a0b8-65d52adf8562","correlationId":"c1fcea72-e32a-4fe2-a0b8-65d52adf8562","route":"/commands","method":"POST","status":200,"durationMs":11,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:05.993Z","level":"info","requestId":"7413319f-c4ac-49be-bd9f-ea9af999986d","correlationId":"7413319f-c4ac-49be-bd9f-ea9af999986d","route":"/commands","method":"POST","status":200,"durationMs":10,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.017Z","level":"info","requestId":"dbd18c6f-baae-4a8e-ae3c-3243e44f1f8e","correlationId":"dbd18c6f-baae-4a8e-ae3c-3243e44f1f8e","route":"/commands","method":"POST","status":200,"durationMs":22,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.024Z","level":"info","requestId":"dba03eb5-63a7-439a-ae51-82a5806888bd","correlationId":"dba03eb5-63a7-439a-ae51-82a5806888bd","route":"/companies/:companyId/accounts","method":"GET","status":200,"durationMs":5,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.037Z","level":"info","requestId":"98a902a1-58a6-4df3-af3d-875377aab26e","correlationId":"98a902a1-58a6-4df3-af3d-875377aab26e","route":"/commands","method":"POST","status":200,"durationMs":12,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.057Z","level":"info","requestId":"07a79777-22ff-4053-9d64-0af54eba80fc","correlationId":"07a79777-22ff-4053-9d64-0af54eba80fc","route":"/commands","method":"POST","status":200,"durationMs":16,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.083Z","level":"info","requestId":"5b6c7527-7d70-4ca7-bb02-6e1e12bd96ab","correlationId":"5b6c7527-7d70-4ca7-bb02-6e1e12bd96ab","route":"/commands","method":"POST","status":200,"durationMs":22,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"level":"warn","msg":"app_error","correlationId":"26aeabf6-4b19-4f2f-9504-5f5cead946ca","route":"/v1/biz/commands","method":"POST","status":400,"errorCode":"VALIDATION_FAILED","message":"Over-receipt rejected."}
+{"timestamp":"2026-12-18T08:40:06.095Z","level":"warn","requestId":"26aeabf6-4b19-4f2f-9504-5f5cead946ca","correlationId":"26aeabf6-4b19-4f2f-9504-5f5cead946ca","route":"/commands","method":"POST","status":400,"durationMs":9,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.111Z","level":"info","requestId":"e2caa4e2-ec98-4bf7-a7a1-cbf8fd1d54ea","correlationId":"e2caa4e2-ec98-4bf7-a7a1-cbf8fd1d54ea","route":"/commands","method":"POST","status":200,"durationMs":15,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.136Z","level":"info","requestId":"9a105db3-1811-42b1-b398-7746d490c21b","correlationId":"9a105db3-1811-42b1-b398-7746d490c21b","route":"/commands","method":"POST","status":200,"durationMs":21,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"level":"warn","msg":"app_error","correlationId":"915f149d-0324-40cd-a563-c80a227fb70d","route":"/v1/biz/commands","method":"POST","status":400,"errorCode":"VALIDATION_FAILED","message":"PaySomeone does not accept independent GST fields."}
+{"timestamp":"2026-12-18T08:40:06.144Z","level":"warn","requestId":"915f149d-0324-40cd-a563-c80a227fb70d","correlationId":"915f149d-0324-40cd-a563-c80a227fb70d","route":"/commands","method":"POST","status":400,"durationMs":6,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+{"timestamp":"2026-12-18T08:40:06.161Z","level":"info","requestId":"6f4c880f-fe64-4c45-9e8f-bbd75571e075","correlationId":"6f4c880f-fe64-4c45-9e8f-bbd75571e075","route":"/commands","method":"POST","status":200,"durationMs":16,"canonicalUserId":"d48755e3-388e-5f2e-897e-c9a3f0569f15"}
+▶ NXT-B04.2 supplier lifecycle
+  ✔ order → purchase IBR → partial/remaining receipt → partial/final payment (323.464809ms)
+✔ NXT-B04.2 supplier lifecycle (351.079581ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1350.735354

@@ -802,6 +802,12 @@ async function ordersSlot(
       availability: 'forbidden' as FactAvailability,
       customerOpenCount: null,
       supplierOpenCount: null,
+      customerOrderedQty: null,
+      supplierOrderedQty: null,
+      customerRemainingQty: null,
+      supplierRemainingQty: null,
+      pendingDispatchQty: null,
+      pendingReceiptQty: null,
       customerDeliveredPct: null,
       supplierReceivedPct: null,
       ratioAvailability: 'forbidden' as FactAvailability,
@@ -816,6 +822,12 @@ async function ordersSlot(
       availability: 'unavailable' as FactAvailability,
       customerOpenCount: null,
       supplierOpenCount: null,
+      customerOrderedQty: null,
+      supplierOrderedQty: null,
+      customerRemainingQty: null,
+      supplierRemainingQty: null,
+      pendingDispatchQty: null,
+      pendingReceiptQty: null,
       customerDeliveredPct: null,
       supplierReceivedPct: null,
       ratioAvailability: 'unavailable' as FactAvailability,
@@ -827,6 +839,7 @@ async function ordersSlot(
     supplier_open: number;
     customer_ordered: string;
     customer_delivered: string;
+    customer_dispatched: string;
     supplier_ordered: string;
     supplier_received: string;
   }>(
@@ -839,6 +852,7 @@ async function ordersSlot(
        )::int AS supplier_open,
        COALESCE(SUM(ol.ordered_qty) FILTER (WHERE o.order_side = 'CUSTOMER'), 0)::text AS customer_ordered,
        COALESCE(SUM(ol.delivered_qty) FILTER (WHERE o.order_side = 'CUSTOMER'), 0)::text AS customer_delivered,
+       COALESCE(SUM(ol.dispatched_qty) FILTER (WHERE o.order_side = 'CUSTOMER'), 0)::text AS customer_dispatched,
        COALESCE(SUM(ol.ordered_qty) FILTER (WHERE o.order_side = 'SUPPLIER'), 0)::text AS supplier_ordered,
        COALESCE(SUM(ol.received_qty) FILTER (WHERE o.order_side = 'SUPPLIER'), 0)::text AS supplier_received
      FROM biz.commercial_order o
@@ -850,6 +864,13 @@ async function ordersSlot(
   const row = counts.rows[0];
   const customerOpen = asCount(row?.customer_open);
   const supplierOpen = asCount(row?.supplier_open);
+  const customerOrdered = canonicalAmount(row?.customer_ordered) ?? '0';
+  const supplierOrdered = canonicalAmount(row?.supplier_ordered) ?? '0';
+  const customerDispatched = Number(row?.customer_dispatched ?? '0');
+  const customerDelivered = Number(row?.customer_delivered ?? '0');
+  const supplierReceived = Number(row?.supplier_received ?? '0');
+  const customerRemaining = Math.max(0, Number(customerOrdered) - Math.max(customerDispatched, customerDelivered));
+  const supplierRemaining = Math.max(0, Number(supplierOrdered) - supplierReceived);
   const customerRatio = ratioPct(row?.customer_delivered, row?.customer_ordered);
   const supplierRatio = ratioPct(row?.supplier_received, row?.supplier_ordered);
   const openTotal = customerOpen + supplierOpen;
@@ -857,6 +878,12 @@ async function ordersSlot(
     availability: (openTotal === 0 ? 'zero' : 'live') as FactAvailability,
     customerOpenCount: customerOpen,
     supplierOpenCount: supplierOpen,
+    customerOrderedQty: customerOrdered,
+    supplierOrderedQty: supplierOrdered,
+    customerRemainingQty: String(customerRemaining),
+    supplierRemainingQty: String(supplierRemaining),
+    pendingDispatchQty: String(customerRemaining),
+    pendingReceiptQty: String(supplierRemaining),
     customerDeliveredPct: customerRatio.pct,
     supplierReceivedPct: supplierRatio.pct,
     ratioAvailability: customerRatio.availability,

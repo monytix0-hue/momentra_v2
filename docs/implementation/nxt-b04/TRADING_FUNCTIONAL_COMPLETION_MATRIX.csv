@@ -1,23 +1,18 @@
 area,authority_source,required_item,native_status,backend_status,live_acceptance,notes
-Pulse,V5.0 HTML + V5.1 §6,Finance widget,IMPLEMENTED_UI,TRADING_PULSE_LIVE,PASS_ISOLATED_SUBSET,sales/expenses/collections/cash from journals
-Pulse,V5.0 HTML + V5.1 §6,Needs attention,IMPLEMENTED_UI,PARTIAL_APPROVAL_QUEUE,NOT_EXECUTED_DEVICE,Approval queue read wired when permitted
-Pulse,V5.0 HTML + V5.1 §6,Payment readiness,IMPLEMENTED_UI,OBLIGATIONS_READ,PASS_ISOLATED_SUBSET,Receivables/payables from obligations
-Pulse,V5.0 HTML + V5.1 §6,Target & budget,IMPLEMENTED_UI,UNAVAILABLE,NOT_EXECUTED,No client-invented targets; availability=unavailable
-Pulse,V5.0 HTML + V5.1 §6,Distribution overview,IMPLEMENTED_UI_GATED,CAPABILITIES_READ,NOT_EXECUTED,Hidden without DISTRIBUTE/DEALERSHIP
-Pulse,V5.0 HTML + V5.1 §6,Recent activity,IMPLEMENTED_UI,TRADING_PULSE_LIVE,PASS_ISOLATED_SUBSET,SaleRecorded etc.
-Pulse,V5.0 HTML + V5.1 §6,GST position,IMPLEMENTED_UI_GATED,TRADING_PULSE_LIVE,PASS_ISOLATED_SUBSET,Tax lines from journals; capability gate
-Moments,V5.0 HTML,Customer/Supplier orders,IMPLEMENTED_UI,PROJECTION_SPARSE,NOT_EXECUTED,
-Moments,V5.0 HTML,Open commitments,IMPLEMENTED_UI,OBLIGATIONS_PARTIAL,PASS_ISOLATED_SUBSET,
-Moments,V5.0 HTML,Stock & products,IMPLEMENTED_UI,MASTERS_READ,NOT_EXECUTED,Products list; qty projections sparse
-Moments,V5.0 HTML,People & network,IMPLEMENTED_UI,PARTIES_READ,NOT_EXECUTED,
-Moments,V5.0 HTML,Dealer network,IMPLEMENTED_UI_GATED,PARTIES_FILTER,NOT_EXECUTED,
-Moments,V5.0 HTML,Warehouse & logistics,IMPLEMENTED_UI,LOCATIONS_READ,NOT_EXECUTED,
-Life,V5.0 HTML,Six Life domains,IMPLEMENTED_UI,MIXED,NOT_EXECUTED_DEVICE,Territory gated
-Memory,V5.0 HTML,History surfaces + period,IMPLEMENTED_UI,PROJECTION_PARTIAL,NOT_EXECUTED_DEVICE,
-Memory,V5.0 HTML,Business Story entry,CONTRACT_ONLY,DEFERRED_B09,NOT_EXECUTED,8-page contract preserved
-Quick Add,V5 hub,Sell/Buy/Collect/Pay/Expense/Orders/Move/Stock/Return,IMPLEMENTED_EXECUTABLE,P28+P_COMMERCIAL,PASS_ISOLATED_SUBSET,Itemized sale + expense + collect
-Quick Add,V5 hub,Change a plan / Share update,GATED_CHROME,NO_COMMAND,N/A,Not invented
-Quick Add,V5 hub,Review requests,IMPLEMENTED_NAV,APPROVAL_QUEUE,PRIOR_P28,
-Commands,B04.1,RecordSale itemized + partial settle + CollectMoney,EXECUTABLE,FIXED_JOURNAL_LINK,PASS_ISOLATED,
-Commands,B04.1,RecordExpense + independent GST reject,EXECUTABLE,IMPLEMENTED,PASS_ISOLATED,
-Lifecycle,V5.1,Journeys A–K,PARTIAL,COMMANDS_EXIST,PARTIAL_A_B_D,C/E/F/G/H/I/J/K NOT_EXECUTED E2E
+Pulse,V5.0 HTML + V5.1 §6,Finance widget,IMPLEMENTED_UI,TRADING_PULSE_LIVE,PASS_ISOLATED,sales/expenses/collections/cash
+Pulse,V5.0 HTML + V5.1 §6,Needs attention,IMPLEMENTED_UI,PARTIAL_APPROVAL_QUEUE,NOT_EXECUTED_DEVICE,
+Pulse,V5.0 HTML + V5.1 §6,Payment readiness,IMPLEMENTED_UI,OBLIGATIONS_READ,PASS_ISOLATED,
+Pulse,V5.0 HTML + V5.1 §6,Target & budget,IMPLEMENTED_UI,UNAVAILABLE,N/A,No target/budget tables
+Pulse,V5.0 HTML + V5.1 §6,Orders & fulfilment,IMPLEMENTED_UI,ORDERS_LIVE,PASS_ISOLATED_B04_2,remaining/pending qty from order_line
+Pulse,V5.0 HTML + V5.1 §6,Recent activity,IMPLEMENTED_UI,TRADING_PULSE_LIVE,PASS_ISOLATED,
+Pulse,V5.0 HTML + V5.1 §6,GST position,IMPLEMENTED_UI_GATED,TRADING_PULSE_LIVE,PASS_ISOLATED,
+Moments,V5.0 HTML,Orders/commitments/stock/people,IMPLEMENTED_UI,MIXED,NOT_EXECUTED_DEVICE,
+Life,V5.0 HTML,Entity profiles,IMPLEMENTED_UI,MIXED,NOT_EXECUTED_DEVICE,
+Memory,V5.0 HTML,History + Story entry,IMPLEMENTED_UI,PARTIAL,DEFERRED_B09_STORY,
+Quick Add,V5 hub,Executable commercial/physical,IMPLEMENTED_EXECUTABLE,P28+P_COMMERCIAL,PASS_ISOLATED_B04_2,
+Quick Add,V5 hub,Change a plan / Share update,GATED_CHROME,NO_COMMAND,N/A,Approval package required
+Lifecycle,B04.2,Supplier order→purchase→receipt→pay,EXECUTABLE,FIXED_AP_JOURNAL,PASS_ISOLATED,
+Lifecycle,B04.2,Inventory receive→transfer→adjust→dispatch,EXECUTABLE,P28,PASS_ISOLATED,
+Lifecycle,B04.2,Returns over-return/GST,EXECUTABLE,P28,PASS_ISOLATED_PHYSICAL,
+Lifecycle,B04.2,Competing-key concurrency,EXECUTABLE,P28,PASS_ISOLATED_SUBSET,
+Commands,B04.2,RecordPurchase PaySomeone journal link,EXECUTABLE,FIXED,PASS_ISOLATED,
